@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/base';
+const items = (await getCollection('cheatsheets')).sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id));
+---
+<Base title="Cheat sheets">
+  <div data-pagefind-body>
+    <h1 class="h-page" data-pagefind-meta="title">Cheat sheets</h1>
+    <p class="sub mb-4">One-page, print-ready summaries.</p>
+    {items.length === 0 && <p class="card">No cheat sheets available yet.</p>}
+    <ul class="grid gap-3 sm:grid-cols-2">
+      {items.map((e) => <li><a class="card block no-underline hover:bg-surface2" href={url(`cheatsheets/${e.id}/`)}><span class="font-semibold text-fg">{e.data.title}</span>{e.data.module && <span class="block text-xs text-muted">{e.data.module.toUpperCase()}</span>}</a></li>)}
+    </ul>
+  </div>
+</Base>

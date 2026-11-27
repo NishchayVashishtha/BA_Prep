@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 const { mock, questions } = Astro.props;
 ---
-<Base title={mock.title} wide>
+<Base title={mock.title} wide keepInFocus>
   <h1 class="h-page">{mock.title}</h1>
   <p class="sub mb-4">{mock.minutes} min · timed mock</p>
   <MockRunner client:load id={mock.id} title={mock.title} minutes={mock.minutes} sections={mock.sections} timeStrategyHtml={md(mock.timeStrategy)} questions={questions} />

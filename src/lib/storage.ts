@@ -24,11 +24,13 @@ export interface Store {
   revDone: Record<string, number>;
   settings: Settings;
   profile: Record<string, any>;
+  /** Generic namespaced extension area for other modules (see getExt/setExt). */
+  ext: Record<string, any>;
 }
 
 export const emptyStore = (): Store => ({
   v: 1, lessonsDone: {}, done: {}, attempts: {}, errors: {}, quizzes: [], cards: {}, cardsSeen: {},
-  plan: {}, minutes: {}, eod: [], revDone: {}, settings: { hours: 8, theme: 'system' }, profile: {},
+  plan: {}, minutes: {}, eod: [], revDone: {}, settings: { hours: 8, theme: 'system' }, profile: {}, ext: {},
 });
 
 let cache: Store | null = null;
@@ -59,7 +61,7 @@ export function update(fn: (s: Store) => void) {
   const cur = load();
   const next: Store = { ...cur };
   // shallow-copy the maps/arrays we might touch so React sees new refs
-  for (const k of ['lessonsDone', 'done', 'attempts', 'errors', 'cards', 'cardsSeen', 'plan', 'minutes', 'profile', 'settings', 'revDone'] as const) {
+  for (const k of ['lessonsDone', 'done', 'attempts', 'errors', 'cards', 'cardsSeen', 'plan', 'minutes', 'profile', 'settings', 'revDone', 'ext'] as const) {
     (next as any)[k] = { ...(cur as any)[k] };
   }
   next.quizzes = [...cur.quizzes]; next.eod = [...cur.eod];
@@ -156,6 +158,15 @@ export function topicStats(s: Store) {
   }
   return [...m.values()].map((e) => ({ ...e, acc: e.n ? e.correct / e.n : 0 }));
 }
+
+// ---- generic extension helpers (stable API for other modules) ----
+/** Read a namespaced value, e.g. getExt('sql.progress', {}). */
+export function getExt<T = any>(key: string, fallback: T): T { const v = load().ext?.[key]; return v === undefined ? fallback : (v as T); }
+/** Replace a namespaced value. */
+export function setExt(key: string, value: any) { update((s) => { s.ext[key] = value; }); }
+/** Functional update of a namespaced value. */
+export function updateExt<T = any>(key: string, fn: (cur: T | undefined) => T) { update((s) => { s.ext[key] = fn(s.ext[key]); }); }
+export { ymd, addDays };
 
 export function exportJSON(): string { return JSON.stringify(load(), null, 2); }
 export function importJSON(text: string) {

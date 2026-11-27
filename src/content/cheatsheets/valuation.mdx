@@ -1,0 +1,87 @@
+---
+id: valuation
+title: Valuation Cheat Sheet
+order: 2
+module: m12
+---
+
+The valuation toolkit in one page: DCF, comparables, precedents, the football field, and the one-line LBO and SOTP logic. All money is in ₹ crore unless stated.
+
+## DCF in 7 steps
+
+1. Forecast revenue, margins and capex for 5 to 10 years.
+2. Compute FCFF each year (see the finance sheet).
+3. Pick the discount rate: WACC.
+4. Estimate terminal value (TV) at the end of the forecast.
+5. Discount each cash flow and the TV to today: $\text{EV} = \sum_{t=1}^{n} \frac{\text{FCFF}_t}{(1+\text{WACC})^t} + \frac{\text{TV}_n}{(1+\text{WACC})^n}$
+6. Bridge EV to equity value, then divide by shares for value per share.
+7. Sanity check: TV share of EV, implied exit multiple, and a WACC by growth sensitivity.
+
+## Terminal value
+
+| Method | Formula | Use when |
+|---|---|---|
+| Gordon growth | $\text{TV}_n = \frac{\text{FCF}_n (1+g)}{\text{WACC} - g}$ | Stable, mature cash flows; $g$ at or below long-run nominal GDP growth |
+| Exit multiple | $\text{TV}_n = \text{EBITDA}_n \times \text{Multiple}$ | You want a market-based cross-check |
+
+Gordon needs WACC greater than $g$. If the two methods disagree a lot, the assumptions are inconsistent.
+
+## EV to equity bridge
+
+- Equity value $=$ EV $-$ Debt $+$ Cash $-$ Minority interest $-$ Preferred shares
+- Value per share $=$ Equity value / Diluted shares
+
+## Multiples: what to use when
+
+| Multiple | Use when | Watch out for |
+|---|---|---|
+| EV / EBITDA | Comparing firms with different capital structure; most common | Capex-heavy firms; lease treatment |
+| EV / Revenue | Early stage or loss-making, high growth | Ignores margin differences |
+| P / E | Profitable firms; equity-holder view | Leverage and one-off items distort EPS |
+| P / B | Banks and other balance-sheet-led firms | Asset quality and ROE drive it |
+
+## Comparables (trading comps), steps
+
+1. Pick peers on business model, size, growth, margin and geography.
+2. Collect price, shares, net debt and forecast metrics. Align the financial year.
+3. Compute each peer's multiple. Use median and quartiles, not a single average.
+4. Apply the peer range to the target's metric (for example, EV/EBITDA times target EBITDA).
+5. Adjust for growth and margin gaps, then bridge to equity value.
+
+**Precedents** follow the same steps, using deal multiples. They include a control premium, so they run higher than trading comps.
+
+## Football field
+
+A horizontal bar per method (DCF, trading comps, precedents, 52-week range), showing the low to high value range. Draw a vertical line for the current price or the offer price. The overlap of bars is the defensible value zone.
+
+## LBO and SOTP one-liners
+
+- **LBO**: sponsor buys with debt, repays debt from cash flow, then exits. Equity IRR $= \left(\frac{\text{Exit equity}}{\text{Entry equity}}\right)^{1/n} - 1$.
+- **SOTP**: value each business unit at its own multiple, add them up, then subtract holding costs and net debt.
+
+## Sensitivity
+
+Build a two-way table: WACC down the rows, terminal growth (or exit multiple) across the columns. Show the value per share in each cell. In Excel use What-If, then Data Table. Highlight the base case.
+
+## Worked examples
+
+**Gordon TV.** FCF in year 5 is ₹100 crore, WACC 12%, growth 4%.
+<Result expr="tv_gordon(100, 0.12, 0.04)" value={1300} unit="crore" />
+
+**Exit TV.** EBITDA in year 5 is ₹200 crore, exit multiple 8x.
+<Result expr="tv_exit(200, 8)" value={1600} unit="crore" />
+
+**DCF.** FCFF for years 1 to 3 are ₹100, ₹110 and ₹120 crore, WACC 12%, TV ₹1,300 crore at year 3.
+<Result expr="dcf_ev(0.12, [100, 110, 120], 1300)" value={1187.70} unit="crore" />
+
+**Bridge and per share.** EV ₹1,000 crore, debt ₹300 crore, cash ₹100 crore, 50 crore shares.
+<Result expr="equity_from_ev(1000, 300, 100)" value={800} unit="crore" />
+<Result expr="implied_price(1000, 300, 100, 50)" value={16} unit="₹ per share" />
+
+**Multiple.** EV ₹1,000 crore, EBITDA ₹200 crore.
+<Result expr="multiple(1000, 200)" value={5} unit="x" />
+
+**LBO IRR.** Entry equity ₹100 crore, exit equity ₹200 crore after 5 years.
+<Result expr="((200/100)**(1/5) - 1) * 100" value={14.87} unit="%" />
+
+<Callout type="mistake" title="Common mistake">Mixing a pre-tax EBITDA multiple with after-tax FCF, or discounting FCFF with cost of equity. FCFF goes with WACC; FCFE goes with cost of equity.</Callout>

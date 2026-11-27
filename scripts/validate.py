@@ -117,7 +117,7 @@ def load_db_and_csv(ctx):
     csvs = {}
     try:
         import pandas as pd
-        for p in glob.glob(os.path.join(ctx.root, "public", "data", "*.csv")):
+        for p in glob.glob(os.path.join(ctx.root, "public", "data", "csv", "*.csv")) + glob.glob(os.path.join(ctx.root, "public", "data", "*.csv")):
             csvs[os.path.splitext(os.path.basename(p))[0]] = pd.read_csv(p)
     except Exception as e:
         print("WARNING: could not load CSVs:", e)
@@ -145,8 +145,7 @@ def check_sql(ctx, f, q, db, tag):
     if "expected" not in q or not isinstance(q["expected"], list):
         return ctx.err(f, "sql", f"{tag}: sql needs `expected` rows array")
     if db is None:
-        ctx.warn(f, "sql", f"{tag}: public/data/ps.db absent - SQL not executed")
-        return
+        return ctx.err(f, "sql", f"{tag}: public/data/ps.db absent - SQL cannot be executed (run scripts/gen_sql.py)")
     try:
         con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
         got = [list(r) for r in con.execute(q["answer"]).fetchall()]
@@ -154,7 +153,7 @@ def check_sql(ctx, f, q, db, tag):
     except Exception as e:
         return ctx.err(f, "sql", f"{tag}: SQL failed: {e}")
     exp = [list(r) if isinstance(r, (list, tuple)) else [r] for r in q["expected"]]
-    ordered = re.search(r"order\s+by", q["answer"], re.I) is not None
+    ordered = q["orderMatters"] if isinstance(q.get("orderMatters"), bool) else re.search(r"order\s+by", q["answer"], re.I) is not None
     if not ordered:
         key = lambda r: json.dumps(r, sort_keys=True, default=str)
         got, exp = sorted(got, key=key), sorted(exp, key=key)
@@ -398,18 +397,171 @@ def check_mock(ctx, path, all_qids):
         ctx.warn(path, "mock", f"section minutes sum {tot} != minutes {d['minutes']}")
 
 
+def wsum(ctx, path, gate, items, label):
+    ws = [x.get("weight") for x in items if isinstance(x, dict)]
+    if not ws or not all(is_num(w) for w in ws):
+        return ctx.err(path, gate, f"{label}: every item needs a numeric weight")
+    if abs(sum(ws) - 100) > 1e-6: ctx.err(path, gate, f"{label} weights sum to {sum(ws)}, must be 100")
+
+
 def check_case(ctx, path):
-    d = load_json(ctx, path)
+    d = load_json(ctx, path, "case")
     if d is None: return
-    ctx.ok("case")
+    g = "case"; ctx.ok(g)
     cid = os.path.splitext(os.path.basename(path))[0]
-    if d.get("id") != cid: ctx.err(path, "case", f"`id` must be `{cid}`")
+    if d.get("id") != cid: ctx.err(path, g, f"`id` must be `{cid}`")
     for k in ("title", "prompt"):
-        if not nonempty_str(d.get(k)): ctx.err(path, "case", f"missing `{k}`")
-    if d.get("type") not in CASE_TYPES: ctx.err(path, "case", f"bad type `{d.get('type')}`")
-    for k in ("data", "interviewerScript", "modelSolution", "scorecard"):
-        if d.get(k) in (None, "", [], {}): ctx.err(path, "case", f"missing/empty `{k}`")
-    if not is_num(d.get("estimatedMinutes")): ctx.err(path, "case", "estimatedMinutes must be a number")
+        if not nonempty_str(d.get(k)): ctx.err(path, g, f"missing `{k}`")
+    if d.get("type") not in CASE_TYPES: ctx.err(path, g, f"bad type `{d.get('type')}`")
+    if d.get("priority") not in PRIO: ctx.err(path, g, "bad priority")
+    if d.get("difficulty") not in DIFF: ctx.err(path, g, "bad difficulty")
+    if not is_num(d.get("estimatedMinutes")): ctx.err(path, g, "estimatedMinutes must be a number")
+    if not (isinstance(d.get("days"), list) and all(isinstance(x, int) for x in d["days"])): ctx.err(path, g, "days must be a list of ints")
+    data = d.get("data")
+    if not (isinstance(data, list) and data): ctx.err(path, g, "`data` must be a non-empty list of exhibits")
+    else:
+        for ex in data:
+            if not (isinstance(ex, dict) and nonempty_str(ex.get("title")) and isinstance(ex.get("columns"), list) and isinstance(ex.get("rows"), list) and ex["rows"]):
+                ctx.err(path, g, f"bad exhibit {str(ex)[:50]}"); continue
+            if any(len(r) != len(ex["columns"]) for r in ex["rows"]): ctx.err(path, g, f"exhibit `{ex['title']}`: row length != columns")
+    sc = d.get("interviewerScript")
+    if not (isinstance(sc, list) and sc): ctx.err(path, g, "interviewerScript must be a non-empty list")
+    else:
+        titles = {e.get("title") for e in data} if isinstance(data, list) else set()
+        for i, st in enumerate(sc, 1):
+            if not (isinstance(st, dict) and all(nonempty_str(st.get(k)) for k in ("say", "expect", "hint"))):
+                ctx.err(path, g, f"interviewerScript[{i}] needs say, expect, hint"); continue
+            if st.get("reveal") and not any(t and str(t) in st["reveal"] or st["reveal"] == t for t in titles) and False: pass
+    ms = d.get("modelSolution")
+    if not isinstance(ms, dict): ctx.err(path, g, "modelSolution must be an object")
+    else:
+        for k in ("structure", "recommendation"):
+            if not nonempty_str(ms.get(k)): ctx.err(path, g, f"modelSolution.{k} missing")
+        math_ = ms.get("math")
+        if not (isinstance(math_, list) and math_): ctx.err(path, g, "modelSolution.math must be a non-empty list")
+        else:
+            for i, m in enumerate(math_, 1):
+                if not (isinstance(m, dict) and nonempty_str(m.get("step"))): ctx.err(path, g, f"math[{i}] needs `step`"); continue
+                if m.get("expr"):
+                    ctx.ok("result")
+                    try: got = safe_eval(m["expr"])
+                    except Exception as ex: ctx.err(path, "result", f"math[{i}] expr `{m['expr']}` failed: {type(ex).__name__}: {ex}"); continue
+                    if not is_num(m.get("value")) or not is_num(got): ctx.err(path, "result", f"math[{i}] expr/value not numeric"); continue
+                    tl = tol_for(m["value"], m.get("tolerance"))
+                    if abs(got - m["value"]) > tl: ctx.err(path, "result", f"math[{i}] `{m['expr']}` = {got:.6g} but value = {m['value']} (tol {tl:g})")
+    card = d.get("scorecard")
+    if not (isinstance(card, list) and card): ctx.err(path, g, "scorecard must be a non-empty list")
+    else:
+        wsum(ctx, path, g, card, "scorecard")
+        for c in card:
+            if not all(nonempty_str(c.get(k)) for k in ("criterion", "excellent", "poor")): ctx.err(path, g, f"scorecard item needs criterion/excellent/poor: {str(c)[:50]}")
+
+
+MI_KINDS = {"technical", "case-finance", "hr-fit"}
+
+
+def check_mockinterview(ctx, path):
+    d = load_json(ctx, path, "mockinterview")
+    if d is None: return
+    g = "mockinterview"; ctx.ok(g)
+    mid = os.path.splitext(os.path.basename(path))[0]
+    if d.get("id") != mid: ctx.err(path, g, f"`id` must be `{mid}`")
+    if d.get("kind") not in MI_KINDS: ctx.err(path, g, f"bad kind `{d.get('kind')}`")
+    for k in ("title", "intro"):
+        if not nonempty_str(d.get(k)): ctx.err(path, g, f"missing `{k}`")
+    if not is_num(d.get("minutes")): ctx.err(path, g, "minutes must be a number")
+    qs = d.get("questions"); seen = set()
+    if not (isinstance(qs, list) and qs): ctx.err(path, g, "questions must be a non-empty list")
+    else:
+        for q in qs:
+            if not isinstance(q, dict): ctx.err(path, g, "question is not an object"); continue
+            for k in ("id", "q", "whatTested", "modelAnswer"):
+                if not nonempty_str(q.get(k)): ctx.err(path, g, f"[{q.get('id')}] missing `{k}`")
+            if not is_num(q.get("minutes")): ctx.err(path, g, f"[{q.get('id')}] minutes must be a number")
+            fu = q.get("followUps")
+            if not (isinstance(fu, list) and fu and all(isinstance(x, dict) and nonempty_str(x.get("q")) and nonempty_str(x.get("a")) for x in fu)):
+                ctx.err(path, g, f"[{q.get('id')}] followUps must be a non-empty list of {{q, a}}")
+            if q.get("id") in seen: ctx.err(path, g, f"duplicate question id {q.get('id')}")
+            seen.add(q.get("id"))
+    rub = d.get("rubric")
+    if not (isinstance(rub, list) and rub): ctx.err(path, g, "rubric must be a non-empty list")
+    else:
+        wsum(ctx, path, g, rub, "rubric")
+        for r in rub:
+            if not all(nonempty_str(r.get(k)) for k in ("criterion", "good", "weak")): ctx.err(path, g, f"rubric item needs criterion/good/weak: {str(r)[:50]}")
+
+
+def check_cheatsheet(ctx, path, links, curriculum_ids, lesson_ids):
+    g = "cheatsheet"; ctx.ok(g)
+    text = open(path, encoding="utf-8").read()
+    sid = os.path.splitext(os.path.basename(path))[0]
+    fm, body = split_frontmatter(text)
+    if not isinstance(fm, dict): return ctx.err(path, g, "missing or invalid YAML frontmatter")
+    for k in ("id", "title", "order", "module"):
+        if fm.get(k) in (None, ""): ctx.err(path, g, f"frontmatter missing `{k}`")
+    if fm.get("id") not in (None, sid): ctx.err(path, g, f"frontmatter id `{fm.get('id')}` != filename `{sid}`")
+    if "order" in fm and not is_num(fm["order"]): ctx.err(path, g, "order must be a number")
+    if not body.strip(): ctx.err(path, g, "empty body")
+    for i, line in enumerate(body.split("\n"), 1):
+        if re.match(r"^\s*import\s", line): ctx.err(path, g, f"line {i}: `import` lines are not allowed")
+    check_results(ctx, path, body)
+    for _, _, tag in find_components(body, "L"):
+        a = attr(tag, "id")
+        if a and curriculum_ids is not None and a[1] not in curriculum_ids and a[1] not in lesson_ids: ctx.err(path, "links", f"<L id=\"{a[1]}\"> not in curriculum or lessons")
+    for _, _, tag in find_components(body, "FurtherReading"):
+        for lm in re.finditer(r"\blink\s*:\s*[\"']([^\"']+)[\"']", tag):
+            if lm.group(1) not in links: ctx.err(path, "links", f"FurtherReading link id `{lm.group(1)}` not in links.json")
+
+
+def check_checklist(ctx, path):
+    d = load_json(ctx, path, "checklist")
+    if d is None: return
+    g = "checklist"; ctx.ok(g)
+    cid = os.path.splitext(os.path.basename(path))[0]
+    if d.get("id") != cid: ctx.err(path, g, f"`id` must be `{cid}`")
+    for k in ("title", "when"):
+        if not nonempty_str(d.get(k)): ctx.err(path, g, f"missing `{k}`")
+    items = d.get("items"); seen = set()
+    if not (isinstance(items, list) and items): return ctx.err(path, g, "items must be a non-empty list")
+    for it in items:
+        if not (isinstance(it, dict) and all(nonempty_str(it.get(k)) for k in ("id", "group", "text"))): ctx.err(path, g, f"bad item {str(it)[:50]}"); continue
+        if it["id"] in seen: ctx.err(path, g, f"duplicate item id {it['id']}")
+        seen.add(it["id"])
+
+
+HR_REQUIRED = ["tmay-30s", "tmay-60s", "tmay-2min", "why-ba", "why-consulting", "why-ps", "why-cs-finance", "strengths", "weaknesses", "five-year", "why-hire"]
+HR_TOKENS = {"name", "degree", "university", "cgpa", "internship", "certificates", "skills"}
+
+
+def check_hr(ctx, path):
+    d = load_json(ctx, path, "hr")
+    if d is None: return
+    g = "hr"; ctx.ok(g)
+    ts = d.get("templates")
+    if not isinstance(ts, list): return ctx.err(path, g, "templates must be a list")
+    ids = [t.get("id") for t in ts if isinstance(t, dict)]
+    for r in HR_REQUIRED:
+        if r not in ids: ctx.err(path, g, f"required template id `{r}` missing")
+    if len(set(ids)) != len(ids): ctx.err(path, g, "duplicate template ids")
+    for t in ts:
+        tid = t.get("id")
+        for k in ("id", "question", "category", "template"):
+            if not nonempty_str(t.get(k)): ctx.err(path, g, f"[{tid}] missing `{k}`")
+        if not (isinstance(t.get("tips"), list) and t["tips"] and all(nonempty_str(x) for x in t["tips"])): ctx.err(path, g, f"[{tid}] tips must be a non-empty list")
+        for tok in re.findall(r"\{\{\s*([^{}]*?)\s*\}\}", str(t.get("template", ""))):
+            if tok not in HR_TOKENS: ctx.err(path, g, f"[{tid}] unknown token {{{{{tok}}}}} (allowed: {sorted(HR_TOKENS)})")
+        rest = re.sub(r"\{\{[^{}]*\}\}", "", str(t.get("template", "")))
+        if "{{" in rest or "}}" in rest: ctx.err(path, g, f"[{tid}] malformed token braces")
+    sm = d.get("samples")
+    if not (isinstance(sm, list) and len(sm) == 2): ctx.err(path, g, "exactly 2 samples required")
+    else:
+        for s_ in sm:
+            if not all(nonempty_str(s_.get(k)) for k in ("id", "question", "candidate", "answer")): ctx.err(path, g, f"sample needs id/question/candidate/answer: {str(s_)[:40]}")
+    st = d.get("storySlots")
+    if not (isinstance(st, list) and len(st) == 10): ctx.err(path, g, f"exactly 10 storySlots required (found {len(st) if isinstance(st, list) else 0})")
+    else:
+        for s_ in st:
+            if not (nonempty_str(s_.get("id")) and nonempty_str(s_.get("prompt")) and isinstance(s_.get("star"), bool)): ctx.err(path, g, f"storySlot needs id, prompt, star(bool): {str(s_)[:40]}")
 
 
 # ----------------------------------------------------------------------------- lessons
@@ -468,6 +620,30 @@ def attr(tag, name):
     return ("expr", (m.group(4) if m.group(4) is not None else m.group(5)).strip())
 
 
+def check_results(ctx, path, body):
+    n = 0
+    for st, en, tag in find_components(body, "Result"):
+        ctx.ok("result"); n += 1
+        e, v = attr(tag, "expr"), attr(tag, "value")
+        if not e or not v:
+            ctx.err(path, "result", f"<Result> needs expr and value: {tag[:90]}"); continue
+        try:
+            got = safe_eval(e[1])
+        except Exception as ex:
+            ctx.err(path, "result", f"expr `{e[1]}` failed: {type(ex).__name__}: {ex}"); continue
+        try:
+            want = float(v[1]) if v[0] == "str" else safe_eval(v[1])
+        except Exception as ex:
+            ctx.err(path, "result", f"value `{v[1]}` not numeric: {ex}"); continue
+        if not is_num(got) or not is_num(want):
+            ctx.err(path, "result", f"expr `{e[1]}` -> {got!r}, value {want!r}: both must be numbers"); continue
+        t_ = attr(tag, "tolerance") or attr(tag, "tol")
+        tl = tol_for(want, float(safe_eval(t_[1])) if t_ else None)
+        if abs(got - want) > tl:
+            ctx.err(path, "result", f"expr `{e[1]}` = {got:.6g} but value = {want:g} (tol {tl:g})")
+    return n
+
+
 def check_lesson(ctx, path, curriculum_ids, links, lesson_ids, counts):
     gate = "lesson"
     text = open(path, encoding="utf-8").read()
@@ -512,25 +688,7 @@ def check_lesson(ctx, path, curriculum_ids, links, lesson_ids, counts):
     for k, w in enumerate(wes, 1):
         if not find_components(w, "Result"):
             ctx.warn(path, "result", f"worked example #{k} has no <Result> (ok only if non-numeric)")
-    for st, en, tag in find_components(body, "Result"):
-        ctx.ok("result"); info["results"] += 1
-        e, v = attr(tag, "expr"), attr(tag, "value")
-        if not e or not v:
-            ctx.err(path, "result", f"<Result> needs expr and value: {tag[:90]}"); continue
-        try:
-            got = safe_eval(e[1])
-        except Exception as ex:
-            ctx.err(path, "result", f"expr `{e[1]}` failed: {type(ex).__name__}: {ex}"); continue
-        try:
-            want = float(v[1]) if v[0] == "str" else safe_eval(v[1])
-        except Exception as ex:
-            ctx.err(path, "result", f"value `{v[1]}` not numeric: {ex}"); continue
-        if not is_num(got) or not is_num(want):
-            ctx.err(path, "result", f"expr `{e[1]}` -> {got!r}, value {want!r}: both must be numbers"); continue
-        t_ = attr(tag, "tolerance") or attr(tag, "tol")
-        tl = tol_for(want, float(safe_eval(t_[1])) if t_ else None)
-        if abs(got - want) > tl:
-            ctx.err(path, "result", f"expr `{e[1]}` = {got:.6g} but value = {want:g} (tol {tl:g})")
+    info['results'] = check_results(ctx, path, body)
     # component lesson attrs
     for comp, section, needs in (("PracticeSet", "Practice questions", "practice"), ("MiniQuiz", "Mini quiz", "quiz"),
                                  ("InterviewAngle", "L3 Interview angle", "interview")):
@@ -638,6 +796,10 @@ def main():
     i_files = sorted(glob.glob(os.path.join(C, "interview", "*", "*.json")))
     m_files = sorted(glob.glob(os.path.join(C, "mocks", "*.json")))
     c_files = sorted(glob.glob(os.path.join(C, "cases", "*.json")))
+    mi_files = sorted(glob.glob(os.path.join(C, "mockinterviews", "*.json")))
+    cs_files = sorted(glob.glob(os.path.join(C, "cheatsheets", "*.mdx")))
+    cl_files = sorted(glob.glob(os.path.join(C, "checklists", "*.json")))
+    hr_file = os.path.join(D, "hr-templates.json")
     lesson_ids = {os.path.splitext(os.path.basename(p))[0] for p in lesson_files}
     single = a.lesson
 
@@ -676,12 +838,12 @@ def main():
         q_files = [p for p in q_files if os.path.splitext(os.path.basename(p))[0] == single]
         f_files = [p for p in f_files if os.path.splitext(os.path.basename(p))[0] == single]
         i_files = [p for p in i_files if os.path.splitext(os.path.basename(p))[0] == single]
-        m_files, c_files = [], []
+        m_files, c_files, mi_files, cs_files, cl_files = [], [], [], [], []
         if not (lesson_files or q_files or f_files or i_files):
             print(f"No files found for lesson `{single}`"); sys.exit(1)
 
     db, csvs = load_db_and_csv(ctx)
-    if db is None: print("WARNING: public/data/ps.db absent - SQL questions are not executed")
+    if db is None: print("ERROR: public/data/ps.db absent - SQL questions will FAIL (run scripts/gen_sql.py)")
     seen_q, seen_f, seen_i = {}, {}, {}
     qinfo, finfo, iinfo, lcounts = {}, {}, {}, {}
     for p in q_files: check_questions_file(ctx, p, seen_q, db, csvs, qinfo)
@@ -700,6 +862,10 @@ def main():
     if not single:
         for p in m_files: pass
         for p in c_files: check_case(ctx, p)
+        for p in mi_files: check_mockinterview(ctx, p)
+        for p in cs_files: check_cheatsheet(ctx, p, links, curr_ids, lesson_ids)
+        for p in cl_files: check_checklist(ctx, p)
+        if os.path.exists(hr_file): check_hr(ctx, hr_file)
         for p in m_files: check_mock(ctx, p, all_qids)
         check_financials(ctx, root)
         scan = [p for p in glob.glob(os.path.join(C, "**", "*"), recursive=True) if os.path.isfile(p) and p.endswith((".mdx", ".json", ".md"))] + \
@@ -742,7 +908,8 @@ def main():
             modrows.setdefault(l["module"], dict(module=l["module"], lessons=0, planned=0, worked=0, practice=0, quiz=0, flashcards=0, interview=0, cases=0))["planned"] += 1
             planned_missing.append(lid)
     ncases = len(c_files)
-    if c_files: modrows["m12"]["cases"] = ncases
+    other = dict(cases=ncases, mockInterviews=len(mi_files), cheatsheets=len(cs_files), checklists=len(cl_files), hrTemplates=int(os.path.exists(hr_file)))
+
 
     # ------------------------------------------------ output
     n_err = sum(len(v) for v in ctx.errors.values())
@@ -762,6 +929,7 @@ def main():
         r = modrows.get(m) or {}
         if not r: continue
         print(f"{m:5}{r['lessons']:>8}{r['planned']:>8}{r['worked']:>7}{r['practice']:>9}{r['quiz']:>6}{r['flashcards']:>7}{r['interview']:>7}{r['cases']:>6}")
+    if not single: print("\nOther content:", ", ".join(f"{k}={v}" for k, v in other.items()))
     if rows:
         print("\n=== Per-lesson vs targets (worked/practice/quiz/flash/interview) ===")
         for r in rows:
@@ -781,7 +949,7 @@ def main():
     os.makedirs(out_dir, exist_ok=True)
     report = dict(ok=n_err == 0, failures=n_err, warnings=n_warn, gates={g: dict(checks=ctx.checked[g], failures=ctx.failed[g]) for g in set(ctx.checked) | set(ctx.failed)},
                   modules=list(modrows.values()), lessons=rows, planned=planned_missing, errors=ctx.errors, warningsByFile=ctx.warnings,
-                  lessonFilter=single)
+                  lessonFilter=single, other=other)
     with open(os.path.join(out_dir, "report.json"), "w") as f:
         json.dump(report, f, indent=1)
     sys.exit(0 if (a.report_only or n_err == 0) else 1)

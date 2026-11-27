@@ -48,3 +48,43 @@ export const dayDone = (day: PlanDay, planDone: Record<string, number>) => {
   const bl = day.blocks.filter((b) => b.kind !== 'break' && b.kind !== 'event');
   return { done: bl.filter((b) => planDone[b.id]).length, total: bl.length };
 };
+
+// ---------------- re-planner (master_prompt §3) ----------------
+export type RBlock = LBlock & { carriedFrom?: number };
+export interface Replan { blocks: RBlock[]; carried: RBlock[]; dropped: RBlock[]; budget: number; used: number; overflow: number; active: boolean }
+const DROPPABLE = new Set(['lesson', 'practice', 'mock', 'review']);
+const counts = (b: PlanBlock) => b.kind !== 'event' && b.kind !== 'break';
+
+/**
+ * For the active day: unfinished P0 study blocks from earlier days carry over (never dropped);
+ * if the day then exceeds the hours budget, P2 blocks are dropped first (latest first), then P1.
+ * Other days are just rescaled by the hours setting.
+ */
+export function replanDay(plan: Plan, day: PlanDay, hours: number, done: Record<string, number>, activeDate: string, baseline?: string): Replan {
+  const base = layoutDay(day, hours, plan.baseHours) as RBlock[];
+  const budget = hours * 60;
+  const open = (b: RBlock) => counts(b) && !done[b.id];
+  const empty: Replan = { blocks: base, carried: [], dropped: [], budget, used: base.filter(open).reduce((a, b) => a + b.mins, 0), overflow: 0, active: false };
+  if (day.date !== activeDate) return empty;
+  const f = hours / (plan.baseHours || 8);
+  const carried: RBlock[] = plan.days.filter((d) => d.date < day.date && (!baseline || d.date >= baseline))
+    .flatMap((d) => d.blocks.filter((b) => b.priority === 'P0' && DROPPABLE.has(b.kind) && !done[b.id])
+      .map((b) => ({ ...b, mins: Math.max(5, Math.round((b.minutes * f) / 5) * 5), startAt: b.start, carriedFrom: d.day } as RBlock)));
+  let used = [...carried, ...base].filter(open).reduce((a, b) => a + b.mins, 0);
+  const dropped: RBlock[] = [];
+  for (const pr of ['P2', 'P1']) {
+    for (const b of [...base].reverse()) {
+      if (used <= budget) break;
+      if (b.priority === pr && DROPPABLE.has(b.kind) && !done[b.id] && !dropped.includes(b)) { dropped.push(b); used -= b.mins; }
+    }
+  }
+  if (!carried.length && !dropped.length) return { ...empty, active: true };
+  const keep = base.filter((b) => !dropped.includes(b));
+  const all = [...carried, ...keep];
+  let cursor = toMin(day.blocks[0]?.start ?? '08:00');
+  const blocks = all.map((b) => {
+    const start = b.kind === 'event' ? toMin(b.start) : cursor;
+    cursor = start + b.mins; return { ...b, startAt: toHHMM(start) };
+  });
+  return { blocks, carried, dropped, budget, used, overflow: Math.max(0, used - budget), active: true };
+}

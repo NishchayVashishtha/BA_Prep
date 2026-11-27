@@ -1,0 +1,103 @@
+---
+id: excel
+title: Excel Cheat Sheet
+order: 3
+module: m12
+---
+
+The Excel you need for a modelling test: the functions to type from memory, the shortcuts that save minutes, the colour code reviewers expect, and the checks that catch errors. Shortcuts are Windows first; the Mac key is in the next column.
+
+## Top 30 functions
+
+| # | Function | Syntax | Use it to |
+|---|---|---|---|
+| 1 | SUM | `=SUM(range)` | Total a column or row |
+| 2 | AVERAGE | `=AVERAGE(range)` | Mean of numbers |
+| 3 | MIN / MAX | `=MIN(range)` / `=MAX(range)` | Smallest or largest value |
+| 4 | COUNT / COUNTA | `=COUNTA(range)` | Count numbers / non-blank cells |
+| 5 | COUNTIF | `=COUNTIF(range, "North")` | Count cells meeting one condition |
+| 6 | COUNTIFS | `=COUNTIFS(r1, c1, r2, c2)` | Count with several conditions |
+| 7 | SUMIF | `=SUMIF(range, criteria, sum_range)` | Sum for one condition |
+| 8 | SUMIFS | `=SUMIFS(sum_range, r1, c1, r2, c2)` | Sum for several conditions |
+| 9 | AVERAGEIFS | `=AVERAGEIFS(avg_range, r1, c1)` | Conditional average |
+| 10 | IF | `=IF(test, yes, no)` | Choose one of two results |
+| 11 | IFS | `=IFS(t1, v1, t2, v2)` | Several conditions, no nesting |
+| 12 | AND / OR | `=AND(test1, test2)` | Combine tests |
+| 13 | IFERROR | `=IFERROR(value, fallback)` | Replace errors (use sparingly) |
+| 14 | VLOOKUP | `=VLOOKUP(key, table, col, FALSE)` | Exact lookup to the right |
+| 15 | XLOOKUP | `=XLOOKUP(key, keys, returns, "n/a")` | Lookup in any direction |
+| 16 | INDEX | `=INDEX(range, row, col)` | Return the value at a position |
+| 17 | MATCH | `=MATCH(key, range, 0)` | Find the position of a value |
+| 18 | SUMPRODUCT | `=SUMPRODUCT(range1, range2)` | Weighted sums and array maths |
+| 19 | ROUND | `=ROUND(number, 2)` | Round to digits |
+| 20 | LEFT / RIGHT | `=LEFT(text, 3)` | Take characters from text |
+| 21 | TEXT | `=TEXT(value, "0.0%")` | Format a number as text |
+| 22 | TEXTJOIN | `=TEXTJOIN(", ", TRUE, range)` | Join a list with a separator |
+| 23 | EDATE | `=EDATE(start, 12)` | Add months to a date |
+| 24 | NPV | `=NPV(rate, cf1, cf2, ...)` | Discounts the first value as period 1, so add the period 0 outlay outside it |
+| 25 | XNPV | `=XNPV(rate, values, dates)` | NPV with actual dates |
+| 26 | IRR | `=IRR(values, guess)` | Rate where NPV is zero |
+| 27 | XIRR | `=XIRR(values, dates)` | IRR with actual dates |
+| 28 | PMT | `=PMT(rate, nper, pv)` | Loan payment (returns negative) |
+| 29 | FILTER | `=FILTER(range, condition)` | Dynamic list of matching rows (365 / 2021+) |
+| 30 | SORT | `=SORT(range, 1, -1)` | Dynamic sort (365 / 2021+) |
+
+## Shortcuts
+
+| Action | Windows | Mac |
+|---|---|---|
+| Jump to edge of data | `Ctrl+Arrow` | `Cmd+Arrow` |
+| Select to edge of data | `Ctrl+Shift+Arrow` | `Cmd+Shift+Arrow` |
+| Fill selection with entry | `Ctrl+Enter` | `Cmd+Return` |
+| Fill down / fill right | `Ctrl+D` / `Ctrl+R` | `Cmd+D` / `Cmd+R` |
+| Insert today's date | `Ctrl+;` | `Cmd+;` |
+| Undo / redo | `Ctrl+Z` / `Ctrl+Y` | `Cmd+Z` / `Cmd+Y` |
+| Copy, cut, paste | `Ctrl+C` / `X` / `V` | `Cmd+C` / `X` / `V` |
+| Paste values only | `Ctrl+Alt+V`, then `V` | `Cmd+Ctrl+V`, then `V` (verify on your Mac) |
+| Format cells dialog | `Ctrl+1` | `Cmd+1` |
+| Percent / currency format | `Ctrl+Shift+%` / `Ctrl+Shift+$` | Same with `Cmd` |
+| Edit active cell | `F2` | `F2` (fn key on some Macs) |
+| Toggle $ absolute reference | `F4` (in formula) | `Cmd+T` (in formula) |
+| Repeat last action | `F4` | `Cmd+Y` |
+| AutoSum | `Alt+=` | `Cmd+Shift+T` |
+| New line in cell | `Alt+Enter` | `Ctrl+Option+Return` |
+| Create table | `Ctrl+T` | `Cmd+T` |
+| Toggle filter | `Ctrl+Shift+L` | `Cmd+Shift+F` |
+| Find / replace | `Ctrl+F` / `Ctrl+H` | `Cmd+F` / `Cmd+Option+F` |
+| Hide row / column | `Ctrl+9` / `Ctrl+0` | `Cmd+9` / `Cmd+0` |
+| Trace precedents | `Ctrl+[` | `Cmd+[` |
+| Recalculate all | `F9` | `F9` (fn key on some Macs) |
+| Insert chart (default) | `Alt+F1` | `Fn+F11` |
+| Bold | `Ctrl+B` | `Cmd+B` |
+| Save | `Ctrl+S` | `Cmd+S` |
+| Insert function dialog | `Shift+F3` | `Shift+Fn+F3` |
+| Show formulas instead of values | `` Ctrl+` `` | `` Ctrl+` `` |
+| Delete cells | `Ctrl+-` | `Cmd+-` |
+| Insert hyperlink | `Ctrl+K` | `Cmd+K` |
+
+## Modelling colour code
+
+| Colour | Meaning |
+|---|---|
+| Blue font | Hard-coded input (typed number, assumption) |
+| Black font | Formula on the same sheet |
+| Green font | Link to another sheet |
+| Red font | External link or a check that failed |
+| Yellow fill | Key assumption or scenario switch |
+
+## Best practice
+
+- Separate sheets for inputs, calculations and outputs. One formula pattern per row, copied across.
+- No hard-codes inside formulas: `=B5*Assumptions!C3`, not `=B5*0.18`.
+- Keep the timeline in the same columns on every sheet. Avoid merged cells.
+- Avoid volatile functions (OFFSET, INDIRECT, TODAY) in large models.
+
+## Checks
+
+- Balance check: `=ROUND(Assets - Liabilities - Equity, 2) = 0` returns TRUE.
+- Sources equal uses, and segment totals equal the group total.
+- Cash flow closing cash equals balance sheet cash.
+- Error scan: `=SUMPRODUCT(--ISERROR(range))` should be 0.
+- Put one master check cell on the cover sheet. Use a circularity switch when interest is circular.
+
+<Callout type="verify" title="Verify on the day">Confirm which functions your test version supports. FILTER, SORT and XLOOKUP need Microsoft 365 or Excel 2021 and later; IFS and TEXTJOIN need Excel 2019 or later. On older versions use INDEX and MATCH.</Callout>

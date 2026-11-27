@@ -1,0 +1,320 @@
+{
+  "id": "case-02",
+  "title": "Tier-2 expansion for a fictional quick-service restaurant chain",
+  "type": "market-entry",
+  "priority": "P0",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "days": [
+    8
+  ],
+  "prompt": "**Client:** Rasoi Express (fictional), a quick-service restaurant (QSR) chain with 60 company-owned outlets in four metro cities. Its outlets are profitable, but metro sites are now expensive and crowded.\n\n**Question from the CEO:** Should Rasoi Express enter Tier-2 cities in the next three years? If yes, which cities, how many outlets, and how much capex?\n\n**Working assumptions given by the team (use these, do not change them):**\n\n- Target-income households are the core customers. Population is not the right base because children and non-earners do not place orders.\n- A target-income household places 2 orders per month, on average, across all QSR chains.\n- Market size means the annual spend by target-income households on QSR, in the city, at the stated average order value (AOV).\n- Management's fair share target: the chain should be able to win 10 percent of the city's target-income QSR spend at maturity.\n- A city qualifies only if (a) its annual market is at least 140 crore rupees and (b) competitor density is at most 20 outlets per lakh target-income households.\n- Store economics below are steady-state, for a mature outlet. Ignore ramp-up and inflation.\n\nAnswer the CEO in a structured way. Ask for the data you need, and give a clear recommendation with numbers.",
+  "data": [
+    {
+      "title": "Exhibit 1: City market data (5 Tier-2 candidates)",
+      "columns": [
+        "City",
+        "Population (lakh)",
+        "Households (lakh)",
+        "Target-income share of households (%)",
+        "Average order value (AOV, ₹ per order)"
+      ],
+      "rows": [
+        [
+          "Indore",
+          33,
+          8.0,
+          28,
+          310
+        ],
+        [
+          "Lucknow",
+          36,
+          8.6,
+          24,
+          290
+        ],
+        [
+          "Coimbatore",
+          25,
+          6.0,
+          31,
+          340
+        ],
+        [
+          "Nagpur",
+          30,
+          7.2,
+          22,
+          300
+        ],
+        [
+          "Bhubaneswar",
+          19,
+          4.4,
+          33,
+          320
+        ]
+      ],
+      "unit": "mixed (see column headers)"
+    },
+    {
+      "title": "Exhibit 2: Store economics for one mature company-owned outlet",
+      "columns": [
+        "Line item",
+        "Value (₹ lakh, unless stated as %)"
+      ],
+      "rows": [
+        [
+          "Capex: fit-out",
+          38
+        ],
+        [
+          "Capex: kitchen equipment",
+          14
+        ],
+        [
+          "Capex: security deposit and pre-opening costs",
+          6
+        ],
+        [
+          "Total capex per outlet",
+          58
+        ],
+        [
+          "Mature monthly revenue",
+          22
+        ],
+        [
+          "Food and packaging cost (% of revenue)",
+          32
+        ],
+        [
+          "Fixed store costs per month (rent, staff, utilities, local marketing)",
+          9.5
+        ]
+      ],
+      "unit": "₹ lakh (food cost row in %)"
+    },
+    {
+      "title": "Exhibit 3: Competitor presence by city (organised QSR outlets)",
+      "columns": [
+        "City",
+        "Outlets of top 3 chains",
+        "Outlets of other chains",
+        "Total organised QSR outlets"
+      ],
+      "rows": [
+        [
+          "Indore",
+          42,
+          0,
+          42
+        ],
+        [
+          "Lucknow",
+          52,
+          6,
+          58
+        ],
+        [
+          "Coimbatore",
+          19,
+          0,
+          19
+        ],
+        [
+          "Nagpur",
+          55,
+          6,
+          61
+        ],
+        [
+          "Bhubaneswar",
+          14,
+          0,
+          14
+        ]
+      ],
+      "unit": "outlets"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "Here is the brief. The CEO wants to know whether we should enter Tier-2 cities. How would you structure this?",
+      "expect": "Gives an issue tree with four branches: market attractiveness, ability to win, economics of an outlet, and risks and entry mode. Says the answer will be a yes or no with a city list and an outlet count.",
+      "hint": "Think in four buckets: how big is the market, can we win in it, does an outlet make money, and what could go wrong.",
+      "reveal": ""
+    },
+    {
+      "say": "Which numbers would you use to size the market in a city? Ask me for what you need.",
+      "expect": "Asks for households, target-income share, order frequency and average order value. Says population is not the right base and explains why.",
+      "hint": "Population is people, not spend. What turns a person into a sale?",
+      "reveal": "Exhibit 1: City market data (5 Tier-2 candidates)"
+    },
+    {
+      "say": "Size the annual target-income QSR spend in Indore.",
+      "expect": "Uses 8.0 lakh households times 28 percent gives 2.24 lakh target households. Then 2.24 lakh times 2 orders times 12 months times ₹310 gives about ₹166.7 crore per year. Shows units clearly.",
+      "hint": "Convert lakh into a number of households first. One crore is 100 lakh, and one lakh is 100,000.",
+      "reveal": ""
+    },
+    {
+      "say": "We also need to know how crowded each city already is. What else do you want to see?",
+      "expect": "Asks for the number of organised QSR outlets in each city, split between the top 3 chains and others. Plans to compute competitor density per lakh target households.",
+      "hint": "Competition matters relative to the size of the target group, not just the raw count.",
+      "reveal": "Exhibit 3: Competitor presence by city (organised QSR outlets)"
+    },
+    {
+      "say": "Management's rules: a city must have a market of at least ₹140 crore a year and at most 20 competitor outlets per lakh target households. Apply these to all five cities.",
+      "expect": "Computes target households and density for each city. Finds Indore (about ₹166.7 crore, 18.75 per lakh) and Coimbatore (about ₹151.8 crore, 10.2 per lakh) pass. Lucknow fails density (about 28). Nagpur fails both. Bhubaneswar fails market size (about ₹111.5 crore). Shortlists Indore and Coimbatore.",
+      "hint": "Make one row per city with four columns: market, target households, density, and pass or fail. Check each screen separately before deciding.",
+      "reveal": ""
+    },
+    {
+      "say": "Now the money. What does one outlet cost, earn and return?",
+      "expect": "Asks for capex, mature revenue, food cost and fixed store costs. Computes monthly store profit as revenue times 68 percent minus ₹9.5 lakh, which is about ₹5.46 lakh a month. Computes payback as capex divided by monthly profit, about 10.6 months. Notes steady state, so ramp-up would make it longer.",
+      "hint": "Payback is capex divided by monthly cash profit. Find the monthly profit before dividing.",
+      "reveal": "Exhibit 2: Store economics for one mature company-owned outlet"
+    },
+    {
+      "say": "How many outlets can each shortlisted city support for us?",
+      "expect": "Annual revenue per outlet is 22 times 12 equals ₹2.64 crore. Capacity equals city spend times 10 percent divided by ₹2.64 crore. Indore gives about 6.3, so 6 outlets. Coimbatore gives about 5.7, so 5 outlets. Rounds down because you cannot build a fraction of an outlet.",
+      "hint": "Start with the chain's share target. Then divide the share of spend by what one outlet earns in a year. Round down.",
+      "reveal": ""
+    },
+    {
+      "say": "What is the total outlet count and the three-year capex if we build all of them?",
+      "expect": "Total outlets is 11 (6 in Indore plus 5 in Coimbatore). Capex is 11 times ₹58 lakh, which is ₹6.38 crore. Proposes a phasing, such as 5 in Year 1, 4 in Year 2 and 2 in Year 3, and checks that the phases add to ₹6.38 crore.",
+      "hint": "Multiply outlet count by capex per outlet, then keep units consistent. Check the phasing adds back to the total.",
+      "reveal": ""
+    },
+    {
+      "say": "What are the main risks, and would you enter with company-owned outlets or with franchisees?",
+      "expect": "Names at least three risks: competitor response in Indore, price and AOV pressure, delivery aggregator commissions not in the model, slower ramp-up, and cannibalisation of existing outlets. Compares company-owned (control of quality, higher capex) with franchise (lower capex, weaker control). Gives a view and a reason.",
+      "hint": "Risks should link to a number in the case, such as payback, density or AOV. Compare entry modes on control versus capital.",
+      "reveal": ""
+    },
+    {
+      "say": "Give me your recommendation in 30 seconds.",
+      "expect": "Answer first: enter Coimbatore and Indore, skip Lucknow, Nagpur and Bhubaneswar, build 11 outlets over three years for about ₹6.38 crore, with payback near 10.6 months at maturity. Mentions the main risk and the next step.",
+      "hint": "Lead with the answer, then give the three supporting numbers, then one risk and one next step.",
+      "reveal": ""
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** Should Rasoi Express enter Tier-2 cities in three years, and if so, which cities, how many outlets and what capex?\n\n1. **Market attractiveness: is there enough target-income spend?**\n   - 1.1 Target customers: households times target-income share (not population)\n   - 1.2 Spend per household: orders per month, times 12, times average order value\n   - 1.3 City spend passes the ₹140 crore screen?\n2. **Ability to win: can we take share against existing chains?**\n   - 2.1 Competitor outlets in the city\n   - 2.2 Competitor density per lakh target households (passes at most 20?)\n   - 2.3 Fair share at 10 percent of city spend gives our capacity in outlets\n3. **Economics: does one outlet pay back?**\n   - 3.1 Capex per outlet (₹58 lakh)\n   - 3.2 Monthly store profit: revenue times gross margin, minus fixed store costs\n   - 3.3 Payback in months (capex divided by monthly profit); the brief gives no hurdle rate, so ask the CEO for one\n4. **Risks and entry mode**\n   - 4.1 Competitor response and price pressure in the shortlisted cities\n   - 4.2 Ramp-up, delivery commissions and cannibalisation (not in steady-state model)\n   - 4.3 Company-owned (control, higher capex) versus franchise (lower capex, less control)\n\n**Logic:** Screen cities on market and density first (branches 1 and 2). Only then check that an outlet pays back (branch 3). Branch 4 decides how to enter and how to manage the risks.",
+    "math": [
+      {
+        "step": "Target-income households in Indore = households × target-income share = 8.0 lakh × 28%",
+        "expr": "8.0*28/100",
+        "value": 2.24,
+        "unit": "lakh households"
+      },
+      {
+        "step": "Indore annual target-income QSR spend = 2.24 lakh households × 2 orders per month × 12 months × ₹310 AOV, converted to crore (1 crore = 10 million)",
+        "expr": "2.24*1e5*2*12*310/1e7",
+        "value": 166.66,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Coimbatore annual target-income QSR spend = 6.0 lakh × 31% × 1e5 × 2 × 12 × ₹340, in crore",
+        "expr": "6.0*31/100*1e5*2*12*340/1e7",
+        "value": 151.78,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Competitor density in Indore = 42 outlets ÷ 2.24 lakh target households",
+        "expr": "42/(8.0*28/100)",
+        "value": 18.75,
+        "unit": "outlets per lakh target households"
+      },
+      {
+        "step": "Competitor density in Coimbatore = 19 outlets ÷ 1.86 lakh target households",
+        "expr": "19/(6.0*31/100)",
+        "value": 10.22,
+        "unit": "outlets per lakh target households"
+      },
+      { "step": "Lucknow annual target-income QSR spend, in crore (8.6 lakh × 24% × 2 × 12 × ₹290)", "expr": "8.6*24/100*1e5*2*12*290/1e7", "value": 143.65, "unit": "₹ cr" },
+      { "step": "Lucknow competitor density = 58 outlets ÷ 2.06 lakh target households (fails the limit of 20)", "expr": "58/(8.6*24/100)", "value": 28.1, "unit": "outlets per lakh target households" },
+      { "step": "Nagpur annual target-income QSR spend, in crore (7.2 lakh × 22% × 2 × 12 × ₹300)", "expr": "7.2*22/100*1e5*2*12*300/1e7", "value": 114.05, "unit": "₹ cr" },
+      { "step": "Nagpur competitor density = 61 outlets ÷ 1.58 lakh target households (fails the limit of 20)", "expr": "61/(7.2*22/100)", "value": 38.51, "unit": "outlets per lakh target households" },
+      { "step": "Bhubaneswar annual target-income QSR spend, in crore (4.4 lakh × 33% × 2 × 12 × ₹320)", "expr": "4.4*33/100*1e5*2*12*320/1e7", "value": 111.51, "unit": "₹ cr" },
+      { "step": "Bhubaneswar competitor density = 14 outlets ÷ 1.45 lakh target households", "expr": "14/(4.4*33/100)", "value": 9.64, "unit": "outlets per lakh target households" },
+      {
+        "step": "Annual revenue per mature outlet = ₹22 lakh per month × 12, in crore",
+        "expr": "22*12/100",
+        "value": 2.64,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Monthly store profit = revenue × (1 − 32% food cost) − fixed store costs = 22 × 0.68 − 9.5",
+        "expr": "22*0.68-9.5",
+        "value": 5.46,
+        "unit": "₹ lakh per month"
+      },
+      {
+        "step": "Payback (steady state) = capex per outlet ÷ monthly store profit = 58 ÷ 5.46",
+        "expr": "58/(22*0.68-9.5)",
+        "value": 10.62,
+        "unit": "months"
+      },
+      {
+        "step": "Indore outlet capacity = floor(city spend × 10% fair share ÷ annual revenue per outlet) = floor(166.656 × 0.10 ÷ 2.64)",
+        "expr": "math.floor(166.656*0.10/2.64)",
+        "value": 6,
+        "unit": "outlets"
+      },
+      {
+        "step": "Coimbatore outlet capacity = floor(151.776 × 0.10 ÷ 2.64)",
+        "expr": "math.floor(151.776*0.10/2.64)",
+        "value": 5,
+        "unit": "outlets"
+      },
+      {
+        "step": "Total outlets in the plan = 6 + 5",
+        "expr": "6+5",
+        "value": 11,
+        "unit": "outlets"
+      },
+      {
+        "step": "Three-year capex = 11 outlets × ₹58 lakh per outlet, in crore",
+        "expr": "(6+5)*58/100",
+        "value": 6.38,
+        "unit": "₹ cr"
+      }
+    ],
+    "recommendation": "**Recommendation: Yes, enter Tier-2 now, in two cities only: Coimbatore first, then Indore. Skip Lucknow, Nagpur and Bhubaneswar.**\n\n- **Why these two:** They are the only cities that pass both screens. Coimbatore has a market of about ₹151.8 crore a year and density of about 10.2 outlets per lakh target households. Indore has a market of about ₹166.7 crore and density of about 18.75, which is close to our limit.\n- **Why the others fail:** Lucknow clears the market screen (about ₹143.7 crore, just above ₹140 crore) but fails density (about 28.1). Nagpur fails both screens (market about ₹114 crore, density about 38.5). Bhubaneswar has low density (about 9.6) but a market of only about ₹111.5 crore.\n- **Plan:** Build 11 company-owned outlets over three years (6 in Indore, 5 in Coimbatore). Total capex is about ₹6.38 crore (11 × ₹58 lakh). Suggested phasing: 5 outlets in Year 1 (Coimbatore), 4 in Year 2 and 2 in Year 3 (Indore).\n- **Economics:** Each mature outlet earns about ₹5.46 lakh a month after food cost and fixed store costs, so payback is about 10.6 months at steady state. Ramp-up will make this longer, so check it on the first two outlets.\n- **Main risk:** Indore's competitor density (about 18.75) is close to the limit of 20, so expect a competitive response there. Enter Indore last and test it after the Coimbatore outlets are open.\n- **Next step:** Verify delivery-aggregator commissions and local rent with the field team, because the model excludes them. Re-run the screens with current city data before committing capex."
+  },
+  "scorecard": [
+    {
+      "criterion": "Structure (issue tree, MECE, answer-first)",
+      "weight": 15,
+      "excellent": "Four clean branches (market, ability to win, economics, risks and entry mode) that do not overlap. States the answer early and sequences the screens logically.",
+      "poor": "Jumps straight to numbers, or lists random factors with no clear branches or order."
+    },
+    {
+      "criterion": "Market sizing and screening",
+      "weight": 25,
+      "excellent": "Builds market size from households, target-income share, order frequency and AOV, with units converted correctly. Uses the population distractor correctly. Applies both screens to all five cities and gets Indore and Coimbatore as the shortlist.",
+      "poor": "Uses population as the base, mixes lakh and crore, or screens only on market size and ignores density."
+    },
+    {
+      "criterion": "Unit economics and capacity",
+      "weight": 20,
+      "excellent": "Computes monthly store profit (revenue times gross margin minus fixed costs), payback in months, outlet capacity at 10 percent share (rounded down), and total three-year capex of about ₹6.38 crore. Notes steady-state limits.",
+      "poor": "Uses revenue instead of profit for payback, forgets the fixed costs, or rounds capacity up to a fraction of an outlet."
+    },
+    {
+      "criterion": "Ability to win and risks",
+      "weight": 20,
+      "excellent": "Explains density in relation to the target group. Names at least three specific risks tied to case numbers, and compares company-owned and franchise entry with a reasoned view.",
+      "poor": "Lists generic risks (economy, competition) with no link to the data, and does not discuss entry mode."
+    },
+    {
+      "criterion": "Recommendation and communication",
+      "weight": 20,
+      "excellent": "Clear answer-first recommendation with the city list, outlet count, capex, payback and one risk and next step, delivered in under 30 seconds.",
+      "poor": "Ends without a clear decision, gives no numbers, or hides the answer at the end of a long explanation."
+    }
+  ]
+}

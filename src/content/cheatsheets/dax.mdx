@@ -1,0 +1,163 @@
+---
+id: dax
+title: DAX Cheat Sheet (Power BI)
+order: 6
+module: m12
+---
+
+Sample model used below (fictional): `Sales[Amount]`, `Sales[Qty]`, `Sales[Region]`, `Sales[OrderID]`, `Sales[CustomerID]`, `Product[Name]`, `Product[Cost]`, `Calendar[Date]` (a continuous date table marked as the date table).
+
+## Measure vs calculated column
+
+| | Measure | Calculated column |
+|---|---|---|
+| Evaluated | At query time, for each visual cell (filter context) | Row by row, at refresh (row context) |
+| Stored | No | Yes, in the model |
+| Use for | Totals, ratios, KPIs, anything that changes with slicers | Row labels, buckets, keys for slicing |
+| Example | `Total Sales = SUM(Sales[Amount])` | `Margin = Sales[Amount] - Sales[Cost]` |
+
+Rule: if the result should aggregate correctly across rows, write a measure.
+
+## Base measures
+
+```dax
+Total Sales = SUM(Sales[Amount])
+
+Orders = DISTINCTCOUNT(Sales[OrderID])
+
+Revenue per Unit =
+DIVIDE(SUM(Sales[Amount]), SUM(Sales[Qty]))
+```
+
+`DISTINCTCOUNT` counts unique values in a column. Use it for IDs such as `OrderID` or `CustomerID`, not `SUM` of an ID.
+
+## CALCULATE and FILTER
+
+`CALCULATE(expression, filter1, filter2, ...)` evaluates the expression with the filters changed.
+
+```dax
+Online Sales = CALCULATE([Total Sales], Sales[Channel] = "Online")
+
+Sales Ex Returns =
+CALCULATE([Total Sales], FILTER(Sales, Sales[Type] <> "Return"))
+```
+
+- A simple boolean filter like `Sales[Channel] = "Online"` is faster than `FILTER`.
+- `FILTER(table, condition)` is a row-by-row table filter. Use it when the condition needs several columns or a measure.
+
+## ALL and ALLEXCEPT
+
+Remove filters to get a denominator.
+
+```dax
+% of Total Sales =
+DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(Sales)))
+
+% of Region Sales =
+DIVIDE([Total Sales], CALCULATE([Total Sales], ALLEXCEPT(Sales, Sales[Region])))
+```
+
+`ALL(table)` removes all filters on the table. `ALLEXCEPT(table, col)` removes all filters except the listed columns.
+
+## SUMX and RELATED
+
+`SUMX(table, expression)` is an iterator. It evaluates the expression for each row, then sums.
+
+```dax
+Gross Profit =
+SUMX(Sales, Sales[Amount] - Sales[Qty] * RELATED(Product[Cost]))
+```
+
+`RELATED(Product[Cost])` pulls a value from the one side of a relationship. It works only when called from the many side (such as `Sales`) and the relationship exists.
+
+## DIVIDE (safe division)
+
+`DIVIDE(numerator, denominator, alternate)` returns BLANK (or `alternate`) when the denominator is zero. Never use `/` for ratios in measures.
+
+```dax
+Gross Margin % = DIVIDE([Gross Profit], [Total Sales])
+```
+
+Format the measure as a percentage in the model. The DAX result is a decimal (0.25 for 25%).
+
+## Time intelligence
+
+These need a continuous, marked date table (`Calendar[Date]`).
+
+```dax
+Sales YTD = TOTALYTD([Total Sales], Calendar[Date])
+
+Sales PY = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Calendar[Date]))
+
+Sales Prev Quarter =
+CALCULATE([Total Sales], DATEADD(Calendar[Date], -1, QUARTER))
+
+YoY Growth % = DIVIDE([Total Sales] - [Sales PY], [Sales PY])
+```
+
+`TOTALYTD(expression, dates)` resets at year end. `SAMEPERIODLASTYEAR` and `DATEADD` return a table of shifted dates, which `CALCULATE` uses as a filter.
+
+## VAR and RETURN
+
+`VAR` names a value and evaluates it once. The `RETURN` expression uses it. Use it for readability and speed.
+
+```dax
+YoY Growth % =
+VAR CurrentSales = [Total Sales]
+VAR PriorSales   = [Sales PY]
+RETURN
+DIVIDE(CurrentSales - PriorSales, PriorSales)
+```
+
+## SWITCH
+
+`SWITCH(TRUE(), condition1, result1, condition2, result2, default)` is the clean form of nested IFs.
+
+```dax
+Sales Band =
+SWITCH(
+    TRUE(),
+    [Total Sales] >= 1000000, "High",
+    [Total Sales] >= 500000, "Mid",
+    "Low"
+)
+```
+
+## RANKX
+
+`RANKX(table, expression, value, order, ties)`. Use `ALL` on the table so the rank is across all products, not just the visible ones.
+
+```dax
+Product Rank =
+RANKX(ALL(Product[Name]), [Total Sales], , DESC, Dense)
+```
+
+`Dense` gives 1, 2, 2, 3 for ties. `Skip` gives 1, 2, 2, 4.
+
+## DISTINCTCOUNT
+
+```dax
+Active Customers = DISTINCTCOUNT(Sales[CustomerID])
+```
+
+Use it for unique counts. `COUNTROWS(Sales)` counts order lines, not customers.
+
+## Context transition
+
+- **Row context** exists inside a calculated column and inside iterators such as `SUMX`. It does not filter other tables by itself.
+- **Filter context** comes from visuals, slicers and `CALCULATE`.
+- Referencing a measure such as `[Total Sales]` inside a row context performs **context transition**: the current row is turned into a filter context, then the measure is evaluated with it.
+- `CALCULATE` also performs context transition on row context it receives.
+
+```dax
+-- Inside a calculated column on Product, this returns that product's sales only
+Product Sales (calc column) = [Total Sales]
+```
+
+<Callout type="mistake" title="Common mistake">
+A calculated column like `Total = SUM(Sales[Amount])` gives the same whole-table total on every row and ignores slicers. Use a measure for totals.
+</Callout>
+
+<Callout type="tip" title="Debug quickly">
+Put a measure in a table visual with the column you are unsure about. If the number changes row by row, the filter context is behaving as expected.
+</Callout>

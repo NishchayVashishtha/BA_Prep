@@ -51,6 +51,7 @@ export const Question = z.object({
   tolerance: z.number().nonnegative().optional(),
   unit: z.string().optional(),
   expected: z.any().optional(),
+  orderMatters: z.boolean().optional(),
   solverRef: z.string().optional(),
   hint: z.string().min(1),
   solutionSteps: z.array(z.string().min(1)).min(1),
@@ -100,15 +101,67 @@ const interview = defineCollection({
   }),
 });
 
+const Exhibit = z.object({
+  title: z.string(), columns: z.array(z.string()), rows: z.array(z.array(DataCell)), unit: z.string().optional(),
+});
 const cases = defineCollection({
   loader: glob({ base: './src/content/cases', pattern: pat('json'), generateId: idFromFile }),
   schema: z.object({
     id: z.string(),
-    title: z.string(),
+    title: z.string().min(1),
     type: z.enum(['profitability', 'market-entry', 'M&A', 'pricing', 'growth', 'investment', 'valuation', 'DD', 'benchmarking']),
-    prompt: z.string(),
-    estimatedMinutes: z.number().positive().optional(),
-  }).passthrough(),
+    priority: Priority.default('P1'),
+    difficulty: Difficulty,
+    estimatedMinutes: z.number().positive(),
+    days: z.array(z.number().int()).default([]),
+    prompt: z.string().min(1),
+    data: z.array(Exhibit).default([]),
+    interviewerScript: z.array(z.object({
+      say: z.string().min(1), expect: z.string().min(1), hint: z.string().optional(), reveal: z.string().optional(),
+    })).min(1),
+    modelSolution: z.object({
+      structure: z.string().min(1),
+      math: z.array(z.object({
+        step: z.string(), expr: z.string().optional(), value: z.number().optional(), unit: z.string().optional(),
+      })).default([]),
+      recommendation: z.string().min(1),
+    }),
+    scorecard: z.array(z.object({
+      criterion: z.string(), weight: z.number().positive(), excellent: z.string(), poor: z.string(),
+    })).min(1),
+  }),
+});
+
+const mockinterviews = defineCollection({
+  loader: glob({ base: './src/content/mockinterviews', pattern: pat('json'), generateId: idFromFile }),
+  schema: z.object({
+    id: z.string(),
+    title: z.string().min(1),
+    kind: z.enum(['technical', 'case-finance', 'hr-fit']),
+    minutes: z.number().positive(),
+    intro: z.string().default(''),
+    questions: z.array(z.object({
+      id: z.string(), q: z.string().min(1), minutes: z.number().positive(), whatTested: z.string().default(''),
+      modelAnswer: z.string().min(1),
+      followUps: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+    })).min(1),
+    rubric: z.array(z.object({ criterion: z.string(), weight: z.number().positive(), good: z.string(), weak: z.string() })).min(1),
+  }),
+});
+
+const cheatsheets = defineCollection({
+  loader: glob({ base: './src/content/cheatsheets', pattern: pat('mdx'), generateId: idFromFile }),
+  schema: z.object({
+    id: z.string(), title: z.string().min(1), order: z.number().default(99), module: z.string().optional(),
+  }),
+});
+
+const checklists = defineCollection({
+  loader: glob({ base: './src/content/checklists', pattern: pat('json'), generateId: idFromFile }),
+  schema: z.object({
+    id: z.string(), title: z.string().min(1), when: z.string().default(''),
+    items: z.array(z.object({ id: z.string(), group: z.string(), text: z.string().min(1) })).min(1),
+  }),
 });
 
 const mocks = defineCollection({
@@ -124,4 +177,4 @@ const mocks = defineCollection({
   }),
 });
 
-export const collections = { lessons, questions, flashcards, interview, cases, mocks };
+export const collections = { lessons, questions, flashcards, interview, cases, mocks, mockinterviews, cheatsheets, checklists };

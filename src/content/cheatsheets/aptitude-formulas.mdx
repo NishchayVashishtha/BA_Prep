@@ -1,0 +1,124 @@
+---
+id: aptitude-formulas
+title: Aptitude Formulas Sheet
+order: 7
+module: m12
+---
+
+Formulas for the quant section of the online assessment and aptitude rounds. Rates are written as decimals in the solvers and as percents here. Check every answer by plugging it back in.
+
+## 1. Percentages
+
+- Percent: $\text{pct} = \dfrac{\text{part}}{\text{whole}} \times 100$
+- Percent change: $\dfrac{\text{new} - \text{old}}{\text{old}} \times 100$
+- Reverse: if final = $x$ after a change of $r\%$, original $= \dfrac{x \cdot 100}{100 + r}$ (for a rise)
+- Successive change $a\%$ then $b\%$: net $= a + b + \dfrac{ab}{100}$ (use signs: a fall is negative)
+- Population: $P_n = P_0\left(1 + \dfrac{r}{100}\right)^n$ (growth), $\left(1 - \dfrac{r}{100}\right)^n$ (decay)
+
+<Result expr="successive_pct(10, 20)" value={32} unit="%" />
+
+## 2. Ratio and proportion
+
+- Ratio $a : b$ means $a = ka$, $b = kb$ for some $k$.
+- If $A : B = 2 : 3$ and total $= T$, then $A = \dfrac{2}{5}T$.
+- Compound ratio: multiply the ratios term by term.
+- Mean proportional of $a$ and $b$ is $\sqrt{ab}$.
+
+## 3. Profit and loss
+
+- $\text{Profit} = SP - CP$; $\text{Profit \%} = \dfrac{SP - CP}{CP} \times 100$
+- Markup: $SP = CP \left(1 + \dfrac{m}{100}\right)$ where $m$ is markup on cost
+- Discount on marked price: $SP = MP \left(1 - \dfrac{d}{100}\right)$
+- Successive discounts $d_1$, $d_2$: net $= d_1 + d_2 - \dfrac{d_1 d_2}{100}$
+
+<Result expr="profit_pct(80, 100)" value={25} unit="%" />
+
+## 4. Averages
+
+- $\text{Average} = \dfrac{\text{sum}}{\text{count}}$
+- Adding a value $x$ to $n$ values with mean $m$: new mean $= m + \dfrac{x - m}{n + 1}$
+- Weighted average $= \dfrac{\sum w_i x_i}{\sum w_i}$
+- Average speed for equal distances: $\dfrac{2ab}{a + b}$
+
+## 5. Simple and compound interest
+
+- SI: $I = \dfrac{PRT}{100}$, amount $A = P + I$
+- CI: $A = P\left(1 + \dfrac{R}{100}\right)^T$, $\text{CI} = A - P$
+- Half-yearly: rate $\dfrac{R}{2}$, time $2T$. Quarterly: $\dfrac{R}{4}$, $4T$.
+- CI minus SI for 2 years: $P\left(\dfrac{R}{100}\right)^2$
+- Time to double at $R\%$ (approx.): $\dfrac{72}{R}$ years (rule of 72)
+
+<Result expr="ci_amount(10000, 0.10, 2)" value={12100} unit="₹" />
+
+<Result expr="si(10000, 0.10, 2)" value={2000} unit="₹" />
+
+## 6. Time, speed and distance
+
+- $\text{Speed} = \dfrac{\text{Distance}}{\text{Time}}$
+- km/h to m/s: multiply by $\dfrac{5}{18}$. m/s to km/h: multiply by $\dfrac{18}{5}$.
+- Same direction: relative speed $= s_1 - s_2$. Opposite: $s_1 + s_2$.
+- Train crossing a pole or a man: time $= \dfrac{L}{s}$. Crossing a platform or another train: time $= \dfrac{L_1 + L_2}{s_{\text{rel}}}$.
+- Boat: downstream $= b + c$, upstream $= b - c$, so $b = \dfrac{d + u}{2}$ and $c = \dfrac{d - u}{2}$.
+
+<Result expr="tsd_time(120, 60)" value={2} unit="hours" />
+
+## 7. Time and work
+
+- Work $= \text{rate} \times \text{time}$. If A finishes in $a$ days, A does $\dfrac{1}{a}$ of the work per day.
+- Together: $\dfrac{1}{T} = \dfrac{1}{a} + \dfrac{1}{b}$, so $T = \dfrac{ab}{a + b}$.
+- Men-days: $M_1 D_1 H_1 = M_2 D_2 H_2$ (for equal work).
+- Pipes: fill and empty. Net time $= \dfrac{1}{\frac{1}{a} + \frac{1}{b} - \frac{1}{c}}$ when one pipe empties.
+
+<Result expr="combined_days(10, 15)" value={6} unit="days" />
+
+## 8. Mixtures and alligation
+
+- Alligation: $\dfrac{\text{cheaper qty}}{\text{dearer qty}} = \dfrac{\text{dear price} - \text{mean}}{\text{mean} - \text{cheap price}}$
+- Draw and replace: after $k$ draws of $x$ litres from $Q$ litres of pure liquid (refilling each time with the other liquid), pure liquid left $= Q\left(1 - \dfrac{x}{Q}\right)^k$.
+
+<Result expr="alligation(20, 50, 30)" value={2} unit="" />
+
+## 9. Permutation and combination
+
+- $n! = n \times (n-1) \times \dots \times 1$
+- $^nP_r = \dfrac{n!}{(n-r)!}$, $^nC_r = \dfrac{n!}{r!\,(n-r)!}$
+- Circular arrangement of $n$ people: $(n-1)!$
+- Handshakes among $n$ people: $^nC_2$
+- Arrangements with repeated letters: $\dfrac{n!}{p_1!\, p_2! \cdots}$
+
+<Result expr="ncr(5, 2)" value={10} unit="" />
+
+## 10. Probability
+
+- $P(E) = \dfrac{\text{favourable}}{\text{total}}$, with $0 \le P \le 1$
+- $P(\bar{A}) = 1 - P(A)$
+- $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
+- $P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$
+- Independent events: $P(A \cap B) = P(A)\,P(B)$
+
+## 11. Number system
+
+- Sum of first $n$ naturals: $\dfrac{n(n+1)}{2}$; squares: $\dfrac{n(n+1)(2n+1)}{6}$
+- Number of factors: if $N = p_1^{a} p_2^{b} \cdots$, factors $= (a+1)(b+1)\cdots$. Example: $N = 2^3 \times 3^2 \times 5$ has $(3+1)(2+1)(1+1) = 24$ factors.
+
+<Result expr="(3+1)*(2+1)*(1+1)" value={24} unit="" />
+
+- Trailing zeros of $n!$: $\sum \left\lfloor \dfrac{n}{5^k} \right\rfloor$
+- Remainders: $(a \times b) \bmod m = \big((a \bmod m)(b \bmod m)\big) \bmod m$
+- Unit digit cycles: $2^n$ gives 2, 4, 8, 6 (period 4). $3^n$ period 4. $4^n$ and $9^n$ period 2.
+- For two numbers: $\text{HCF} \times \text{LCM} = a \times b$
+
+## 12. Data interpretation tips
+
+- Read units and the base (lakh, crore, ₹ '000, %). Most DI errors come from unit mismatch.
+- Separate the question type: share, growth, average, ratio. Write the formula before calculating.
+- Estimate first. If the options are far apart, use rounded numbers and stop.
+- Watch for percent points versus percent. A rise from 10% to 15% is 5 percentage points and a 50% rise.
+
+<Callout type="tip" title="Speed rule">
+Keep a table of common fractions and percents (for example 1/8 = 12.5%, 1/6 = 16.67%) ready from the mental math sheet. It saves many minutes.
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+The online assessment format for the PS role was not confirmed in the job description. Confirm its format and rules with the campus placement team before test day.
+</Callout>

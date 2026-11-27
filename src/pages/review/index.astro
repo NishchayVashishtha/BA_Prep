@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Review from '../../islands/Review';
+import { loadOutline } from '../../lib/content';
+import { plan } from '../../lib/data';
+import { getCollection } from 'astro:content';
+import { url } from '../../lib/base';
+const { readyIds, flat } = await loadOutline();
+const mocks = await getCollection('mocks');
+const titles = Object.fromEntries(flat.map((l) => [l.id, l.title]));
+---
+<Base title="Daily review" wide keepInFocus>
+  <h1 class="h-page">Daily review</h1>
+  <p class="sub mb-4">Start the day with the morning plan; finish it with the end-of-day review.</p>
+  <Review client:load plan={plan} readyIds={readyIds} mockIds={mocks.map((m) => m.id)} titles={titles} base={url('')} />
+</Base>

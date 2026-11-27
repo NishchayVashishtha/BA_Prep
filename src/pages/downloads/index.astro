@@ -1,0 +1,39 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, lessonUrl } from '../../lib/base';
+
+const dir = path.join(process.cwd(), 'public', 'downloads');
+const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => !f.startsWith('.')).sort() : [];
+const lessons = await getCollection('lessons');
+const lessonIds = new Map(lessons.map((l) => [l.id, l.data.title]));
+const kinds: Record<string, string> = { starter: 'Starter workbook (blank, with data and instructions)', solved: 'Solved workbook (answers and formulas)', template: 'Template', data: 'Dataset', cheatsheet: 'Cheat sheet' };
+const rows = files.map((f) => {
+  const stem = f.replace(/\.[^.]+$/, ''); const ext = f.split('.').pop()!.toLowerCase();
+  const m = stem.match(/^(.*?)-(starter|solved|template|data|cheatsheet)$/);
+  const base = m ? m[1] : stem; const kind = m ? m[2] : '';
+  const lesson = lessonIds.has(base) ? base : null;
+  const size = fs.statSync(path.join(dir, f)).size;
+  const typeLabel = ({ xlsx: 'Excel workbook', csv: 'CSV data', pdf: 'PDF', pptx: 'PowerPoint', docx: 'Word document', zip: 'ZIP archive' } as Record<string, string>)[ext] ?? ext.toUpperCase();
+  const pretty = base.replace(/^m\d+-/, '').replace(/-/g, ' ');
+  return { f, desc: `${kind ? kinds[kind] : typeLabel}${lesson ? '' : ' — ' + pretty}`, typeLabel, lesson, title: lesson ? lessonIds.get(lesson) : null, size: size > 1048576 ? (size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(size / 1024)) + ' KB' };
+});
+---
+<Base title="Downloads">
+  <div data-pagefind-body>
+    <h1 class="h-page" data-pagefind-meta="title">Downloads</h1>
+    <p class="sub mb-4">Workbooks and files that go with the lessons. Everything is stored in the site, so it works offline.</p>
+    {rows.length === 0 && <p class="card">No downloads yet.</p>}
+    <ul class="space-y-2">
+      {rows.map((r) => (
+        <li class="card flex flex-wrap items-center gap-3">
+          <div class="min-w-0 flex-1"><p class="break-all font-semibold">{r.f}</p>
+            <p class="text-sm text-muted">{r.desc} · {r.typeLabel} · {r.size}</p>
+            {r.lesson && <p class="text-sm">Lesson: <a href={lessonUrl(r.lesson)}>{r.title}</a></p>}</div>
+          <a class="btn btn-primary no-underline" href={url('downloads/' + r.f)} download>⬇ Download</a>
+        </li>))}
+    </ul>
+  </div>
+</Base>

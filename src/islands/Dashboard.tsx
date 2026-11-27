@@ -4,7 +4,7 @@ import { useStore } from '../lib/useStore';
 import { useCards } from '../lib/useBank';
 import { isDue, ymd, addDays } from '../lib/sm2';
 import { streak, topicStats, revisionsDue, togglePlan, markRevision } from '../lib/storage';
-import { blockHref, layoutDay, pickDay } from '../lib/planlib';
+import { blockHref, pickDay, replanDay } from '../lib/planlib';
 import { EodTest, EodReview } from './EodTest';
 
 interface Lsn { id: string; title: string; module: string; priority: string; estMinutes: number; ready: boolean }
@@ -38,12 +38,11 @@ export default function Dashboard({ modules, plan, mockIds, oa, interview }: Pro
   const flat = modules.flatMap((m) => m.lessons);
   const readyIds = flat.filter((l) => l.ready).map((l) => l.id);
   const day: PlanDay | null = pickDay(plan, today);
-  const blocks = day ? layoutDay(day, hours, plan.baseHours) : [];
+  const rp = day ? replanDay(plan, day, hours, store.plan, today, store.ext.replanBaseline) : null;
+  const blocks = rp?.blocks ?? [];
+  const carried = rp?.carried ?? [];
   const href = (b: any) => blockHref(b, readyIds, mockIds);
-
-  // carry-over: unfinished P0 from earlier days
-  const carried = plan.days.filter((d) => d.date < (day?.date ?? today)).flatMap((d) => d.blocks.filter((b) => b.priority === 'P0' && !['fixed', 'test', 'event', 'break'].includes(b.kind) && !store.plan[b.id]).map((b) => ({ ...b, day: d.day })));
-  const nextBlock = blocks.find((b) => b.priority === 'P0' && !store.plan[b.id]) ?? carried[0];
+  const nextBlock = blocks.find((b) => b.priority === 'P0' && !store.plan[b.id] && !['fixed', 'test'].includes(b.kind)) ?? blocks.find((b) => !store.plan[b.id] && b.kind !== 'break');
 
   // readiness
   const readyMin = flat.filter((l) => l.ready).reduce((a, l) => a + l.estMinutes, 0) || 1;
@@ -94,10 +93,14 @@ export default function Dashboard({ modules, plan, mockIds, oa, interview }: Pro
             {day && <span className="text-sm text-muted">Day {day.day} · {day.weekday} {day.date}{day.date !== today ? ' (showing nearest plan day)' : ''} · {hours}h mode</span>}</div>
           {day && <p className="sub">{day.theme}</p>}
           {!day && <p className="sub mt-2">Plan data not loaded yet.</p>}
-          {carried.length > 0 && <div className="mt-2 rounded-lg border border-warn/50 bg-warnsoft p-2"><p className="text-xs font-bold uppercase text-warn">Carried over (unfinished P0)</p>
-            <ul>{carried.map((b) => <Row key={b.id} b={b} dayNo={b.day} />)}</ul></div>}
-          <ul className="mt-2 divide-y divide-line">{blocks.filter((b) => b.kind !== 'break').map((b) => <Row key={b.id} b={b} />)}</ul>
+          {rp && (rp.carried.length > 0 || rp.dropped.length > 0) && <div className="mt-2 rounded-lg border border-warn/50 bg-warnsoft p-2 text-sm">
+            {rp.carried.length > 0 && <p><strong>Carried over (P0, never dropped):</strong> {rp.carried.map((b) => `${b.title} (D${b.carriedFrom})`).join('; ')}</p>}
+            {rp.dropped.length > 0 && <p><strong>Dropped to fit {hours}h:</strong> {rp.dropped.map((b) => `${b.title} [${b.priority}]`).join('; ')}</p>}
+            {rp.overflow > 0 && <p className="text-bad">P0 work exceeds the day by {rp.overflow} min: start earlier or switch to a longer day.</p>}
+            <a href={`${base}roadmap/`} className="underline">Manage in Roadmap</a></div>}
+          <ul className="mt-2 divide-y divide-line">{blocks.filter((b) => b.kind !== 'break').map((b) => <Row key={b.id} b={b} dayNo={(b as any).carriedFrom} />)}</ul>
           {day && <><EodTest day={day} /><EodReview date={day.date} /></>}
+          <div className="mt-3 flex flex-wrap gap-2 text-sm"><a className="btn no-underline" href={`${base}review/#morning`}>☀ Morning plan (5 min)</a><a className="btn no-underline" href={`${base}review/#evening`}>🌙 End-of-day review</a><a className="btn no-underline" href={`${base}focus/`}>🎯 Focus tools</a></div>
         </section>
 
         <div className="space-y-5">

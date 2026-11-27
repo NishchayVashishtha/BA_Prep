@@ -1,0 +1,211 @@
+{
+  "id": "mi-case-finance",
+  "title": "Mock Interview: Case and Finance Drill (40 min)",
+  "kind": "case-finance",
+  "minutes": 40,
+  "intro": "## How this mock works\n\nThis is a 40-minute case and finance round. Questions 1 to 4 are the stages of **one** short case. Read each stage in order, answer out loud, and only then open the model answer. Questions 5 to 10 are a quick finance drill.\n\n**The case company names are fictional.** Kalyan Auto Components Pvt Ltd is the buyer. Vardhan Castings Ltd is the target. All figures are in ₹ crore (1 crore = 10 million rupees) unless a question says otherwise. The numbers are made up so that every answer can be checked with simple arithmetic.\n\n### Rules for the room\n\n- Give the answer first, then the reasons. Two or three points is enough for most stages.\n- Say your assumptions out loud when you use a number that was not given.\n- Show the arithmetic in words, for example \"168 times 8 is 1,344\". Interviewers listen for the method more than the decimal places.\n- Round sensibly. One decimal place for crore figures and one for multiples (for example 8.0x) is fine.\n- If you get stuck, state the formula you would use, then keep going. A clear method with one slip scores better than silence.\n\n### Time plan (40 minutes)\n\n| Block | Questions | Minutes |\n|---|---|---|\n| Case stages | 1 to 4 | 22 |\n| Finance drill | 5 to 10 | 18 |\n\n### Key formulas you will use\n\n- EBITDA margin = EBITDA / revenue\n- Free cash flow to the firm (FCFF) = EBIT × (1 − tax rate) + D&A − capex − change in net working capital\n- Enterprise value (EV) = market cap + debt − cash + minority interest\n- Cash conversion cycle (CCC) = DSO + DIO − DPO, where DSO = receivables / revenue × 365, DIO = inventory / COGS × 365, and DPO = payables / COGS × 365\n- Gordon growth value = next year's cash flow / (WACC − g)\n- ROE = net margin × asset turnover × equity multiplier (DuPont)\n\n**Verify on the day:** tax rates, WACC and market multiples change over time. The figures in this mock are fictional and fixed. In a real interview, say which numbers come from the case and which are your own assumptions.",
+  "questions": [
+    {
+      "id": "mi-case-finance-01",
+      "q": "**Case stage 1: Framework (4 min).**\n\nKalyan Auto Components (fictional; FY26 revenue ₹4,000 crore, EBITDA margin 12%) makes castings and machined parts for two-wheeler and tractor makers. Its board is considering buying Vardhan Castings Ltd (fictional; FY26 revenue ₹1,200 crore), a rival caster that serves the same OEMs.\n\nThe CEO asks: \"Should we buy Vardhan? How would you structure the problem?\" Give your structure in about 60 seconds.",
+      "minutes": 4,
+      "whatTested": "Can the candidate turn a vague yes or no question into a clear issue tree with a go or no-go test, and ask the right clarifying questions before doing maths?",
+      "modelAnswer": "**Answer first:** Buy only if Vardhan is worth more to Kalyan than the price we would pay, after financing and integration costs. The go or no-go test is price against value.\n\n**Issue tree (MECE, five branches):**\n1. **Strategic fit:** Does the deal add capacity, customers, a cost advantage or a new product?\n2. **Standalone value:** What are Vardhan's cash flows worth on their own? (Use a simple DCF or an EV/EBITDA check.)\n3. **Synergies:** What cost or revenue synergies can we get, how fast, and at what one-time cost?\n4. **Price and financing:** What price range is sensible? Does the deal add to our EPS and keep leverage safe?\n5. **Execution and risk:** Customer concentration, plant integration, key people, regulatory and labour issues.\n\n**Clarifying questions I would ask first:** What is the seller's price expectation? Is the deal all cash? Is the synergy case already costed? What is the deadline?\n\n**Where I would start:** Branch 2 and 3 (value against price). If the price is well above standalone value plus realistic synergies, the other branches do not matter much.",
+      "followUps": [
+        {
+          "q": "Which branch would you test first, and why?",
+          "a": "Standalone value against price (branch 2 and 3 together), because it gives a quick go or no-go. Strategic fit is a check that can be done in parallel, but a deal that is strategically attractive and overpriced still destroys value."
+        },
+        {
+          "q": "What data would you request first from the seller?",
+          "a": "Three years of audited financials, FY26 cash flow statement, revenue by customer and by product, plant capacity and utilisation, debt schedule including guarantees and leases, and the working capital trend by month."
+        }
+      ]
+    },
+    {
+      "id": "mi-case-finance-02",
+      "q": "**Case stage 2: Quick math (6 min).**\n\nVardhan Castings FY26 data (₹ crore): revenue 1,200; EBITDA margin 14%; D&A 48; tax rate 25%; capex 60; increase in net working capital 15; net debt 240. Assume WACC 11% and long-term growth 5%.\n\nAsk: (a) What is EBITDA? (b) What is the EV if Kalyan pays 8 times EBITDA, and the equity price? (c) What is FCFF? (d) What is the FCFF yield on that EV, and what does it imply about the return?",
+      "minutes": 6,
+      "whatTested": "Speed and accuracy on EBITDA, EV to equity bridge and FCFF; ability to read a yield against the cost of capital.",
+      "modelAnswer": "**Answer first:** At 8 times EBITDA the deal looks expensive. The FCFF yield is about 4.7%, and with 5% growth the implied return is about 9.7%, which is below the 11% WACC. The deal only works if synergies come through.\n\n**Step by step:**\n- (a) EBITDA = 1,200 × 14% = **168**.\n- (b) EV at 8x = 168 × 8 = **1,344**. Equity price = EV − net debt = 1,344 − 240 = **1,104**.\n- (c) EBIT = EBITDA − D&A = 168 − 48 = 120. NOPAT = 120 × (1 − 0.25) = 90. FCFF = 90 + 48 − 60 − 15 = **63**.\n- (d) FCFF yield on EV = 63 / 1,344 = 4.69%. Implied return ≈ yield + growth = 4.69% + 5% = 9.69%, which is below the 11% WACC.\n- Payback on FCFF = 1,344 / 63 = 21.3 years.\n\nThe key message: 8x is a full price for a business that generates ₹63 crore of free cash a year.",
+      "followUps": [
+        {
+          "q": "Why do we use net debt, not gross debt, when moving from EV to equity?",
+          "a": "Cash on the balance sheet belongs to the shareholders, so it reduces the amount of EV that goes to lenders. Equity = EV − debt + cash. Here the net debt is 240 (debt less cash), so the equity price is 1,344 − 240 = 1,104."
+        },
+        {
+          "q": "Why is the implied return roughly yield plus growth?",
+          "a": "In a growing perpetuity, value = cash flow / (r − g). Rearranged, r = cash flow yield + g. So the yield on EV (4.69%) plus growth (5%) gives the return the buyer earns if the business grows as assumed. Here it is 9.69%, which is below 11%."
+        }
+      ]
+    },
+    {
+      "id": "mi-case-finance-03",
+      "q": "**Case stage 3: Exhibit and risk (5 min).**\n\nExhibit 1 (Vardhan, FY26):\n\n| Item | Value |\n|---|---|\n| Revenue | ₹1,200 crore |\n| Largest customer share of revenue | 34% (₹408 crore) |\n| Top two customers share | 58% |\n| EBITDA margin, FY23 to FY26 | 16% down to 14% |\n| Contribution margin on the largest customer's business | 30% |\n\nThe partner says: \"If their biggest customer halves its orders, how bad is it for EBITDA? What would you tell me?\"",
+      "minutes": 5,
+      "whatTested": "Can the candidate use a contribution margin to size a risk, convert it into EBITDA impact, and turn the result into a deal recommendation (diligence and deal protection)?",
+      "modelAnswer": "**Answer first:** If the largest customer halves its orders, EBITDA falls by about 36%, from ₹168 crore to about ₹107 crore. At the 8x price we would then be paying about 12.6 times the EBITDA that is actually left. That risk must be checked in diligence and protected in the deal terms.\n\n**Step by step:**\n- Revenue lost = 408 × 50% = 204.\n- EBITDA lost = 204 × 30% contribution margin = 61.2 (contribution margin is used because fixed costs stay the same in the short run).\n- EBITDA after the loss = 168 − 61.2 = 106.8.\n- EBITDA fall = 61.2 / 168 = 36.4%.\n- Price at 8x on the lower EBITDA: 1,344 / 106.8 = 12.6x.\n\n**What I would tell the partner:**\n1. Customer concentration is the biggest risk: 58% of revenue sits with two customers.\n2. The margin fell from 16% to 14%, so pricing power may be weaker than the headline suggests.\n3. Diligence: read the contracts for the largest two customers (term, exclusivity, change of control clauses, price-reset terms) and check their order history.\n4. Deal protection: a lower price, an earn-out tied to the largest customer's volumes, or an escrow or indemnity for any contract loss.",
+      "followUps": [
+        {
+          "q": "Why use contribution margin and not EBITDA margin for the lost sales?",
+          "a": "When sales fall, the variable costs fall with them, but the fixed costs (plant, staff, rent) do not. Contribution margin shows how much profit each lost rupee of sales takes away. EBITDA margin (14%) would understate the loss, because it averages in fixed costs that do not go away."
+        },
+        {
+          "q": "What is a fair structure to protect Kalyan here?",
+          "a": "Pay a base price on the standalone EBITDA we can verify, and pay the rest as an earn-out linked to volumes or revenue from the largest customer over one to two years. Add warranties and an indemnity for undisclosed contract terms. This shares the concentration risk with the seller."
+        }
+      ]
+    },
+    {
+      "id": "mi-case-finance-04",
+      "q": "**Case stage 4: Synthesis and recommendation (7 min).**\n\nNew facts (₹ crore): Kalyan expects cost synergies of 18 per year before tax (joint procurement and closing one plant), starting in year 2 and staying flat. Tax rate 25%, WACC 11%. One-time integration cost 40. From stage 2 and the DCF, the standalone Gordon value of Vardhan is about 1,102.5 (FCFF of 63 growing at 5% at WACC 11%).\n\nWhat is the most Kalyan should pay for Vardhan (EV)? Should it accept the seller's 8x ask? Give a recommendation in 30 seconds, then the reasoning.",
+      "minutes": 7,
+      "whatTested": "Can the candidate combine standalone value and the value of synergies into a walk-away price, compare it with the seller's ask, and make a clear recommendation?",
+      "modelAnswer": "**Answer first:** Do not accept 8x. The most Kalyan should pay is about ₹1,173 crore of EV, which is about 7.0 times EBITDA. Open the talks at about 6.5x (₹1,092 crore) and keep ₹1,173 crore as the walk-away price.\n\n**Step by step:**\n- Synergy value: after-tax synergy = 18 × (1 − 0.25) = 13.5 a year, flat from year 2. Value at the end of year 1 = 13.5 / 0.11 = 122.7. Discount one more year to today: 122.7 / 1.11 = 110.6.\n- Integration cost of 40 is treated as paid up front (today), so net synergy value = 110.6 − 40 = 70.6.\n- Walk-away EV = standalone value + net synergy value = 1,102.5 + 70.6 = 1,173.1.\n- Walk-away multiple = 1,173.1 / 168 = 6.98x, about 7.0x.\n- Seller's 8x ask = 1,344. The gap = 1,344 − 1,173 = 171. Paying the ask gives away about ₹171 crore of value to the seller.\n- Opening bid at 6.5x = 6.5 × 168 = 1,092, leaving about ₹81 crore of headroom.\n\n**Recommendation:** Bid about ₹1,092 crore EV (6.5x). Walk away above ₹1,173 crore. Before the final bid, verify the synergy case and its timing, because the net synergies add about ₹71 crore to the walk-away price.",
+      "followUps": [
+        {
+          "q": "If synergies are only 12 a year, what is the walk-away EV?",
+          "a": "After-tax synergy = 12 × 0.75 = 9. Value at the end of year 1 = 9 / 0.11 = 81.8; today = 81.8 / 1.11 = 73.7. Net of the 40 integration cost = 33.7. Walk-away EV = 1,102.5 + 33.7 = 1,136.2, which is 1,136.2 / 168 = 6.76x EBITDA. A ₹6 crore fall in pre-tax synergies cuts the walk-away price by about ₹37 crore."
+        },
+        {
+          "q": "Why do we use a no-growth perpetuity for synergies here?",
+          "a": "It is the conservative choice. Synergies are cost savings, which can fade as the business changes, so we do not give them credit for growth. If the team argues for growth in synergies, the walk-away price rises, but that should be justified separately."
+        }
+      ]
+    },
+    {
+      "id": "mi-case-finance-05",
+      "q": "**Finance drill 1: Cash conversion cycle (3 min).**\n\nShivalik Tools (fictional) FY26: revenue 900; COGS 630; receivables 150; inventory 105; payables 84 (all ₹ crore). Use 365 days. Calculate DSO, DIO, DPO and the cash conversion cycle. How much cash is tied up for each 10 days of CCC?",
+      "minutes": 3,
+      "whatTested": "Accurate CCC calculation with the right base for each ratio (revenue for DSO, COGS for DIO and DPO), and the ability to turn days into rupees.",
+      "modelAnswer": "**Answer first:** The CCC is about 73 days. Each 10 days of CCC ties up about ₹17.3 crore of cash.\n\n**Step by step:**\n- DSO = receivables / revenue × 365 = 150 / 900 × 365 = 60.8 days.\n- DIO = inventory / COGS × 365 = 105 / 630 × 365 = 60.8 days.\n- DPO = payables / COGS × 365 = 84 / 630 × 365 = 48.7 days.\n- CCC = DSO + DIO − DPO = 60.8 + 60.8 − 48.7 = 73.0 days.\n- Cash per 10 days = COGS / 365 × 10 = 630 / 365 × 10 = 17.3 crore.\n\nNote that DSO and DPO use different bases: receivables are based on sales, and payables are based on purchases, which we proxy with COGS.",
+      "followUps": [
+        {
+          "q": "If payables fell to 30 days, what would the CCC be?",
+          "a": "DPO falls from 48.7 to 30 days, so CCC rises by 18.7 days. New CCC = 60.8 + 60.8 − 30 = 91.7 days, a rise of about 18.7 days."
+        },
+        {
+          "q": "Is a higher DPO always good?",
+          "a": "Not always. Stretching suppliers can damage relationships, raise prices or push suppliers into distress, which can break supply. A higher DPO helps only if suppliers accept it without penalties."
+        }
+      ]
+    },
+    {
+      "id": "mi-case-finance-06",
+      "q": "**Finance drill 2: EV bridge (2 min).**\n\nA listed caster has market cap ₹1,500 crore, debt ₹400 crore, cash ₹120 crore, minority interest ₹30 crore, and FY26 EBITDA ₹226 crore. Calculate EV and EV/EBITDA.",
+      "minutes": 2,
+      "whatTested": "Correct EV bridge (add debt and minorities, subtract cash) and a quick multiple check.",
+      "modelAnswer": "**Answer first:** EV is ₹1,810 crore, and EV/EBITDA is about 8.0 times.\n\n**Step by step:**\n- EV = market cap + debt − cash + minority interest = 1,500 + 400 − 120 + 30 = 1,810.\n- EV/EBITDA = 1,810 / 226 = 8.0x.\n\nMinorities are added because EBITDA includes 100% of the subsidiaries that the minority holders partly own. Their share of value must be counted in EV.",
+      "followUps": [
+        {
+          "q": "Why do we add minority interest?",
+          "a": "The consolidated EBITDA includes the full earnings of partly owned subsidiaries. To match EV with that EBITDA, we must add the claim of the minority shareholders, which is the value of their share, so that the EV covers all claims on the consolidated business."
+        },
+        {
+          "q": "Should lease liabilities be in debt?",
+          "a": "It depends on consistency. Under Ind AS 116, lease liabilities sit on the balance sheet. If EBITDA is after lease cost (rent is inside operating costs), leave leases out of debt. If EBITDA is before lease cost, include lease liabilities in debt. Pick one rule and apply it to both the target and the peers."
+        }
+      ]
+    },
+    {
+      "id": "mi-case-finance-07",
+      "q": "**Finance drill 3: Accretion and dilution (4 min).**\n\nKalyan (acquirer) FY26: net income ₹320 crore, 80 crore shares, EPS ₹4.00, share price ₹60. It buys Vardhan's equity for ₹1,104 crore. Vardhan keeps its ₹240 crore of debt at 9% pre-tax, and has EBIT of ₹120 crore. Tax 25%. Synergies of ₹18 crore pre-tax are at run rate.\n\nCompare two funding options: (a) all debt at 9% pre-tax; (b) new shares issued at ₹60. Is the deal accretive or dilutive to EPS in each case? Explain the intuition.",
+      "minutes": 4,
+      "whatTested": "Pro forma EPS mechanics, and the intuition that compares the target's earnings yield with the after-tax cost of the funding.",
+      "modelAnswer": "**Answer first:** With debt funding, the deal is about 4% EPS-accretive only because of synergies. Without synergies it is slightly dilutive. With share funding, it is about 3.5% accretive. The reason: the after-tax cost of debt (6.75%) is slightly above Kalyan's earnings yield (6.67%), so debt is a slightly worse currency than shares here.\n\n**Option (a), all debt:**\n- Vardhan's standalone NI = (120 − 240 × 9%) × 0.75 = (120 − 21.6) × 0.75 = 73.8.\n- Interest on new debt after tax = 1,104 × 9% × 0.75 = 74.5.\n- Synergy after tax = 18 × 0.75 = 13.5.\n- Pro forma NI with synergies = 320 + 73.8 − 74.5 + 13.5 = 332.8. EPS = 332.8 / 80 = ₹4.16. Accretion = 4.16 / 4.00 − 1 = +3.99%.\n- Without synergies: NI = 319.3, EPS = ₹3.99, accretion about −0.22% (exact −0.225%).\n\n**Option (b), all shares:**\n- New shares = 1,104 / 60 = 18.4 crore. Total shares = 98.4 crore.\n- Pro forma NI with synergies = 320 + 73.8 + 13.5 = 407.3. EPS = 407.3 / 98.4 = ₹4.14. Accretion = 4.14 / 4.00 − 1 = +3.48%.\n- Without synergies: NI = 393.8, EPS = 393.8 / 98.4 = ₹4.00, accretion about +0.05% (neutral).\n\n**Intuition:** Kalyan's earnings yield = EPS / price = 4 / 60 = 6.67%. The yield on Vardhan at our price is about the same (about 6.7%). Paying with shares at a P/E of 15 is roughly neutral, while paying with 9% debt (6.75% after tax) costs slightly more than the earnings we buy.\n\n**Caution:** EPS accretion is not value creation. A deal can be EPS accretive and still destroy value if the price is above the value.",
+      "followUps": [
+        {
+          "q": "Why is equity funding neutral before synergies here?",
+          "a": "Kalyan's P/E is 15, so its earnings yield is 1 / 15 = 6.67%. Vardhan's earnings bought at ₹1,104 crore give a yield of about 73.8 / 1,104 = 6.7%. Issuing shares at a P/E of 15 to buy earnings at a similar yield leaves EPS roughly unchanged."
+        },
+        {
+          "q": "Which option would you recommend, and what else would you check?",
+          "a": "On EPS alone, equity is slightly better before synergies and debt is slightly better after the synergy case is delivered. I would check leverage (net debt to EBITDA after the deal), the value per share (is the price below intrinsic value?) and the risk that synergies do not come through. A mix may be the best answer."
+        }
+      ]
+    },
+    {
+      "id": "mi-case-finance-08",
+      "q": "**Finance drill 4: Sanity-checking a DCF (3 min).**\n\nA junior analyst's DCF for Vardhan uses FCFF of 63 (FY26), WACC 11% and a terminal growth rate of 7%. The partner asks: \"Is this value believable? What would you check?\" Use the simple Gordon value: value = 63 × (1 + g) / (WACC − g).",
+      "minutes": 3,
+      "whatTested": "Understanding of how sensitive terminal value is to g and WACC, and the sanity checks a good analyst runs on a DCF.",
+      "modelAnswer": "**Answer first:** At 7% growth the value jumps to about ₹1,685 crore, which is about 10 times EBITDA. That is above the 8x ask and well above the standalone value at 5% growth. Growth of 7% forever is too high. I would bring it back to a rate at or below long-run nominal growth of the economy, and show the sensitivity table.\n\n**Step by step:**\n- At g = 5%: 63 × 1.05 / (0.11 − 0.05) = 66.2 / 0.06 = 1,102.5.\n- At g = 7%: 63 × 1.07 / (0.11 − 0.07) = 67.4 / 0.04 = 1,685.3.\n- Change in value = 1,685.3 / 1,102.5 − 1 = +52.9%, from only a 2-point change in g.\n- Implied multiple = 1,685.3 / 168 = 10.0x FY26 EBITDA.\n\n**Checks I would run:** (1) Terminal growth should not exceed long-run nominal GDP growth. (2) The implied exit multiple from the terminal value should be close to peer multiples. (3) Show the value at a range of WACC and g values. (4) Check that the terminal year's capex and working capital are consistent with that growth rate.",
+      "followUps": [
+        {
+          "q": "Why does a 2-point rise in g raise value by about 53%?",
+          "a": "Value depends on 1 / (WACC − g). The denominator falls from 0.06 to 0.04, so it shrinks by a third and the value rises by 1.5 times. Growth in the cash flow adds a small further boost of 1.07 / 1.05 = 1.019 times. Total: 1.5 × 1.019 = 1.529, which is +52.9%."
+        },
+        {
+          "q": "What would you change first if the DCF looks too high?",
+          "a": "I would change the terminal growth rate first, because the terminal value often makes up most of the value. Then I would check the WACC and whether the cash flows in the forecast assume margin expansion that the historical data does not show."
+        }
+      ]
+    },
+    {
+      "id": "mi-case-finance-09",
+      "q": "**Finance drill 5: Reading a ratio table (3 min).**\n\nThree companies (₹ crore):\n\n| Company | Net income | Revenue | Total assets | Equity | EBIT | Interest |\n|---|---|---|---|---|---|---|\n| A | 60 | 800 | 1,000 | 500 | 100 | 20 |\n| B | 45 | 600 | 700 | 300 | 70 | 25 |\n| C | 90 | 1,500 | 1,400 | 900 | 200 | 15 |\n\nRank them by ROE. Which one would you shortlist for an acquisition-finance deal, and why?",
+      "minutes": 3,
+      "whatTested": "DuPont analysis to split ROE into margin, turnover and leverage, and reading interest cover as a risk check.",
+      "modelAnswer": "**Answer first:** By ROE the ranking is B (15.0%), then A (12.0%), then C (10.0%). But B's extra return comes from leverage, and its interest cover is only 2.8 times. I would shortlist C for safety and treat B as the highest-risk candidate that needs a closer look.\n\n**DuPont (margin × turnover × leverage):**\n- A: margin 60 / 800 = 7.5%; turnover 800 / 1,000 = 0.80; equity multiplier 1,000 / 500 = 2.00. ROE = 7.5% × 0.80 × 2.00 = 12.0%.\n- B: margin 45 / 600 = 7.5%; turnover 600 / 700 = 0.86; equity multiplier 700 / 300 = 2.33. ROE = 7.5% × 0.857 × 2.33 = 15.0%.\n- C: margin 90 / 1,500 = 6.0%; turnover 1,500 / 1,400 = 1.07; equity multiplier 1,400 / 900 = 1.56. ROE = 6.0% × 1.071 × 1.556 = 10.0%.\n\n**Interest cover (EBIT / interest):** A = 100 / 20 = 5.0x; B = 70 / 25 = 2.8x; C = 200 / 15 = 13.3x.\n\nB has the same margin as A but more leverage and a thin interest cover. That is a risk in a downturn. C is the safest, with the highest cover and the best turnover.",
+      "followUps": [
+        {
+          "q": "Why does B's higher ROE not mean it is the better company?",
+          "a": "ROE measures return to shareholders, but leverage raises ROE and risk together. B's equity multiplier is 2.33 against 2.00 for A with the same margin. B has more debt, so its interest cover of 2.8x is thin: a fall of about 64% in EBIT (from 70 to 25) would take cover to 1x, which is a stress point."
+        },
+        {
+          "q": "Which ratio would you check next before the final decision?",
+          "a": "Net debt to EBITDA (for B, the leverage after the deal), the debt maturity profile and the trend of EBIT over three years. Interest cover on the current year alone can hide a falling trend."
+        }
+      ]
+    },
+    {
+      "id": "mi-case-finance-10",
+      "q": "**Finance drill 6: Due diligence red flags (3 min).**\n\nIn the data room for Vardhan you see: receivables up from ₹120 crore to ₹190 crore while revenue went from ₹1,000 crore to ₹1,200 crore (both years in ₹ crore). Margins fell from 16% to 14%. Two customers make up 58% of revenue. Name the top three red flags, the number behind the first one, and what you would ask for.",
+      "minutes": 3,
+      "whatTested": "Diligence judgement: spotting working capital and earnings-quality warning signs with numbers, and proposing specific document requests.",
+      "modelAnswer": "**Answer first:** The biggest red flag is that receivables are growing much faster than sales. Customers are paying more slowly, or the revenue may be less solid than it looks. I would dig into this before the price is agreed.\n\n**The number:**\n- DSO last year = 120 / 1,000 × 365 = 43.8 days.\n- DSO this year = 190 / 1,200 × 365 = 57.8 days.\n- Rise = 14.0 days.\n- Excess receivables = 190 − 120 / 1,000 × 1,200 = 190 − 144 = ₹46 crore of extra receivables, tied up at the same DSO as last year.\n\n**Top three red flags:**\n1. **Receivables stretch (DSO up about 14 days):** Possible weaker collections, channel stuffing near year-end, or disputed invoices. Ask for the ageing schedule, collections after year-end, credit notes issued after the balance sheet date and customer confirmations.\n2. **Customer concentration (58% in two customers):** Ask for the top ten contracts, term, exclusivity, change-of-control and price-reset clauses, and monthly order history.\n3. **Margin decline (16% to 14%):** Ask whether raw material costs (for example pig iron, scrap and energy) are passed on through contracts, and whether one-time items are in EBITDA. Check the quality of earnings.\n\nI would also ask for off-balance-sheet guarantees, contingent liabilities and tax disputes, because they change the EV to equity bridge.",
+      "followUps": [
+        {
+          "q": "Could the rise in receivables be harmless?",
+          "a": "Yes, in part. A large new customer on longer credit terms, or a month-end timing issue, can raise DSO without a real problem. That is why I would check the ageing and the customer mix before drawing a conclusion."
+        },
+        {
+          "q": "How would the receivables issue change the valuation?",
+          "a": "If the ₹46 crore of excess receivables is not collected, it is a one-off hit to cash and may point to lower quality revenue. I would either treat part of it as debt-like in the EV bridge or negotiate a working capital adjustment in the price, so that the seller bears the risk."
+        }
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "Structure and issue framing",
+      "weight": 20,
+      "good": "States a clear answer first, builds a MECE issue tree, asks two or three sharp clarifying questions and says which branch to test first.",
+      "weak": "Jumps into numbers without a structure, or lists ideas that overlap and do not cover the decision."
+    },
+    {
+      "criterion": "Quantitative accuracy and method",
+      "weight": 25,
+      "good": "Gets EBITDA, EV, FCFF, CCC, EPS and DCF values right, uses the correct base for each ratio, shows the steps out loud and rounds sensibly.",
+      "weak": "Uses the wrong base (for example revenue for DPO), forgets to subtract net debt or cash, or gives a number without the method."
+    },
+    {
+      "criterion": "Insight and recommendation",
+      "weight": 20,
+      "good": "Turns the numbers into a clear view (for example the walk-away price and the reason for it), names the key risk and proposes a deal protection or a diligence step.",
+      "weak": "Reads out the numbers without a conclusion, or gives a recommendation that does not follow from the analysis."
+    },
+    {
+      "criterion": "Finance concepts",
+      "weight": 20,
+      "good": "Explains why EV needs minorities and cash, why DuPont matters for ROE, why a DCF is sensitive to g and WACC, and how EPS accretion differs from value creation.",
+      "weak": "Knows the formulas but cannot say what they mean, or mixes up EPS accretion with value creation."
+    },
+    {
+      "criterion": "Communication and time management",
+      "weight": 15,
+      "good": "Speaks in short, clear sentences, answers first, stays within the stage time, and checks in with the interviewer when unsure.",
+      "weak": "Rambles, runs out of time on one stage, or answers a question that was not asked."
+    }
+  ]
+}

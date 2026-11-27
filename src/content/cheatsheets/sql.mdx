@@ -1,0 +1,150 @@
+---
+id: sql
+title: SQL Cheat Sheet (SQLite)
+order: 5
+module: m12
+---
+
+The engine is SQLite, the one behind the PS practice dataset (`public/data/ps.db`). The templates use generic `orders` and `customers` tables to show each pattern; the dataset has `customers` but no `orders` table. Logic is standard SQL; dialect notes are marked.
+
+## Execution order (the interview favourite)
+
+Written order: `SELECT`, `FROM`, `JOIN`, `WHERE`, `GROUP BY`, `HAVING`, `ORDER BY`, `LIMIT`.
+
+Run order: **FROM and JOIN → WHERE → GROUP BY → HAVING → window functions → SELECT → DISTINCT → ORDER BY → LIMIT**.
+
+- `WHERE` cannot use a `SELECT` alias (alias is created later). `ORDER BY` can.
+- `HAVING` filters groups; `WHERE` filters rows before grouping.
+- Window functions run after `WHERE`, `GROUP BY` and `HAVING`. To filter on a window result, wrap it in a CTE or subquery, then filter outside.
+
+## Query template
+
+```sql
+SELECT c.region, COUNT(*) AS orders, SUM(o.amount) AS revenue
+FROM orders AS o
+JOIN customers AS c ON c.customer_id = o.customer_id
+WHERE o.order_date >= '2026-01-01'
+GROUP BY c.region
+HAVING SUM(o.amount) > 100000
+ORDER BY revenue DESC
+LIMIT 5;
+```
+
+## Joins
+
+| Join | Keeps |
+|---|---|
+| `INNER JOIN` | Only rows that match on both sides |
+| `LEFT JOIN` | All left rows; NULLs where right side has no match |
+| `RIGHT` / `FULL JOIN` | Supported in SQLite 3.39 and later |
+| `CROSS JOIN` | Every pair of rows (use with care) |
+| Anti-join | `LEFT JOIN ... WHERE right.key IS NULL` (rows with no match) |
+
+Gotcha: a `LEFT JOIN` with a filter on the right table in `WHERE` silently becomes an `INNER JOIN`. Put that filter in the `ON` clause.
+
+## GROUP BY and HAVING
+
+- Every non-aggregated column in `SELECT` must appear in `GROUP BY`. SQLite is lenient here; other engines are not, so do not rely on it.
+- Aggregates: `COUNT(*)` counts rows, `COUNT(col)` skips NULLs, `COUNT(DISTINCT col)` counts unique values.
+
+## CTE (WITH)
+
+```sql
+WITH monthly AS (
+  SELECT strftime('%Y-%m', order_date) AS ym, SUM(amount) AS revenue
+  FROM orders GROUP BY ym
+),
+growth AS (
+  SELECT ym, revenue, LAG(revenue) OVER (ORDER BY ym) AS prev_rev FROM monthly
+)
+SELECT ym, revenue, ROUND(100.0 * (revenue - prev_rev) / prev_rev, 1) AS mom_pct
+FROM growth;
+```
+
+Use CTEs to name each step. One step, one CTE. This is easier to check than nested subqueries.
+
+## Window functions
+
+```sql
+SELECT customer_id, order_date, amount,
+  ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY order_date) AS rn,
+  RANK()       OVER (ORDER BY amount DESC) AS amt_rank,
+  LAG(amount)  OVER (PARTITION BY customer_id ORDER BY order_date) AS prev_amount,
+  SUM(amount)  OVER (PARTITION BY customer_id ORDER BY order_date
+                     ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total
+FROM orders;
+```
+
+| Function | Meaning | Ties example (values 90, 90, 80) |
+|---|---|---|
+| `ROW_NUMBER()` | Unique sequence 1, 2, 3 | 1, 2, 3 |
+| `RANK()` | Ties share a rank, then skip | 1, 1, 3 |
+| `DENSE_RANK()` | Ties share a rank, no skip | 1, 1, 2 |
+| `LAG(x, 1)` | Value from the previous row in the partition | NULL on first row |
+| `SUM(x) OVER (...)` | Running total when `ORDER BY` is present | Write `ROWS` explicitly |
+
+Top N per group: rank in a CTE with `ROW_NUMBER()`, then `WHERE rn <= 3` in the outer query.
+
+## Dedup
+
+```sql
+WITH d AS (
+  SELECT *, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY order_date DESC) AS rn
+  FROM orders
+)
+SELECT order_id, customer_id, order_date, amount FROM d WHERE rn = 1;
+```
+
+Keep the latest row per key. `SELECT DISTINCT` only works if every column is identical, so use the `ROW_NUMBER` pattern when only the key should match.
+
+## Cohort and retention
+
+Cohort = month of a customer's first order. Retention at month k = customers active k months after their cohort month.
+
+```sql
+WITH cohort AS (
+  SELECT customer_id, MIN(strftime('%Y-%m', order_date)) AS cohort_month
+  FROM orders GROUP BY customer_id
+),
+activity AS (
+  SELECT c.cohort_month, o.customer_id,
+    (CAST(strftime('%Y', o.order_date) AS INTEGER) * 12 + CAST(strftime('%m', o.order_date) AS INTEGER))
+    - (CAST(substr(c.cohort_month, 1, 4) AS INTEGER) * 12 + CAST(substr(c.cohort_month, 6, 2) AS INTEGER)) AS months_since
+  FROM orders o JOIN cohort c ON c.customer_id = o.customer_id
+)
+SELECT cohort_month, months_since, COUNT(DISTINCT customer_id) AS active_customers
+FROM activity
+GROUP BY cohort_month, months_since
+ORDER BY cohort_month, months_since;
+```
+
+Retention % = `active_customers` at month k divided by `active_customers` at month 0, times 100.
+
+## Date functions (SQLite)
+
+Dates are stored as text `'YYYY-MM-DD'`. ISO text sorts and compares correctly.
+
+| Need | SQLite expression |
+|---|---|
+| Today | `date('now')` |
+| Month shift, start of month | `date('2026-11-27', '+1 month', 'start of month')` gives `2026-12-01` |
+| Year-month key | `strftime('%Y-%m', d)` gives `2026-11` |
+| Year, month, weekday | `strftime('%Y', d)`, `'%m'`, `'%w'` (0 = Sunday) |
+| Days between dates | `julianday(d2) - julianday(d1)` gives `28.0` for Feb 1 to Mar 1 (2026) |
+| Quarter number | `(CAST(strftime('%m', d) AS INTEGER) + 2) / 3` |
+| Indian financial year (Apr to Mar) | `CASE WHEN strftime('%m', d) >= '04' THEN strftime('%Y', d) ELSE CAST(strftime('%Y', d) AS INTEGER) - 1 END` (start year) |
+
+Dialect note: `DATEDIFF`, `DATE_TRUNC` and `EXTRACT` do not exist in SQLite. Use the expressions above.
+
+## NULL gotchas
+
+- `x = NULL` is never true. Use `x IS NULL` and `x IS NOT NULL`.
+- `NOT IN (subquery)` returns zero rows if the subquery returns any NULL. Use `NOT EXISTS` instead.
+- `COUNT(*)` counts rows; `COUNT(col)` skips NULLs; `AVG` and `SUM` ignore NULLs.
+- Arithmetic with NULL gives NULL. Use `COALESCE(amount, 0)` before adding.
+- `WHERE status <> 'Paid'` drops rows where `status` is NULL.
+- `SUM` over zero rows gives NULL, while `COUNT` gives 0.
+
+<Callout type="mistake" title="Most common interview error">
+Writing `WHERE SUM(amount) > 100` is wrong. Aggregates belong in `HAVING`. Row filters belong in `WHERE`.
+</Callout>

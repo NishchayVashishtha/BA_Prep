@@ -1,0 +1,293 @@
+{
+  "id": "mi-technical",
+  "title": "Mock Interview: Technical Round",
+  "kind": "technical",
+  "minutes": 35,
+  "intro": "## How to use this mock\n\nThis is a 35-minute technical mock for a Business Analyst interview. Work through the 12 questions in order. For each one, read the question, answer out loud (or write it in 3 to 5 lines), then compare with the model answer and the follow-ups.\n\n**Setup**\n\n- Use a timer. Each question shows its own minutes. Total: 35 minutes.\n- Stand up or sit upright and speak as if the interviewer is in front of you. Recording yourself on the phone works well.\n- Do not read the model answer before you answer. The value is in forcing yourself to answer first.\n\n**Timing**\n\n- Question 6 gets 2 minutes. Every other question gets 3 minutes, so the 12 questions add up to 35 minutes. Stop when the timer ends, even mid-sentence, and move on.\n- Answer first in the first 10 to 15 seconds. Then give the reason. Then give one example.\n- Follow-ups are asked in the real interview. Answer each follow-up in 30 to 60 seconds.\n\n**How to self-score**\n\n1. After each question, rate yourself 0, 1 or 2 on each of the five rubric criteria below (0 = missed, 1 = partly right, 2 = clear and correct).\n2. Accuracy: did you state the concept correctly, with no wrong formula?\n3. Answer-first: did the first sentence answer the question?\n4. Numbers: if a number was asked for, did you get it right and state the units (crore, lakh)?\n5. Defence: for resume topics (Excel, SQL, Power BI), could you explain how you used it, not only name it?\n6. Clarity under time: did you finish inside the minute with no filler words?\n7. Total the score out of 10 for each question. Anything below 6 goes into your Error Notebook with the correct answer written in your own words.\n\n**What a good session looks like**\n\n- Average 7 out of 10 or more on the first attempt, rising to 8 or more on a second run.\n- Repeat any question you scored 0 on in the same week.\n- Re-run the whole mock after 3 days, using a different order.",
+  "questions": [
+    {
+      "id": "mi-technical-01",
+      "q": "Walk me through the three financial statements and how they connect. Then tell me how a ₹100 depreciation charge flows through them, assuming a 25% tax rate.",
+      "minutes": 3,
+      "whatTested": "Statement linkages: P&L, balance sheet and cash flow. Whether you know that depreciation is non-cash and only reduces cash through tax.",
+      "modelAnswer": "The P&L shows profit over a period, the balance sheet shows assets, liabilities and equity on one date, and the cash flow statement explains how cash moved. Net profit flows into retained earnings on the balance sheet and is the starting point of operating cash flow.\n\nFor the ₹100 depreciation: on the P&L, operating profit and profit before tax fall by ₹100. Tax falls by ₹25 at 25%, so net profit falls by ₹75. On the cash flow statement, we start with net profit (minus ₹75) and add back the ₹100 non-cash depreciation, so operating cash flow rises by ₹25. On the balance sheet, PP&E falls by ₹100 and cash rises by ₹25, so total assets fall by ₹75. Retained earnings fall by ₹75, which matches the fall in equity. The balance sheet balances.\n\nThe key point: depreciation does not change cash directly. Its only cash effect is the tax saving.",
+      "followUps": [
+        {
+          "q": "Why does depreciation reduce net profit but not cash?",
+          "a": "Depreciation spreads the cost of an asset bought earlier over its useful life. The cash left the business when the asset was bought (in investing cash flow). Each year's depreciation is only an accounting entry, so we add it back in operating cash flow. The one real cash effect is the tax saved."
+        },
+        {
+          "q": "What happens to the statements if the company switches from straight-line to written-down-value depreciation?",
+          "a": "Early-year depreciation becomes higher, so profit is lower early and tax is lower early. Cash flow improves in the early years because of the higher tax saving. Total depreciation over the full life is the same, only the timing changes."
+        },
+        {
+          "q": "Where does capex show up?",
+          "a": "Capex is an investing cash outflow. It increases PP&E on the balance sheet, and it does not hit the P&L until it is depreciated."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-02",
+      "q": "Bridge enterprise value to equity value. Use this example: EV is ₹1,000 crore, debt is ₹300 crore, cash is ₹80 crore and minority interest is ₹20 crore. What is equity value?",
+      "minutes": 3,
+      "whatTested": "The EV to equity bridge and the claims that rank ahead of shareholders. Whether you know the sign of each adjustment.",
+      "modelAnswer": "Equity value = Enterprise value - debt + cash - minority interest - preferred shares (and other debt-like items).\n\nWith the numbers given: ₹1,000 - ₹300 + ₹80 - ₹20 = ₹760 crore. Shareholders own the residual after all other claims are paid.\n\nThe direction of each adjustment is the key. Debt is subtracted because lenders have a claim before equity. Cash is added because it belongs to the firm and can be used to pay investors. Minority interest is subtracted because part of the consolidated EBITDA belongs to outside shareholders of subsidiaries.",
+      "followUps": [
+        {
+          "q": "Why do we add cash, and is all cash added?",
+          "a": "We add cash because it is not in EV, which is based on operating assets. In practice, analysts often add only surplus cash, because some cash is needed for day-to-day operations. Trapped cash held overseas or minimum operating cash may be excluded or discounted."
+        },
+        {
+          "q": "What other items should be treated as debt?",
+          "a": "Lease liabilities (under Ind AS 116), preference shares, pension deficits and sometimes provisions with a debt-like nature. Missing one of these overstates equity value."
+        },
+        {
+          "q": "How do you get from equity value to value per share?",
+          "a": "Divide equity value by the diluted share count. Diluted means including options and convertibles that are in the money, using the treasury stock method for options."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-03",
+      "q": "Walk me through the steps of a DCF valuation. How do you calculate the terminal value, and why does it matter so much?",
+      "minutes": 3,
+      "whatTested": "DCF steps in order, the Gordon growth formula, and the need to keep growth below the discount rate.",
+      "modelAnswer": "The steps are: (1) forecast free cash flow to firm (FCFF) for an explicit period, usually 5 to 10 years; (2) choose a discount rate, which is the WACC; (3) discount each year's FCFF to today; (4) estimate a terminal value for all years after the forecast; (5) discount the terminal value to today; (6) add up the present values to get enterprise value; (7) bridge to equity value and divide by shares.\n\nThe Gordon growth terminal value at the end of year 5 is FCFF in year 6 divided by (WACC minus g). Using FCFF of ₹100 crore in year 5, WACC of 10% and growth of 4%: year 6 FCFF is ₹104 crore, and the terminal value is 104 / (0.10 - 0.04) = ₹1,733.33 crore. Discounted five years at 10%, that is about ₹1,076.26 crore today.\n\nTerminal value often makes up more than half of the total value, so small changes in g or WACC move the answer a lot.",
+      "followUps": [
+        {
+          "q": "Why must the growth rate be below the discount rate?",
+          "a": "If g is equal to or above WACC, the formula gives an infinite or negative value, which has no economic meaning. Growth in perpetuity also cannot sensibly exceed the long-run growth of the economy, so g is usually set at or below long-run nominal GDP growth, the benchmark to check against."
+        },
+        {
+          "q": "What is an exit multiple method and when would you use it?",
+          "a": "Terminal value = a multiple (for example EV/EBITDA) times final-year EBITDA. It is market-based and easy to explain. It is useful as a cross-check against the Gordon value. The two methods should give roughly consistent answers; if they do not, the assumptions need review."
+        },
+        {
+          "q": "What is a mid-year convention?",
+          "a": "Cash flows arrive through the year, not at year end. Discounting them at the middle of each year raises the value slightly compared with year-end discounting."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-04",
+      "q": "What is WACC? Use this example: equity is ₹600 crore, debt is ₹400 crore, cost of equity is 12%, pre-tax cost of debt is 9% and tax rate is 25%. Why do we use the after-tax cost of debt?",
+      "minutes": 3,
+      "whatTested": "WACC formula with market weights, computing the answer, and the reason for the tax shield in cost of debt.",
+      "modelAnswer": "WACC = (E / V) x cost of equity + (D / V) x pre-tax cost of debt x (1 - tax rate), where V = E + D.\n\nHere V is ₹1,000 crore, so E/V is 60% and D/V is 40%. Cost of equity contributes 0.60 x 12% = 7.2%. Cost of debt after tax is 9% x (1 - 0.25) = 6.75%, which contributes 0.40 x 6.75% = 2.7%. WACC is 9.9%.\n\nWe use the after-tax cost of debt because interest is tax-deductible. The firm pays 9% to the lender but its tax bill falls by the interest times the tax rate, so the true cost of debt is lower. The DCF uses free cash flow before interest, so the tax saving must sit in the discount rate instead.",
+      "followUps": [
+        {
+          "q": "How do you get the cost of equity?",
+          "a": "Use CAPM: risk-free rate + beta x market risk premium. For example, with a risk-free rate of 7%, beta of 1.2 and market risk premium of 6%, cost of equity is 14.2%. Verify the current risk-free rate (government bond yield) on the day."
+        },
+        {
+          "q": "Should weights be book values or market values?",
+          "a": "Market values. Book equity is an accounting number and usually far below the market value of equity. Target capital structure is often used in valuation when the firm's current debt level is temporary."
+        },
+        {
+          "q": "If a company has no debt, what is its WACC?",
+          "a": "It equals the cost of equity, because the debt weight is zero."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-05",
+      "q": "Why can a profitable company run out of cash? Give the main reasons and tell me what you would check first.",
+      "minutes": 3,
+      "whatTested": "Working capital and the gap between profit and cash. Whether you can link receivables, inventory and payables to cash flow.",
+      "modelAnswer": "Profit is recognised when a sale is made, but cash arrives only when the customer pays. A profitable company can run out of cash if receivables grow, inventory builds up, or suppliers are paid faster than customers pay. Heavy capex and debt repayments also use cash even when profit is good.\n\nExample: revenue ₹3,650 crore and receivables ₹900 crore give a debtor days (DSO) of 90 days, since 900 / 3,650 x 365 = 90. If customers start paying in 120 days, ₹300 crore of extra cash is tied up even though sales and profit have not changed.\n\nWhat I would check first is operating cash flow compared with net profit over several years, then the working capital days: DSO, inventory days (DIO) and payable days (DPO).",
+      "followUps": [
+        {
+          "q": "What is the cash conversion cycle?",
+          "a": "CCC = DSO + DIO - DPO. It is the number of days cash is tied up between paying suppliers and collecting from customers. A longer cycle needs more working capital funding."
+        },
+        {
+          "q": "How would you fix a cash shortage caused by working capital?",
+          "a": "Shorten receivable days with tighter credit terms or faster collections, reduce excess inventory, negotiate longer supplier terms, or use a working capital facility. Each action has a trade-off, for example discounts or lost sales."
+        },
+        {
+          "q": "What does a big gap between net profit and operating cash flow tell you?",
+          "a": "It is a warning sign. It may mean profits are recognised before cash comes in, or working capital is absorbing cash. It needs a line-by-line look at receivables, inventory and payables."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-06",
+      "q": "When would you use P/E and when would you use EV/EBITDA?",
+      "minutes": 2,
+      "whatTested": "Choosing the right multiple, and knowing the capital structure and accounting differences between them.",
+      "modelAnswer": "Use P/E (price divided by earnings per share) when you value equity directly and earnings are stable and meaningful, such as for mature firms with a steady capital structure. Use EV/EBITDA when you compare firms with different debt levels, tax rates or depreciation policies, because EV and EBITDA are both before interest. It is also common in M&A and when earnings are noisy.\n\nExample: price ₹150 and EPS ₹10 give a P/E of 15x. The P/E tells you what you pay for each rupee of profit to shareholders.\n\nFor banks and most financial firms, P/B is used instead, because debt is their raw material.",
+      "followUps": [
+        {
+          "q": "When can P/E mislead you?",
+          "a": "When earnings include one-off gains or losses, when the firm has high leverage, or when earnings are negative (P/E is then not meaningful). Check whether earnings are normalised before using the multiple."
+        },
+        {
+          "q": "What is a weakness of EV/EBITDA?",
+          "a": "EBITDA ignores capex and working capital. Two firms with the same EBITDA can have very different cash generation if one is capex-heavy. For capex-heavy firms, EV/EBIT or EV/operating cash flow is a better check."
+        },
+        {
+          "q": "What do you do for a loss-making company?",
+          "a": "Use EV/sales, EV/capacity or other metrics linked to the business model, and note that the multiple is a rough benchmark only."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-07",
+      "q": "NPV and IRR give different rankings for two projects. Which do you trust and why? Use this example at a 10% cost of capital: Project A costs ₹100 lakh and returns ₹130 lakh after one year. Project B costs ₹1,000 lakh and returns ₹1,200 lakh after one year. Both are mutually exclusive.",
+      "minutes": 3,
+      "whatTested": "NPV and IRR definitions, scale conflict, and the decision rule for mutually exclusive projects.",
+      "modelAnswer": "I trust NPV. NPV measures the value added in rupees at the cost of capital. IRR is a percentage and ignores project size.\n\nProject A: IRR is 30% and NPV at 10% is 130 / 1.10 - 100 = ₹18.18 lakh. Project B: IRR is 20% and NPV at 10% is 1,200 / 1.10 - 1,000 = ₹90.91 lakh. IRR ranks A higher, but B adds five times more value. Since the projects are mutually exclusive and the capital is available, I would choose B.\n\nThe NPV rule: accept any project with positive NPV at the right discount rate. IRR is useful as a quick hurdle check, but not for choosing between projects of different size.",
+      "followUps": [
+        {
+          "q": "When can the IRR give multiple answers?",
+          "a": "When the cash flows change sign more than once (for example, an outflow, inflows, then a large cleanup outflow at the end). The NPV curve then crosses zero more than once, so there can be several IRRs. NPV avoids this problem."
+        },
+        {
+          "q": "What is MIRR and why is it used?",
+          "a": "Modified IRR assumes positive cash flows are reinvested at the cost of capital, not at the IRR. That is more realistic and removes the multiple-IRR problem in most cases."
+        },
+        {
+          "q": "How would you compare A and B if you could only do one?",
+          "a": "Pick the one with the higher NPV, which is B. If you have spare capital and the projects are independent, you can take both. If the capital is limited, use the profitability index (NPV per rupee invested) to rank them."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-08",
+      "q": "Compare VLOOKUP, XLOOKUP and INDEX-MATCH in Excel. Which would you use and why?",
+      "minutes": 3,
+      "whatTested": "Practical lookup knowledge, including the limits of VLOOKUP, and whether you can say which version you would use for a model that others will read.",
+      "modelAnswer": "VLOOKUP searches the first column of a range and returns a value from a column you specify by number. Its limits: the lookup key must be in the leftmost column, inserting a column breaks the column number, and the default approximate match can return wrong results if the data is not sorted.\n\nXLOOKUP searches any column and returns a value from any column, with a built-in not-found message and exact match as default. It is the cleanest option in Excel 365 and 2021. INDEX-MATCH does the same job in every Excel version: MATCH finds the row, INDEX returns the value. It is flexible and works in older files.\n\nIn a shared model I would use XLOOKUP if the team has Excel 365, and INDEX-MATCH if the file must open in older Excel. I would avoid VLOOKUP in new models.",
+      "followUps": [
+        {
+          "q": "Why do absolute references like $A$1 matter in a lookup?",
+          "a": "When you copy a formula, relative references shift. A lookup table range must stay fixed, so you write it as $B$2:$E$500. A mixed reference such as $B2 fixes only the column. Without the dollar signs, the range moves as you fill down and returns wrong or blank results."
+        },
+        {
+          "q": "How do you handle a lookup that returns #N/A?",
+          "a": "Check the key for extra spaces or different data types (text versus number). Use IFERROR or the XLOOKUP not-found argument only after confirming the missing key is genuine, so real errors are not hidden."
+        },
+        {
+          "q": "When would you use a pivot table instead of lookups?",
+          "a": "A pivot table summarises many rows by one or more categories (sum, count, average) without formulas. Use it for quick summaries and drill-downs. Use lookups when you need a value attached to one row, such as a price or a region name for a record."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-09",
+      "q": "Explain a SQL window function. Write the logic for a running total of sales by region in order of date, and explain RANK versus ROW_NUMBER.",
+      "minutes": 3,
+      "whatTested": "Window function syntax, PARTITION BY and ORDER BY, frame clauses, and whether you can defend SQL from your resume with a clear example.",
+      "modelAnswer": "A window function calculates a value across a set of rows related to the current row, without collapsing the rows the way GROUP BY does. The main parts are OVER, PARTITION BY (the groups to reset within) and ORDER BY (the order used for the calculation).\n\nRunning total by region:\n\nSUM(sales) OVER (PARTITION BY region ORDER BY order_date ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)\n\nThis adds sales from the first row of each region up to the current row, and every original row is still shown.\n\nRANK gives tied rows the same number and skips the next numbers (1, 1, 3). ROW_NUMBER always gives unique numbers (1, 2, 3) even when values tie, so the choice depends on whether ties should share a rank. DENSE_RANK gives tied rows the same number with no gap (1, 1, 2).\n\nTo defend this from my resume: I would describe a concrete query I wrote, the question it answered, and how I checked the result against a simple total, rather than only naming the function.",
+      "followUps": [
+        {
+          "q": "What is the difference between PARTITION BY and GROUP BY?",
+          "a": "GROUP BY reduces many rows to one row per group. PARTITION BY keeps every row and only resets the window calculation for each group. You can see the detail and the group total on the same row."
+        },
+        {
+          "q": "Why can a running total give odd results when two rows have the same date?",
+          "a": "With ROWS, each row is added one at a time, so the order of tied rows decides the running total. With RANGE (the default when ORDER BY is given), tied rows get the same value. Add a unique tie-breaker column to the ORDER BY to make the result stable."
+        },
+        {
+          "q": "How would you find the top 3 products in each region?",
+          "a": "Use a CTE with RANK or ROW_NUMBER() OVER (PARTITION BY region ORDER BY sales DESC), then filter to rank 3 or less in the outer query. Window functions cannot be used directly in a WHERE clause."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-10",
+      "q": "You list Power BI (DAX) on your resume. What is the difference between a measure and a calculated column, and what does CALCULATE do?",
+      "minutes": 3,
+      "whatTested": "Whether DAX claims on the resume hold up: filter context, row context, and when to use each object type.",
+      "modelAnswer": "A measure is calculated at query time, based on the filters applied in the report (filter context). It does not add a stored column to the table. A calculated column is computed once per row when the model is refreshed, and is stored in the table. Use measures for totals, ratios and KPIs, because they respond to slicers. Use calculated columns for a row-level attribute needed for slicing or relationships.\n\nCALCULATE evaluates an expression in a changed filter context. For example, CALCULATE(SUM(Sales[Amount]), Sales[Region] = \"North\") returns the sales total with the region filter forced to North, regardless of the slicer in the report.\n\nTo defend the skill, I would describe a dashboard I built, the measures I used, and one time or ratio calculation (for example year-on-year growth using DIVIDE) that I checked against an Excel total.",
+      "followUps": [
+        {
+          "q": "What is the difference between filter context and row context?",
+          "a": "Filter context is the set of filters applied to the model (from slicers, rows and columns of a visual). Row context is the current row when DAX iterates a table, as in SUMX or in a calculated column. CALCULATE turns row context into filter context."
+        },
+        {
+          "q": "How would you write a year-on-year growth measure?",
+          "a": "Create a base measure, for example Sales = SUM(Sales[Amount]), then a prior-year measure using a proper date table and a time intelligence function such as CALCULATE([Sales], SAMEPERIODLASTYEAR('Date'[Date])). Growth = DIVIDE([Sales] - [Sales PY], [Sales PY]). DIVIDE is preferred over / because it handles division by zero."
+        },
+        {
+          "q": "Why does a measure show a blank in one visual but a number in another?",
+          "a": "The filter context differs between the visuals. A blank can mean no rows match the filters, or the measure returns BLANK for that context. Check the filters applied to each visual first."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-11",
+      "q": "What is LTV and CAC? Use this example: ARPU is ₹1,000 per month, gross margin is 60%, monthly churn is 4%, and CAC is ₹6,000. Is this a good business?",
+      "minutes": 3,
+      "whatTested": "Unit economics formulas, the LTV to CAC ratio, and the link between churn and customer lifetime.",
+      "modelAnswer": "LTV (lifetime value) = ARPU x gross margin / churn rate. CAC is the cost to acquire one customer. The ratio LTV / CAC tells you how much value each acquisition cost creates.\n\nHere LTV = 1,000 x 0.60 / 0.04 = ₹15,000. Customer lifetime is 1 / 0.04 = 25 months. LTV / CAC = 15,000 / 6,000 = 2.5x. CAC payback = CAC / (ARPU x gross margin) = 6,000 / 600 = 10 months.\n\nIs it good? A ratio of 2.5x is below the 3x rule of thumb often quoted, so it is marginal, although a 10-month payback is reasonable. The answer depends on the sector, the cost of capital and whether churn is stable. This is a rule of thumb, not a fixed standard.",
+      "followUps": [
+        {
+          "q": "How would you improve the ratio?",
+          "a": "Lower churn (the biggest lever, because it sits in the denominator of lifetime), raise ARPU through pricing or upsell, improve gross margin, or lower CAC through better channels or referrals."
+        },
+        {
+          "q": "Why is a simple LTV formula sometimes misleading?",
+          "a": "It assumes constant churn and margin forever and does not discount future cash. A discounted LTV, using a cohort-based churn curve, is more accurate for a long-life customer."
+        },
+        {
+          "q": "Which data would you need to check these numbers?",
+          "a": "Monthly active customers by cohort, revenue per customer, cost of goods sold, and marketing and sales spend divided by new customers acquired in the same period. Check that CAC uses the full sales cost, not only ad spend."
+        }
+      ]
+    },
+    {
+      "id": "mi-technical-12",
+      "q": "What is the difference between capex and opex, and how does each affect the P&L and cash flow? Use this example: a ₹120 lakh machine with a 5-year life and no salvage value.",
+      "minutes": 3,
+      "whatTested": "Capitalisation versus expensing, depreciation of a capex item, and why EBITDA can look better for capex-heavy firms.",
+      "modelAnswer": "Capex is spending that gives benefit over several years, so it is capitalised on the balance sheet as an asset and depreciated over its useful life. Opex is spending whose benefit is used up in the current period, such as rent or salaries, and it is expensed in the P&L immediately.\n\nFor the machine: ₹120 lakh / 5 years = ₹24 lakh depreciation each year under straight-line with no salvage. The full ₹120 lakh leaves cash in the year of purchase (investing cash flow), but the P&L only takes ₹24 lakh a year. Capex does not reduce EBITDA; the depreciation sits below it.\n\nA firm that capitalises more spending looks more profitable in the short run, so I check capex against operating cash flow and free cash flow.",
+      "followUps": [
+        {
+          "q": "How does this affect valuation?",
+          "a": "FCFF deducts capex in full, so a capex-heavy firm can have high EBITDA and low free cash flow. EV/EBITDA alone can make it look cheap."
+        },
+        {
+          "q": "What is the accounting standard for this?",
+          "a": "Under Ind AS 16 (property, plant and equipment) and Ind AS 38 (intangible assets), costs that add future benefit are capitalised and then depreciated or amortised. Routine repairs and maintenance are expensed. Check the company's capitalisation policy in the notes."
+        },
+        {
+          "q": "Can a software development cost be capex?",
+          "a": "Sometimes. Development costs that meet the recognition criteria in Ind AS 38 can be capitalised as an intangible asset. Research costs and general maintenance are expensed. The judgement has to be disclosed and checked."
+        }
+      ]
+    }
+  ],
+  "rubric": [
+    {
+      "criterion": "Technical accuracy",
+      "weight": 30,
+      "good": "States the concept and formula correctly, with the right sign for each adjustment (for example, subtracting debt in the EV bridge, and the after-tax cost of debt in WACC). Explains why, not only what.",
+      "weak": "Gets a formula or sign wrong, mixes up EV and equity, or names a concept without explaining it."
+    },
+    {
+      "criterion": "Answer-first structure",
+      "weight": 20,
+      "good": "Opens with the direct answer in the first sentence, then gives the reason and one example, and stops when the question is answered.",
+      "weak": "Starts with background, reads the definition from memory without a conclusion, or rambles past the time limit."
+    },
+    {
+      "criterion": "Numerical reasoning",
+      "weight": 20,
+      "good": "Computes the example numbers correctly, states units (crore, lakh, percent), and checks whether the answer makes sense (for example, WACC lies between the cost of debt and the cost of equity).",
+      "weak": "Gets the arithmetic wrong, omits units, or accepts an implausible result without a sense check."
+    },
+    {
+      "criterion": "Resume defence",
+      "weight": 15,
+      "good": "For Excel, SQL and Power BI, explains a real use case, the trade-offs between methods, and how the result was checked. Admits the limits of what was used, without overstating.",
+      "weak": "Lists the tool without being able to explain how it was used, or claims depth that cannot be backed up in follow-ups."
+    },
+    {
+      "criterion": "Clarity under time",
+      "weight": 15,
+      "good": "Speaks in simple English within the minute, uses plain terms, and handles follow-ups calmly with short direct answers.",
+      "weak": "Uses filler words, goes over time on every question, or freezes when a follow-up changes the question."
+    }
+  ]
+}

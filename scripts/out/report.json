@@ -3,28 +3,72 @@
  "failures": 0,
  "warnings": 2,
  "gates": {
-  "result": {
-   "checks": 223,
+  "mock": {
+   "checks": 1,
    "failures": 0
   },
-  "components": {
-   "checks": 60,
-   "failures": 0
-  },
-  "flashcard": {
-   "checks": 200,
+  "pandas": {
+   "checks": 5,
    "failures": 0
   },
   "urls": {
-   "checks": 94,
+   "checks": 115,
+   "failures": 0
+  },
+  "cheatsheet": {
+   "checks": 8,
+   "failures": 0
+  },
+  "financials": {
+   "checks": 22,
+   "failures": 0
+  },
+  "interview": {
+   "checks": 91,
    "failures": 0
   },
   "lesson": {
    "checks": 20,
    "failures": 0
   },
-  "interview": {
-   "checks": 91,
+  "case": {
+   "checks": 3,
+   "failures": 0
+  },
+  "sql": {
+   "checks": 12,
+   "failures": 0
+  },
+  "hr": {
+   "checks": 1,
+   "failures": 0
+  },
+  "question": {
+   "checks": 659,
+   "failures": 0
+  },
+  "components": {
+   "checks": 60,
+   "failures": 0
+  },
+  "checklist": {
+   "checks": 4,
+   "failures": 0
+  },
+  "ids": {
+   "checks": 659,
+   "failures": 0
+  },
+  "counts": {
+   "checks": 100,
+   "failures": 0
+  },
+  "banned": {
+   "checks": 116,
+   "failures": 0
+  },
+  "flashcard": {
+   "checks": 200,
    "failures": 0
   },
   "links": {
@@ -35,32 +79,16 @@
    "checks": 20,
    "failures": 0
   },
-  "mock": {
-   "checks": 1,
-   "failures": 0
-  },
-  "counts": {
-   "checks": 100,
-   "failures": 0
-  },
-  "financials": {
-   "checks": 22,
-   "failures": 0
-  },
   "numeric": {
    "checks": 513,
    "failures": 0
   },
-  "ids": {
-   "checks": 642,
+  "result": {
+   "checks": 316,
    "failures": 0
   },
-  "banned": {
-   "checks": 95,
-   "failures": 0
-  },
-  "question": {
-   "checks": 642,
+  "mockinterview": {
+   "checks": 3,
    "failures": 0
   }
  },
@@ -147,7 +175,7 @@
    "lessons": 0,
    "planned": 6,
    "worked": 0,
-   "practice": 0,
+   "practice": 17,
    "quiz": 0,
    "flashcards": 0,
    "interview": 0,
@@ -660,5 +688,12 @@
    "[result] worked example #5 has no <Result> (ok only if non-numeric)"
   ]
  },
- "lessonFilter": null
+ "lessonFilter": null,
+ "other": {
+  "cases": 3,
+  "mockInterviews": 3,
+  "cheatsheets": 8,
+  "checklists": 4,
+  "hrTemplates": 1
+ }
 }

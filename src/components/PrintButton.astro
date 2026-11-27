@@ -1,0 +1,5 @@
+---
+interface Props { label?: string }
+const { label = 'Print / save as PDF' } = Astro.props;
+---
+<button type="button" class="btn no-print" data-print aria-label={label}>🖨 {label}</button>

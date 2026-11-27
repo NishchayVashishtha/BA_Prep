@@ -33,7 +33,7 @@ const readMin = Math.max(1, Math.round(words / 200));
 const d = entry.data;
 const components = { TLDR, Callout, WorkedExample, Result, PracticeSet, MiniQuiz, InterviewAngle, FurtherReading, L, Download };
 ---
-<Base title={d.title} description={d.summary} current={entry.id} wide>
+<Base title={d.title} description={d.summary} current={entry.id} wide keepInFocus>
   <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-8">
     <article data-pagefind-body>
       <nav aria-label="Breadcrumb" class="mb-3 text-sm text-muted no-print">

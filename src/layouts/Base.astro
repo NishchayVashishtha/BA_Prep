@@ -2,9 +2,18 @@
 import '../styles/global.css';
 import Sidebar from '../components/Sidebar.astro';
 import { url } from '../lib/base';
-interface Props { title: string; description?: string; current?: string; wide?: boolean; noSidebar?: boolean }
-const { title, description = 'PS Launchpad — Business Analyst interview prep', current, wide, noSidebar } = Astro.props;
-const nav = [['', 'Dashboard'], ['roadmap/', 'Roadmap'], ['outline/', 'Outline'], ['learn/', 'Lessons'], ['flashcards/', 'Flashcards'], ['errors/', 'Errors'], ['profile/', 'Profile']];
+import { NAV } from '../lib/nav';
+import { loadOutline } from '../lib/content';
+import { plan } from '../lib/data';
+import { getCollection } from 'astro:content';
+interface Props { title: string; description?: string; current?: string; wide?: boolean; noSidebar?: boolean; keepInFocus?: boolean }
+const { title, description = 'PS Launchpad — Business Analyst interview prep', current, wide, noSidebar, keepInFocus } = Astro.props;
+const { readyIds } = await loadOutline();
+const mockIds = (await getCollection('mocks')).map((m) => m.id);
+const hrefFor = (ref?: string) => !ref ? null : mockIds.includes(ref) ? url(`mock/${ref}/`) : readyIds.includes(ref) ? url(`learn/${ref}/`) : null;
+const focusData = { days: plan.days.map((d) => ({ date: d.date, day: d.day, blocks: d.blocks.filter((b) => !['break', 'event'].includes(b.kind)).map((b) => ({ id: b.id, title: b.title, p: b.priority ?? null, kind: b.kind, min: b.minutes, href: hrefFor(b.ref) })) })) };
+const nav = NAV;
+const primary = nav.filter((n) => n.primary); const more = nav.filter((n) => !n.primary);
 const path = Astro.url.pathname;
 const isActive = (h: string) => { const full = url(h); return h === '' ? path === full : path.startsWith(full); };
 ---
@@ -17,6 +26,8 @@ const isActive = (h: string) => { const full = url(h); return h === '' ? path ==
   <meta name="description" content={description} />
   <meta name="theme-color" content="#1d4ed8" />
   <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  <link rel="manifest" href={url('manifest.webmanifest')} />
+  <link rel="apple-touch-icon" href={url('icons/apple-touch-icon.png')} />
   <script is:inline>
     (function () {
       try {
@@ -24,6 +35,7 @@ const isActive = (h: string) => { const full = url(h); return h === '' ? path ==
         var t = (s.settings && s.settings.theme) || 'system';
         var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
         if (dark) document.documentElement.classList.add('dark');
+        if (s.ext && s.ext.focus) document.documentElement.setAttribute('data-focus', '1');
       } catch (e) {}
     })();
   </script>
@@ -34,16 +46,25 @@ const isActive = (h: string) => { const full = url(h); return h === '' ? path ==
     {!noSidebar && <button id="menu-btn" class="btn lg:hidden" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">☰</button>}
     <a href={url('')} class="mr-2 font-bold text-fg no-underline">PS Launchpad</a>
     <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
-      {nav.map(([h, t]) => <a href={url(h)} aria-current={isActive(h) ? 'page' : undefined}
-        class={`rounded px-2.5 py-1.5 text-sm no-underline hover:bg-surface2 ${isActive(h) ? 'bg-accentsoft font-semibold text-accent' : 'text-fg'}`}>{t}</a>)}
+      {primary.map((n) => <a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined}
+        class={`rounded px-2.5 py-1.5 text-sm no-underline hover:bg-surface2 ${isActive(n.href) ? 'bg-accentsoft font-semibold text-accent' : 'text-fg'}`}>{n.label}</a>)}
+      <details class="relative" id="more-menu">
+        <summary class="cursor-pointer list-none rounded px-2.5 py-1.5 text-sm hover:bg-surface2">More ▾</summary>
+        <ul class="absolute right-0 top-9 z-50 w-48 rounded-lg border border-line bg-surface p-1 shadow-lg">
+          {more.map((n) => <li><a href={url(n.href)} aria-current={isActive(n.href) ? 'page' : undefined} class="block rounded px-2.5 py-1.5 text-sm text-fg no-underline hover:bg-surface2">{n.label}</a></li>)}
+        </ul>
+      </details>
     </nav>
     <div class="ml-auto flex items-center gap-2">
+      <button id="focus-btn" class="btn" aria-pressed="false" title="Focus mode: show only the current task"><span aria-hidden="true">🎯</span><span class="hidden sm:inline">Focus</span></button>
       <button id="search-btn" class="btn" aria-label="Search (Ctrl+K)"><span aria-hidden="true">🔍</span><span class="hidden sm:inline">Search</span><kbd class="hidden rounded border border-line px-1 text-[10px] text-muted sm:inline">Ctrl K</kbd></button>
       <button id="theme-btn" class="btn" aria-label="Toggle dark mode" title="Toggle dark / light"><span aria-hidden="true" id="theme-ico">◐</span></button>
     </div>
   </header>
   {!noSidebar && <Sidebar current={current} />}
-  <main id="main" class={`pt-14 ${noSidebar ? '' : 'lg:pl-72'}`}>
+  <div id="focus-bar" hidden class="fixed inset-x-0 top-14 z-40 border-b border-accent bg-accentsoft px-4 py-3 no-print" role="region" aria-label="Current task"></div>
+  <script type="application/json" id="focus-data" set:html={JSON.stringify(focusData)} />
+  <main id="main" data-keep-focus={keepInFocus ? '1' : undefined} class={`pt-14 ${noSidebar ? '' : 'lg:pl-72'}`}>
     <div class={`mx-auto px-4 py-6 sm:px-6 ${wide ? 'max-w-7xl' : 'max-w-5xl'}`}>
       <slot />
     </div>
@@ -53,7 +74,8 @@ const isActive = (h: string) => { const full = url(h); return h === '' ? path ==
     <div id="search-root"><p class="sub">Loading search…</p></div>
   </dialog>
   <script>
-    import { snapshot, setSettings, applyTheme, addMinutes, subscribe } from '../lib/storage';
+    import { snapshot, setSettings, applyTheme, addMinutes, subscribe, getExt, setExt } from '../lib/storage';
+    import { currentTask } from '../lib/focus';
     const q = <T extends Element>(s: string) => document.querySelector<T>(s);
     // theme
     q('#theme-btn')?.addEventListener('click', () => {
@@ -97,7 +119,45 @@ const isActive = (h: string) => { const full = url(h); return h === '' ? path ==
     // study-minutes heartbeat (counts only while visible and recently active)
     let lastAct = Date.now();
     ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => addEventListener(ev, () => (lastAct = Date.now()), { passive: true }));
-    setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastAct < 120000) addMinutes(0.5); }, 30000);
+    const pomoOn = () => { try { const p = JSON.parse(localStorage.getItem('psl:pomo') || 'null'); return !!p && p.phase === 'focus' && p.endAt > Date.now(); } catch { return false; } };
+    setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastAct < 120000 && !pomoOn()) addMinutes(0.5); }, 30000);
+    // focus mode
+    const fb = q<HTMLElement>('#focus-bar'); const fbtn = q<HTMLButtonElement>('#focus-btn');
+    const renderFocus = () => {
+      const on = !!getExt('focus', false);
+      document.documentElement.toggleAttribute('data-focus', on); fbtn?.setAttribute('aria-pressed', String(on));
+      if (!fb) return; fb.hidden = !on; if (!on) return;
+      const t = currentTask(JSON.parse(q('#focus-data')!.textContent || '{}'), snapshot().plan);
+      fb.innerHTML = '';
+      const wrap = document.createElement('div'); wrap.className = 'mx-auto flex max-w-3xl flex-wrap items-center gap-3';
+      const lbl = document.createElement('span'); lbl.className = 'text-xs font-bold uppercase text-accent'; lbl.textContent = 'Focus — current task';
+      const tt = document.createElement('strong'); tt.textContent = t ? `${t.title} (${t.min} min)` : 'All blocks done for today. Take a break or review errors.';
+      wrap.append(lbl, tt);
+      if (t?.href) { const a = document.createElement('a'); a.href = t.href; a.className = 'btn btn-primary no-underline'; a.textContent = 'Open lesson / test'; wrap.append(a); }
+      const x = document.createElement('button'); x.className = 'btn ml-auto'; x.textContent = 'Exit focus mode'; x.onclick = () => setExt('focus', false); wrap.append(x);
+      fb.append(wrap);
+    };
+    fbtn?.addEventListener('click', () => setExt('focus', !getExt('focus', false)));
+    renderFocus(); subscribe(renderFocus);
+    document.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('[data-print]')) window.print(); });
+    // service worker + update prompt
+    if ('serviceWorker' in navigator && import.meta.env.PROD) {
+      const toast = (reg: ServiceWorkerRegistration) => {
+        const d = document.createElement('div'); d.setAttribute('role', 'status');
+        d.className = 'fixed bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-3 rounded-lg border border-line bg-surface px-4 py-3 text-sm shadow-lg no-print';
+        d.innerHTML = '<span>A new version is available.</span>';
+        const b = document.createElement('button'); b.className = 'btn btn-primary'; b.textContent = 'Reload';
+        b.onclick = () => reg.waiting?.postMessage('SKIP_WAITING');
+        const c = document.createElement('button'); c.className = 'btn'; c.textContent = 'Later'; c.onclick = () => d.remove();
+        d.append(b, c); document.body.append(d);
+      };
+      navigator.serviceWorker.register(base + 'sw.js', { scope: base }).then((reg) => {
+        if (reg.waiting && navigator.serviceWorker.controller) toast(reg);
+        reg.addEventListener('updatefound', () => { const w = reg.installing; w?.addEventListener('statechange', () => { if (w.state === 'installed' && navigator.serviceWorker.controller) toast(reg); }); });
+      }).catch(() => {});
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+    }
   </script>
 </body>
 </html>

@@ -1,0 +1,89 @@
+---
+id: finance-formulas
+title: Finance Formulas
+order: 1
+module: m12
+---
+
+One page of the formulas a BA is asked to write on a whiteboard or defend in a technical round. Rates are decimals in formulas, and percentages in the answers.
+
+## Accounting ratios
+
+| Ratio | Formula | What it tells you |
+|---|---|---|
+| Gross margin | $\frac{\text{Revenue} - \text{COGS}}{\text{Revenue}}$ | Pricing power and direct cost control |
+| EBITDA margin | $\frac{\text{EBITDA}}{\text{Revenue}}$ | Operating profit before D&A and financing |
+| Net margin | $\frac{\text{Net income}}{\text{Revenue}}$ | Profit kept per rupee of sales |
+| Current ratio | $\frac{\text{Current assets}}{\text{Current liabilities}}$ | Short-term liquidity (above 1 is comfortable) |
+| Quick ratio | $\frac{\text{Current assets} - \text{Inventory}}{\text{Current liabilities}}$ | Liquidity without selling stock |
+| Debt to equity | $\frac{\text{Total debt}}{\text{Shareholders' equity}}$ | Leverage |
+| Interest cover | $\frac{\text{EBIT}}{\text{Interest expense}}$ | Ability to pay interest from operations |
+| ROE | $\frac{\text{Net income}}{\text{Equity}}$ | Return to shareholders |
+| ROCE | $\frac{\text{EBIT}}{\text{Debt} + \text{Equity}}$ | Return on all capital employed |
+
+## DuPont analysis
+
+$$\text{ROE} = \underbrace{\frac{\text{NI}}{\text{Revenue}}}_{\text{margin}} \times \underbrace{\frac{\text{Revenue}}{\text{Assets}}}_{\text{turnover}} \times \underbrace{\frac{\text{Assets}}{\text{Equity}}}_{\text{leverage}}$$
+
+Use it to explain a change in ROE: is it margin, efficiency or borrowing?
+
+## Working capital and cash conversion cycle
+
+- DSO $= \frac{\text{Receivables}}{\text{Revenue}} \times 365$
+- DIO $= \frac{\text{Inventory}}{\text{COGS}} \times 365$
+- DPO $= \frac{\text{Payables}}{\text{COGS}} \times 365$
+- CCC $=$ DSO $+$ DIO $-$ DPO (lower is better: cash comes back faster)
+
+## Depreciation
+
+- Straight line: $\text{Dep} = \frac{\text{Cost} - \text{Salvage}}{\text{Life}}$
+- Written down value, year $n$: $\text{Dep}_n = \text{Cost} \times (1 - r)^{n-1} \times r$
+
+## Break-even and unit economics
+
+- Contribution per unit $=$ Price $-$ Variable cost per unit
+- Break-even units $= \frac{\text{Fixed costs}}{\text{Contribution per unit}}$
+- Break-even revenue $= \frac{\text{Fixed costs}}{\text{Contribution margin ratio}}$
+- LTV $= \frac{\text{ARPU} \times \text{Gross margin}}{\text{Churn rate}}$; CAC payback (months) $= \frac{\text{CAC}}{\text{ARPU per month} \times \text{Gross margin}}$
+- Rule of thumb: LTV to CAC of 3x or more is healthy.
+
+## Time value of money
+
+- $\text{FV} = \text{PV}(1+r)^n$ and $\text{PV} = \frac{\text{FV}}{(1+r)^n}$
+- Annuity PV $= \text{PMT} \times \frac{1 - (1+r)^{-n}}{r}$
+
+## NPV, IRR and payback
+
+- $\text{NPV} = \sum_{t=0}^{n} \frac{CF_t}{(1+r)^t}$ (cash flow at $t=0$ is the outlay, usually negative)
+- IRR is the rate $r$ that makes NPV $= 0$. Accept if IRR is above the hurdle rate.
+- Payback = years until cumulative cash flow turns positive.
+
+## CAPM and WACC
+
+- Cost of equity: $r_e = r_f + \beta (r_m - r_f)$
+- WACC $= \frac{E}{E+D} r_e + \frac{D}{E+D} r_d (1 - T)$
+
+## FCFF and FCFE
+
+- FCFF $=$ EBIT $(1-T)$ $+$ D&A $-$ CapEx $-$ $\Delta$NWC
+- FCFE $=$ FCFF $-$ Interest $(1-T)$ $+$ Net borrowing
+
+## Worked examples
+
+**Cash conversion cycle.** DSO 30, DIO 40, DPO 25 days.
+<Result expr="ccc(30, 40, 25)" value={45} unit="days" />
+
+**Break-even.** Fixed costs ₹10,00,000, price ₹500, variable cost ₹300 per unit.
+<Result expr="break_even_units(1000000, 500, 300)" value={5000} unit="units" />
+
+**NPV.** Outlay ₹1,000 lakh now, then ₹500 lakh a year for 3 years, at 10%.
+<Result expr="npv(0.10, [-1000, 500, 500, 500])" value={243.43} unit="₹ lakh" />
+
+**CAPM and WACC.** Risk-free 7%, beta 1.2, market premium 6%. Equity value ₹60 crore and debt ₹40 crore, cost of equity 14%, cost of debt 9%, tax 25%.
+<Result expr="capm(0.07, 1.2, 0.06) * 100" value={14.2} unit="%" />
+<Result expr="wacc(60, 40, 0.14, 0.09, 0.25) * 100" value={11.1} unit="%" />
+
+**DuPont.** Net income 12, revenue 100, assets 80, equity 40.
+<Result expr="dupont(12, 100, 80, 40)[3] * 100" value={30} unit="%" />
+
+<Callout type="verify" title="Verify on the day">Tax rates and the discount-rate inputs change with the Budget and market. Check the current corporate tax rate and government bond yield before quoting them.</Callout>

@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import InterviewRunner from '../../islands/InterviewRunner';
+import { md, mdInline } from '../../lib/md';
+import { url } from '../../lib/base';
+
+export async function getStaticPaths() {
+  return (await getCollection('mockinterviews')).map((e) => ({ params: { id: e.id }, props: { m: e.data } }));
+}
+const { m } = Astro.props;
+const props = {
+  id: m.id, title: m.title, minutes: m.minutes, introHtml: md(m.intro),
+  questions: m.questions.map((q) => ({ id: q.id, qHtml: md(q.q), minutes: q.minutes, whatTested: q.whatTested, modelHtml: md(q.modelAnswer),
+    followUps: q.followUps.map((f) => ({ qHtml: mdInline(f.q), aHtml: md(f.a) })) })),
+  rubric: m.rubric,
+};
+---
+<Base title={m.title} wide>
+  <article data-pagefind-body>
+    <nav class="mb-3 text-sm text-muted no-print"><a href={url('interviews/')}>← All mock interviews</a></nav>
+    <h1 class="h-page" data-pagefind-meta="title">{m.title}</h1>
+    <p class="sub mb-4">{m.kind} · ~{m.minutes} min · {m.questions.length} questions</p>
+    <InterviewRunner client:load {...props} />
+  </article>
+</Base>

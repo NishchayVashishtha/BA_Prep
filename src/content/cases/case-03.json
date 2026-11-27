@@ -1,0 +1,288 @@
+{
+  "id": "case-03",
+  "title": "Pricing a B2B payroll software subscription",
+  "type": "pricing",
+  "priority": "P0",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "days": [8],
+  "prompt": "## Situation\n\nKaaryam Payroll (a fictional company) sells cloud payroll software to Indian companies. Customers pay a flat **₹250 per employee per month (PEPM)**, whatever their company size. The CEO believes this price is losing small companies and wants to know whether to change it for companies with **10 to 50 employees**.\n\nYou are the Business Analyst. The CEO asks you for a recommendation in 20 minutes.\n\n## Facts you can use\n\n- Average company in the 10 to 50 segment has **35 employees**.\n- Variable cost to serve is shown in Exhibit 1. Fixed cost of the SMB team and product is **₹60 lakh per month**.\n- Sales and marketing cost is **₹1,500 per prospect worked**.\n- The team works about **1,000 qualified SMB prospects a month**.\n- Pilot win rates (share of worked prospects who sign up):\n  - Option A, keep ₹250 PEPM: **6%**\n  - Option B, Starter tier at ₹180 PEPM: **11%**\n- Use the churn in Exhibit 4 for the price tier each option falls into.\n\n## Your task\n\n1. Structure the problem and say what the CEO should decide.\n2. Use Exhibits 1 to 4 to set a sensible price range.\n3. Compare Option A (keep ₹250) with Option B (₹180 Starter tier) for the SMB segment.\n4. Give a clear recommendation, with the main risks.\n\nLead with your answer.",
+  "data": [
+    {
+      "title": "Exhibit 1: Cost to serve per employee per month",
+      "columns": ["Cost component", "₹ per employee per month"],
+      "rows": [
+        ["Cloud hosting and data", 18],
+        ["Statutory compliance updates (tax, PF and ESI rules)", 22],
+        ["Customer support and onboarding (amortised)", 30],
+        ["Third-party licences (e-sign, SMS, bank APIs)", 10],
+        ["Total variable cost to serve", 80]
+      ],
+      "unit": "₹ PEPM"
+    },
+    {
+      "title": "Exhibit 2: Competitor price points (fictional vendors)",
+      "columns": ["Vendor", "Target company size", "Price (₹ PEPM)", "What is included"],
+      "rows": [
+        ["Ledgerly Payroll", "10 to 250 employees", 120, "Payroll and payslips only"],
+        ["Sarthi Payroll", "10 to 50 employees", 150, "Payroll and basic compliance filings"],
+        ["Nimbus Pay", "10 to 50 employees", 190, "Payroll, compliance, e-sign, employee self-service"],
+        ["Vetta HR Suite", "51 to 1,000 employees", 280, "Payroll, HR, attendance and compliance"]
+      ],
+      "unit": "₹ PEPM"
+    },
+    {
+      "title": "Exhibit 3: Willingness to pay by company size (survey of 600 HR and finance heads)",
+      "columns": ["Segment (employees)", "Companies in target market", "Average employees per company", "Median willingness to pay (₹ PEPM)", "Share willing to pay ₹180", "Share willing to pay ₹250"],
+      "rows": [
+        ["10 to 50", 18000, 35, 170, "44%", "9%"],
+        ["51 to 250", 6000, 120, 265, "88%", "61%"],
+        ["251 to 1,000", 1200, 520, 340, "97%", "84%"]
+      ],
+      "unit": "mixed (see column headers)"
+    },
+    {
+      "title": "Exhibit 4: Monthly logo churn by price tier (existing base, 12-month average)",
+      "columns": ["Price tier (₹ PEPM)", "Monthly churn (%)"],
+      "rows": [
+        ["Below ₹150", 3.4],
+        ["₹150 to ₹199", 2.2],
+        ["₹200 to ₹249", 3.0],
+        ["₹250 and above", 3.9]
+      ],
+      "unit": "%"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "Kaaryam charges ₹250 per employee per month for every customer. The CEO wants to know whether to change this for companies with 10 to 50 employees. How would you approach it?",
+      "expect": "Asks what the CEO is optimising for (profit, growth or share) and confirms the time frame. Frames the problem as a choice of price for one segment, with a clear decision.",
+      "hint": "Before you pick a framework, ask what success looks like for the CEO over the next two years."
+    },
+    {
+      "say": "Good. Assume the goal is profitable growth over two years. Which pricing approaches would you use, and how would you combine them?",
+      "expect": "Names cost-plus (a floor), competitor-based (a reference) and value-based (a ceiling from willingness to pay). Says the answer is a range from triangulating the three, not one number.",
+      "hint": "Each method answers a different question: what it costs us, what others charge, and what customers will pay.",
+      "reveal": "Exhibit 1: Cost to serve per employee per month"
+    },
+    {
+      "say": "What does it cost us to serve one employee for one month?",
+      "expect": "Adds the four lines in Exhibit 1 to get ₹80 PEPM. Notes that this is a variable cost and that the fixed cost of the team is separate.",
+      "hint": "Add up every cost line in the exhibit. Do not use the fixed team cost here."
+    },
+    {
+      "say": "Using cost-plus, what price gives us a 50% gross margin?",
+      "expect": "Calculates price = cost divided by (1 minus margin) = 80 divided by 0.5 = ₹160 PEPM. States that this is the floor for a 50% margin.",
+      "hint": "Gross margin is (price minus cost) divided by price. Rearrange it to solve for price."
+    },
+    {
+      "say": "Now the competitors. Here are the prices in the market. Where does the 10 to 50 segment sit?",
+      "expect": "Uses only the vendors that serve 10 to 50 employee companies (₹120, ₹150, ₹190). Median is ₹150. Notes that ₹250 is above all three, and that Nimbus at ₹190 includes e-sign and compliance.",
+      "hint": "Compare like with like. Leave out the vendor that targets 51 and above.",
+      "reveal": "Exhibit 2: Competitor price points (fictional vendors)"
+    },
+    {
+      "say": "Now the customer side. What does the survey tell us about willingness to pay for each size segment?",
+      "expect": "Reads the medians: ₹170 for 10 to 50, ₹265 for 51 to 250, ₹340 for 251 and above. Says that one flat price does not fit all three segments and that the 10 to 50 segment is the one priced out at ₹250.",
+      "hint": "Look at the median and the share willing to pay ₹250 for each segment, not just one of them.",
+      "reveal": "Exhibit 3: Willingness to pay by company size (survey of 600 HR and finance heads)"
+    },
+    {
+      "say": "Why not keep ₹250 for everyone?",
+      "expect": "Says only 9% of the 18,000 companies in the 10 to 50 segment would pay ₹250, while 61% of the 51 to 250 segment would. Keeping ₹250 for 51 to 250 captures value there, and the 10 to 50 segment needs a lower tier.",
+      "hint": "Multiply the share of companies by the number of companies in each segment. Which segment is the bigger pool of lost demand?"
+    },
+    {
+      "say": "Next, churn. How does churn change with price tier, and why does it matter for the two options?",
+      "expect": "Uses 3.9% monthly churn for ₹250 and above, and 2.2% for ₹150 to ₹199. Explains that churn cuts customer lifetime value, so a low churn rate can offset a lower price.",
+      "hint": "A lower churn rate means a longer customer life. Check which tier each option falls into.",
+      "reveal": "Exhibit 4: Monthly logo churn by price tier (existing base, 12-month average)"
+    },
+    {
+      "say": "Compare Option A (keep ₹250) with Option B (₹180 Starter tier) for an average 35-employee company. Use the pilot data in the prompt. Walk me through margin, lifetime value and CAC payback.",
+      "expect": "Works per company first: revenue ₹8,750 vs ₹6,300 a month, cost ₹2,800, contribution ₹5,950 vs ₹3,500. Gross margin 68% vs 56%. CAC is ₹1,500 divided by win rate: ₹25,000 vs ₹13,636. LTV is about ₹1.53 lakh vs ₹1.59 lakh. CAC payback is about 4.2 months vs 3.9 months. Multiplies by 1,000 prospects to compare the total pool.",
+      "hint": "Do the calculation for one company first, then multiply by prospects times win rate. Show the lifetime value pool for each option."
+    },
+    {
+      "say": "How many paying companies does each option need to cover the ₹60 lakh fixed cost, and which option would you choose? What is the biggest risk?",
+      "expect": "Break-even is about 1,009 companies under A and about 1,714 under B. States the answer first: choose B for the 10 to 50 segment, keep ₹250 for 51 and above, gate the Starter tier by headcount to stop cannibalisation. Names the risks: win rate may not hold at scale, lower gross margin, and competitor response.",
+      "hint": "Lead with the recommendation, then give the one or two numbers that decide it. Name the biggest risk and how you would test it."
+    }
+  ],
+  "modelSolution": {
+    "structure": "## Issue tree\n\n- **Goal:** Should Kaaryam change its flat ₹250 PEPM price for companies with 10 to 50 employees, to grow profitably?\n  - **1. Price floor (cost-plus)**\n    - Variable cost to serve is ₹80 PEPM (Exhibit 1).\n    - A 50% gross margin needs a price of ₹160 PEPM.\n  - **2. Market reference (competitor-based)**\n    - Vendors for 10 to 50 employees charge ₹120 to ₹190. Median ₹150 (Exhibit 2).\n    - ₹250 is above every vendor in the segment.\n  - **3. Customer ceiling (value-based)**\n    - Median willingness to pay: ₹170 (10 to 50), ₹265 (51 to 250), ₹340 (251 and above) (Exhibit 3).\n  - **4. Segmentation**\n    - Only 9% of 10 to 50 companies will pay ₹250, but 61% of 51 to 250 companies will.\n    - One price cannot fit both. Use a separate tier for the 10 to 50 segment.\n  - **5. Tiering and unit economics**\n    - Compare A (₹250, churn 3.9%, win rate 6%) with B (₹180, churn 2.2%, win rate 11%).\n    - Check margin, LTV, CAC payback, break-even customers and the total value pool.\n  - **6. Risks**\n    - Cannibalisation of the 51 to 250 segment, win-rate assumption, lower gross margin, competitor response, and feature gating.\n\n**Triangulated range:** ₹160 (cost-plus floor for a 50% margin) to ₹180 (top of the value range). Median willingness to pay is ₹170, and 44% of the segment would pay ₹180, so ₹180 is a stretch but viable. It also sits above the ₹150 competitor median and below Nimbus at ₹190, which includes e-sign and compliance. Option B at ₹180 sits at the top of this range.",
+    "math": [
+      {
+        "step": "Variable cost to serve per 35-employee company per month: 80 × 35",
+        "expr": "80*35",
+        "value": 2800,
+        "unit": "₹"
+      },
+      {
+        "step": "Cost-plus floor for a 50% gross margin: cost divided by (1 minus margin)",
+        "expr": "80/(1-0.5)",
+        "value": 160,
+        "unit": "₹ PEPM"
+      },
+      {
+        "step": "Competitor median for 10 to 50 segment: median of ₹120, ₹150, ₹190",
+        "expr": "median([120,150,190])",
+        "value": 150,
+        "unit": "₹ PEPM"
+      },
+      {
+        "step": "Unit contribution margin per company, Option A (₹250): revenue 250 × 35 minus cost 2,800",
+        "expr": "contribution_margin(250*35, 80*35)",
+        "value": 5950,
+        "unit": "₹ per month"
+      },
+      {
+        "step": "Unit contribution margin per company, Option B (₹180): revenue 180 × 35 minus cost 2,800",
+        "expr": "contribution_margin(180*35, 80*35)",
+        "value": 3500,
+        "unit": "₹ per month"
+      },
+      {
+        "step": "Gross margin, Option A: contribution 5,950 divided by revenue 8,750",
+        "expr": "pct(contribution_margin(250*35, 80*35), 250*35)",
+        "value": 68,
+        "unit": "%"
+      },
+      {
+        "step": "Gross margin, Option B: contribution 3,500 divided by revenue 6,300",
+        "expr": "pct(contribution_margin(180*35, 80*35), 180*35)",
+        "value": 55.56,
+        "unit": "%"
+      },
+      {
+        "step": "CAC per won company, Option A: ₹1,500 cost per prospect divided by 6% win rate",
+        "expr": "1500/0.06",
+        "value": 25000,
+        "unit": "₹"
+      },
+      {
+        "step": "CAC per won company, Option B: ₹1,500 cost per prospect divided by 11% win rate",
+        "expr": "1500/0.11",
+        "value": 13636.36,
+        "unit": "₹"
+      },
+      {
+        "step": "Customer lifetime value (gross profit basis), Option A: revenue 8,750 times 68% gross margin divided by 3.9% monthly churn",
+        "expr": "ltv(250*35, contribution_margin(250*35, 80*35)/(250*35), 0.039)",
+        "value": 152564,
+        "unit": "₹"
+      },
+      {
+        "step": "Customer lifetime value (gross profit basis), Option B: revenue 6,300 times 55.56% gross margin divided by 2.2% monthly churn",
+        "expr": "ltv(180*35, contribution_margin(180*35, 80*35)/(180*35), 0.022)",
+        "value": 159091,
+        "unit": "₹"
+      },
+      {
+        "step": "CAC payback, Option A: CAC 25,000 divided by monthly gross profit per company (5,950)",
+        "expr": "cac_payback_months(1500/0.06, 250*35, 0.68)",
+        "value": 4.2,
+        "unit": "months"
+      },
+      {
+        "step": "CAC payback, Option B: CAC 13,636 divided by monthly gross profit per company (3,500)",
+        "expr": "cac_payback_months(1500/0.11, 180*35, 3500/6300)",
+        "value": 3.9,
+        "unit": "months"
+      },
+      {
+        "step": "Break-even paying companies, Option A: fixed ₹60 lakh divided by contribution 5,950",
+        "expr": "break_even_units(6000000, 250*35, 80*35)",
+        "value": 1008.4,
+        "unit": "companies"
+      },
+      {
+        "step": "Break-even paying companies, Option B: fixed ₹60 lakh divided by contribution 3,500",
+        "expr": "break_even_units(6000000, 180*35, 80*35)",
+        "value": 1714.3,
+        "unit": "companies"
+      },
+      {
+        "step": "New monthly revenue (MRR) from 1,000 prospects, Option A: 1,000 × 6% × 8,750",
+        "expr": "1000*0.06*250*35",
+        "value": 525000,
+        "unit": "₹"
+      },
+      {
+        "step": "New monthly revenue (MRR) from 1,000 prospects, Option B: 1,000 × 11% × 6,300",
+        "expr": "1000*0.11*180*35",
+        "value": 693000,
+        "unit": "₹"
+      },
+      {
+        "step": "Lifetime value pool from 1,000 prospects, Option A: 60 wins × LTV 152,564",
+        "expr": "1000*0.06*ltv(250*35, contribution_margin(250*35, 80*35)/(250*35), 0.039)",
+        "value": 9153846,
+        "unit": "₹"
+      },
+      {
+        "step": "Lifetime value pool from 1,000 prospects, Option B: 110 wins × LTV 159,091",
+        "expr": "1000*0.11*ltv(180*35, contribution_margin(180*35, 80*35)/(180*35), 0.022)",
+        "value": 17500000,
+        "unit": "₹"
+      },
+      {
+        "step": "Ratio of lifetime value pools, Option B to Option A",
+        "expr": "17500000/9153846",
+        "value": 1.91,
+        "unit": "x"
+      },
+      {
+        "step": "Net LTV pool after prospecting cost (1,000 × ₹1,500 = ₹15 lakh), Option A: gross pool minus ₹15 lakh",
+        "expr": "1000*0.06*ltv(250*35, contribution_margin(250*35, 80*35)/(250*35), 0.039)-1000*1500",
+        "value": 7653846,
+        "unit": "₹"
+      },
+      {
+        "step": "Net LTV pool after prospecting cost (1,000 × ₹1,500 = ₹15 lakh), Option B: gross pool minus ₹15 lakh",
+        "expr": "1000*0.11*ltv(180*35, contribution_margin(180*35, 80*35)/(180*35), 0.022)-1000*1500",
+        "value": 16000000,
+        "unit": "₹"
+      },
+      {
+        "step": "Ratio of net lifetime value pools, Option B to Option A",
+        "expr": "(1000*0.11*ltv(180*35, contribution_margin(180*35, 80*35)/(180*35), 0.022)-1000*1500)/(1000*0.06*ltv(250*35, contribution_margin(250*35, 80*35)/(250*35), 0.039)-1000*1500)",
+        "value": 2.09,
+        "unit": "x"
+      }
+    ],
+    "recommendation": "**Answer first: move the 10 to 50 employee segment to a ₹180 PEPM Starter tier. Keep ₹250 PEPM for companies with more than 50 employees.**\n\n- **Why B beats A for the SMB segment:** At 11% win rate, B creates about ₹1.75 crore of lifetime value from every 1,000 prospects, against about ₹91.5 lakh for A (1.9 times more). Net of the ₹15 lakh prospecting spend, that is about ₹1.60 crore against ₹76.5 lakh (2.1 times more). CAC payback is faster (3.9 vs 4.2 months) because the cheaper CAC more than offsets the lower margin.\n- **Trade-off to state:** B needs about 1,714 paying companies to cover the ₹60 lakh fixed cost, against about 1,009 for A. Lower gross margin (56% vs 68%) means B needs more volume.\n- **Why not a flat price cut:** Companies with 51 to 250 employees will pay a median ₹265, so cutting their price gives away value. Gate the Starter tier by headcount (10 to 50 employees only) to stop cannibalisation.\n- **Risks to test before rollout:** the 11% win rate may fall at scale; competitors may respond at ₹150 to ₹190; the Starter tier must not cut service quality (cost to serve stays ₹80 PEPM).\n- **Next step:** run a 6-month pilot in two cities, track win rate, churn and break-even, and set a go or no-go rule before a full launch. A Scale tier for 251 and above companies is a separate test."
+  },
+  "scorecard": [
+    {
+      "criterion": "Structure and framing",
+      "weight": 20,
+      "excellent": "Clarifies the CEO's goal first. Uses a clear issue tree covering cost-plus, competitor and value-based pricing, and says the answer is a range.",
+      "poor": "Jumps to a number with no framing, or uses one method only."
+    },
+    {
+      "criterion": "Quantitative analysis",
+      "weight": 30,
+      "excellent": "Gets ₹80 cost to serve, ₹160 cost-plus floor, contribution per company, LTV, CAC payback and break-even right. Shows the working, and checks units (per company, per month, per prospect).",
+      "poor": "Mixes per-employee and per-company figures, or gives a number with no working."
+    },
+    {
+      "criterion": "Customer and competitor insight",
+      "weight": 20,
+      "excellent": "Uses the survey by segment, finds that ₹250 prices out the 10 to 50 segment while 51 to 250 will pay it, and compares like with like in the competitor set.",
+      "poor": "Uses only the average, or compares with vendors that serve a different segment."
+    },
+    {
+      "criterion": "Risks and trade-offs",
+      "weight": 15,
+      "excellent": "Names the break-even trade-off, cannibalisation, win-rate risk and competitor response, and suggests a test with a go or no-go rule.",
+      "poor": "Lists no risks, or lists generic risks with no link to the numbers."
+    },
+    {
+      "criterion": "Communication and answer-first",
+      "weight": 15,
+      "excellent": "Gives the recommendation in the first 30 seconds, then the two or three numbers that decide it. Clear and concise.",
+      "poor": "Ends with the answer after a long walk through the data, or does not commit to a recommendation."
+    }
+  ]
+}

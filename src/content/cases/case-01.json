@@ -1,0 +1,197 @@
+{
+  "id": "case-01",
+  "title": "Margin squeeze at a Gurugram packaged-snacks maker",
+  "type": "profitability",
+  "priority": "P0",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "days": [8],
+  "prompt": "## Client situation\n\nKesar Crunch Foods Pvt Ltd (fictional) is a packaged-snacks maker based in Gurugram. It sells namkeen and potato-based chips across India through three channels: general trade (kirana stores and distributors), modern trade (supermarket chains) and quick commerce plus e-commerce.\n\nThe company's revenue grew from about ₹ 396 crore in FY24 to about ₹ 526 crore in FY26. Over the same period, EBITDA margin fell from about 18.2% to about 14.0%. The board has asked your team for a view within 20 minutes.\n\n## The question\n\n**Why has Kesar Crunch's EBITDA margin fallen by about 4 percentage points over FY24 to FY26, and what should the company do about it?**\n\nAssume the company's finance team has shared the exhibits below. All money figures are in ₹ crore unless marked otherwise. Per-kg figures are in ₹ per kg. FY26 volume is 10,000 tonnes.\n\n- Exhibit 1: three-year P&L with cost split by raw material\n- Exhibit 2: unit economics per kg\n- Exhibit 3: channel mix and trade terms\n- Exhibit 4: operating expenses by head\n\nYou can ask the interviewer for more data at any point.",
+  "data": [
+    {
+      "title": "Exhibit 1: Three-year P&L summary (₹ cr)",
+      "columns": ["Line item (₹ cr)", "FY24", "FY25", "FY26"],
+      "rows": [
+        ["Volume sold (tonnes)", 8000, 9000, 10000],
+        ["Gross sales", 440.0, 517.5, 600.0],
+        ["Trade terms (discounts and margins to channels)", 44.0, 56.9, 74.4],
+        ["Net revenue", 396.0, 460.6, 525.6],
+        ["Edible oil (palm and blends)", 56.0, 75.6, 104.0],
+        ["Flour (maida and atta)", 44.0, 49.5, 56.0],
+        ["Potato and corn", 36.0, 40.5, 46.0],
+        ["Spices and seasoning", 20.0, 22.5, 26.0],
+        ["Packaging", 52.0, 57.6, 62.0],
+        ["Conversion cost (labour, power, plant overhead)", 56.0, 64.8, 74.0],
+        ["Total COGS", 264.0, 310.5, 368.0],
+        ["Gross profit", 132.0, 150.1, 157.6],
+        ["Operating expenses (selling, distribution, G&A)", 60.0, 66.0, 84.0],
+        ["EBITDA", 72.0, 84.1, 73.6]
+      ],
+      "unit": "₹ cr"
+    },
+    {
+      "title": "Exhibit 2: Unit economics per kg (₹ per kg)",
+      "columns": ["Per kg (₹)", "FY24", "FY25", "FY26"],
+      "rows": [
+        ["Gross price (before trade terms)", 550, 575, 600],
+        ["Trade terms per kg", 55.0, 63.3, 74.4],
+        ["Net price per kg", 495.0, 511.8, 525.6],
+        ["Edible oil", 70, 84, 104],
+        ["Flour", 55, 55, 56],
+        ["Potato and corn", 45, 45, 46],
+        ["Spices and seasoning", 25, 25, 26],
+        ["Packaging", 65, 64, 62],
+        ["Conversion cost", 70, 72, 74],
+        ["Total COGS per kg", 330, 345, 368],
+        ["Gross profit per kg", 165.0, 166.8, 157.6],
+        ["Gross margin (%)", 33.3, 32.6, 30.0]
+      ],
+      "unit": "₹ per kg"
+    },
+    {
+      "title": "Exhibit 3: Channel mix and trade terms",
+      "columns": ["Channel", "FY24 share of gross sales (%)", "FY26 share of gross sales (%)", "Trade terms (% of gross sales)"],
+      "rows": [
+        ["General trade (kirana and distributors)", 70, 40, 8.0],
+        ["Modern trade (supermarket chains)", 20, 35, 12.0],
+        ["Quick commerce and e-commerce", 10, 25, 20.0],
+        ["Total (blended trade terms: 10.0% in FY24, 12.4% in FY26)", 100, 100, "Channel rates held flat FY24 to FY26"]
+      ],
+      "unit": "%"
+    },
+    {
+      "title": "Exhibit 4: Operating expenses by head (₹ cr)",
+      "columns": ["Opex head (₹ cr)", "FY24", "FY25", "FY26"],
+      "rows": [
+        ["Selling and distribution", 40.0, 44.0, 58.0],
+        ["General and administrative", 20.0, 22.0, 26.0],
+        ["Total operating expenses", 60.0, 66.0, 84.0],
+        ["Opex as % of net revenue", 15.2, 14.3, 16.0]
+      ],
+      "unit": "₹ cr"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "The board is worried about margins at Kesar Crunch. How would you approach this question?",
+      "expect": "Clarifies the metric (EBITDA margin, not just absolute profit), the time frame (FY24 to FY26) and the goal (diagnose and recommend). Says they will split the problem into revenue and cost before drilling down.",
+      "hint": "Ask what the board means by margin and over which years. Then say how you will split the problem."
+    },
+    {
+      "say": "Lay out your issue tree for EBITDA margin.",
+      "expect": "A MECE tree: EBITDA margin = gross margin minus opex as a percent of revenue. Gross margin splits into net price (gross price and trade terms, including channel mix) and unit cost (raw materials, packaging, conversion). Opex splits into selling and distribution, and G&A.",
+      "hint": "Start with the identity: EBITDA margin = gross margin minus opex ratio. Then split price from unit cost."
+    },
+    {
+      "say": "Here is the three-year P&L.",
+      "reveal": "Exhibit 1: Three-year P&L summary (₹ cr)",
+      "expect": "Calculates margins: EBITDA about 18.2%, 18.3%, then 14.0%. Gross margin falls from 33.3% to 30.0%. Revenue grows about 33% while EBITDA grows only about 2%. Notes that opex grows faster than revenue.",
+      "hint": "Convert every line to a percent of net revenue before comparing years."
+    },
+    {
+      "say": "Where is the gross margin going? Use the per-kg view.",
+      "reveal": "Exhibit 2: Unit economics per kg (₹ per kg)",
+      "expect": "Finds that edible oil per kg rises from ₹ 70 to ₹ 104 (about 49%). Other raw materials and packaging are roughly flat. Conversion cost rises by ₹ 4. Says the oil line is the main cost driver.",
+      "hint": "Compare each cost line per kg across FY24 and FY26. Which line moved most?"
+    },
+    {
+      "say": "Is pricing the problem, or is it something else?",
+      "reveal": "Exhibit 3: Channel mix and trade terms",
+      "expect": "Notes that gross price rises 9.1% (₹ 550 to ₹ 600) but net price rises only about 6% (₹ 495 to ₹ 525.6). Separates the rate effect (trade terms held flat by channel) from the mix effect (shift toward modern trade and quick commerce with higher trade terms).",
+      "hint": "Ask: if the channel mix had not changed, what would the blended trade rate be in FY26?"
+    },
+    {
+      "say": "Build a per-kg gross profit bridge from FY24 to FY26.",
+      "expect": "Bridge from ₹ 165 to ₹ 157.6 per kg: gross price at constant mix plus ₹ 45, channel mix minus ₹ 14.4, edible oil minus ₹ 34, other costs minus ₹ 4. Checks that the bridge adds up.",
+      "hint": "Start with the gross price change at the FY24 trade rate of 10%. Then take the mix effect separately."
+    },
+    {
+      "say": "How much of the cost increase is explained by oil, and what does that mean for margin?",
+      "expect": "Oil explains about 89% of the ₹ 38 per kg rise in unit cost. Oil as a share of net revenue rises from about 14.1% to about 19.8%, a rise of about 5.6 points. That is more than the 3.3 point gross margin fall, so the price and mix gain only partly offsets it.",
+      "hint": "Divide the oil increase by the total cost increase. Then express oil as a percent of net revenue in each year."
+    },
+    {
+      "say": "What about the costs below gross profit?",
+      "reveal": "Exhibit 4: Operating expenses by head (₹ cr)",
+      "expect": "Opex rises from ₹ 60 cr to ₹ 84 cr, which is 40%, faster than revenue (about 33%). Selling and distribution, up 45%, is the main driver. Opex as a share of revenue rises from 15.2% to 16.0%.",
+      "hint": "Which opex head grew fastest? Is that growth tied to the channels that are growing?"
+    },
+    {
+      "say": "What net price would restore the FY24 gross margin, and what is the price rise as a percent?",
+      "expect": "At FY26 unit cost of ₹ 368 per kg and a 33.3% target margin, net price needed is about ₹ 552 per kg (368 divided by 0.667). That is a rise of about ₹ 26.4 per kg, or about 5.0% on ₹ 525.6. Mentions volume and elasticity risk and suggests testing on premium SKUs first.",
+      "hint": "Required net price = unit cost divided by (1 minus target gross margin)."
+    },
+    {
+      "say": "The oil price may fall next year. Why not wait for it to come down?",
+      "expect": "Does not bank on a reversal. Notes that a return to FY25 oil cost of ₹ 84 per kg would add about ₹ 20 per kg, but that is not in the company's control. Suggests hedging and a trade-term reset as actions that do not depend on the commodity cycle.",
+      "hint": "Ask yourself: what is in the company's control, and what is not?"
+    },
+    {
+      "say": "What levers would you recommend, and what would you need to check first?",
+      "expect": "Answer first: the margin loss comes from oil cost and channel mix, with opex as a secondary driver. Recommends a price increase, a trade-term reset in quick commerce and modern trade, oil hedging and cost-to-serve targets. Names risks (volume loss, distributor conflict, oil cycle). Asks for SKU-level margins, channel contracts, elasticity data and opex by channel.",
+      "hint": "Lead with the answer in 30 seconds. Then give the levers with a rough size for each."
+    },
+    {
+      "say": "Summarise in two sentences what you would tell the board.",
+      "expect": "Two clear sentences: the margin fell from 18.2% to 14.0% mainly because edible oil cost per kg rose about 49% and channel mix shifted toward high-trade-term channels. Recommend a price and trade-term reset, oil hedging and opex controls, with a 90-day pilot to test the price rise.",
+      "hint": "Keep to cause, size and action. Leave out the workings."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Issue tree (MECE)**\n\nEBITDA margin (18.2% to 14.0%)\n- A. Gross margin (33.3% to 30.0%)\n  - A1. Net price per kg (₹ 495 to ₹ 525.6)\n    - Gross price at constant mix (₹ 550 to ₹ 600)\n    - Channel mix and trade terms (10.0% to 12.4% blended)\n  - A2. Unit cost per kg (₹ 330 to ₹ 368)\n    - Edible oil (₹ 70 to ₹ 104)\n    - Other raw materials and packaging\n    - Conversion cost\n- B. Opex as % of net revenue (15.2% to 16.0%)\n  - Selling and distribution\n  - G&A\n\n**Approach:** First confirm the revenue versus cost split. Then drill into the largest driver on each side: oil on cost, mix on price. Finish with opex and a recommendation.\n\n**Key insight:** Revenue grew 33% but EBITDA grew 2%. Oil and channel mix absorbed most of the gross price gain.",
+    "math": [
+      { "step": "FY24 blended trade rate = channel shares (70%, 20%, 10%) x channel trade terms (8%, 12%, 20%)", "expr": "0.7*8+0.2*12+0.1*20", "value": 10.0, "unit": "%" },
+      { "step": "FY26 blended trade rate = channel shares (40%, 35%, 25%) x channel trade terms (8%, 12%, 20%)", "expr": "0.4*8+0.35*12+0.25*20", "value": 12.4, "unit": "%" },
+      { "step": "FY24 net price per kg = gross price x (1 minus blended trade rate)", "expr": "550*(1-0.10)", "value": 495, "unit": "₹/kg" },
+      { "step": "FY26 net price per kg = gross price x (1 minus blended trade rate)", "expr": "600*(1-0.124)", "value": 525.6, "unit": "₹/kg" },
+      { "step": "FY24 total unit cost = sum of cost lines (oil, flour, potato and corn, spices, packaging, conversion)", "expr": "70+55+45+25+65+70", "value": 330, "unit": "₹/kg" },
+      { "step": "FY26 total unit cost = sum of cost lines", "expr": "104+56+46+26+62+74", "value": 368, "unit": "₹/kg" },
+      { "step": "FY24 gross margin = (net price minus unit cost) / net price", "expr": "pct(495-330,495)", "value": 33.33, "unit": "%" },
+      { "step": "FY26 gross margin = (net price minus unit cost) / net price", "expr": "pct(525.6-368,525.6)", "value": 29.98, "unit": "%" },
+      { "step": "Share of the unit cost increase explained by edible oil = oil increase / total cost increase", "expr": "(104-70)/(368-330)*100", "value": 89.47, "unit": "%" },
+      { "step": "Channel mix effect on net price = (FY26 blended trade rate minus FY24 rate) x FY26 gross price", "expr": "(0.124-0.10)*600", "value": 14.4, "unit": "₹/kg" },
+      { "step": "Gross price effect at constant FY24 trade rate = gross price increase x (1 minus 10%)", "expr": "(600-550)*(1-0.10)", "value": 45, "unit": "₹/kg" },
+      { "step": "Gross profit per kg bridge: price +45, mix -14.4, oil -34, other costs -4 (total change should be -7.4)", "expr": "45-14.4-34-4", "value": -7.4, "unit": "₹/kg" },
+      { "step": "Net price needed to restore FY24 gross margin at FY26 unit cost = unit cost / (1 minus FY24 margin)", "expr": "368/(1-165/495)", "value": 552, "unit": "₹/kg" },
+      { "step": "Required net price rise in percent", "expr": "pct_change(525.6,552)", "value": 5.02, "unit": "%" },
+      { "step": "Volume effect on EBITDA: 2,000 extra tonnes at FY24 gross profit of ₹ 165 per kg", "expr": "2000*165/1e4", "value": 33, "unit": "₹ cr" },
+      { "step": "EBITDA bridge FY24 to FY26: FY24 EBITDA plus volume effect, minus per-kg margin loss, minus opex increase", "expr": "72+33-7.4-24", "value": 73.6, "unit": "₹ cr" },
+      { "step": "Annual value of trade-term reset (QC 20% to 16%, MT 12% to 10%) at FY26 gross sales and volume", "expr": "0.25*600*0.04+0.35*600*0.02", "value": 10.2, "unit": "₹ cr" },
+      { "step": "FY24 EBITDA margin = EBITDA / net revenue", "expr": "pct(72,396)", "value": 18.18, "unit": "%" },
+      { "step": "FY26 EBITDA margin = EBITDA / net revenue", "expr": "pct(73.6,525.6)", "value": 14.0, "unit": "%" }
+    ],
+    "recommendation": "**Answer first:** Kesar Crunch's EBITDA margin fell about 4.2 points (18.2% to 14.0%) because edible oil cost per kg rose by about ₹ 34 (about 49%), and because the mix shifted toward quick commerce and modern trade, which absorbed about ₹ 14.4 per kg of the ₹ 45 per kg gross price gain. Opex growth of ₹ 24 crore adds to the squeeze. Volume growth hid the problem in absolute profit.\n\n**Recommended actions:**\n1. **Price:** Test a net price rise of about 5% on the core SKUs (about ₹ 26 per kg). That restores the FY24 gross margin of 33.3%. Pilot in a few regions first to check volume loss.\n2. **Trade terms:** Cut quick commerce trade terms from 20% toward 16%, and modern trade from 12% toward 10%. Worth about ₹ 10 crore a year at FY26 volume.\n3. **Oil:** Hedge 6 to 12 months of edible oil needs and review blend options. A return to the FY25 oil cost would add about ₹ 20 per kg, but the company should not rely on it.\n4. **Opex:** Set cost-to-serve targets by channel for selling and distribution, which grew 45% against revenue growth of 33%.\n\n**Risks:** Price rises may cut volume. Distributors may push back on channel changes. Oil prices are volatile. Figures are fictional and must be checked against SKU-level margins and contract terms.\n\n**Next steps:** Get SKU-level P&L, channel contracts, oil purchase terms and opex by channel. Run a 90-day pilot of the price and trade-term changes."
+  },
+  "scorecard": [
+    {
+      "criterion": "Structure",
+      "weight": 20,
+      "excellent": "Starts by clarifying the metric and period. Builds a MECE tree that separates net price (including mix) from unit cost, and adds opex. Says how they will prioritise drill-downs.",
+      "poor": "Jumps to a list of ideas with no tree. Mixes price and cost, or misses opex entirely."
+    },
+    {
+      "criterion": "Quantitative",
+      "weight": 25,
+      "excellent": "Converts lines to percent of revenue and per-kg values. Gets the margins right (33.3% to 30.0%, EBITDA 18.2% to 14.0%). Builds a bridge that adds up, and computes the price needed to restore margin (about ₹ 552 per kg, about 5%).",
+      "poor": "Compares absolute rupee values across years without normalising. Makes arithmetic errors or does not check that the bridge adds up."
+    },
+    {
+      "criterion": "Insight and synthesis",
+      "weight": 25,
+      "excellent": "Connects the pieces: revenue up 33% but EBITDA up only 2%. Oil explains about 89% of the cost rise. Channel mix offsets much of the price gain. Sees that opex is a secondary driver.",
+      "poor": "Reads each exhibit separately and never links them. Treats gross price growth as a sign of health, or blames only oil without checking price."
+    },
+    {
+      "criterion": "Communication",
+      "weight": 15,
+      "excellent": "Answer first, in about 30 seconds. Uses short, clear sentences. Summarises at each stage. Ends with a two-sentence board summary.",
+      "poor": "Gives the answer last. Reads out numbers without saying what they mean. Rambles, or never summarises."
+    },
+    {
+      "criterion": "Business judgement",
+      "weight": 15,
+      "excellent": "Recommends a balanced set of actions: price, trade terms, hedging and opex. Sizes each lever, flags risks (volume, distributors, oil cycle), and does not rely on commodity prices falling. Proposes a pilot before a full rollout.",
+      "poor": "Recommends one action without sizing it, ignores volume and channel risks, or assumes oil prices will fall."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CaseList from '../../islands/CaseList';
+const cases = (await getCollection('cases')).map((e) => e.data).sort((a, b) => a.id.localeCompare(b.id));
+const items = cases.map((c) => ({ id: c.id, title: c.title, type: c.type, difficulty: c.difficulty, minutes: c.estimatedMinutes, days: c.days, priority: c.priority }));
+---
+<Base title="Case practice">
+  <div data-pagefind-body>
+    <h1 class="h-page" data-pagefind-meta="title">Case practice</h1>
+    <p class="sub mb-4">Interactive case runner: timer, interviewer prompts step by step, exhibits, model solution and a self-scored scorecard.</p>
+    <CaseList client:load items={items} />
+  </div>
+</Base>

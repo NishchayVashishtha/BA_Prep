@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist",
+    "build": "astro build && pagefind --site dist && node tools/precache.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "validate": ".venv/bin/python scripts/validate.py && astro sync"
@@ -30,6 +30,7 @@
     "remark-math": "^6.0.0",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
+    "sql.js": "^1.17.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "unified": "^11.0.5"

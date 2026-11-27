@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Checklists from '../../islands/Checklists';
+import { md } from '../../lib/md';
+const order = ['cl-24h', 'cl-2h', 'cl-morning-d13', 'cl-ppt-etiquette'];
+const lists = (await getCollection('checklists')).map((e) => ({ ...e.data, whenHtml: md(e.data.when) }))
+  .sort((a, b) => (order.indexOf(a.id) + 99) % 99 - (order.indexOf(b.id) + 99) % 99 || a.id.localeCompare(b.id));
+---
+<Base title="Checklists" wide>
+  <div data-pagefind-body>
+    <h1 class="h-page" data-pagefind-meta="title">Checklists</h1>
+    <p class="sub mb-4">Ticks are saved in this browser. Reset any list when you want to run it again.</p>
+    <Checklists client:load lists={lists} />
+  </div>
+</Base>

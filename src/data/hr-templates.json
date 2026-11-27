@@ -1,0 +1,202 @@
+{
+  "templates": [
+    {
+      "id": "tmay-30s",
+      "question": "Tell me about yourself (30 seconds).",
+      "category": "intro",
+      "template": "I am {{name}}. I am pursuing {{degree}} at {{university}}, with a CGPA of {{cgpa}}. I am a computer science student moving into finance and consulting. I want to start as a Business Analyst, where I can use data and Excel models to help a team make clear decisions.",
+      "tips": [
+        "Open with your name and degree, then give your direction in one line. Stop at 30 seconds.",
+        "Practise out loud with a timer. Aim for about 75 to 85 words.",
+        "End with the role you want, so the interviewer has a clear next question to ask.",
+        "Say your CGPA only if you are comfortable with it. It comes from your profile."
+      ]
+    },
+    {
+      "id": "tmay-60s",
+      "question": "Walk me through your background (60 seconds).",
+      "category": "intro",
+      "template": "I am {{name}}. I am pursuing {{degree}} at {{university}}, with a CGPA of {{cgpa}}. I am a computer science student moving into finance and consulting, and I want to start as a Business Analyst. My skills include {{skills}}. I have also completed {{certificates}}. My most recent role was {{internship}}. I am now building my finance base, starting with accounting, valuation and modelling, so I can contribute quickly on real analysis.",
+      "tips": [
+        "Keep the order: who you are, what you studied, what you did, and why this role.",
+        "The skills token fills the first six skills from your profile. When you speak, name only three or four that matter most for a Business Analyst.",
+        "Describe the internship in one honest sentence. Add a result only if you can defend it in a follow-up question.",
+        "Aim for about 130 to 150 words, then stop."
+      ]
+    },
+    {
+      "id": "tmay-2min",
+      "question": "Tell me about yourself (2 minutes).",
+      "category": "intro",
+      "template": "I am {{name}}. I am pursuing {{degree}} at {{university}}, with a CGPA of {{cgpa}}. I study computer science, and I am moving into finance and consulting because I enjoy problems where numbers need a clear story. Let me take you through my profile in three parts. First, my technical base. My skills include {{skills}}. Second, my learning. I have completed {{certificates}}. These gave me a working view of data analytics, dashboards and prompt-based AI tools. Third, my experience. My most recent role was {{internship}}, and I can walk you through what I did there. Finally, why this role. I want to learn financial modelling and valuation on real mandates, and I am ready to work hard to build that skill.",
+      "tips": [
+        "Use three parts (skills, learning, experience) and name each part out loud so the listener can follow.",
+        "Do not repeat the 60-second version word for word. Add one concrete example from your story bank.",
+        "Finish with why this role and one line that links it to the Business Analyst responsibilities.",
+        "Aim for about 260 to 300 words. Time it at least twice."
+      ]
+    },
+    {
+      "id": "why-ba",
+      "question": "Why do you want to be a Business Analyst?",
+      "category": "motivation",
+      "template": "I want to be a Business Analyst because I like turning messy data into a clear answer that a decision maker can act on. My skills include {{skills}}. These map to the core tools of the job, and my certificates ({{certificates}}) gave me a start in data analytics and dashboards. I want to go deeper into finance, where analysis has the highest stakes.",
+      "tips": [
+        "Name one task you enjoy, such as turning messy data into a decision, and link it to a responsibility in the job description.",
+        "Show you know the role: analysis, KPI monitoring, financial models, and decks for senior people.",
+        "Do not say you want the job for the salary or the brand. Talk about the work.",
+        "Mention two or three tools at most, not the full skills list."
+      ]
+    },
+    {
+      "id": "why-consulting",
+      "question": "Why consulting, and why not only a corporate finance role?",
+      "category": "motivation",
+      "template": "I am interested in consulting because it exposes you to many problems in a short time, and it rewards clear, structured thinking. My computer science training has taught me to break a large problem into smaller parts, test each part and check the result. Consulting relies on the same habit, and the Business Analyst role supports Consultants directly, so I want to build that discipline in a client setting.",
+      "tips": [
+        "Be clear that you value the problem-solving habit, not only the prestige of the name.",
+        "Admit that you have not worked in consulting yet, then say what you would learn from it.",
+        "Tie the answer to the job: the role supports Consultants on strategy, investment and portfolio mandates.",
+        "Keep the comparison with corporate finance short and respectful."
+      ]
+    },
+    {
+      "id": "why-ps",
+      "question": "Why do you want to join Preferred Square?",
+      "category": "motivation",
+      "template": "I want to join Preferred Square because the Business Analyst role matches what I most want to learn: building financial and valuation models from scratch and supporting Consultants on strategy, investment and portfolio mandates. Due diligence, feasibility studies and transaction analysis are work where analysis changes a decision, and I want to learn that. The job also uses AI tools and prompt engineering for modelling, research and decks. My Excel and PowerPoint skills match what the role asks for, and my certificates ({{certificates}}) give me a base in AI-assisted work, so I can contribute early while I build deeper finance skills.",
+      "tips": [
+        "Use only job description facts: support on strategy, investment and portfolio mandates, building models from scratch, due diligence and feasibility work, and AI tools with prompt engineering.",
+        "Add one or two specific points from the Pre-Placement Talk on 7 Dec 2026, from your own notes. If you did not hear a point there, leave it out.",
+        "Do not claim knowledge of Preferred Square clients, deals or culture that you have not checked.",
+        "Say how your skills help from the start, and what you want to learn next."
+      ]
+    },
+    {
+      "id": "why-cs-finance",
+      "question": "You studied computer science. Why do you want to move into finance?",
+      "category": "motivation",
+      "template": "I am a computer science student, and I want to move into finance because the work that interests me most is the same kind of problem I already enjoy: structured questions that need data. I am honest that I have not worked in finance yet. I am building that base now, starting with accounting and valuation. Meanwhile my computer science skills help on the data side: SQL to pull and join data, Python to check it, Excel to model it, and Power BI to show it clearly.",
+      "tips": [
+        "State the gap first, then your plan to close it. Interviewers trust a clear gap statement more than a smooth story.",
+        "Do not say you have worked in finance. Say you are building that base.",
+        "Name one computer science skill that maps to a Business Analyst task, such as SQL for pulling data or Python for checks.",
+        "Do not blame your degree or make the move sound like an escape."
+      ]
+    },
+    {
+      "id": "strengths",
+      "question": "What are your strengths?",
+      "category": "self-assessment",
+      "template": "My main strength is that I break a problem into parts and check each part with data. My skills include {{skills}}, so I can pull data, test it and show the result clearly. I also learn new tools quickly. I completed {{certificates}}, which shows I can take on a new area and reach a working level on my own.",
+      "tips": [
+        "Pick two strengths that the job asks for, such as analysis, attention to detail and clear communication.",
+        "Give one short example for each strength, from your story bank.",
+        "Back up every claim with something you can show or describe in detail.",
+        "Do not list more than two or three strengths in one answer."
+      ]
+    },
+    {
+      "id": "weaknesses",
+      "question": "What is your biggest weakness?",
+      "category": "self-assessment",
+      "template": "My main weakness is finance depth. I am moving from computer science, so I have not yet built a strong base in accounting, valuation and corporate finance. To close this gap, I study one core topic each day, practise building small models in Excel, and check my work against worked examples. I am also working on explaining what a number means, not only what it is, so I can make my points clearly in a meeting.",
+      "tips": [
+        "Pick a real weakness, not a disguised strength such as perfectionism.",
+        "Show the fix in action: what you do now, and only claim a result that is true.",
+        "Keep it to two or three sentences, then move on.",
+        "Do not choose a weakness that is a must-have for the role. Saying you cannot use Excel would be a mistake here."
+      ]
+    },
+    {
+      "id": "five-year",
+      "question": "Where do you see yourself in five years?",
+      "category": "career",
+      "template": "In five years, I want to be a strong analyst who can own a valuation or due diligence workstream from start to finish and explain it clearly to a senior team. I want to build deep finance skills at Preferred Square and grow into work where I guide the analysis on client mandates. I see a long-term future in this kind of work, and I would welcome growth into a senior analyst or consultant role.",
+      "tips": [
+        "Keep it realistic: a growing analyst who owns more work over time, not a job title you cannot control.",
+        "Connect your growth to the scope of the role: models, due diligence and mandates.",
+        "Do not promise to stay forever. Say you want to build skills and grow over time.",
+        "Keep the answer under 45 seconds."
+      ]
+    },
+    {
+      "id": "why-hire",
+      "question": "Why should we hire you?",
+      "category": "fit",
+      "template": "You should hire me because I bring a useful mix for this role: a computer science base, my skills in {{skills}}, and a clear plan to build finance depth fast. I am honest about what I do not know yet, and I learn quickly, as my certificates ({{certificates}}) show. My CGPA is {{cgpa}}, and I can commit to a June 2027 joining once my degree is complete.",
+      "tips": [
+        "Match each point to a job requirement: Excel, PowerPoint, analysis, communication and AI tools.",
+        "Confirm your availability for a June 2027 joining date before you say it.",
+        "Keep the answer under 60 seconds and end with a clear commitment.",
+        "Do not say you are the best candidate. Show the fit with evidence instead."
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "id": "sample-01",
+      "question": "Walk me through your background (60 seconds).",
+      "candidate": "Ananya Rao, B.Com (Hons) + CFA Level I candidate",
+      "answer": "I am Ananya Rao, and I completed my B.Com (Hons) with a focus on accounting and finance. I am preparing for CFA Level I, so I am now studying valuation and portfolio concepts in depth. In a college project, I built a simple three-statement model for a fictional retail company and checked that the balance sheet balanced in every year. I am comfortable with Excel for modelling, pivot tables and lookups, and I have used Power BI to build a sales dashboard. My most recent internship was with an accounts team, where I helped reconcile monthly ledgers. Now I want to start as a Business Analyst, where I can build models and support consultants on real mandates. I learn quickly, and I can explain my numbers clearly."
+    },
+    {
+      "id": "sample-02",
+      "question": "What is your biggest weakness?",
+      "candidate": "Ananya Rao, B.Com (Hons) + CFA Level I candidate",
+      "answer": "My biggest weakness is speaking up in large groups. During my internship with the accounts team, I was quieter in month-end reviews than I should have been, even when I had a useful point. To fix this, I now write my main point in one sentence before each meeting and say it in the first minute. Since then I have shared my view earlier in team reviews, and I am still working on giving clear answers under pressure. My reviewers have told me my points are easier to follow now, and I will keep practising."
+    }
+  ],
+  "storySlots": [
+    {
+      "id": "story-leadership",
+      "prompt": "Leadership: describe a time you guided a group toward a goal, even without a formal title. Situation: what was happening. Task: what you had to achieve. Action: what you did, step by step. Result: what changed, with a number if you have one.",
+      "star": true
+    },
+    {
+      "id": "story-failure",
+      "prompt": "Failure: describe a time something you worked on did not go as planned. Situation: the context. Task: what you were responsible for. Action: what went wrong and what you did about it. Result: what you owned, and what you changed afterwards.",
+      "star": true
+    },
+    {
+      "id": "story-conflict",
+      "prompt": "Conflict: describe a time you disagreed with a teammate, a reviewer or a manager. Situation: the disagreement. Task: what needed to be decided. Action: how you raised your view and listened to theirs. Result: what was decided and how the working relationship went.",
+      "star": true
+    },
+    {
+      "id": "story-analytical",
+      "prompt": "Analytical thinking: describe a time you used data or logic to solve a problem. Situation: the problem. Task: the question you needed to answer. Action: the data you used, the method and the checks. Result: the decision it supported.",
+      "star": true
+    },
+    {
+      "id": "story-deadline",
+      "prompt": "Deadline pressure: describe a time you had to deliver under a tight deadline. Situation: the deadline and why it was tight. Task: what had to be done. Action: how you planned, what you prioritised and what you cut. Result: what you delivered and the outcome.",
+      "star": true
+    },
+    {
+      "id": "story-learning-fast",
+      "prompt": "Learning fast: describe a time you learned a new tool or topic quickly. Situation: why you needed it. Task: what you had to be able to do. Action: how you learned it and how you tested your understanding. Result: how you used it in real work.",
+      "star": true
+    },
+    {
+      "id": "story-detail",
+      "prompt": "Attention to detail: describe a time a small error would have mattered. Situation: the work and its audience. Task: what had to be correct. Action: how you checked for errors or prevented them. Result: what would have gone wrong, or what you caught.",
+      "star": true
+    },
+    {
+      "id": "story-feedback",
+      "prompt": "Feedback: describe a time you received critical feedback and acted on it. Situation: the work you had done. Task: what the feedback asked you to change. Action: what you changed and how you checked it. Result: how the next version was received.",
+      "star": true
+    },
+    {
+      "id": "story-initiative",
+      "prompt": "Initiative: describe a time you started something without being asked. Situation: the gap you noticed. Task: why you took it on. Action: what you did and who you involved. Result: what it produced and what you would do differently.",
+      "star": true
+    },
+    {
+      "id": "story-teamwork",
+      "prompt": "Teamwork: describe a time you worked in a team with people who had different skills. Situation: the team and the goal. Task: your role. Action: how you split the work and kept it on track. Result: what the team delivered and what you learned about working with others.",
+      "star": true
+    }
+  ]
+}

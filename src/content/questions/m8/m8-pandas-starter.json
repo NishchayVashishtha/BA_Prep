@@ -1,0 +1,141 @@
+{
+ "lesson": "m8-pandas-starter",
+ "module": "m8",
+ "practice": [
+  {
+   "id": "m8-pandas-starter-p01",
+   "module": "m8",
+   "topic": "groupby",
+   "priority": "P1",
+   "difficulty": "easy",
+   "type": "pandas",
+   "question": "DataFrames `portfolio_companies`, `monthly_kpis`, `customers`, `transactions`, `deals` are loaded (from the CSVs, plus `pd`). Set `result` to the **number of customers per segment** as a list of `[segment, count]` rows sorted by count descending then segment.",
+   "hint": "groupby + size, then sort_values with two keys.",
+   "solutionSteps": [
+    "Group customers by segment.",
+    "size() counts rows per group; reset_index(name='n').",
+    "Sort by n descending, segment ascending, convert to a list."
+   ],
+   "commonMistake": "Using count() on a column with NULLs, which skips them.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 150,
+   "tags": [
+    "groupby"
+   ],
+   "answer": "g = customers.groupby('segment').size().reset_index(name='n').sort_values(['n', 'segment'], ascending=[False, True])\nresult = g.values.tolist()",
+   "expected": [
+    [
+     "Consumer",
+     104
+    ],
+    [
+     "SMB",
+     96
+    ],
+    [
+     "Mid-market",
+     86
+    ],
+    [
+     "Enterprise",
+     28
+    ]
+   ]
+  },
+  {
+   "id": "m8-pandas-starter-p02",
+   "module": "m8",
+   "topic": "dedup",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "pandas",
+   "question": "`monthly_kpis` has duplicated rows. Set `result` to the **number of exact duplicate rows** (rows that repeat an earlier identical row).",
+   "hint": "duplicated() marks every repeat after the first occurrence.",
+   "solutionSteps": [
+    "Call duplicated() on the DataFrame.",
+    "Sum the booleans.",
+    "Convert to int."
+   ],
+   "commonMistake": "Using nunique() on one column, which does not find whole-row duplicates.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 150,
+   "tags": [
+    "dedup"
+   ],
+   "answer": "result = int(monthly_kpis.duplicated().sum())",
+   "expected": 2
+  },
+  {
+   "id": "m8-pandas-starter-p03",
+   "module": "m8",
+   "topic": "merge",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "pandas",
+   "question": "Merge `transactions` with `customers` and `portfolio_companies`. Set `result` to the total **successful** `amount_inr` for the company named `Nimbus Pay`, after dropping exact duplicate transaction rows, rounded to 0 decimals (a number).",
+   "hint": "drop_duplicates first, then two merges on the keys.",
+   "solutionSteps": [
+    "Remove duplicate rows and keep Success only.",
+    "Merge to customers then to companies on the id columns.",
+    "Filter the company name and sum amount_inr (NaN is skipped)."
+   ],
+   "commonMistake": "Merging before dropping duplicates inflates the sum.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 150,
+   "tags": [
+    "merge",
+    "dedup"
+   ],
+   "answer": "t = transactions.drop_duplicates()\nt = t[t['status'] == 'Success']\nm = t.merge(customers[['customer_id', 'company_id']], on='customer_id').merge(portfolio_companies[['company_id', 'name']], on='company_id')\nresult = float(round(m.loc[m['name'] == 'Nimbus Pay', 'amount_inr'].sum(), 0))",
+   "expected": 17148058.0
+  },
+  {
+   "id": "m8-pandas-starter-p04",
+   "module": "m8",
+   "topic": "nulls",
+   "priority": "P1",
+   "difficulty": "easy",
+   "type": "pandas",
+   "question": "Set `result` to the **share of `cash_cr` values that are missing** in `monthly_kpis`, as a percent rounded to 2 decimals (a number).",
+   "hint": "isna().mean() gives the fraction of True values.",
+   "solutionSteps": [
+    "isna() flags missing values.",
+    "mean() of booleans = fraction missing.",
+    "Multiply by 100 and round."
+   ],
+   "commonMistake": "Using `== None`, which does not detect NaN.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 150,
+   "tags": [
+    "nulls"
+   ],
+   "answer": "result = float(round(monthly_kpis['cash_cr'].isna().mean() * 100, 2))",
+   "expected": 2.49
+  },
+  {
+   "id": "m8-pandas-starter-p05",
+   "module": "m8",
+   "topic": "time-series",
+   "priority": "P1",
+   "difficulty": "hard",
+   "type": "pandas",
+   "question": "For company_id 1 in `monthly_kpis` (drop duplicates first), set `result` to the **3-month rolling average revenue** for `2026-06`, rounded to 2 decimals (a number).",
+   "hint": "Sort by month before rolling(3).mean().",
+   "solutionSteps": [
+    "Filter company 1, drop duplicates, sort by month.",
+    "rolling(3).mean() averages the current and two previous rows.",
+    "Read the value for 2026-06."
+   ],
+   "commonMistake": "Forgetting to sort, so the window mixes months.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 240,
+   "tags": [
+    "rolling",
+    "time-series"
+   ],
+   "answer": "k = monthly_kpis[monthly_kpis['company_id'] == 1].drop_duplicates().sort_values('month')\nk['roll'] = k['revenue_cr'].rolling(3).mean()\nresult = float(round(k.loc[k['month'] == '2026-06', 'roll'].iloc[0], 2))",
+   "expected": 33.9
+  }
+ ],
+ "quiz": []
+}

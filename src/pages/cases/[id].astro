@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CaseRunner from '../../islands/CaseRunner';
+import { md, mdInline } from '../../lib/md';
+import { url } from '../../lib/base';
+
+export async function getStaticPaths() {
+  const cases = await getCollection('cases');
+  return cases.map((e) => ({ params: { id: e.id }, props: { c: e.data } }));
+}
+const { c } = Astro.props;
+const norm = (s: string) => s.toLowerCase();
+const steps = c.interviewerScript.map((s) => {
+  const idx = s.reveal ? c.data.map((e, i) => (norm(s.reveal!).includes(norm(e.title)) || norm(e.title).includes(norm(s.reveal!)) ? i : -1)).filter((i) => i >= 0) : [];
+  return { sayHtml: md(s.say), expectHtml: mdInline(s.expect), hintHtml: mdInline(s.hint ?? 'Think about the structure first: what are the 2-3 drivers?'),
+    reveal: s.reveal, revealHtml: s.reveal && idx.length === 0 ? md(s.reveal) : '', exhibitIdx: idx };
+});
+const props = {
+  id: c.id, title: c.title, estimatedMinutes: c.estimatedMinutes, promptHtml: md(c.prompt), exhibits: c.data, steps,
+  structureHtml: md(c.modelSolution.structure), recommendationHtml: md(c.modelSolution.recommendation),
+  math: c.modelSolution.math.map((m) => ({ ...m, step: mdInline(m.step) })), scorecard: c.scorecard,
+};
+---
+<Base title={c.title} wide>
+  <article data-pagefind-body>
+    <nav class="mb-3 text-sm text-muted no-print"><a href={url('cases/')}>← All cases</a></nav>
+    <h1 class="h-page" data-pagefind-meta="title">{c.title}</h1>
+    <p class="sub mb-4"><span class={`tag tag-${c.priority}`}>{c.priority}</span> · {c.type} · {c.difficulty} · ~{c.estimatedMinutes} min{c.days.length > 0 && ` · Day ${c.days.join(', ')}`}</p>
+    <CaseRunner client:load {...props} />
+  </article>
+</Base>

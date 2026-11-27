@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import HrAnswers from '../../islands/HrAnswers';
+import data from '../../data/hr-templates.json';
+---
+<Base title="HR answers" wide>
+  <div data-pagefind-body>
+    <h1 class="h-page" data-pagefind-meta="title">HR answers</h1>
+    <p class="sub mb-4">Templates filled from your <a href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}profile/`}>profile</a>. Edit your profile and the answers update. Say them out loud, do not read them.</p>
+    <HrAnswers client:load templates={data.templates} samples={data.samples} storySlots={data.storySlots} />
+  </div>
+</Base>

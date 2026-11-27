@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import InterviewList from '../../islands/InterviewList';
+const items = (await getCollection('mockinterviews')).map((e) => ({ id: e.id, title: e.data.title, kind: e.data.kind, minutes: e.data.minutes, n: e.data.questions.length })).sort((a, b) => a.id.localeCompare(b.id));
+---
+<Base title="Mock interviews">
+  <div data-pagefind-body>
+    <h1 class="h-page" data-pagefind-meta="title">Mock interviews</h1>
+    <p class="sub mb-4">Scripted interviews: per-question timer, model answers and follow-ups, then a weighted rubric self-evaluation saved with your history.</p>
+    <InterviewList client:load items={items} />
+  </div>
+</Base>

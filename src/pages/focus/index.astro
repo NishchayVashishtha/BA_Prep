@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Focus from '../../islands/Focus';
+---
+<Base title="Focus tools" keepInFocus wide>
+  <h1 class="h-page">Focus tools</h1>
+  <p class="sub mb-4">Pomodoro, case timer, spoken-answer timer and the 2-minute pitch checklist.</p>
+  <Focus client:load />
+</Base>

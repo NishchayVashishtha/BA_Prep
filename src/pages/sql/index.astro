@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SqlPlayground from '../../islands/SqlPlayground';
+import { md, mdInline } from '../../lib/md';
+
+const col = await getCollection('questions');
+const sql: any[] = []; const pandas: any[] = [];
+for (const e of col) {
+  for (const [set, arr] of [['practice', e.data.practice], ['quiz', e.data.quiz]] as const) {
+    for (const q of arr) {
+      if (q.type !== 'sql' && q.type !== 'pandas') continue;
+      const base = { id: q.id, module: q.module, lesson: e.data.lesson, topic: q.topic, difficulty: q.difficulty, set,
+        questionHtml: md(q.question), hintHtml: md(q.hint), stepsHtml: q.solutionSteps.map((x) => mdInline(x)),
+        answer: String(q.answer ?? ''), expected: q.expected ?? null, orderMatters: !!q.orderMatters };
+      (q.type === 'sql' ? sql : pandas).push(base);
+    }
+  }
+}
+sql.sort((a, b) => a.id.localeCompare(b.id)); pandas.sort((a, b) => a.id.localeCompare(b.id));
+---
+<Base title="SQL playground" wide>
+  <div data-pagefind-body>
+    <h1 class="h-page" data-pagefind-meta="title">SQL playground</h1>
+    <p class="sub mb-4">Runs fully in your browser (sql.js / SQLite) on the PS practice dataset. Works offline once loaded. Ctrl+Enter runs a query.</p>
+    <SqlPlayground client:load sqlQuestions={sql} pandasQuestions={pandas} />
+  </div>
+</Base>

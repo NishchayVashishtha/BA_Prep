@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PrintButton from '../../components/PrintButton.astro';
+import { mdxComponents } from '../../lib/mdx-components';
+import { url } from '../../lib/base';
+
+export async function getStaticPaths() {
+  return (await getCollection('cheatsheets')).map((e) => ({ params: { id: e.id }, props: { entry: e } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} wide>
+  <article data-pagefind-body class="cheatsheet">
+    <nav class="mb-3 flex items-center justify-between text-sm text-muted no-print"><a href={url('cheatsheets/')}>← All cheat sheets</a><PrintButton /></nav>
+    <h1 class="h-page" data-pagefind-meta="title">{entry.data.title}</h1>
+    <div class="prose cs-body"><Content components={mdxComponents} /></div>
+  </article>
+</Base>
+<style is:global>
+  .cs-body { max-width: none; }
+  .cs-body h2 { margin-top: 1.2em; font-size: 1.15rem; }
+  @media print {
+    @page { size: A4; margin: 10mm; }
+    .cheatsheet { font-size: 8.5pt; line-height: 1.3; }
+    .cheatsheet .h-page { font-size: 14pt; margin: 0 0 4pt; }
+    .cs-body { column-count: 2; column-gap: 8mm; max-width: none; font-size: 8.5pt; line-height: 1.3; }
+    .cs-body h2 { font-size: 10pt; margin: 6pt 0 2pt; padding-top: 2pt; break-after: avoid; }
+    .cs-body p, .cs-body li { margin: 1.5pt 0; }
+    .cs-body ul, .cs-body ol { margin: 2pt 0; }
+    .cs-body table, .cs-body pre, .cs-body .callout { break-inside: avoid; font-size: 8pt; }
+    .cs-body pre { padding: 3pt; }
+    main > div { padding: 0 !important; max-width: none !important; }
+    main { padding: 0 !important; }
+  }
+</style>

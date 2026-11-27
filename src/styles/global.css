@@ -87,3 +87,28 @@ details > summary { cursor: pointer; }
 /* pagefind theming */
 #search-root { --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--fg); --pagefind-ui-background: var(--surface);
   --pagefind-ui-border: var(--border); --pagefind-ui-tag: var(--surface2); --pagefind-ui-font: inherit; }
+
+/* focus mode: hide chrome; hide page body unless it is the task itself (lesson / mock / focus tools) */
+html[data-focus] header nav, html[data-focus] #sidebar, html[data-focus] #scrim, html[data-focus] #menu-btn,
+html[data-focus] aside[aria-label="On this page"], html[data-focus] #search-btn { display: none !important; }
+html[data-focus] main { padding-left: 0 !important; padding-top: 7.5rem; }
+html[data-focus] main:not([data-keep-focus]) { display: none; }
+
+/* print: clean typography; cheat sheets fit one page */
+@page { margin: 12mm; }
+@media print {
+  html, body { background: #fff !important; color: #000 !important; }
+  :root, :root.dark { --bg: #fff; --surface: #fff; --surface2: #f4f4f4; --border: #bbb; --fg: #000; --muted: #333; --accent: #000; }
+  main { padding: 0 !important; } main > div { max-width: none !important; padding: 0 !important; }
+  #focus-bar, #search-dialog, button, .btn, [data-print], summary::marker { display: none !important; }
+  a { color: #000; text-decoration: none; }
+  .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #444; }
+  h1, h2, h3 { break-after: avoid; } table, figure, .card, .callout { break-inside: avoid; }
+  .cheatsheet { font-size: 9pt; line-height: 1.3; max-width: none; }
+  .cheatsheet h1 { font-size: 15pt; margin: 0 0 4pt; } .cheatsheet h2 { font-size: 11pt; margin: 7pt 0 3pt; padding: 0; border: 0; }
+  .cheatsheet h3 { font-size: 10pt; margin: 5pt 0 2pt; } .cheatsheet p, .cheatsheet li { margin: 1.5pt 0; }
+  .cheatsheet table { font-size: 8.5pt; } .cheatsheet th, .cheatsheet td { padding: 1pt 4pt; }
+  .cheatsheet.two-col { columns: 2; column-gap: 10mm; }
+  .cheatsheet .katex { font-size: 1em; }
+  .cheatsheet-page { break-after: page; }
+}
