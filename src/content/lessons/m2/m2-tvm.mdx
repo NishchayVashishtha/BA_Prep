@@ -1,0 +1,335 @@
+---
+id: m2-tvm
+module: m2
+title: Time Value of Money
+priority: P0
+estMinutes: 90
+prerequisites: [m5-si-ci]
+days: [3]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Money today is worth more than the same money later, and every DCF, loan, EMI and project appraisal is built on that one idea.
+---
+
+## TL;DR
+
+<TLDR>
+
+- ₹ 100 today is worth more than ₹ 100 next year because you can invest it (opportunity cost), inflation shrinks its buying power, and the future promise may not be paid (risk).
+- Future value: $FV = PV(1+r)^n$. Present value is the reverse: $PV = \dfrac{FV}{(1+r)^n}$.
+- Effective annual rate: $EAR = \left(1+\dfrac{r}{m}\right)^m - 1$, where $m$ is compounding periods per year. More frequent compounding means a higher EAR.
+- Rule of 72: years to double is roughly $72 / \text{rate in percent}$.
+- Ordinary annuity: $PV = C \cdot \dfrac{1-(1+r)^{-n}}{r}$. Annuity due (payments at the start of each period) is the same value times $(1+r)$.
+- Growing perpetuity: $PV = \dfrac{C_1}{r-g}$, valid only when $g \lt r$.
+- Project rules: accept if NPV is greater than 0; IRR is the rate that makes NPV exactly 0; payback ignores both time value and cash after the cut-off.
+
+</TLDR>
+
+## Learning objectives
+
+- Explain why a rupee now is worth more than a rupee later, in plain words.
+- Move money across time using future value and present value, and derive both formulas from compound interest.
+- Convert a nominal rate with any compounding frequency into an effective annual rate.
+- Value annuities, perpetuities and EMIs, and know which formula fits which cash-flow pattern.
+- Compute and compare NPV, IRR, payback, discounted payback and profitability index for a project, and explain when they disagree.
+
+## Why this matters at PS
+
+A Business Analyst at an advisory firm builds financial models: a DCF values a company by discounting its future free cash flows, a loan model computes EMIs, and a project model decides whether a plant is worth building. Every one of these is time value of money applied again and again. If you can move a cash flow through time quickly and explain the answer in two sentences, the modelling part of the interview becomes much easier. Excel functions such as FV, PV, PMT, NPV and IRR (see <L id="m4-excel-finance-functions">finance functions</L>) do the arithmetic, but you must know what they are doing.
+
+## L0 Intuition
+
+Think of a fixed deposit that pays 8% a year. Put ₹ 100 in today and it becomes ₹ 108 after one year. So ₹ 108 due next year is worth exactly ₹ 100 today, because you could invest ₹ 100 and have ₹ 108 anyway. Money has a price over time, and that price is the interest rate you could earn.
+
+Now a simple timeline. Draw time as a line, with today as t = 0 and each year as one tick. Cash flows that come in or go out are placed on the tick where they happen.
+
+```
+t=0        t=1        t=2        t=3
+ -120       +30        +40        +50
+```
+
+The outflow of ₹ 120 happens today, and inflows arrive at the end of years 1, 2 and 3. Every TVM problem is a timeline problem: pick a date to compare everything at (usually today or the end), then move each cash flow to that date.
+
+<Callout type="hinglish" title="Ek line mein">
+Aaj ka rupaya kal ke rupaye se zyada kaam ka hai, kyunki aaj ka rupaya invest karke badh sakta hai. Bas itna yaad rakho, baaki formulas isi se nikalte hain.
+</Callout>
+
+## L1 Mechanics
+
+### Future value from compound interest
+
+Suppose you invest PV at rate r per year for n years, and interest is added each year. After year 1 you have $PV(1+r)$. After year 2 you have $PV(1+r)(1+r) = PV(1+r)^2$. Repeat for n years:
+
+$$FV = PV(1+r)^n$$
+
+Rearranging gives present value, which is the amount you would need today to reach a future sum FV:
+
+$$PV = \frac{FV}{(1+r)^n} = FV \cdot (1+r)^{-n}$$
+
+Discounting is simply compounding run backwards. The term $(1+r)^{-n}$ is the discount factor. At 10%, the discount factors for years 0 to 3 are 1, 0.9091, 0.8264 and 0.7513.
+
+### Compounding frequency and EAR
+
+If a nominal rate of 12% is compounded monthly, each month earns 12%/12 = 1%. Over a year, that gives $(1.01)^{12} - 1$, which is more than 12%. The effective annual rate captures this:
+
+$$EAR = \left(1 + \frac{r_{nom}}{m}\right)^m - 1$$
+
+| Compounding | Periods (m) | EAR for 12% nominal |
+|---|---|---|
+| Annual | 1 | 12.00% |
+| Half-yearly | 2 | 12.36% |
+| Quarterly | 4 | 12.55% |
+| Monthly | 12 | 12.68% |
+| Daily | 365 | 12.75% |
+
+As m grows, EAR approaches $e^{r}-1$ (continuous compounding). Always compare products on EAR, never on the headline nominal rate.
+
+<Callout type="mistake" title="Nominal vs effective">
+A 12% loan compounded monthly costs you 12.68% a year, not 12%. Comparing a 12% monthly-compounded loan with a 12.1% annual loan says the first is cheaper, but the reverse is true on EAR terms.
+</Callout>
+
+### Rule of 72
+
+Money doubles when $(1+r)^n = 2$, so $n = \ln 2 / \ln(1+r)$. For small rates, $\ln(1+r)$ is close to $r$ and $\ln 2$ is about 0.693, so $n$ is about $69.3 / (\text{rate in \%})$. The number 72 is used because it has many small divisors and is close enough for rates between 6% and 10%. At 8%, the rule says 9 years; the exact answer is 9.006 years.
+
+### Ordinary annuity: derivation
+
+An ordinary annuity pays C at the end of each of n periods. Its present value is the sum of discounted payments:
+
+$$PV = \frac{C}{1+r} + \frac{C}{(1+r)^2} + \cdots + \frac{C}{(1+r)^n}$$
+
+This is a geometric series with first term $a = C/(1+r)$ and common ratio $q = 1/(1+r)$. The sum is $a(1-q^n)/(1-q)$. Substituting gives
+
+$$PV = C \cdot \frac{1-(1+r)^{-n}}{r}$$
+
+The future value of the same payments, measured at the end of year n, is $FV = C\,\dfrac{(1+r)^n - 1}{r}$. The ratio $\dfrac{1-(1+r)^{-n}}{r}$ is the annuity factor, and it is why EMIs and SIPs have such clean formulas.
+
+### Annuity due
+
+If each payment happens at the start of the period, every payment is compounded by one extra period. The PV of an annuity due is the ordinary annuity PV multiplied by $(1+r)$:
+
+$$PV_{due} = C \cdot \frac{1-(1+r)^{-n}}{r} \cdot (1+r)$$
+
+Rent paid in advance is an annuity due. Salary paid at month end is ordinary.
+
+### Perpetuity and growing perpetuity
+
+A perpetuity pays C every period forever. Taking the limit of the annuity formula as n goes to infinity gives $PV = C/r$. If the payment grows at g each year, with the first payment $C_1$ arriving one period from now, the series is $\frac{C_1}{1+r} + \frac{C_1(1+g)}{(1+r)^2} + \cdots$. Summing the geometric series gives
+
+$$PV = \frac{C_1}{r-g}$$
+
+The formula needs $g \lt r$. If g is equal to or above r, the sum never converges and the value is infinite, which is nonsense for a real business. In a dividend or FCF problem, the first cash flow is $C_1 = C_0(1+g)$, not $C_0$. This is the most common source of error in valuation interviews.
+
+### Loan EMI
+
+An EMI is the level payment that repays a loan of P at rate i per period over n periods. It is an ordinary annuity whose PV equals the loan:
+
+$$P = EMI \cdot \frac{1-(1+i)^{-n}}{i} \quad \Rightarrow \quad EMI = \frac{P \cdot i}{1-(1+i)^{-n}}$$
+
+Each EMI first pays the interest on the outstanding balance and the rest reduces principal. Total interest equals total EMIs paid minus the principal.
+
+### NPV, IRR and the other project tools
+
+Net present value discounts every cash flow at the cost of capital k and adds them up. The first cash flow is at t = 0 and is not discounted:
+
+$$NPV = \sum_{t=0}^{n} \frac{CF_t}{(1+k)^t}$$
+
+Accept a project when NPV is greater than 0, because it earns more than k. IRR is the rate r such that NPV = 0. You find it by trial and error: try a rate, see if NPV is positive or negative, and narrow the gap. Accept if IRR is greater than k.
+
+Payback is the number of years until cumulative undiscounted cash flow turns positive. Discounted payback does the same with discounted cash flows, so it is always longer than or equal to payback. The profitability index is PV of future inflows divided by the initial outlay; accept when it is greater than 1.
+
+| Tool | Uses time value? | Measures | Main flaw |
+|---|---|---|---|
+| NPV | Yes | Rupee value created | Needs a discount rate |
+| IRR | Yes | Return as a percent | Multiple IRRs, misleads on scale |
+| Payback | No | Speed of recovery | Ignores cash after cut-off |
+| Discounted payback | Yes | Speed on a PV basis | Still ignores cash after cut-off |
+| Profitability index | Yes | Value per rupee invested | Less intuitive for size |
+
+### When NPV and IRR disagree
+
+For a conventional project (one outflow followed by inflows), NPV and IRR give the same accept or reject decision. They can rank two mutually exclusive projects differently when:
+
+- The projects differ in scale: a small project can have a high IRR but create less rupee value.
+- The timing of cash flows differs: a project with early inflows can rank higher at one rate and lower at another.
+- The cash flows are non-conventional (signs change more than once), which can give multiple IRRs or no IRR.
+
+In these cases, NPV is the better guide, because it measures rupees created, and it assumes reinvestment at the cost of capital, which is realistic. IRR implicitly assumes reinvestment at the IRR itself, which is often too optimistic for a high IRR. The rate at which two projects have equal NPV is the crossover rate.
+
+<Callout type="tip" title="Rule of thumb">
+When asked "which project should we pick", compute NPV at the cost of capital first. Mention IRR and payback as supporting information, not as the decision.
+</Callout>
+
+<Callout type="verify" title="Discount rate is an assumption, not a fact">
+The worked examples use round illustrative rates (8%, 10%, 11%, 12%). In real work the discount rate comes from CAPM and WACC (see <L id="m2-capm-wacc">CAPM and WACC</L>), which uses a government bond yield and an equity risk premium. Check the current 10-year G-sec yield on the RBI or CCIL site and the equity risk premium on Damodaran's site. Numbers in this lesson are illustrative, not current.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Future value of a lump sum" time="3 min" difficulty="easy">
+
+Kaveri Textiles Ltd keeps ₹ 5 lakh in a deposit earning 8% a year, compounded annually, for 6 years. What is the balance at the end?
+
+1. Use $FV = PV(1+r)^n$ with PV = 5, r = 0.08, n = 6.
+2. $(1.08)^6 = 1.5869$.
+3. $FV = 5 \times 1.5869 = 7.93$ lakh, so the balance is about ₹ 7.93 lakh.
+
+<Result expr="fv(0.08,6,pv=5)" value={7.93} unit="₹ lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Present value of a future receivable" time="3 min" difficulty="easy">
+
+Sahyadri Foods Ltd is owed ₹ 250 crore in 4 years by a retail chain. The company's cost of capital is 11%. What is that receivable worth today?
+
+1. Discount the receivable: $PV = FV/(1+r)^n$.
+2. $(1.11)^4 = 1.5181$.
+3. $PV = 250/1.5181 = 164.7$ crore. Waiting four years costs about ₹ 85 crore of value.
+
+<Result expr="pv(0.11,4,fv=250)" value={164.68} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Nominal vs effective rate" time="4 min" difficulty="medium">
+
+A lender quotes 12% a year compounded monthly. Another quotes 11.8% compounded half-yearly. Which costs the borrower more?
+
+1. Monthly case: $EAR = (1 + 0.12/12)^{12} - 1 = (1.01)^{12} - 1 = 0.1268$, so EAR is 12.68%.
+2. Half-yearly case: $EAR = (1 + 0.118/2)^2 - 1$.
+3. Compare: 12.68% against 12.15%. The monthly loan is more expensive, even though its nominal rate is higher.
+
+<Result expr="effective_rate(0.12,12)*100" value={12.68} unit="%" />
+
+<Result expr="effective_rate(0.118,2)*100" value={12.15} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Home-style loan: EMI and total interest" time="5 min" difficulty="medium">
+
+A salaried employee borrows ₹ 50 lakh at 9% a year, repayable monthly over 20 years (240 months). Find the monthly EMI and the total interest paid over the loan.
+
+1. Monthly rate $i = 0.09/12 = 0.0075$, $n = 240$, $P = 50$.
+2. $EMI = P\,i / (1-(1+i)^{-240})$. Here $(1.0075)^{-240} = 0.1664$, so the denominator is 0.8336 and $EMI = 0.375/0.8336 = 0.4499$ lakh (about ₹ 44,986 a month).
+3. Total paid is $240 \times 0.4499 = 107.97$ lakh. Total interest is $107.97 - 50 = 57.97$ lakh.
+
+<Result expr="pmt(0.09/12,240,50)" value={0.4499} unit="₹ lakh per month" />
+
+<Result expr="pmt(0.09/12,240,50)*240-50" value={57.97} unit="₹ lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Ordinary annuity vs annuity due" time="4 min" difficulty="medium">
+
+Sahyadri Foods Ltd will receive ₹ 3 crore a year for 8 years. The discount rate is 10%. Find the PV if receipts come at the end of each year, and then if they come at the start of each year.
+
+1. Ordinary annuity: $PV = 3 \times \dfrac{1-(1.10)^{-8}}{0.10} = 3 \times 5.3349 = 16.00$ crore.
+2. Annuity due: multiply by $(1.10)$. $PV = 16.00 \times 1.10 = 17.61$ crore (17.605 before rounding).
+3. The same cash flows are worth about ₹ 1.6 crore more when they arrive at the start.
+
+<Result expr="annuity_pv(3,0.10,8)" value={16.00} unit="₹ crore" />
+
+<Result expr="pv_annuity_due(3,0.10,8)" value={17.61} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Growing perpetuity: dividend valuation" time="5 min" difficulty="hard">
+
+A listed company, Kaveri Textiles Ltd, paid a dividend of ₹ 12 crore this year. Dividends are expected to grow at 5% a year forever. The required return is 12%. What is the value of the dividend stream today?
+
+1. Careful: the first forecast dividend is next year's, so $D_1 = D_0 (1+g) = 12 \times 1.05 = 12.6$ crore.
+2. Apply $PV = D_1/(r-g) = 12.6/(0.12-0.05) = 12.6/0.07$.
+3. $PV = 180$ crore. Using $D_0 = 12$ directly would give 171.4, which is wrong.
+
+<Result expr="perpetuity_pv(12*1.05,0.12,0.05)" value={180} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Project appraisal: NPV, IRR, payback and PI" time="8 min" difficulty="hard">
+
+Kaveri Textiles Ltd is considering a new weaving machine that costs ₹ 120 crore today and produces cash flows of 30, 40, 50 and 60 crore at the end of years 1 to 4. The cost of capital is 12%. Compute the NPV, IRR, payback, discounted payback and profitability index.
+
+1. Cash flows: [-120, 30, 40, 50, 60].
+2. NPV at 12%: discount each inflow and add the outflow. The result is about ₹ 12.39 crore, so accept.
+3. IRR: the rate where NPV is zero. It is about 16.28%, above 12%.
+4. Payback: cumulative flows are -120, -90, -50, 0 at the end of year 3, so payback is exactly 3.0 years.
+5. Discounted payback: at 12%, cumulative discounted flows reach zero after about 3.67 years, which is longer than simple payback.
+6. Profitability index: PV of inflows is about 132.4, so PI = 132.4/120 = 1.10.
+
+<Result expr="npv(0.12,[-120,30,40,50,60])" value={12.39} unit="₹ crore" />
+
+<Result expr="irr([-120,30,40,50,60])*100" value={16.28} unit="%" />
+
+<Result expr="payback([-120,30,40,50,60])" value={3.0} unit="years" />
+
+<Result expr="discounted_payback(0.12,[-120,30,40,50,60])" value={3.67} unit="years" />
+
+<Result expr="profitability_index(0.12,[-120,30,40,50,60])" value={1.10} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="Choosing between two projects: NPV vs IRR conflict" time="6 min" difficulty="hard">
+
+Two mutually exclusive projects, discount rate 10%. Project A costs ₹ 100 crore and returns ₹ 150 crore after one year. Project B costs ₹ 300 crore and returns ₹ 200 crore at the end of each of two years. Which should the company choose?
+
+1. Project A IRR: $150/100 - 1 = 50\%$. Project B IRR is about 21.5%, so A looks better on IRR.
+2. NPV at 10%: A gives $150/1.1 - 100 = 36.36$. B gives $200/1.1 + 200/1.21 - 300 = 47.11$.
+3. B creates more rupee value despite the lower IRR, because it is much larger. The NPVs are equal at a crossover rate of about 13.3%. Above that rate, A is better; below it, B is better. At 10% (below the crossover), choose B.
+
+<Result expr="npv(0.10,[-100,150])" value={36.36} unit="₹ crore" />
+
+<Result expr="npv(0.10,[-300,200,200])" value={47.11} unit="₹ crore" />
+
+<Result expr="irr([-300,200,200])*100" value={21.53} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Monthly SIP to reach a target" time="4 min" difficulty="medium">
+
+Priya wants ₹ 1 crore in 15 years from a monthly SIP earning 12% a year, compounded monthly. Find the monthly investment, assuming payments at month end.
+
+1. Monthly rate $i = 0.12/12 = 0.01$, $n = 15 \times 12 = 180$ months.
+2. Future value of ₹ 1 per month: $\dfrac{(1.01)^{180}-1}{0.01} = 499.58$.
+3. Monthly SIP = target / that factor = 100 lakh / 499.58 = 0.2002 lakh, about ₹ 20,017 a month.
+
+<Result expr="100/annuity_fv(1,0.01,180)" value={0.2002} unit="₹ lakh per month" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Treating a nominal rate as the effective rate. A 12% monthly-compounded rate is 12.68% a year.
+- Using $D_0$ instead of $D_1$ in a growing perpetuity, or forgetting that the first perpetuity payment arrives one period from now.
+- Applying a growing perpetuity formula when g is equal to or greater than r. The answer is not a number.
+- Discounting the t = 0 outflow. Only future cash flows are discounted; the initial cost is taken as it is.
+- Picking the project with the higher IRR without checking scale. Use NPV to compare mutually exclusive projects.
+- Reading payback as a value measure. Payback ignores everything after the cut-off and the time value of money.
+- Mixing up ordinary annuity and annuity due, which changes the value by a factor of $(1+r)$.
+- Using a rate in percent (8) where a decimal (0.08) is needed in a formula.
+
+## Practice questions
+
+Work each question on paper first. The timing targets assume about 60 seconds for a simple FV and about 2 minutes for a project appraisal.
+
+<PracticeSet lesson="m2-tvm" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-tvm" />
+
+## L3 Interview angle
+
+Interviewers usually start with a plain-English check: "explain TVM to a non-finance person", then push with a number. They will often ask why NPV beats payback, or whether a project with an IRR of 15% and a cost of capital of 12% should be rejected. Their goal is to see whether you can connect the formula to a decision, state its assumptions, and spot a flawed formula such as a growing perpetuity with g above r.
+
+<InterviewAngle lesson="m2-tvm" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "khan-finance", note: "Introductory finance videos on present value and compounding" },
+  { link: "zerodha-varsity", note: "Basics of finance and valuation, covering time value of money in plain language" },
+  { link: "damodaran-online", note: "Valuation section, covering discounted cash flow, the discount rate and growth assumptions" },
+  { link: "cfi-resources", note: "Free guides on NPV, IRR and annuity formulas with Excel examples" },
+  { link: "wall-street-prep", note: "Articles on capital budgeting and the NPV versus IRR comparison" },
+  { link: "macabacus", note: "Finance reference pages on DCF mechanics and time value calculations" },
+  { link: "ms-excel-support", note: "Official help pages for the Excel FV, PV, PMT, NPV and IRR functions" },
+  { link: "cfa-institute", note: "CFA Program curriculum overview, where the quantitative methods section covers TVM in depth" }
+]} />

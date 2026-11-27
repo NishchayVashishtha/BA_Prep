@@ -1,0 +1,229 @@
+---
+id: m5-si-ci
+module: m5
+title: Simple & Compound Interest
+priority: P0
+estMinutes: 80
+prerequisites: ["m5-percentages"]
+days: [2]
+jd: "Support business plans, feasibility studies and financial models with quantitative analysis"
+summary: Solve simple and compound interest questions in under a minute using the percent-step shortcuts, the 2-year and 3-year CI minus SI formulas, and the rule of 72.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Simple interest (SI)** is charged on the original principal only: $SI = \frac{P \times R \times T}{100}$, with R in percent.
+- **Amount** = Principal + Interest. For SI, $A = P\left(1 + \frac{RT}{100}\right)$.
+- **Compound interest (CI)** is charged on principal plus past interest: $A = P\left(1 + \frac{R}{100}\right)^T$.
+- **Percent-step shortcut for CI (annual, same rate):** 10% for 2 years multiplies by 1.21, so CI = 21% of P. For 3 years, 1.331, so CI = 33.1% of P.
+- **CI minus SI, 2 years:** $P\left(\frac{R}{100}\right)^2$. So a gap of ₹300 at 10% means P = 300 / 0.01 = ₹30,000.
+- **CI minus SI, 3 years:** $P\left(\frac{R}{100}\right)^2 \times \frac{300 + R}{100}$.
+- **Half-yearly compounding:** halve the rate, double the number of periods. **Quarterly:** divide the rate by 4, multiply periods by 4.
+- **Rule of 72:** money doubles in about $\frac{72}{R}$ years at R% compound. Rule of 114 for tripling, 144 for quadrupling.
+- **Effective annual rate** for nominal rate r with n compounding periods: $\left(1 + \frac{r}{n}\right)^n - 1$.
+
+</TLDR>
+
+## Learning objectives
+
+1. Compute SI, amount and CI for annual, half-yearly and quarterly compounding within one minute per question.
+2. Use the percent-step shortcut (21% for 2 years at 10%) instead of raising to a power.
+3. Find principal or rate from a given CI minus SI difference without writing a long equation.
+4. Estimate doubling and tripling times with the rule of 72 and check the estimate against the exact value.
+5. Convert a nominal rate with quarterly or monthly compounding into an effective annual rate.
+6. Read a loan or investment comparison in a business setting and pick the cheapest option quickly.
+
+## Why this matters at PS
+
+The Business Analyst online assessment at Preferred Square is on 9 Dec 2026. It is 60 minutes long and its format is not known yet, so you should expect a mix of quant, data reading and logic. Interest questions are a quick way to score in the quant part, and the same maths runs under business plans. Revenue growth, loan costs, depreciation of an asset and the value of cash over time are all compounding problems. A BA who can reason about growth rates in a few seconds is faster when reading a financial model. Practise the shortcuts until you can answer each question in 45 to 90 seconds.
+
+## L0 Intuition
+
+Simple interest is like a fixed fee. You pay the same interest every year on the original loan. Compound interest is like a snowball. Each year's interest joins the principal, and the next year's interest is charged on the bigger amount. Over one year both give the same answer. Over two or more years, CI always pulls ahead, and the gap grows faster with time and rate.
+
+The gap is the key idea. In year 1 SI and CI are equal. In year 2, CI earns extra interest on year 1 interest. That extra is exactly $P \times (R/100)^2$, which is why the 2-year gap formula is so short.
+
+## L1 Mechanics
+
+**Core formulas**
+
+| Quantity | Formula | Example (P = ₹1,000, R = 10%, T = 2) |
+|---|---|---|
+| SI | $P \times R \times T / 100$ | ₹200 |
+| SI amount | $P + SI$ | ₹1,200 |
+| CI amount | $P(1 + R/100)^T$ | ₹1,210 |
+| CI interest | CI amount $-$ P | ₹210 |
+| CI $-$ SI, 2 years | $P(R/100)^2$ | ₹10 |
+| CI $-$ SI, 3 years | $P(R/100)^2 (300+R)/100$ | ₹31 |
+
+**Growth multipliers to memorise (annual compounding)**
+
+| Rate | 1 year | 2 years | 3 years |
+|---|---|---|---|
+| 5% | 1.05 | 1.1025 | 1.1576 |
+| 10% | 1.10 | 1.21 | 1.331 |
+| 20% | 1.20 | 1.44 | 1.728 |
+
+**Compounding frequency**
+
+- Half-yearly: rate $R/2$ per period, $2T$ periods.
+- Quarterly: rate $R/4$ per period, $4T$ periods.
+- Effective annual rate for quarterly 12%: $(1.03)^4 - 1 = 12.55\%$ (a short way to remember this is that 12% nominal quarterly is about 12.55% effective).
+
+**Time to reach a multiple in simple interest**
+
+If the sum must grow to k times P in SI, then $(k-1) = RT/100$, so $T = \frac{100(k-1)}{R}$. Tripling at 2% per year takes $\frac{100 \times 2}{2} = 100$ years in SI.
+
+**Rule of 72 and friends**
+
+Doubling time $\approx \frac{72}{R}$ years. At 9% this gives 8 years, and the exact answer is 8.04 years. Use 114 for tripling and 144 for quadrupling.
+
+<Callout type="hinglish" title="Yaad rakhne ka trick">
+Percent-step ka matlab: 10% per saal ka 2 saal ka CI factor 1.21 hota hai. Yeh 1.1 ko 1.1 se gunaa karne ke barabar hai. Table ko ek baar bana lo, phir har question mein sirf multiply karo.
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+The Preferred Square OA format is not known yet. On the day, read the exam instructions first. Check whether there is negative marking for wrong answers, whether the test has sectional time limits, and whether a calculator is allowed. If negative marking exists, skip a question you cannot finish in about 90 seconds and come back to it.
+</Callout>
+
+<Callout type="tip" title="Speed rule">
+Never raise a number to a power by hand if the rate is 10%, 20% or 5% and the period is 2 or 3 years. Use the factor table above. For odd rates like 12%, use the 2-year gap formula or the rule of 72.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="SI on a textile unit's loan" time="1 min" difficulty="easy">
+
+Kaveri Textiles borrows ₹50,000 at 8% simple interest for 3 years. Find the interest.
+
+**Target solve time: 45 seconds.**
+
+Step 1: Write the formula. $SI = P \times R \times T / 100$.
+
+Step 2: Multiply. $50{,}000 \times 8 \times 3 = 1{,}200{,}000$. Divide by 100 gives ₹12,000.
+
+Shortcut: 8% of ₹50,000 is ₹4,000 per year. Three years gives ₹12,000.
+
+<Result expr="si(50000,0.08,3)" value={12000} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Two-year CI on a deposit" time="1 min" difficulty="easy">
+
+Brahma Logistics invests ₹20,000 at 10% compounded yearly. Find the compound interest after 2 years.
+
+**Target solve time: 45 seconds.**
+
+Step 1: Use the percent-step shortcut. For 10% over 2 years the factor is 1.21, so CI equals 21% of P.
+
+Step 2: $0.21 \times 20{,}000 = 4{,}200$.
+
+Check with the long route: $20{,}000 \times 1.1^2 = 20{,}000 \times 1.21 = 24{,}200$. Interest is ₹4,200.
+
+<Result expr="round(ci_interest(20000,0.10,2),2)" value={4200} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Principal from a CI minus SI gap" time="1 min" difficulty="medium">
+
+At 10% for 2 years, the difference between CI and SI on a sum is ₹300. Find the sum.
+
+**Target solve time: 60 seconds.**
+
+Step 1: Use the 2-year gap formula. $CI - SI = P(R/100)^2$.
+
+Step 2: With R = 10, $(R/100)^2 = 0.01$. So $0.01P = 300$.
+
+Step 3: $P = 300 / 0.01 = 30{,}000$.
+
+Shortcut: the gap is always 1% of P at 10% for 2 years. Just move the decimal point twice.
+
+<Result expr="300/(0.1**2)" value={30000} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Half-yearly compounding over 1.5 years" time="1 min" difficulty="medium">
+
+A business pays 12% per year, compounded half-yearly, on ₹10,000 for 1.5 years. Find the interest.
+
+**Target solve time: 75 seconds.**
+
+Step 1: Convert to half-yearly terms. Rate per half-year = 12 / 2 = 6%. Number of half-years = 1.5 × 2 = 3.
+
+Step 2: Factor = $1.06^3$. Quick route: $1.06^2 = 1.1236$, then $1.1236 \times 1.06 = 1.191016$.
+
+Step 3: Amount = $10{,}000 \times 1.191016 = 11{,}910.16$. Interest = ₹1,910.16.
+
+Shortcut: do not compute 1.06 to the power of 3 with a long method. Multiply the factor twice and stop at 3 digits after the point.
+
+<Result expr="round(ci_interest(10000,0.12,1.5,n=2),2)" value={1910.16} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Doubling time: rule of 72 vs exact" time="1 min" difficulty="medium">
+
+Money grows at 9% compounded yearly. Estimate the time to double using the rule of 72, then find the exact time.
+
+**Target solve time: 60 seconds for the estimate, plus 30 seconds to compare.**
+
+Step 1: Rule of 72. Years $\approx 72 / 9 = 8$.
+
+Step 2: Exact. Solve $1.09^T = 2$. So $T = \ln 2 / \ln 1.09 \approx 8.04$ years.
+
+Step 3: The error is 0.04 years, far below what a quant question will test. Use 8 years in your answer if options are spaced by at least 1 year.
+
+<Result expr="round(math.log(2)/math.log(1.09),2)" value={8.04} unit="years" />
+
+</WorkedExample>
+
+<WorkedExample title="Simple interest growth to 5 times" time="1 min" difficulty="hard">
+
+A sum becomes 3 times itself in 12 years at simple interest. Find the rate. Then find how many years it takes to become 5 times at the same rate.
+
+**Target solve time: 90 seconds.**
+
+Step 1: Tripling in SI means interest equals 2P. So $R \times 12 / 100 = 2$, giving $R = 2/12 = 16.67\%$.
+
+Step 2: Becoming 5 times means interest equals 4P. Years $= 4 / (2/12) = 4 \times 6 = 24$ years.
+
+Shortcut: in SI, the years needed scale with the multiple of interest. Interest needed for 5 times is 4 times the interest for 2 times, so the time doubles from 12 to 24 years.
+
+<Result expr="4/(2/12)" value={24} unit="years" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Using the SI formula when the question says "compounded yearly". Read the word compounded before you pick a formula.
+- Using the full rate per half-year instead of halving it, or forgetting to double the periods.
+- Taking the 2-year gap as $P \times R/100$ instead of $P (R/100)^2$. Check the units with R = 10: gap is 1% of P, not 10%.
+- Mixing up percent and decimal. In $(1 + R/100)$ the rate must be in percent units inside the bracket.
+- Forgetting that the principal from a difference is found by dividing, not multiplying.
+- Treating the rule of 72 as exact. It is a quick estimate; use the exact formula only when options are very close.
+- Reading "percentage points" and "percent" as the same thing when a rate changes from 8% to 10%.
+
+## Practice questions
+
+Each question is based on the same patterns used above, with fresh numbers and business wording.
+
+<PracticeSet lesson="m5-si-ci" />
+
+## Mini quiz
+
+Ten quick questions to check your speed on the main formulas.
+
+<MiniQuiz lesson="m5-si-ci" />
+
+## L3 Interview angle
+
+Interviewers at consulting and finance firms often ask you to estimate a number in your head, for example the total interest on a loan or the years to double a sum. They listen for the method, not only the answer. Say the formula out loud, round the numbers sensibly, and check the answer against a rough bound. Expect follow-ups such as "what if the rate is compounded quarterly?" or "how does this change for a loan with monthly repayments?" Have the effective rate formula ready.
+
+<InterviewAngle lesson="m5-si-ci" />
+
+## Further reading
+
+Practise a 15-minute speed drill every day. Pick 10 questions, time each one, and stop when the time is up. Keep an error notebook and write down every question you got wrong, with the formula you should have used. Before you finish a session, check each answer against the fractions and percent-step tables in this lesson, so that the table becomes automatic.
+
+<FurtherReading items={[{ link: "khan-finance", note: "the interest and compounding material, to see the same maths in a finance setting" }]} />

@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-profit-loss",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-profit-loss-f01",
+      "topic": "selling price from cost",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Selling price from cost price and profit %",
+      "back": "SP = CP x (1 + p/100). Loss case: SP = CP x (1 - l/100)."
+    },
+    {
+      "id": "m5-profit-loss-f02",
+      "topic": "successive change",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Net % change of two successive changes a% and b%",
+      "back": "Net = a + b + ab/100, using signs (+ for rise, - for discount). Example: -20 and -10 gives -28%."
+    },
+    {
+      "id": "m5-profit-loss-f03",
+      "topic": "markup then discount",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Selling price when marked up m% and then discounted d% on MP",
+      "back": "MP = CP x (1 + m/100); SP = MP x (1 - d/100). Net: CP x (1 + m/100) x (1 - d/100)."
+    },
+    {
+      "id": "m5-profit-loss-f04",
+      "topic": "false weight gain",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Gain % when a weight of true W gives only W minus error",
+      "back": "Gain % = error / (true - error) x 100. Example: 1 kg billed, 900 g given: 100 / 900 = 11.11%."
+    },
+    {
+      "id": "m5-profit-loss-f05",
+      "topic": "profit base",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "On which value is profit % always calculated?",
+      "back": "Always on cost price (CP). Using SP as base gives a margin, not a profit %."
+    },
+    {
+      "id": "m5-profit-loss-f06",
+      "topic": "same SP, plus and minus x%",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Two items sold at the same SP, one at +x% and one at -x%. What is the net result?",
+      "back": "Always a loss of x^2/100 %. Example: +20% and -20% gives a net loss of 4%."
+    },
+    {
+      "id": "m5-profit-loss-f07",
+      "topic": "markup vs margin",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "A markup of 25% on cost is what margin on selling price?",
+      "back": "Margin = markup / (100 + markup) x 100 = 25 / 125 = 20% of SP. Margin is always lower than markup."
+    },
+    {
+      "id": "m5-profit-loss-f08",
+      "topic": "fraction-percent pairs",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Fractions to percent: 1/8, 3/8, 5/8",
+      "back": "1/8 = 12.5%, 3/8 = 37.5%, 5/8 = 62.5%. Also 1/6 = 16.67% and 1/12 = 8.33%."
+    },
+    {
+      "id": "m5-profit-loss-f09",
+      "topic": "squares for loss shortcut",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Squares to remember: 15, 25, 35, 45, 65, 75 squared",
+      "back": "225, 625, 1,225, 2,025, 4,225, 5,625. Use for x^2/100 loss in the same-SP trick (35% gives 12.25%)."
+    },
+    {
+      "id": "m5-profit-loss-f10",
+      "topic": "reciprocal rule of thumb",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Approximate percent for 1/9 and 1/11",
+      "back": "1/9 = 11.11% and 1/11 = 9.09%. Handy for quick checks on discount and weight answers."
+    }
+  ]
+}

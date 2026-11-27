@@ -1,0 +1,86 @@
+{
+  "lesson": "m4-excel-core-functions",
+  "module": "m4",
+  "cards": [
+    {
+      "id": "m4-excel-core-functions-f01",
+      "topic": "errors",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does #N/A mean in Excel?",
+      "back": "The formula ran but could not find the value it needed, for example a lookup value that is not in the list."
+    },
+    {
+      "id": "m4-excel-core-functions-f02",
+      "topic": "conditional",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the syntax of SUMIFS?",
+      "back": "`=SUMIFS(sum_range, criteria_range1, criteria1, [criteria_range2, criteria2], ...)`. The sum range comes first."
+    },
+    {
+      "id": "m4-excel-core-functions-f03",
+      "topic": "refs",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does F4 do in the formula bar?",
+      "back": "It cycles one reference through A1, $A$1, A$1 and $A1, so you can lock the row, column or both before copying."
+    },
+    {
+      "id": "m4-excel-core-functions-f04",
+      "topic": "lookups",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Write the basic XLOOKUP formula with a not-found message.",
+      "back": "`=XLOOKUP(lookup_value, lookup_array, return_array, \"Not found\")`. The fourth argument is optional."
+    },
+    {
+      "id": "m4-excel-core-functions-f05",
+      "topic": "logic",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Commission slabs: 2 percent on the first ₹1,00,000, 3 percent on the next ₹1,00,000, 5 percent on the rest. Commission on ₹2,50,000?",
+      "back": "₹7,500 (2000 + 3000 + 2500). A flat 5 percent on ₹2,50,000 would wrongly give ₹12,500."
+    },
+    {
+      "id": "m4-excel-core-functions-f06",
+      "topic": "lookups",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why is VLOOKUP risky when a column is inserted in the table?",
+      "back": "Its column number is fixed, so the same number now returns a different field, and no error appears."
+    },
+    {
+      "id": "m4-excel-core-functions-f07",
+      "topic": "conditional",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you count rows where Units are 100 or more?",
+      "back": "`=COUNTIFS(Units_range, \">=100\")`. Put the operator and the number inside quotes."
+    },
+    {
+      "id": "m4-excel-core-functions-f08",
+      "topic": "hygiene",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why avoid merged cells and blank rows in a data table?",
+      "back": "They break sorting, filtering, pivot tables and formulas that expect one clean block of rows and columns."
+    },
+    {
+      "id": "m4-excel-core-functions-f09",
+      "topic": "pivot",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What must you do after changing the source data of a pivot table?",
+      "back": "Refresh it (Data, then Refresh All). A pivot shows a stored summary until it is refreshed."
+    },
+    {
+      "id": "m4-excel-core-functions-f10",
+      "topic": "modelling",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the standard colour convention in a financial model?",
+      "back": "Blue for hard-coded inputs, black for formulas on the same sheet, and green for links to other sheets."
+    }
+  ]
+}

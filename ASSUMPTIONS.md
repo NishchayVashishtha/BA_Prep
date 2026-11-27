@@ -9,3 +9,14 @@
 - Pilot lessons use self-contained illustrative numbers; dataset-based company exercises (from gen_companies.py) are wired in later phases.
 - Day 1 = Sat 28 Nov 2026 (verified weekday). Times in IST.
 - Git repo is local only; no remote push.
+- Banned-string check: TODO/TBD matched upper-case only (so Hinglish 'todo' = 'break' is allowed); lorem/placeholder/coming soon case-insensitive. Explicit question 'tolerance' is absolute.
+- Curriculum architect (2026-11-27): 109 lessons, 73 h of lesson time in curriculum.json. The 13-day plan (D1-D12 at 480 min +/- 30, D13 interview day) holds about 63.4 h of lessons; 18 lessons (all P1/P2, about 9.6 h) have `days: []` and form a reserve pool (see CONTENT_STATUS.md). All P0 lessons are scheduled.
+- Lesson `days` in curriculum.json are derived from plan.json refs, so the two files always agree. The 20 pilot lessons match CLAUDE.md exactly.
+- `m12-diagnostic` is an extra (kind mock, priority P0, days [1]) not a lesson, matching "mock JSON + question bank only".
+- Extras carry optional keys beyond the minimal schema (`priority`, `minutes`, `count`, `items`, `caseType`, `estMinutes`); the Zod schema must allow or strip unknown keys.
+- Cases are 20 min each (1-6 on D8, 7-12 on D10); 13-15 and Mock OAs 4-5 are reserve (`days: []`).
+- Several master-plan merges to save hours: depreciation + inventory; pricing + growth frameworks; para jumbles + vocabulary; business emails + answer-first speaking; SQL CTEs + windows + cohorts + dedup; stats topics in one lesson; CFA overview and Ind AS vs IFRS kept short (P2).
+- D6 swaps the pricing/growth framework lesson for business emails (verbal habit), D7 swaps the M&A framework for the Excel top-60 reference; both frameworks are in reserve and are exercised in cases 3, 5 and 6.
+- D12: formula warm-up 10:30, settle-in 11:15, OA 11:30-12:30, one hour rest, mock interview 3 (HR), logistics, story polish, final 24-hour checklist. D13: 07:00 morning checklist, logistics, mindset, interview window 09:30-17:00 as one event block, results 19:00, thank-you note, 15-minute reflection instead of the 30-minute test.
+- D10 counts the 60-minute Pre-Placement Talk as study time; D12 and D13 event blocks (OA, interviews) are separate from the study-minute total for D13.
+- Fixed daily slots are placed as ordinary blocks (flashcards early, current affairs midday, Error Notebook late afternoon, review before the test); breaks are inserted automatically (10 min after about 80 min, 45 min lunch after 12:45).

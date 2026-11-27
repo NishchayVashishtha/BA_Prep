@@ -1,0 +1,94 @@
+{
+  "lesson": "m5-averages",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-averages-i01",
+      "category": "technical",
+      "question": "A branch's sales averaged ₹40 lakh a month over 5 months. The 6th month is ₹52 lakh. What is the new average, and how would you get it in your head?",
+      "whatInterviewerIsTesting": "Whether you can update an average by working with totals and the new count, and whether you can do it fast with no paper.",
+      "modelAnswer": "The new average is ₹42 lakh a month. Quick way: the new month is ₹12 lakh above the old average of ₹40 lakh. Spread over 6 months, that adds ₹2 lakh to the average, so 40 plus 2 gives 42. Check by totals: 5 times 40 is 200, plus 52 is 252, divided by 6 is 42. Both routes agree, so I would quote ₹42 lakh and say the count is now 6.",
+      "followUps": [
+        {
+          "q": "What if the 7th month is ₹30 lakh instead?",
+          "a": "The total becomes 252 plus 30, which is 282. Divided by 7 that is about ₹40.3 lakh. The average falls slightly, because 30 is below the old average of 42."
+        },
+        {
+          "q": "Why not just average 40 and 52 and get 46?",
+          "a": "That is the mistake of treating the old average and the new month as equal weights. The old average stands for 5 months, so it has weight 5, not 1."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging the old average and the new value directly (40 and 52 gives 46) without weighting by the count.",
+        "Dividing the new total by 5 instead of 6 after the new month is added."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-averages-i02",
+      "category": "case",
+      "question": "Kaveri Textiles has three branches with gross margins of 12%, 18% and 9%, and revenues of ₹50 crore, ₹30 crore and ₹20 crore. What is the group margin, and why is it not 13%?",
+      "whatInterviewerIsTesting": "Whether you know a group margin is a revenue-weighted average, not a simple average of branch margins, and whether you can explain the difference to a client.",
+      "modelAnswer": "The group margin is about 13.2%, not 13%. Simple average of the three margins is 13%, but the big branch has the most revenue. Weighted: 12% of 50 is 6, 18% of 30 is 5.4, and 9% of 20 is 1.8. Total margin is 13.2 crore on 100 crore revenue, which is 13.2%. The weight is revenue, so the 18% branch counts more than the 9% branch.",
+      "followUps": [
+        {
+          "q": "If the first branch margin falls 2 points, what happens to the group margin?",
+          "a": "Its revenue share is 50%, so a 2 point fall reduces the group margin by 1 point, from 13.2% to 12.2%."
+        },
+        {
+          "q": "Which branch should the client fix first?",
+          "a": "The one with the largest margin gap times revenue. The gaps are not given, so ask for them. Without them, a point of margin in the ₹50 crore branch is worth ₹50 lakh of profit, against ₹30 lakh in the ₹30 crore branch and ₹20 lakh in the ₹20 crore branch, so it is the first place to look."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the simple average of the branch margins and presenting it as the group margin.",
+        "Forgetting that a margin change in a big branch moves the group more than the same change in a small branch."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-averages-i03",
+      "category": "technical",
+      "question": "Brahma Logistics saw revenue grow 20% in year 1 and then fall 20% in year 2. The partner says the average growth was zero. Is that right?",
+      "whatInterviewerIsTesting": "Whether you know that averaging growth rates ignores compounding, and whether you can correct a misleading average quickly.",
+      "modelAnswer": "No. The simple average of +20% and minus 20% is zero, but revenue does not end where it started. Revenue becomes 1.2 times 0.8, which is 0.96 times the start, so it falls 4% in total. The compound annual growth rate is the square root of 0.96, minus 1, which is about minus 2.0% a year. So the right answer is a fall of about 2% a year, not a flat line.",
+      "followUps": [
+        {
+          "q": "Does the same problem arise with a discount?",
+          "a": "Yes. A 10% price cut on a 30% margin product does not leave the margin at 20%. Price falls to 90, cost stays at 70, so the margin is 20 divided by 90, which is about 22.2%."
+        },
+        {
+          "q": "When is a simple average of growth rates fine?",
+          "a": "When it is only a rough sense check over one period or when the rates are small. For multi-year growth, use CAGR."
+        }
+      ],
+      "commonMistakes": [
+        "Reporting the arithmetic average of growth rates as the annual growth.",
+        "Forgetting that a percent fall needs a bigger percent rise to recover."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-averages-i04",
+      "category": "fit",
+      "question": "A client asks for the average order value on the spot in a meeting. How do you answer, and how do you check your number?",
+      "whatInterviewerIsTesting": "Whether you can estimate quickly with rounded numbers, say what you are assuming, and stay honest about precision.",
+      "modelAnswer": "I would give a rounded answer first: the average order value rose from about ₹1,200 to about ₹1,260, which is roughly 5% up. I would say the 60 rupee change is over 1,200, so about 5%. I would then say I will confirm the exact figure from the data after the meeting, because the sample and rounding matter. That gives the client a fast answer with a clear note about its precision.",
+      "followUps": [
+        {
+          "q": "How do you check whether 5% is right?",
+          "a": "Check the change in total and the count separately. Average order value is total revenue over orders, so 60 over 1,200 is 5% and gives the same answer."
+        },
+        {
+          "q": "What would make you say the number is misleading?",
+          "a": "A few very large orders pulling the average up. Then I would also show the median order value next to the average."
+        }
+      ],
+      "commonMistakes": [
+        "Quoting a precise number like 5.0% without saying it is an estimate.",
+        "Going silent to calculate and not giving the client any answer in the meeting."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

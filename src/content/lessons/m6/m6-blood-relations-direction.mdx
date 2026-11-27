@@ -1,0 +1,240 @@
+---
+id: m6-blood-relations-direction
+module: m6
+title: Blood Relations & Direction Sense
+priority: P0
+estMinutes: 75
+prerequisites: []
+days: [3]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Solve family-tree and coded-relation puzzles by drawing facts one at a time, and solve direction questions with bearings and Pythagoras in under 90 seconds each.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Family tree symbols:** square = male, circle = female, horizontal line = married couple, vertical line = child. Write each fact as a link before you draw.
+- **Generations:** parent = 1 level up, child = 1 level down, sibling / spouse / cousin = same level.
+- **Gender pitfall:** "mother's only son" is a brother only if the person you are asked about is a girl (or the question says so). Never assume gender.
+- **Coded relations:** decode each symbol into a family link first, then count generations.
+- **Direction:** bearings N = 0°, E = 90°, S = 180°, W = 270°. Right turn adds 90°, left subtracts 90°, then mod 360.
+- **Distance:** shortest distance = $\sqrt{x^2 + y^2}$ where x = net east-west and y = net north-south. Distance travelled = all legs added.
+- **Shadow:** the shadow is always opposite the sun. Facing the sun puts the shadow behind you.
+
+</TLDR>
+
+## Learning objectives
+
+- Draw a family tree from a paragraph of relations and read the answer off it.
+- Decode coded relations (P + Q, P - Q) into generation steps in under 30 seconds.
+- Track facing direction through a series of left and right turns using bearings.
+- Tell distance travelled apart from displacement, and use Pythagoras for the straight-line distance.
+- Answer shadow-direction questions from the position of the sun.
+
+## Why this matters at PS
+
+The Business Analyst role is about turning messy, linked information into a clear answer. Blood-relation and direction questions test the same habit: write down each fact separately, do not guess missing details, and check the final answer against every fact. Interviewers at analyst roles look for this step-by-step discipline more than the puzzle answer itself. Treat these questions as a timed test of structure, not of memory.
+
+## L0 Intuition
+
+Think of a family tree as a chart of levels. Grandparents sit at the top level, their children one level down, and grandchildren one level further down. A spouse usually sits on the same level as the partner. Once you know the level of each person, most "how is A related to B" questions become simple counting.
+
+Direction works the same way. Imagine a compass on the floor. You always know which way you face (a bearing), and each turn just rotates that arrow. The walk is then a set of steps on a grid: east-west and north-south. Add up the steps in each direction, and the straight-line distance from the start is the hypotenuse of a right-angled triangle.
+
+## L1 Mechanics
+
+### Family tree rules
+
+1. Draw males as squares and females as circles. If the gender is not given, leave it blank and do not guess.
+2. Join a married couple with a horizontal line.
+3. Hang the children from the couple with one vertical line that splits into their names.
+4. Mark the generation level: grandparents on level 1, their children on level 2, and so on.
+5. Read the question after the tree is complete. Do not answer from the paragraph alone.
+
+### Relation chains
+
+Read "A is B's mother's brother's son" from the inside out:
+
+- B's mother's brother = B's maternal uncle (level 1 above B, male).
+- His son = A, a male cousin of B on the mother's side (same level as B).
+
+So A is B's maternal first cousin, and A's father is one level above B.
+
+### Gender pitfalls
+
+- "Her mother's only son" is her brother only if she is a girl. If she is a boy, the mother's only son might be the same person, so the answer changes.
+- "Husband's sister" and "wife's sister" are different people when a family has more than one couple.
+- A cousin can be a son or a daughter. Do not default to male.
+
+### Coded relations
+
+Write the code table first, then decode:
+
+| Code | Meaning |
+|---|---|
+| P + Q | P is the father (or mother) of Q |
+| P - Q | P is the brother (or sister) of Q |
+| P x Q | P is the wife (or husband) of Q |
+
+Decode each pair into a link, then count levels. A sibling keeps you on the same level, a parent link moves you one level up, and a child link moves you one level down.
+
+### Direction and distance
+
+- **Bearing:** North = 0°, East = 90°, South = 180°, West = 270°. Right turn adds 90°, left subtracts 90°. Take the answer mod 360.
+- **Distance travelled:** add the lengths of all legs. Use this for "how far did he walk".
+- **Displacement (shortest distance from start):** find the net east-west and net north-south, then
+  $$d = \sqrt{x^2 + y^2}$$
+- Pythagoras only works when the two net legs are at right angles. Legs in the same line just add or cancel.
+- **Shadow:** shadow direction = sun direction + 180°. Morning sun in East means shadow West.
+
+<Callout type="tip" title="Speed rule">
+For a turn question, write the start bearing, then write each turn as "+90" or "-90" on paper. You will get the final facing in about 15 seconds without drawing.
+</Callout>
+
+<Callout type="mistake" title="Distance vs displacement">
+A question asking "how far from the starting point" wants displacement. A question asking "how far did he travel" wants distance. Most wrong answers come from mixing these two up.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Shortest distance with Pythagoras" time="1 min" difficulty="easy">
+
+Ravi walks 5 km north, then 12 km east. How far is he from his starting point in a straight line?
+
+**Step 1.** The two legs are north and east, so they are at right angles.
+
+**Step 2.** Net east = 12 km, net north = 5 km.
+
+**Step 3.** Displacement = $\sqrt{5^2 + 12^2} = \sqrt{169} = 13$ km.
+
+<Result expr="math.hypot(5, 12)" value={13} unit="km" />
+
+Shortcut: recognise the 5-12-13 triple and answer straight away.
+
+</WorkedExample>
+
+<WorkedExample title="Distance travelled vs displacement" time="2 min" difficulty="medium">
+
+A delivery van goes 6 km east, then 6 km west, then 3 km north.
+
+**Distance travelled.** Add all legs: 6 + 6 + 3 = 15 km.
+
+<Result expr="6+6+3" value={15} unit="km" />
+
+**Displacement.** Net east-west = 6 - 6 = 0. Net north = 3 km. So the displacement is 3 km north.
+
+<Result expr="math.hypot(6-6, 3)" value={3} unit="km" />
+
+The east and west legs cancel. Only the north leg is left.
+
+</WorkedExample>
+
+<WorkedExample title="Final facing after turns" time="2 min" difficulty="medium">
+
+Rohit faces West. He turns left by 90°, then turns right by 180°. Which way is he facing?
+
+**Step 1.** Start bearing = West = 270°.
+
+**Step 2.** Left 90°: 270 - 90 = 180° (South).
+
+**Step 3.** Right 180°: 180 + 180 = 360, and 360 mod 360 = 0°, which is North.
+
+<Result expr="(270-90+180)%360" value={0} unit="degrees (North)" />
+
+</WorkedExample>
+
+<WorkedExample title="Gender pitfall: the only son" time="1 min" difficulty="easy">
+
+Asha is a girl. Her mother's only son is Vikram. How many brothers does Asha have?
+
+**Step 1.** Vikram is the only son of Asha's mother, so he is a child of that mother.
+
+**Step 2.** Asha is also a child of that mother, and she is a girl. So Vikram is her brother.
+
+**Step 3.** Asha has exactly one brother.
+
+<Result expr="1" value={1} unit="brother" />
+
+Pitfall: if the question did not say Asha is a girl, the answer would depend on whether she is the same person as Vikram. The gender decides it.
+
+</WorkedExample>
+
+<WorkedExample title="Family tree count" time="3 min" difficulty="medium">
+
+Grandfather G and grandmother H are married. They have a son S1 and a daughter D1. S1 is married to W1. D1 is married to H1. S1 and W1 have a son B1 and a daughter G1. D1 and H1 have a daughter G2. Males: G, S1, H1, B1. Females: H, W1, D1, G1, G2.
+
+**Step 1.** Draw the tree: G and H on top, S1 and D1 below them.
+
+**Step 2.** Add the spouses W1 (to S1) and H1 (to D1) on the same level.
+
+**Step 3.** Add the grandchildren: B1 and G1 under S1 and W1, and G2 under D1 and H1.
+
+**Step 4.** Count the females: H, W1, D1, G1, G2 = 5.
+
+<Result expr="1+1+1+1+1" value={5} unit="females" />
+
+Trap: a spouse is not a child, so do not count W1 or H1 as a child of G and H.
+
+</WorkedExample>
+
+<WorkedExample title="Coded relation to generations" time="2 min" difficulty="medium">
+
+P - Q means P is the brother of Q. Q + R means Q is the father of R. In the expression P - Q + R, how many generations is P above R?
+
+**Step 1.** Decode P - Q: P and Q are brothers, so they are on the same level.
+
+**Step 2.** Decode Q + R: Q is the father of R, so R is one level below Q.
+
+**Step 3.** P is on the same level as Q, so P is one level above R.
+
+<Result expr="1" value={1} unit="generation" />
+
+</WorkedExample>
+
+<WorkedExample title="Distance after a multi-leg walk" time="3 min" difficulty="hard">
+
+Start facing South. Walk 8 m, turn left, walk 6 m, turn left, walk 8 m. How far are you from the start?
+
+**Step 1.** Walk 8 m south: position (0, -8).
+
+**Step 2.** Left turn from South faces East. Walk 6 m: position (6, -8).
+
+**Step 3.** Left turn from East faces North. Walk 8 m: position (6, -8 + 8) = (6, 0).
+
+**Step 4.** Displacement = $\sqrt{6^2 + 0^2} = 6$ m.
+
+<Result expr="math.hypot(6, -8+8)" value={6} unit="m" />
+
+Shortcut: the two north-south legs of 8 m cancel, so only the 6 m east leg is left.
+
+</WorkedExample>
+
+## Common mistakes
+
+- Adding the legs of a right-angled walk to get the straight-line distance. Use Pythagoras on the net legs.
+- Answering "left" and "right" the wrong way round. Left from North is West.
+- Counting a spouse as a child, or treating in-laws as blood relatives.
+- Assuming gender when the question does not give it.
+- Forgetting that 360° is the same as 0°, so the final bearing must be taken mod 360.
+- Treating a sibling as one level up or down.
+
+## Practice questions
+
+<PracticeSet lesson="m6-blood-relations-direction" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m6-blood-relations-direction" />
+
+## L3 Interview angle
+
+Interviewers use these puzzles to see how you handle messy information. They will push you with a statement that is missing a gender or a direction, or with two answers that both fit. Show that you list facts one by one, state your assumption out loud, and check the answer against every fact.
+
+<InterviewAngle lesson="m6-blood-relations-direction" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "preplounge", note: "Logical reasoning and aptitude practice sets" }, { link: "minto-pyramid", note: "Structured thinking: break a messy question into clear parts" }]} />
+
+Related: <L id="m6-series-coding">Series and Coding-Decoding</L> uses the same code-table habit as coded relations.

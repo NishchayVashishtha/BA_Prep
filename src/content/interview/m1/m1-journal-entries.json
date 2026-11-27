@@ -1,0 +1,94 @@
+{
+  "lesson": "m1-journal-entries",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-journal-entries-i01",
+      "category": "technical",
+      "question": "Walk me through the journal entry when a company buys inventory on credit and later sells it for cash.",
+      "whatInterviewerIsTesting": "Whether you can link a balance sheet change to a P&L change with debits and credits, and know the difference between a purchase and a sale.",
+      "modelAnswer": "Purchase on credit: Dr Inventory (asset up), Cr Trade payables (liability up). Sale for cash: Dr Cash (asset up), Cr Sales revenue (up). Cost of the goods sold: Dr Cost of goods sold (expense up), Cr Inventory (asset down). Gross profit comes from the sale price less the cost of goods sold, and the balance sheet still balances.",
+      "followUps": [
+        {
+          "q": "What happens when the supplier is paid?",
+          "a": "Dr Trade payables (liability falls), Cr Cash (asset falls). Profit is not affected because no expense or revenue is recorded."
+        },
+        {
+          "q": "What changes if the goods were sold on credit instead?",
+          "a": "Sale on credit: Dr Trade receivables, Cr Sales revenue. When the customer pays later: Dr Cash, Cr Trade receivables. The revenue is recognised at the sale, not at collection."
+        }
+      ],
+      "commonMistakes": [
+        "Recording the sale without the cost of goods sold entry, which overstates gross profit.",
+        "Debiting Trade payables when buying on credit instead of crediting it."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-journal-entries-i02",
+      "category": "technical",
+      "question": "What happens to the entries when a company pays an expense in advance?",
+      "whatInterviewerIsTesting": "Accrual accounting: whether you know to defer an expense as an asset until it is used, rather than expensing on payment.",
+      "modelAnswer": "On payment: Dr Prepaid expense (asset), Cr Cash. At each period end, the part used is expensed: Dr Expense, Cr Prepaid expense. The asset falls as the benefit is used up. Total expense over the life equals the amount paid, but it hits the right periods.",
+      "followUps": [
+        {
+          "q": "Why not expense the payment immediately?",
+          "a": "Under the matching principle and accrual basis, the expense belongs to the periods that get the benefit. Expensing on payment would distort profit in the first period and understate later ones."
+        },
+        {
+          "q": "What is the matching entry when cash is received in advance?",
+          "a": "Dr Cash, Cr Unearned revenue (liability). As the service is delivered: Dr Unearned revenue, Cr Revenue. This is the mirror image of a prepaid expense."
+        }
+      ],
+      "commonMistakes": [
+        "Expensing the full payment in the month it is paid.",
+        "Debiting Prepaid expense when the benefit is used instead of crediting it."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-journal-entries-i03",
+      "category": "technical",
+      "question": "Why does the trial balance balancing not prove the books are right?",
+      "whatInterviewerIsTesting": "Whether you understand what a control check can and cannot detect.",
+      "modelAnswer": "A trial balance only proves that debits equal credits arithmetically. It cannot catch errors where both sides are wrong or missing, an entry posted to the wrong account, a wrong amount on both sides, or a transaction that was never recorded. Examples are errors of omission, commission, principle and compensating errors.",
+      "followUps": [
+        {
+          "q": "Which errors does a trial balance catch?",
+          "a": "Errors on one side only, such as a one-sided entry or an amount typed differently on the two sides. A transposition on one side, for example 45000 written as 54000, makes the totals differ by a multiple of 9."
+        },
+        {
+          "q": "What is a suspense account?",
+          "a": "A temporary holding account used to force the trial balance to agree while an unexplained difference is investigated. It must be cleared before the accounts are finalised, so it is a warning sign, not a solution."
+        }
+      ],
+      "commonMistakes": [
+        "Saying a balanced trial balance means the accounts are correct.",
+        "Forgetting that errors of omission leave the totals unchanged."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-journal-entries-i04",
+      "category": "technical",
+      "question": "What is the journal entry for depreciation, and does it use cash?",
+      "whatInterviewerIsTesting": "Whether you know depreciation is a non-cash expense and how it flows through the three statements.",
+      "modelAnswer": "Dr Depreciation expense (P&L expense up), Cr Accumulated depreciation (contra asset, which reduces the asset on the balance sheet). No cash moves in the period. The cash went out when the asset was bought. Net book value on the balance sheet is cost minus accumulated depreciation.",
+      "followUps": [
+        {
+          "q": "Why credit accumulated depreciation instead of the asset account directly?",
+          "a": "Crediting the asset would lose the original cost. Keeping a separate contra account lets the balance sheet show the historical cost and the total depreciation to date."
+        },
+        {
+          "q": "Does depreciation affect cash flow?",
+          "a": "Not directly. It is added back in operating cash flow under the indirect method because it is non-cash. It does affect cash indirectly through tax, because it lowers taxable profit."
+        }
+      ],
+      "commonMistakes": [
+        "Crediting Cash for depreciation.",
+        "Treating depreciation as a cash outflow in the cash flow statement."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

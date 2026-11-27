@@ -1,0 +1,116 @@
+{
+  "lesson": "m1-accounting-equation",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-accounting-equation-i01",
+      "category": "technical",
+      "question": "Explain the accounting equation to a non-finance person.",
+      "whatInterviewerIsTesting": "Whether you can explain a core idea simply and link it to what a business actually owns and owes.",
+      "modelAnswer": "Assets equal Liabilities plus Equity. Assets are everything the business owns, like cash, stock and machines. Liabilities are what it owes to outsiders such as banks and suppliers. Equity is what is left for the owners. It always balances because every rupee of assets was funded by someone, either a lender or an owner, so both sides describe the same total resources from two angles: what the business holds and who paid for it.",
+      "followUps": [
+        {
+          "q": "If I only know two of the three numbers, how do I find the third?",
+          "a": "Rearrange the equation. Equity equals Assets minus Liabilities, which is the net worth. Liabilities equal Assets minus Equity."
+        },
+        {
+          "q": "Why must it always balance?",
+          "a": "Each transaction has two sides, so it changes at least two items by equal amounts. Double-entry bookkeeping keeps both sides in step."
+        }
+      ],
+      "commonMistakes": [
+        "Saying equity is the same as cash.",
+        "Treating the equation as a target to hit rather than an identity that always holds."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-accounting-equation-i02",
+      "category": "technical",
+      "question": "If a company buys machinery on credit, what changes?",
+      "whatInterviewerIsTesting": "Whether you can trace both sides of a transaction and know that a credit purchase is not an expense.",
+      "modelAnswer": "Property, plant and equipment goes up by the machine cost, and trade payables (a liability) go up by the same amount. Total assets and total liabilities both rise, equity does not move, and no cash leaves on the day of purchase. Depreciation comes later, as the machine is used.",
+      "followUps": [
+        {
+          "q": "What changes if the company paid cash instead?",
+          "a": "Cash falls by the machine cost while machinery rises by the same amount. Total assets are unchanged, and so are liabilities and equity."
+        },
+        {
+          "q": "Is machinery a current asset?",
+          "a": "No. It is a non-current tangible asset because it gives benefit for more than one year. Its cost is spread over its useful life through depreciation."
+        }
+      ],
+      "commonMistakes": [
+        "Recording the purchase in the P&L as an expense on the day it is bought.",
+        "Forgetting the liability side of a credit purchase."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-accounting-equation-i03",
+      "category": "technical",
+      "question": "Can equity be negative? What does it signal?",
+      "whatInterviewerIsTesting": "Whether you understand equity as a residual and can read a distress signal.",
+      "modelAnswer": "Yes. Equity is assets minus liabilities, so when accumulated losses are larger than share capital plus reserves, liabilities exceed assets and equity turns negative. It signals that past losses have consumed the owners' capital and that the business relies on creditors. Lenders and investors see high risk, and auditors may question the going-concern assumption.",
+      "followUps": [
+        {
+          "q": "Can a company with negative equity still operate?",
+          "a": "Yes, for a time, if it has cash flow and lenders keep supporting it. It is still a warning sign that needs a closer look."
+        },
+        {
+          "q": "What would you check next?",
+          "a": "The cause of the losses, the debt maturity profile, the cash burn rate, and whether owners plan a fresh capital infusion."
+        }
+      ],
+      "commonMistakes": [
+        "Saying negative equity is impossible because share capital is positive.",
+        "Calling negative equity a fraud signal without evidence."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-accounting-equation-i04",
+      "category": "technical",
+      "question": "Does profit equal cash?",
+      "whatInterviewerIsTesting": "Whether you understand the accrual basis and why profit and cash can diverge.",
+      "modelAnswer": "No. Profit follows the accrual basis: revenue is recorded when earned and expenses when incurred, regardless of when cash moves. A credit sale adds to profit when delivered, but cash arrives only when the customer pays. Depreciation reduces profit yet uses no cash. So a business can be profitable and still run short of cash.",
+      "followUps": [
+        {
+          "q": "Give an example of high profit with low cash.",
+          "a": "A business sells a large batch of goods on long credit terms. The sale counts in profit now, but the cash comes only after the customer pays, so operating cash flow lags."
+        },
+        {
+          "q": "Which statement shows the gap between profit and cash?",
+          "a": "The Statement of Cash Flows. Its operating section (indirect method) starts from profit and adjusts for non-cash items and changes in working capital."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming profit is the same as the bank balance.",
+        "Forgetting that depreciation is a non-cash expense."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-accounting-equation-i05",
+      "category": "technical",
+      "question": "Why is a dividend not an expense?",
+      "whatInterviewerIsTesting": "Whether you can separate the cost of earning revenue from a distribution of profit to owners.",
+      "modelAnswer": "A dividend is a share of profit paid to shareholders, not a cost of earning revenue. Expenses are deducted to arrive at profit. A dividend is paid out of profit that has already been earned, so it reduces retained earnings directly. That is why it appears in the Statement of Changes in Equity and, usually, in financing cash flows, not in the Statement of Profit and Loss.",
+      "followUps": [
+        {
+          "q": "Where does a dividend appear in the three statements?",
+          "a": "In the Statement of Changes in Equity as a reduction of retained earnings, and as a cash outflow, usually shown under financing activities in the Statement of Cash Flows (Ind AS 7 also allows operating)."
+        },
+        {
+          "q": "Does paying a dividend change total assets?",
+          "a": "Yes, cash falls so total assets fall, and equity falls by the same amount. Liabilities are unchanged."
+        }
+      ],
+      "commonMistakes": [
+        "Putting the dividend above the profit line as an expense.",
+        "Saying a dividend reduces liabilities."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

@@ -1,0 +1,864 @@
+{
+  "lesson": "m1-ratio-analysis",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-ratio-analysis-p01",
+      "module": "m1",
+      "topic": "liquidity",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Kaveri Textiles Ltd has current assets of ₹480 crore and current liabilities of ₹320 crore. What is its current ratio?",
+      "answer": 1.5,
+      "check": "current_ratio(480,320)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Current ratio is current assets divided by current liabilities.",
+      "solutionSteps": [
+        "Current ratio = current assets / current liabilities.",
+        "= 480 / 320 = 1.50 times."
+      ],
+      "commonMistake": "Dividing the other way (liabilities over assets) gives 0.67, which is not the current ratio.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "liquidity",
+        "current-ratio"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p02",
+      "module": "m1",
+      "topic": "liquidity",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Current assets are ₹900 crore, inventory is ₹360 crore and current liabilities are ₹450 crore. What is the quick ratio?",
+      "answer": 1.2,
+      "check": "quick_ratio(900,360,450)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Quick ratio removes inventory from current assets before dividing.",
+      "solutionSteps": [
+        "Quick assets = 900 - 360 = 540.",
+        "Quick ratio = 540 / 450 = 1.20 times."
+      ],
+      "commonMistake": "Subtracting inventory from current liabilities, or forgetting to remove it at all.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "liquidity",
+        "quick-ratio"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p03",
+      "module": "m1",
+      "topic": "profitability",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Revenue is ₹1,400 crore and profit after tax is ₹84 crore. What is the net profit margin in percent?",
+      "answer": 6.0,
+      "check": "net_margin(84,1400)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Net margin is PAT divided by revenue.",
+      "solutionSteps": [
+        "Net margin = PAT / revenue = 84 / 1400 = 0.06.",
+        "Multiply by 100 to express as a percent: 6.0%."
+      ],
+      "commonMistake": "Using EBIT instead of PAT, which overstates the margin an equity investor actually keeps.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "profitability",
+        "net-margin"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p04",
+      "module": "m1",
+      "topic": "profitability",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Revenue is ₹2,400 crore and cost of goods sold is ₹1,704 crore. What is the gross margin in percent?",
+      "answer": 29.0,
+      "check": "gross_margin(2400,1704)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Gross profit = revenue minus COGS; gross margin = gross profit / revenue.",
+      "solutionSteps": [
+        "Gross profit = 2400 - 1704 = 696.",
+        "Gross margin = 696 / 2400 = 29.0%."
+      ],
+      "commonMistake": "Dividing gross profit by COGS instead of revenue (that is markup, not margin).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "profitability",
+        "gross-margin"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p05",
+      "module": "m1",
+      "topic": "liquidity",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A lender wants the most conservative short-term liquidity test. Which ratio uses only the most liquid asset in the numerator?",
+      "options": [
+        "Current ratio",
+        "Quick ratio",
+        "Cash ratio",
+        "Asset turnover"
+      ],
+      "correctIndex": 2,
+      "answer": "Cash ratio",
+      "hint": "Think about which current assets are removed step by step: inventory first, then receivables.",
+      "solutionSteps": [
+        "Current ratio keeps all current assets.",
+        "Quick ratio removes inventory only.",
+        "Cash ratio keeps only cash and cash equivalents, the most conservative test."
+      ],
+      "commonMistake": "Calling the quick ratio the most conservative; it still counts receivables that may be slow to collect.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "liquidity",
+        "cash-ratio"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p06",
+      "module": "m1",
+      "topic": "leverage",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Total debt is ₹660 crore and shareholders equity is ₹880 crore. What is the debt-to-equity ratio?",
+      "answer": 0.75,
+      "check": "debt_equity(660,880)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Debt-to-equity = total debt / shareholders equity.",
+      "solutionSteps": [
+        "D/E = 660 / 880 = 0.75 times.",
+        "Result: 0.75 x"
+      ],
+      "commonMistake": "Using total assets in the denominator instead of equity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "leverage",
+        "debt-equity"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p07",
+      "module": "m1",
+      "topic": "profitability",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Net profit is ₹210 crore. Equity was ₹1,300 crore at the start of the year and ₹1,500 crore at the end. What is ROE on average equity, in percent?",
+      "answer": 15.0,
+      "check": "roe(210,(1300+1500)/2)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Use average equity when the balance sheet moved a lot during the year.",
+      "solutionSteps": [
+        "Average equity = (1300 + 1500) / 2 = 1400.",
+        "ROE = 210 / 1400 = 0.15, or 15.0%."
+      ],
+      "commonMistake": "Dividing by year-end equity (1500) gives 14.0% and understates ROE for a company that grew equity during the year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "profitability",
+        "roe",
+        "average-balance"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p08",
+      "module": "m1",
+      "topic": "profitability",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "EBIT is ₹320 crore. Total assets are ₹1,800 crore and current liabilities are ₹400 crore. What is ROCE in percent?",
+      "answer": 22.9,
+      "check": "roce(320,1800-400)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Capital employed = total assets minus current liabilities.",
+      "solutionSteps": [
+        "Capital employed = 1800 - 400 = 1400.",
+        "ROCE = 320 / 1400 = 22.9%."
+      ],
+      "commonMistake": "Using total assets as capital employed, which gives 17.8% and ignores that current liabilities are not part of long-term capital.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "profitability",
+        "roce"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p09",
+      "module": "m1",
+      "topic": "profitability",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Net profit is ₹96 crore and total assets are ₹1,200 crore. What is ROA in percent?",
+      "answer": 8.0,
+      "check": "roa(96,1200)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "ROA = net profit / total assets.",
+      "solutionSteps": [
+        "ROA = 96 / 1200 = 0.08, or 8.0%.",
+        "Result: 8.0 %"
+      ],
+      "commonMistake": "Using revenue instead of total assets as the denominator.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "profitability",
+        "roa"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p10",
+      "module": "m1",
+      "topic": "leverage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "EBIT is ₹540 crore and interest expense is ₹90 crore. What is the interest coverage ratio?",
+      "answer": 6.0,
+      "check": "interest_cover(540,90)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Interest cover uses EBIT, not PAT, because interest is paid before tax.",
+      "solutionSteps": [
+        "Interest cover = EBIT / interest = 540 / 90 = 6.0 times.",
+        "Result: 6.0 x"
+      ],
+      "commonMistake": "Dividing PAT by interest, which mixes after-tax profit with a pre-tax cost.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "leverage",
+        "interest-cover"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p11",
+      "module": "m1",
+      "topic": "leverage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Use the extract below. What is net debt divided by EBITDA?",
+      "data": {
+        "kind": "table",
+        "title": "Kaveri Textiles Ltd, FY26 extract",
+        "columns": [
+          "Item",
+          "Amount"
+        ],
+        "rows": [
+          [
+            "Borrowings",
+            1250
+          ],
+          [
+            "Cash and cash equivalents",
+            310
+          ],
+          [
+            "EBITDA",
+            380
+          ]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 2.47,
+      "check": "(1250-310)/380",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Net debt = borrowings minus cash and cash equivalents.",
+      "solutionSteps": [
+        "Net debt = 1250 - 310 = 940.",
+        "Net debt / EBITDA = 940 / 380 = 2.47 times."
+      ],
+      "commonMistake": "Forgetting to subtract cash, which overstates leverage (1250 / 380 = 3.29 times).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "leverage",
+        "net-debt"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p12",
+      "module": "m1",
+      "topic": "dupont",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Net profit is ₹120 crore, revenue ₹2,000 crore, total assets ₹2,500 crore and equity ₹1,000 crore. Using DuPont, what is ROE in percent?",
+      "answer": 12.0,
+      "check": "dupont(120,2000,2500,1000)[3]*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "ROE = net margin x asset turnover x equity multiplier.",
+      "solutionSteps": [
+        "Net margin = 120 / 2000 = 6%.",
+        "Asset turnover = 2000 / 2500 = 0.8.",
+        "Equity multiplier = 2500 / 1000 = 2.5.",
+        "ROE = 0.06 x 0.8 x 2.5 = 12.0%."
+      ],
+      "commonMistake": "Multiplying the wrong pair, or using assets over equity without the margin and turnover.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "dupont",
+        "roe"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p13",
+      "module": "m1",
+      "topic": "efficiency",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Revenue is ₹4,000 crore and total assets are ₹2,500 crore. What is asset turnover?",
+      "options": [
+        "0.60x",
+        "1.60x",
+        "2.50x",
+        "3.20x"
+      ],
+      "correctIndex": 1,
+      "answer": 1.6,
+      "check": "asset_turnover(4000,2500)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Asset turnover = revenue / total assets.",
+      "solutionSteps": [
+        "Asset turnover = 4000 / 2500 = 1.60 times.",
+        "Result: 1.60x"
+      ],
+      "commonMistake": "Inverting the ratio, or subtracting assets from revenue.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "efficiency",
+        "asset-turnover"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p14",
+      "module": "m1",
+      "topic": "leverage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Total debt is ₹900 crore and EBITDA is ₹300 crore. What is debt to EBITDA?",
+      "answer": 3.0,
+      "check": "900/300",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Debt/EBITDA shows how many years of EBITDA it would take to repay debt.",
+      "solutionSteps": [
+        "Debt / EBITDA = 900 / 300 = 3.0 times.",
+        "Result: 3.0 x"
+      ],
+      "commonMistake": "Using EBIT in the denominator instead of EBITDA.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "leverage",
+        "debt-ebitda"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p15",
+      "module": "m1",
+      "topic": "efficiency",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Inventory is ₹180 crore and COGS is ₹1,080 crore for the year. What is inventory days (DIO) using 365 days?",
+      "answer": 60.8,
+      "check": "dio(180,1080)",
+      "tolerance": 0.05,
+      "unit": "days",
+      "hint": "DIO = inventory / COGS x 365.",
+      "solutionSteps": [
+        "DIO = 180 / 1080 x 365 = 60.8 days.",
+        "Result: 60.8 days"
+      ],
+      "commonMistake": "Using revenue instead of COGS in the denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "efficiency",
+        "dio"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p16",
+      "module": "m1",
+      "topic": "dupont",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "ROE is 18%, net margin is 6% and asset turnover is 1.2 times. What is the implied equity multiplier (total assets / equity)?",
+      "answer": 2.5,
+      "check": "0.18/(0.06*1.2)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Rearrange DuPont: equity multiplier = ROE / (net margin x asset turnover).",
+      "solutionSteps": [
+        "ROE = margin x turnover x multiplier.",
+        "Multiplier = 0.18 / (0.06 x 1.2) = 0.18 / 0.072 = 2.50 times."
+      ],
+      "commonMistake": "Taking the multiplier as ROE divided by margin only and forgetting turnover.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "dupont",
+        "reverse-dupont"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p17",
+      "module": "m1",
+      "topic": "liquidity",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Current assets are ₹600 crore, inventory ₹150 crore and current liabilities ₹300 crore. The company pays ₹100 crore of current liabilities from cash. What is the quick ratio after the payment?",
+      "answer": 1.75,
+      "check": "(600-100-150)/(300-100)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "A cash payment reduces both current assets and current liabilities by the same amount.",
+      "solutionSteps": [
+        "Quick assets after payment = (600 - 100) - 150 = 350.",
+        "Current liabilities after payment = 300 - 100 = 200.",
+        "Quick ratio = 350 / 200 = 1.75 times."
+      ],
+      "commonMistake": "Reducing only current liabilities and not current assets, which gives (600 - 150) / 200 = 2.25 and overstates liquidity.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "liquidity",
+        "quick-ratio",
+        "transaction"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p18",
+      "module": "m1",
+      "topic": "leverage",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A bank loan has a covenant of net debt / EBITDA not above 3.0 times. Net debt is ₹1,100 crore and EBITDA is ₹420 crore. By what percent can EBITDA fall before the covenant is breached?",
+      "answer": 12.7,
+      "check": "(420-1100/3)/420*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Find the minimum EBITDA that keeps net debt / EBITDA at 3.0, then compare with current EBITDA.",
+      "solutionSteps": [
+        "Minimum EBITDA = 1100 / 3 = 366.7.",
+        "Headroom = (420 - 366.7) / 420 = 12.7%."
+      ],
+      "commonMistake": "Calculating headroom on the minimum EBITDA instead of current EBITDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "leverage",
+        "covenant"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p19",
+      "module": "m1",
+      "topic": "liquidity",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Kaveri Textiles buys ₹50 crore of raw material on credit. Its current ratio before the purchase is 1.5 times. What happens to the current ratio?",
+      "options": [
+        "It rises",
+        "It falls",
+        "It stays exactly the same",
+        "It becomes zero"
+      ],
+      "correctIndex": 1,
+      "answer": "It falls",
+      "hint": "Both inventory (current asset) and trade payables (current liability) rise by the same amount.",
+      "solutionSteps": [
+        "Current assets and current liabilities both rise by 50.",
+        "When the ratio is above 1, adding the same amount to both pulls it toward 1, so it falls."
+      ],
+      "commonMistake": "Assuming a credit purchase has no effect on liquidity, or that the ratio always rises when assets rise.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "liquidity",
+        "direction"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p20",
+      "module": "m1",
+      "topic": "leverage",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Net profit is ₹150 crore and equity is ₹1,000 crore. The company borrows ₹200 crore at 9% pre-tax and uses it to buy back shares, reducing equity by ₹200 crore. Tax rate is 25%. What is ROE after the buyback, in percent?",
+      "answer": 17.06,
+      "check": "(150-200*0.09*(1-0.25))/(1000-200)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Interest after tax reduces profit; the buyback reduces the equity base.",
+      "solutionSteps": [
+        "After-tax interest = 200 x 0.09 x (1 - 0.25) = 13.5.",
+        "New net profit = 150 - 13.5 = 136.5.",
+        "New equity = 1000 - 200 = 800.",
+        "ROE = 136.5 / 800 = 17.06%."
+      ],
+      "commonMistake": "Forgetting the interest cost gives 150 / 800 = 18.75%, and keeping equity at 1000 gives 13.65%; both miss the true effect of the buyback.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 180,
+      "tags": [
+        "leverage",
+        "roe",
+        "buyback"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-p21",
+      "module": "m1",
+      "topic": "dupont",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "ROE rose from 12% to 18%. Net margin and asset turnover stayed the same. Which DuPont driver explains the rise?",
+      "options": [
+        "Net margin",
+        "Asset turnover",
+        "Equity multiplier (leverage)",
+        "Tax rate only"
+      ],
+      "correctIndex": 2,
+      "answer": "Equity multiplier (leverage)",
+      "hint": "In DuPont, ROE = margin x turnover x leverage. Only one term can move if the other two are fixed.",
+      "solutionSteps": [
+        "Margin and turnover are unchanged.",
+        "So the equity multiplier (assets / equity) must have risen."
+      ],
+      "commonMistake": "Attributing the rise to margin without checking whether margin actually changed.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "dupont",
+        "interpretation"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-ratio-analysis-q01",
+      "module": "m1",
+      "topic": "liquidity",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Current assets are ₹1,360 crore and current liabilities are ₹1,000 crore. What is the current ratio?",
+      "answer": 1.36,
+      "check": "current_ratio(1360,1000)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Current ratio = current assets / current liabilities.",
+      "solutionSteps": [
+        "1360 / 1000 = 1.36 times.",
+        "Result: 1.36 x"
+      ],
+      "commonMistake": "Dividing current liabilities by current assets.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "liquidity",
+        "current-ratio"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-q02",
+      "module": "m1",
+      "topic": "profitability",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Revenue is ₹3,600 crore and gross profit is ₹1,224 crore. What is the gross margin?",
+      "options": [
+        "51.5%",
+        "66.0%",
+        "34.0%",
+        "27.1%"
+      ],
+      "correctIndex": 2,
+      "answer": 34.0,
+      "check": "gross_margin(3600,2376)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Gross margin = gross profit / revenue.",
+      "solutionSteps": [
+        "COGS = 3600 - 1224 = 2376.",
+        "Gross margin = 1224 / 3600 = 34.0%."
+      ],
+      "commonMistake": "Dividing gross profit by COGS (that is markup, 51.5%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "profitability",
+        "gross-margin"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-q03",
+      "module": "m1",
+      "topic": "profitability",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "EBITDA is ₹275 crore on revenue of ₹1,850 crore. What is the EBITDA margin in percent?",
+      "answer": 14.9,
+      "check": "ebitda_margin(275,1850)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "EBITDA margin = EBITDA / revenue.",
+      "solutionSteps": [
+        "275 / 1850 = 0.1486, or 14.9%.",
+        "Result: 14.9 %"
+      ],
+      "commonMistake": "Using EBIT in the numerator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "profitability",
+        "ebitda-margin"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-q04",
+      "module": "m1",
+      "topic": "profitability",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Net profit is ₹72 crore and total assets are ₹960 crore. What is ROA?",
+      "options": [
+        "9.4%",
+        "15.0%",
+        "7.5%",
+        "92.5%"
+      ],
+      "correctIndex": 2,
+      "answer": 7.5,
+      "check": "roa(72,960)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "ROA = net profit / total assets.",
+      "solutionSteps": [
+        "72 / 960 = 0.075, or 7.5%.",
+        "Result: 7.5%"
+      ],
+      "commonMistake": "Using half of assets, or adding back tax to profit.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "profitability",
+        "roa"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-q05",
+      "module": "m1",
+      "topic": "leverage",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Total debt is ₹840 crore and equity is ₹1,200 crore. What is the debt-to-equity ratio?",
+      "answer": 0.7,
+      "check": "debt_equity(840,1200)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "D/E = debt / equity.",
+      "solutionSteps": [
+        "840 / 1200 = 0.70 times.",
+        "Result: 0.70 x"
+      ],
+      "commonMistake": "Using total liabilities instead of debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "leverage",
+        "debt-equity"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-q06",
+      "module": "m1",
+      "topic": "leverage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "EBIT is ₹210 crore and interest expense is ₹42 crore. What is the interest coverage ratio?",
+      "options": [
+        "4.00x",
+        "10.00x",
+        "0.20x",
+        "5.00x"
+      ],
+      "correctIndex": 3,
+      "answer": 5.0,
+      "check": "interest_cover(210,42)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Interest cover = EBIT / interest.",
+      "solutionSteps": [
+        "210 / 42 = 5.0 times.",
+        "Result: 5.00x"
+      ],
+      "commonMistake": "Subtracting interest from EBIT before dividing, or inverting the ratio.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "leverage",
+        "interest-cover"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-q07",
+      "module": "m1",
+      "topic": "dupont",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Net profit is ₹90 crore, revenue ₹1,800 crore, total assets ₹2,160 crore and equity ₹900 crore. What is ROE in percent using DuPont?",
+      "answer": 10.0,
+      "check": "dupont(90,1800,2160,900)[3]*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Break ROE into margin, turnover and leverage.",
+      "solutionSteps": [
+        "Margin = 90 / 1800 = 5%.",
+        "Turnover = 1800 / 2160 = 0.833.",
+        "Leverage = 2160 / 900 = 2.4.",
+        "ROE = 0.05 x 0.833 x 2.4 = 10.0%."
+      ],
+      "commonMistake": "Forgetting one of the three terms.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "dupont",
+        "roe"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-q08",
+      "module": "m1",
+      "topic": "profitability",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "EBIT is ₹480 crore, total assets ₹2,400 crore and current liabilities ₹600 crore. What is ROCE?",
+      "options": [
+        "20.0%",
+        "16.0%",
+        "40.0%",
+        "26.7%"
+      ],
+      "correctIndex": 3,
+      "answer": 26.7,
+      "check": "roce(480,2400-600)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Capital employed = total assets minus current liabilities.",
+      "solutionSteps": [
+        "Capital employed = 2400 - 600 = 1800.",
+        "ROCE = 480 / 1800 = 26.7%."
+      ],
+      "commonMistake": "Using total assets as the denominator, which gives 20.0%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "profitability",
+        "roce"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-q09",
+      "module": "m1",
+      "topic": "efficiency",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Credit sales (receivables basis) are ₹1,460 crore for the year and trade receivables are ₹260 crore. What is receivable days (DSO) using 365 days?",
+      "answer": 65.0,
+      "check": "dso(260,1460)",
+      "tolerance": 0.05,
+      "unit": "days",
+      "hint": "DSO = receivables / revenue x 365.",
+      "solutionSteps": [
+        "260 / 1460 x 365 = 65.0 days.",
+        "Result: 65.0 days"
+      ],
+      "commonMistake": "Using COGS instead of revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "efficiency",
+        "dso"
+      ]
+    },
+    {
+      "id": "m1-ratio-analysis-q10",
+      "module": "m1",
+      "topic": "dupont",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "ROE is 20%, asset turnover is 0.9 times and the equity multiplier is 2.0 times. What is the implied net profit margin in percent?",
+      "answer": 11.1,
+      "check": "0.20/(0.9*2.0)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Rearrange DuPont: margin = ROE / (turnover x multiplier).",
+      "solutionSteps": [
+        "ROE = margin x turnover x multiplier.",
+        "Margin = 0.20 / (0.9 x 2.0) = 0.111, or 11.1%."
+      ],
+      "commonMistake": "Dividing ROE by only the multiplier and forgetting turnover.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "dupont",
+        "reverse-dupont"
+      ]
+    }
+  ]
+}

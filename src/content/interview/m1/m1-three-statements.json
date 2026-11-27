@@ -1,0 +1,116 @@
+{
+  "lesson": "m1-three-statements",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-three-statements-i01",
+      "category": "technical",
+      "question": "Walk me through the three financial statements.",
+      "whatInterviewerIsTesting": "Whether you know each statement answers a different question, covers a different time frame, and how they link.",
+      "modelAnswer": "The Statement of Profit and Loss covers a period and shows whether the business earned a profit. The Balance Sheet is a snapshot at one date and shows assets, equity and liabilities. The Statement of Cash Flows covers the same period and explains how cash moved across operating, investing and financing activities. The three link: profit flows into retained earnings on the Balance Sheet, and the cash flow statement starts from profit under the indirect method and reconciles to the closing cash shown on the Balance Sheet.",
+      "followUps": [
+        {
+          "q": "Which statement would you read first for a company in trouble?",
+          "a": "Usually the cash flow statement, because it shows whether operations generate cash. Then the Balance Sheet for debt and working capital, then the P&L for margin trends."
+        },
+        {
+          "q": "How does profit reach the Balance Sheet?",
+          "a": "Net profit is added to retained earnings within equity, less dividends paid. The next lesson on statement linkages builds on this."
+        }
+      ],
+      "commonMistakes": [
+        "Calling the P&L a balance sheet or describing the Balance Sheet as covering a year.",
+        "Forgetting the link between profit and retained earnings."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-three-statements-i02",
+      "category": "case",
+      "question": "Which statement would you check first for a company in trouble, and why?",
+      "whatInterviewerIsTesting": "Your prioritisation and judgement: cash is harder to manipulate than profit, so it is the first check.",
+      "modelAnswer": "I would start with the Statement of Cash Flows, specifically operating cash flow over several years. A company can show a profit on paper and still run out of cash. Weak or negative CFO alongside rising borrowings is a classic warning sign. Then I would read the Balance Sheet for debt, the mix of current assets and liabilities, and any build-up in receivables or inventory. Last, I would look at the P&L margin trend.",
+      "followUps": [
+        {
+          "q": "What would make you suspicious of a strong P&L?",
+          "a": "Profit rising while receivables grow faster than revenue, or profit rising while CFO stays flat or negative. That gap suggests sales are booked but not collected."
+        },
+        {
+          "q": "Which ratios would you compute first?",
+          "a": "Net debt for leverage, interest coverage (EBIT divided by finance cost) for solvency, and receivable days for the quality of sales."
+        }
+      ],
+      "commonMistakes": [
+        "Starting with the P&L because it is the headline number.",
+        "Quoting ratios without saying which statement each one comes from."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-three-statements-i03",
+      "category": "technical",
+      "question": "A company shows profit but its cash declines. Why?",
+      "whatInterviewerIsTesting": "Whether you understand accrual profit versus cash, and can name the working-capital and investing lines that absorb cash.",
+      "modelAnswer": "Profit is recorded when earned, not when cash arrives. Cash falls when revenue is booked but not collected (receivables rise), when inventory is built up, when payables are paid down, when capex is spent, or when loans are repaid. Dividends and other financing outflows also reduce cash without touching profit. I would check CFO, the working-capital lines, capex and CFF to find which one explains the gap.",
+      "followUps": [
+        {
+          "q": "Give a quick numerical example.",
+          "a": "PAT of 200 plus depreciation of 60, less a receivables rise of 150, less an inventory rise of 40, plus a payables rise of 20, gives CFO of 90 crore, even though profit was 200 crore."
+        },
+        {
+          "q": "What would you ask management about first?",
+          "a": "Credit terms and collection days for receivables, and whether inventory build-up is planned for a new product or is unsold stock."
+        }
+      ],
+      "commonMistakes": [
+        "Saying depreciation reduces cash. It is a non-cash expense and is added back.",
+        "Stopping at working capital and ignoring capex and debt repayments."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-three-statements-i04",
+      "category": "technical",
+      "question": "What is the difference between EBITDA and operating cash flow?",
+      "whatInterviewerIsTesting": "That you know EBITDA is an accounting proxy, not cash, and can explain the bridge between them.",
+      "modelAnswer": "EBITDA is revenue minus operating costs before interest, tax, depreciation and amortisation. It ignores working-capital changes, capex and taxes actually paid. Operating cash flow starts from profit, adds back non-cash items and adjusts for working capital, so it shows cash generated by operations. A business can have high EBITDA and weak operating cash flow if receivables and inventory keep growing.",
+      "followUps": [
+        {
+          "q": "Why do analysts still use EBITDA?",
+          "a": "It is comparable across companies with different debt levels and depreciation policies, and it is a quick proxy for operating earnings. Valuation should still check cash conversion."
+        },
+        {
+          "q": "How would you measure cash conversion?",
+          "a": "Operating cash flow divided by EBITDA. For example, CFO of 100 against EBITDA of 160 gives a conversion of 62.5 percent."
+        }
+      ],
+      "commonMistakes": [
+        "Calling EBITDA \"cash profit\". It is not cash.",
+        "Forgetting taxes paid and capex when comparing EBITDA with cash."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-three-statements-i05",
+      "category": "technical",
+      "question": "Where does a loan repayment appear in the three statements?",
+      "whatInterviewerIsTesting": "Classification discipline: principal is financing, interest is a P&L expense, and you know the Ind AS choice for interest paid.",
+      "modelAnswer": "Principal repayment appears in the Statement of Cash Flows under financing activities, as a cash outflow. It is not an expense in the P&L, because repaying principal does not reduce profit. Only the interest portion appears in the P&L as finance cost. On the Balance Sheet, the loan balance falls by the repaid amount and cash falls by the same amount.",
+      "followUps": [
+        {
+          "q": "Does the repayment reduce profit?",
+          "a": "No. It reduces cash and the loan liability. Only interest reduces profit."
+        },
+        {
+          "q": "Where does interest paid appear in the cash flow statement?",
+          "a": "Ind AS 7 allows a policy choice: operating or financing. The company must state its choice and apply it consistently."
+        }
+      ],
+      "commonMistakes": [
+        "Putting principal repayment in the P&L.",
+        "Forgetting to reduce the loan on the Balance Sheet."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

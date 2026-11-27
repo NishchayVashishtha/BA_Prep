@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-tvm",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-tvm-f01",
+      "topic": "Time value of money",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why is ₹ 100 today worth more than ₹ 100 in one year?",
+      "back": "Three reasons: opportunity cost (cash today can earn a return), inflation (money loses buying power), and risk (a future payment may not arrive)."
+    },
+    {
+      "id": "m2-tvm-f02",
+      "topic": "Future value",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Formula for future value (FV) of a present amount PV at rate r for n years?",
+      "back": "FV = PV x (1 + r) to the power n. Compounding means each year earns interest on earlier interest."
+    },
+    {
+      "id": "m2-tvm-f03",
+      "topic": "Present value",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Formula for present value (PV) of a future amount FV?",
+      "back": "PV = FV / (1 + r) to the power n. This is discounting, the reverse of compounding."
+    },
+    {
+      "id": "m2-tvm-f04",
+      "topic": "Discount rate effect",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "If the discount rate rises, what happens to the present value of a fixed future cash flow?",
+      "back": "It falls. A higher rate makes the denominator (1 + r) to the power n larger, so the PV is smaller. PV and rate move in opposite directions."
+    },
+    {
+      "id": "m2-tvm-f05",
+      "topic": "Effective annual rate",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the effective annual rate (EAR) for nominal rate r compounded m times a year?",
+      "back": "EAR = (1 + r / m) to the power m, minus 1. Example: 12% monthly gives (1.01) to the power 12, minus 1 = 12.68%."
+    },
+    {
+      "id": "m2-tvm-f06",
+      "topic": "Rule of 72",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Rule of 72: roughly how long does money take to double at 8% a year?",
+      "back": "About 72 / 8 = 9 years. The exact answer is about 9.01 years, so the shortcut is very close for typical rates."
+    },
+    {
+      "id": "m2-tvm-f07",
+      "topic": "Ordinary annuity",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "PV of an ordinary annuity of C per year for n years at r?",
+      "back": "PV = C x [1 - (1 + r) to the power minus n] / r. Payments come at the END of each year. The derivation uses a geometric series."
+    },
+    {
+      "id": "m2-tvm-f08",
+      "topic": "Annuity due and perpetuity",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How does an annuity due differ from an ordinary annuity, and what is a perpetuity's PV?",
+      "back": "Annuity due = ordinary annuity x (1 + r), since payments come at the start. Perpetuity PV = C / r (first payment next year). Growing perpetuity PV = C1 / (r - g), with g less than r, and C1 is NEXT year's cash flow."
+    },
+    {
+      "id": "m2-tvm-f09",
+      "topic": "NPV, IRR and payback",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does NPV, IRR, and the NPV decision rule say?",
+      "back": "NPV = PV of inflows minus outlay, at the cost of capital. Accept if NPV is greater than 0. IRR is the rate where NPV = 0; accept if IRR is above the cost of capital (for conventional cash flows). Payback is the years to recover the outlay and ignores time value and cash flows after payback."
+    },
+    {
+      "id": "m2-tvm-f10",
+      "topic": "Solving for a payment",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Monthly SIP needed to reach ₹ 1 crore in 15 years at 12% a year (monthly compounding)?",
+      "back": "Monthly rate 1%, n = 180 months. Payment = FV x r / ((1 + r) to the power n minus 1) = about ₹ 20,017 per month. Use the monthly rate, not 12%."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "lesson": "m5-percentages",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-percentages-i01",
+      "category": "technical",
+      "question": "A retailer's revenue fell 20% in one quarter and then rose 25% the next quarter. Where is revenue now compared with the start? How would you check this in your head?",
+      "whatInterviewerIsTesting": "Whether you multiply the changes instead of adding them, and whether you can sanity-check the answer quickly under pressure.",
+      "modelAnswer": "Revenue is back to exactly where it started, so the net change is 0%. Start with 100. A 20% fall takes it to 80. Then 25% of 80 is 20, so 80 plus 20 gives 100. Multiplying the two changes gives the same answer: 0.80 x 1.25 = 1.00. If I had added the percentages, I would wrongly say plus 5%. So I always compound the changes and check the base each time.",
+      "followUps": [
+        {
+          "q": "What if the fall were 25% and then the rise were also 25%?",
+          "a": "Start with 100, fall 25% to 75, then rise 25% of 75 (18.75) to get 93.75. Net change is minus 6.25%. Equal percentage rises and falls never cancel, because the second change applies to a smaller base."
+        },
+        {
+          "q": "After a 20% fall, what rise is needed to get back to the start?",
+          "a": "25%. Working it as a multiplier: 1 / 0.80 = 1.25. The same 20% that is lost needs a bigger 25% gain on the smaller base."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the percentages (minus 20% plus 25% = plus 5%) instead of compounding them.",
+        "Taking the rise as 25% of the original 100 rather than of the new base of 80.",
+        "Answering 20% for the recovery needed after a 20% fall, when the right answer is 25%."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-percentages-i02",
+      "category": "case",
+      "question": "A client, Kaveri Textiles, tells you its gross margin went from 12% to 15%, so its profit went up 25%. Is that right? How would you explain it to their CFO?",
+      "whatInterviewerIsTesting": "Whether you separate percentage points from percent change, and whether you know profit depends on revenue as well as margin.",
+      "modelAnswer": "The margin rose by 3 percentage points. In relative terms that is 25% growth in the margin (3 / 12). Profit only grows 25% if revenue stays flat. Take revenue of 100: profit goes from 12 to 15, which is 25% up. So the client's 25% is right only under flat sales. I would tell the CFO: margin is up 3 points, and profit growth depends on sales, so we need to see the sales trend before we claim a profit growth number.",
+      "followUps": [
+        {
+          "q": "If revenue also grew 10%, what would profit growth be?",
+          "a": "Revenue goes from 100 to 110 and margin is 15%, so profit is 16.5, against 12 before. That is 37.5% growth (4.5 / 12). Revenue and margin multiply, so their changes compound."
+        },
+        {
+          "q": "How would you phrase the margin change in a board slide?",
+          "a": "Gross margin up 3 percentage points to 15%, a 25% relative improvement. Keep pp and % separate so no one reads 3% as the change."
+        }
+      ],
+      "commonMistakes": [
+        "Calling the change 3% instead of 3 percentage points.",
+        "Assuming a 25% margin gain means a 25% profit gain even when revenue has moved.",
+        "Using the new margin (15%) as the base for the growth figure."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-percentages-i03",
+      "category": "technical",
+      "question": "The market for Brahma Logistics is about ₹1,240 crore a year, and Brahma has an 18.2% share. Estimate Brahma's revenue quickly, without a calculator.",
+      "whatInterviewerIsTesting": "Whether you round the numbers to friendly values, keep track of the direction of the rounding, and give a sensible answer in a few seconds.",
+      "modelAnswer": "About ₹225 crore. Round 1,240 to 1,250 and 18.2% to 18%. Then 18% of 1,250 is about 225, since 10% is 125 and 8% is 100. The exact answer is 1,240 x 0.182 = 225.7, so the estimate is within 1%. If the interviewer wants a range, I would say roughly 220 to 230 crore.",
+      "followUps": [
+        {
+          "q": "Which rounding was the bigger risk here, and why?",
+          "a": "Rounding 1,240 up to 1,250 is about 0.8% high, and rounding 18.2% down to 18% is about 1% low. The two nearly cancel, so the result is safe. I would check the direction of each rounding."
+        },
+        {
+          "q": "How would you estimate the share if Brahma's revenue were 300 crore and the market 1,240 crore?",
+          "a": "300 / 1,240 is about 300 / 1,200 = 1/4, so roughly 25%. The exact value is 24.2%, so the rounding overstates it slightly."
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying with 18.2 directly (giving 22,568) because the decimal point is in the wrong place.",
+        "Rounding one number up and the other down without checking that the errors do not stack.",
+        "Giving a point answer with no sense of how far off the estimate could be."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-percentages-i04",
+      "category": "fit",
+      "question": "Tell me how you check a percentage figure before it goes into a report for your manager.",
+      "whatInterviewerIsTesting": "Whether you have a habit of sanity-checking numbers, and whether you know the common percentage traps (wrong base, pp versus %, compounding) well enough to name them.",
+      "modelAnswer": "I check four things. First, the base: is the percentage taken on the right number, usually the old value for a change? Second, the direction: does a rise really give a bigger number, and a fall a smaller one? Third, the size: I estimate the answer roughly with a fraction, for example 1/8 for 12.5%, and see if the figure is close. Fourth, the label: if a margin moves from one percent to another, I write percentage points, not percent. For example, if I wrote that a 12% margin rising to 15% was a 3% increase, I would fix it to 3 percentage points, or 25% relative growth.",
+      "followUps": [
+        {
+          "q": "Can you give an example where a wrong base changed a conclusion?",
+          "a": "A forecast error should be measured against the actual figure. Forecast 240 against actual 210 gives 14.29%. Dividing by the forecast gives 12.5%, which understates the miss. Name the base in every error figure."
+        },
+        {
+          "q": "What do you do if your rough estimate and the exact number differ a lot?",
+          "a": "I go back to the inputs first, checking the base, the period and the units, before trusting either number. A big gap usually means a wrong base or a mixed-up unit, not a bad calculator."
+        }
+      ],
+      "commonMistakes": [
+        "Saying I always use a calculator, with no mental check of the answer.",
+        "Describing a margin move in percent instead of percentage points.",
+        "Giving a checking process with no example of an actual error it caught."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

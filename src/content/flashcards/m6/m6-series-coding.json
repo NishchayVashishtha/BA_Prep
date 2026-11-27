@@ -1,0 +1,86 @@
+{
+  "lesson": "m6-series-coding",
+  "module": "m6",
+  "cards": [
+    {
+      "id": "m6-series-coding-f01",
+      "topic": "series",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the first check you should run on a number series?",
+      "back": "Find the gaps (differences) between consecutive terms. If the gaps are equal, it is a constant-gap series. If the gaps change in a steady way, look at the gaps themselves."
+    },
+    {
+      "id": "m6-series-coding-f02",
+      "topic": "series",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "If the gaps are not equal and the gaps are not steady either, what do you try next?",
+      "back": "Divide consecutive terms to test a constant ratio. If that fails, test the term against its position: squares, cubes, or squares plus or minus a number."
+    },
+    {
+      "id": "m6-series-coding-f03",
+      "topic": "series",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is an alternating series and how do you solve it?",
+      "back": "Two rules run in turn. Write the odd-position terms and the even-position terms on separate lines. Each line is usually a simple series, such as constant gap or constant ratio."
+    },
+    {
+      "id": "m6-series-coding-f04",
+      "topic": "series",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What does the series n(n+1) look like, and what are its first five terms?",
+      "back": "Each term is the product of two consecutive numbers: 1x2, 2x3, 3x4, 4x5, 5x6. The first five terms are 2, 6, 12, 20, 30."
+    },
+    {
+      "id": "m6-series-coding-f05",
+      "topic": "series",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you solve a Fibonacci-type series such as 3, 4, 7, 11, 18, ?",
+      "back": "Each term is the sum of the two terms before it. 11 + 18 = 29 is the next term after 18 in that example; in general, add the last two terms."
+    },
+    {
+      "id": "m6-series-coding-f06",
+      "topic": "series",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Position values: what is the letter position of M, and what is the opposite letter of M?",
+      "back": "M is position 13. Its opposite (reverse-alphabet) letter is position 27 minus 13 = 14, which is N."
+    },
+    {
+      "id": "m6-series-coding-f07",
+      "topic": "series",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you solve a letter series with growing skips, such as D, F, I, M, ?",
+      "back": "Convert to positions: 4, 6, 9, 13. Gaps are 2, 3, 4, so the next gap is 5. Next position is 18, which is R. Convert back to a letter at the end."
+    },
+    {
+      "id": "m6-series-coding-f08",
+      "topic": "coding-decoding",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "In a letter-shift code, how do you find the shift and how do you confirm it?",
+      "back": "Compare the first letter of the original word with the first letter of the coded word to get the shift. Confirm it on the second letter, then apply it to every letter of the new word."
+    },
+    {
+      "id": "m6-series-coding-f09",
+      "topic": "coding-decoding",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is a reverse-alphabet code?",
+      "back": "Each letter is replaced by its opposite: A becomes Z, B becomes Y and so on. For a letter at position p, the code is position 27 minus p."
+    },
+    {
+      "id": "m6-series-coding-f10",
+      "topic": "coding-decoding",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "With A=1 to Z=26, what is the number code of the word BIRD?",
+      "back": "B=2, I=9, R=18, D=4. Sum = 33. For number codes, add the letter positions; do not add the order of the letters."
+    }
+  ]
+}

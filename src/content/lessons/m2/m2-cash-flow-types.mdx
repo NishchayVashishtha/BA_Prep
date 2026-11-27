@@ -1,0 +1,346 @@
+---
+id: m2-cash-flow-types
+module: m2
+title: CFO, FCFF and FCFE
+priority: P0
+estMinutes: 90
+prerequisites: [m1-three-statements, m1-statement-linkages, m2-tvm]
+days: [3]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Learn why cash beats profit for valuation, how to build operating cash flow from net income, and how FCFF and FCFE are derived, discounted and chosen.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Profit is an accounting estimate built on accruals. Cash is what actually moves in the bank. A business is worth the cash it can give to its owners and lenders over time, so valuation models use cash flows.
+- The cash flow statement has three buckets: CFO (operating), CFI (investing, mainly capex) and CFF (financing: borrowing, repayments, dividends, buybacks).
+- Indirect method: $\text{CFO} = \text{NI} + DA - \Delta\text{NWC}$ (plus other non-cash items). DA means depreciation and amortisation. An increase in working capital is a cash outflow.
+- FCFF (free cash flow to the firm): $\text{FCFF} = \text{EBIT}(1-t) + DA - \text{Capex} - \Delta\text{NWC}$. It belongs to lenders and shareholders together, so discount it at WACC to get enterprise value (EV).
+- FCFE (free cash flow to equity): $\text{FCFE} = \text{FCFF} - \text{Int}(1-t) + \text{Net borrowing}$. It belongs to shareholders only, so discount it at the cost of equity $k_e$ to get equity value directly.
+- Equivalent forms: $\text{FCFF} = \text{CFO} + \text{Int}(1-t) - \text{Capex}$ and $\text{FCFE} = \text{CFO} - \text{Capex} + \text{Net borrowing}$.
+- Never discount FCFF at the cost of equity. Use FCFE for stable-leverage companies; for banks and lenders, use FCFE or dividend discount models.
+
+</TLDR>
+
+## Learning objectives
+
+- Explain why a profitable company can still run out of cash, using accruals as the reason.
+- Classify any cash item into CFO, CFI or CFF.
+- Build operating cash flow from net income using the indirect method, with the correct sign for each working-capital change.
+- Derive FCFF in two ways and FCFE in two ways, and show that the routes agree.
+- Choose between FCFF and FCFE, and match each to the correct discount rate.
+
+## Why this matters at PS
+
+A Business Analyst on a finance or valuation team builds models that turn a company's forecast into a value. The core of most of those models is a DCF, and the cash flow line inside a DCF is FCFF or FCFE. If you mix up signs, double count interest, or discount with the wrong rate, the valuation is wrong even when the spreadsheet looks neat. Interviewers test this with short, sharp questions because it reveals whether you understand the business or only the formula.
+
+## L0 Intuition
+
+Think of Meera's tiffin service in Gurugram. In March she delivers 500 tiffins at ₹120 each, so her revenue is ₹60,000 and her profit after costs looks healthy. But she sold 300 of those tiffins on credit to office canteens, which will pay in 60 days. She also bought a new ₹40,000 steel oven in March, and the oven's cost shows in her profit only slowly, through depreciation. Her profit statement says she is doing well. Her cash box says she paid the oven in full, has very little cash in hand, and is waiting for money she has not received.
+
+That gap between profit and cash is the whole subject of this lesson.
+
+- **Profit** (net income) counts sales when earned and costs when matched, even if no cash moved. This is called the accrual basis.
+- **Cash** counts only money that actually came in or went out.
+- **Free cash flow** is the cash left after the business has paid for what it needs to keep running and growing. That leftover is what can be paid to lenders and owners.
+
+The cash flow statement reconciles the two. It starts with profit and walks to actual cash in three buckets.
+
+<Callout type="hinglish" title="Quick tip">
+Profit kaagaz par hai, cash bank mein hai. Valuation mein cash chalta hai, profit nahi.
+</Callout>
+
+## L1 Mechanics
+
+### 1.1 Accruals versus cash
+
+Some items hit profit and cash at different times. The table below shows the usual cases.
+
+| Event | Profit effect | Cash effect | Where the cash shows up |
+|---|---|---|---|
+| Sell on credit | Revenue now | Cash later | Working capital (receivables) |
+| Buy a machine | No cost yet | Cash out now | Investing (CFI) |
+| Machine wears out | Depreciation cost each year | No cash | Added back in CFO |
+| Buy raw material on credit | Cost when used | Cash later | Working capital (payables) |
+| Take a bank loan | No profit effect | Cash in | Financing (CFF) |
+
+Depreciation is the key. It reduces profit, but no cash leaves the business that year because the cash went out when the asset was bought. So when we go from profit to cash, we add depreciation back.
+
+### 1.2 The three buckets
+
+| Bucket | What it covers | Example for a fictional firm, Sahyadri Foods |
+|---|---|---|
+| CFO (operating) | Cash from the core business: sales, supplier payments, wages, taxes | Cash collected from customers less cash paid to suppliers |
+| CFI (investing) | Buying and selling long-term assets and investments | Buying a new packaging line |
+| CFF (financing) | Dealings with lenders and owners | Taking a term loan, repaying debt, paying dividends |
+
+The three buckets add to the change in cash for the year. Note that interest paid is an operating item under some Indian accounting choices and a financing item under others (see the alert in section 1.6).
+
+### 1.3 Operating cash flow by the indirect method
+
+Start from net income (NI) and make adjustments for non-cash items and working capital.
+
+Let $DA$ be depreciation and amortisation. Let $\text{AR}$ be receivables, $\text{Inv}$ inventory and $\text{AP}$ payables.
+
+Working capital (NWC) here means operating current assets less operating current liabilities, excluding cash and short-term debt. Change in NWC is:
+
+$$\Delta\text{NWC} = \Delta\text{AR} + \Delta\text{Inv} - \Delta\text{AP}$$
+
+Now the adjustments:
+
+- Add back $DA$, because it reduced NI but did not use cash.
+- Subtract $\Delta\text{AR}$, because higher receivables mean sales were booked but cash was not collected.
+- Subtract $\Delta\text{Inv}$, because cash was spent on stock that is still on the shelf.
+- Add $\Delta\text{AP}$, because costs were booked but cash has not yet been paid to suppliers.
+
+So:
+
+$$\text{CFO} = \text{NI} + DA - \Delta\text{AR} - \Delta\text{Inv} + \Delta\text{AP}$$
+
+which is the same as $\text{CFO} = \text{NI} + DA - \Delta\text{NWC}$.
+
+Rule to memorise: an increase in a current asset is a cash outflow, and an increase in a current liability is a cash inflow.
+
+### 1.4 Deriving FCFF
+
+FCFF is the cash the operating business generates before any financing decisions. Start from EBIT, because interest is a financing cost and should not be in FCFF.
+
+Tax on operations is $t$ times EBIT. The after-tax operating profit is $\text{EBIT}(1-t)$, also called NOPAT.
+
+Then:
+
+1. Add back $DA$, because it is non-cash.
+2. Subtract capex, the cash spent on fixed assets. Capex can be found from the PP&E roll-forward: closing PP&E equals opening PP&E plus capex minus depreciation, so $\text{Capex} = \text{Closing} - \text{Opening} + DA$.
+3. Subtract $\Delta\text{NWC}$, the cash tied up in working capital.
+
+$$\text{FCFF} = \text{EBIT}(1-t) + DA - \text{Capex} - \Delta\text{NWC}$$
+
+### 1.5 Two equivalent routes to FCFF
+
+Start from net income with interest included. Net income is:
+
+$$\text{NI} = (\text{EBIT} - \text{Int})(1-t) = \text{EBIT}(1-t) - \text{Int}(1-t)$$
+
+Substitute into the CFO formula:
+
+$$\text{CFO} = \text{EBIT}(1-t) - \text{Int}(1-t) + DA - \Delta\text{NWC}$$
+
+Add $\text{Int}(1-t)$ back and subtract capex:
+
+$$\text{FCFF} = \text{CFO} + \text{Int}(1-t) - \text{Capex}$$
+
+This route is useful when you only have the cash flow statement. Both routes give the same answer if the statements are consistent.
+
+### 1.6 Deriving FCFE
+
+FCFE is what is left for shareholders after lenders have been paid and after new borrowing is counted.
+
+- Start with FCFF, which is available to all providers of capital.
+- Lenders take their interest after tax, $\text{Int}(1-t)$, because interest reduces the tax paid.
+- Net new borrowing adds cash to the firm for equity holders to use, so it is added. Repayments are negative net borrowing.
+
+$$\text{FCFE} = \text{FCFF} - \text{Int}(1-t) + \text{Net borrowing}$$
+
+Substituting the first route from 1.5:
+
+$$\text{FCFE} = \text{CFO} - \text{Capex} + \text{Net borrowing}$$
+
+and with net income:
+
+$$\text{FCFE} = \text{NI} + DA - \text{Capex} - \Delta\text{NWC} + \text{Net borrowing}$$
+
+<Callout type="alert" title="Indian accounting note">
+Under Ind AS 7, a company may classify interest paid either in operating or in financing cash flows, and it must disclose the policy it followed. If interest paid sits in CFF, the CFO you read is higher than the one used in the formulas above, because no interest was deducted in arriving at it. To restate it, deduct the gross interest paid, then add back the after-tax interest as in section 1.5. Net effect: FCFF = reported CFO minus the tax shield minus capex. Check the cash flow statement notes for the policy used.
+</Callout>
+
+### 1.7 Who gets paid, and which rate to use
+
+| Measure | Who receives the cash | Discount rate | Result |
+|---|---|---|---|
+| FCFF | Lenders and shareholders together | WACC | Enterprise value (EV) |
+| FCFE | Shareholders only | Cost of equity $k_e$ | Equity value directly |
+
+To get equity value from FCFF, subtract debt and add cash: $\text{Equity} = \text{EV} - \text{Debt} + \text{Cash}$ (minus minorities and preferred shares if present).
+
+Why these pairings are right: FCFF is shared between debt and equity, so its discount rate must blend both costs, which is WACC. FCFE belongs to equity alone, so its discount rate must be the equity return, $k_e$. Mixing them overstates or understates value.
+
+### 1.8 Sign and direction rules
+
+| Item | Effect on FCFF | Reason |
+|---|---|---|
+| Higher EBIT | Increases | More after-tax operating profit |
+| Higher depreciation | Increases (by DA) | Non-cash, added back |
+| Higher capex | Decreases | Cash spent on fixed assets |
+| Increase in receivables | Decreases | Sales booked but not collected |
+| Increase in payables | Increases | Costs booked but not paid |
+| Interest expense | No direct effect | Financing item, handled in FCFE |
+
+<Callout type="example" title="Tax shield in one line">
+Interest of ₹30 crore at 25 percent tax saves ₹7.5 crore of tax, so the after-tax cost of that interest is only ₹22.5 crore.
+</Callout>
+
+The tax shield on interest is real: with interest of ₹30 crore at 25 percent tax, the shield is ₹7.5 crore a year. It shows up in WACC through $k_d(1-t)$, and in FCFE through the $-\text{Int}(1-t)$ term. It never appears in FCFF.
+
+## L2 Worked examples
+
+<WorkedExample title="NI to CFO by the indirect method" time="4 min" difficulty="easy">
+
+Sahyadri Foods reports net income of ₹120 crore for the year. Depreciation is ₹30 crore. Receivables rose by ₹25 crore, inventory rose by ₹10 crore and payables rose by ₹15 crore. Find CFO.
+
+1. Start with NI: 120.
+2. Add back DA: plus 30, giving 150.
+3. Subtract the rise in receivables: minus 25, giving 125.
+4. Subtract the rise in inventory: minus 10, giving 115.
+5. Add the rise in payables: plus 15, giving 130.
+
+CFO = ₹130 crore.
+
+<Result expr="120+30-25-10+15" value={130} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="FCFF from EBIT" time="4 min" difficulty="easy">
+
+Sahyadri Foods has EBIT of ₹200 crore, tax rate 25 percent, depreciation ₹40 crore, capex ₹70 crore and an increase in NWC of ₹15 crore. Find FCFF. (All figures are illustrative.)
+
+1. NOPAT = EBIT times (1 minus t) = 200 times 0.75 = 150.
+2. Add DA: 150 plus 40 = 190.
+3. Subtract capex: 190 minus 70 = 120.
+4. Subtract the NWC increase: 120 minus 15 = 105.
+
+FCFF = ₹105 crore.
+
+<Result expr="fcff(200,0.25,40,70,15)" value={105} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="FCFE from the same FCFF" time="4 min" difficulty="medium">
+
+Using FCFF of ₹105 crore from the previous example, interest expense of ₹30 crore and net borrowing of ₹20 crore (new loans less repayments), find FCFE at a tax rate of 25 percent.
+
+1. After-tax interest = 30 times 0.75 = 22.5. This is the gross interest of 30 less the tax shield of 7.5.
+2. FCFE = FCFF minus after-tax interest plus net borrowing = 105 minus 22.5 plus 20.
+3. FCFE = 102.5.
+
+<Result expr="fcfe(105,30,0.25,20)" value={102.5} unit="₹ crore" />
+
+<Result expr="30*0.25" value={7.5} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="FCFE from net income, and a check against FCFF" time="5 min" difficulty="medium">
+
+Sahyadri Foods has EBIT of ₹200 crore, interest of ₹30 crore and tax at 25 percent. DA is ₹40 crore, capex ₹70 crore, NWC increase ₹15 crore and net borrowing ₹20 crore. Compute FCFE from net income and confirm it matches the previous example.
+
+1. Net income = (EBIT minus interest) times (1 minus t) = (200 minus 30) times 0.75 = 127.5.
+2. FCFE = NI plus DA minus capex minus NWC increase plus net borrowing = 127.5 plus 40 minus 70 minus 15 plus 20.
+3. FCFE = 102.5, which equals the route through FCFF. The two routes agree, so the arithmetic is consistent.
+
+<Result expr="(200-30)*(1-0.25)" value={127.5} unit="₹ crore" />
+
+<Result expr="fcfe_from_ni(127.5,40,70,15,20)" value={102.5} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Reconciling CFO to FCFF" time="5 min" difficulty="medium">
+
+Using the same Sahyadri Foods numbers, start from CFO and reach FCFF. This is the route you use when a case gives you the cash flow statement but not EBIT.
+
+1. CFO = NI plus DA minus NWC increase = 127.5 plus 40 minus 15 = 152.5.
+2. Add after-tax interest: 152.5 plus 30 times 0.75 = 152.5 plus 22.5 = 175.
+3. Subtract capex: 175 minus 70 = 105.
+4. FCFF = ₹105 crore, the same figure as in the first FCFF example.
+
+<Result expr="127.5+40-15" value={152.5} unit="₹ crore" />
+
+<Result expr="127.5+40-15+30*(1-0.25)-70" value={105} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Profitable but cash-negative: growth capex and working capital" time="5 min" difficulty="hard">
+
+A fictional firm, Kaveri Textiles Ltd, reports net income of ₹80 crore and depreciation of ₹20 crore. It spends ₹150 crore on a new weaving plant (growth capex) and its NWC rises by ₹10 crore. It has no net borrowing this year. Find FCFE and explain why a profitable company can have negative cash flow.
+
+1. CFO-type figure: NI plus DA minus NWC increase = 80 plus 20 minus 10 = 90.
+2. Subtract capex: 90 minus 150 = minus 60.
+3. Net borrowing is zero, so FCFE = minus 60.
+
+The firm earned a profit, but it put more cash into the plant than it generated. The negative figure is a sign of investment, not of distress, if the plant is expected to earn returns later. The analyst must check whether the growth is funded and whether the investment will pay back.
+
+<Result expr="fcfe_from_ni(80,20,150,10,0)" value={-60} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Effect of a receivables increase on FCFF" time="3 min" difficulty="medium">
+
+Using the FCFF example of ₹105 crore, suppose receivables rose by an extra ₹25 crore this year, so the NWC increase goes from ₹15 crore to ₹40 crore, with nothing else changing. Find the new FCFF and the cash impact.
+
+1. New FCFF = 200 times 0.75 plus 40 minus 70 minus 40 = 80.
+2. Cash impact = 80 minus 105 = minus 25, exactly the receivables increase.
+3. The sale was already in profit, so profit is unchanged but cash falls by the whole ₹25 crore.
+
+<Result expr="fcff(200,0.25,40,70,40)" value={80} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Valuing with FCFF and with FCFE" time="8 min" difficulty="hard">
+
+Assume (illustratively) that Sahyadri Foods' FCFF grows at 4 percent a year forever from a base of ₹105 crore. WACC is 11 percent. The company has debt of ₹400 crore and cash of ₹50 crore. Separately, FCFE is ₹102.5 crore, growing at 4 percent, with cost of equity 13 percent and the same net borrowing assumption.
+
+Step A: value of the firm from FCFF.
+
+1. Gordon growth value at t = 0 uses next year's cash flow: FCFF times (1 plus g), divided by (WACC minus g). So 105 times 1.04 divided by (0.11 minus 0.04) = 1560.
+2. This is the enterprise value: ₹1,560 crore.
+3. Equity = EV minus debt plus cash = 1560 minus 400 plus 50 = ₹1,210 crore.
+
+Step B: value of equity directly from FCFE.
+
+4. Equity = 102.5 times 1.04 divided by (0.13 minus 0.04) = 1184.4.
+
+The two answers differ by about ₹26 crore. They should not match exactly, for two reasons: the FCFE route assumes net borrowing of ₹20 crore every year forever, so debt keeps growing, while the FCFF route holds the ₹400 crore debt fixed; and the cost of equity and WACC are separate assumptions. Small gaps like this are normal, but a large gap means one set of assumptions is wrong.
+
+<Result expr="tv_gordon(105,0.11,0.04)" value={1560} unit="₹ crore" />
+
+<Result expr="equity_from_ev(tv_gordon(105,0.11,0.04),400,50)" value={1210} unit="₹ crore" />
+
+<Result expr="tv_gordon(102.5,0.13,0.04)" value={1184.4} unit="₹ crore" />
+
+</WorkedExample>
+
+<Callout type="verify" title="Verify on the day">
+The tax rate of 25 percent, WACC of 11 percent, cost of equity of 13 percent and all company figures above are illustrative, not current. For a live check of the corporate tax rate, use the Income Tax Department and CBDT pages. For the current government bond yield used in risk-free rates, check the RBI site. For market risk premium inputs, check Damodaran's online data.
+</Callout>
+
+## Common mistakes
+
+<Callout type="mistake" title="The most common error">
+Students often add depreciation and then subtract capex and call it "cash flow" without also subtracting the working-capital build. Always run through all four items: NI or EBIT, DA, capex and NWC.
+</Callout>
+
+- Adding capex to FCFF instead of subtracting it. Capex is cash spent, so it reduces FCFF.
+- Subtracting depreciation. It is a non-cash expense that was already deducted in profit, so it is added back.
+- Reversing the working-capital sign. An increase in receivables or inventory reduces cash; an increase in payables increases cash.
+- Using interest before tax in FCFF or FCFE. The correct term is interest after tax, $\text{Int}(1-t)$.
+- Discounting FCFF at the cost of equity. This ignores the debt holders' claim and overstates the value of the firm; FCFF goes with WACC.
+- Using FCFE for a highly levered or changing-leverage firm. When debt is changing sharply, FCFE becomes unstable and the analyst should prefer FCFF.
+- Calling a company "cash-negative means bad". Negative FCF can reflect healthy growth capex; the question is whether the investment earns more than its cost.
+
+## Practice questions
+
+<PracticeSet lesson="m2-cash-flow-types" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-cash-flow-types" />
+
+## L3 Interview angle
+
+Interviewers usually start with the definition, then push on the sign of each item and ask which discount rate goes with which cash flow. They often give you a small set of numbers and ask for FCFF, then ask how a change in one item (for example, receivables) moves it. Answer in one sentence first, then show the working.
+
+<InterviewAngle lesson="m2-cash-flow-types" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "damodaran-online", note: "Valuation section: free cash flow to the firm and to equity, with spreadsheets" }, { link: "zerodha-varsity", note: "Basics of financial statements and cash flow, written for beginners" }, { link: "khan-finance", note: "Introductory finance lessons; read for the basics of discounting and cash flow" }, { link: "cfa-institute", note: "Corporate issuers section: cash flow and valuation curriculum overview" }, { link: "icai-home", note: "Ind AS guidance on the cash flow statement, including interest classification" }]} />

@@ -1,0 +1,220 @@
+---
+id: m5-profit-loss
+module: m5
+title: Profit & Loss
+priority: P0
+estMinutes: 80
+prerequisites: ["m5-percentages"]
+days: [2]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Profit and loss questions are percentage questions wearing a shop costume, so one multiplier chain (cost price, markup, discount, profit) solves almost every one in under a minute.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Cost price (CP)** is what the seller paid. **Selling price (SP)** is what the buyer pays. **Marked price (MP)** is the printed tag price.
+- Profit % is always calculated on CP, never on SP, unless the question says so.
+- Core formula: $SP = CP \times \left(1 + \frac{p}{100}\right)$, and $\text{Profit \%} = \frac{SP - CP}{CP} \times 100$.
+- Markup then discount: $SP = CP \times \left(1 + \frac{m}{100}\right) \times \left(1 - \frac{d}{100}\right)$. Multiply the two factors, do not add the percentages.
+- Successive changes $a$ and $b$ combine to a net change of $a + b + \frac{ab}{100}$ (use the signs: two discounts of 20 and 10 give $20 + 10 - 2 = 28$ percent off).
+- False weight: if the true weight is $W$ and the short weight is $W - e$, gain % $= \frac{e}{W - e} \times 100$.
+- Two items sold at the same price, one at $x$ percent gain and one at $x$ percent loss, always give a net loss of $\frac{x^2}{100}$ percent.
+- Margin on SP and markup on CP are different: if markup is $m$ percent, margin is $\frac{m}{100 + m} \times 100$ percent.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Define CP, SP, MP, profit, loss, markup and discount, and convert between them in one step.
+- Solve for SP, CP or MP when two of the three are given, using the multiplier method.
+- Combine a markup and a discount, or two successive discounts, into one net percentage.
+- Solve false-weight and dishonest-dealer questions in under 90 seconds.
+- Convert between margin on SP and markup on CP, and explain why the two numbers differ.
+
+## Why this matters at PS
+
+A Business Analyst at Preferred Square supports consultants on strategy, investment and portfolio work, and analyses financial and operating data for trends and risks. Profit and margin are the first numbers anyone checks when a business case is put in front of them. The online assessment is on 9 Dec 2026 and lasts 60 minutes. Its format is not known yet, so practise for speed: every question here should take 45 to 90 seconds, and you should be able to say the answer in one line.
+
+## L0 Intuition
+
+Think of a shopkeeper who buys a saree for ₹800. That ₹800 is his cost. He tags it at ₹1,120 and then gives a sale of 25 percent off the tag. The buyer pays ₹840. The shopkeeper made ₹40 on a cost of ₹800, which is 5 percent profit. Every profit question asks one of three things: what was the cost, what was the final price, or how much was the margin. Once you see the price chain as a series of multiplications, the numbers stop fighting you.
+
+Profit is measured on CP because the shopkeeper is comparing what he earned with what he put in. A 5 percent profit means every rupee he spent came back with 5 paise extra.
+
+## L1 Mechanics
+
+**The basic chain.** Write the chain before you calculate:
+
+$$CP \xrightarrow{\text{markup } m\%} MP \xrightarrow{\text{discount } d\%} SP$$
+
+Each step is a multiplier. Markup of $m$ percent is $\times (1 + m/100)$. Discount of $d$ percent is $\times (1 - d/100)$. Profit % is then (multiplier of SP on CP minus 1) times 100.
+
+| Situation | Shortcut |
+|---|---|
+| Find SP from CP and profit $p$ | $SP = CP \times (1 + p/100)$ |
+| Find CP from SP and profit $p$ | $CP = SP / (1 + p/100)$ |
+| Find MP from SP and discount $d$ | $MP = SP / (1 - d/100)$ |
+| Markup $m$, then discount $d$ | Net multiplier $(1 + m/100)(1 - d/100)$ |
+| Two successive discounts $a$ and $b$ | Net discount $a + b - ab/100$ |
+| Shortchanged weight $e$ out of $W$ | Gain % $= e / (W - e) \times 100$ |
+| Margin on SP from markup $m$ | Margin % $= m / (100 + m) \times 100$ |
+
+**Net percent of markup and discount.** The trap is adding the two percentages. A 40 percent markup followed by a 25 percent discount is not a 15 percent gain. The multiplier is $1.4 \times 0.75 = 1.05$, so the gain is 5 percent. A quick check: a 40 percent markup on a cost of 100 gives 140, and 25 percent off 140 gives 105.
+
+**Successive discounts.** Two discounts of 20 and 10 are not 30 percent off. The multiplier is $0.8 \times 0.9 = 0.72$, so the net discount is 28 percent. The quick formula $a + b - ab/100 = 20 + 10 - 2 = 28$ gives the same answer with no multiplication beyond $ab/100$.
+
+**False weight.** A dealer who sells 1 kg but gives 900 g charges for 1000 g. His gain is on what he gave: $100 / 900 = 11.11$ percent. The base is the weight he actually handed over, not the true weight. If the dealer also marks up the price, multiply the two multipliers.
+
+**Equal SP, opposite gains.** Two items sold at the same SP, one at $x$ percent gain and one at $x$ percent loss, always give a net loss. For $x = 20$, the net loss is $20^2/100 = 4$ percent. The loss is on the total cost, and it is always a loss, whatever the value of $x$.
+
+**Margin versus markup.** Markup is measured on CP and margin is measured on SP. If the markup is 25 percent, the SP is 125 for a CP of 100, so the margin is $25/125 = 20$ percent. The two figures are never equal unless both are zero. Interviewers like this question because it tests whether you know which base you are using.
+
+<Callout type="hinglish" title="Sochne ka tarika">
+
+Pehle chain likho: CP, phir markup, phir discount, phir SP. Har step ek multiplier hai. Percent ko jodna mat, multiply karo. Aur har baar poochho: profit kis par nikalna hai, CP par ya SP par?
+
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+
+The OA format is not known yet. On the day, check the exam instructions for negative marking and whether the 60 minutes are split into sections with their own timers. If there is negative marking, skip any question you cannot finish in 90 seconds and come back at the end.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Markup then discount: net profit" time="1 min" difficulty="easy">
+
+**Problem.** A shop buys a table for ₹800. It marks the table up by 40 percent and then gives 25 percent off the marked price. Find the SP and the profit percent.
+
+**Target time:** 60 seconds.
+
+**Solution (shortcut route).** Multiplier $= 1.4 \times 0.75 = 1.05$. So $SP = 800 \times 1.05 = 840$. Profit $= 840 - 800 = 40$, which is $40/800 = 5$ percent.
+
+<Result expr="markup_discount_sp(800, 40, 25)" value={840} unit="₹" />
+<Result expr="profit_pct(800, 840)" value={5} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Two successive discounts equal one discount" time="1 min" difficulty="easy">
+
+**Problem.** A store offers 20 percent off, and then another 10 percent off the reduced price. What single discount gives the same final price?
+
+**Target time:** 45 seconds.
+
+**Solution (shortcut route).** Use $a + b - ab/100 = 20 + 10 - 2 = 28$. Check with the multiplier: $0.8 \times 0.9 = 0.72$, which is 28 percent off. The answer is 28 percent.
+
+<Result expr="-successive_pct(-20, -10)" value={28} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="False weight: a dealer gives 900 g for 1 kg" time="1 min" difficulty="easy">
+
+**Problem.** A grain dealer sells at the cost price per kilogram, but his weight shows 1 kg for a packet that contains 900 g. Find his gain percent on the grain he actually gave.
+
+**Target time:** 60 seconds.
+
+**Solution (shortcut route).** Error $e = 1000 - 900 = 100$ g. He gave $W - e = 900$ g. Gain $= 100/900 \times 100 = 11.11$ percent. Do not divide by 1000 to get 10 percent: the base is the grain he handed over.
+
+<Result expr="100/(1000-100)*100" value={11.11} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Same selling price, one gain and one loss" time="1 min" difficulty="medium">
+
+**Problem.** A trader sells two chairs for ₹1,200 each. He makes a 20 percent gain on one and a 20 percent loss on the other. Find his net profit or loss percent on the whole deal.
+
+**Target time:** 75 seconds.
+
+**Solution (shortcut route).** Use the fixed result: $x^2/100 = 400/100 = 4$ percent loss, so the answer is a 4 percent loss. Check the long way: $CP_1 = 1200/1.2 = 1000$ and $CP_2 = 1200/0.8 = 1500$. Total CP $= 2500$, total SP $= 2400$, loss $= 100$, which is $100/2500 = 4$ percent.
+
+<Result expr="1200/1.2 + 1200/0.8" value={2500} unit="₹" />
+<Result expr="profit_pct(2500, 2400)" value={-4} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Marked price needed for a target profit after discount" time="1 min" difficulty="medium">
+
+**Problem.** A seller wants 20 percent profit on a cost of ₹100 even after giving a 10 percent discount on the marked price. What markup percent should he put on the tag?
+
+**Target time:** 90 seconds.
+
+**Solution (shortcut route).** SP needed $= 100 \times 1.2 = 120$. The discount is 10 percent, so MP $= 120 / 0.9 = 133.33$. Markup $= (133.33 - 100)/100 = 33.33$ percent. In one line: markup $= (1.2/0.9 - 1) \times 100$.
+
+<Result expr="(mp_from_discount(sp_from_profit(100, 20), 10)/100 - 1)*100" value={33.33} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Margin on SP versus markup on CP" time="1 min" difficulty="medium">
+
+**Problem.** A retailer marks up goods by 25 percent on cost. What is his gross margin on selling price?
+
+**Target time:** 45 seconds.
+
+**Solution (shortcut route).** Margin $= m/(100 + m) \times 100 = 25/125 \times 100 = 20$ percent. Quick check: CP 100, SP 125, profit 25, and 25 out of 125 is 20 percent.
+
+<Result expr="25/(100+25)*100" value={20} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Sell 20 for the price of 16" time="1 min" difficulty="medium">
+
+**Problem.** A stationer's cost for 20 notebooks equals the selling price of 16 notebooks. Find his profit percent on cost.
+
+**Target time:** 60 seconds.
+
+**Solution (shortcut route).** Let each notebook cost $c$. Then $20c = 16s$, so the selling price is $s = 1.25c$. Profit is $0.25c$ on a cost of $c$, which is 25 percent. Shortcut: $(20 - 16)/16 \times 100 = 25$. Dividing the gain by 20 would give 20 percent, which uses the wrong base.
+
+<Result expr="(20-16)/16*100" value={25} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Back-solving the cost price from a sale" time="1 min" difficulty="hard">
+
+**Problem.** A shopkeeper sells a bag for ₹1,056 and makes a 10 percent profit on cost. What was the cost price?
+
+**Target time:** 45 seconds.
+
+**Solution (shortcut route).** Divide by the profit multiplier: $CP = 1056 / 1.1 = 960$. Check: $960 \times 1.1 = 1056$.
+
+<Result expr="cp_from_sp(1056, 10)" value={960} unit="₹" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Calculating profit percent on SP instead of CP. Divide by the cost unless the question clearly says otherwise.
+- Adding a markup and a discount instead of multiplying them. A 40 percent markup and 25 percent discount is 5 percent net gain, not 15.
+- Treating two successive discounts as a simple sum. Use $a + b - ab/100$, not $a + b$.
+- Using the true weight as the base in a false-weight question. The base is the quantity actually given.
+- Confusing margin on SP with markup on CP. A 25 percent markup is a 20 percent margin.
+- Forgetting the sign in equal-SP questions. The net result is always a loss, and it is $x^2/100$ percent.
+- Using the marked price as the cost. The cost is what the seller paid, which is at the start of the chain.
+
+## Practice questions
+
+Practise these at full speed: set a 75-second timer per question and write only the chain, not the working.
+
+<PracticeSet lesson="m5-profit-loss" />
+
+## Mini quiz
+
+Ten quick questions to check the core shortcuts. Aim for 60 seconds each.
+
+<MiniQuiz lesson="m5-profit-loss" />
+
+## L3 Interview angle
+
+Consulting and finance interviewers often push mental maths with a simple chain: "If you buy at 80 and sell at 100, what is your profit?" Then they add a markup, a discount or a second item, and watch whether you name the base before you calculate. They also test estimation. For example, if the answer is about 25 percent, they want to hear you say why, not only the number. Speak the chain out loud, say the base (CP or SP), and round only at the end.
+
+<InterviewAngle lesson="m5-profit-loss" />
+
+## Further reading
+
+Practise in short daily sessions: 15 minutes of speed drills on the price chain, with a timer on each question. Keep an error notebook and write every wrong answer with the base you used and the base you should have used. When you finish a drill, check the decimal answers against the fractions table, for example 1.25 is one-fourth more and 0.8 is one-fifth off, so you can see errors before you calculate.
+
+<FurtherReading items={[{ link: "cfi-resources", note: "the free guides on margins and break-even, to link markup and discount maths to business profit" }]} />

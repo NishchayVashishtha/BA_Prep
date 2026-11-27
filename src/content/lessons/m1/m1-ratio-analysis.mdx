@@ -1,0 +1,309 @@
+---
+id: m1-ratio-analysis
+module: m1
+title: Ratio Analysis & DuPont
+priority: P0
+estMinutes: 90
+prerequisites: [m1-three-statements]
+days: [2]
+jd: "KPI monitoring and peer benchmarking; analyse financial and operating data for trends and risks"
+summary: Turn the three statements into a short set of liquidity, profitability, leverage and efficiency ratios, and use DuPont to see why a return on equity moved.
+---
+
+## TL;DR
+
+- A ratio is one number divided by another. It is useful only when you compare it with a past value, a peer, or a limit.
+- Four families: **liquidity** (can it pay short-term bills), **profitability** (how much it keeps from each rupee of sales or capital), **leverage** (how much it borrows), **efficiency** (how fast assets turn into sales).
+- Key formulas:
+  - Current ratio = Current assets / Current liabilities
+  - Quick ratio = (Current assets - Inventory) / Current liabilities
+  - Net margin = Profit after tax (PAT) / Revenue
+  - ROE = PAT / Shareholders' equity
+  - ROA = PAT / Total assets
+  - ROCE = EBIT / Capital employed, where Capital employed = Total assets - Current liabilities
+  - Debt-to-equity = Total debt / Shareholders' equity
+  - Interest cover = EBIT / Interest expense
+  - DuPont: ROE = Net margin × Asset turnover × Equity multiplier
+- Use **average** balances when you compare a flow (profit) with a stock (equity or assets) over a year. Use ending balances only when the balance is the thing you care about, such as a covenant test on the closing date.
+- The DuPont split tells you *why* ROE moved: better margin, faster asset use, or more borrowing.
+
+## Learning objectives
+
+- Compute liquidity, profitability, leverage and efficiency ratios from a balance sheet and income statement.
+- Choose between average and ending balances, and say why.
+- Benchmark a company against a peer and read a multi-year trend without over-reading one year.
+- Decompose ROE with the three-step DuPont formula and explain what a high ROE built on leverage means for risk.
+- Spot the limits of ratios: one-off items, window dressing, and industry differences.
+
+## Why this matters at PS
+
+Business Analysts at Preferred Square support strategy, investment and portfolio work, build financial and valuation models, and take part in due diligence. Much of that work starts with the same question: how does this company compare with its peers, and is its performance getting better or worse? Ratios are the standard language for that. The job asks you to analyse financial and operating data for trends and risks and to monitor KPIs with peer benchmarking, so you should be able to compute a ratio quickly and also explain what it says.
+
+## L0 Intuition
+
+Think of a ratio like a health check. Body temperature alone tells a doctor little; temperature compared with normal range and with the patient's last reading tells a story. A balance sheet and an income statement each run to dozens of lines. A ratio squeezes two related lines into one comparable number, so that a small company and a large one can be placed side by side.
+
+Each family asks a different question:
+
+- **Liquidity**: if every short-term bill came due this month, could the company pay?
+- **Profitability**: for every rupee of sales, or every rupee of capital, how much profit is left?
+- **Leverage**: how much of the business is funded by lenders rather than owners, and how safely can it carry that debt?
+- **Efficiency**: how quickly does the company turn inventory and receivables into cash, and how hard does it work its asset base?
+
+A single ratio is a clue, not a verdict. A current ratio of 0.8 might signal trouble for a firm that collects cash daily from customers, and be normal for a firm with a large, reliable line of credit. Always ask "compared with what?"
+
+## L1 Mechanics
+
+### Step 1: Know which numbers go in
+
+Use the balance sheet for stocks (values at a date) and the income statement for flows (values over a period). The most common errors come from mixing them up. Use the table below as your reference card. Indian statements prepared under Ind AS and Schedule III label these lines Total equity, Borrowings, Trade receivables and Revenue from operations; this lesson uses shorter names for the same items.
+
+| Family | Ratio | Formula (plain words) | What a higher value usually means |
+|---|---|---|---|
+| Liquidity | Current ratio | Current assets / Current liabilities | More cover for short-term bills |
+| Liquidity | Quick ratio | (Current assets - Inventory) / Current liabilities | More cover without selling stock |
+| Liquidity | Cash ratio | Cash and equivalents / Current liabilities | Strictest test; cash on hand only |
+| Profitability | Gross margin | (Revenue - Cost of goods sold) / Revenue | Better pricing or input cost control |
+| Profitability | EBITDA margin | EBITDA / Revenue | Operating strength before financing and depreciation |
+| Profitability | Net margin | PAT / Revenue | Share of each sales rupee kept as profit |
+| Profitability | ROE | PAT / Shareholders' equity | Return to owners |
+| Profitability | ROA | PAT / Total assets | Return on everything the company owns |
+| Profitability | ROCE | EBIT / (Total assets - Current liabilities) | Return on long-term capital, before tax and financing |
+| Leverage | Debt-to-equity | Total debt / Shareholders' equity | More borrowing relative to owners' funds (riskier) |
+| Leverage | Debt / EBITDA | Total debt / EBITDA | Years of operating earnings needed to repay debt |
+| Leverage | Net debt / EBITDA | (Total debt - Cash) / EBITDA | Same, after netting off cash; lenders often set limits on it |
+| Leverage | Interest cover | EBIT / Interest expense | Headroom before profit is eaten by interest (higher is safer) |
+| Leverage | Equity multiplier | Total assets / Shareholders' equity | How many rupees of assets each rupee of equity supports |
+| Efficiency | Asset turnover | Revenue / Total assets | Sales generated per rupee of assets |
+| Efficiency | Inventory turnover | Cost of goods sold / Inventory | How often stock is sold through in a year |
+| Efficiency | Receivable turnover | Revenue / Trade receivables | How often receivables are collected in a year |
+| Efficiency | Days ratios | 365 / turnover (for example, receivable days) | Days of sales or cost tied up; lower is usually better |
+
+### Step 2: Average or ending balance?
+
+A profit figure covers a full year. A balance such as equity grows or shrinks during that year. If you divide a full-year profit by the closing equity, you mix a flow with a point-in-time value that may include equity raised late in the year. The standard fix is to use the average of the opening and closing balance:
+
+$$\text{Average equity} = \frac{\text{Opening equity} + \text{Closing equity}}{2}$$
+
+Use averages for ROE, ROA, ROCE and turnover ratios when you have both year-start and year-end figures. Use ending balances for liquidity ratios (they describe the position on a date) and for covenant tests that a bank applies on the closing date. In an interview, say which one you chose and why. Many analysts state the basis in the footnote of every benchmark table.
+
+### Step 3: Keep the numerator and denominator consistent
+
+Two mismatches cause most errors:
+
+- **EBIT with PAT.** ROCE uses EBIT because capital employed includes lenders' money as well as owners' money, so the return is measured before interest and tax. ROE uses PAT because the denominator is owners' equity alone. Do not use PAT in ROCE or EBIT in ROE.
+- **Capital employed definitions.** Some analysts use Equity + Long-term debt, others use Total assets - Current liabilities. Both are reasonable, but they give slightly different answers. State the definition you used.
+
+### Step 4: Common-size and trend analysis
+
+Common-size statements express every line as a percentage of revenue (income statement) or of total assets (balance sheet). They make two companies of different sizes comparable. Trend analysis then looks at the same ratio across three to five years. A single year can be distorted by one-off items, so a trend that holds over several years is far more convincing than one good or bad year.
+
+### Step 5: DuPont, the three-step version
+
+DuPont splits ROE into three drivers that multiply together:
+
+$$\text{ROE} = \frac{\text{PAT}}{\text{Revenue}} \times \frac{\text{Revenue}}{\text{Total assets}} \times \frac{\text{Total assets}}{\text{Equity}}$$
+
+The three parts are net margin (profitability), asset turnover (efficiency) and equity multiplier (leverage). Two companies can have the same ROE for completely different reasons. One earns a fat margin on a small asset base; the other earns a thin margin on a heavily borrowed balance sheet. The analyst's job is to say which one is more sustainable.
+
+The five-step version (used in CFA and many consulting cases) splits net margin further into tax burden (PAT / PBT), interest burden (PBT / EBIT) and operating margin (EBIT / Revenue). You do not need it for the pilot, but know that it exists: it lets you see whether a margin change came from operations or from lower tax or lower interest.
+
+### Step 6: Limits of ratios
+
+- **One-off items.** A one-time gain on sale of land inflates PAT and ROE for one year. Adjust or footnote it.
+- **Window dressing.** Companies can push receivables or payables around the year-end date to make ratios look better on that date. Averages and trends reduce this risk.
+- **Industry differences.** A bank's leverage looks extreme next to a software firm's, and a retailer's current ratio is not comparable with a capital goods maker's. Benchmark against the right peer group.
+- **Accounting policy differences.** Depreciation methods, inventory valuation and lease treatment change ratios without any change in the business.
+
+## L2 Worked examples
+
+The fictional company Kaveri Textiles Ltd is used throughout. All figures are in ₹ crore. Its balance sheet and income statement extracts for the year are below.
+
+| Balance sheet item (year-end) | ₹ crore |
+|---|---|
+| Inventory | 120 |
+| Trade receivables | 90 |
+| Cash and equivalents | 30 |
+| Other current assets | 20 |
+| **Current assets** | **260** |
+| Trade payables | 80 |
+| Short-term borrowings | 60 |
+| Other current liabilities | 40 |
+| **Current liabilities** | **180** |
+| Long-term debt | 300 |
+| Shareholders' equity | 500 |
+| **Total assets** (current 260 + non-current 720) | **980** |
+
+| Income statement item (year) | ₹ crore |
+|---|---|
+| Revenue | 1,000 |
+| Cost of goods sold | 640 |
+| EBITDA | 180 |
+| Depreciation and amortisation | 40 |
+| EBIT | 140 |
+| Interest expense | 30 |
+| Profit before tax (PBT) | 110 |
+| Tax at 25% | 27.5 |
+| Profit after tax (PAT) | 82.5 |
+
+<WorkedExample title="Liquidity ratios and what they say" time="3 min" difficulty="easy">
+
+**Problem.** Compute the current, quick and cash ratios for Kaveri Textiles at year-end and comment on them.
+
+**Solution.**
+
+- Current ratio = 260 / 180 = 1.44 times.
+- Quick ratio = (260 - 120) / 180 = 140 / 180 = 0.78 times. Inventory of 120 is removed because textile stock takes time to sell and may need a discount.
+- Cash ratio = 30 / 180 = 0.17 times.
+
+**Interpretation.** The company has ₹1.44 of current assets for every ₹1 of short-term obligations, which is comfortable. The quick ratio is below 1, so the company depends on converting stock and receivables into cash to cover its short-term bills. Cash on hand covers only about a sixth of current liabilities, which is typical for a manufacturer with a working capital cycle, but it is worth checking the cash flow statement before concluding anything.
+
+<Result expr="current_ratio(260,180)" value={1.44} unit="x" />
+<Result expr="quick_ratio(260,120,180)" value={0.78} unit="x" />
+<Result expr="30/180" value={0.17} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="Profitability set: margins, ROE, ROA and ROCE" time="5 min" difficulty="medium">
+
+**Problem.** Compute gross margin, EBITDA margin, net margin, ROE, ROA and ROCE for Kaveri Textiles. Capital employed is total assets minus current liabilities.
+
+**Solution.**
+
+- Gross margin = (1,000 - 640) / 1,000 = 36%.
+- EBITDA margin = 180 / 1,000 = 18%.
+- Net margin = 82.5 / 1,000 = 8.25%.
+- ROE = 82.5 / 500 = 16.5%. Only year-end balances are given, so this set uses year-end figures throughout; the last example shows the average-balance version.
+- ROA = 82.5 / 980 = 8.42%.
+- Capital employed = 980 - 180 = 800. ROCE = EBIT / Capital employed = 140 / 800 = 17.5%.
+
+**Reading the set.** The gap between gross margin (36%) and EBITDA margin (18%) shows that overheads and selling costs absorb half of the gross profit. ROCE (17.5%) is above ROA (8.42%) because ROCE excludes the tax and interest that reduce ROA's numerator and uses a smaller base (capital employed rather than total assets). ROE of 16.5% sits below ROCE only because of the interest cost and tax, which is a useful sanity check: if ROE is above ROCE, the company is leaning on debt to boost returns.
+
+<Result expr="gross_margin(1000,640)*100" value={36} unit="%" />
+<Result expr="ebitda_margin(180,1000)*100" value={18} unit="%" />
+<Result expr="net_margin(82.5,1000)*100" value={8.25} unit="%" />
+<Result expr="roe(82.5,500)*100" value={16.5} unit="%" />
+<Result expr="roa(82.5,980)*100" value={8.42} unit="%" />
+<Result expr="roce(140,800)*100" value={17.5} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Leverage: debt ratios, interest cover and a 3x covenant" time="5 min" difficulty="medium">
+
+**Problem.** Kaveri Textiles has total debt of 360 (long-term debt 300 plus short-term borrowings 60) and cash of 30. Compute debt-to-equity, net debt to EBITDA and interest cover. A bank has a covenant that net debt must not exceed 3 times EBITDA. How much more net debt can the company take on?
+
+**Solution.**
+
+- Debt-to-equity = 360 / 500 = 0.72 times.
+- Net debt = 360 - 30 = 330. Net debt / EBITDA = 330 / 180 = 1.83 times.
+- Interest cover = EBIT / Interest = 140 / 30 = 4.67 times.
+- Covenant limit on net debt = 3 × 180 = 540. Current net debt is 330, so headroom = 540 - 330 = 210 crore.
+- EBIT could fall to 3 × 30 = 90 before interest cover reaches 3 times. That is a fall of (140 - 90) / 140 = 35.7%, so the company has a sizeable cushion on interest cover as well.
+
+**Reading.** Leverage looks moderate: net debt could rise by 210 before the covenant was breached, and interest is covered almost five times. The risk is not today's figure but a downturn in EBITDA, which would shrink headroom and raise the ratio at the same time.
+
+<Result expr="debt_equity(360,500)" value={0.72} unit="x" />
+<Result expr="(360-30)/180" value={1.83} unit="x" />
+<Result expr="interest_cover(140,30)" value={4.67} unit="x" />
+<Result expr="3*180-(360-30)" value={210} unit="₹ crore" />
+<Result expr="(140-3*30)/140*100" value={35.71} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="DuPont: same ROE, two different stories" time="6 min" difficulty="medium">
+
+**Problem.** Kaveri Textiles (revenue 1,000, PAT 82.5, total assets 980, equity 500) is compared with the peer Sahyadri Fabrics (revenue 1,100, PAT 66, total assets 1,000, equity 400). Decompose ROE for each and say what drives the difference.
+
+**Solution.** Use DuPont: ROE = net margin × asset turnover × equity multiplier.
+
+- Kaveri: net margin = 8.25%; asset turnover = 1,000 / 980 = 1.02; equity multiplier = 980 / 500 = 1.96. ROE = 0.0825 × 1.02 × 1.96 = 16.5%.
+- Sahyadri: net margin = 66 / 1,100 = 6.0%; asset turnover = 1,100 / 1,000 = 1.10; equity multiplier = 1,000 / 400 = 2.50. ROE = 0.06 × 1.10 × 2.50 = 16.5%.
+
+**Insight.** Both earn 16.5% on equity, but Kaveri is margin-led: it keeps more of each sales rupee and borrows less. Sahyadri is leverage-led: it turns its assets faster (1.10 against 1.02), but its thinner margin means it needs an equity multiplier of 2.5 (against Kaveri's 1.96) to reach the same return. In a downturn, Sahyadri's ROE would fall faster, because its thinner margin and higher leverage both work against it. In a consulting or BA discussion, you would ask whether Sahyadri's debt is priced well and whether its margin can be defended, before deciding which company deserves a higher multiple.
+
+<Result expr="dupont(82.5,1000,980,500)[2]" value={1.96} unit="x" />
+<Result expr="dupont(66,1100,1000,400)[2]" value={2.5} unit="x" />
+<Result expr="dupont(66,1100,1000,400)[3]*100" value={16.5} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Average-balance ROE and a buyback funded by debt" time="8 min" difficulty="hard">
+
+**Problem.** Kaveri's equity was 450 at the start of the year and 500 at the end. (a) Compute ROE on average equity. (b) Management proposes to borrow 100 at 9% and use it to buy back 100 of equity. For part (b), take the year-end position as the base (equity 500, total debt 360, ROE 16.5%) and assume the borrowing and buyback happen at the start of the year, so equity is 400 and the new debt carries a full year of interest. EBIT stays at 140 and tax at 25%. What happens to ROE, interest cover and leverage?
+
+**Solution.**
+
+(a) Average equity = (450 + 500) / 2 = 475. ROE = 82.5 / 475 = 17.37%. This is slightly higher than the year-end figure of 16.5%, because equity grew during the year.
+
+(b) Interest rises by 100 × 9% = 9, so interest = 30 + 9 = 39.
+
+- PBT = 140 - 39 = 101.
+- Tax at 25% = 25.25, so PAT = 75.75.
+- Equity = 400, so ROE = 75.75 / 400 = 18.94%. ROE rises by about 2.4 percentage points.
+- Interest cover = 140 / 39 = 3.59 times, down from 4.67.
+- Total debt = 460, so debt-to-equity = 460 / 400 = 1.15 times, up from 0.72.
+- Net debt / EBITDA = (460 - 30) / 180 = 2.39 times, against a covenant limit of 3.
+
+**Judgement.** The buyback lifts ROE because the cost of debt after tax (9% × 0.75 = 6.75%) is below the return the company earns on its capital (ROCE of 17.5%). But the equity cushion has shrunk, interest cover has dropped, and the headroom under the 3x covenant has narrowed from 210 to 110. A small fall in EBITDA could now breach the covenant. Higher ROE is not the same as a better company; a good analyst reports both the return and the risk it was bought with.
+
+<Result expr="roe(82.5,(450+500)/2)*100" value={17.37} unit="%" />
+<Result expr="roe(75.75,400)*100" value={18.94} unit="%" />
+<Result expr="interest_cover(140,39)" value={3.59} unit="x" />
+<Result expr="debt_equity(460,400)" value={1.15} unit="x" />
+<Result expr="(460-30)/180" value={2.39} unit="x" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Quoting ratios without context.** "ROE is 16.5%" tells a reader nothing until you say it is up from last year, below the peer, and built on a leverage ratio of 1.96.
+- **Mixing ending and average balances** in the same table. Pick one basis, label it, and keep it for every year and every peer.
+- **Using EBIT for ROE or PAT for ROCE.** Match the return to the capital base it is measured against.
+- **Treating a high ROE as good without checking the equity multiplier.** A high ROE from leverage can be a warning sign, not a strength.
+- **Ignoring industry norms.** Benchmark banks against banks and manufacturers against manufacturers.
+
+<Callout type="mistake" title="Interview Alert: ratios without context">
+Interviewers often give you a single number and wait to see whether you ask for a comparison. Always ask three things before judging a ratio: compared with what (past, peer or limit), on what basis (average or ending), and what drove it (use DuPont or the components).
+</Callout>
+
+<Callout type="alert" title="Interview Alert: average versus ending balances">
+If a question gives you opening and closing equity, the interviewer is probably testing whether you use the average. Say which one you used and why. Using the average for a flow-over-stock ratio is the default in most finance courses and models.
+</Callout>
+
+<Callout type="verify" title="VERIFY ON THE DAY">
+Check the exact definition your firm or the exam uses for capital employed, net debt and EBITDA (for example, whether lease liabilities are in debt, and whether other income is in EBIT). Check the current covenant terms of any real lender before quoting them. Check the company's own annual report, in the notes to accounts, for the definitions it uses.
+</Callout>
+
+<Callout type="hinglish" title="Ek line yaad rakho">
+ROE sirf ek number nahi hai, yeh teen cheezon ka mix hai: kitna margin, kitni tezi se asset chalte hain, aur kitna karza. Agar ROE achanak badhe aur margin nahi badha, to shak karo ki leverage badha hai.
+</Callout>
+
+<Callout type="tip" title="Quick sanity check">
+ROE divided by ROA always equals the equity multiplier (total assets / equity), so the gap between the two is a direct measure of leverage. For Kaveri, 16.5% / 8.42% = 1.96, the same equity multiplier used in the DuPont example. If the ratio is close to 1, borrowing adds little to the return.
+</Callout>
+
+## Practice questions
+
+Work each question with the formula, the basis (average or ending) and one comment on what it means.
+
+<PracticeSet lesson="m1-ratio-analysis" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m1-ratio-analysis" />
+
+## L3 Interview angle
+
+Interviewers at consulting-style firms rarely ask for a formula. They give you a number and push you to explain it. Expect follow-ups such as "what would you need to know to be sure?" or "what would change your mind?" A strong answer names the comparison, the driver and the risk in that order.
+
+<InterviewAngle lesson="m1-ratio-analysis" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "zerodha-varsity", note: "introductory material on reading financial statements and key ratios" },
+  { link: "cfi-resources", note: "Free articles on financial ratios, DuPont analysis and return on equity" },
+  { link: "wall-street-prep", note: "Guides on the DuPont model and leverage ratios" },
+  { link: "cfa-institute", note: "Financial statement analysis reading material (CFA Level 1 curriculum overview)" },
+  { link: "icai-home", note: "Accounting standards and the Schedule III format for Indian company financial statements" }
+]} />

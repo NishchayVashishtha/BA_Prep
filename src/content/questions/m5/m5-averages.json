@@ -1,0 +1,1087 @@
+{
+ "lesson": "m5-averages",
+ "module": "m5",
+ "practice": [
+  {
+   "id": "m5-averages-p01",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Kaveri Textiles recorded monthly sales of ₹40 lakh, ₹52 lakh, ₹48 lakh, ₹60 lakh and ₹50 lakh in five consecutive months. What is the average monthly sales?",
+   "options": [
+    "₹62.5 lakh",
+    "₹50 lakh",
+    "₹250 lakh",
+    "₹60 lakh"
+   ],
+   "correctIndex": 1,
+   "answer": 50.0,
+   "check": "mean([40,52,48,60,50])",
+   "unit": "₹ lakh",
+   "hint": "Average = total of all values divided by the number of values.",
+   "solutionSteps": [
+    "Total sales = 40 + 52 + 48 + 60 + 50 = 250 lakh.",
+    "Number of months = 5.",
+    "Average = 250 / 5 = 50 lakh.",
+    "Shortcut: the values sit close to 50; deviations -10, +2, -2, +10 and 0 add to 0, so the average is exactly 50."
+   ],
+   "commonMistake": "Dividing the total by 4 (number of gaps) or quoting the total itself as the average.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ]
+  },
+  {
+   "id": "m5-averages-p02",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Five branches of Neelkanth Foods sold 1,020; 1,050; 980; 1,010 and 1,040 units in a week. Using the assumed mean method with an assumed mean of 1,000, what is the actual average sales per branch?",
+   "options": [
+    "1,020 units",
+    "1,000 units",
+    "1,100 units",
+    "1,050 units"
+   ],
+   "correctIndex": 0,
+   "answer": 1020.0,
+   "check": "1000+sum(x-1000 for x in [1020,1050,980,1010,1040])/5",
+   "unit": "units",
+   "hint": "Pick an assumed mean close to the data, find the average deviation, then add it back.",
+   "solutionSteps": [
+    "Deviations from 1,000 are +20, +50, -20, +10 and +40.",
+    "Sum of deviations = 100, so average deviation = 100 / 5 = +20.",
+    "Actual average = 1,000 + 20 = 1,020 units.",
+    "Shortcut: write only the deviations, average them, and add back the assumed mean. The numbers stay small."
+   ],
+   "commonMistake": "Adding the total deviation (100) instead of the average deviation (100 / 5), or picking the highest branch.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ]
+  },
+  {
+   "id": "m5-averages-p03",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "The average of six numbers is 34. Five of the numbers are 30, 36, 28, 40 and 33. What is the sixth number?",
+   "options": [
+    "34",
+    "3",
+    "371",
+    "37"
+   ],
+   "correctIndex": 3,
+   "answer": 37,
+   "check": "6*34-(30+36+28+40+33)",
+   "unit": "",
+   "hint": "Missing value = total expected minus total known.",
+   "solutionSteps": [
+    "Total of the six numbers = 6 × 34 = 204.",
+    "Sum of the five known numbers = 30 + 36 + 28 + 40 + 33 = 167.",
+    "Sixth number = 204 - 167 = 37.",
+    "Shortcut: sixth number = (count × average) minus the sum of the rest. No need to find the average of the five."
+   ],
+   "commonMistake": "Dividing by 5 instead of 6 (giving 3), or adding the known sum instead of subtracting it (giving 371).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ]
+  },
+  {
+   "id": "m5-averages-p04",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "What is the average of all whole numbers from 41 to 67, both included? Give the answer as a plain number.",
+   "answer": 54.0,
+   "check": "(41+67)/2",
+   "unit": "",
+   "hint": "Consecutive numbers: average = (first + last) / 2.",
+   "solutionSteps": [
+    "Count of numbers = 67 - 41 + 1 = 27.",
+    "For consecutive numbers the average is the middle value = (first + last) / 2.",
+    "Average = (41 + 67) / 2 = 54.",
+    "Shortcut: an unbroken run of integers averages to the mean of its first and last terms; do not add 27 numbers."
+   ],
+   "commonMistake": "Adding all numbers one by one, or miscounting the terms (forgetting the +1 when counting from 41 to 67).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ]
+  },
+  {
+   "id": "m5-averages-p05",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Section A has 30 students with an average score of 62 marks. Section B has 20 students with an average of 74 marks. What is the combined average of all 50 students?",
+   "options": [
+    "68 marks",
+    "3,340 marks",
+    "66.8 marks",
+    "62 marks"
+   ],
+   "correctIndex": 2,
+   "answer": 66.8,
+   "check": "(30*62+20*74)/50",
+   "tolerance": 0.01,
+   "unit": "marks",
+   "hint": "Combined average = total marks of all groups divided by total students.",
+   "solutionSteps": [
+    "Total marks of Section A = 30 × 62 = 1,860.",
+    "Total marks of Section B = 20 × 74 = 1,480.",
+    "Combined total = 3,340 over 50 students, so the average = 66.8 marks.",
+    "Shortcut: combined average = weighted average by headcount. Section A is bigger, so the answer sits nearer 62 than 74."
+   ],
+   "commonMistake": "Taking the simple average of 62 and 74 (68) and ignoring that the groups have different sizes.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ]
+  },
+  {
+   "id": "m5-averages-p06",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Eight members of a trekking group have an average weight of 62 kg. One member weighing 80 kg leaves the group. What is the average weight of the remaining seven members?",
+   "options": [
+    "59.75 kg",
+    "59.43 kg",
+    "52 kg",
+    "62 kg"
+   ],
+   "correctIndex": 1,
+   "answer": 59.4286,
+   "check": "(8*62-80)/7",
+   "tolerance": 0.01,
+   "unit": "kg",
+   "hint": "After removing a member, divide the new total by the new count.",
+   "solutionSteps": [
+    "Total weight of 8 members = 8 × 62 = 496 kg.",
+    "Remaining weight = 496 - 80 = 416 kg.",
+    "New average = 416 / 7 = 59.43 kg (rounded).",
+    "Shortcut: average drops by (80 - 62) / 7 = 18 / 7 = 2.57, so 62 - 2.57 = 59.43 kg."
+   ],
+   "commonMistake": "Dividing the reduced total by the old count (8), or assuming the average stays at 62.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ]
+  },
+  {
+   "id": "m5-averages-p07",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Daily order counts at a Surya Packaging unit over 7 days were 14, 9, 22, 17, 11, 19 and 12. What is the median daily order count?",
+   "options": [
+    "14",
+    "14.86",
+    "17",
+    "22"
+   ],
+   "correctIndex": 0,
+   "answer": 14,
+   "check": "median([14,9,22,17,11,19,12])",
+   "unit": "orders",
+   "hint": "Median = middle value of the sorted data.",
+   "solutionSteps": [
+    "Sort the values: 9, 11, 12, 14, 17, 19, 22.",
+    "There are 7 values, so the median is the 4th value = 14.",
+    "Shortcut: for an odd count, the median is the middle value after sorting. The mean (14.86) is a different measure."
+   ],
+   "commonMistake": "Using the mean, picking the middle of the unsorted list (17), or quoting the highest value.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ]
+  },
+  {
+   "id": "m5-averages-p08",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Brahma Logistics has 40 drivers at its North depot earning ₹18,000 a month on average and 60 drivers at its South depot earning ₹22,000 a month on average. What is the average monthly earning across all 100 drivers?",
+   "options": [
+    "₹20,000",
+    "₹19,600",
+    "₹2,040,000",
+    "₹20,400"
+   ],
+   "correctIndex": 3,
+   "answer": 20400.0,
+   "check": "(40*18000+60*22000)/100",
+   "unit": "₹",
+   "hint": "Weighted average = sum of (count × average) divided by total count.",
+   "solutionSteps": [
+    "North total = 40 × 18,000 = 7,20,000.",
+    "South total = 60 × 22,000 = 13,20,000.",
+    "Total = 20,40,000 over 100 drivers = ₹20,400 each.",
+    "Shortcut: South has 60 percent of drivers, so the answer is 60 percent of the way from 18,000 to 22,000: 18,000 + 0.6 × 4,000 = 20,400."
+   ],
+   "commonMistake": "Taking the simple average of the two depot figures (₹20,000) or swapping the weights (₹19,600).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "weighted-average"
+   ]
+  },
+  {
+   "id": "m5-averages-p09",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Four analysts in a team have an average salary of ₹9 lakh. A fifth analyst joins at ₹13 lakh. What is the new average salary of the team?",
+   "options": [
+    "₹11 lakh",
+    "₹10 lakh",
+    "₹9.8 lakh",
+    "₹9 lakh"
+   ],
+   "correctIndex": 2,
+   "answer": 9.8,
+   "check": "(4*9+13)/5",
+   "tolerance": 0.01,
+   "unit": "₹ lakh",
+   "hint": "Add the newcomer to the total and divide by the new headcount.",
+   "solutionSteps": [
+    "Total salary of the 4 analysts = 4 × 9 = 36 lakh.",
+    "After the joiner: 36 + 13 = 49 lakh over 5 people.",
+    "New average = 49 / 5 = 9.8 lakh.",
+    "Shortcut: the average moves by (13 - 9) / 5 = 0.8, so 9 + 0.8 = 9.8 lakh."
+   ],
+   "commonMistake": "Dividing the gap by 4 (old headcount) instead of 5, or simply averaging 9 and 13.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ]
+  },
+  {
+   "id": "m5-averages-p10",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The average age of 12 staff in a call-centre team is 30 years. A 50-year-old member retires and is replaced by a 38-year-old. What is the new average age of the team?",
+   "options": [
+    "28.18 years",
+    "29 years",
+    "33.17 years",
+    "30 years"
+   ],
+   "correctIndex": 1,
+   "answer": 29.0,
+   "check": "30+(38-50)/12",
+   "unit": "years",
+   "hint": "Replacement changes the total by (new minus old); divide that change by the headcount.",
+   "solutionSteps": [
+    "Total age of 12 staff = 12 × 30 = 360 years.",
+    "Remove the retiree and add the newcomer: 360 - 50 + 38 = 348 years.",
+    "New average = 348 / 12 = 29 years.",
+    "Shortcut: change in average = (new - old) / headcount = (38 - 50) / 12 = -1 year, so 30 - 1 = 29."
+   ],
+   "commonMistake": "Forgetting the newcomer and dividing by 11 (28.18), adding the new age without removing the old one, or assuming no change.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "replacement"
+   ]
+  },
+  {
+   "id": "m5-averages-p11",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The average of 10 readings is 45. Later it was found that one reading of 56 was wrongly entered as 86. What is the correct average?",
+   "options": [
+    "42",
+    "48",
+    "41.67",
+    "45"
+   ],
+   "correctIndex": 0,
+   "answer": 42.0,
+   "check": "45-(86-56)/10",
+   "unit": "",
+   "hint": "Correct the total by the error, then divide by the same count.",
+   "solutionSteps": [
+    "Original total = 10 × 45 = 450.",
+    "Correct total = 450 - 86 + 56 = 420.",
+    "Correct average = 420 / 10 = 42.",
+    "Shortcut: the reading was too high by 30, so the average is too high by 30 / 10 = 3. Correct average = 45 - 3 = 42."
+   ],
+   "commonMistake": "Adding the correction instead of subtracting it (48), or dividing the error by 9.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ]
+  },
+  {
+   "id": "m5-averages-p12",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "What is the average of the first 50 even numbers (2, 4, 6, ... up to 100)?",
+   "options": [
+    "50",
+    "25.5",
+    "2,550",
+    "51"
+   ],
+   "correctIndex": 3,
+   "answer": 51.0,
+   "check": "(2+100)/2",
+   "unit": "",
+   "hint": "Average of an evenly spaced list = (first + last) / 2.",
+   "solutionSteps": [
+    "The first 50 even numbers are 2, 4, 6, ..., 100.",
+    "Equally spaced list: average = (first + last) / 2 = (2 + 100) / 2 = 51.",
+    "Shortcut: the average of the first n even numbers is n + 1, so 50 + 1 = 51."
+   ],
+   "commonMistake": "Using the natural-number formula (1 + 50) / 2 = 25.5, or quoting the sum (2,550) as the average.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "number-series"
+   ]
+  },
+  {
+   "id": "m5-averages-p13",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A van covers 240 km going from Gurugram to Jaipur at 60 kmph and returns over the same 240 km at 40 kmph. What is its average speed for the whole trip?",
+   "options": [
+    "50 kmph",
+    "24 kmph",
+    "48 kmph",
+    "100 kmph"
+   ],
+   "correctIndex": 2,
+   "answer": 48.0,
+   "check": "avg_speed([240,240],[60,40])",
+   "unit": "kmph",
+   "hint": "Average speed = total distance / total time, never the simple mean of speeds when distances are equal.",
+   "solutionSteps": [
+    "Time going = 240 / 60 = 4 hours.",
+    "Time returning = 240 / 40 = 6 hours.",
+    "Total distance = 480 km in 10 hours, so average speed = 48 kmph.",
+    "Shortcut: equal distances give the harmonic mean, 2 × 60 × 40 / (60 + 40) = 4,800 / 100 = 48 kmph."
+   ],
+   "commonMistake": "Averaging the two speeds (50 kmph), or using the product formula that gives 24 kmph.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "speed-distance"
+   ]
+  },
+  {
+   "id": "m5-averages-p14",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Kaveri Textiles' sales rep averaged ₹14 lakh a month over the first 9 months. The annual target is an average of ₹15 lakh a month over 12 months. What must the average monthly sales be in the last 3 months to meet the target?",
+   "options": [
+    "₹15 lakh",
+    "₹18 lakh",
+    "₹4.5 lakh",
+    "₹54 lakh"
+   ],
+   "correctIndex": 1,
+   "answer": 18.0,
+   "check": "(12*15-9*14)/3",
+   "unit": "₹ lakh",
+   "hint": "Cumulative target: work out the total still needed, then divide by the months left.",
+   "solutionSteps": [
+    "Target total for 12 months = 12 × 15 = 180 lakh.",
+    "Achieved in first 9 months = 9 × 14 = 126 lakh.",
+    "Still needed = 180 - 126 = 54 lakh over the last 3 months.",
+    "Required monthly average = 54 / 3 = 18 lakh.",
+    "Shortcut: the 9 months are 1 lakh a month short of target each, so 9 lakh must be recovered over 3 months: 15 + 9 / 3 = 18 lakh."
+   ],
+   "commonMistake": "Dividing the remaining amount by 12 instead of 3 (4.5 lakh), or quoting the monthly target (15 lakh).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "m5-averages-p15",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The average age of a family of four is 32 years today. After 5 years, a baby is born into the family. What is the average age of the five family members at that time?",
+   "options": [
+    "29.6 years",
+    "25.6 years",
+    "37 years",
+    "32 years"
+   ],
+   "correctIndex": 0,
+   "answer": 29.6,
+   "check": "(4*32+4*5)/5",
+   "tolerance": 0.01,
+   "unit": "years",
+   "hint": "Age problems: every existing member ages by the same years; a newborn adds zero to the total.",
+   "solutionSteps": [
+    "Today's total age of the 4 members = 4 × 32 = 128 years.",
+    "After 5 years each of the 4 is 5 years older: 128 + 20 = 148 years.",
+    "The newborn is 0 years old, so the family total is still 148 years.",
+    "Average = 148 / 5 = 29.6 years.",
+    "Shortcut: skip the full total; add 4 × 5 = 20 to 128 and divide by 5."
+   ],
+   "commonMistake": "Forgetting that the 4 existing members also aged 5 years, or dividing by 4 after adding the baby.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "age"
+   ]
+  },
+  {
+   "id": "m5-averages-p16",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A trader mixes 6 kg of rice costing ₹60 per kg with 4 kg of rice costing ₹85 per kg. What is the cost per kg of the mixture?",
+   "options": [
+    "₹72.5/kg",
+    "₹75/kg",
+    "₹145/kg",
+    "₹70/kg"
+   ],
+   "correctIndex": 3,
+   "answer": 70.0,
+   "check": "weighted_avg([60,85],[6,4])",
+   "unit": "₹ per kg",
+   "hint": "Mixture price is the quantity-weighted average of the component prices.",
+   "solutionSteps": [
+    "Cost of 6 kg of cheap rice = 6 × 60 = ₹360.",
+    "Cost of 4 kg of dear rice = 4 × 85 = ₹340.",
+    "Total cost = ₹700 for 10 kg, so cost per kg = ₹70.",
+    "Shortcut (alligation): (85 - 70) : (70 - 60) = 15 : 10 = 3 : 2, the same as 6 : 4 kg, which confirms ₹70."
+   ],
+   "commonMistake": "Taking the simple average of the two prices (₹72.5) without weighting by quantity.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "weighted-average",
+    "mixture"
+   ]
+  },
+  {
+   "id": "m5-averages-p17",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "A Brahma Logistics truck covers 100 km at 40 kmph and then 240 km at 60 kmph on one trip. What is its average speed for the whole trip, correct to 2 decimal places?",
+   "answer": 52.31,
+   "check": "avg_speed([100,240],[40,60])",
+   "tolerance": 0.01,
+   "unit": "kmph",
+   "hint": "Average speed = total distance divided by total time.",
+   "solutionSteps": [
+    "Time for first leg = 100 / 40 = 2.5 hours.",
+    "Time for second leg = 240 / 60 = 4 hours.",
+    "Total distance = 340 km in 6.5 hours, so average = 340 / 6.5 = 52.31 kmph.",
+    "Shortcut: average speed = total distance / total time; the simple mean of 40 and 60 (50) is right only when the times are equal."
+   ],
+   "commonMistake": "Averaging 40 and 60 to get 50 kmph, which ignores that the truck spends longer at the slower speed.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "speed-distance"
+   ]
+  },
+  {
+   "id": "m5-averages-p18",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Kaveri Textiles saves ₹7,000 in the first month of a plan. Each later month the saving is ₹4,000 more than the month before. The plan runs for 23 months. What is the average monthly saving?",
+   "options": [
+    "₹102,000",
+    "₹49,500",
+    "₹51,000",
+    "₹95,000"
+   ],
+   "correctIndex": 2,
+   "answer": 51000.0,
+   "check": "(7000+(7000+22*4000))/2",
+   "unit": "₹",
+   "hint": "AP average = (first term + last term) / 2 when the terms are evenly spaced.",
+   "solutionSteps": [
+    "Savings form an AP: first term 7,000, common difference 4,000, 23 terms.",
+    "Last month's saving = 7,000 + 22 × 4,000 = 95,000.",
+    "Average of an AP = (first + last) / 2 = (7,000 + 95,000) / 2 = 51,000.",
+    "Shortcut: average = first term + (n - 1) × d / 2 = 7,000 + 88,000 / 2 = 51,000."
+   ],
+   "commonMistake": "Forgetting to halve the sum of first and last (₹1,02,000), or using 23 steps for the last term (₹49,500).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "ap"
+   ]
+  },
+  {
+   "id": "m5-averages-p19",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Average monthly revenue of Neelkanth Foods for January to June was ₹42 lakh. For January to July to average ₹45 lakh a month, what must July's revenue be?",
+   "options": [
+    "₹45 lakh",
+    "₹63 lakh",
+    "₹9 lakh",
+    "₹3 lakh"
+   ],
+   "correctIndex": 1,
+   "answer": 63,
+   "check": "7*45-6*42",
+   "unit": "₹ lakh",
+   "hint": "Needed next value = target total minus total so far.",
+   "solutionSteps": [
+    "Target total for 7 months = 7 × 45 = 315 lakh.",
+    "Revenue already earned in January to June = 6 × 42 = 252 lakh.",
+    "July must bring 315 - 252 = 63 lakh.",
+    "Shortcut: 7 × 45 - 6 × 42 = 45 + 6 × (45 - 42) = 45 + 18 = 63 lakh."
+   ],
+   "commonMistake": "Dividing 63 by 7 (₹9 lakh), which treats July as a monthly average, or quoting the target average (₹45 lakh).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "cumulative"
+   ]
+  },
+  {
+   "id": "m5-averages-p20",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "Ten analysts in a case-study test scored an average of 58 marks. The highest score (92) and the lowest score (26) are removed. What is the average of the remaining eight scores, correct to 2 decimal places?",
+   "answer": 57.75,
+   "check": "(10*58-92-26)/8",
+   "tolerance": 0.01,
+   "unit": "marks",
+   "hint": "Removing values: subtract their sum from the total, then divide by the new count.",
+   "solutionSteps": [
+    "Total of the 10 scores = 10 × 58 = 580.",
+    "Remove 92 and 26: 580 - 118 = 462.",
+    "Remaining average = 462 / 8 = 57.75 marks.",
+    "Shortcut: removed pair sums to 118 against 2 × 58 = 116, so the average falls by (118 - 116) / 8 = 0.25, giving 58 - 0.25 = 57.75."
+   ],
+   "commonMistake": "Dividing by 10 after removing two scores, or removing only the highest score.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 100,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "trimmed-average"
+   ]
+  },
+  {
+   "id": "m5-averages-p21",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Kaveri Textiles wants the average Q3 sales of only those regions whose sales grew by more than 15% from Q2 to Q3 (see the table). What is that average?",
+   "data": {
+    "kind": "table",
+    "title": "Quarterly sales by region",
+    "columns": [
+     "Region",
+     "Q2 sales (₹ cr)",
+     "Q3 sales (₹ cr)"
+    ],
+    "rows": [
+     [
+      "North",
+      24,
+      26
+     ],
+     [
+      "South",
+      30,
+      36
+     ],
+     [
+      "East",
+      18,
+      21
+     ],
+     [
+      "West",
+      28,
+      34
+     ]
+    ],
+    "unit": "₹ cr"
+   },
+   "options": [
+    "₹30.33 cr",
+    "₹29.25 cr",
+    "₹25.33 cr",
+    "₹91 cr"
+   ],
+   "correctIndex": 0,
+   "answer": 30.3333,
+   "check": "(36+21+34)/3",
+   "tolerance": 0.01,
+   "unit": "₹ cr",
+   "hint": "Apply the filter first, then average only the regions that pass it.",
+   "solutionSteps": [
+    "Growth: North 24 to 26 = 8.3% (out); South 30 to 36 = 20% (in); East 18 to 21 = 16.7% (in); West 28 to 34 = 21.4% (in).",
+    "Average Q3 of the three regions = (36 + 21 + 34) / 3 = 91 / 3 = 30.33 cr.",
+    "Shortcut: 91 / 3 is a little above 30, and the options are more than 1 cr apart, so a rough division is enough once the filter is right."
+   ],
+   "commonMistake": "Averaging all four regions (₹29.25 cr) and ignoring the 15% filter, or using Q2 numbers.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 100,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "table",
+    "growth"
+   ]
+  },
+  {
+   "id": "m5-averages-p22",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Using the table, what is the compound annual growth rate (CAGR) of revenue from 2022 to 2025, correct to 2 decimal places?",
+   "data": {
+    "kind": "table",
+    "title": "Kaveri Textiles annual revenue",
+    "columns": [
+     "Year",
+     "Revenue (₹ cr)"
+    ],
+    "rows": [
+     [
+      "2022",
+      80
+     ],
+     [
+      "2023",
+      100
+     ],
+     [
+      "2024",
+      90
+     ],
+     [
+      "2025",
+      120
+     ]
+    ],
+    "unit": "₹ cr"
+   },
+   "options": [
+    "16.11%",
+    "16.67%",
+    "50%",
+    "14.47%"
+   ],
+   "correctIndex": 3,
+   "answer": 14.4714,
+   "check": "cagr(80,120,3)*100",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "CAGR is the constant yearly rate that takes the start value to the end value; it is not the average of yearly growth rates.",
+   "solutionSteps": [
+    "Number of years from 2022 to 2025 = 3, so n = 3.",
+    "CAGR = (120 / 80)^(1/3) - 1 = 1.5^(1/3) - 1 = 14.47%.",
+    "Shortcut: total growth is 50%, but compounding over 3 years gives about 14.5% a year, below the 16.7% that simple division gives."
+   ],
+   "commonMistake": "Averaging the year-on-year growth rates (16.11%), or dividing total growth by 3 (16.67%). Both ignore compounding.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 110,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "table",
+    "cagr"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "m5-averages-q01",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A car drives 2 hours at 30 kmph and then 2 hours at 50 kmph. What is its average speed for the whole trip?",
+   "hint": "Equal TIME, not equal distance. Use total distance divided by total time.",
+   "solutionSteps": [
+    "Distance 1 = 30 x 2 = 60 km; distance 2 = 50 x 2 = 100 km. Total = 160 km.",
+    "Total time = 4 hours, so average = 160 / 4 = 40 kmph.",
+    "Shortcut for equal times: simple mean of the two speeds, (30 + 50) / 2 = 40."
+   ],
+   "commonMistake": "Using the equal-distance formula 2ab/(a+b) gives 37.5, which is wrong here.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ],
+   "options": [
+    "37.5 kmph",
+    "45 kmph",
+    "40 kmph",
+    "80 kmph"
+   ],
+   "correctIndex": 2,
+   "check": "avg_speed([60, 100], [30, 50])"
+  },
+  {
+   "id": "m5-averages-q02",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "What is the average of all 3-digit numbers that are multiples of 9?",
+   "hint": "They form an AP: 108, 117, ..., 999. For an AP the average is (first + last) / 2.",
+   "solutionSteps": [
+    "First 3-digit multiple of 9 = 108; last = 999.",
+    "Average of an AP = (first + last) / 2 = (108 + 999) / 2 = 553.5."
+   ],
+   "commonMistake": "Taking the average of 100 and 999 (the range ends) instead of the first and last multiples.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ],
+   "options": [
+    "498.5",
+    "553.5",
+    "606",
+    "571.5"
+   ],
+   "correctIndex": 1,
+   "check": "mean(list(range(108, 1000, 9)))"
+  },
+  {
+   "id": "m5-averages-q03",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "Find the average of 15 consecutive even numbers starting from 102.",
+   "hint": "Consecutive evens also form an AP. The middle term equals the average.",
+   "solutionSteps": [
+    "The 15 numbers are 102, 104, ..., 130. The last term is 102 + 14 x 2 = 130.",
+    "Average = (102 + 130) / 2 = 116. The middle (8th) term is 116, which confirms it."
+   ],
+   "commonMistake": "Dividing the sum by 15 without first finding the sum correctly, or taking the average of 102 and 2 x 15.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 55,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ],
+   "answer": 116,
+   "check": "mean(list(range(102, 132, 2)))",
+   "tolerance": 0.01,
+   "unit": ""
+  },
+  {
+   "id": "m5-averages-q04",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The average of 10 readings is 54. A calibration error means every reading must be increased by 6 units. What is the corrected average?",
+   "hint": "If every value rises by the same amount, the average rises by that same amount.",
+   "solutionSteps": [
+    "Each of the 10 readings rises by 6, so the total rises by 10 × 6 = 60.",
+    "Old total = 10 × 54 = 540. New total = 540 + 60 = 600.",
+    "New average = 600 / 10 = 60. The average moves by +6, the same as each reading."
+   ],
+   "commonMistake": "Adding the total increase (60) to the average, giving 114, or dividing the increase by 10 (54.6).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ],
+   "options": [
+    "54.6",
+    "54",
+    "60",
+    "114"
+   ],
+   "correctIndex": 2,
+   "check": "54 + 6"
+  },
+  {
+   "id": "m5-averages-q05",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A batter's average is 46 runs after 20 innings. How many more innings at exactly 70 runs each will raise his average to 50 runs?",
+   "hint": "Each new innings adds (score minus target) to the surplus. Work out the shortfall first, then divide.",
+   "solutionSteps": [
+    "Runs so far = 46 × 20 = 920. Target average 50 over 20 innings = 1,000 runs, so the shortfall is 80 runs.",
+    "Each 70-run innings is 20 runs above the target of 50, so it closes 20 of the shortfall.",
+    "Innings needed = 80 / 20 = 4. Check: (920 + 4 × 70) / 24 = 1,200 / 24 = 50."
+   ],
+   "commonMistake": "Using 70 - 46 = 24 as the gain per innings, which gives 80 / 24 = 3.33 and a wrong count.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "averages",
+    "innings"
+   ],
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "correctIndex": 1,
+   "check": "(50*20-46*20)/(70-50)"
+  },
+  {
+   "id": "m5-averages-q06",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Seven values have an average of 30. The highest value, 45, and the lowest value, 12, are removed. What is the average of the remaining five values?",
+   "hint": "Start from the total sum (7 x 30), remove the two values, then divide by 5.",
+   "solutionSteps": [
+    "Total of 7 values = 7 x 30 = 210.",
+    "Remaining sum = 210 - 45 - 12 = 153.",
+    "New average = 153 / 5 = 30.6."
+   ],
+   "commonMistake": "Dividing 153 by 7, which is still the old count.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ],
+   "answer": 30.6,
+   "check": "(7 * 30 - 45 - 12) / 5",
+   "tolerance": 0.01,
+   "unit": ""
+  },
+  {
+   "id": "m5-averages-q07",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Four numbers have an average of 18. One of them is replaced by 30, and the average rises to 21. Which number was replaced?",
+   "hint": "Compare the old total with the new total. The gap tells you the number removed.",
+   "solutionSteps": [
+    "Old total = 4 x 18 = 72. New total = 4 x 21 = 84.",
+    "New total = old total - removed number + 30, so removed number = 72 + 30 - 84 = 18."
+   ],
+   "commonMistake": "Taking the gap 30 - 18 = 12 as the answer, which is the change, not the number replaced.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ],
+   "options": [
+    "12",
+    "18",
+    "24",
+    "21"
+   ],
+   "correctIndex": 1,
+   "check": "4 * 18 + 30 - 4 * 21"
+  },
+  {
+   "id": "m5-averages-q08",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Sales grow 44% in Year 1 and then fall 10% in Year 2. What is the compound annual growth rate (CAGR) over the two years?",
+   "hint": "Multiply the two growth factors, then take the square root. Do not simply average 44 and -10.",
+   "solutionSteps": [
+    "Growth factors: 1.44 and 0.90. Product = 1.296.",
+    "CAGR = sqrt(1.296) - 1 = 0.1384, so 13.84% a year.",
+    "Simple average (44 - 10) / 2 = 17% is the wrong method for growth rates."
+   ],
+   "commonMistake": "Using the simple average of the growth rates (17%) instead of the compound rate.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ],
+   "options": [
+    "17.00%",
+    "22.00%",
+    "13.84%",
+    "12.00%"
+   ],
+   "correctIndex": 2,
+   "check": "cagr(100, 100 * 1.44 * 0.90, 2) * 100",
+   "tolerance": 0.01
+  },
+  {
+   "id": "m5-averages-q09",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "A team of 10 members has an average age of 28 years. Two members aged 22 and 34 leave, and three new members aged 40 join. What is the new average age of the team?",
+   "hint": "Work with totals: subtract the leavers' ages, add the newcomers' ages, then divide by the new headcount (11).",
+   "solutionSteps": [
+    "Original total = 10 x 28 = 280.",
+    "After leavers: 280 - 22 - 34 = 224. After joiners: 224 + 3 x 40 = 344.",
+    "New headcount = 10 - 2 + 3 = 11. New average = 344 / 11 = 31.27 years."
+   ],
+   "commonMistake": "Dividing 344 by 10 (old headcount) gives 34.4, and that is wrong.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 100,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ],
+   "options": [
+    "34.40 years",
+    "28.00 years",
+    "31.27 years",
+    "30.00 years"
+   ],
+   "correctIndex": 2,
+   "check": "(10 * 28 - 22 - 34 + 3 * 40) / 11",
+   "tolerance": 0.01
+  },
+  {
+   "id": "m5-averages-q10",
+   "module": "m5",
+   "topic": "averages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Tea costing ₹300 per kg is mixed with tea costing ₹480 per kg to get a mixture costing ₹400 per kg. In what ratio (cheaper : dearer) must they be mixed?",
+   "hint": "Use the alligation rule: the cross-differences give the ratio, and the cheaper tea's share is the dearer tea's difference.",
+   "solutionSteps": [
+    "Gap from cheaper: 400 - 300 = 100. Gap from dearer: 480 - 400 = 80.",
+    "Ratio cheaper : dearer = 80 : 100 = 4 : 5 (cross differences, reversed).",
+    "So the ratio is 4 : 5. Written as cheaper ÷ dearer, that is 4 / 5 = 0.8."
+   ],
+   "commonMistake": "Writing the ratio the other way round (5 : 4), which gives 1.25.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "averages"
+   ],
+   "options": [
+    "1.25 (5 : 4)",
+    "0.5 (1 : 2)",
+    "0.6 (3 : 5)",
+    "0.8 (4 : 5)"
+   ],
+   "correctIndex": 3,
+   "check": "alligation(300, 480, 400)",
+   "tolerance": 0.01
+  }
+ ]
+}

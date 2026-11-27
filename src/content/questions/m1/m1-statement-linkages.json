@@ -1,0 +1,798 @@
+{
+  "lesson": "m1-statement-linkages",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-statement-linkages-p01",
+      "module": "m1",
+      "topic": "retained earnings rollforward",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Opening retained earnings are ₹340 crore. In the year the company earns a profit after tax (PAT) of ₹86 crore and pays dividends of ₹22 crore. What is closing retained earnings (₹ crore)?",
+      "answer": 404,
+      "check": "340+86-22",
+      "unit": "₹ crore",
+      "hint": "Closing retained earnings = opening + PAT - dividends.",
+      "solutionSteps": [
+        "Start from opening retained earnings of 340.",
+        "Add PAT of 86 and subtract dividends of 22.",
+        "Closing = 340 + 86 - 22 = 404."
+      ],
+      "commonMistake": "Subtracting PAT or adding dividends. Dividends reduce retained earnings; they are not an expense in the income statement.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "rollforward",
+        "retained-earnings"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p02",
+      "module": "m1",
+      "topic": "PP&E rollforward",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Opening net PP&E is ₹512 crore. During the year the company spends ₹140 crore on capex and charges depreciation of ₹58 crore. There are no disposals. What is closing net PP&E (₹ crore)?",
+      "answer": 594,
+      "check": "512+140-58",
+      "unit": "₹ crore",
+      "hint": "Closing net block = opening + capex - depreciation (no disposals here).",
+      "solutionSteps": [
+        "Opening net PP&E = 512.",
+        "Capex adds 140; depreciation reduces it by 58.",
+        "Closing = 512 + 140 - 58 = 594."
+      ],
+      "commonMistake": "Adding depreciation instead of subtracting it, or using gross block instead of net block.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "rollforward",
+        "ppe"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p03",
+      "module": "m1",
+      "topic": "cash rollforward",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Opening cash is ₹75 crore. Net cash from operations is ₹118 crore, net cash used in investing is ₹94 crore and net cash used in financing is ₹40 crore. What is closing cash (₹ crore)?",
+      "answer": 59,
+      "check": "75+118-94-40",
+      "unit": "₹ crore",
+      "hint": "Closing cash = opening cash + CFO + CFI + CFF, with outflows as negatives.",
+      "solutionSteps": [
+        "Opening cash 75.",
+        "Add CFO 118; subtract investing outflow 94 and financing outflow 40.",
+        "Closing = 75 + 118 - 94 - 40 = 59."
+      ],
+      "commonMistake": "Adding investing and financing outflows instead of subtracting them.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "rollforward",
+        "cash-flow"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p04",
+      "module": "m1",
+      "topic": "indirect method add-backs",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When you move from net income to cash from operations (indirect method), which item is added back?",
+      "options": [
+        "Depreciation and amortisation",
+        "Capital expenditure",
+        "Dividends paid",
+        "Repayment of a bank loan"
+      ],
+      "correctIndex": 0,
+      "hint": "Ask: is the item an expense that does not use cash in this year?",
+      "solutionSteps": [
+        "Net income already has the expense deducted.",
+        "Depreciation is an expense with no cash out in the year, so it is added back.",
+        "Capex and loan repayments are cash items in investing or financing, not added back in operations."
+      ],
+      "commonMistake": "Adding back capex. Capex is a cash outflow in investing, not a non-cash expense.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "indirect-method",
+        "non-cash"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p05",
+      "module": "m1",
+      "topic": "dividends from retained earnings",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Opening retained earnings are ₹210 crore and PAT is ₹64 crore. Closing retained earnings are ₹241 crore, with no other movements. How much dividend was paid (₹ crore)?",
+      "answer": 33,
+      "check": "210+64-241",
+      "unit": "₹ crore",
+      "hint": "Rearrange the rollforward: dividends = opening + PAT - closing.",
+      "solutionSteps": [
+        "Opening 210 + PAT 64 = 274 before dividends.",
+        "Closing is 241, so the gap is the dividend.",
+        "Dividend = 210 + 64 - 241 = 33."
+      ],
+      "commonMistake": "Writing dividends = closing - opening - PAT, which flips the sign.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "rollforward",
+        "dividends"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p06",
+      "module": "m1",
+      "topic": "working capital change",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Receivables rose from ₹180 crore to ₹228 crore. Inventory fell from ₹120 crore to ₹104 crore. Trade payables rose from ₹95 crore to ₹120 crore. What is the increase in net working capital, defined as receivables plus inventory minus payables (₹ crore)?",
+      "answer": 7,
+      "check": "(228-180)+(104-120)-(120-95)",
+      "unit": "₹ crore",
+      "hint": "Compute each change, then net them: rise in assets uses cash, rise in payables provides cash.",
+      "solutionSteps": [
+        "Change in receivables = 228 - 180 = 48 (cash used).",
+        "Change in inventory = 104 - 120 = -16 (cash released).",
+        "Change in payables = 120 - 95 = 25 (cash provided).",
+        "Net working capital increase = 48 - 16 - 25 = 7."
+      ],
+      "commonMistake": "Treating a rise in payables as a use of cash. Payables rising is a source of cash in CFO.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "working-capital",
+        "cfo"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p07",
+      "module": "m1",
+      "topic": "CFO from indirect method",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "PAT is ₹96 crore and depreciation is ₹38 crore. Receivables rose by ₹22 crore, trade payables fell by ₹9 crore and inventory is unchanged. What is cash from operations (₹ crore)?",
+      "answer": 103,
+      "check": "96+38-22-9",
+      "unit": "₹ crore",
+      "hint": "Start from PAT, add back non-cash depreciation, then apply working capital changes.",
+      "solutionSteps": [
+        "PAT 96 + depreciation 38 = 134 before working capital.",
+        "Receivables rise uses 22; payables fall uses 9.",
+        "CFO = 96 + 38 - 22 - 9 = 103."
+      ],
+      "commonMistake": "Adding the rise in receivables. A rise in receivables must be subtracted.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "cfo",
+        "indirect-method"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p08",
+      "module": "m1",
+      "topic": "depreciation tax shield",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Depreciation for the year is ₹20 crore and the tax rate is 30%. Which figure is the cash benefit that depreciation creates?",
+      "options": [
+        "₹14 crore of PAT reduction",
+        "₹6 crore of cash tax saved",
+        "₹20 crore of cash added back",
+        "₹26 crore of cash cost"
+      ],
+      "correctIndex": 1,
+      "answer": 6.0,
+      "check": "20*0.3",
+      "unit": "₹ crore",
+      "hint": "Depreciation itself is not cash. Its only cash effect is the tax it saves.",
+      "solutionSteps": [
+        "Cash benefit = depreciation × tax rate = 20 × 0.30 = 6.",
+        "The rest of the 20 reduces profit but is added back in CFO."
+      ],
+      "commonMistake": "Choosing 14 (20 minus the tax saving). That is the reduction in PAT, not the cash benefit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "tax-shield",
+        "depreciation"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p09",
+      "module": "m1",
+      "topic": "equity rollforward",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Opening shareholders equity is ₹900 crore. The company earns PAT of ₹150 crore, pays dividends of ₹30 crore and buys back shares worth ₹60 crore into treasury. What is closing equity (₹ crore)?",
+      "answer": 960,
+      "check": "900+150-30-60",
+      "unit": "₹ crore",
+      "hint": "Equity moves with PAT, dividends and buybacks (treasury shares reduce equity).",
+      "solutionSteps": [
+        "Opening 900 + PAT 150 = 1050.",
+        "Less dividends 30 and treasury buyback 60.",
+        "Closing = 900 + 150 - 30 - 60 = 960."
+      ],
+      "commonMistake": "Forgetting the buyback, or adding it. Buybacks reduce equity.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "equity-rollforward",
+        "buyback"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p10",
+      "module": "m1",
+      "topic": "interest and PAT",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A ₹100 crore term loan at 9% interest is drawn on day one, so full-year interest is ₹9 crore. With a 25% tax rate, by how much does PAT fall (₹ crore)?",
+      "answer": 6.75,
+      "check": "100*0.09*(1-0.25)",
+      "unit": "₹ crore",
+      "hint": "PAT impact = interest × (1 - tax rate) for a fully deductible expense.",
+      "solutionSteps": [
+        "Pre-tax interest = 100 × 0.09 = 9.",
+        "Tax saved = 25% of interest.",
+        "PAT falls by 100 × 0.09 × (1 - 0.25) = 6.75."
+      ],
+      "commonMistake": "Using the pre-tax interest as the PAT fall. Tax reduces the hit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "interest",
+        "tax-shield"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p11",
+      "module": "m1",
+      "topic": "interest cover after new debt",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "EBIT is ₹180 crore. Existing interest is ₹27 crore and a new loan adds ₹9 crore of interest. What is the new interest cover (EBIT divided by total interest, in times)?",
+      "answer": 5.0,
+      "check": "interest_cover(180, 27+9)",
+      "unit": "x",
+      "hint": "Interest cover = EBIT / interest. Add the new interest to the old before dividing.",
+      "solutionSteps": [
+        "Total interest = 27 + 9 = 36.",
+        "Interest cover = 180 / 36 = 5 times."
+      ],
+      "commonMistake": "Dividing by the old interest only. The new loan changes the denominator.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "interest-cover",
+        "debt"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p12",
+      "module": "m1",
+      "topic": "inventory write-off cash effect",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Inventory worth ₹18 crore is written off. The tax rate is 25%. What is the net effect on cash from operations (₹ crore)?",
+      "answer": 4.5,
+      "check": "18-18*(1-0.25)",
+      "unit": "₹ crore",
+      "hint": "The write-off cuts PAT, but the non-cash charge is added back. Only the tax saved is cash.",
+      "solutionSteps": [
+        "PAT falls by 18 × (1 - 0.25) = 13.5.",
+        "Non-cash write-off added back: +18.",
+        "Net CFO effect = 18 - 18 × 0.75 = 4.5, which equals the tax saved."
+      ],
+      "commonMistake": "Adding back the write-off and also counting the inventory drop as a separate source. The write-off is one non-cash item, counted once.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "write-off",
+        "cfo"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p13",
+      "module": "m1",
+      "topic": "cash collected from customers",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Revenue for the year is ₹500 crore and receivables rose by ₹40 crore over the year. How much cash was collected from customers (₹ crore)?",
+      "answer": 460,
+      "check": "500-40",
+      "unit": "₹ crore",
+      "hint": "Cash collected = revenue minus the increase in receivables.",
+      "solutionSteps": [
+        "Sales booked on credit = 500.",
+        "Receivables went up 40, so 40 of the sales are not yet cash.",
+        "Cash collected = 500 - 40 = 460."
+      ],
+      "commonMistake": "Adding the increase in receivables to revenue. An increase in receivables means less cash came in.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "receivables",
+        "cash-conversion"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p14",
+      "module": "m1",
+      "topic": "mini-model PAT",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Last year revenue was ₹1000 crore and this year it grows 12%. EBITDA is 20% of this year revenue. Depreciation is ₹60 crore, interest is ₹15 crore and tax is 25% of profit before tax. What is PAT (₹ crore)?",
+      "answer": 111.75,
+      "check": "(1000*1.12*0.20-60-15)*(1-0.25)",
+      "unit": "₹ crore",
+      "hint": "Build the income statement top-down: revenue, EBITDA, EBIT, PBT, tax, PAT.",
+      "solutionSteps": [
+        "Revenue = 1000 × 1.12 = 1120.",
+        "EBITDA = 20% of revenue = 224.",
+        "EBIT = EBITDA - depreciation 60 = 164.",
+        "PBT = EBIT - interest 15 = 149.",
+        "PAT = PBT × 0.75 = 111.75."
+      ],
+      "commonMistake": "Taking tax on EBITDA, or subtracting interest before depreciation. Tax applies after all expenses above it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "mini-model",
+        "income-statement"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p15",
+      "module": "m1",
+      "topic": "mini-model closing cash",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Use the PAT from the previous question. Opening cash is ₹80 crore. D&A is ₹60 crore, working capital increases by ₹35 crore, capex is ₹120 crore, dividends are ₹25 crore and loan repayments are ₹30 crore. What is closing cash (₹ crore)?",
+      "answer": 41.75,
+      "check": "(1000*1.12*0.20-60-15)*(1-0.25)+60-35+80-120-25-30",
+      "unit": "₹ crore",
+      "hint": "CFO = PAT + D&A - increase in NWC. Then closing cash = opening + CFO - capex - dividends - repayments.",
+      "solutionSteps": [
+        "PAT = 111.75.",
+        "CFO = PAT + 60 - 35 = 136.75.",
+        "Closing cash = 80 + CFO - 120 - 25 - 30 = 41.75."
+      ],
+      "commonMistake": "Forgetting to add back D&A in CFO, which understates cash by the full D&A figure.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 240,
+      "tags": [
+        "mini-model",
+        "closing-cash"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p16",
+      "module": "m1",
+      "topic": "balance check diagnosis",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Your model shows total assets of ₹1250 crore and total liabilities plus equity of ₹1290 crore. What is the size of the gap (₹ crore, ignore the sign)?",
+      "answer": 40,
+      "check": "abs(1250-1290)",
+      "unit": "₹ crore",
+      "hint": "A balanced model has assets minus (liabilities plus equity) equal to zero. Find the gap first, then trace the link.",
+      "solutionSteps": [
+        "Gap = assets - (liabilities + equity) = 1250 - 1290 = -40.",
+        "The size is 40. A missing ₹40 crore D&A add-back in CFO would create exactly this gap."
+      ],
+      "commonMistake": "Calling it a rounding issue. A gap that is a clean round number points to one missing or doubled link.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "balance-check",
+        "debugging"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p17",
+      "module": "m1",
+      "topic": "buyback opportunity cost",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A company uses ₹120 crore of cash for a share buyback. That cash would otherwise have earned 7% pre-tax interest. The tax rate is 25%. By how much does PAT fall (₹ crore)?",
+      "answer": 6.3,
+      "check": "120*0.07*(1-0.25)",
+      "unit": "₹ crore",
+      "hint": "The buyback itself does not touch PAT. Only the lost interest income does, after tax.",
+      "solutionSteps": [
+        "Pre-tax interest income lost = 120 × 0.07 = 8.4.",
+        "After tax = 120 × 0.07 × 0.75 = 6.3."
+      ],
+      "commonMistake": "Charging the full ₹120 crore to the income statement. The buyback is a capital transaction; only the lost interest hits PAT.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "buyback",
+        "interest-income"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p18",
+      "module": "m1",
+      "topic": "why cash is the balancing item",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Which statement best explains why cash works as the balancing item in a three-statement model?",
+      "options": [
+        "Cash is typed in each year so the balance sheet always matches.",
+        "Cash is the first figure to forecast and every other line is derived from it.",
+        "Cash is the net result of the cash flow statement, which records every non-cash change, so a failed balance check points to a missing link.",
+        "Cash is set to total liabilities so that the balance sheet matches."
+      ],
+      "correctIndex": 2,
+      "hint": "Think about where closing cash comes from in the model.",
+      "solutionSteps": [
+        "Closing cash comes from the cash flow statement, not from a typed number.",
+        "The cash flow statement captures every non-cash balance sheet change, so cash ends where the balance sheet needs it.",
+        "If the balance check fails, a non-cash link is missing; cash should not be forced to balance."
+      ],
+      "commonMistake": "Forcing cash to balance. A forced cash figure hides the broken link.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "cash-plug",
+        "balance-check"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p19",
+      "module": "m1",
+      "topic": "debt-funded equipment purchase",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A company buys ₹100 crore of equipment fully with a bank loan paid directly to the seller. Which statement is correct?",
+      "options": [
+        "Cash falls by 100 and PAT falls by 100 in the same year.",
+        "PP&E and debt both rise by 100; cash does not change and there is no P&L hit in the year of purchase.",
+        "Equity rises by 100 because the asset was bought.",
+        "Operating cash flow falls by 100 as the purchase is an operating cost."
+      ],
+      "correctIndex": 1,
+      "hint": "Check whether any cash actually moves in the company bank account.",
+      "solutionSteps": [
+        "PP&E and loans both rise; no cash moves in the company account.",
+        "Because no cash moves, the cash flow statement shows no investing or financing line for the purchase, and the deal is disclosed as a non-cash transaction."
+      ],
+      "commonMistake": "Showing a 100 investing outflow and a 100 financing inflow when the loan goes straight to the seller. No cash passes through the company, so nothing appears in the cash flow statement.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "non-cash",
+        "capex"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-p20",
+      "module": "m1",
+      "topic": "what does not touch net income",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of these items does NOT directly change net income in the year it happens?",
+      "options": [
+        "Depreciation",
+        "Interest expense",
+        "Capital expenditure",
+        "Income tax"
+      ],
+      "correctIndex": 2,
+      "hint": "Ask which item sits on the balance sheet and in the cash flow statement only.",
+      "solutionSteps": [
+        "Depreciation, interest and income tax all appear in the income statement.",
+        "Capex goes to PP&E on the balance sheet and to investing cash flow. It is not an expense."
+      ],
+      "commonMistake": "Thinking depreciation is a cash item because it reduces the asset. The asset reduction is through the income statement.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "capex",
+        "income-statement"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-statement-linkages-q01",
+      "module": "m1",
+      "topic": "working capital change",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Receivables rose from ₹210 crore to ₹245 crore. Inventory fell from ₹160 crore to ₹148 crore. Trade payables rose from ₹130 crore to ₹150 crore. What is the increase in net working capital (₹ crore)?",
+      "answer": 3,
+      "check": "(245-210)+(148-160)-(150-130)",
+      "unit": "₹ crore",
+      "hint": "Net working capital = receivables + inventory - payables; take the change.",
+      "solutionSteps": [
+        "Change in receivables = 35 (use of cash).",
+        "Change in inventory = -12 (source of cash).",
+        "Change in payables = 20 (source of cash).",
+        "Increase = 35 - 12 - 20 = 3."
+      ],
+      "commonMistake": "Adding payables to the increase in working capital instead of subtracting.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "working-capital"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-q02",
+      "module": "m1",
+      "topic": "retained earnings with payout",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Opening retained earnings are ₹480 crore. PAT is ₹125 crore and the company pays out 30% of PAT as dividends. What is closing retained earnings (₹ crore)?",
+      "answer": 567.5,
+      "check": "480+125*(1-0.30)",
+      "unit": "₹ crore",
+      "hint": "Dividends = payout × PAT. Retained = PAT minus dividends.",
+      "solutionSteps": [
+        "Dividends = 0.30 × 125 = 37.5.",
+        "Closing = 480 + 125 - 37.5 = 567.5."
+      ],
+      "commonMistake": "Using 30% of opening retained earnings instead of PAT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "rollforward",
+        "payout"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-q03",
+      "module": "m1",
+      "topic": "depreciation and PAT",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Depreciation rises by ₹16 crore in a year and the tax rate is 30%. By how much does PAT fall (₹ crore)?",
+      "answer": 11.2,
+      "check": "16*(1-0.30)",
+      "unit": "₹ crore",
+      "hint": "Depreciation lowers PBT; tax falls by 30% of that; PAT falls by 70% of the rise.",
+      "solutionSteps": [
+        "PBT falls by 16.",
+        "Tax falls by 16 × 0.30 = 4.8.",
+        "PAT falls by 16 × (1 - 0.30) = 11.2."
+      ],
+      "commonMistake": "Reporting the full 16 as the PAT fall. Tax absorbs part of it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "depreciation",
+        "tax-shield"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-q04",
+      "module": "m1",
+      "topic": "net PP&E with disposal",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Opening net PP&E is ₹340 crore. The company adds ₹85 crore of capex, charges ₹47 crore of depreciation and sells assets with a book value of ₹12 crore. What is closing net PP&E?",
+      "options": [
+        "₹390 crore",
+        "₹366 crore",
+        "₹425 crore",
+        "₹281 crore"
+      ],
+      "correctIndex": 1,
+      "answer": 366,
+      "check": "340+85-47-12",
+      "unit": "₹ crore",
+      "hint": "A disposal at book value reduces the net block, like depreciation.",
+      "solutionSteps": [
+        "Closing = opening + capex - depreciation - disposal at book value.",
+        "Closing = 340 + 85 - 47 - 12 = 366."
+      ],
+      "commonMistake": "Adding the disposal back. Sold assets leave the balance sheet.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "ppe",
+        "rollforward"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-q05",
+      "module": "m1",
+      "topic": "cash rollforward with financing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Opening cash is ₹62 crore. CFO is ₹140 crore, capex is ₹90 crore, new borrowings are ₹50 crore, loan repayments are ₹35 crore and dividends are ₹20 crore. What is closing cash (₹ crore)?",
+      "answer": 107,
+      "check": "62+140-90+50-35-20",
+      "unit": "₹ crore",
+      "hint": "Cash rolls forward with CFO, CFI and CFF all included.",
+      "solutionSteps": [
+        "Financing = 50 - 35 - 20 = -5.",
+        "Closing = 62 + 140 - 90 + (50 - 35 - 20) = 107."
+      ],
+      "commonMistake": "Leaving out the dividend because it is not in the income statement. Dividends are a financing outflow.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "cash-flow",
+        "rollforward"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-q06",
+      "module": "m1",
+      "topic": "net debt after a loan",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Gross debt is ₹300 crore and cash is ₹90 crore. The company takes a ₹75 crore loan and keeps the whole amount as cash. What is net debt (debt minus cash) after the loan (₹ crore)?",
+      "options": [
+        "₹285 crore",
+        "₹375 crore",
+        "₹210 crore",
+        "₹135 crore"
+      ],
+      "correctIndex": 2,
+      "answer": 210,
+      "check": "(300+75)-(90+75)",
+      "unit": "₹ crore",
+      "hint": "Net debt changes only when debt and cash move by different amounts.",
+      "solutionSteps": [
+        "After the loan: debt = 300 + 75 = 375; cash = 90 + 75 = 165.",
+        "Net debt = 375 - 165 = 210.",
+        "Net debt is unchanged because the loan added equal amounts to debt and cash."
+      ],
+      "commonMistake": "Calling 375 the net debt, which is gross debt. Net debt subtracts cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "net-debt",
+        "debt"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-q07",
+      "module": "m1",
+      "topic": "dividend in the statements",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When a company declares and pays a cash dividend, which statements are affected?",
+      "options": [
+        "Income statement and balance sheet only, as an expense.",
+        "Cash flow statement (financing) and retained earnings; no income statement entry.",
+        "Cash flow statement (operating) and income statement.",
+        "Only the notes to accounts; no statement changes."
+      ],
+      "correctIndex": 1,
+      "hint": "Dividends are paid out of profits already earned; they are not an expense.",
+      "solutionSteps": [
+        "Cash falls, which shows in the cash flow statement under financing.",
+        "Retained earnings fall on the balance sheet, so the income statement is not touched."
+      ],
+      "commonMistake": "Putting dividends into the income statement as an expense. They are a distribution of profit.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "dividends",
+        "statements"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-q08",
+      "module": "m1",
+      "topic": "interest cover after a new loan",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "EBIT is ₹220 crore. Existing interest is ₹30 crore. A ₹500 crore loan at 8% is added on day one, so its full-year interest is included. What is the new interest cover (times, to two decimals)?",
+      "answer": 3.14,
+      "check": "interest_cover(220, 30+500*0.08)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Interest cover = EBIT / total interest, with the new loan interest added to the old.",
+      "solutionSteps": [
+        "New loan interest = 500 × 0.08 = 40.",
+        "Total interest = 30 + 40 = 70.",
+        "Interest cover = 220 / 70 = 3.14 times."
+      ],
+      "commonMistake": "Using only the new loan interest in the denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "interest-cover",
+        "debt"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-q09",
+      "module": "m1",
+      "topic": "after-tax interest",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "The ₹500 crore loan costs 8% a year. With a 25% tax rate, what is the after-tax interest cost (₹ crore)?",
+      "options": [
+        "₹40 crore",
+        "₹10 crore",
+        "₹60 crore",
+        "₹30 crore"
+      ],
+      "correctIndex": 3,
+      "answer": 30.0,
+      "check": "500*0.08*(1-0.25)",
+      "unit": "₹ crore",
+      "hint": "Pre-tax interest first, then apply the tax shield.",
+      "solutionSteps": [
+        "Pre-tax interest = 500 × 0.08 = 40.",
+        "After tax = 40 × (1 - 0.25) = 30."
+      ],
+      "commonMistake": "Taking 25% of the interest as the after-tax cost. The after-tax cost is 75% of the interest.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "interest",
+        "tax-shield"
+      ]
+    },
+    {
+      "id": "m1-statement-linkages-q10",
+      "module": "m1",
+      "topic": "FCFF from EBIT",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "EBIT is ₹200 crore and the tax rate is 25%. D&A is ₹45 crore, capex is ₹120 crore and working capital increases by ₹30 crore. What is free cash flow to the firm, FCFF (₹ crore)?",
+      "answer": 45.0,
+      "check": "fcff(200, 0.25, 45, 120, 30)",
+      "unit": "₹ crore",
+      "hint": "FCFF = EBIT × (1 - tax) + D&A - capex - increase in NWC.",
+      "solutionSteps": [
+        "NOPAT = 200 × 0.75 = 150.",
+        "FCFF = NOPAT + 45 - 120 - 30 = 45."
+      ],
+      "commonMistake": "Adding capex or working capital. Both reduce FCFF.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "fcff",
+        "cash-flow"
+      ]
+    }
+  ]
+}

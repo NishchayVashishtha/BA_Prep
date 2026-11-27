@@ -1,0 +1,298 @@
+---
+id: m1-three-statements
+module: m1
+title: The Three Financial Statements
+priority: P0
+estMinutes: 75
+prerequisites: [m1-accounting-equation, m1-journal-entries]
+days: [1]
+jd: "Analyse financial and operating data for trends and risks"
+summary: The Statement of Profit and Loss, the Balance Sheet and the Statement of Cash Flows each answer a different question about a company, and a good analyst reads all three together.
+---
+
+## TL;DR
+
+<TLDR>
+
+- A company publishes three core statements. Each answers one question:
+  - **Statement of Profit and Loss** (P&L): did the company earn a profit over a period?
+  - **Balance Sheet**: what does the company own and owe on one specific date?
+  - **Statement of Cash Flows** (CFS): where did the actual cash come from and go over a period?
+- P&L waterfall: Revenue from operations minus cost of goods sold (COGS) gives **Gross profit**. Subtract employee and other expenses to get **EBITDA**. Subtract depreciation and amortisation (D&A) to get **EBIT**. Subtract finance cost and add other income to get **PBT**. Subtract tax to get **PAT**.
+- Balance sheet identity: $\text{Assets} = \text{Equity} + \text{Liabilities}$. It must always hold.
+- Cash flow identity: $\text{Net change in cash} = \text{CFO} + \text{CFI} + \text{CFF}$.
+- Profit is not cash. EBITDA is not cash flow. Always check the cash statement before you trust the profit line.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Explain the purpose of each statement in one sentence, and say whether it covers a period or a point in time.
+- Build a P&L waterfall from raw line items and compute gross profit, EBITDA, EBIT, PBT and PAT with margins.
+- Read a Balance Sheet, separate current from non-current items, and find a missing line using the balance check.
+- Convert profit into operating cash flow using the indirect method, and close the cash balance.
+- Spot the common reasons a profitable company can still run out of cash.
+
+## Why this matters at PS
+
+As a Business Analyst at Preferred Square you will support consultants on strategy, investment and portfolio work. The job includes building financial and valuation models, doing due diligence, and analysing financial and operating data for trends and risks. Most of those tasks start with the three statements. A valuation model is built by linking them. A due diligence review opens with them. KPI monitoring and peer benchmarking compare numbers that come from them. If you cannot read them quickly and correctly, nothing you build on top of them will be trusted.
+
+## L0 Intuition
+
+Think of a company as a person whose financial life you are trying to understand. You would not understand that person from one document. You would want three different records.
+
+| Statement | Analogy | Question it answers | Time basis |
+|---|---|---|---|
+| Statement of Profit and Loss | A **movie** of the year | How much did the business earn after all its costs? | Covers a period (e.g. 1 April to 31 March) |
+| Balance Sheet | A **photo** taken on one day | What does the business own and owe right now? | A single date (e.g. 31 March) |
+| Statement of Cash Flows | A **bank-account diary** | Where did the actual rupees come in and go out? | Covers a period |
+
+Two of the three statements are "movies" and one is a "photo". That difference matters. You cannot compare a photo taken on 31 March with a movie that ran until 31 March and expect them to be the same kind of number. The P&L and cash flow statement describe flows over time. The Balance Sheet describes stocks at one instant.
+
+A simple way to hold the three in your head: the P&L tells you the **story** of the year, the Balance Sheet tells you the **scorecard** at year end, and the cash flow tells you the **truth about money** that moved.
+
+## L1 Mechanics
+
+### The Statement of Profit and Loss (P&L)
+
+Listed companies and other large companies in India present the P&L under Ind AS (Indian Accounting Standards); smaller companies may still follow the older Accounting Standards. The official name under Ind AS 1 is the **Statement of Profit and Loss**. Analysts often call it the income statement. The lines flow top to bottom like a waterfall. Each subtotal is a checkpoint.
+
+Here is the layout for a fictional company, Kaveri Textiles Ltd, in ₹ crore for one year:
+
+| Line item | ₹ crore | What it means |
+|---|---|---|
+| Revenue from operations | 1,200 | Sales from the core business |
+| Less: Cost of materials consumed (used here as COGS) | (780) | Direct cost of the goods sold |
+| **Gross profit** | **420** | Revenue minus COGS |
+| Less: Employee benefit expenses | (110) | Salaries, wages, benefits |
+| Less: Other expenses | (60) | Rent, power, admin, selling costs |
+| **EBITDA** | **250** | Earnings before interest, tax, depreciation, amortisation |
+| Less: Depreciation and amortisation | (50) | Non-cash charge spreading asset cost over time |
+| **EBIT** | **200** | Operating profit, before financing and tax |
+| Less: Finance cost | (30) | Interest on borrowings |
+| Add: Other income | 0 | Interest on deposits, gains (here nil) |
+| **Profit before tax (PBT)** | **170** | Profit before income tax |
+| Less: Tax expense | (42.5) | Tax at 25% of PBT |
+| **Profit after tax (PAT)** | **127.5** | The bottom line, also called net profit |
+
+Each line has a job:
+
+- **Gross profit** shows whether the product itself makes money after direct material and production cost.
+- **EBITDA** shows operating earnings before the accounting and financing choices (how assets are depreciated, how much debt the company has). It is the most-used measure in valuation.
+- **EBIT** adjusts EBITDA for the wear and tear of assets. It is the operating profit that a lender or buyer looks at before financing.
+- **PBT** is the profit the company earns after paying interest but before tax.
+- **PAT** is what belongs to shareholders after all costs. Earnings per share (EPS) is PAT divided by the weighted average number of shares outstanding during the year (Ind AS 33).
+
+### The Balance Sheet
+
+The Balance Sheet has two sides that must always be equal. On one side are the **assets** (what the company owns or is owed). On the other are **equity and liabilities** (where the money to buy those assets came from: owners or lenders).
+
+| Equity and Liabilities | ₹ crore | Assets | ₹ crore |
+|---|---|---|---|
+| Share capital | 100 | Property, plant and equipment (non-current) | 620 |
+| Reserves and surplus (retained earnings) | 350 | Inventories (current) | 150 |
+| **Total equity** | **450** | Trade receivables (current) | 130 |
+| Long-term borrowings (non-current) | 300 | Cash and bank balances (current) | 60 |
+| Trade payables (current) | 120 | Other current assets | 40 |
+| Short-term borrowings (current) | 80 | | |
+| Provisions (current) | 50 | | |
+| **Total equity and liabilities** | **1,000** | **Total assets** | **1,000** |
+
+Key terms:
+
+- **Non-current** means the item is expected to last or be used for more than one year, such as factory buildings (property, plant and equipment).
+- **Current** means it turns into cash or is paid within the operating cycle or 12 months, whichever is longer (Ind AS 1). Examples are inventory, receivables and payables.
+- **Trade receivables** are sales made on credit that customers have not paid yet.
+- **Trade payables** are bills the company has not yet paid to suppliers.
+- **Reserves and surplus** holds accumulated profits that were not paid out as dividends. This is where the P&L connects to the Balance Sheet. We will go deeper in the next lesson.
+- **Working capital** is current assets minus current liabilities. Here it is $380 - 250 = 130$ crore.
+
+### The Statement of Cash Flows (CFS)
+
+The cash flow statement splits all cash movement into three buckets:
+
+| Section | What goes in | Example |
+|---|---|---|
+| **CFO** (operating) | Cash from the core business | Cash received from customers, cash paid to suppliers and staff |
+| **CFI** (investing) | Cash spent on or received from long-term assets and investments | Buying a machine (negative), selling an investment (positive) |
+| **CFF** (financing) | Cash from owners and lenders | Borrowing (positive), repaying a loan (negative), paying dividends (negative) |
+
+Net change in cash = CFO + CFI + CFF. Add that to the opening cash balance and you get the closing cash, which must match the cash line on the Balance Sheet.
+
+Accounting uses the **accrual basis**: revenue is recorded when it is earned and expenses when they are incurred, not when cash moves. That gap is why profit and cash can differ.
+
+Most analysts use the **indirect method** for CFO. You start from PAT, which is an accrual number, and adjust it for items that did not involve cash in the period. The standard adjustments are:
+
+| Step | Adjustment | Sign |
+|---|---|---|
+| Start | Profit after tax (PAT) | Starting point |
+| Add back | Depreciation and amortisation | Add (it was an expense, but no cash left) |
+| Working capital | Increase in trade receivables | Subtract (sales booked, cash not yet received) |
+| Working capital | Increase in inventories | Subtract (cash spent on stock not yet sold) |
+| Working capital | Increase in trade payables | Add (expenses booked, cash not yet paid) |
+| Result | Cash flow from operations (CFO) | |
+
+Investing and financing are simpler. Capex (capital expenditure on new assets) is a CFI outflow. New borrowing is a CFF inflow. Dividends paid are usually a CFF outflow.
+
+> A quick Ind AS note: the classification of interest paid and dividends received or paid has some flexibility under Ind AS 7. Always read the company's accounting policy note before you compare two companies.
+
+### Two checks every analyst runs
+
+1. **Balance check**: total assets equal total equity and liabilities.
+2. **Cash check**: closing cash on the cash flow statement equals the cash line on the Balance Sheet.
+
+If either check fails, the numbers were copied wrong or a line is missing. Do not analyse a model that fails these checks.
+
+<Callout type="verify" title="Verify on the day">
+Check the latest presentation format before the interview. The Balance Sheet and P&L layouts for Indian companies follow Schedule III of the Companies Act, 2013, which is aligned with Ind AS 1 (Presentation of Financial Statements). The exact headings and groupings are updated from time to time. Confirm the current wording on the MCA and ICAI websites rather than trusting the names in this lesson word for word.
+</Callout>
+
+<Callout type="hinglish" title="Yaad rakhne ka tareeka">
+P&L = **Picture of year ki kamai** (movie). Balance Sheet = **Ek din ki photo**. Cash Flow = **Bank passbook ka hisaab**. Balance Sheet ka golden rule: **Assets = Equity + Liabilities**, hamesha.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Build the P&L waterfall from line items" time="4 min" difficulty="easy">
+
+**Problem.** Kaveri Textiles Ltd reports revenue from operations of ₹1,200 crore and COGS of ₹780 crore. Employee expenses are ₹110 crore, other expenses ₹60 crore, D&A ₹50 crore, finance cost ₹30 crore. Tax is 25% of PBT. There are 10 crore shares outstanding all year. Find gross profit, EBITDA, EBIT, PBT, PAT, the EBITDA and PAT margins, and EPS.
+
+**Solution.**
+
+1. Gross profit = 1,200 − 780 = **420**.
+2. EBITDA = 420 − 110 − 60 = **250**. EBITDA margin = 250 ÷ 1,200 = 20.8%.
+3. EBIT = 250 − 50 = **200**.
+4. PBT = 200 − 30 = **170**.
+5. Tax = 25% × 170 = 42.5, so PAT = 170 − 42.5 = **127.5**. PAT margin = 127.5 ÷ 1,200 = 10.6%.
+6. EPS = 127.5 ÷ 10 = ₹12.75 per share.
+
+Gross profit: <Result expr="1200-780" value={420} unit="₹ crore" />
+
+EBITDA margin: <Result expr="ebitda_margin(250, 1200)*100" value={20.8} unit="%" />
+
+PAT margin: <Result expr="net_margin(127.5, 1200)*100" value={10.6} unit="%" />
+
+EPS: <Result expr="127.5/10" value={12.75} unit="₹ per share" />
+
+</WorkedExample>
+
+<WorkedExample title="Classify items into the right statement and section" time="4 min" difficulty="easy">
+
+**Problem.** Classify each of these twelve items as P&L, Balance Sheet (BS) or Cash Flow (CFS), and say which section applies. The items are: (a) Sales of ₹900 crore; (b) a new factory machine bought for ₹200 crore; (c) inventory of ₹180 crore; (d) salaries of ₹110 crore; (e) bank loan taken ₹300 crore; (f) depreciation ₹50 crore; (g) trade payables ₹120 crore; (h) dividend paid ₹20 crore; (i) cash and bank ₹60 crore; (j) interest expense ₹30 crore; (k) trade receivables ₹130 crore; (l) other current assets ₹40 crore.
+
+**Solution.**
+
+- (a) P&L, revenue from operations. (d) P&L, employee expenses. (f) P&L, D&A. (j) P&L, finance cost.
+- (b) CFS, investing (CFI), and a BS non-current asset once it is on the books.
+- (c) BS, current assets (inventories). (i) BS, current assets (cash). (k) BS, current assets (trade receivables). (l) BS, current assets (other).
+- (e) CFS, financing (CFF), and a BS long-term borrowing.
+- (g) BS, current liabilities (trade payables).
+- (h) CFS, financing (CFF).
+
+The four current assets in the Balance Sheet (c, i, k, l) add up to 180 + 60 + 130 + 40 = 410. Sales (a) is not a balance sheet item at all, and the machine (b) is not a balance sheet total on its own, so neither is added here.
+
+Total current assets: <Result expr="180+60+130+40" value={410} unit="₹ crore" />
+
+Notice that P&L items and cash flow items never go on the balance sheet directly. Each line item has one primary home, but a single transaction (such as the machine purchase) can show up in more than one statement: the cash outflow in the cash flow statement and the new asset on the balance sheet.
+
+</WorkedExample>
+
+<WorkedExample title="Complete a missing Balance Sheet line and compute working capital and net debt" time="6 min" difficulty="medium">
+
+**Problem.** A balance sheet has these items in ₹ crore. Equity and liabilities: share capital 100, reserves 350, long-term borrowings 300, trade payables 120, short-term borrowings 80, provisions 50. Assets: PPE 620, inventories 150, trade receivables 130, cash 60. One asset line, "other current assets", is missing. Find it. Then compute working capital and net debt.
+
+**Solution.**
+
+1. Total equity and liabilities = 100 + 350 + 300 + 120 + 80 + 50 = 1,000.
+2. Known assets = 620 + 150 + 130 + 60 = 960.
+3. Missing asset = 1,000 − 960 = **40**. This is "other current assets".
+4. Current assets = 150 + 130 + 60 + 40 = 380.
+5. Current liabilities = 120 + 80 + 50 = 250.
+6. Working capital = 380 − 250 = **130**.
+7. Net debt = total borrowings − cash = (300 + 80) − 60 = **320**.
+
+Missing asset: <Result expr="1000-(620+150+130+60)" value={40} unit="₹ crore" />
+
+Working capital: <Result expr="(150+130+60+40)-(120+80+50)" value={130} unit="₹ crore" />
+
+Net debt: <Result expr="(300+80)-60" value={320} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Operating cash flow from PAT using the indirect method" time="6 min" difficulty="medium">
+
+**Problem.** Kaveri Textiles reports PAT of ₹100 crore and D&A of ₹50 crore. Over the year, trade receivables rose by ₹30 crore, inventories rose by ₹20 crore, and trade payables rose by ₹15 crore. Capex was ₹80 crore. The company borrowed ₹40 crore net and paid dividends of ₹20 crore. Opening cash was ₹60 crore. Find CFO, net change in cash, and closing cash.
+
+**Solution.**
+
+1. CFO = PAT + D&A − increase in receivables − increase in inventories + increase in payables
+   = 100 + 50 − 30 − 20 + 15 = **115**.
+2. CFI = −80 (capex).
+3. CFF = +40 (net borrowing) − 20 (dividends) = **+20**.
+4. Net change in cash = 115 − 80 + 20 = **55**.
+5. Closing cash = opening 60 + net change 55 = **115**.
+
+CFO: <Result expr="100+50-30-20+15" value={115} unit="₹ crore" />
+
+Closing cash: <Result expr="60+(100+50-30-20+15)-80+(40-20)" value={115} unit="₹ crore" />
+
+Check: the closing cash of 115 must match the cash line on that year's Balance Sheet. In an exam or interview, always state this check out loud.
+
+</WorkedExample>
+
+<WorkedExample title="Profitable but cash-negative: reading the gap between profit and cash" time="8 min" difficulty="hard">
+
+**Problem.** A fictional company, Orbit Cabs Pvt Ltd, reports PAT of ₹90 crore and D&A of ₹25 crore. Trade receivables rose by ₹160 crore because it moved to corporate clients who pay after 120 days. Inventories rose by ₹40 crore and trade payables rose by ₹30 crore. It spent ₹70 crore on new vehicles. Compute CFO, free cash flow defined as CFO minus capex, and CFO as a percentage of PAT. Then explain the result in one or two sentences.
+
+**Solution.**
+
+1. CFO = 90 + 25 − 160 − 40 + 30 = **−55**.
+2. Free cash flow = CFO − capex = −55 − 70 = **−125**.
+3. CFO to PAT ratio = −55 ÷ 90 = −61.1%.
+
+**Interpretation.** Orbit Cabs earned a profit of ₹90 crore, but its operations consumed ₹55 crore of cash. Most of the gap is the ₹160 crore rise in receivables. The sales are real on paper, yet the cash has not arrived. An analyst would ask about receivable days (DSO), customer credit terms, and whether a bad debt provision is needed.
+
+Operating cash flow: <Result expr="90+25-160-40+30" value={-55} unit="₹ crore" />
+
+Free cash flow: <Result expr="(90+25-160-40+30)-70" value={-125} unit="₹ crore" />
+
+CFO to PAT: <Result expr="(90+25-160-40+30)/90*100" value={-61.1} unit="%" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Treating EBITDA as cash flow.** EBITDA ignores working capital (receivables, inventory, payables), tax paid and capex. A company can show a strong EBITDA and still burn cash. This is a frequent error in interviews.
+- **Adding D&A as if it were extra profit.** D&A reduces PAT, so it is added back to get CFO. The add-back reverses a non-cash charge. It does not create new money.
+- **Flipping the sign on working capital.** An increase in receivables or inventory uses cash, so it is subtracted. An increase in payables saves cash, so it is added.
+- **Mixing a period with a point in time.** A flow (the year's revenue) and a balance (the receivables on 31 March) measure different things. Ratios that combine them, such as receivable days, are common, but say so explicitly. Many analysts use the average of opening and closing balances instead.
+- **Forgetting tax is on PBT, not on EBIT.** Tax is calculated after interest, because interest is deductible.
+- **Confusing current and non-current.** A long-term loan due next year is partly current. Read the notes before you classify it.
+
+## Practice questions
+
+Attempt these before looking at the solutions. Work each one on paper first, then check your number.
+
+<PracticeSet lesson="m1-three-statements" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m1-three-statements" />
+
+## L3 Interview angle
+
+Interviewers rarely ask you to recite definitions. They give you a company and watch how you move between the three statements. Expect them to push: "Why?", "So what would you check next?", and "What would change your view?" Your best answer always links one statement to another. A profit number is a claim; the cash flow statement and the Balance Sheet tell you whether that claim holds.
+
+<InterviewAngle lesson="m1-three-statements" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "zerodha-varsity", note: "Fundamental Analysis section: how analysts read financial statements" },
+  { link: "khan-finance", note: "Free introductory finance lessons; search the site for the financial statements topics" },
+  { link: "cfi-resources", note: "Free finance guides; look for the articles on financial statements and cash flow" },
+  { link: "icai-home", note: "Ind AS 1 (Presentation of Financial Statements) and Ind AS 7 (Statement of Cash Flows)" },
+  { link: "damodaran-online", note: "Lecture notes and data on how accounting numbers feed into valuation" }
+]} />

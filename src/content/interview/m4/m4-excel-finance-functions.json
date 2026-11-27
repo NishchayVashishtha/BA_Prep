@@ -1,0 +1,116 @@
+{
+  "lesson": "m4-excel-finance-functions",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-excel-finance-functions-i01",
+      "category": "technical",
+      "question": "Explain the NPV function gotcha in Excel.",
+      "whatInterviewerIsTesting": "Whether you know Excel's timing convention and can avoid a silent valuation error.",
+      "modelAnswer": "Excel's NPV function treats the first value in its range as the end of period one, not time zero. If the upfront outlay sits in B2 and you write =NPV(12%, B2:B6), the outlay is discounted one year too many and the NPV is understated. The fix is to keep the outlay outside the function: =NPV(12%, B3:B6) + B2. For a project with an outlay of 120 lakh and inflows of 30, 40, 50 and 60 lakh, the correct NPV at 12 percent is about 12.39 lakh, while the wrong formula gives about 11.07 lakh. I check any NPV with a small discounting table, because that catches this error in a minute.",
+      "followUps": [
+        {
+          "q": "What if the cash flows fall on irregular dates?",
+          "a": "Use XNPV with the actual dates, because NPV assumes equal spacing between flows."
+        },
+        {
+          "q": "How would you check an NPV quickly?",
+          "a": "Discount each flow in its own column with the period number, sum the column, and compare with the NPV cell."
+        }
+      ],
+      "commonMistakes": [
+        "Including the t=0 outlay inside the NPV range",
+        "Assuming NPV includes the first value at time zero"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-finance-functions-i02",
+      "category": "technical",
+      "question": "How do you build a loan amortisation schedule and check it?",
+      "whatInterviewerIsTesting": "Whether you can build a working schedule with the right rate per period and proper checks.",
+      "modelAnswer": "I start with the loan amount, the monthly rate (annual rate divided by 12) and the number of months. The EMI comes from PMT, and I keep its cell fixed with absolute references. For each month: interest equals the opening balance times the monthly rate; principal equals the EMI minus that interest; closing balance equals opening minus principal, and the next opening links to it. Checks: total principal must equal the loan amount, and the closing balance in the last month must be zero within rounding. For 80 lakh at 9.5 percent over 15 years, the EMI is about 83,538 rupees, and the balance after 60 EMIs is about 64.56 lakh.",
+      "followUps": [
+        {
+          "q": "Why is month 1 interest about 63,333 rupees?",
+          "a": "It is 80 lakh times 9.5 percent divided by 12, which is about 0.63 lakh."
+        },
+        {
+          "q": "What if the closing balance is not zero at the end?",
+          "a": "Check the rate per period, the number of months, the sign of the loan, and whether the EMI cell is rounded."
+        }
+      ],
+      "commonMistakes": [
+        "Using the annual rate in the monthly column",
+        "Forgetting to anchor the EMI cell, so it drifts when copied down"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-finance-functions-i03",
+      "category": "technical",
+      "question": "When would you use XIRR instead of IRR?",
+      "whatInterviewerIsTesting": "Whether you understand timing and can pick the right return function for real cash flows.",
+      "modelAnswer": "IRR assumes each cash flow is one equal period apart, such as one year. XIRR uses the actual dates and counts days divided by 365, so it is right when flows are irregular, as in a private equity deal with draws and exits on specific days. The first date in the list is the start date. For an outflow of 1,00,000 rupees on 1 January 2024, then inflows of 60,000 on 1 July 2024 and 65,000 on 1 January 2025, the XIRR is about 34.6 percent. Dates can be entered in any order, but none can be earlier than the first date; otherwise Excel returns #NUM!.",
+      "followUps": [
+        {
+          "q": "What goes wrong if you use IRR on these dates?",
+          "a": "IRR treats the six-month gap as a full period, so the rate is distorted."
+        },
+        {
+          "q": "What does #NUM! usually mean here?",
+          "a": "A date earlier than the first date, or no sign change in the flows, so no rate can solve the equation."
+        }
+      ],
+      "commonMistakes": [
+        "Using IRR on irregular dates without adjusting for timing",
+        "Entering a date earlier than the first date, which makes XIRR return #NUM!"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-finance-functions-i04",
+      "category": "case",
+      "question": "How would you run a sensitivity on a DCF model in Excel?",
+      "whatInterviewerIsTesting": "Whether you can show valuation ranges and know the traps of data tables.",
+      "modelAnswer": "I use a two-variable Data Table under What-If Analysis. The discount rate goes across the top row, terminal growth down the left column, and the corner cell links to the valuation output. Excel fills the grid by substituting each pair into the input cells. Two traps matter: the row and column input cells must be on the same sheet as the table, and a model with circular references can give unstable or stale results. I also set calculation to Automatic except for data tables, so the grid recalculates only when I press F9. I always check that the base-case cell in the grid matches the model output.",
+      "followUps": [
+        {
+          "q": "How is this different from Goal Seek?",
+          "a": "Goal Seek solves for one input to hit one target; a Data Table shows many outcomes at once."
+        },
+        {
+          "q": "Why do you watch circularity?",
+          "a": "A circular model can fail to converge inside a Data Table, so the grid shows wrong or unchanging values."
+        }
+      ],
+      "commonMistakes": [
+        "Putting the input cells on a different sheet from the Data Table",
+        "Leaving calculation on Automatic in a heavy model, which slows every edit"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-finance-functions-i05",
+      "category": "technical",
+      "question": "Goal Seek, Solver or a Data Table: when do you use each?",
+      "whatInterviewerIsTesting": "Whether you pick the right what-if tool for the question rather than using the first one you know.",
+      "modelAnswer": "Goal Seek is the quickest tool for one unknown: set one cell to a target by changing one input, for example the selling price at which NPV equals zero. Its answer is static, so I rerun it when inputs change. Solver handles several changing cells and constraints, such as maximising NPV under a capex cap. A Data Table shows outcomes across a grid of inputs and stays live. I use Goal Seek for break-even, a Data Table for sensitivity, and Solver for constrained optimisation. Scenario Manager stores named sets of inputs so I can switch between base, upside and downside cases.",
+      "followUps": [
+        {
+          "q": "Can Goal Seek change two inputs?",
+          "a": "No, it changes one input cell. Use Solver for two or more."
+        },
+        {
+          "q": "Is a Data Table static?",
+          "a": "No, it recalculates with the model, subject to the calculation mode."
+        }
+      ],
+      "commonMistakes": [
+        "Expecting a Goal Seek answer to update automatically",
+        "Using Goal Seek to find a multi-variable optimum"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

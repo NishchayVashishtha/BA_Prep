@@ -1,0 +1,256 @@
+---
+id: m1-statement-linkages
+module: m1
+title: How the Three Statements Link
+priority: P0
+estMinutes: 75
+prerequisites: ["m1-three-statements"]
+days: [2]
+jd: "Build financial and valuation models from scratch"
+summary: Learn how net income, depreciation, working capital, debt, dividends and cash flow through the three statements, so that the balance sheet always balances.
+---
+
+## TL;DR
+
+<TLDR>
+
+- The three statements are one connected system. Profit flows from the Statement of Profit and Loss into retained earnings; the Statement of Cash Flows explains the change in cash on the Balance Sheet.
+- **Cash is the plug, but it is never typed in.** Closing cash is computed from the cash flow statement, which records every non-cash change. The balance check then tests whether every other link is right.
+- Key rollforwards:
+  - Retained earnings closing = opening + PAT − dividends
+  - PP&E closing = opening + capex − depreciation
+  - Cash closing = opening + CFO + CFI + CFF
+- Non-cash expenses (depreciation, write-offs) reduce profit but are **added back** in CFO. That is why depreciation raises cash by its tax saving.
+- Check every model: total assets must equal total equity plus liabilities, in every year.
+
+</TLDR>
+
+## Learning objectives
+
+- Trace how net income moves into retained earnings and how dividends reduce it.
+- Link depreciation and capex to PP&E, and link working capital changes to operating cash flow.
+- Show how a debt raise, repayment and interest payment flow through all three statements.
+- Walk one transaction through all three statements, which is the classic interview question.
+- Explain why the balance sheet check is the most important test of a model, and how to diagnose a model that does not balance.
+- Describe the basic idea of interest circularity in a forecast model.
+
+## Why this matters at PS
+
+Business Analysts at Preferred Square support consultants on strategy, investment and portfolio work, and they build financial and valuation models from scratch. A discounted cash flow (DCF) valuation starts from a forecast of the three statements, so an error in the linkages becomes an error in the valuation. Expect questions that ask you to reason through a change rather than recite definitions. Read <L id="m1-three-statements">the three statements</L> first if the terms feel new.
+
+## L0 Intuition
+
+Think of the three statements as a plumbing system. Water (value) enters at the top, flows through pipes and tanks, and must balance at every joint. The Statement of Profit and Loss measures the flow over a year. The Balance Sheet is a photo of the tanks on one day. The Statement of Cash Flows explains how the cash tank changed between two photos.
+
+Every transaction touches at least two places. A credit sale raises revenue and receivables. A depreciation charge reduces profit and PP&E. A bank loan raises cash and debt. Because each entry has two sides, the balance sheet always balances if the model is built correctly.
+
+This is why **cash is the plug**. In a forecast, you do not invent the closing cash figure. You compute it from the cash flow statement, and the balance sheet check then tells you whether everything else was linked properly. If the check fails, cash is not the problem. Something else was missed.
+
+| Statement | Where it links | Example link |
+|---|---|---|
+| Statement of Profit and Loss | Retained earnings on the Balance Sheet | PAT adds to retained earnings |
+| Statement of Profit and Loss | Cash flow statement (starting point) | PAT is the first line of CFO |
+| Balance Sheet | Cash flow statement | Change in receivables and payables is in CFO |
+| Balance Sheet | Cash flow statement | Change in PP&E and investments is in CFI |
+| Cash flow statement | Balance Sheet cash | Closing cash on the Balance Sheet |
+| Cash flow statement | Balance Sheet debt and equity | Debt raised or repaid, dividends and buybacks are in CFF |
+
+## L1 Mechanics
+
+### Three rollforwards you must know
+
+$$RE_{close} = RE_{open} + PAT - Dividends$$
+
+$$PPE_{close} = PPE_{open} + Capex - Depreciation$$
+
+$$Cash_{close} = Cash_{open} + CFO + CFI + CFF$$
+
+A rollforward takes the opening balance, adds the flows that increase it, and subtracts the flows that decrease it. If you know any three of the four numbers in an equation, you can find the fourth. This is how analysts back out capex or dividends from published data.
+
+**Ind AS note.** In an Indian balance sheet prepared under Ind AS and Schedule III of the Companies Act, retained earnings sit inside "Other equity", and share capital is shown as "Equity share capital". Treasury shares are deducted from equity. The rollforward logic is the same whatever the label.
+
+### The effect of common transactions
+
+Use this table to work out the effect of any transaction on all three statements. Amounts are in ₹ crore, and the tax rate is 25% for illustration.
+
+| Transaction | Statement of Profit and Loss | Balance Sheet | Cash flow statement |
+|---|---|---|---|
+| Depreciation of 10 | Expense +10, PAT −7.5 | PP&E −10, retained earnings −7.5, cash +2.5 | CFO: PAT −7.5, add back +10, net +2.5 |
+| Capex of 30 paid in cash | Nothing (no expense yet) | PP&E +30, cash −30 | CFI −30 |
+| Credit sale of 10 (tax of 2.5 paid in cash) | Revenue +10, PAT +7.5 | Receivables +10, retained earnings +7.5, cash −2.5 | CFO: PAT +7.5, receivables −10, net −2.5 |
+| Inventory bought on credit of 6 | Nothing | Inventory +6, payables +6 | CFO: inventory −6, payables +6, net 0 |
+| Debt raised of 100 | Nothing | Cash +100, debt +100 | CFF +100 |
+| Dividend of 15 paid | Nothing | Cash −15, retained earnings −15 | CFF −15 |
+| Share buyback of 20 | Nothing | Cash −20, equity −20 | CFF −20 |
+| Obsolete inventory written off of 4 | Expense +4, PAT −3 | Inventory −4, retained earnings −3, cash +1 | CFO: PAT −3, add back +4, net +1 |
+
+Notice the pattern. A non-cash charge reduces PAT, but the add-back in CFO means cash moves only by the tax saving. A dividend or buyback does not touch profit at all. It reduces cash and equity directly.
+
+### Working capital and CFO
+
+Operating cash flow starts from PAT, adds back non-cash charges, and then adjusts for changes in working capital:
+
+$$CFO = PAT + D\&A - \Delta Receivables - \Delta Inventory + \Delta Payables$$
+
+An increase in receivables or inventory uses cash. An increase in payables saves cash, because the company has not yet paid its suppliers.
+
+### Interest and circularity
+
+Interest depends on the debt balance. If the model charges interest on average debt, the closing debt depends on repayments, which depend on cash, which depends on interest. That loop is called **circularity**. Many models break it by charging interest on the opening balance, or by using an iterative calculation with a circuit-breaker switch. For an interview, you only need to say that circularity exists, why it exists, and how you would handle it.
+
+## L2 Worked examples
+
+<WorkedExample title="Depreciation up by 10 crore" time="4 min" difficulty="medium">
+
+**Problem.** Kaveri Textiles Ltd raises its annual depreciation by ₹10 crore. The tax rate is 25%, and nothing else changes. What happens to PAT, CFO, PP&E, retained earnings and cash?
+
+**Step 1: Profit.** Profit before tax (PBT) falls by ₹10 crore. Tax falls by ₹2.5 crore, which is the tax shield. So PAT falls by ₹7.5 crore.
+
+**Step 2: Cash flow.** CFO starts with PAT, which is down ₹7.5 crore. Depreciation is non-cash, so we add back the full ₹10 crore. Net CFO rises by ₹2.5 crore, which equals the tax saved.
+
+**Step 3: Balance sheet.** PP&E falls by ₹10 crore. Retained earnings fall by ₹7.5 crore. Cash rises by ₹2.5 crore. Total assets change by −10 + 2.5 = −7.5. Equity changes by −7.5. The balance sheet still balances.
+
+<Result expr="10*0.25" value={2.5} unit="₹ crore" />
+<Result expr="10 - 10*(1-0.25)" value={2.5} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="One-year mini-model for Kaveri Textiles" time="10 min" difficulty="medium">
+
+**Problem.** The opening balance sheet (₹ crore) is:
+
+| Assets | Opening | Equity and liabilities | Opening |
+|---|---|---|---|
+| PP&E (net) | 200 | Trade payables | 50 |
+| Inventory | 60 | Term loan | 120 |
+| Trade receivables | 80 | Share capital | 100 |
+| Cash | 40 | Retained earnings | 110 |
+| Total | 380 | Total | 380 |
+
+For year 1: revenue ₹500 crore, EBITDA margin 20%, depreciation ₹20 crore, interest ₹12 crore, tax 25%, capex ₹30 crore, dividend ₹15 crore, term loan repayment ₹10 crore. Closing inventory is ₹66 crore, closing receivables ₹90 crore, and closing payables ₹55 crore. Find PAT, CFO, closing cash, closing balance sheet and the balance check.
+
+**Step 1: Profit.** EBITDA is 20% of 500, which is ₹100 crore. EBIT is 100 − 20 = ₹80 crore. PBT is 80 − 12 = ₹68 crore. Tax is 25% of 68 = ₹17 crore. PAT is ₹51 crore.
+
+**Step 2: Working capital.** Inventory rises by 6 (use of cash), receivables rise by 10 (use of cash), and payables rise by 5 (source of cash). Net working capital uses 6 + 10 − 5 = ₹11 crore.
+
+**Step 3: Cash flow.** CFO = 51 + 20 − 11 = ₹60 crore. CFI = −30 for capex. CFF = −10 for repayment and −15 for dividend, a total of −25. Closing cash = 40 + 60 − 30 − 25 = ₹45 crore.
+
+**Step 4: Closing balance sheet.** PP&E = 200 + 30 − 20 = 210. Term loan = 120 − 10 = 110. Retained earnings = 110 + 51 − 15 = 146. Total assets = 210 + 66 + 90 + 45 = 411. Total equity and liabilities = 55 + 110 + 100 + 146 = 411. The check is zero.
+
+**Step 5: Ratios.** Receivable days (DSO) = 90 ÷ 500 × 365 = 65.7 days. Interest cover = EBIT ÷ interest = 80 ÷ 12 = 6.7 times.
+
+<Result expr="40 + (51 + 20 - (6 + 10 - 5)) - 30 - (10 + 15)" value={45} unit="₹ crore" />
+<Result expr="(200 + 30 - 20) + 66 + 90 + 45 - (55 + 110 + 100 + (110 + 51 - 15))" value={0} unit="₹ crore" />
+<Result expr="dso(90, 500)" value={65.7} unit="days" />
+
+</WorkedExample>
+
+<WorkedExample title="Rolling forward PP&E and retained earnings" time="4 min" difficulty="easy">
+
+**Problem.** A company reports opening PP&E of ₹300 crore, depreciation of ₹45 crore and closing PP&E of ₹340 crore. Its opening retained earnings are ₹500 crore, PAT is ₹120 crore and closing retained earnings are ₹580 crore. Find capex, dividends paid and the payout ratio.
+
+**Step 1: Capex.** Closing = opening + capex − depreciation, so capex = closing − opening + depreciation = 340 − 300 + 45 = ₹85 crore.
+
+**Step 2: Dividends.** Closing = opening + PAT − dividends, so dividends = opening + PAT − closing = 500 + 120 − 580 = ₹40 crore.
+
+**Step 3: Payout ratio.** Payout = dividends ÷ PAT = 40 ÷ 120 = 33.3%.
+
+<Result expr="340 - 300 + 45" value={85} unit="₹ crore" />
+<Result expr="500 + 120 - 580" value={40} unit="₹ crore" />
+<Result expr="pct(40, 120)" value={33.3} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Raising 100 crore of debt at 9%" time="5 min" difficulty="medium">
+
+**Problem.** Kaveri Textiles raises ₹100 crore of new debt at 9% interest on the first day of the year. Tax is 25%. EBIT stays at ₹80 crore, and existing interest is ₹12 crore. Find the change in cash in year 1, the change in net debt, and the new interest cover.
+
+**Step 1: Interest.** Full-year interest on the new debt is 9% × 100 = ₹9 crore. After tax, it reduces PAT by 9 × 0.75 = ₹6.75 crore.
+
+**Step 2: Cash.** The debt raise adds ₹100 crore in CFF. Interest of ₹9 crore is paid in cash, but tax falls by ₹2.25 crore, so the net cash cost is only the after-tax ₹6.75 crore. We keep interest paid in CFO here. Ind AS 7 allows interest paid to be shown in operating or financing activities, but the policy must be applied consistently. Net cash change = 100 − 6.75 = ₹93.25 crore.
+
+**Step 3: Net debt.** Gross debt rises by ₹100 crore. Cash rises by ₹93.25 crore. Net debt = debt − cash, so net debt rises by ₹6.75 crore. This is the after-tax cost of the new interest.
+
+**Step 4: Interest cover.** Total interest becomes 12 + 9 = ₹21 crore. Interest cover = 80 ÷ 21 = 3.8 times, down from 6.7 times.
+
+<Result expr="100 - 9*(1-0.25)" value={93.25} unit="₹ crore" />
+<Result expr="100 - (100 - 9*(1-0.25))" value={6.75} unit="₹ crore" />
+<Result expr="interest_cover(80, 21)" value={3.81} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="The balance sheet does not balance" time="6 min" difficulty="hard">
+
+**Problem.** A junior analyst's model shows total assets of ₹423 crore against total equity and liabilities of ₹411 crore. Inventory rose from ₹60 crore to ₹66 crore. Using the Kaveri numbers from the mini-model, find the size of the error and the most likely cause.
+
+**Step 1: Size the gap.** Assets exceed the other side by 423 − 411 = ₹12 crore.
+
+**Step 2: Test the likely cause.** An increase in inventory should reduce CFO. If the analyst entered it with the wrong sign and treated it as a cash inflow, CFO would be overstated by 2 × 6 = ₹12 crore. Cash would be overstated by the same amount, and assets would be too high by ₹12 crore. This matches the gap exactly.
+
+**Step 3: Check other causes.** Forgetting the depreciation add-back would understate cash by ₹20 crore, which does not match. Forgetting the ₹15 crore dividend cash outflow would overstate cash by 15, which also does not match the 12 gap. So the sign error on inventory is the most likely cause.
+
+**Step 4: Fix.** Correct the sign of the inventory change in CFO, recompute closing cash, and rerun the check. Closing cash falls from 57 (the correct 45 plus the 12 error) to 45, and the balance sheet balances.
+
+<Result expr="2*(66 - 60)" value={12} unit="₹ crore" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Forgetting the non-cash add-back">
+
+Students often reduce cash by depreciation. Depreciation is not a cash payment. It reduces PAT, and then it is added back in CFO. Only the tax saving changes cash.
+
+</Callout>
+
+- **Getting the sign wrong.** A rise in receivables or inventory uses cash, so it reduces CFO. A rise in payables increases CFO. Mixing these up is the most common reason a model fails to balance.
+- **Forgetting the tax shield.** When you increase an expense, PAT falls by less than the expense because tax falls too. Always apply the tax rate to the change.
+- **Putting dividends through the profit statement.** Dividends are paid from profit but are not an expense. They reduce retained earnings and cash directly, and they belong in CFF.
+- **Hardcoding closing cash.** Cash should always come from the cash flow statement. If you type a number into the balance sheet cash line, the check becomes meaningless.
+
+<Callout type="alert" title="Interview alert: the depreciation walk">
+
+This is the classic question: "If depreciation goes up by 10, what happens to all three statements?" Answer in this order: profit falls by 7.5 after tax, CFO goes up by 2.5 because of the add-back, PP&E falls by 10, retained earnings fall by 7.5, and cash rises by 2.5. Then say that the balance sheet still balances. Interviewers listen for the tax shield and the add-back.
+
+</Callout>
+
+<Callout type="hinglish" title="Ek line mein">
+
+Cash ko "plug" isliye kehte hain kyunki balance sheet ka cash line hamesha cash flow statement se aata hai, hardcode nahi hota. Agar balance sheet nahi milta, toh cash mein galti nahi, koi aur link missing hai. Sabse pehle sign check karo.
+
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+
+The 25% tax rate in these examples is an illustration. Check the current corporate tax rate for the company's tax regime on the Income Tax Department website before using any rate in a real model.
+
+</Callout>
+
+## Practice questions
+
+Work through these before the mini quiz. Show the three statements, not just one.
+
+<PracticeSet lesson="m1-statement-linkages" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m1-statement-linkages" />
+
+## L3 Interview angle
+
+Interviewers do not expect a perfect model in your head. They expect a clear, ordered explanation. When they push, they usually change one input and ask what moves. They will also ask how you know the model is correct.
+
+- Start with the cause (depreciation, debt, sale), then follow it through PAT, CFO, the balance sheet and cash.
+- If asked "why is cash the plug", explain that cash is computed from the cash flow statement, so the balance check becomes a real test.
+- Always end with the check: total assets equal total equity and liabilities.
+
+<InterviewAngle lesson="m1-statement-linkages" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "wall-street-prep", note: "Three-statement modelling tutorials: how the statements link and how the balance check works" },
+  { link: "cfi-resources", note: "Financial modelling guides: forecasting the income statement, balance sheet and cash flow statement" },
+  { link: "zerodha-varsity", note: "Fundamental analysis section: reading the statements together rather than one at a time" },
+  { link: "icai-home", note: "Ind AS and Companies Act references for the Statement of Profit and Loss, Balance Sheet and Statement of Cash Flows" }
+]} />

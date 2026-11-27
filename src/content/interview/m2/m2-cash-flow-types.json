@@ -1,0 +1,121 @@
+{
+  "lesson": "m2-cash-flow-types",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-cash-flow-types-i01",
+      "category": "technical",
+      "question": "Explain FCFF versus FCFE. When would you use each?",
+      "whatInterviewerIsTesting": "Clear definitions of who owns each cash flow, matching each with the right discount rate, and judgement about leverage.",
+      "modelAnswer": "FCFF is the cash the business generates for all capital providers, lenders and shareholders together, before any payments to lenders. I discount it at WACC to get enterprise value, then subtract net debt to reach equity value. FCFE is what is left for shareholders after interest, after tax, and after adding any new borrowing. I discount it at the cost of equity to get equity value directly. I prefer FCFF when leverage is high or changing, because the debt schedule makes FCFE hard to forecast. I use FCFE when leverage is stable and predictable, so the net borrowing path is easy to forecast. For banks I use FCFE or a dividend model, because deposits are their raw material. I never discount FCFF at the cost of equity, because that mixes the cash flow of all capital providers with the rate for only one of them.",
+      "followUps": [
+        {
+          "q": "Can you discount FCFF at the cost of equity?",
+          "a": "No. FCFF is shared by lenders and shareholders, so it must be discounted at WACC, the blended cost of all capital. Using the cost of equity would mismatch the cash flow and the rate, and usually undervalues the firm."
+        },
+        {
+          "q": "Why is FCFE more sensitive to changes in debt than FCFF?",
+          "a": "FCFE adds net borrowing and subtracts after-tax interest, so every change in debt moves it directly. FCFF ignores financing flows, so it does not change when the debt changes."
+        }
+      ],
+      "commonMistakes": [
+        "Discounting FCFF at the cost of equity",
+        "Using FCFE for a firm whose debt changes sharply",
+        "Forgetting to subtract net debt when moving from enterprise value to equity value"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-cash-flow-types-i02",
+      "category": "technical",
+      "question": "Walk me from net income to free cash flow to the firm.",
+      "whatInterviewerIsTesting": "Whether you can build the cash flow bridge step by step, and know which items to add back, which to subtract, and why.",
+      "modelAnswer": "I start with net income, which already has interest deducted and tax charged. I add back depreciation because it is a non-cash charge. I subtract the increase in net working capital, because growing receivables or inventory tie up cash. That gives cash flow from operations, because net income is already after interest. To get FCFF, which is before lender payments, I add back interest after tax, because net income was reduced by that amount. Finally I subtract capex, the cash spent on fixed assets. For example, EBIT of 200, interest of 30 and tax of 25 percent give net income of 127.5. Add depreciation of 40, subtract a working capital increase of 15, and CFO is 152.5. Add back after-tax interest of 22.5, subtract capex of 70, and FCFF is 105 crore.",
+      "followUps": [
+        {
+          "q": "Why add back interest after tax and not the full interest?",
+          "a": "Net income already reflects the tax saving on interest. The tax shield is captured in WACC, so FCFF should exclude it. Adding back only the after-tax interest reverses exactly what reduced net income."
+        },
+        {
+          "q": "What changes if the company shows interest paid under financing cash flows?",
+          "a": "If interest paid sits in CFF, the reported CFO has no interest deducted, so it is higher by the gross interest. I first deduct the gross interest, then add back the after-tax interest, so the net adjustment is minus the tax shield. Under Ind AS, interest paid can be in CFO or CFF, so I check the notes and rebuild from net income rather than trusting the label."
+        }
+      ],
+      "commonMistakes": [
+        "Adding back full interest instead of after-tax interest",
+        "Subtracting the working capital change with the wrong sign",
+        "Forgetting capex because it does not appear on the income statement"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-cash-flow-types-i03",
+      "category": "technical",
+      "question": "Why do we add back depreciation but subtract capex?",
+      "whatInterviewerIsTesting": "Understanding that depreciation is a non-cash allocation of past spending, while capex is the actual cash spent now.",
+      "modelAnswer": "Depreciation reduces net income, but no cash leaves the company when it is charged. The cash was spent earlier, when the asset was bought. So I add it back to get to cash. Capex is the cash actually spent on new fixed assets in the year, and it never hits the income statement, only the balance sheet. So I subtract it. If capex roughly equals depreciation, the business is maintaining its asset base and the two largely cancel. If capex is far above depreciation, the firm is growing and consuming cash. If capex is far below depreciation, the firm is running down its assets, which flatters free cash flow in the short run. Together, the add-back and the subtraction show the real cash picture of the business.",
+      "followUps": [
+        {
+          "q": "Can depreciation be higher than capex?",
+          "a": "Yes, in an ageing or shrinking business that is not replacing its assets. Free cash flow then looks strong in the short run, but the business is quietly running down its asset base."
+        },
+        {
+          "q": "How does capex link to the balance sheet?",
+          "a": "Closing net PP&E equals opening net PP&E plus capex minus depreciation. So capex equals closing minus opening plus depreciation."
+        }
+      ],
+      "commonMistakes": [
+        "Saying depreciation is a cash outflow",
+        "Thinking capex is an expense on the income statement",
+        "Treating depreciation as if it had no link to past capex"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-cash-flow-types-i04",
+      "category": "case",
+      "question": "A company is profitable, but its cash balance keeps falling. What could explain this?",
+      "whatInterviewerIsTesting": "Structured thinking: profit is accrual-based, while cash depends on working capital, capex, debt repayments and payouts.",
+      "modelAnswer": "Profit is an accounting number, while cash is what is actually in the bank. Several things can make a profitable company short of cash. First, working capital: if receivables or inventory grow faster than payables, cash gets stuck in unpaid bills and unsold stock. Second, heavy capex: a growing firm may spend more on factories than its depreciation and profit combined. Third, debt repayments: principal payments are financing outflows that never touch profit. Fourth, dividends or buybacks paid out of cash. I would check operating cash flow against net income, the capex line, and working capital days to find the driver. A profitable company with negative FCF is not automatically unhealthy, if the new capex is earning returns above its cost of capital.",
+      "followUps": [
+        {
+          "q": "How would you check whether receivables are the problem?",
+          "a": "I would compute debtor days: receivables divided by revenue, times 365. If that number rises year on year, customers are paying more slowly, and cash is being tied up."
+        },
+        {
+          "q": "Is negative free cash flow always a bad sign?",
+          "a": "No. A fast-growing firm can have negative FCF while creating value, if its new investments earn more than the cost of capital. The question is the return on that capex."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming profit equals cash",
+        "Ignoring working capital and capex",
+        "Calling negative FCF unhealthy without checking the reason"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-cash-flow-types-i05",
+      "category": "technical",
+      "question": "A company borrows ₹200 crore and uses it for a share buyback. How does this change FCFF and FCFE?",
+      "whatInterviewerIsTesting": "Separating operating cash flows from financing decisions, and knowing that FCFE is cash available to shareholders before distributions.",
+      "modelAnswer": "FCFF does not change. A buyback is a financing decision. It does not change operating profit, tax on EBIT, working capital or capex. FCFE changes in two ways. In the year of borrowing, net borrowing adds ₹200 crore, so FCFE rises. The buyback payment is a use of FCFE, not a deduction from it, because FCFE is the cash available to shareholders before they are paid out. In later years, interest on the ₹200 crore reduces FCFE by its after-tax amount. Enterprise value stays broadly the same, but net debt rises by ₹200 crore, so equity value falls. The number of shares also falls. Whether the value per share rises or falls depends on whether the buyback price was below intrinsic value.",
+      "followUps": [
+        {
+          "q": "Does the buyback change WACC?",
+          "a": "Adding debt at a lower after-tax cost can lower WACC, but higher leverage also raises the cost of equity and the risk of distress. So the net effect is uncertain, and it is a judgement call rather than a fixed result."
+        },
+        {
+          "q": "Why is the buyback not deducted when computing FCFE?",
+          "a": "FCFE measures cash available to shareholders. The buyback is how that cash is paid out, so it is a use of FCFE, not a cost that reduces it."
+        }
+      ],
+      "commonMistakes": [
+        "Saying FCFF rises because of the buyback",
+        "Forgetting that after-tax interest reduces FCFE in future years",
+        "Treating the buyback outflow as an operating cost"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

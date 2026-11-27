@@ -1,0 +1,568 @@
+{
+  "lesson": "m2-cash-flow-types",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-cash-flow-types-p01",
+      "module": "m2",
+      "topic": "cash-flow-classification",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A company pays ₹40 lakh in cash to buy a new delivery truck. In which section of the cash flow statement does this payment appear?",
+      "options": ["CFO (operating)", "CFI (investing)", "CFF (financing)", "It does not appear in the cash flow statement"],
+      "correctIndex": 1,
+      "hint": "Buying a long-term asset is an investment in the business.",
+      "solutionSteps": [
+        "A delivery truck is a long-term fixed asset, so buying it is an investing activity.",
+        "Cash spent on fixed assets is shown in CFI as a negative number."
+      ],
+      "commonMistake": "Putting capex in CFO because the truck is used to run the business day to day.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["cfo-cfi-cff", "capex"]
+    },
+    {
+      "id": "m2-cash-flow-types-p02",
+      "module": "m2",
+      "topic": "cash-flow-classification",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A company repays ₹5 crore of principal on its bank loan. Which section of the cash flow statement shows this repayment?",
+      "options": ["CFO (operating)", "CFI (investing)", "CFF (financing)", "It does not appear in the cash flow statement"],
+      "correctIndex": 2,
+      "hint": "Loans are a way of financing the business. Repaying a loan is a financing flow.",
+      "solutionSteps": [
+        "Borrowing and repaying debt principal change the company's financing structure.",
+        "Such flows are reported in CFF (financing)."
+      ],
+      "commonMistake": "Putting loan repayments in CFO because the loan was taken for working capital.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["cfo-cfi-cff", "debt"]
+    },
+    {
+      "id": "m2-cash-flow-types-p03",
+      "module": "m2",
+      "topic": "cfo-indirect-method",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Net income is ₹120 crore, depreciation is ₹40 crore, and trade receivables rose by ₹25 crore during the year. Ignoring all other items, what is cash flow from operations (CFO) in ₹ crore?",
+      "answer": 135,
+      "check": "120+40-25",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Start from net income, add back non-cash depreciation, then take out cash that is tied up in unpaid customer bills.",
+      "solutionSteps": [
+        "Start with net income: 120.",
+        "Add back depreciation because it is a non-cash expense: 120 + 40 = 160.",
+        "Receivables rose, so cash is stuck with customers: 160 - 25 = 135."
+      ],
+      "commonMistake": "Adding the rise in receivables instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["cfo-indirect-method", "working-capital"]
+    },
+    {
+      "id": "m2-cash-flow-types-p04",
+      "module": "m2",
+      "topic": "cfo-indirect-method",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under the indirect method, which item is added back to net income to arrive at CFO?",
+      "options": ["Depreciation and amortisation", "Purchase of machinery", "Repayment of a bank loan", "Dividend paid to shareholders"],
+      "correctIndex": 0,
+      "hint": "Which expense is charged in the profit and loss account but does not use any cash in the year?",
+      "solutionSteps": [
+        "Depreciation reduces net income but no cash leaves the company when it is charged.",
+        "So it is added back to net income to get the cash figure."
+      ],
+      "commonMistake": "Thinking every expense is added back, including cash expenses like salaries.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["cfo-indirect-method"]
+    },
+    {
+      "id": "m2-cash-flow-types-p05",
+      "module": "m2",
+      "topic": "fcff",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "EBIT is ₹200 crore and the tax rate is 25%. What is NOPAT (EBIT after tax) in ₹ crore?",
+      "answer": 150,
+      "check": "200*(1-0.25)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Tax is charged on operating profit (EBIT), so take 25% off EBIT.",
+      "solutionSteps": [
+        "Tax on EBIT = 25% of 200 = 50.",
+        "NOPAT = 200 - 50 = 150."
+      ],
+      "commonMistake": "Taking tax off net income or using 25 as the answer instead of 25% of EBIT.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["fcff", "nopat"]
+    },
+    {
+      "id": "m2-cash-flow-types-p06",
+      "module": "m2",
+      "topic": "fcff",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "EBIT is ₹300 crore, the tax rate is 30%, depreciation is ₹50 crore, capex is ₹120 crore, and net working capital decreased by ₹10 crore during the year. What is FCFF in ₹ crore?",
+      "answer": 150,
+      "check": "fcff(300, 0.30, 50, 120, -10)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Use FCFF = EBIT(1 - t) + D&A - capex - change in NWC. A fall in NWC is a cash inflow.",
+      "solutionSteps": [
+        "NOPAT = 300 x 0.70 = 210.",
+        "Add D&A and subtract capex: 210 + 50 - 120 = 140.",
+        "Change in NWC is -10 (a decrease), so subtracting it adds 10: 140 + 10 = 150."
+      ],
+      "commonMistake": "Subtracting the decrease in NWC, which turns an inflow into an outflow.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["fcff", "working-capital"]
+    },
+    {
+      "id": "m2-cash-flow-types-p07",
+      "module": "m2",
+      "topic": "fcfe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "FCFF is ₹150 crore. The company pays ₹40 crore of interest, the tax rate is 25%, and net borrowing during the year is ₹10 crore. What is FCFE in ₹ crore?",
+      "answer": 130,
+      "check": "fcfe(150, 40, 0.25, 10)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "FCFE = FCFF - interest x (1 - t) + net borrowing.",
+      "solutionSteps": [
+        "After-tax interest = 40 x 0.75 = 30.",
+        "FCFE = 150 - 30 + 10 = 130."
+      ],
+      "commonMistake": "Subtracting full interest of 40 instead of after-tax interest, which gives 120.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["fcfe", "interest-tax-shield"]
+    },
+    {
+      "id": "m2-cash-flow-types-p08",
+      "module": "m2",
+      "topic": "capex-from-ppe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Net PP&E (property, plant and equipment) was ₹500 crore at the start of the year and ₹560 crore at the end. Depreciation for the year was ₹40 crore, and there were no asset sales. What was capex in ₹ crore?",
+      "answer": 100,
+      "check": "560-500+40",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Closing PP&E = Opening PP&E + Capex - Depreciation. Rearrange it.",
+      "solutionSteps": [
+        "Capex = Closing PP&E - Opening PP&E + Depreciation.",
+        "Capex = 560 - 500 + 40 = 100."
+      ],
+      "commonMistake": "Subtracting depreciation from the closing balance instead of adding it back.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["capex", "ppe-rollforward"]
+    },
+    {
+      "id": "m2-cash-flow-types-p09",
+      "module": "m2",
+      "topic": "net-borrowing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Total debt was ₹350 crore at the start of the year and ₹410 crore at the end. Assume the change came only from loans taken and loans repaid. What is net borrowing in ₹ crore?",
+      "answer": 60,
+      "check": "410-350",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Net borrowing = new debt raised minus debt repaid, which equals the change in debt balance.",
+      "solutionSteps": [
+        "Net borrowing = closing debt - opening debt.",
+        "410 - 350 = 60, so the company raised ₹60 crore more than it repaid."
+      ],
+      "commonMistake": "Using the opening balance minus the closing balance, which flips the sign.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["net-borrowing", "fcfe"]
+    },
+    {
+      "id": "m2-cash-flow-types-p10",
+      "module": "m2",
+      "topic": "working-capital-sign",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Inventory rises by ₹30 crore during the year, with no other changes in working capital. What is the effect on CFO?",
+      "options": ["CFO rises by ₹30 crore", "CFO falls by ₹30 crore", "CFO is unchanged", "CFO rises by ₹60 crore"],
+      "correctIndex": 1,
+      "check": "30",
+      "hint": "Cash spent on stock that is still on the shelf has not come back yet.",
+      "solutionSteps": [
+        "Inventory is a current asset, so an increase in inventory uses cash.",
+        "Cash is tied up in stock, so CFO falls by ₹30 crore."
+      ],
+      "commonMistake": "Thinking that a rise in inventory is a sale, so it adds cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["working-capital-sign", "cfo-indirect-method"]
+    },
+    {
+      "id": "m2-cash-flow-types-p11",
+      "module": "m2",
+      "topic": "interest-tax-shield",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company pays ₹80 crore of interest in a year, and its tax rate is 30%. What is the after-tax cost of this interest in ₹ crore?",
+      "answer": 56,
+      "check": "80*(1-0.30)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Interest is tax deductible, so the tax saving reduces its real cost.",
+      "solutionSteps": [
+        "Tax saved on interest = 30% of 80 = 24.",
+        "After-tax cost = 80 - 24 = 56."
+      ],
+      "commonMistake": "Calculating the tax saving (24) and reporting it as the after-tax cost.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["interest-tax-shield"]
+    },
+    {
+      "id": "m2-cash-flow-types-p12",
+      "module": "m2",
+      "topic": "which-cash-flow",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A highly levered company keeps changing its debt every year. Which approach is the most sensible for valuing it?",
+      "options": [
+        "FCFE discounted at the risk-free rate",
+        "FCFF discounted at WACC, then subtract net debt to get equity value",
+        "Net income discounted at the cost of equity",
+        "FCFE discounted at WACC"
+      ],
+      "correctIndex": 1,
+      "hint": "When debt changes every year, forecasting FCFE is hard. Think about which cash flow ignores financing.",
+      "solutionSteps": [
+        "FCFE depends on the year-by-year debt schedule, which is hard to forecast when leverage keeps changing.",
+        "FCFF ignores financing flows, so it is discounted at WACC to get enterprise value, then net debt is subtracted to reach equity value."
+      ],
+      "commonMistake": "Discounting FCFE at WACC, which mixes the cash flow owned by equity with the rate for all capital.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["which-cash-flow", "discount-rate"]
+    },
+    {
+      "id": "m2-cash-flow-types-p13",
+      "module": "m2",
+      "topic": "fcfe-from-ni",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "EBIT is ₹260 crore, interest is ₹40 crore, and the tax rate is 25%. Depreciation is ₹60 crore, capex is ₹130 crore, net working capital increased by ₹25 crore, and net borrowing is ₹15 crore. Starting from net income, what is FCFE in ₹ crore?",
+      "answer": 85,
+      "check": "fcfe_from_ni((260-40)*(1-0.25), 60, 130, 25, 15)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "First find net income = (EBIT - interest) x (1 - t). Then FCFE = NI + D&A - capex - change in NWC + net borrowing.",
+      "solutionSteps": [
+        "Net income = (260 - 40) x 0.75 = 165.",
+        "FCFE = 165 + 60 - 130 - 25 + 15 = 85."
+      ],
+      "commonMistake": "Forgetting to tax-effect the profit before interest, or forgetting that the NWC increase is a cash outflow.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["fcfe", "net-income"]
+    },
+    {
+      "id": "m2-cash-flow-types-p14",
+      "module": "m2",
+      "topic": "enterprise-to-equity",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "The latest FCFF of a fictional firm, Sahyadri Foods Ltd, is ₹120 crore and is expected to grow at 5% a year forever. Its WACC is 10%, debt is ₹900 crore, and cash is ₹200 crore. What is the equity value in ₹ crore? Use the Gordon growth formula for the enterprise value.",
+      "answer": 1820,
+      "check": "equity_from_ev(tv_gordon(120, 0.10, 0.05), 900, 200)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "EV = FCFF x (1 + g) / (WACC - g). Equity = EV - debt + cash.",
+      "solutionSteps": [
+        "EV = 120 x 1.05 / (0.10 - 0.05) = 126 / 0.05 = 2520.",
+        "Equity = 2520 - 900 + 200 = 1820."
+      ],
+      "commonMistake": "Subtracting debt but forgetting to add back cash, or using the growth rate instead of WACC in the denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["dcf", "enterprise-to-equity"]
+    },
+    {
+      "id": "m2-cash-flow-types-p15",
+      "module": "m2",
+      "topic": "ebitda-to-fcf",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "EBITDA is ₹500 crore, depreciation is ₹150 crore, the tax rate is 25%, capex is ₹200 crore, and net working capital increased by ₹40 crore. What percentage of EBITDA converts into FCFF?",
+      "answer": 34.5,
+      "check": "fcff(500-150, 0.25, 150, 200, 40)/500*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Compute EBIT first (EBITDA minus D&A), then FCFF, then divide by EBITDA.",
+      "solutionSteps": [
+        "EBIT = 500 - 150 = 350, so NOPAT = 350 x 0.75 = 262.5.",
+        "FCFF = 262.5 + 150 - 200 - 40 = 172.5.",
+        "Conversion = 172.5 / 500 = 34.5%."
+      ],
+      "commonMistake": "Treating EBITDA as if it were cash flow, when tax, capex and working capital still have to be paid.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": ["ebitda-to-fcf", "fcff"]
+    },
+    {
+      "id": "m2-cash-flow-types-p16",
+      "module": "m2",
+      "topic": "banks",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "text",
+      "question": "Why is FCFF usually the wrong tool for valuing a bank, and what do analysts use instead?",
+      "answer": "For a bank, debt (deposits and borrowings) is its raw material, not just a financing choice. Interest is part of its operating income, and capex and working capital are not meaningful separations of operating cash. So FCFF and WACC do not fit well. Analysts usually value banks using FCFE or dividends discounted at the cost of equity, and check the result against regulatory capital needs and book value.",
+      "hint": "Think about what debt means for a bank, and which discount rate would be used.",
+      "solutionSteps": [
+        "Deposits are the raw material of a bank, so debt cannot be cleanly separated from operations.",
+        "Use FCFE or a dividend discount model at the cost of equity, and cross-check with capital adequacy and book value."
+      ],
+      "commonMistake": "Applying a standard FCFF and WACC DCF to a bank and treating deposits as a normal source of finance.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": ["banks", "fcfe"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-cash-flow-types-q01",
+      "module": "m2",
+      "topic": "cash-flow-classification",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A company issues new equity shares for ₹100 crore in cash. Where does this appear in the cash flow statement?",
+      "options": ["CFO (operating)", "CFI (investing)", "CFF (financing)", "It does not appear in the cash flow statement"],
+      "correctIndex": 2,
+      "hint": "Raising money from owners is a financing activity.",
+      "solutionSteps": [
+        "Issuing shares is a way of raising capital from owners.",
+        "This is reported in CFF (financing)."
+      ],
+      "commonMistake": "Putting share issues in CFI because the cash is invested later.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["cfo-cfi-cff"]
+    },
+    {
+      "id": "m2-cash-flow-types-q02",
+      "module": "m2",
+      "topic": "working-capital-sign",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the indirect method, which change makes CFO higher than net income?",
+      "options": ["Increase in trade receivables", "Increase in inventory", "Decrease in trade receivables", "Purchase of land"],
+      "correctIndex": 2,
+      "hint": "A cash inflow means that more cash came in than the profit shows.",
+      "solutionSteps": [
+        "A decrease in receivables means customers paid old bills, which brings cash in.",
+        "That cash is added to net income, so CFO is higher."
+      ],
+      "commonMistake": "Thinking any decrease in a balance sheet item reduces cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["working-capital-sign", "cfo-indirect-method"]
+    },
+    {
+      "id": "m2-cash-flow-types-q03",
+      "module": "m2",
+      "topic": "fcfe-from-ni",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Net income is ₹90 crore, depreciation is ₹30 crore, capex is ₹80 crore, net working capital increased by ₹10 crore, and net borrowing is ₹25 crore. What is FCFE in ₹ crore?",
+      "answer": 55,
+      "check": "fcfe_from_ni(90, 30, 80, 10, 25)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "FCFE = NI + D&A - capex - change in NWC + net borrowing.",
+      "solutionSteps": [
+        "Start with 90 + 30 = 120.",
+        "Subtract capex and the NWC increase: 120 - 80 - 10 = 30.",
+        "Add net borrowing: 30 + 25 = 55."
+      ],
+      "commonMistake": "Adding the NWC increase instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": ["fcfe", "net-income"]
+    },
+    {
+      "id": "m2-cash-flow-types-q04",
+      "module": "m2",
+      "topic": "fcff",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "EBIT is ₹180 crore, the tax rate is 20%, depreciation is ₹36 crore, capex is ₹60 crore, and net working capital increased by ₹12 crore. What is FCFF in ₹ crore?",
+      "answer": 108,
+      "check": "fcff(180, 0.20, 36, 60, 12)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Start with EBIT after tax, then add back D&A and subtract capex and the NWC increase.",
+      "solutionSteps": [
+        "NOPAT = 180 x 0.80 = 144.",
+        "FCFF = 144 + 36 - 60 - 12 = 108."
+      ],
+      "commonMistake": "Using pre-tax EBIT instead of NOPAT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": ["fcff"]
+    },
+    {
+      "id": "m2-cash-flow-types-q05",
+      "module": "m2",
+      "topic": "fcfe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "FCFF is ₹108 crore. Interest is ₹25 crore, the tax rate is 20%, and net borrowing is ₹5 crore. What is FCFE?",
+      "options": ["88 (₹ crore)", "93 (₹ crore)", "103 (₹ crore)", "113 (₹ crore)"],
+      "correctIndex": 1,
+      "check": "fcfe(108, 25, 0.2, 5)",
+      "hint": "After-tax interest is 25 x 0.80 = 20. Then add net borrowing.",
+      "solutionSteps": [
+        "After-tax interest = 25 x 0.80 = 20.",
+        "FCFE = 108 - 20 + 5 = 93."
+      ],
+      "commonMistake": "Adding interest instead of subtracting it, which gives 113.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 70,
+      "tags": ["fcfe", "interest-tax-shield"]
+    },
+    {
+      "id": "m2-cash-flow-types-q06",
+      "module": "m2",
+      "topic": "capex-from-ppe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Net PP&E was ₹800 crore at the start of the year and ₹860 crore at the end. Depreciation for the year was ₹90 crore, and there were no disposals. What was capex in ₹ crore?",
+      "answer": 150,
+      "check": "860-800+90",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Closing = Opening + Capex - Depreciation.",
+      "solutionSteps": [
+        "Capex = Closing - Opening + Depreciation.",
+        "Capex = 860 - 800 + 90 = 150."
+      ],
+      "commonMistake": "Using closing minus opening only and forgetting depreciation, which gives 60.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["capex", "ppe-rollforward"]
+    },
+    {
+      "id": "m2-cash-flow-types-q07",
+      "module": "m2",
+      "topic": "cash-flow-diagnosis",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A profitable company shows negative FCFF in a year. What is the most likely reason?",
+      "options": ["Heavy capex and a build-up of working capital", "Depreciation being too high", "A very low tax rate", "Issuing new shares to investors"],
+      "correctIndex": 0,
+      "hint": "FCFF takes out capex and working capital changes, not profit.",
+      "solutionSteps": [
+        "FCFF subtracts capex and increases in working capital, which can be bigger than profit in a growth year.",
+        "So a profitable firm can still have negative FCFF."
+      ],
+      "commonMistake": "Thinking that high depreciation reduces FCFF, when depreciation is added back.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["cash-flow-diagnosis"]
+    },
+    {
+      "id": "m2-cash-flow-types-q08",
+      "module": "m2",
+      "topic": "interest-tax-shield",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company pays ₹60 crore of interest in a year, and its tax rate is 35%. How much tax does the interest save, in ₹ crore?",
+      "answer": 21,
+      "check": "60*0.35",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "The tax shield is interest times the tax rate.",
+      "solutionSteps": [
+        "Tax shield = interest x tax rate = 60 x 0.35.",
+        "Tax shield = 21."
+      ],
+      "commonMistake": "Reporting the after-tax interest of 39 as the tax saving.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["interest-tax-shield"]
+    },
+    {
+      "id": "m2-cash-flow-types-q09",
+      "module": "m2",
+      "topic": "discount-rate",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which discount rate should be used with FCFF to get enterprise value?",
+      "options": ["Cost of equity", "WACC", "Risk-free rate", "Coupon rate on the company's bonds"],
+      "correctIndex": 1,
+      "hint": "FCFF belongs to all capital providers, so the rate must blend the cost of debt and equity.",
+      "solutionSteps": [
+        "FCFF is shared by lenders and shareholders.",
+        "The matching rate is WACC, the blended cost of all capital."
+      ],
+      "commonMistake": "Using the cost of equity, which is only for equity holders.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["discount-rate", "wacc"]
+    },
+    {
+      "id": "m2-cash-flow-types-q10",
+      "module": "m2",
+      "topic": "terminal-value",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "FCFE of the latest year is ₹50 crore and is expected to grow at 3% forever. The cost of equity is 11%. What is the value of this equity stream in ₹ crore, using the Gordon growth formula?",
+      "answer": 643.75,
+      "check": "tv_gordon(50, 0.11, 0.03)",
+      "tolerance": 0.5,
+      "unit": "₹ crore",
+      "hint": "Value = CF x (1 + g) / (r - g).",
+      "solutionSteps": [
+        "Next year's flow = 50 x 1.03 = 51.5.",
+        "Value = 51.5 / (0.11 - 0.03) = 51.5 / 0.08 = 643.75."
+      ],
+      "commonMistake": "Dividing by r alone, or using the latest flow without growing it first.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 100,
+      "tags": ["terminal-value", "fcfe"]
+    }
+  ]
+}

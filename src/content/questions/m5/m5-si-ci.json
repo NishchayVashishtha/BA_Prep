@@ -1,0 +1,1022 @@
+{
+ "lesson": "m5-si-ci",
+ "module": "m5",
+ "practice": [
+  {
+   "id": "m5-si-ci-p01",
+   "module": "m5",
+   "topic": "simple-interest",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Kaveri Textiles keeps ₹48,000 in a fixed deposit that pays simple interest at 7.5% per year. How much simple interest does it earn in 4 years?",
+   "options": [
+    "₹10,800",
+    "₹16,103",
+    "₹14,400",
+    "₹144"
+   ],
+   "correctIndex": 2,
+   "check": "si(48000, 0.075, 4)",
+   "hint": "Simple interest = P × R × T / 100 with R as a percent. Here R = 7.5 and T = 4.",
+   "solutionSteps": [
+    "Interest per year = 48,000 × 7.5% = ₹3,600.",
+    "For 4 years: 3,600 × 4 = ₹14,400. Check: 48,000 × 0.075 × 4 = ₹14,400."
+   ],
+   "commonMistake": "Using 3 years instead of 4, or compounding the interest instead of keeping it simple. Also do not divide by 100 twice.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "simple-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p02",
+   "module": "m5",
+   "topic": "simple-interest",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "Brahma Logistics put ₹25,000 in a simple interest scheme for 3 years and earned ₹6,000 as interest. What is the annual rate of simple interest, in percent?",
+   "answer": 8,
+   "check": "6000*100/(25000*3)",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "Rate = SI × 100 / (P × T). Put in the numbers directly.",
+   "solutionSteps": [
+    "Rate = 6,000 × 100 / (25,000 × 3).",
+    "Denominator = 75,000, so rate = 6,00,000 / 75,000 = 8. Answer: 8% per year."
+   ],
+   "commonMistake": "Forgetting the ×100 and getting 0.08, or dividing by T twice. Percent answers should be written as 8, not 0.08.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "simple-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p03",
+   "module": "m5",
+   "topic": "simple-interest",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Brahma Logistics put ₹18,000 at 9% per year simple interest and earned ₹4,860 as interest. For how many years was the money invested?",
+   "options": [
+    "2.7 years",
+    "5.4 years",
+    "4 years",
+    "3 years"
+   ],
+   "correctIndex": 3,
+   "check": "4860/(18000*0.09)",
+   "hint": "Time = SI / (P × R). Use R = 0.09 (decimal) or R = 9 with 100 in the formula.",
+   "solutionSteps": [
+    "Interest per year = 18,000 × 9% = ₹1,620.",
+    "Time = 4,860 / 1,620 = 3 years."
+   ],
+   "commonMistake": "Using 10% (gives 2.7) or 5% (gives 5.4) by mistake, or reading 4 years from a rough guess.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "simple-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p04",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Find the compound interest earned on ₹20,000 at 10% per year, compounded yearly, for 2 years.",
+   "options": [
+    "₹4,000",
+    "₹4,200",
+    "₹2,076",
+    "₹4,400"
+   ],
+   "correctIndex": 1,
+   "check": "ci_interest(20000, 0.10, 2)",
+   "hint": "Compound interest is the amount minus the principal. Use the 21% shortcut for 2 years at 10%: 1.1 × 1.1 = 1.21.",
+   "solutionSteps": [
+    "Amount after 2 years = 20,000 × 1.1 × 1.1 = 20,000 × 1.21 = ₹24,200.",
+    "Compound interest = 24,200 − 20,000 = ₹4,200."
+   ],
+   "commonMistake": "Writing the simple interest ₹4,000, or compounding half-yearly when the question says yearly.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p05",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "₹1,000 is invested at 10% per year, compounded yearly, for 3 years. What is the compound interest earned?",
+   "options": [
+    "₹331",
+    "₹300",
+    "₹1,331",
+    "₹360"
+   ],
+   "correctIndex": 0,
+   "check": "ci_interest(1000, 0.10, 3)",
+   "hint": "Multiply by 1.1 three times: 1,000 → 1,100 → 1,210 → 1,331.",
+   "solutionSteps": [
+    "Amount after 3 years = 1,000 × 1.1 × 1.1 × 1.1 = ₹1,331.",
+    "Compound interest = 1,331 − 1,000 = ₹331."
+   ],
+   "commonMistake": "Adding 10% of the principal three times (₹300), or reporting the full amount ₹1,331 as the interest.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p06",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "At 10% per year, compounded yearly, what is the difference between compound interest and simple interest on ₹5,000 for 2 years?",
+   "options": [
+    "₹100",
+    "₹500",
+    "₹50",
+    "₹1,050"
+   ],
+   "correctIndex": 2,
+   "check": "ci_interest(5000, 0.10, 2) - si(5000, 0.10, 2)",
+   "hint": "Shortcut: the 2-year difference is P × (R/100)². Here 5,000 × 0.01 = 50.",
+   "solutionSteps": [
+    "Compound interest = 5,000 × 1.21 − 5,000 = ₹1,050.",
+    "Simple interest = 5,000 × 10% × 2 = ₹1,000.",
+    "Difference = 1,050 − 1,000 = ₹50."
+   ],
+   "commonMistake": "Taking the full compound interest ₹1,050 as the difference, or doubling the answer.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p07",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Using the rule of 72, approximately how many years does a sum take to double at 9% per year, compounded yearly?",
+   "options": [
+    "4 years",
+    "8 years",
+    "11.1 years",
+    "16 years"
+   ],
+   "correctIndex": 1,
+   "check": "72/9",
+   "hint": "Doubling time ≈ 72 / rate (in percent). Rate 9 gives 72 / 9.",
+   "solutionSteps": [
+    "Rule of 72: years to double ≈ 72 / 9 = 8.",
+    "Exact check: 1.09^8 ≈ 1.99, so the rule is close."
+   ],
+   "commonMistake": "Using 36 / 9 = 4, or using 100 / 9 = 11.1 (that is the simple-interest doubling time). 144 / 9 = 16 is for quadrupling.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ],
+   "tolerance": 0.5
+  },
+  {
+   "id": "m5-si-ci-p08",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "₹40,000 is invested at 12% per year, compounded half-yearly, for 1.5 years. What is the compound interest earned?",
+   "options": [
+    "₹7,200",
+    "₹7,641",
+    "₹7,412",
+    "₹7,762"
+   ],
+   "correctIndex": 1,
+   "check": "ci_interest(40000, 0.12, 1.5, 2)",
+   "hint": "Half-yearly: rate becomes 12 / 2 = 6% and the number of periods doubles. 1.5 years = 3 half-years.",
+   "solutionSteps": [
+    "Rate per half-year = 6% = 0.06. Periods = 1.5 × 2 = 3.",
+    "Amount = 40,000 × 1.06³ = 40,000 × 1.191016 = ₹47,640.6 (approx).",
+    "Compound interest = 47,640.6 − 40,000 = ₹7,641."
+   ],
+   "commonMistake": "Using 12% for 1.5 periods (yearly compounding), or forgetting to halve the rate. Quarterly compounding is a different number.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p09",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "₹25,000 is invested at 8% per year, compounded quarterly, for 1 year. What is the compound interest earned?",
+   "options": [
+    "₹2,000",
+    "₹2,075",
+    "₹4,291",
+    "₹2,061"
+   ],
+   "correctIndex": 3,
+   "check": "ci_interest(25000, 0.08, 1, 4)",
+   "hint": "Quarterly: rate becomes 8 / 4 = 2% and periods become 4. Use 1.02⁴ ≈ 1.0824.",
+   "solutionSteps": [
+    "Rate per quarter = 2%, periods = 4.",
+    "Amount = 25,000 × 1.02⁴ = 25,000 × 1.082432 ≈ ₹27,060.8.",
+    "Compound interest = ₹2,061 (approx)."
+   ],
+   "commonMistake": "Ignoring compounding (₹2,000), using monthly compounding, or using 2 years instead of 1.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ],
+   "tolerance": 0.5
+  },
+  {
+   "id": "m5-si-ci-p10",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "₹8,000 is invested at 5% per year, compounded yearly, for 3 years. What is the difference between the compound interest and the simple interest?",
+   "options": [
+    "₹60",
+    "₹1,261",
+    "₹61",
+    "₹183"
+   ],
+   "correctIndex": 2,
+   "check": "ci_interest(8000, 0.05, 3) - si(8000, 0.05, 3)",
+   "hint": "Shortcut: difference for 3 years = P × r² × (300 + r) / 100³ with r = 5. Or compute CI and SI directly.",
+   "solutionSteps": [
+    "Compound interest: 8,000 × 1.05³ = 8,000 × 1.157625 = ₹9,261, so CI = ₹1,261.",
+    "Simple interest = 8,000 × 5% × 3 = ₹1,200.",
+    "Difference = 1,261 − 1,200 = ₹61."
+   ],
+   "commonMistake": "Taking 3 × P × r² (₹60) as the answer, which ignores the extra interest on interest in year 3.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ],
+   "tolerance": 0.5
+  },
+  {
+   "id": "m5-si-ci-p11",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "The difference between compound interest and simple interest on a sum for 2 years, at 10% per year compounded yearly, is ₹384. Find the sum.",
+   "answer": 38400,
+   "check": "384/(0.10**2)",
+   "tolerance": 0.01,
+   "unit": "₹",
+   "hint": "For 2 years the difference is P × r². Here r = 0.10, so the difference is P × 0.01.",
+   "solutionSteps": [
+    "Difference = P × (R/100)² = P × 0.01.",
+    "P = 384 / 0.01 = ₹38,400."
+   ],
+   "commonMistake": "Using the 3-year formula, or treating the rate 0.10 as 10 in the formula, which makes the difference P × 100 instead of P × 0.01.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p12",
+   "module": "m5",
+   "topic": "simple-interest",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "At simple interest, a sum doubles in 8 years. At the same rate, in how many years will the same sum become three times its original value?",
+   "options": [
+    "16 years",
+    "12 years",
+    "24 years",
+    "20 years"
+   ],
+   "correctIndex": 0,
+   "check": "2*8",
+   "hint": "At simple interest, time to double = 100 / r. Time to get 2× interest = 2 × (100 / r). So triple time = 2 × doubling time.",
+   "solutionSteps": [
+    "Doubling = interest equals principal, so 8 years gives interest = P.",
+    "Tripling = total 3P means interest = 2P, which takes 2 × 8 = 16 years."
+   ],
+   "commonMistake": "Using 24 years (3 × 8), which treats tripling as three doublings. Adding 4 years to 8 gives 12, which is wrong too.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "simple-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p13",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Kaveri Textiles splits ₹41,000 into two parts. The first part is lent at 10% per year simple interest for 2 years. The second part is lent at 10% per year compounded yearly for 2 years. Both parts earn the same interest. What is the second part?",
+   "options": [
+    "₹21,000",
+    "₹20,000",
+    "₹19,000",
+    "₹22,000"
+   ],
+   "correctIndex": 1,
+   "check": "41000/2.05",
+   "hint": "For 2 years: SI on the first part = 0.20 × A; CI on the second part = 0.21 × B. Equal interest gives A : B = 21 : 20.",
+   "solutionSteps": [
+    "Equal interest: 0.20A = 0.21B, so A = 1.05B.",
+    "A + B = 41,000 → 2.05B = 41,000 → B = ₹20,000 and A = ₹21,000.",
+    "Check: SI on 21,000 = 4,200; CI on 20,000 = 4,200."
+   ],
+   "commonMistake": "Giving the first part ₹21,000 as the answer, or splitting the total equally (₹20,500).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 105,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ],
+   "tolerance": 0.5
+  },
+  {
+   "id": "m5-si-ci-p14",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Brahma Logistics buys a machine worth ₹21,000 in cash terms. It pays in 2 equal yearly installments, the first at the end of year 1 and the second at the end of year 2. Money is worth 10% per year, compounded yearly. What is each installment?",
+   "options": [
+    "₹12,100",
+    "₹10,500",
+    "₹11,550",
+    "₹13,310"
+   ],
+   "correctIndex": 0,
+   "check": "21000*1.21/2.1",
+   "hint": "Equal installments x: present value = x/1.1 + x/1.1². Solve for x.",
+   "solutionSteps": [
+    "PV = x/1.1 + x/1.21 = x × (1.1 + 1) / 1.21 = x × 2.1 / 1.21.",
+    "So x = 21,000 × 1.21 / 2.1 = ₹12,100.",
+    "Check: 12,100 / 1.1 = 11,000 and 12,100 / 1.21 = 10,000, total 21,000."
+   ],
+   "commonMistake": "Splitting the cash price into two equal halves (₹10,500), which ignores the interest. Discounting only one year (₹11,550) is also wrong.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 105,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p15",
+   "module": "m5",
+   "topic": "effective-rate",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "What is the effective annual rate, in percent, when 12% per year is compounded quarterly? Give the answer to 2 decimal places.",
+   "answer": 12.55,
+   "check": "effective_rate(0.12, 4)*100",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "Effective rate = (1 + R/n)^n − 1. Here R/n = 3% and n = 4.",
+   "solutionSteps": [
+    "Quarterly rate = 3%, so growth factor per year = 1.03⁴ = 1.12551.",
+    "Effective annual rate = 12.55% (approx)."
+   ],
+   "commonMistake": "Using 12% as the effective rate, or using 4% (12 / 3) as the quarterly rate.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "effective-rate"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p16",
+   "module": "m5",
+   "topic": "simple-interest",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Kaveri Textiles borrows ₹50,000 at 8% per year simple interest and lends the same money at 11% per year simple interest, both for 3 years. What is its net gain?",
+   "options": [
+    "₹4,500",
+    "₹16,500",
+    "₹12,000",
+    "₹3,000"
+   ],
+   "correctIndex": 0,
+   "check": "50000*(0.11-0.08)*3",
+   "hint": "Net gain = interest earned minus interest paid. Use the rate gap of 3% for 3 years.",
+   "solutionSteps": [
+    "Interest earned = 50,000 × 11% × 3 = ₹16,500.",
+    "Interest paid = 50,000 × 8% × 3 = ₹12,000.",
+    "Net gain = 16,500 − 12,000 = ₹4,500."
+   ],
+   "commonMistake": "Reporting the interest earned (₹16,500) or paid (₹12,000) as the gain. Using the wrong gap (2%) gives ₹3,000.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "simple-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-p17",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Brahma Logistics has revenue of ₹80 lakh in year 0. Revenue grows 12% per year, compounded yearly. How much extra revenue does it earn in year 3 compared with year 2? Answer in ₹ lakh.",
+   "options": [
+    "₹9.60 lakh",
+    "₹11.20 lakh",
+    "₹32.39 lakh",
+    "₹12.04 lakh"
+   ],
+   "correctIndex": 3,
+   "check": "80*1.12**3-80*1.12**2",
+   "hint": "Extra revenue in year 3 = revenue in year 2 × 12%. Here it is 80 × 1.12² × 0.12.",
+   "solutionSteps": [
+    "Year 2 revenue = 80 × 1.12² = 80 × 1.2544 = ₹100.35 lakh.",
+    "Extra in year 3 = 100.35 × 12% = ₹12.04 lakh (approx).",
+    "Do not use 12% of 80 (₹9.60 lakh), which ignores growth on the growth."
+   ],
+   "commonMistake": "Using 12% of the base revenue (₹9.60 lakh), or taking total growth over 3 years (₹32.39 lakh).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 105,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ],
+   "tolerance": 0.06
+  },
+  {
+   "id": "m5-si-ci-p18",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Brahma Logistics buys a delivery van for ₹12 lakh. Its value falls by 15% every year on the reducing balance, that is 15% of the opening value each year. What is the value after 3 years, in ₹ lakh?",
+   "options": [
+    "₹7.37 lakh",
+    "₹6.60 lakh",
+    "₹8.67 lakh",
+    "₹6.26 lakh"
+   ],
+   "correctIndex": 0,
+   "check": "12*0.85**3",
+   "hint": "Reducing balance: value after n years = cost × (1 − 0.15)ⁿ. Straight line would subtract 15% of cost each year.",
+   "solutionSteps": [
+    "Factor per year = 0.85. After 3 years: 0.85³ = 0.614125.",
+    "Value = 12 × 0.614125 = ₹7.37 lakh (approx)."
+   ],
+   "commonMistake": "Using straight-line depreciation (₹6.60 lakh), or using 2 years (₹8.67 lakh) or 4 years (₹6.26 lakh).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 105,
+   "tags": [
+    "speed-maths",
+    "depreciation"
+   ],
+   "tolerance": 0.01
+  },
+  {
+   "id": "m5-si-ci-p19",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "₹10,000 becomes ₹12,544 in 2 years at compound interest, compounded yearly. What is the annual rate, in percent?",
+   "options": [
+    "12.72%",
+    "12%",
+    "25.44%",
+    "6.27%"
+   ],
+   "correctIndex": 1,
+   "check": "((12544/10000)**0.5-1)*100",
+   "hint": "Amount = P × (1 + r)². So (1 + r) = square root of 12,544 / 10,000. Square root of 1.2544 is 1.12.",
+   "solutionSteps": [
+    "Total growth factor = 12,544 / 10,000 = 1.2544.",
+    "Each year grows by √1.2544 = 1.12, so the rate is 12%.",
+    "Check: 10,000 × 1.12 × 1.12 = 12,544."
+   ],
+   "commonMistake": "Dividing total interest by 2 years (₹2,544 / 2 gives 12.72%, which is the simple-interest rate). Using the total growth (25.44%) as the rate is also wrong.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 105,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ],
+   "tolerance": 0.01
+  },
+  {
+   "id": "m5-si-ci-p20",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Kaveri Textiles invests ₹5,000 for 2 years. It earns compound interest at 10% in the first year and 20% in the second year. What is the total compound interest earned?",
+   "options": [
+    "₹1,600",
+    "₹1,500",
+    "₹1,612",
+    "₹3,000"
+   ],
+   "correctIndex": 0,
+   "check": "5000*1.1*1.2-5000",
+   "hint": "Rates change each year, so multiply the year factors: 1.1 × 1.2. Do not average the rates.",
+   "solutionSteps": [
+    "Amount = 5,000 × 1.10 × 1.20 = 5,000 × 1.32 = ₹6,600.",
+    "Interest = 6,600 − 5,000 = ₹1,600."
+   ],
+   "commonMistake": "Averaging the rates to 15% (gives ₹1,500 simple or ₹1,613 compound), which is wrong because the rates differ each year.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 105,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ],
+   "tolerance": 0.5
+  },
+  {
+   "id": "m5-si-ci-p21",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Kaveri Textiles needs a loan of ₹1,00,000 for 2 years. Using the table, which lender gives the lowest compound interest cost, and what is that interest?",
+   "data": {
+    "kind": "table",
+    "title": "Loan offers (2-year term)",
+    "columns": [
+     "Lender",
+     "Rate (% per year)",
+     "Compounding"
+    ],
+    "rows": [
+     [
+      "Lender A",
+      12.0,
+      "Yearly"
+     ],
+     [
+      "Lender B",
+      11.5,
+      "Half-yearly"
+     ],
+     [
+      "Lender C",
+      11.0,
+      "Quarterly"
+     ],
+     [
+      "Lender D",
+      12.0,
+      "Half-yearly"
+     ]
+    ],
+    "unit": ""
+   },
+   "options": [
+    "₹25,440 (Lender A)",
+    "₹25,061 (Lender B)",
+    "₹24,238 (Lender C)",
+    "₹26,248 (Lender D)"
+   ],
+   "correctIndex": 2,
+   "check": "ci_interest(100000, 0.11, 2, 4)",
+   "hint": "For each lender, use rate / compounding per year as the period rate, and periods = 2 × compounding per year.",
+   "solutionSteps": [
+    "Lender A: 1.12² → interest ≈ ₹25,440.",
+    "Lender B: 1.0575⁴ → interest ≈ ₹25,061.",
+    "Lender C: 1.0275⁸ → interest ≈ ₹24,238.",
+    "Lender D: 1.06⁴ → interest ≈ ₹26,248. The lowest is Lender C."
+   ],
+   "commonMistake": "Comparing only the headline rates is risky when compounding differs. Compute the actual interest for each lender. Lender D (12% half-yearly) costs more than Lender A (12% yearly), even though the rates are the same.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 120,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ],
+   "tolerance": 0.5
+  },
+  {
+   "id": "m5-si-ci-p22",
+   "module": "m5",
+   "topic": "compound-interest",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Brahma Logistics keeps ₹50,000 in one of the deposits in the table for 1 year. What is the difference between the highest and the lowest compound interest earned among the three banks?",
+   "data": {
+    "kind": "table",
+    "title": "Fixed deposit offers (1-year term)",
+    "columns": [
+     "Bank",
+     "Rate (% per year)",
+     "Compounding"
+    ],
+    "rows": [
+     [
+      "Ganga Savings Bank",
+      7.0,
+      "Quarterly"
+     ],
+     [
+      "Yamuna Co-op",
+      7.25,
+      "Yearly"
+     ],
+     [
+      "Saraswati Finance",
+      6.9,
+      "Monthly"
+     ]
+    ],
+    "unit": ""
+   },
+   "options": [
+    "₹175",
+    "₹64",
+    "₹3,625",
+    "₹32"
+   ],
+   "correctIndex": 1,
+   "check": "ci_interest(50000, 0.0725, 1, 1) - ci_interest(50000, 0.069, 1, 12)",
+   "hint": "Find each bank's interest with its own compounding, then subtract the lowest from the highest.",
+   "solutionSteps": [
+    "Ganga Savings Bank (quarterly): ≈ ₹3,593.",
+    "Yamuna Co-op (yearly 7.25%): ≈ ₹3,625.",
+    "Saraswati Finance (monthly 6.9%): ≈ ₹3,561.",
+    "Highest Yamuna Co-op minus lowest Saraswati Finance = ₹64 (approx)."
+   ],
+   "commonMistake": "Comparing only the stated rates (7.25% − 6.9% = 0.35%, giving ₹175), which ignores the compounding frequency.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 120,
+   "tags": [
+    "speed-maths",
+    "compound-interest"
+   ],
+   "tolerance": 0.5
+  }
+ ],
+ "quiz": [
+  {
+   "id": "m5-si-ci-q01",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A sum lent at simple interest at 12.5% per year doubles in how many years?",
+   "options": [
+    "12.5 years",
+    "4 years",
+    "8 years",
+    "10 years"
+   ],
+   "correctIndex": 2,
+   "answer": 8,
+   "check": "100/12.5",
+   "tolerance": 0.01,
+   "hint": "For SI, the sum doubles when the interest equals the principal, so rate times time = 100.",
+   "solutionSteps": [
+    "Doubling in SI means interest equals principal, so r x t = 100.",
+    "Shortcut: t = 100 / r = 100 / 12.5 = 8 years."
+   ],
+   "commonMistake": "Using 12.5 x 2 or 12.5 / 2 as the time. The shortcut is always 100 divided by the rate.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "doubling",
+    "simple-interest"
+   ]
+  },
+  {
+   "id": "m5-si-ci-q02",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "Using the rule of 72, roughly how many years does a sum take to double at 6% compound interest per year? Give a whole number of years.",
+   "unit": "years",
+   "answer": 12,
+   "check": "72/6",
+   "tolerance": 0.5,
+   "hint": "Rule of 72: doubling time in years is about 72 divided by the rate in percent.",
+   "solutionSteps": [
+    "Rule of 72: years to double = 72 / r(%).",
+    "72 / 6 = 12 years. The exact time is ln 2 / ln 1.06, about 11.9 years, so 12 is a fine estimate."
+   ],
+   "commonMistake": "Dividing 9 by 72, or using the rule for simple interest (100 / r) which gives 16.7 years here.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "speed-maths",
+    "rule-of-72",
+    "doubling"
+   ]
+  },
+  {
+   "id": "m5-si-ci-q03",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A sum grows at 20% compound interest per year. What is its total percentage growth after 3 years?",
+   "options": [
+    "60%",
+    "72%",
+    "72.8%",
+    "80%"
+   ],
+   "correctIndex": 2,
+   "answer": 72.8,
+   "check": "(1.2**3-1)*100",
+   "tolerance": 0.05,
+   "hint": "Multiply the factor (1.2) three times, then subtract 1.",
+   "solutionSteps": [
+    "Growth factor after 3 years = 1.2 x 1.2 x 1.2 = 1.728.",
+    "Total growth = 72.8%. Linear growth (3 x 20 = 60%) is wrong because interest earns interest."
+   ],
+   "commonMistake": "Adding the yearly rates (3 x 20 = 60%) and forgetting that the interest also earns interest.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "percent-steps",
+    "compounding"
+   ]
+  },
+  {
+   "id": "m5-si-ci-q04",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The difference between compound interest and simple interest on a sum for 2 years at 20% per year is ₹600. What is the sum?",
+   "options": [
+    "₹1,500",
+    "₹15,000",
+    "₹3,000",
+    "₹30"
+   ],
+   "correctIndex": 1,
+   "answer": 15000,
+   "check": "600/((20/100)**2)",
+   "tolerance": 1,
+   "hint": "For 2 years, CI minus SI equals P times (r/100) squared.",
+   "solutionSteps": [
+    "CI - SI for 2 years = P x (r/100)^2.",
+    "(20/100)^2 = 0.04, so P = 600 / 0.04 = ₹15,000."
+   ],
+   "commonMistake": "Using r/100 instead of (r/100)^2 gives ₹3,000, and using r instead gives ₹30. Treating it as simple interest (2 x r/100) gives ₹1,500.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "ci-si-difference"
+   ]
+  },
+  {
+   "id": "m5-si-ci-q05",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A loan of ₹10,000 at 12% per year compound interest is cleared by two equal annual instalments, paid at the end of year 1 and at the end of year 2. Each instalment is about how much?",
+   "options": [
+    "₹5,917",
+    "₹5,000",
+    "₹6,272",
+    "₹5,600"
+   ],
+   "correctIndex": 0,
+   "answer": 5917,
+   "check": "10000/(1/1.12+1/1.2544)",
+   "tolerance": 1,
+   "hint": "Discount each instalment back to today at 12% and make the total equal to the loan.",
+   "solutionSteps": [
+    "Let each instalment be x. Then x / 1.12 + x / 1.2544 = 10,000.",
+    "Sum of the two discount factors is about 1.6901, so x = 10,000 / 1.6901 = about ₹5,917."
+   ],
+   "commonMistake": "Splitting the loan into two equal halves (₹5,000 each) and forgetting that the unpaid balance earns interest.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "installments",
+    "compounding"
+   ]
+  },
+  {
+   "id": "m5-si-ci-q06",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A sum of ₹8,000 earns compound interest at 5% in year 1 and at 15% in year 2. What is the amount at the end of year 2?",
+   "options": [
+    "₹9,600",
+    "₹9,000",
+    "₹9,660",
+    "₹9,160"
+   ],
+   "correctIndex": 2,
+   "answer": 9660,
+   "check": "8000*1.05*1.15",
+   "tolerance": 1,
+   "hint": "Each year's rate applies to the amount at the start of that year, so multiply the two factors.",
+   "solutionSteps": [
+    "Year 1: 8,000 x 1.05 = 8,400.",
+    "Year 2: 8,400 x 1.15 = 9,660. Shortcut: 1.05 x 1.15 = 1.2075, so the total growth is 20.75%."
+   ],
+   "commonMistake": "Adding the rates to get 20% and then getting ₹9,600.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "successive-rates",
+    "compounding"
+   ]
+  },
+  {
+   "id": "m5-si-ci-q07",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A sum becomes 4 times itself in 15 years at simple interest. At the same rate, in how many years does it become 7 times itself?",
+   "options": [
+    "30 years",
+    "26.25 years",
+    "45 years",
+    "21 years"
+   ],
+   "correctIndex": 0,
+   "answer": 30,
+   "check": "(7-1)/(4-1)*15",
+   "tolerance": 0.01,
+   "hint": "In SI, the gain is a straight line in time, so the gain multiple grows in proportion to years.",
+   "solutionSteps": [
+    "Becoming 4 times in 15 years means the gain (3 times the sum) comes in 15 years, so 1 times the sum takes 5 years.",
+    "Becoming 7 times needs a gain of 6 times the sum, which takes 6 x 5 = 30 years."
+   ],
+   "commonMistake": "Using 7 / 4 x 15 = 26.25 years, which treats the whole amount instead of the gain.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "simple-interest",
+    "time-to-grow"
+   ]
+  },
+  {
+   "id": "m5-si-ci-q08",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Brahma Logistics has revenue of ₹2,000 crore. Revenue grows 15% a year, compounded, for 2 years. What is the revenue after 2 years?",
+   "options": [
+    "₹2,600 crore",
+    "₹2,300 crore",
+    "₹2,700 crore",
+    "₹2,645 crore"
+   ],
+   "correctIndex": 3,
+   "answer": 2645,
+   "check": "2000*1.15**2",
+   "tolerance": 1,
+   "hint": "Compounding growth works the same way as CI: multiply by (1 + growth) for each year.",
+   "solutionSteps": [
+    "Year 1: 2,000 x 1.15 = 2,300 crore.",
+    "Year 2: 2,300 x 1.15 = 2,645 crore. Shortcut: 1.15 x 1.15 = 1.3225."
+   ],
+   "commonMistake": "Adding 15% twice (2,600 crore) and forgetting that year 2 growth applies to the bigger year 1 number.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "growth",
+    "business-framing"
+   ]
+  },
+  {
+   "id": "m5-si-ci-q09",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "₹68,000 is split into two parts. The first part is lent at 10% per year compound interest for 2 years. The second part is lent at 15% per year simple interest for 2 years. Both parts earn the same interest. What is the first part?",
+   "options": [
+    "₹40,000",
+    "₹28,000",
+    "₹40,800",
+    "₹34,000"
+   ],
+   "correctIndex": 0,
+   "answer": 40000,
+   "check": "68000*0.30/(0.21+0.30)",
+   "tolerance": 1,
+   "hint": "Find the CI on part 1 and the SI on part 2 as a multiple of each part, then make them equal.",
+   "solutionSteps": [
+    "CI on part 1 for 2 years = 0.21 x part 1 (since 1.1^2 = 1.21). SI on part 2 at 15% for 2 years = 0.30 x part 2.",
+    "Equal interest: 0.21 x P1 = 0.30 x P2, so P1 : P2 = 30 : 21 = 10 : 7. Total 17 units = ₹68,000, so 1 unit = ₹4,000 and P1 = ₹40,000. Check: CI on ₹40,000 = ₹8,400 and SI on ₹28,000 at 15% for 2 years = ₹8,400."
+   ],
+   "commonMistake": "Using 0.20 (SI) as the CI factor for part 1 gives ₹40,800, and using 0.30 for both parts gives equal parts of ₹34,000.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "split-principal",
+    "ci-si-mix"
+   ]
+  },
+  {
+   "id": "m5-si-ci-q10",
+   "module": "m5",
+   "topic": "si-ci",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "A sum grows at 12% per year compound interest. Using the exact calculation, in how many years does it triple? Answer to 1 decimal place.",
+   "unit": "years",
+   "answer": 9.7,
+   "check": "math.log(3)/math.log(1.12)",
+   "tolerance": 0.05,
+   "hint": "Solve 1.12 to the power t equals 3 using logarithms. Use the rule of 114 as a quick check.",
+   "solutionSteps": [
+    "Tripling: 1.12^t = 3, so t = ln 3 / ln 1.12.",
+    "Quick check with the rule of 114: 114 / 12 = 9.5 years, so the exact answer near 9.7 is sensible."
+   ],
+   "commonMistake": "Using the rule of 72 (72 / 12 = 6 years), which is the doubling rule, not the tripling rule.",
+   "interviewFrequency": "low",
+   "estimatedSeconds": 80,
+   "tags": [
+    "speed-maths",
+    "rule-of-114",
+    "tripling"
+   ]
+  }
+ ]
+}

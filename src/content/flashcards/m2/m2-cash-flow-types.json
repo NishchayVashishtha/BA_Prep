@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-cash-flow-types",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-cash-flow-types-f01",
+      "topic": "cash-flow-statement",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the three sections of the cash flow statement?",
+      "back": "CFO (operating: day-to-day business), CFI (investing: buying and selling long-term assets), CFF (financing: raising and repaying capital, debt and dividends)."
+    },
+    {
+      "id": "m2-cash-flow-types-f02",
+      "topic": "accrual-vs-cash",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why can a company be profitable but short of cash?",
+      "back": "Profit is accrual-based: it records sales and expenses when they happen, not when cash moves. Unpaid receivables, stock build-up, capex and debt repayments use cash without changing profit."
+    },
+    {
+      "id": "m2-cash-flow-types-f03",
+      "topic": "cfo-indirect",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Indirect-method CFO formula?",
+      "back": "CFO = Net income + D&A (and other non-cash charges) - Increase in NWC. A rise in receivables or inventory reduces CFO; a rise in payables increases it."
+    },
+    {
+      "id": "m2-cash-flow-types-f04",
+      "topic": "fcff",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "FCFF formula from EBIT?",
+      "back": "FCFF = EBIT x (1 - t) + D&A - Capex - Increase in NWC. This is cash to all capital providers before any debt payments."
+    },
+    {
+      "id": "m2-cash-flow-types-f05",
+      "topic": "fcff",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "FCFF formula from CFO?",
+      "back": "FCFF = CFO + Interest x (1 - t) - Capex. Add back after-tax interest because CFO has already been reduced by it (if interest is in CFO)."
+    },
+    {
+      "id": "m2-cash-flow-types-f06",
+      "topic": "fcfe",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "FCFE formula from FCFF?",
+      "back": "FCFE = FCFF - Interest x (1 - t) + Net borrowing. Shareholders get what is left after lenders are paid, plus any new debt raised."
+    },
+    {
+      "id": "m2-cash-flow-types-f07",
+      "topic": "discount-rate",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Which rate goes with FCFF, and what does it give?",
+      "back": "WACC. Discounting FCFF at WACC gives enterprise value. Subtract net debt (debt minus cash) to get equity value."
+    },
+    {
+      "id": "m2-cash-flow-types-f08",
+      "topic": "capex",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you find capex from the PP&E roll-forward?",
+      "back": "Capex = Closing net PP&E - Opening net PP&E + Depreciation. Example: 560 - 500 + 40 = 100 (in ₹ crore)."
+    },
+    {
+      "id": "m2-cash-flow-types-f09",
+      "topic": "interest-tax-shield",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Interest is ₹100 crore and tax rate is 25%. What is the tax shield and after-tax interest?",
+      "back": "Tax shield = ₹25 crore. After-tax interest = ₹75 crore. (100 x 0.25 = 25; 100 - 25 = 75)."
+    },
+    {
+      "id": "m2-cash-flow-types-f10",
+      "topic": "banks",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why are banks valued with FCFE or dividends, not FCFF?",
+      "back": "For a bank, deposits and borrowings are its raw material, so debt cannot be separated from operations. Analysts use FCFE or a dividend discount model at the cost of equity."
+    }
+  ]
+}

@@ -1,0 +1,796 @@
+{
+  "lesson": "m1-accounting-equation",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-accounting-equation-p01",
+      "module": "m1",
+      "topic": "accounting-equation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "question": "Orbit Cabs Pvt Ltd has total assets of ₹540 crore and total liabilities of ₹315 crore. What is its equity (net worth)?",
+      "type": "numeric",
+      "answer": 225,
+      "check": "540-315",
+      "unit": "₹ crore",
+      "hint": "Rearrange Assets = Liabilities + Equity to get Equity = Assets minus Liabilities.",
+      "solutionSteps": [
+        "Equity = Assets minus Liabilities.",
+        "Equity = 540 minus 315 = 225, so equity is ₹225 crore."
+      ],
+      "commonMistake": "Adding liabilities to assets instead of subtracting them.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "solve-for-missing",
+        "equation"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p02",
+      "module": "m1",
+      "topic": "accounting-equation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "question": "Kaveri Textiles Ltd has liabilities of ₹210 lakh and equity of ₹340 lakh. What are its total assets?",
+      "type": "numeric",
+      "answer": 550,
+      "check": "210+340",
+      "unit": "₹ lakh",
+      "hint": "Assets = Liabilities + Equity, so add the two right-hand sides.",
+      "solutionSteps": [
+        "Assets = Liabilities + Equity.",
+        "Assets = 210 + 340 = 550, so total assets are ₹550 lakh."
+      ],
+      "commonMistake": "Subtracting equity from liabilities, which gives a negative number.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "solve-for-missing",
+        "equation"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p03",
+      "module": "m1",
+      "topic": "classification",
+      "priority": "P0",
+      "difficulty": "easy",
+      "question": "Which of these is a liability for a manufacturing company?",
+      "type": "mcq",
+      "options": [
+        "Plant and machinery",
+        "Trade receivables",
+        "Trade payables",
+        "Share capital"
+      ],
+      "correctIndex": 2,
+      "answer": "Trade payables",
+      "hint": "A liability is an obligation to pay outsiders in future. Ask: does the company owe this to someone?",
+      "solutionSteps": [
+        "Plant and machinery is an asset, trade receivables are money owed to the company (an asset).",
+        "Trade payables are amounts the company owes its suppliers, so they are a liability."
+      ],
+      "commonMistake": "Confusing trade receivables (money others owe you) with trade payables (money you owe others).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "classification",
+        "liabilities"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p04",
+      "module": "m1",
+      "topic": "classification",
+      "priority": "P0",
+      "difficulty": "easy",
+      "question": "Which item is a non-current asset?",
+      "type": "mcq",
+      "options": [
+        "Inventory",
+        "Cash and bank balances",
+        "Trade receivables",
+        "Land held for factory use"
+      ],
+      "correctIndex": 3,
+      "answer": "Land held for factory use",
+      "hint": "Non-current means the benefit lasts beyond one operating cycle or about one year.",
+      "solutionSteps": [
+        "Inventory and trade receivables convert to cash within the year, so they are current.",
+        "Land held for a factory is used for many years, so it is non-current."
+      ],
+      "commonMistake": "Treating every physical item as current because it can be seen and touched.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "classification",
+        "non-current"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p05",
+      "module": "m1",
+      "topic": "equity-composition",
+      "priority": "P0",
+      "difficulty": "easy",
+      "question": "Teja Packaging Pvt Ltd reports share capital of ₹100 lakh, securities premium of ₹25 lakh and retained earnings of ₹60 lakh. What is its total equity?",
+      "type": "numeric",
+      "answer": 185,
+      "check": "100+25+60",
+      "unit": "₹ lakh",
+      "hint": "Equity is the sum of all owner-related reserves and capital.",
+      "solutionSteps": [
+        "Total equity = share capital + securities premium + retained earnings.",
+        "100 + 25 + 60 = 185, so equity is ₹185 lakh."
+      ],
+      "commonMistake": "Leaving out securities premium because it does not look like profit.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "equity-composition"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p06",
+      "module": "m1",
+      "topic": "transactions",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Before a purchase, Orbit Cabs had total assets of ₹260 lakh. It buys a ₹18 lakh vehicle on credit. What are total assets after the purchase?",
+      "type": "numeric",
+      "answer": 278,
+      "check": "260+18",
+      "unit": "₹ lakh",
+      "hint": "A credit purchase adds the same amount to assets (vehicle) and to liabilities (payable). Here the asset total rises by 18.",
+      "solutionSteps": [
+        "Vehicle bought on credit: assets rise by 18 and liabilities rise by 18.",
+        "Total assets after = 260 + 18 = 278."
+      ],
+      "commonMistake": "Assuming credit purchases leave total assets unchanged, which is true only for a cash purchase.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "transactions",
+        "credit-purchase"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p07",
+      "module": "m1",
+      "topic": "equity-roll-forward",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Opening equity is ₹220 lakh. The company earns a net profit of ₹45 lakh, pays a dividend of ₹15 lakh and issues no new shares. What is closing equity?",
+      "type": "numeric",
+      "answer": 250,
+      "check": "220+45-15",
+      "unit": "₹ lakh",
+      "hint": "Closing equity = Opening + Profit minus Dividends plus Fresh share capital.",
+      "solutionSteps": [
+        "Closing = Opening + Profit - Dividends + Share issue.",
+        "220 + 45 - 15 + 0 = 250."
+      ],
+      "commonMistake": "Adding the dividend to equity instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "equity-roll-forward"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p08",
+      "module": "m1",
+      "topic": "equity-roll-forward",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Closing equity is ₹310 lakh and opening equity was ₹240 lakh. The company paid a dividend of ₹20 lakh and issued no shares. What was its net profit?",
+      "type": "numeric",
+      "answer": 90,
+      "check": "310-240+20",
+      "unit": "₹ lakh",
+      "hint": "Work backwards from the roll-forward: Profit = Closing minus Opening plus Dividends minus Share issue.",
+      "solutionSteps": [
+        "Closing = Opening + Profit - Dividends + Share issue.",
+        "Profit = 310 - 240 + 20 - 0 = 90."
+      ],
+      "commonMistake": "Subtracting dividends when solving for profit, which gives the wrong sign.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "equity-roll-forward",
+        "backward-solve"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p09",
+      "module": "m1",
+      "topic": "ratios",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "A company has borrowings of ₹240 crore and equity of ₹160 crore. What is its debt-to-equity ratio?",
+      "type": "numeric",
+      "answer": 1.5,
+      "check": "debt_equity(240,160)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Debt-to-equity is a plain ratio, not a percent. Divide borrowings by equity.",
+      "solutionSteps": [
+        "Debt-to-equity = Debt / Equity.",
+        "240 / 160 = 1.5, so the ratio is 1.5 times."
+      ],
+      "commonMistake": "Using total assets in place of equity in the denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "ratios",
+        "debt-to-equity"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p10",
+      "module": "m1",
+      "topic": "classification",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Current assets are ₹260 crore and current liabilities are ₹140 crore. What is the working capital?",
+      "type": "numeric",
+      "answer": 120,
+      "check": "260-140",
+      "unit": "₹ crore",
+      "hint": "Working capital = current assets minus current liabilities.",
+      "solutionSteps": [
+        "Working capital = 260 - 140.",
+        "260 - 140 = 120, so working capital is ₹120 crore."
+      ],
+      "commonMistake": "Using total liabilities in place of current liabilities.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "classification",
+        "working-capital"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p11",
+      "module": "m1",
+      "topic": "accounting-equation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "The table shows selected balance sheet totals of Kaveri Textiles Ltd. What are its total liabilities?",
+      "data": {
+        "kind": "table",
+        "title": "Kaveri Textiles Ltd, selected balance sheet totals (31 March)",
+        "columns": [
+          "Item",
+          "₹ crore"
+        ],
+        "rows": [
+          [
+            "Total assets",
+            900
+          ],
+          [
+            "Equity",
+            520
+          ]
+        ],
+        "unit": "₹ crore"
+      },
+      "type": "mcq",
+      "options": [
+        "₹360 crore",
+        "₹380 crore",
+        "₹420 crore",
+        "₹520 crore"
+      ],
+      "correctIndex": 1,
+      "check": "900-520",
+      "answer": 380,
+      "hint": "Use the equation Liabilities = Assets minus Equity.",
+      "solutionSteps": [
+        "Liabilities = Assets - Equity.",
+        "900 - 520 = 380, so liabilities are ₹380 crore."
+      ],
+      "commonMistake": "Picking equity (₹520 crore) as the answer because it is the number you were given that is not total assets.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "solve-for-missing",
+        "table"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p12",
+      "module": "m1",
+      "topic": "transactions",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "A company repays a ₹5 crore bank loan from its cash balance. Which statement is correct?",
+      "type": "mcq",
+      "options": [
+        "Assets rise by ₹5 crore and liabilities rise by ₹5 crore",
+        "Assets fall by ₹5 crore and liabilities fall by ₹5 crore, equity unchanged",
+        "Assets fall by ₹5 crore and equity falls by ₹5 crore",
+        "Equity rises by ₹5 crore"
+      ],
+      "correctIndex": 1,
+      "answer": "Assets fall by ₹5 crore and liabilities fall by ₹5 crore, equity unchanged",
+      "hint": "Trace both sides: cash falls and the loan liability falls by the same amount.",
+      "solutionSteps": [
+        "Cash (asset) goes down by the repayment.",
+        "Bank loan (liability) goes down by the same amount, so equity is unchanged."
+      ],
+      "commonMistake": "Thinking repayment reduces equity, as if it were an expense.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "transactions",
+        "loan-repayment"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p13",
+      "module": "m1",
+      "topic": "transactions",
+      "priority": "P0",
+      "difficulty": "hard",
+      "question": "Vaidehi Snacks Pvt Ltd starts the year with ₹50 lakh of share capital held as cash. During the year it earns revenue of ₹42 lakh, incurs expenses of ₹28 lakh, pays a dividend of ₹6 lakh and issues fresh shares for ₹10 lakh. What is closing equity?",
+      "type": "numeric",
+      "answer": 68,
+      "check": "50+42-28-6+10",
+      "unit": "₹ lakh",
+      "hint": "Use the expanded equation: Equity = Capital + Revenue - Expenses - Dividends, plus any fresh issue.",
+      "solutionSteps": [
+        "Start with capital 50, add revenue 42, subtract expenses 28, subtract dividend 6, add fresh shares 10.",
+        "50 + 42 - 28 - 6 + 10 = 68, so closing equity is ₹68 lakh."
+      ],
+      "commonMistake": "Forgetting that the fresh share issue adds to equity, or treating the dividend as an expense.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "expanded-equation",
+        "multi-step"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p14",
+      "module": "m1",
+      "topic": "net-worth",
+      "priority": "P0",
+      "difficulty": "hard",
+      "question": "Teja Packaging Pvt Ltd lists: cash ₹12 lakh, inventory ₹40 lakh, machinery after depreciation ₹85 lakh, brand (an intangible asset) ₹15 lakh, trade receivables ₹33 lakh, trade payables ₹28 lakh, bank loan ₹60 lakh and warranty provision ₹7 lakh. What is its net worth?",
+      "type": "numeric",
+      "answer": 90,
+      "check": "(12+40+85+15+33)-(28+60+7)",
+      "unit": "₹ lakh",
+      "hint": "Add all assets, add all liabilities, then subtract. A warranty provision is a liability even though it is an estimate.",
+      "solutionSteps": [
+        "Total assets = 12 + 40 + 85 + 15 + 33 = 185.",
+        "Total liabilities = 28 + 60 + 7 = 95. Net worth = 185 - 95 = 90."
+      ],
+      "commonMistake": "Leaving out the intangible brand or the warranty provision.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "net-worth",
+        "mixed-items"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p15",
+      "module": "m1",
+      "topic": "negative-equity",
+      "priority": "P0",
+      "difficulty": "hard",
+      "question": "Can equity be negative? Which statement is correct?",
+      "type": "mcq",
+      "options": [
+        "No, equity can never fall below zero",
+        "Yes, when accumulated losses exceed capital and reserves, so liabilities exceed assets",
+        "Yes, but only if the company has no borrowings",
+        "Equity is negative only after a dividend is paid"
+      ],
+      "correctIndex": 1,
+      "answer": "Yes, when accumulated losses exceed capital and reserves, so liabilities exceed assets",
+      "hint": "Equity is a residual. Think about what happens when losses wipe out capital.",
+      "solutionSteps": [
+        "Equity = Assets minus Liabilities, so it turns negative when liabilities exceed assets.",
+        "This happens when accumulated losses are bigger than capital plus reserves."
+      ],
+      "commonMistake": "Believing equity can never fall below zero because share capital is always positive.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "negative-equity"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p16",
+      "module": "m1",
+      "topic": "negative-equity",
+      "priority": "P0",
+      "difficulty": "hard",
+      "question": "Orbit Cabs has share capital of ₹200 crore, securities premium of ₹50 crore and retained earnings (accumulated losses) of minus ₹280 crore. What is its equity?",
+      "type": "numeric",
+      "answer": -30,
+      "check": "200+50-280",
+      "unit": "₹ crore",
+      "hint": "Add the signed amounts. A negative retained earnings figure reduces equity.",
+      "solutionSteps": [
+        "Equity = 200 + 50 + (-280).",
+        "200 + 50 - 280 = -30, so equity is minus ₹30 crore."
+      ],
+      "commonMistake": "Ignoring the minus sign on accumulated losses and reporting +530 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "negative-equity",
+        "signed-numbers"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p17",
+      "module": "m1",
+      "topic": "ratios",
+      "priority": "P0",
+      "difficulty": "hard",
+      "question": "Kaveri Textiles Ltd has equity of ₹420 crore and total liabilities of ₹580 crore. What percent of total assets is equity?",
+      "type": "numeric",
+      "answer": 42.0,
+      "check": "pct(420, 420+580)",
+      "unit": "%",
+      "hint": "Total assets = Liabilities + Equity. The equity ratio is equity divided by total assets, as a percent.",
+      "solutionSteps": [
+        "Total assets = 580 + 420 = 1000.",
+        "Equity ratio = 420 / 1000 = 42 percent."
+      ],
+      "commonMistake": "Dividing equity by liabilities (which gives a debt-to-equity figure, not an equity ratio).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "ratios",
+        "equity-ratio"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p18",
+      "module": "m1",
+      "topic": "equity-roll-forward",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Why is a dividend not shown as an expense in the Statement of Profit and Loss?",
+      "type": "mcq",
+      "options": [
+        "Dividends are paid from profit to owners, so they reduce retained earnings directly and are not a cost of earning revenue",
+        "Dividends are always smaller than expenses",
+        "Dividends are recorded as an asset on the balance sheet",
+        "Dividends are only paid to banks"
+      ],
+      "correctIndex": 0,
+      "answer": "Dividends are paid from profit to owners, so they reduce retained earnings directly and are not a cost of earning revenue",
+      "hint": "Expenses are costs of earning revenue. Dividends are paid to owners out of profit that is already earned.",
+      "solutionSteps": [
+        "Expenses reduce profit before profit is known.",
+        "Dividends are paid from profit to owners, so they reduce retained earnings directly."
+      ],
+      "commonMistake": "Saying dividends are cheaper than expenses, which is not the reason.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "dividend",
+        "conceptual"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p19",
+      "module": "m1",
+      "topic": "ratios",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Current assets are ₹300 crore and current liabilities are ₹180 crore. What is the current ratio, rounded to 2 decimals?",
+      "type": "numeric",
+      "answer": 1.67,
+      "check": "round(current_ratio(300,180),2)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Current ratio = current assets divided by current liabilities. Round the result to 2 decimals.",
+      "solutionSteps": [
+        "Current ratio = 300 / 180 = 1.666...",
+        "Rounded to 2 decimals it is 1.67 times."
+      ],
+      "commonMistake": "Writing the inverse (140 / 260) or using total assets in the numerator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "ratios",
+        "current-ratio"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-p20",
+      "module": "m1",
+      "topic": "equity-roll-forward",
+      "priority": "P0",
+      "difficulty": "hard",
+      "question": "Opening equity is ₹380 crore and closing equity is ₹445 crore. Net profit is ₹60 crore and dividends paid are ₹25 crore. How much new share capital was issued during the year?",
+      "type": "numeric",
+      "answer": 30,
+      "check": "445-380-60+25",
+      "unit": "₹ crore",
+      "hint": "Solve the roll-forward for the share issue term.",
+      "solutionSteps": [
+        "Closing = Opening + Profit - Dividends + Share issue.",
+        "Share issue = 445 - 380 - 60 + 25 = 30, so ₹30 crore was raised."
+      ],
+      "commonMistake": "Subtracting the dividend instead of adding it back when solving for the issue.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "equity-roll-forward",
+        "backward-solve"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-accounting-equation-q01",
+      "module": "m1",
+      "topic": "accounting-equation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "question": "Teja Packaging Pvt Ltd has total assets of ₹340 lakh and equity of ₹125 lakh. What are its total liabilities?",
+      "type": "numeric",
+      "answer": 215,
+      "check": "340-125",
+      "unit": "₹ lakh",
+      "hint": "Liabilities = Assets minus Equity.",
+      "solutionSteps": [
+        "Liabilities = 340 - 125.",
+        "340 - 125 = 215, so liabilities are ₹215 lakh."
+      ],
+      "commonMistake": "Adding equity to assets.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "solve-for-missing"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-q02",
+      "module": "m1",
+      "topic": "transactions",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Orbit Cabs buys equipment worth ₹9 lakh using a bank loan. Its total liabilities were ₹140 lakh before the purchase. What are they after?",
+      "type": "mcq",
+      "options": [
+        "₹131 lakh",
+        "₹149 lakh",
+        "₹140 lakh",
+        "₹158 lakh"
+      ],
+      "correctIndex": 1,
+      "check": "140+9",
+      "answer": 149,
+      "hint": "A loan-funded purchase raises both assets and liabilities by the loan amount.",
+      "solutionSteps": [
+        "The bank loan adds ₹9 lakh to liabilities.",
+        "140 + 9 = 149, so liabilities are ₹149 lakh."
+      ],
+      "commonMistake": "Treating a loan-funded purchase as not affecting liabilities.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "transactions",
+        "loan"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-q03",
+      "module": "m1",
+      "topic": "equity-roll-forward",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Retained earnings at the start of the year were ₹88 crore. Net profit for the year is ₹27 crore and dividends paid are ₹5 crore. What are closing retained earnings, ignoring any transfers to other reserves?",
+      "type": "numeric",
+      "answer": 110,
+      "check": "88+27-5",
+      "unit": "₹ crore",
+      "hint": "Retained earnings move with profit and dividends.",
+      "solutionSteps": [
+        "Closing = Opening + Profit - Dividends.",
+        "88 + 27 - 5 = 110, so closing retained earnings are ₹110 crore."
+      ],
+      "commonMistake": "Adding dividends to retained earnings.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "equity-roll-forward",
+        "retained-earnings"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-q04",
+      "module": "m1",
+      "topic": "equity-composition",
+      "priority": "P0",
+      "difficulty": "easy",
+      "question": "Which of these is NOT part of equity?",
+      "type": "mcq",
+      "options": [
+        "Share capital",
+        "Securities premium",
+        "Retained earnings",
+        "Bank term loan"
+      ],
+      "correctIndex": 3,
+      "answer": "Bank term loan",
+      "hint": "Equity is owners' money. Borrowed money is a liability even when it is used in the business.",
+      "solutionSteps": [
+        "Share capital, securities premium and retained earnings belong to owners.",
+        "A bank term loan is owed to an outside lender, so it is a liability."
+      ],
+      "commonMistake": "Counting any long-term funding as equity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "equity-composition"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-q05",
+      "module": "m1",
+      "topic": "accrual",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Under accrual accounting, when is a credit sale recorded as revenue?",
+      "type": "mcq",
+      "options": [
+        "When the cash is received later",
+        "When the goods are delivered and the sale is made",
+        "Only at year-end, in one lump sum",
+        "When the customer places the order"
+      ],
+      "correctIndex": 1,
+      "answer": "When the goods are delivered and the sale is made",
+      "hint": "Accrual basis records income when it is earned, not when cash moves.",
+      "solutionSteps": [
+        "Revenue is recognised when goods are delivered and the sale is made.",
+        "Cash may come later, but that does not change when revenue is recorded."
+      ],
+      "commonMistake": "Waiting for the customer to pay before recording revenue, which is the cash basis.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "accrual",
+        "cash-vs-accrual"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-q06",
+      "module": "m1",
+      "topic": "equity-composition",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Teja Packaging Pvt Ltd has share capital of ₹300 lakh, accumulated losses of ₹40 lakh and securities premium of ₹15 lakh. What is its equity?",
+      "type": "numeric",
+      "answer": 275,
+      "check": "300-40+15",
+      "unit": "₹ lakh",
+      "hint": "Losses reduce equity. Add the signed items together.",
+      "solutionSteps": [
+        "Equity = 300 - 40 + 15.",
+        "300 - 40 + 15 = 275, so equity is ₹275 lakh."
+      ],
+      "commonMistake": "Adding the accumulated losses instead of subtracting them.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "equity-composition",
+        "signed-numbers"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-q07",
+      "module": "m1",
+      "topic": "ratios",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "A company has borrowings of ₹450 crore and equity of ₹900 crore. What is its debt-to-equity ratio?",
+      "type": "numeric",
+      "answer": 0.5,
+      "check": "debt_equity(450,900)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Divide borrowings by equity. The answer is a plain ratio.",
+      "solutionSteps": [
+        "Debt-to-equity = 450 / 900.",
+        "The ratio is 0.5 times."
+      ],
+      "commonMistake": "Using total liabilities instead of borrowings in the numerator.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "ratios",
+        "debt-to-equity"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-q08",
+      "module": "m1",
+      "topic": "accounting-equation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "question": "A company has total assets of ₹760 lakh and total liabilities of ₹510 lakh. What is its equity?",
+      "type": "mcq",
+      "options": [
+        "₹230 lakh",
+        "₹250 lakh",
+        "₹270 lakh",
+        "₹510 lakh"
+      ],
+      "correctIndex": 1,
+      "check": "760-510",
+      "answer": 250,
+      "hint": "Equity = Assets minus Liabilities.",
+      "solutionSteps": [
+        "Equity = 760 - 510.",
+        "760 - 510 = 250, so equity is ₹250 lakh."
+      ],
+      "commonMistake": "Confusing equity with liabilities, which would give ₹510 lakh.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "solve-for-missing"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-q09",
+      "module": "m1",
+      "topic": "equity-roll-forward",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "Using the expanded equation, a business has capital of ₹80 lakh, revenue of ₹150 lakh, expenses of ₹110 lakh and dividends of ₹15 lakh. What is its closing equity?",
+      "type": "numeric",
+      "answer": 105,
+      "check": "80+150-110-15",
+      "unit": "₹ lakh",
+      "hint": "Equity = Capital + Revenue - Expenses - Dividends.",
+      "solutionSteps": [
+        "Start with capital 80, add revenue 150, subtract expenses 110 and dividends 15.",
+        "80 + 150 - 110 - 15 = 105, so equity is ₹105 lakh."
+      ],
+      "commonMistake": "Subtracting revenue, or failing to subtract dividends.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "expanded-equation"
+      ]
+    },
+    {
+      "id": "m1-accounting-equation-q10",
+      "module": "m1",
+      "topic": "ratios",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "A company has equity of ₹315 crore and total assets of ₹630 crore. What percent of its total assets is equity?",
+      "type": "numeric",
+      "answer": 50.0,
+      "check": "pct(315,630)",
+      "unit": "%",
+      "hint": "Equity ratio = equity divided by total assets, times 100.",
+      "solutionSteps": [
+        "Equity ratio = 315 / 630 x 100.",
+        "It is 50 percent."
+      ],
+      "commonMistake": "Using liabilities in place of total assets.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "ratios",
+        "equity-ratio"
+      ]
+    }
+  ]
+}

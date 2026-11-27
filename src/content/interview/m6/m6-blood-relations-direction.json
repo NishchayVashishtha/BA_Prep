@@ -1,0 +1,43 @@
+{
+  "lesson": "m6-blood-relations-direction",
+  "module": "m6",
+  "questions": [
+    { "id": "m6-blood-relations-direction-i01", "category": "technical",
+      "question": "A puzzle gives you a long chain of relations and directions in one paragraph. How do you structure it before answering?",
+      "whatInterviewerIsTesting": "Whether you can break an ambiguous statement into clean, checkable facts rather than guessing from the whole paragraph.",
+      "modelAnswer": "I list each statement as a separate fact in a table: person, gender (if given), relation to whom, and direction with distance. I draw a family tree or a coordinate sketch from those facts only. Then I check each fact against the drawing and only then answer the question asked, using the net values (net east-west, net north-south) for direction questions.",
+      "followUps": [
+        { "q": "What if a gender is not given?", "a": "I do not assume it. I list both possibilities and see if the question's answer changes. If it changes, the puzzle needs the gender and I say so." },
+        { "q": "How do you avoid mixing up left and right turns?", "a": "I use bearings: North 0, East 90, South 180, West 270. Right adds 90, left subtracts 90, and I take the result mod 360." }
+      ],
+      "commonMistakes": ["Reading the whole paragraph once and answering from memory", "Drawing the tree before writing each fact down", "Treating an unknown gender as male by default"],
+      "priority": "P0" },
+    { "id": "m6-blood-relations-direction-i02", "category": "case",
+      "question": "You are given a logic problem with two answers that both fit the statements. What do you do?",
+      "whatInterviewerIsTesting": "How you handle an underdetermined problem: do you notice it, state the assumption, and pick a defensible path, or do you claim a false certainty?",
+      "modelAnswer": "First I check whether the question actually changes between the two cases. If the answer is the same, I give it and note that the data is consistent with both. If it differs, I say that the data is not enough, name the missing fact (for example, a gender or a direction), and state the answer under the most likely assumption, clearly marked as an assumption. I do not pretend certainty.",
+      "followUps": [
+        { "q": "Would you wait for more data in a real job?", "a": "Yes, when a decision depends on it. In a timed test I move on with a labelled assumption and flag it." }
+      ],
+      "commonMistakes": ["Picking one answer silently", "Spending too long trying to force a unique answer", "Not stating the assumption made"],
+      "priority": "P0" },
+    { "id": "m6-blood-relations-direction-i03", "category": "technical",
+      "question": "A map-based field report says a delivery van went 5 km north and 12 km east. A colleague says the van is 17 km from the depot. How do you check this?",
+      "whatInterviewerIsTesting": "Whether you know distance vs displacement and can test a claim with a quick calculation.",
+      "modelAnswer": "The 17 km is the sum of the two legs, which is the path length, not the distance from the depot. The straight-line distance is √(5² + 12²) = 13 km, because north and east legs are perpendicular. So the colleague mixed up distance travelled with displacement. I would correct the report and note which number it should use.",
+      "followUps": [
+        { "q": "When would 17 km be the right number?", "a": "When the question asks for the total distance travelled, or the total fuel or road length covered." }
+      ],
+      "commonMistakes": ["Adding the legs to get the straight-line distance", "Forgetting that Pythagoras needs perpendicular legs"],
+      "priority": "P1" },
+    { "id": "m6-blood-relations-direction-i04", "category": "fit",
+      "question": "Why does a Business Analyst need logical reasoning skills like blood relations and direction sense?",
+      "whatInterviewerIsTesting": "Whether you can link a puzzle skill to a real analyst habit: structured thinking, checking data, and avoiding wrong assumptions.",
+      "modelAnswer": "A business analyst often gets messy descriptions of how a process or a dataset is linked, such as which team reports to which, or which records belong together. The skill is the same as in the puzzles: list facts one by one, do not assume missing details, and check the final answer against every fact. Direction and distance logic also helps when reading location or route data.",
+      "followUps": [
+        { "q": "Give an example of an assumption you would avoid.", "a": "Assuming a record's owner or gender-like attribute from a name alone, when the data does not say it." }
+      ],
+      "commonMistakes": ["Saying the puzzles are just tricks with no link to work", "Giving a generic answer without an example"],
+      "priority": "P1" }
+  ]
+}

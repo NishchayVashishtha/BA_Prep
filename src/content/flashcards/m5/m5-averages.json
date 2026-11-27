@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-averages",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-averages-f01",
+      "topic": "Average formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Average of n values",
+      "back": "Average = sum of values / n. Get the sum first, then divide."
+    },
+    {
+      "id": "m5-averages-f02",
+      "topic": "Average change",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "A value is added or replaced: how does the average change?",
+      "back": "New average = old average + (new value - old value) / n, where n is the count after the change."
+    },
+    {
+      "id": "m5-averages-f03",
+      "topic": "AP average",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Average of an AP (consecutive or evenly spaced numbers)",
+      "back": "Average = (first term + last term) / 2. It equals the middle term."
+    },
+    {
+      "id": "m5-averages-f04",
+      "topic": "Weighted average",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Average of groups with different sizes",
+      "back": "Weighted average = sum of (value x weight) / sum of weights. Use headcount or revenue as the weight."
+    },
+    {
+      "id": "m5-averages-f05",
+      "topic": "Equal time vs equal distance",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Average speed for equal distances (a and b kmph)?",
+      "back": "Harmonic mean: 2ab / (a + b). For equal TIME, average speed is simply (a + b) / 2."
+    },
+    {
+      "id": "m5-averages-f06",
+      "topic": "Average growth vs CAGR",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why not average growth rates?",
+      "back": "Growth compounds. Use CAGR = (end / start) to the power 1/years, minus 1. Simple averaging overstates or misstates the result."
+    },
+    {
+      "id": "m5-averages-f07",
+      "topic": "Replacement in a group",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "A value leaves and a new one joins. What do you do?",
+      "back": "Work with totals: subtract the leaver, add the joiner, then divide by the new headcount. Do not divide by the old headcount."
+    },
+    {
+      "id": "m5-averages-f08",
+      "topic": "Fraction-percent pair",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What is 1/8 as a percent?",
+      "back": "12.5%. Useful: 1/8 = 12.5%, 1/4 = 25%, 3/8 = 37.5%."
+    },
+    {
+      "id": "m5-averages-f09",
+      "topic": "Average of even numbers",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Average of the first 30 even numbers?",
+      "back": "31. For the first n even numbers, the average is n + 1."
+    },
+    {
+      "id": "m5-averages-f10",
+      "topic": "Thirds and twelfths",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What is 1/12 as a percent (approx.)?",
+      "back": "8.33%. It is 1/12 = 0.0833, so about 8.33%."
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+---
+id: m2-capm-wacc
+module: m2
+title: CAPM and WACC
+priority: P0
+estMinutes: 100
+prerequisites: [m2-tvm, m2-cash-flow-types]
+days: [3]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Learn how to estimate the return an investor expects (cost of equity with CAPM), the cost of debt, and the blended discount rate (WACC) used to value a company.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Cost of capital** is the return investors and lenders require for the money they put in. It is the opportunity cost of that money, so it is the discount rate in a DCF.
+- **CAPM** gives the cost of equity: Ke = rf + beta x ERP. Risk-free rate plus a risk-adjusted equity premium.
+- **Beta** measures how much a stock moves with the market. Beta above 1 means more volatile than the market; below 1 means less volatile.
+- **Cost of debt** is the yield the company pays today on new borrowing (not the old coupon). After tax it is Kd x (1 - t), because interest is tax deductible.
+- **WACC** = (E/V) x Ke + (D/V) x Kd x (1 - t). Use market values for E and D, not book values.
+- **Unlever and relever beta** (Hamada): bu = bl / (1 + (1 - t) x D/E) and bl = bu x (1 + (1 - t) x D/E). Use this to get beta for an unlisted company from listed peers.
+- More debt (up to a point) lowers WACC because of the tax shield, but it raises Ke and the risk of distress.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Explain cost of capital as the opportunity cost of money, in simple words, to a non-finance person.
+- Compute the cost of equity with CAPM and explain what beta means.
+- Compute the after-tax cost of debt and the weighted average cost of capital (WACC).
+- Unlever a peer's beta, relever it at a target capital structure, and explain why this matters for an unlisted company.
+- Explain how WACC changes with leverage, and why a 1 percentage point change in WACC moves the valuation a lot.
+- Answer the standard interview walk-through: "Walk me through WACC and each input for an Indian company."
+
+## Why this matters at PS
+
+Business Analysts at PS build financial models and valuation analyses, and a DCF is only as good as its discount rate. A DCF that uses 10% instead of 14% can show a company worth about 80% more (for a growing perpetuity with 5% growth, ₹2,000 crore against ₹1,111 crore), so the team needs analysts who can justify each input. The interviewers will test whether you know where each input comes from (risk-free rate, beta, equity risk premium), and whether you understand why a small change in WACC changes the answer so much. Treat this lesson as the bridge between the time value of money you learnt earlier and the valuation work you will do on the job.
+
+## L0 Intuition
+
+Imagine your friend asks to borrow ₹1,00,000 from you for one year. You will lend it only if the return you expect covers what you could earn elsewhere (say a fixed deposit) plus a reward for the risk that your friend may not pay you back. That expected return is your **required return**, and in finance it is called the **cost of capital** from the point of view of the company receiving the money.
+
+A company raises money in two main ways. It borrows from banks or issues bonds (debt), and it sells ownership shares (equity). Each source has a cost. The company's **WACC** is simply the average of those two costs, weighted by how much of each the company uses. If a company is 60% equity and 40% debt, and equity costs 14.8% while debt costs 7.5% after tax, its blended cost is about 11.9%.
+
+Why does this matter for valuation? A DCF asks: "What are the future free cash flows worth today?" To answer, you must discount them at a rate that reflects how risky those cash flows are. That rate is the WACC, and it is the price the company's capital providers expect. Use a rate that is too low and you overpay. Use a rate that is too high and you undervalue a good business.
+
+<Callout type="hinglish" title="Ek line mein">
+Cost of capital = "investors ko kitna return chahiye, risk ke hisaab se." Yeh hi discount rate hai.
+</Callout>
+
+## L1 Mechanics
+
+### 1. Risk and return, and why diversification matters
+
+Investors dislike risk, so they demand more return for riskier assets. Risk has two parts:
+
+- **Idiosyncratic (company-specific) risk**: a factory fire, a bad product launch, a fraud. You can remove most of it by holding many stocks.
+- **Systematic (market) risk**: recession, interest-rate changes, a budget shock. Every stock is exposed to it, so diversification cannot remove it.
+
+Because investors can diversify away idiosyncratic risk for free, the market does not pay extra return for it. Only **systematic risk** earns a premium. CAPM measures that risk with beta.
+
+### 2. Beta
+
+Beta tells you how much a stock moves compared with the market:
+
+$$\beta = \frac{\text{Cov}(R_i, R_m)}{\text{Var}(R_m)}$$
+
+Here $R_i$ is the stock's return, $R_m$ is the market return, Cov is covariance (how the two move together), and Var is the variance of the market. Beta is also the slope of the regression line of stock returns on market returns.
+
+- Beta = 1: the stock moves in line with the market.
+- Beta greater than 1: amplifies market moves (for example, a luxury or capital-goods company).
+- Beta between 0 and 1: defensive (for example, FMCG or utilities).
+- Beta less than 0: moves against the market (rare; gold is sometimes cited).
+
+<Callout type="hinglish" title="Beta ka matlab">
+Beta 1.2 ka matlab: agar market 10% gira, to yeh stock lagbhag 12% girega. Market 10% upar, to yeh lagbhag 12% upar.
+</Callout>
+
+### 3. The risk-free rate
+
+The risk-free rate (rf) is the return on an asset with no default risk. In India the usual proxy is the yield on the **10-year Government of India security (G-sec)**. Two matching rules matter:
+
+- **Currency**: the cash flows and the rate must be in the same currency. Rupee cash flows need a rupee rate.
+- **Horizon**: a long-life company or DCF is best matched with a long-dated government bond, usually the 10-year.
+
+<Callout type="verify" title="Risk-free rate (live number)">
+The 10-year G-sec yield of about 7.0 percent used in this lesson is **illustrative, not current**. Check the live yield on the RBI website (rbi-home) or the CCIL or NSE government-securities data before you use it. In an interview, say: "Around 7 percent, but I would verify the live 10-year G-sec yield on the RBI or CCIL site on the day."
+</Callout>
+
+### 4. The equity risk premium (ERP)
+
+The **equity risk premium** is the extra return that the average stock investor demands over the risk-free rate, for holding the market portfolio. It can be estimated two ways:
+
+- **Historical ERP**: average past return on stocks minus average past return on bonds. Simple, but sensitive to the period chosen.
+- **Implied ERP**: the expected market return that makes today's index level equal the present value of expected cash flows, minus the risk-free rate. Damodaran publishes this each year.
+
+For India, the common approach is to start with a mature-market ERP (for example, the US figure) and add a **country risk premium** because India has extra political and currency risk. Damodaran's online data publishes country risk premiums.
+
+<Callout type="verify" title="Equity risk premium for India (live number)">
+The 6.5 percent ERP used here is **illustrative, not current**. Check the Damodaran Online country risk premium page (damodaran-online) for the current mature-market ERP and India's country risk premium, and add them in the way the page describes. In an interview say: "Around 6.5 percent, but I would check Damodaran's latest country risk premium data."
+</Callout>
+
+Watch for **double counting**. If you use a country-adjusted ERP, do not also add a separate "India risk" premium to Ke.
+
+### 5. CAPM: the cost of equity
+
+The Capital Asset Pricing Model says:
+
+$$K_e = r_f + \beta \times \text{ERP}$$
+
+The cost of equity is the risk-free rate plus beta times the equity risk premium. A beta of 1.2 with rf = 7% and ERP = 6.5% gives Ke = 7% + 1.2 x 6.5% = 14.8%.
+
+For a **small unlisted company** you may add a size or company-specific premium because it is riskier than the listed peers. This add-on is judgement, so state it explicitly and justify it.
+
+### 6. Cost of debt
+
+The **pre-tax cost of debt (Kd)** is the rate the company would pay today on new borrowing with similar risk. It is **not** the coupon on an old loan, because the coupon reflects past market rates. For a bond that is traded, use its yield to maturity (YTM). For a bank loan, use the current lending rate.
+
+Interest is tax deductible, so the government effectively pays part of it. The **after-tax cost of debt** is:
+
+$$K_d^{after} = K_d \times (1 - t)$$
+
+With Kd = 10% and t = 25%, the after-tax cost is 10% x 0.75 = 7.5%.
+
+<Callout type="verify" title="Corporate tax rate (check the current rate)">
+Many domestic Indian companies have used an effective rate of about 25.17 percent under the concessional regime (section 115BAA of the Income Tax Act). Check the current rate on the Income Tax portal or the ICAI and state which rate you used. This lesson uses a round 25 percent for simple arithmetic.
+</Callout>
+
+<Callout type="mistake" title="Coupon is not the cost of debt">
+A bond issued five years ago at 9 percent coupon may trade at a yield of 8 percent today. Use the yield the company would pay today, not the old coupon.
+</Callout>
+
+### 7. WACC
+
+Weights come from the **market values** of equity and debt:
+
+- E = market value of equity (share price x shares outstanding, also called market cap)
+- D = market value of debt (use book value of debt if market value is not available, and say so)
+- V = E + D
+
+$$\text{WACC} = \frac{E}{V} K_e + \frac{D}{V} K_d (1 - t)$$
+
+Why market values? Cost of capital is the return investors demand **today** on the value they currently hold. Book values reflect what was paid years ago. If a company's shares trade at five times book value, book weights would understate equity and bias the WACC.
+
+Why is Ke usually greater than Kd? Shareholders are the last to be paid and bear more risk than lenders who have a legal claim and often collateral. So Ke is higher, and the after-tax Kd is lower still because of the tax shield.
+
+### 8. Levered and unlevered beta (Hamada)
+
+The beta you observe in the market (the **levered** beta, bl) reflects both the business risk and the financial risk from debt. To compare companies with different debt levels, strip out the debt effect to get the **unlevered** (asset) beta, bu:
+
+$$b_u = \frac{b_l}{1 + (1 - t)\frac{D}{E}}$$
+
+To apply the beta to a company with a different capital structure, relever it:
+
+$$b_l = b_u \times \left(1 + (1 - t)\frac{D}{E}\right)$$
+
+**Steps to get beta for an unlisted company:**
+
+1. Find listed peers in the same business.
+2. Take each peer's levered beta and its D/E (market values).
+3. Unlever each peer's beta.
+4. Take the median of the unlevered betas (median reduces the effect of outliers).
+5. Relever the median at the target company's D/E (use a target or industry structure, not necessarily today's).
+6. Use the relevered beta in CAPM.
+
+### 9. WACC and leverage
+
+Two forces act when debt rises:
+
+- **Tax shield**: more debt means more deductible interest, so the after-tax cost of debt stays low and WACC falls.
+- **Higher risk**: more debt raises the risk for shareholders, so Ke rises (the relevered beta goes up). Beyond a point, distress costs also rise.
+
+In the textbook world without taxes, Modigliani and Miller showed that leverage does not change firm value. With taxes, debt adds value through the tax shield. In practice, the optimal level is a balance between these, and the WACC curve is often U-shaped.
+
+### 10. Where WACC is used
+
+- **DCF**: WACC is the discount rate for free cash flow to the firm (FCFF). Enterprise value = PV of FCFF at WACC.
+- **Hurdle rate**: a project is accepted if its IRR is greater than the WACC (or the project-specific rate, if risk differs).
+- **Project vs company WACC**: a company's WACC is right only for projects with the same risk as the company. A risky new venture needs its own, higher rate.
+- **FCFE**: for free cash flow to equity, discount at Ke, not WACC, because FCFE already reflects debt flows.
+
+### Mini glossary
+
+| Term | Meaning in one line |
+|---|---|
+| rf | Risk-free rate, usually the 10-year G-sec yield |
+| ERP | Extra return the market demands over rf |
+| Beta | Sensitivity of the stock to market moves |
+| Ke | Cost of equity, from CAPM |
+| Kd | Pre-tax cost of debt, today's borrowing rate |
+| WACC | Blended after-tax cost of capital |
+
+<Callout type="tip" title="Sanity ranges">
+For a stable Indian listed company, WACC often lands in the high single digits to low teens. If you get 25 percent or 3 percent, recheck the inputs before you present it.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="CAPM cost of equity for a cement company" time="3 min" difficulty="easy">
+
+**Problem.** Himalaya Cement Ltd (fictional) has a beta of 1.2. Assume (illustrative) a risk-free rate of 7% and an equity risk premium of 6.5%. What is its cost of equity?
+
+**Solution.**
+1. Use CAPM: Ke = rf + beta x ERP.
+2. Substitute: Ke = 7% + 1.2 x 6.5% = 7% + 7.8% = 14.8%.
+
+<Result expr="capm(0.07,1.2,0.065)*100" value={14.8} unit="%" />
+</WorkedExample>
+
+<WorkedExample title="After-tax cost of debt" time="2 min" difficulty="easy">
+
+**Problem.** Himalaya Cement can borrow new money at 10% pre-tax. The tax rate is 25%. What is the after-tax cost of debt?
+
+**Solution.**
+1. Use Kd x (1 - t).
+2. Substitute: 10% x (1 - 0.25) = 10% x 0.75 = 7.5%.
+
+<Result expr="0.10*(1-0.25)*100" value={7.5} unit="%" />
+</WorkedExample>
+
+<WorkedExample title="WACC with market-value weights" time="4 min" difficulty="medium">
+
+**Problem.** Himalaya Cement has market value of equity E = ₹600 crore and debt D = ₹400 crore. Ke = 14.8% (Example 1), pre-tax Kd = 10%, tax = 25%. Find WACC.
+
+**Solution.**
+1. Weights: E/V = 600/1000 = 0.60; D/V = 400/1000 = 0.40.
+2. Equity part: 0.60 x 14.8% = 8.88%.
+3. Debt part: 0.40 x 10% x 0.75 = 0.40 x 7.5% = 3.00%.
+4. WACC = 8.88% + 3.00% = 11.88%.
+
+<Result expr="wacc(600,400,capm(0.07,1.2,0.065),0.10,0.25)*100" value={11.88} unit="%" />
+</WorkedExample>
+
+<WorkedExample title="Unlever a peer beta and relever it for the target" time="5 min" difficulty="medium">
+
+**Problem.** A listed peer, Sahyadri Foods Ltd (fictional), has levered beta 1.15 and D/E of 0.5 at market values. Tax is 25%. Himalaya Cement's target D/E is 400/600 = 0.667. What beta should Himalaya use?
+
+**Solution.**
+1. Unlever the peer: bu = 1.15 / (1 + 0.75 x 0.5) = 1.15 / 1.375 = 0.836.
+2. Relever at the target: bl = 0.836 x (1 + 0.75 x 0.667) = 0.836 x 1.5 = 1.2545, about 1.25.
+3. Use 1.25 (rounded) in CAPM for Himalaya. Note that the peer's own beta of 1.15 was too low for Himalaya because Himalaya carries more debt.
+
+<Result expr="relever_beta(unlever_beta(1.15,0.5,0.25),400/600,0.25)" value={1.25} unit="" />
+</WorkedExample>
+
+<WorkedExample title="How WACC moves as leverage rises" time="5 min" difficulty="hard">
+
+**Problem.** Use the unlevered beta from Example 4 (bu = 0.836), rf = 7%, ERP = 6.5%, pre-tax Kd = 10% and tax = 25%. Compare two capital structures: D/E = 0.25 (so E/V = 0.80, D/V = 0.20) and D/E = 0.667 (E/V = 0.60, D/V = 0.40). Assume Kd stays at 10% for both (in reality it would rise at high leverage).
+
+**Solution.**
+1. At D/E = 0.25: relevered beta = 0.836 x (1 + 0.75 x 0.25) = 0.836 x 1.1875 = 0.993. Ke = 7% + 0.993 x 6.5% = 13.46%. WACC = 0.80 x 13.46% + 0.20 x 7.5% = 10.77% + 1.50% = 12.27% on rounded steps (12.26% with unrounded numbers).
+2. At D/E = 0.667: relevered beta = 1.255, Ke = 15.15%. WACC = 0.60 x 15.15% + 0.40 x 7.5% = 9.09% + 3.00% = 12.09%.
+3. WACC falls slightly as debt rises, because the tax shield outweighs the higher Ke in this range. Ke rises with leverage (13.46% and 15.15%, both above the unlevered Ke of about 12.44%), and that is the point of the exercise: the discount rate changes, not only the mix.
+
+<Result expr="wacc(0.8,0.2,capm(0.07,relever_beta(unlever_beta(1.15,0.5,0.25),0.25,0.25),0.065),0.10,0.25)*100" value={12.26} unit="%" />
+<Result expr="wacc(0.6,0.4,capm(0.07,relever_beta(unlever_beta(1.15,0.5,0.25),400/600,0.25),0.065),0.10,0.25)*100" value={12.09} unit="%" />
+</WorkedExample>
+
+<WorkedExample title="Project accept or reject using IRR against WACC" time="4 min" difficulty="medium">
+
+**Problem.** Himalaya Cement is considering a new kiln line costing ₹1,000 crore at t = 0. Expected cash flows (₹ crore) are 300 at t = 1, 400 at t = 2, 500 at t = 3 and 200 at t = 4. Its WACC is 11.88% (Example 3). Should it accept?
+
+**Solution.**
+1. Cash-flow list (t = 0 to 4): [-1000, 300, 400, 500, 200].
+2. Find IRR, the rate that makes NPV zero. Solver gives about 15.32%.
+3. Compare: IRR 15.32% is greater than WACC 11.88%, so the project earns more than the cost of its capital. Accept (assuming the project has the same risk as the company).
+
+<Result expr="irr([-1000,300,400,500,200])*100" value={15.32} unit="%" />
+</WorkedExample>
+
+<WorkedExample title="Value effect of a 1 percentage point change in WACC" time="4 min" difficulty="hard">
+
+**Problem.** A business has free cash flow to the firm of ₹100 crore this year, growing at 5% forever (Gordon growth). Find the enterprise value at WACC of 12% and at WACC of 11%. How much higher is the value at 11%?
+
+**Solution.**
+1. Gordon formula: value at t = 0 = FCF0 x (1 + g) / (WACC - g).
+2. At 12%: 100 x 1.05 / (0.12 - 0.05) = 105 / 0.07 = ₹1,500 crore.
+3. At 11%: 105 / (0.11 - 0.05) = 105 / 0.06 = ₹1,750 crore.
+4. Increase: 1,750 / 1,500 - 1 = 16.7%.
+5. Lesson: a one-point fall in WACC raised value by about one-sixth here. Sensitivity is largest when WACC is close to the growth rate.
+
+<Result expr="tv_gordon(100,0.11,0.05)" value={1750} unit="₹ crore" />
+<Result expr="(tv_gordon(100,0.11,0.05)/tv_gordon(100,0.12,0.05)-1)*100" value={16.67} unit="%" />
+</WorkedExample>
+
+## Common mistakes
+
+- **Using the coupon instead of today's yield** for the cost of debt. Use the rate the company would pay today.
+- **Using book-value weights** when the share price is far from book value. Weights must be market values.
+- **Forgetting to tax-effect Kd** in WACC, or applying tax to Ke (equity has no tax shield).
+- **Using the observed beta of an unlisted company** (there is none) or the peer's beta without unlevering and relevering.
+- **Mixing currencies or horizons**, such as a US Treasury yield for rupee cash flows, or a short T-bill rate for a 20-year DCF.
+- **Double counting the country risk** by adding a country premium to both ERP and Ke.
+
+## Practice questions
+
+<PracticeSet lesson="m2-capm-wacc" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-capm-wacc" />
+
+## L3 Interview angle
+
+Interviewers usually start with the formula, then push on the inputs: "Where would you get the risk-free rate? Why market weights? How do you get beta for a private company?" They also test judgement: "Does more debt really lower WACC, and when does it stop?" Answer in order: define the term, give the Indian source, then state the trade-off.
+
+<InterviewAngle lesson="m2-capm-wacc" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "damodaran-online", note: "Equity risk premium, country risk premium and beta data sections" }, { link: "rbi-home", note: "Government securities and yield information for the risk-free rate" }, { link: "zerodha-varsity", note: "Introductory sections on risk, return and the cost of capital" }, { link: "cfa-institute", note: "Corporate finance section on cost of capital (CFA Level I topics)" }]} />

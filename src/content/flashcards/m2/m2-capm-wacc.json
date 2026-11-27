@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-capm-wacc",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-capm-wacc-f01",
+      "topic": "cost of capital",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the cost of capital?",
+      "back": "The required return investors expect for giving the company their money. It is the opportunity cost: what they could earn on another investment of the same risk."
+    },
+    {
+      "id": "m2-capm-wacc-f02",
+      "topic": "beta",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does beta measure?",
+      "back": "Systematic (market) risk: how much a stock tends to move with the market. Beta 1 moves with the market, above 1 amplifies market moves, below 1 dampens them. Diversification removes company-specific risk but not beta risk."
+    },
+    {
+      "id": "m2-capm-wacc-f03",
+      "topic": "CAPM",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the CAPM formula for cost of equity?",
+      "back": "Ke = rf + beta x ERP. The risk-free rate plus beta times the equity risk premium."
+    },
+    {
+      "id": "m2-capm-wacc-f04",
+      "topic": "after-tax cost of debt",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the after-tax cost of debt?",
+      "back": "Kd(1 - t). Use the pre-tax current borrowing rate (yield), not the old coupon, then multiply by (1 minus tax rate) because interest is tax-deductible."
+    },
+    {
+      "id": "m2-capm-wacc-f05",
+      "topic": "WACC",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the WACC formula?",
+      "back": "WACC = (E/V) x Ke + (D/V) x Kd(1 - t), where V = E + D at market values."
+    },
+    {
+      "id": "m2-capm-wacc-f06",
+      "topic": "unlevering and relevering beta",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What are the Hamada formulas to unlever and relever beta?",
+      "back": "Unlever: bu = bl / (1 + (1 - t) x D/E). Relever: bl = bu x (1 + (1 - t) x D/E). Unlever peers first, then relever at the target company's D/E."
+    },
+    {
+      "id": "m2-capm-wacc-f07",
+      "topic": "capital structure weights",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why use market value weights in WACC instead of book values?",
+      "back": "WACC is the return investors require today, so weights should reflect what equity and debt are worth now at market prices. Book values are historical cost and can badly misstate the current mix."
+    },
+    {
+      "id": "m2-capm-wacc-f08",
+      "topic": "India inputs",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Illustrative inputs for an Indian CAPM: what rf and ERP are used, and where do you verify them?",
+      "back": "Illustrative only: 10-year G-sec yield 7.0% and ERP 6.5%. Verify on the day: the G-sec yield on RBI or CCIL sources, and the country risk premium on Damodaran's Online country risk page. Say in an interview: around these levels, I would verify the live number."
+    },
+    {
+      "id": "m2-capm-wacc-f09",
+      "topic": "tax shield and debt",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Does adding debt always lower WACC?",
+      "back": "Not always. The tax shield lowers WACC at first because after-tax debt is cheap. Beyond some leverage, higher financial distress risk raises both Kd and Ke, so WACC can rise again."
+    },
+    {
+      "id": "m2-capm-wacc-f10",
+      "topic": "discount rates by cash flow",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Which discount rate goes with which cash flow?",
+      "back": "FCFF (before debt holders) is discounted at WACC. FCFE (after debt holders are paid) is discounted at Ke. Mixing the two causes double counting or understated value."
+    }
+  ]
+}

@@ -1,0 +1,1820 @@
+{
+ "lesson": "m5-di-intro",
+ "module": "m5",
+ "practice": [
+  {
+   "id": "m5-di-intro-p01",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "The table shows Brahma Logistics revenue for two years. What is the percentage growth in revenue from FY23 to FY24?",
+   "data": {
+    "kind": "table",
+    "title": "Brahma Logistics revenue",
+    "columns": [
+     "Year",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "FY23",
+      480
+     ],
+     [
+      "FY24",
+      600
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Growth = (new minus old) divided by old. Shortcut: 600 is 480 times 1.25, so growth is 25%.",
+   "solutionSteps": [
+    "Change = 600 minus 480 = 120.",
+    "Base is the old year: 120 / 480 = 0.25, so 25%. Shortcut: 480 is 4 parts, 120 is 1 part, so 1/4 = 25%."
+   ],
+   "commonMistake": "Dividing by the new year (120 / 600 = 20%). The base is always the old year.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "growth",
+    "table",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "20.0% (divided by the new year)",
+    "25.0%",
+    "125.0% (new year as a ratio, not growth)",
+    "120.0% (absolute change read as percent)"
+   ],
+   "correctIndex": 1,
+   "check": "pct_change(480,600)",
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p02",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "What is Nilgiri Foods share of the total revenue of these four firms?",
+   "data": {
+    "kind": "table",
+    "title": "Industry revenue FY24 by firm",
+    "columns": [
+     "Firm",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "Godavari Textiles",
+      320
+     ],
+     [
+      "Vindhya Logistics",
+      180
+     ],
+     [
+      "Nilgiri Foods",
+      250
+     ],
+     [
+      "Tapti Pharma",
+      250
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Share = part divided by the whole. Total is 320 + 180 + 250 + 250 = 1,000. Shortcut: 250 is one quarter of 1,000.",
+   "solutionSteps": [
+    "Total = 320 + 180 + 250 + 250 = 1,000.",
+    "Share = 250 / 1,000 = 25%. Shortcut: 250 out of 1,000 is one quarter."
+   ],
+   "commonMistake": "Using the wrong denominator, such as the other firms total or a single competitor.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "share",
+    "table",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "33.3% (divided by the other three firms only)",
+    "78.1% (compared with Godavari instead of total)",
+    "75.0% (the other three firms share)",
+    "25.0%"
+   ],
+   "correctIndex": 3,
+   "check": "pct(250,1000)",
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p03",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "Which firm has the highest EBITDA margin (EBITDA divided by revenue), and what is that margin?",
+   "data": {
+    "kind": "table",
+    "title": "EBITDA and revenue by firm, FY24",
+    "columns": [
+     "Firm",
+     "Revenue",
+     "EBITDA"
+    ],
+    "rows": [
+     [
+      "Sahyadri Motors",
+      400,
+      52
+     ],
+     [
+      "Yamuna Retail",
+      620,
+      62
+     ],
+     [
+      "Konkan Dairy",
+      250,
+      40
+     ],
+     [
+      "Malabar Spices",
+      500,
+      75
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Margin = EBITDA / revenue for each row. Shortcut: 40 / 250 is 16%, and 75 / 500 is only 15%, so compare quickly without full division.",
+   "solutionSteps": [
+    "Margins: Sahyadri 52/400 = 13%, Yamuna 62/620 = 10%, Konkan 40/250 = 16%, Malabar 75/500 = 15%.",
+    "Highest is Konkan Dairy at 16%. Largest revenue or largest EBITDA does not decide margin."
+   ],
+   "commonMistake": "Picking the firm with the largest revenue or the largest EBITDA. Margin needs a ratio, not an absolute value.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "margin",
+    "table",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "16.0% (Konkan Dairy)",
+    "10.0% (Yamuna Retail, largest revenue)",
+    "15.0% (Malabar Spices, largest EBITDA)",
+    "13.0% (Sahyadri Motors)"
+   ],
+   "correctIndex": 0,
+   "check": "100*ebitda_margin(40,250)",
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p04",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "What is the average annual revenue of Ganga Software across FY21 to FY24?",
+   "data": {
+    "kind": "bar",
+    "title": "Ganga Software revenue",
+    "columns": [
+     "Year",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "FY21",
+      120
+     ],
+     [
+      "FY22",
+      150
+     ],
+     [
+      "FY23",
+      200
+     ],
+     [
+      "FY24",
+      190
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Average = sum of values divided by the number of values. Shortcut: 660 / 4, and 4 x 165 = 660.",
+   "solutionSteps": [
+    "Sum = 120 + 150 + 200 + 190 = 660.",
+    "Average = 660 / 4 = 165."
+   ],
+   "commonMistake": "Confusing average with median or total. The average divides by all four years.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "average",
+    "bar",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "₹170 crore (middle value, not average)",
+    "₹660 crore (total, not average)",
+    "₹165 crore",
+    "₹157 crore (first three years only)"
+   ],
+   "correctIndex": 2,
+   "check": "mean([120,150,200,190])",
+   "unit": "₹"
+  },
+  {
+   "id": "m5-di-intro-p05",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "What is the gap, in ₹ crore, between the peak net profit year and the FY24 net profit?",
+   "data": {
+    "kind": "line",
+    "title": "Yamuna Retail net profit",
+    "columns": [
+     "Year",
+     "Net profit"
+    ],
+    "rows": [
+     [
+      "FY22",
+      40
+     ],
+     [
+      "FY23",
+      55
+     ],
+     [
+      "FY24",
+      48
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Peak = 55 in FY23. Gap = 55 minus 48. Shortcut: a difference of two nearby numbers is quick mental subtraction.",
+   "solutionSteps": [
+    "Peak net profit = 55 (FY23).",
+    "Gap = 55 minus 48 = 7 (₹ crore)."
+   ],
+   "commonMistake": "Comparing with FY22 instead of the peak year, or giving a percentage when the question asks for an absolute gap.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "difference",
+    "line",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "₹15 crore (FY23 minus FY22)",
+    "₹7 crore",
+    "₹8 crore (FY24 minus FY22)",
+    "12.7% (gap as percent of peak, not ₹ crore)"
+   ],
+   "correctIndex": 1,
+   "check": "max([40,55,48]) - 48",
+   "unit": "₹"
+  },
+  {
+   "id": "m5-di-intro-p06",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "What is Chambal Pharma revenue as a multiple of its EBITDA? Give the answer to 2 decimal places.",
+   "data": {
+    "kind": "table",
+    "title": "Chambal Pharma FY24",
+    "columns": [
+     "Item",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Revenue",
+      500
+     ],
+     [
+      "EBITDA",
+      75
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Ratio = revenue divided by EBITDA. Shortcut: 500/75 = 20/3, which is 6.67.",
+   "solutionSteps": [
+    "Ratio = 500 / 75.",
+    "Simplify: divide top and bottom by 25 to get 20 / 3 = 6.67."
+   ],
+   "commonMistake": "Flipping the ratio (EBITDA divided by revenue gives 0.15) or rounding too early.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "ratio",
+    "table"
+   ],
+   "type": "numeric",
+   "answer": 6.67,
+   "check": "round(500/75,2)",
+   "tolerance": 0.01,
+   "unit": "x"
+  },
+  {
+   "id": "m5-di-intro-p07",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "In a pie chart of this revenue mix, what angle (in degrees) does the Services slice make at the centre?",
+   "data": {
+    "kind": "pie",
+    "title": "Ganga Software revenue mix FY24",
+    "columns": [
+     "Segment",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Cloud",
+      40
+     ],
+     [
+      "Services",
+      35
+     ],
+     [
+      "Licences",
+      25
+     ]
+    ],
+    "unit": "%"
+   },
+   "hint": "A full pie is 360 degrees, so 1 percent is 3.6 degrees. Shortcut: 35 x 3.6 = 126.",
+   "solutionSteps": [
+    "Angle = share percent x 3.6.",
+    "Services angle = 35 x 3.6 = 126 degrees."
+   ],
+   "commonMistake": "Using the percent directly as the angle, or dividing 35 by 360 instead of multiplying by 3.6.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 40,
+   "tags": [
+    "pie",
+    "angle",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "35 degrees (percent value used as angle)",
+    "180 degrees (half circle)",
+    "9.7% (slice as share of the circle)",
+    "126 degrees"
+   ],
+   "correctIndex": 3,
+   "check": "35*3.6",
+   "unit": ""
+  },
+  {
+   "id": "m5-di-intro-p08",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "By how many percentage points did the Exports share of total revenue change from FY23 to FY24? Give 1 decimal place.",
+   "data": {
+    "kind": "stacked-bar",
+    "title": "Industry revenue by segment (₹ crore)",
+    "columns": [
+     "Year",
+     "Retail",
+     "Industrial",
+     "Exports"
+    ],
+    "rows": [
+     [
+      "FY23",
+      300,
+      150,
+      50
+     ],
+     [
+      "FY24",
+      330,
+      170,
+      100
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Share FY23 = 50/500 = 10%. Share FY24 = 100/600 = 16.7%. Change = 16.7 minus 10 = 6.7 points. Shortcut: 100/600 is one sixth, about 16.7%.",
+   "solutionSteps": [
+    "Totals: FY23 = 500, FY24 = 600.",
+    "Exports share: FY23 = 10%, FY24 = 16.7%. Change = 6.7 percentage points."
+   ],
+   "commonMistake": "Saying the answer is percent growth (100%) instead of a change in share points.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "share-change",
+    "stacked-bar",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "6.7 percentage points",
+    "100.0% (growth in exports revenue, not share)",
+    "10.0% (FY23 share only)",
+    "16.7% (FY24 share only)"
+   ],
+   "correctIndex": 0,
+   "check": "round(pct(100,600)-pct(50,500),1)",
+   "unit": ""
+  },
+  {
+   "id": "m5-di-intro-p09",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "Aravalli Cement total revenue is ₹1,800 crore. How much revenue, in ₹ crore, comes from Exports?",
+   "data": {
+    "kind": "pie",
+    "title": "Aravalli Cement revenue split FY24 (total ₹1,800 crore)",
+    "columns": [
+     "Channel",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Domestic",
+      55
+     ],
+     [
+      "Exports",
+      30
+     ],
+     [
+      "Services",
+      15
+     ]
+    ],
+    "unit": "%"
+   },
+   "hint": "Slice value = total x share. Shortcut: 10% of 1,800 is 180, so 30% is 3 x 180 = 540.",
+   "solutionSteps": [
+    "Exports share = 30%.",
+    "Revenue = 30% of 1,800 = 540 ₹ crore."
+   ],
+   "commonMistake": "Using the Domestic slice, or approximating 30% as one third.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "pie",
+    "absolute",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "₹990 crore (Domestic slice)",
+    "₹600 crore (one third instead of 30%)",
+    "₹540 crore",
+    "₹30 crore (percent not converted to rupees)"
+   ],
+   "correctIndex": 2,
+   "check": "1800*30/100",
+   "unit": "₹"
+  },
+  {
+   "id": "m5-di-intro-p10",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "In Q2, what share of total revenue does Beverages contribute? Give 1 decimal place.",
+   "data": {
+    "kind": "stacked-bar",
+    "title": "Malnad Foods product revenue by quarter (₹ crore)",
+    "columns": [
+     "Quarter",
+     "Dairy",
+     "Snacks",
+     "Beverages"
+    ],
+    "rows": [
+     [
+      "Q1",
+      40,
+      35,
+      25
+     ],
+     [
+      "Q2",
+      45,
+      30,
+      35
+     ],
+     [
+      "Q3",
+      50,
+      40,
+      30
+     ],
+     [
+      "Q4",
+      55,
+      45,
+      40
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Q2 total = 45 + 30 + 35 = 110. Share = 35 / 110. Shortcut: 35/110 is a little under one third, so about 31.8%.",
+   "solutionSteps": [
+    "Q2 total = 110.",
+    "Beverages share = 35 / 110 = 31.8%."
+   ],
+   "commonMistake": "Using the sum of the other two segments as the base, or reading the wrong row.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "stacked-total",
+    "segment-share",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "35.0% (raw Beverages value taken as percent)",
+    "31.8%",
+    "46.7% (Beverages against Dairy and Snacks only)",
+    "27.3% (Snacks share instead)"
+   ],
+   "correctIndex": 1,
+   "check": "round(pct(35,110),1)",
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p11",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "In which year did units sold grow the most, in percentage terms over the previous year?",
+   "data": {
+    "kind": "line",
+    "title": "Sahyadri Motors units sold (thousands)",
+    "columns": [
+     "Year",
+     "Units"
+    ],
+    "rows": [
+     [
+      "FY20",
+      200
+     ],
+     [
+      "FY21",
+      180
+     ],
+     [
+      "FY22",
+      230
+     ],
+     [
+      "FY23",
+      260
+     ],
+     [
+      "FY24",
+      275
+     ]
+    ],
+    "unit": "thousand units"
+   },
+   "hint": "Compute year-on-year growth for each year: FY21 -10%, FY22 27.8%, FY23 13.0%, FY24 5.8%. Shortcut: 50 on a base of 180 is about 28%, the biggest jump.",
+   "solutionSteps": [
+    "FY22 growth = (230 - 180) / 180 = 27.8%.",
+    "Other years: FY23 13.0%, FY24 5.8%, FY21 is a fall. Largest is FY22."
+   ],
+   "commonMistake": "Comparing absolute increases or using the cumulative growth from FY20 to FY24.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 70,
+   "tags": [
+    "trend",
+    "growth",
+    "line",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "13.0% in FY23",
+    "5.8% in FY24",
+    "37.5% (FY20 to FY24 cumulative)",
+    "27.8% in FY22"
+   ],
+   "correctIndex": 3,
+   "check": "pct_change(180,230)",
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p12",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "What is Ganga Software revenue per employee, in ₹ lakh? (1 crore = 100 lakh)",
+   "data": {
+    "kind": "table",
+    "title": "Revenue and headcount, FY24",
+    "columns": [
+     "Firm",
+     "Revenue",
+     "Employees"
+    ],
+    "rows": [
+     [
+      "Kaveri Textiles",
+      320,
+      1600
+     ],
+     [
+      "Brahma Logistics",
+      600,
+      2000
+     ],
+     [
+      "Ganga Software",
+      210,
+      600
+     ],
+     [
+      "Tapti Pharma",
+      500,
+      1250
+     ]
+    ],
+    "unit": "₹ crore; headcount"
+   },
+   "hint": "Revenue per head = revenue / headcount. Convert crore to lakh by multiplying by 100 first. Shortcut: 210 / 600 = 0.35 crore, so 35 lakh.",
+   "solutionSteps": [
+    "Revenue = ₹210 crore = 21,000 lakh. Headcount = 600.",
+    "Per head = 210 x 100 / 600 = 35 lakh."
+   ],
+   "commonMistake": "Forgetting to convert crore to lakh (gives 3.5 lakh), or inverting the ratio.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "revenue-per-employee",
+    "table",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "₹35 lakh",
+    "₹3.5 lakh (used 1 crore = 10 lakh)",
+    "₹285.7 lakh (ratio inverted)",
+    "₹30 lakh (Brahma Logistics per head)"
+   ],
+   "correctIndex": 0,
+   "check": "round(210*100/600,1)",
+   "unit": "₹"
+  },
+  {
+   "id": "m5-di-intro-p13",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "What combined share of the industry do Brahma Logistics and Tapti Pharma hold together?",
+   "data": {
+    "kind": "pie",
+    "title": "Industry revenue share, FY24",
+    "columns": [
+     "Firm",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Kaveri Textiles",
+      22
+     ],
+     [
+      "Brahma Logistics",
+      18
+     ],
+     [
+      "Nilgiri Foods",
+      25
+     ],
+     [
+      "Tapti Pharma",
+      15
+     ],
+     [
+      "Others",
+      20
+     ]
+    ],
+    "unit": "%"
+   },
+   "hint": "Combined share = add the two slices. Shortcut: 18 + 15 = 33, quick mental addition.",
+   "solutionSteps": [
+    "Brahma Logistics = 18%, Tapti Pharma = 15%.",
+    "Combined = 18 + 15 = 33%."
+   ],
+   "commonMistake": "Adding the wrong pair of slices, or taking one slice only.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "combined-share",
+    "pie",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "40% (Kaveri plus Brahma)",
+    "25% (Nilgiri Foods alone)",
+    "33%",
+    "38% (Brahma plus Others)"
+   ],
+   "correctIndex": 2,
+   "check": "18+15",
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p14",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "What is the revenue of Others as a percentage of the revenue of Stores? Give 1 decimal place.",
+   "data": {
+    "kind": "bar",
+    "title": "Yamuna Retail revenue by channel, FY24 (₹ crore)",
+    "columns": [
+     "Channel",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "Stores",
+      480
+     ],
+     [
+      "Online",
+      240
+     ],
+     [
+      "Franchise",
+      180
+     ],
+     [
+      "Others",
+      100
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Percent of Stores = Others / Stores x 100 = 100 / 480. Shortcut: 100/480 is a little over one fifth, about 20.8%.",
+   "solutionSteps": [
+    "Base is Stores = 480, not the total.",
+    "Others as percent of Stores = 100 / 480 = 20.8%."
+   ],
+   "commonMistake": "Using the total as the base, or reversing the two values.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 65,
+   "tags": [
+    "percentage-contribution",
+    "bar",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "10.0% (Others as share of total)",
+    "20.8%",
+    "480.0% (base reversed)",
+    "24.0% (Online as share of total)"
+   ],
+   "correctIndex": 1,
+   "check": "round(pct(100,480),1)",
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p15",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "What is Malabar Spices gross margin minus Vindhya Logistics gross margin, in percentage points? Give 1 decimal place.",
+   "data": {
+    "kind": "table",
+    "title": "Gross margin inputs, FY24",
+    "columns": [
+     "Firm",
+     "Revenue",
+     "Gross profit"
+    ],
+    "rows": [
+     [
+      "Vindhya Logistics",
+      400,
+      150
+     ],
+     [
+      "Malabar Spices",
+      300,
+      120
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Margin = gross profit / revenue. Malabar = 40%, Vindhya = 37.5%. Shortcut: 120/300 is 2/5 = 40%, and 150/400 is 3/8 = 37.5%.",
+   "solutionSteps": [
+    "Vindhya margin = 150 / 400 = 37.5%.",
+    "Malabar margin = 120 / 300 = 40%. Gap = 40 minus 37.5 = 2.5 percentage points."
+   ],
+   "commonMistake": "Giving one margin instead of the gap, or saying percent where the question asks for percentage points.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 80,
+   "tags": [
+    "compare-fractions",
+    "margin",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "37.5% (Vindhya margin, not the gap)",
+    "40.0% (Malabar margin, not the gap)",
+    "75.0% (revenue ratio, not margin)",
+    "2.5 percentage points"
+   ],
+   "correctIndex": 3,
+   "check": "round(pct(120,300)-pct(150,400),1)",
+   "unit": ""
+  },
+  {
+   "id": "m5-di-intro-p16",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "What is the combined output of all three plants in FY23 and FY24 together, in '000 tonnes?",
+   "data": {
+    "kind": "stacked-bar",
+    "title": "Narmada Steel output by plant ('000 tonnes)",
+    "columns": [
+     "Year",
+     "Plant A",
+     "Plant B",
+     "Plant C"
+    ],
+    "rows": [
+     [
+      "FY22",
+      40,
+      25,
+      15
+     ],
+     [
+      "FY23",
+      45,
+      30,
+      20
+     ],
+     [
+      "FY24",
+      50,
+      28,
+      27
+     ]
+    ],
+    "unit": "'000 tonnes"
+   },
+   "hint": "Total FY23 = 95, FY24 = 105. Sum = 200. Shortcut: add the two row totals, do not add columns.",
+   "solutionSteps": [
+    "FY23 total = 45 + 30 + 20 = 95.",
+    "FY24 total = 50 + 28 + 27 = 105. Together = 200."
+   ],
+   "commonMistake": "Leaving out one plant, or using the wrong year row.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 70,
+   "tags": [
+    "sum-of-segments",
+    "stacked-bar",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "200 thousand tonnes",
+    "153 thousand tonnes (Plant C left out)",
+    "210 thousand tonnes (FY24 counted twice, FY23 dropped)",
+    "175 thousand tonnes (FY22 used instead of FY24)"
+   ],
+   "correctIndex": 0,
+   "check": "(45+30+20)+(50+28+27)",
+   "unit": ""
+  },
+  {
+   "id": "m5-di-intro-p17",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "Approximately what is the revenue CAGR of Konkan Dairy from FY20 to FY24, as a percentage? Give 1 decimal place.",
+   "data": {
+    "kind": "line",
+    "title": "Konkan Dairy revenue (₹ crore)",
+    "columns": [
+     "Year",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "FY20",
+      200
+     ],
+     [
+      "FY21",
+      230
+     ],
+     [
+      "FY22",
+      265
+     ],
+     [
+      "FY23",
+      290
+     ],
+     [
+      "FY24",
+      320
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "CAGR = (end / start) to the power of 1 over years, minus 1. Shortcut: 1.125 to the 4th power is about 1.60, so CAGR is about 12.5%.",
+   "solutionSteps": [
+    "Multiple = 320 / 200 = 1.6 over 4 years.",
+    "Try 1.125: 1.125 squared = 1.266, and 1.266 squared = 1.60. So growth is 12.5% a year."
+   ],
+   "commonMistake": "Dividing total growth (60%) by 4 gives 15%, which ignores compounding.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "cagr",
+    "line",
+    "approximation"
+   ],
+   "type": "numeric",
+   "answer": 12.5,
+   "check": "round(cagr(200,320,4)*100,1)",
+   "tolerance": 0.05,
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p18",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "Aravalli Cement plans to go from ₹600 crore in FY24 to ₹800 crore in FY26. Approximately what annual CAGR does this need? Give 1 decimal place.",
+   "data": {
+    "kind": "bar",
+    "title": "Aravalli Cement revenue target (₹ crore)",
+    "columns": [
+     "Year",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "FY24",
+      600
+     ],
+     [
+      "FY26 target",
+      800
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Two years, so take the square root of 800/600 = 4/3. Square root of 1.333 is about 1.155, so about 15.5% a year.",
+   "solutionSteps": [
+    "Multiple over 2 years = 800 / 600 = 1.333.",
+    "Annual growth = square root of 1.333 minus 1 = 15.5%."
+   ],
+   "commonMistake": "Halving the total growth (16.7%) is close but wrong because growth compounds.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 85,
+   "tags": [
+    "cagr",
+    "target",
+    "bar",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "33.3% (total growth, not annual)",
+    "16.7% (simple average of total growth)",
+    "15.5%",
+    "20.0% (gain of 200 crore over a base of 1,000 crore)"
+   ],
+   "correctIndex": 2,
+   "check": "round(cagr(600,800,2)*100,1)",
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p19",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "Narmada Steel revenue is what percent of the combined revenue of Sahyadri Motors and Yamuna Retail? Give 1 decimal place.",
+   "data": {
+    "kind": "table",
+    "title": "Revenue FY24 by firm (₹ crore)",
+    "columns": [
+     "Firm",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "Narmada Steel",
+      900
+     ],
+     [
+      "Sahyadri Motors",
+      700
+     ],
+     [
+      "Yamuna Retail",
+      400
+     ],
+     [
+      "Tungabhadra Pharma",
+      1000
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Combined base = 700 + 400 = 1,100. Share = 900 / 1,100 = 9/11, about 81.8%. Shortcut: 9/11 is a little more than 4/5, so about 82%.",
+   "solutionSteps": [
+    "Base = 700 + 400 = 1,100.",
+    "Percent = 900 / 1,100 x 100 = 81.8%."
+   ],
+   "commonMistake": "Using the total of all four firms as base, which ignores the question wording.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 85,
+   "tags": [
+    "percent-of-combined",
+    "table",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "30.0% (share of all four firms)",
+    "81.8%",
+    "128.6% (compared with Sahyadri only)",
+    "90.0% (compared with Tungabhadra)"
+   ],
+   "correctIndex": 1,
+   "check": "round(pct(900,1100),1)",
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p20",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "Wholesale is the missing segment in this table; the total is 900. What share of total revenue does Wholesale contribute? Give 1 decimal place.",
+   "data": {
+    "kind": "table",
+    "title": "Revenue by segment, FY24 (₹ crore)",
+    "columns": [
+     "Segment",
+     "Revenue"
+    ],
+    "rows": [
+     [
+      "Retail",
+      340
+     ],
+     [
+      "Exports",
+      210
+     ],
+     [
+      "Total",
+      900
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "hint": "Missing value = total minus the known rows. Then divide by total. Shortcut: Wholesale = 350, and 350/900 is a little under 4/10, about 38.9%.",
+   "solutionSteps": [
+    "Wholesale = 900 - 340 - 210 = 350.",
+    "Share = 350 / 900 = 38.9%."
+   ],
+   "commonMistake": "Forgetting to subtract both known rows, or dividing by Retail.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "missing-value",
+    "table"
+   ],
+   "type": "numeric",
+   "answer": 38.9,
+   "check": "round(pct(900-340-210,900),1)",
+   "tolerance": 0.05,
+   "unit": "%"
+  },
+  {
+   "id": "m5-di-intro-p21",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "Kaveri Textiles total cost is ₹800 crore. How much, in ₹ crore, goes to staff and marketing together?",
+   "data": {
+    "kind": "pie",
+    "title": "Kaveri Textiles cost structure, FY24 (total cost ₹800 crore)",
+    "columns": [
+     "Cost head",
+     "Share"
+    ],
+    "rows": [
+     [
+      "Raw materials",
+      45
+     ],
+     [
+      "Staff",
+      25
+     ],
+     [
+      "Power and fuel",
+      12
+     ],
+     [
+      "Marketing",
+      8
+     ],
+     [
+      "Others",
+      10
+     ]
+    ],
+    "unit": "%"
+   },
+   "hint": "Combined share = 25 + 8 = 33%. Amount = 33% of 800. Shortcut: 10% of 800 is 80, so 33% is about 264.",
+   "solutionSteps": [
+    "Staff plus marketing = 25% + 8% = 33% of cost.",
+    "Amount = 33% of 800 = 264 ₹ crore."
+   ],
+   "commonMistake": "Adding the percent shares and forgetting to apply them to total cost, or adding the wrong heads.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 80,
+   "tags": [
+    "cost-split",
+    "pie",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "₹200 crore (staff only)",
+    "₹360 crore (power and fuel added in)",
+    "₹33 crore (percent added, not converted)",
+    "₹264 crore"
+   ],
+   "correctIndex": 3,
+   "check": "800*(25+8)/100",
+   "unit": "₹"
+  },
+  {
+   "id": "m5-di-intro-p22",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "Kaveri Lite has fixed costs of ₹35 lakh a year. How many units must it sell to break even?",
+   "data": {
+    "kind": "table",
+    "title": "Product unit economics (₹ per unit)",
+    "columns": [
+     "Product",
+     "Price",
+     "Variable cost"
+    ],
+    "rows": [
+     [
+      "Kaveri Lite",
+      500,
+      325
+     ],
+     [
+      "Brahma Pro",
+      800,
+      600
+     ],
+     [
+      "Nilgiri Mini",
+      250,
+      180
+     ],
+     [
+      "Tapti Max",
+      1200,
+      840
+     ]
+    ],
+    "unit": "₹ per unit"
+   },
+   "hint": "Break-even units = fixed costs / contribution per unit. Contribution = 500 - 325 = 175. Shortcut: 35 lakh = 3,500,000, and 3,500,000 / 175 = 20,000.",
+   "solutionSteps": [
+    "Contribution per unit = 500 - 325 = ₹175.",
+    "Break-even = 35,00,000 / 175 = 20,000 units."
+   ],
+   "commonMistake": "Using 35 lakh as 3.5 lakh, or using the wrong product row for contribution.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "breakeven",
+    "unit-economics",
+    "table",
+    "speed-maths"
+   ],
+   "type": "mcq",
+   "options": [
+    "20,000 units",
+    "2,000 units (lakh slip)",
+    "14,000 units (used Nilgiri Mini price)",
+    "17,500 units (used Brahma Pro margin)"
+   ],
+   "correctIndex": 0,
+   "check": "3500000/(500-325)",
+   "unit": ""
+  }
+ ],
+ "quiz": [
+  {
+   "id": "m5-di-intro-q01",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "The pie chart shows how Brahma Logistics' FY25 freight revenue splits by transport lane. The Rail slice is 25% of the total. What angle does the Rail slice make at the centre of the pie?",
+   "data": {
+    "kind": "pie",
+    "title": "Brahma Logistics: FY25 freight revenue by lane",
+    "columns": [
+     "Lane",
+     "Share of revenue (%)"
+    ],
+    "rows": [
+     [
+      "Road",
+      45
+     ],
+     [
+      "Rail",
+      25
+     ],
+     [
+      "Air",
+      12
+     ],
+     [
+      "Sea",
+      18
+     ]
+    ],
+    "unit": "%"
+   },
+   "options": [
+    "25° (used the % directly as degrees)",
+    "90°",
+    "72° (assumed five equal slices)",
+    "108° (read 30% instead of 25%)"
+   ],
+   "correctIndex": 1,
+   "answer": 90.0,
+   "check": "25*3.6",
+   "unit": "°",
+   "hint": "A full circle is 360 degrees, so each 1% of the pie is 3.6 degrees.",
+   "solutionSteps": [
+    "Full circle = 360 degrees, so 1% = 360 / 100 = 3.6 degrees.",
+    "Rail = 25%, so the angle = 25 x 3.6 = 90 degrees. Shortcut: 25% is a quarter of the circle, so 90 degrees straight away."
+   ],
+   "commonMistake": "Using the percentage as the angle (25 degrees). Angle = percent x 3.6, never the percent itself.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "speed-maths",
+    "pie"
+   ]
+  },
+  {
+   "id": "m5-di-intro-q02",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "The bar chart shows Vindhya Foods' quarterly revenue in FY25. By what percent is Q4 revenue higher than the average quarterly revenue of the year? Give the answer to one decimal place.",
+   "data": {
+    "kind": "bar",
+    "title": "Vindhya Foods: quarterly revenue, FY25",
+    "columns": [
+     "Quarter",
+     "Revenue (₹ crore)"
+    ],
+    "rows": [
+     [
+      "Q1",
+      200
+     ],
+     [
+      "Q2",
+      220
+     ],
+     [
+      "Q3",
+      245
+     ],
+     [
+      "Q4",
+      260
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "options": [
+    "12.4%",
+    "30.0% (compared with Q1 instead of the average)",
+    "6.1% (compared with Q3)",
+    "11.1% (divided by Q4 instead of the average)"
+   ],
+   "correctIndex": 0,
+   "answer": 12.4324,
+   "check": "pct_change(mean([200,220,245,260]), 260)",
+   "unit": "%",
+   "hint": "Average first, then growth over the average. Divide by the average, not by Q4.",
+   "solutionSteps": [
+    "Average = (200 + 220 + 245 + 260) / 4 = 925 / 4 = 231.25.",
+    "Gap = 260 - 231.25 = 28.75. Percent = 28.75 / 231.25 = 12.4%. Shortcut: 1/8 of 231 is about 28.9, just above the gap of 28.75, so the answer is just under 12.5%."
+   ],
+   "commonMistake": "Comparing Q4 with Q1 instead of the average, which gives 30%.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "bar-chart"
+   ]
+  },
+  {
+   "id": "m5-di-intro-q03",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Brahma Logistics had revenue of ₹375 crore in FY25. Management wants ₹480 crore in FY26. What growth rate does the FY26 target need, in %?",
+   "data": {
+    "kind": "table",
+    "title": "Brahma Logistics: revenue, FY25 actual and FY26 target",
+    "columns": [
+     "Year",
+     "Revenue (₹ crore)"
+    ],
+    "rows": [
+     [
+      "FY25",
+      375
+     ],
+     [
+      "FY26 target",
+      480
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "options": [
+    "21.9% (divided by the target instead of FY25)",
+    "128% (reported the ratio 480 / 375)",
+    "28%",
+    "2.8% (decimal point slip)"
+   ],
+   "correctIndex": 2,
+   "answer": 28.0,
+   "check": "pct_change(375, 480)",
+   "unit": "%",
+   "hint": "Required growth = (target - base) / base. The base is FY25.",
+   "solutionSteps": [
+    "Increase needed = 480 - 375 = 105.",
+    "Shortcut: 25% of 375 is 93.75. The remaining 11.25 is 3% of 375. So the growth is 25% + 3% = 28%."
+   ],
+   "commonMistake": "Dividing by the target (480) gives 21.9%. Always divide by the base year.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "growth"
+   ]
+  },
+  {
+   "id": "m5-di-intro-q04",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The stacked bars show Kaveri Textiles' revenue by product line. What share of total revenue in FY24 comes from Garments? Give the answer to one decimal place.",
+   "data": {
+    "kind": "stacked-bar",
+    "title": "Kaveri Textiles: revenue by product line (stacked)",
+    "columns": [
+     "Year",
+     "Yarn",
+     "Fabric",
+     "Garments"
+    ],
+    "rows": [
+     [
+      "FY23",
+      320,
+      180,
+      150
+     ],
+     [
+      "FY24",
+      350,
+      210,
+      170
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "options": [
+    "48.6% (divided by Yarn instead of the total)",
+    "32.7% (left Fabric out of the total)",
+    "26.2% (used the FY23 total of ₹650 crore)",
+    "23.3%"
+   ],
+   "correctIndex": 3,
+   "answer": 23.2877,
+   "check": "pct(170, 350+210+170)",
+   "unit": "%",
+   "hint": "Share = one segment / the total of that year's stack. Do not use another year's total.",
+   "solutionSteps": [
+    "FY24 total = 350 + 210 + 170 = 730.",
+    "Garments share = 170 / 730 = 23.3%. Shortcut: a quarter of 730 is 182.5, and 170 is a bit less than that, so the share is a bit under 25%."
+   ],
+   "commonMistake": "Dividing by a single segment (Yarn) or by the previous year's total.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "stacked-bar"
+   ]
+  },
+  {
+   "id": "m5-di-intro-q05",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Chandra Polymers' revenue grew from ₹120 crore in FY21 to ₹232 crore in FY25. What is its compound annual growth rate (CAGR) over these 4 years, in % to one decimal place?",
+   "data": {
+    "kind": "table",
+    "title": "Chandra Polymers: annual revenue",
+    "columns": [
+     "Year",
+     "Revenue (₹ crore)"
+    ],
+    "rows": [
+     [
+      "FY21",
+      120
+     ],
+     [
+      "FY25",
+      232
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "answer": 17.9,
+   "check": "cagr(120, 232, 4)*100",
+   "tolerance": 0.1,
+   "unit": "%",
+   "hint": "CAGR = (end / start)^(1 / years) - 1. Four years means the 4th root.",
+   "solutionSteps": [
+    "Ratio 232 / 120 = 1.93, which is roughly 2x.",
+    "Doubling over 4 years is about 19% a year (2^(1/4) = 1.189). Since 1.93 is a little under 2, the CAGR is below 19%. The exact 4th root gives 17.9%."
+   ],
+   "commonMistake": "Dividing total growth by 4 (93.3% / 4 = 23.3%) instead of taking the 4th root.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "cagr"
+   ]
+  },
+  {
+   "id": "m5-di-intro-q06",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The line chart shows Nirmal Pharma's annual revenue from FY20 to FY25. What is the highest year-on-year revenue growth in any single year of this period?",
+   "data": {
+    "kind": "line",
+    "title": "Nirmal Pharma: annual revenue, FY20 to FY25",
+    "columns": [
+     "Year",
+     "Revenue (₹ crore)"
+    ],
+    "rows": [
+     [
+      "FY20",
+      310
+     ],
+     [
+      "FY21",
+      298
+     ],
+     [
+      "FY22",
+      352
+     ],
+     [
+      "FY23",
+      385
+     ],
+     [
+      "FY24",
+      430
+     ],
+     [
+      "FY25",
+      452
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "options": [
+    "18.1% (FY22)",
+    "11.7% (FY24)",
+    "7.8% (FY20 to FY25 CAGR, not yearly growth)",
+    "-3.9% (FY21, the dip)"
+   ],
+   "correctIndex": 0,
+   "answer": 18.1208,
+   "check": "max(pct_change(a, b) for a, b in [(310,298),(298,352),(352,385),(385,430),(430,452)])",
+   "unit": "%",
+   "hint": "Check each year against the one before it. Use rough ratios to shortlist, then confirm the best one.",
+   "solutionSteps": [
+    "Yearly growth: FY21 is 298 / 310 (a fall of about 3.9%), FY22 is 352 / 298 (about 18.1%), FY23 is 385 / 352 (about 9.4%), FY24 is 430 / 385 (about 11.7%), FY25 is 452 / 430 (about 5.1%).",
+    "Shortcut: FY22 is the only year with a jump close to 1/5 (20%) of the base, so it wins at 18.1%."
+   ],
+   "commonMistake": "Quoting the whole-period CAGR as if it were a single-year growth rate.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "line-chart"
+   ]
+  },
+  {
+   "id": "m5-di-intro-q07",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Surya Foods has a higher revenue per employee than Ardent Cables. Roughly how many times higher is Surya Foods' revenue per employee? Give the answer to two decimal places.",
+   "data": {
+    "kind": "table",
+    "title": "Surya Foods vs Ardent Cables: FY25",
+    "columns": [
+     "Firm",
+     "Revenue (₹ crore)",
+     "Headcount"
+    ],
+    "rows": [
+     [
+      "Surya Foods",
+      480,
+      1200
+     ],
+     [
+      "Ardent Cables",
+      360,
+      1500
+     ]
+    ],
+    "unit": "mixed"
+   },
+   "options": [
+    "1.3 times (compared revenue only, ignoring headcount)",
+    "1.25 times (compared headcount only)",
+    "1.67 times",
+    "0.6 times (flipped the ratio)"
+   ],
+   "correctIndex": 2,
+   "answer": 1.6667,
+   "check": "(480/1200)/(360/1500)",
+   "unit": "times",
+   "hint": "Revenue per employee = revenue / headcount. To compare two such values, cross-multiply.",
+   "solutionSteps": [
+    "Surya: 480 / 1200 = 0.40 crore (₹40 lakh per head). Ardent: 360 / 1500 = 0.24 crore (₹24 lakh per head).",
+    "Ratio = 0.40 / 0.24 = 1.67. Shortcut: cross-multiply 480 x 1500 = 720,000 against 360 x 1200 = 432,000, which gives about 1.67."
+   ],
+   "commonMistake": "Comparing revenues or headcounts alone, which ignores the other column.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "ratio"
+   ]
+  },
+  {
+   "id": "m5-di-intro-q08",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Mahadev Steel's total cost is ₹1,480 lakh. The table lists four cost heads, and everything else is 'Other' costs. What percent of total cost is Other costs? Give the answer to one decimal place.",
+   "data": {
+    "kind": "table",
+    "title": "Mahadev Steel: FY25 cost heads (table shows four heads and total)",
+    "columns": [
+     "Cost head",
+     "₹ lakh"
+    ],
+    "rows": [
+     [
+      "Raw material",
+      620
+     ],
+     [
+      "Labour",
+      340
+     ],
+     [
+      "Power",
+      90
+     ],
+     [
+      "Rent",
+      150
+     ],
+     [
+      "Total cost",
+      1480
+     ]
+    ],
+    "unit": "₹ lakh"
+   },
+   "options": [
+    "18.9%",
+    "23.3% (divided by the listed heads, ₹1,200 lakh)",
+    "81.1% (share of the listed heads in total)",
+    "20.0% (used ₹1,400 lakh as the total)"
+   ],
+   "correctIndex": 0,
+   "answer": 18.9189,
+   "check": "pct(1480 - (620+340+90+150), 1480)",
+   "unit": "%",
+   "hint": "Other = total minus the listed heads. Then divide by the total, not by the listed sum.",
+   "solutionSteps": [
+    "Listed heads = 620 + 340 + 90 + 150 = 1,200 lakh.",
+    "Other = 1,480 - 1,200 = 280 lakh. Share = 280 / 1,480 = 18.9%. Shortcut: one fifth of 1,480 is 296, which is a bit more than 280, so the answer is a bit under 20%."
+   ],
+   "commonMistake": "Dividing by the listed total of ₹1,200 lakh, which is not the company's total cost.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "missing-value"
+   ]
+  },
+  {
+   "id": "m5-di-intro-q09",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "Vardhan Cables gives a 10% discount, so the selling price falls from ₹1,200 to ₹1,080 per unit. Variable cost stays at ₹780 per unit, and fixed costs are ₹84 lakh a year. How many units must it sell each year to break even at the new price?",
+   "data": {
+    "kind": "table",
+    "title": "Vardhan Cables: pricing and cost inputs",
+    "columns": [
+     "Item",
+     "Value"
+    ],
+    "rows": [
+     [
+      "Fixed costs per year (₹ lakh)",
+      84
+     ],
+     [
+      "Selling price per unit, before discount (₹)",
+      1200
+     ],
+     [
+      "Selling price per unit, after 10% discount (₹)",
+      1080
+     ],
+     [
+      "Variable cost per unit (₹)",
+      780
+     ]
+    ],
+    "unit": "mixed"
+   },
+   "answer": 28000,
+   "check": "break_even_units(84*100000, 1080, 780)",
+   "tolerance": 0.5,
+   "unit": "units",
+   "hint": "Break-even units = fixed costs / (price - variable cost per unit). Convert lakh to rupees first.",
+   "solutionSteps": [
+    "Fixed costs = ₹84 lakh = ₹84,00,000. Contribution per unit = 1,080 - 780 = ₹300.",
+    "Units = 84,00,000 / 300 = 28,000. Shortcut: 84,00,000 / 300 = 84,000 / 3 = 28,000."
+   ],
+   "commonMistake": "Using the old price of ₹1,200 (which gives 20,000 units), or leaving fixed costs in lakh.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "breakeven"
+   ]
+  },
+  {
+   "id": "m5-di-intro-q10",
+   "module": "m5",
+   "topic": "di-intro",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Tamra Electricals' market share was 18% in FY22 and 21% in FY25 (share = Tamra revenue / total market). By what percent has its market share changed in relative terms from FY22 to FY25? Give the answer to one decimal place.",
+   "data": {
+    "kind": "table",
+    "title": "Tamra Electricals: revenue and total market size",
+    "columns": [
+     "Year",
+     "Tamra revenue (₹ crore)",
+     "Total market (₹ crore)"
+    ],
+    "rows": [
+     [
+      "FY22",
+      252,
+      1400
+     ],
+     [
+      "FY25",
+      399,
+      1900
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "options": [
+    "16.7%",
+    "3.0% (percentage points, not relative change)",
+    "14.3% (divided by the FY25 share)",
+    "15.4% (divided by the average of the two shares)"
+   ],
+   "correctIndex": 0,
+   "answer": 16.6667,
+   "check": "pct_change(pct(252, 1400), pct(399, 1900))",
+   "unit": "%",
+   "hint": "Work out both shares first. The percent change is (new - old) / old, which is different from the gap in percentage points.",
+   "solutionSteps": [
+    "FY22 share = 252 / 1400 = 18%. FY25 share = 399 / 1900 = 21%.",
+    "Gap = 3 percentage points. Relative change = 3 / 18 = 16.7%. Shortcut: 18 goes up to 21, which is 18 + 18/6, and 1/6 is 16.7%."
+   ],
+   "commonMistake": "Quoting the 3 percentage-point gap as a percent change, or dividing by the new share.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "percentage-points"
+   ]
+  }
+ ]
+}

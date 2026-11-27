@@ -1,0 +1,121 @@
+{
+  "lesson": "m4-excel-core-functions",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-excel-core-functions-i01",
+      "category": "technical",
+      "question": "Which lookup would you use to return a price from a product table, and why?",
+      "whatInterviewerIsTesting": "Your choice of lookup function and the reasoning about fragility, not just the syntax.",
+      "modelAnswer": "I would use XLOOKUP if the team works in Excel 365 or 2021, because it searches one column, returns from any column, matches exactly by default, and has a built-in if_not_found argument. If the file may be opened in older Excel, I would use INDEX with MATCH, which does the same job and works in every version. I avoid VLOOKUP in new work for three reasons. It can only look to the right of the key column. Its column number is hard-coded, so inserting a column silently returns the wrong field. And if the FALSE argument is forgotten, it can approximate-match and return a wrong answer without an error. I would name the trade-off and confirm which Excel version the team uses.",
+      "followUps": [
+        {
+          "q": "What does XLOOKUP do when nothing is found?",
+          "a": "It returns the if_not_found text you supply, or #N/A if you supply nothing. That is cleaner than wrapping the formula in IFERROR, which can hide other errors too."
+        },
+        {
+          "q": "Is INDEX-MATCH faster than VLOOKUP?",
+          "a": "On small tables the difference is negligible. The real reason to prefer INDEX-MATCH is robustness, because it does not depend on column order or a fixed column number."
+        }
+      ],
+      "commonMistakes": [
+        "Recommending XLOOKUP without checking which Excel version the team uses.",
+        "Giving syntax only, with no reason for the choice.",
+        "Forgetting to mention that VLOOKUP needs FALSE for an exact match."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-core-functions-i02",
+      "category": "technical",
+      "question": "How would you audit a financial model you inherited from a colleague?",
+      "whatInterviewerIsTesting": "A structured review habit: map the model, check links, find hard-codes, and reconcile outputs.",
+      "modelAnswer": "I would start with the cover or instructions sheet and map the flow: inputs, calculations and outputs. Then I check the colour convention, blue for inputs, black for formulas and green for links, to see whether the model follows it. I look for hard-coded numbers inside formulas, using Go To Special, Constants, and by showing all formulas with Ctrl+backtick. I trace precedents and dependents on the key outputs, and scan for errors and broken links. I check that totals reconcile to the source, that each row uses a consistent formula, and that there is no circular reference. Finally I test one known input against a manual calculation and write down every issue and change in a log.",
+      "followUps": [
+        {
+          "q": "How do you find hard-coded numbers?",
+          "a": "Use Find and Select, then Go To Special, then Constants, or show all formulas with Ctrl+backtick and look for typed numbers inside formulas."
+        },
+        {
+          "q": "What is the first check you run?",
+          "a": "That one output ties to a simple manual calculation or a known total for one period."
+        }
+      ],
+      "commonMistakes": [
+        "Changing formulas before understanding how the model flows.",
+        "Checking only the final output and not the links between sheets.",
+        "Ignoring hard-coded numbers buried inside formulas."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-core-functions-i03",
+      "category": "technical",
+      "question": "A colleague sends a file with one lakh rows of messy sales data. How would you clean it?",
+      "whatInterviewerIsTesting": "Your data hygiene process: keep the raw data, fix types, remove duplicates deliberately, and reconcile.",
+      "modelAnswer": "First I would save a copy and leave the raw sheet untouched, so every number can be traced back. Then I would convert the data to an Excel Table and check each column's type, for example dates that are stored as text. I would use TRIM and CLEAN to remove extra spaces, Text to Columns to split combined fields, and Data Validation or a filter to spot odd values and blanks. Before I remove duplicates, I decide which columns define a duplicate. For one lakh rows and a process that repeats every month, I would use Power Query, because its steps are recorded and refresh with one click. Last, I build a summary with SUMIFS or a pivot and reconcile the totals against the raw file.",
+      "followUps": [
+        {
+          "q": "Why keep the raw sheet?",
+          "a": "So that I can trace any number and redo the cleaning if a rule changes."
+        },
+        {
+          "q": "When would you use Power Query?",
+          "a": "When the cleaning must be repeated, because its steps are saved and the data refreshes without manual edits."
+        }
+      ],
+      "commonMistakes": [
+        "Cleaning the only copy of the raw data.",
+        "Removing duplicates without deciding which columns define a duplicate.",
+        "Not reconciling totals after cleaning."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-core-functions-i04",
+      "category": "technical",
+      "question": "When would you use SUMIFS, and when would you use a pivot table?",
+      "whatInterviewerIsTesting": "Whether you know the trade-off between a live formula and an interactive summary.",
+      "modelAnswer": "SUMIFS is a formula. It gives one number for a set of conditions, it updates live, and it can sit inside a fixed report or model without a manual step. A pivot table is an interactive summary. I drag fields into rows, columns, values and filters, and get a full cross-tab in seconds without writing a formula in each cell. I use pivots for exploration and quick cross-tabs. I use SUMIFS when the output must be a fixed cell in a report, when the criteria are complex, or when the model must recalculate without a refresh. The main risk with a pivot is that it does not update until it is refreshed, so I always check the refresh timing before sharing numbers.",
+      "followUps": [
+        {
+          "q": "How do you refresh a pivot?",
+          "a": "Data, then Refresh All, or right-click the pivot and choose Refresh. The pivot shows a stored summary until then."
+        },
+        {
+          "q": "Can a pivot do a two-criteria sum?",
+          "a": "Yes, by putting one field in rows and another in columns, or by filtering. SUMIFS does the same with explicit criteria in each formula."
+        }
+      ],
+      "commonMistakes": [
+        "Saying pivots are always better, or always worse, than formulas.",
+        "Forgetting that a pivot needs refreshing after the source data changes.",
+        "Pointing a pivot at a range with blank rows or merged cells."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-core-functions-i05",
+      "category": "case",
+      "question": "Build a commission by slab: 2 percent on the first ₹1 lakh, 3 percent on the next ₹1 lakh, and 5 percent above ₹2 lakh. How would you build this in Excel?",
+      "whatInterviewerIsTesting": "Whether you know the difference between flat and marginal slabs, and whether you can build the model without hard-coding.",
+      "modelAnswer": "I would put the slab table on an input sheet, with columns for lower limit, upper limit and rate, so a change in the plan needs no formula edits. Then I would calculate the commission on each band: the amount that falls inside the band multiplied by its rate, and add the bands together. For a sales value in a cell, that can be a SUMPRODUCT over the slab table, or one helper column per slab. The main trap is using a single IFS to apply one rate to the whole amount. For ₹2.5 lakh, that gives 5 percent of ₹2.5 lakh, or ₹12,500, while the marginal slab answer is 2000 plus 3000 plus 2500, or ₹7,500. I would test one value by hand, check a boundary value, and state which reading the plan uses.",
+      "followUps": [
+        {
+          "q": "Which answer is correct for ₹2.5 lakh?",
+          "a": "₹7,500 under a marginal slab. ₹12,500 is right only if the plan says the top rate applies to the whole amount."
+        },
+        {
+          "q": "How would you handle a value below ₹1 lakh?",
+          "a": "Only the first band applies. Using the MIN of the amount and the band limit caps each band at the actual sales value."
+        }
+      ],
+      "commonMistakes": [
+        "Applying the top rate to the whole amount without checking the plan rules.",
+        "Hard-coding limits and rates inside the formulas.",
+        "Testing only one value and skipping the boundary values."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

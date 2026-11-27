@@ -1,0 +1,913 @@
+{
+  "lesson": "m1-working-capital-ccc",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-working-capital-ccc-p01",
+      "module": "m1",
+      "topic": "dso",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Trade receivables are ₹90 crore and annual revenue is ₹730 crore. What is the debtor days (DSO) on the 365-day convention?",
+      "check": "dso(90, 730)",
+      "answer": 45.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "DSO = receivables / revenue x 365.",
+      "solutionSteps": [
+        "Receivables / revenue = 90 / 730.",
+        "Multiply by 365: 90 / 730 x 365.",
+        "Result: 45 days, i.e. customers take 45 days to pay on average."
+      ],
+      "commonMistake": "Using COGS instead of revenue in DSO. DSO always uses revenue because receivables come from sales.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "dso",
+        "formula"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p02",
+      "module": "m1",
+      "topic": "dio",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Inventory is ₹64 crore and annual cost of goods sold (COGS) is ₹584 crore. What is inventory days (DIO)?",
+      "check": "dio(64, 584)",
+      "answer": 40.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "DIO = inventory / COGS x 365. COGS, not revenue.",
+      "solutionSteps": [
+        "Inventory / COGS = 64 / 584.",
+        "Multiply by 365.",
+        "Result: 40 days of stock sitting on the shelf."
+      ],
+      "commonMistake": "Dividing inventory by revenue. Inventory is valued at cost, so it is matched against COGS.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "dio",
+        "formula"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p03",
+      "module": "m1",
+      "topic": "dpo",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Trade payables are ₹60 crore and annual COGS is ₹730 crore. What is creditor days (DPO)?",
+      "check": "dpo(60, 730)",
+      "answer": 30.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "DPO = payables / COGS x 365 (purchases are approximated by COGS).",
+      "solutionSteps": [
+        "Payables / COGS = 60 / 730.",
+        "Multiply by 365.",
+        "Result: 30 days, the company takes 30 days on average to pay suppliers."
+      ],
+      "commonMistake": "Using revenue in DPO. Suppliers are paid on purchase cost, so use COGS.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "dpo",
+        "formula"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p04",
+      "module": "m1",
+      "topic": "ccc",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A company has DSO of 40 days, DIO of 70 days and DPO of 25 days. What is its cash conversion cycle?",
+      "options": [
+        "65 days",
+        "85 days",
+        "95 days",
+        "135 days"
+      ],
+      "correctIndex": 1,
+      "check": "ccc(40, 70, 25)",
+      "answer": 85.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "CCC = DSO + DIO - DPO. Payables reduce the cycle.",
+      "solutionSteps": [
+        "Add the days the cash is tied up: 40 + 70 = 110.",
+        "Subtract the supplier credit period: 110 - 25.",
+        "CCC = 85 days."
+      ],
+      "commonMistake": "Adding DPO instead of subtracting it. Payables are funding from suppliers, so they shorten the cycle.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ccc"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p05",
+      "module": "m1",
+      "topic": "nwc",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which item is NOT part of operating net working capital?",
+      "options": [
+        "Trade receivables",
+        "Inventory",
+        "Cash and bank balances",
+        "Trade payables"
+      ],
+      "correctIndex": 2,
+      "hint": "Operating NWC uses operating items only. Cash and bank debt are excluded.",
+      "solutionSteps": [
+        "Operating NWC = operating current assets minus operating current liabilities.",
+        "Receivables, inventory and payables are operating items.",
+        "Cash is treated separately, so it is excluded from operating NWC."
+      ],
+      "commonMistake": "Including cash in operating NWC. It muddies the cash-conversion story because cash is the output, not an input.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "nwc",
+        "concept"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p06",
+      "module": "m1",
+      "topic": "nwc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the Narmada Mills balance sheet extract below, what is FY26 operating net working capital (excluding cash and bank borrowings)?",
+      "data": {
+        "kind": "table",
+        "title": "Narmada Mills Ltd, balance sheet extract",
+        "columns": [
+          "Item",
+          "FY25",
+          "FY26"
+        ],
+        "rows": [
+          [
+            "Inventory",
+            270,
+            300
+          ],
+          [
+            "Trade receivables",
+            180,
+            219
+          ],
+          [
+            "Trade payables",
+            120,
+            135
+          ],
+          [
+            "Cash and bank",
+            50,
+            70
+          ],
+          [
+            "Bank borrowings",
+            100,
+            110
+          ]
+        ],
+        "unit": "₹ crore"
+      },
+      "check": "300 + 219 - 135",
+      "answer": 384.0,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Operating NWC = inventory + trade receivables - trade payables.",
+      "solutionSteps": [
+        "Pick the operating items: inventory 300, receivables 219, payables 135.",
+        "NWC = 300 + 219 - 135.",
+        "Result: ₹384 crore. Cash 70 and bank borrowings 110 are excluded."
+      ],
+      "commonMistake": "Subtracting bank borrowings or adding cash. Both are financing or treasury items, not operating working capital.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "nwc"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p07",
+      "module": "m1",
+      "topic": "nwc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same extract, how much cash did the change in operating NWC consume in FY26? Enter the amount of cash used as a positive ₹ crore figure.",
+      "data": {
+        "kind": "table",
+        "title": "Narmada Mills Ltd, balance sheet extract",
+        "columns": [
+          "Item",
+          "FY25",
+          "FY26"
+        ],
+        "rows": [
+          [
+            "Inventory",
+            270,
+            300
+          ],
+          [
+            "Trade receivables",
+            180,
+            219
+          ],
+          [
+            "Trade payables",
+            120,
+            135
+          ],
+          [
+            "Cash and bank",
+            50,
+            70
+          ],
+          [
+            "Bank borrowings",
+            100,
+            110
+          ]
+        ],
+        "unit": "₹ crore"
+      },
+      "check": "(300 + 219 - 135) - (270 + 180 - 120)",
+      "answer": 54.0,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Increase in NWC = cash used. Compare closing NWC with opening NWC.",
+      "solutionSteps": [
+        "FY26 NWC = 300 + 219 - 135 = 384.",
+        "FY25 NWC = 270 + 180 - 120 = 330.",
+        "Increase = 54, so ₹54 crore of cash was tied up in working capital."
+      ],
+      "commonMistake": "Reversing the sign. A rise in NWC is a cash outflow even though profit may be healthy.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "nwc",
+        "cash-impact"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p08",
+      "module": "m1",
+      "topic": "ccc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Compute Narmada Mills FY26 cash conversion cycle using revenue ₹1460 crore, COGS ₹1095 crore, receivables ₹219 crore, inventory ₹300 crore and payables ₹135 crore (365-day convention).",
+      "check": "ccc(dso(219, 1460), dio(300, 1095), dpo(135, 1095))",
+      "answer": 109.75,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "Compute DSO on revenue, DIO and DPO on COGS, then CCC = DSO + DIO - DPO.",
+      "solutionSteps": [
+        "DSO = 219 / 1460 x 365 = 54.75 days.",
+        "DIO = 300 / 1095 x 365 = 100 days.",
+        "DPO = 135 / 1095 x 365 = 45 days.",
+        "CCC = 54.75 + 100 - 45 = 109.75 days."
+      ],
+      "commonMistake": "Using revenue for DIO or DPO. This mixes bases and inflates DIO relative to COGS-based peers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "ccc",
+        "worked"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p09",
+      "module": "m1",
+      "topic": "cash-release",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Revenue is ₹1825 crore a year. If DSO falls by 12 days, how much cash is released from receivables (365-day convention)?",
+      "check": "1825 / 365 * 12",
+      "answer": 60.0,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Each day of DSO is worth one day of revenue: daily revenue = revenue / 365.",
+      "solutionSteps": [
+        "Daily revenue = 1825 / 365 = ₹5 crore.",
+        "Cash released = 5 x 12 days.",
+        "Result: ₹60 crore released."
+      ],
+      "commonMistake": "Using the whole revenue instead of one day of revenue per day of DSO saved.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "cash-release",
+        "dso"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p10",
+      "module": "m1",
+      "topic": "ccc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Peer A has a CCC of 62 days and Peer B has a CCC of 95 days. By how many days is Peer B slower at turning cash into cash?",
+      "check": "95 - 62",
+      "answer": 33.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "Compare CCC values directly; a higher CCC means more cash is tied up.",
+      "solutionSteps": [
+        "Difference = 95 - 62.",
+        "Result: 33 days more cash tied up in Peer B.",
+        "Interpretation: Peer B needs more funding per rupee of sales."
+      ],
+      "commonMistake": "Reading a lower CCC as worse. A lower CCC means cash comes back faster.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "peer",
+        "ccc"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p11",
+      "module": "m1",
+      "topic": "dio",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "COGS is ₹1095 crore a year. What closing inventory (₹ crore) is needed to hit a DIO target of 80 days?",
+      "check": "80 * 1095 / 365",
+      "answer": 240.0,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Rearrange DIO = inventory / COGS x 365 to get inventory = DIO x COGS / 365.",
+      "solutionSteps": [
+        "Inventory = DIO x COGS / 365.",
+        "Inventory = 80 x 1095 / 365.",
+        "Result: ₹240 crore."
+      ],
+      "commonMistake": "Forgetting to divide by 365 when converting days back to a balance.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "dio",
+        "target"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p12",
+      "module": "m1",
+      "topic": "nwc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Operating NWC fell from ₹400 crore to ₹360 crore during the year. How much cash did this release? (₹ crore)",
+      "check": "400 - 360",
+      "answer": 40.0,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "A fall in NWC releases cash; a rise consumes it.",
+      "solutionSteps": [
+        "Opening NWC = 400; closing NWC = 360.",
+        "Fall = 40.",
+        "Cash released = ₹40 crore (a cash inflow)."
+      ],
+      "commonMistake": "Calling a fall in NWC a cash outflow. Less cash is tied up, so cash comes in.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "nwc",
+        "cash-impact"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p13",
+      "module": "m1",
+      "topic": "days-convention",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Narmada Mills has receivables of ₹219 crore and revenue of ₹1460 crore. Using a 360-day year instead of 365, what is DSO?",
+      "check": "219 / 1460 * 360",
+      "answer": 54.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "Only the day-count constant changes; the balances and revenue stay the same.",
+      "solutionSteps": [
+        "DSO = 219 / 1460 x 360.",
+        "Result: 54 days.",
+        "Compare with 54.75 on a 365-day basis. Always state which convention you use."
+      ],
+      "commonMistake": "Mixing 360 and 365 across years or across peers. Benchmarks must use one convention.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "convention",
+        "dso"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p14",
+      "module": "m1",
+      "topic": "avg-balance",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Receivables were ₹210 crore at the start of the year and ₹230 crore at the end. Revenue is ₹1460 crore. What is DSO using the average receivables (365-day convention)?",
+      "check": "((210 + 230) / 2) / 1460 * 365",
+      "answer": 55.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "Use the average of opening and closing balances when the business is growing or the balance moves a lot.",
+      "solutionSteps": [
+        "Average receivables = (210 + 230) / 2 = 220.",
+        "DSO = 220 / 1460 x 365.",
+        "Result: 55 days."
+      ],
+      "commonMistake": "Using only the closing balance when the year-end balance is unusual (for example, a festival-season spike).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "average-balance"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p15",
+      "module": "m1",
+      "topic": "dpo",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "COGS is ₹1095 crore, opening inventory ₹280 crore, closing inventory ₹300 crore and closing payables ₹135 crore. Purchases = COGS + closing inventory - opening inventory. What is DPO on purchases (365-day convention)?",
+      "check": "135 / (1095 + 300 - 280) * 365",
+      "answer": 44.19,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "Derive purchases first. Payables relate to purchases, not to COGS, when inventory changes.",
+      "solutionSteps": [
+        "Purchases = 1095 + 300 - 280 = 1115.",
+        "DPO = 135 / 1115 x 365.",
+        "Result: about 44.19 days, slightly below the 45 days on COGS."
+      ],
+      "commonMistake": "Dividing payables by COGS when inventory moved sharply in the year; the purchase base is the right one for DPO.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "dpo",
+        "purchases"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p16",
+      "module": "m1",
+      "topic": "growth-nwc",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Narmada Mills plans to grow revenue by 30% next year from ₹1460 crore, keeping operating NWC at the same share of revenue as FY26 (₹384 crore on ₹1460 crore). How much extra working capital (₹ crore) must it fund?",
+      "check": "384 / 1460 * (1460 * 0.3)",
+      "answer": 115.2,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Working capital scales with revenue when days are unchanged. Extra NWC = NWC/revenue x increase in revenue.",
+      "solutionSteps": [
+        "NWC as a share of revenue = 384 / 1460 = 26.3%.",
+        "Increase in revenue = 1460 x 30% = 438.",
+        "Extra NWC = 26.3% x 438 = ₹115.2 crore."
+      ],
+      "commonMistake": "Ignoring growth because the company is profitable. Profit does not automatically become cash; the NWC build comes first.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "growth",
+        "nwc"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p17",
+      "module": "m1",
+      "topic": "growth-nwc",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using the ₹115.2 crore extra NWC from the 30% growth case, what is the annual interest cost if it is funded by a working capital loan at 11% for one year (₹ crore)?",
+      "check": "384 * 0.3 * 0.11",
+      "answer": 12.67,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Interest = principal x rate x time. The principal is the extra NWC.",
+      "solutionSteps": [
+        "Extra NWC = 384 x 0.3 = 115.2.",
+        "Interest = 115.2 x 11%.",
+        "Result: about ₹12.67 crore a year, a real cost of growth."
+      ],
+      "commonMistake": "Forgetting that a working capital loan costs interest every year it is outstanding.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "growth",
+        "funding"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p18",
+      "module": "m1",
+      "topic": "trade-off",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A supplier offers 2/10 net 30: pay in 10 days for a 2% discount, or pay in 30 days at full price. What is the implied annual cost of giving up the discount (%, 365-day year)?",
+      "check": "(2 / 98) * (365 / (30 - 10)) * 100",
+      "answer": 37.24,
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "Implied cost = (discount / (1 - discount)) x (365 / (full days - discount days)).",
+      "solutionSteps": [
+        "Discount rate on the money held 20 extra days = 2 / 98 = 2.04%.",
+        "Annualise: x 365 / 20 = 18.25 periods.",
+        "Result: about 37.24% a year, so paying early is usually better unless cash is very tight."
+      ],
+      "commonMistake": "Quoting the 2% as the annual cost. The 2% is for only 20 extra days.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "trade-off",
+        "payables"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p19",
+      "module": "m1",
+      "topic": "negative-ccc",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A marketplace collects cash from buyers almost at once (DSO 2 days), holds 6 days of inventory (DIO) and pays sellers after 40 days (DPO). What is its CCC?",
+      "check": "ccc(2, 6, 40)",
+      "answer": -32.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "A negative answer means suppliers and customers are financing the business.",
+      "solutionSteps": [
+        "CCC = 2 + 6 - 40.",
+        "Result: -32 days.",
+        "Interpretation: the business gets cash in before it pays out, so growth releases cash."
+      ],
+      "commonMistake": "Assuming a negative number is an error. It is a real feature of marketplaces and some e-grocers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "negative-ccc"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p20",
+      "module": "m1",
+      "topic": "growth-cash",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A company is profitable and growing fast, yet it keeps running short of cash. What is the most likely cause?",
+      "options": [
+        "Its net income is too low to cover depreciation",
+        "Receivables and inventory grow faster than payables, so working capital absorbs the cash",
+        "Its share count went up during the year",
+        "It pays too much interest on long-term debt"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about where the cash went, not about the profit line.",
+      "solutionSteps": [
+        "Profit is an accounting figure; cash is what is left after working capital moves.",
+        "Fast growth raises receivables and inventory before payables catch up.",
+        "So the cash is tied up in working capital even though profit is positive."
+      ],
+      "commonMistake": "Looking only at the profit line. Cash-hungry growth is about the balance sheet.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "growth-cash",
+        "concept"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-p21",
+      "module": "m1",
+      "topic": "liquidity",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Is a current ratio below 1 always a sign of distress?",
+      "options": [
+        "Yes, always, because current liabilities must be less than current assets",
+        "No, a business with a negative CCC can run with a low current ratio because suppliers and customers fund it",
+        "Only for banks",
+        "Only if revenue is falling"
+      ],
+      "correctIndex": 1,
+      "hint": "Read the current ratio together with the cash conversion cycle.",
+      "solutionSteps": [
+        "Current ratio = current assets / current liabilities.",
+        "A low ratio is a warning only if the business cannot turn working capital into cash quickly.",
+        "A fast-turning, negative-CCC business can run safely below 1."
+      ],
+      "commonMistake": "Judging liquidity by one ratio without looking at the cycle behind it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "liquidity",
+        "interpretation"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-working-capital-ccc-q01",
+      "module": "m1",
+      "topic": "dso",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Receivables are ₹330 crore and revenue is ₹2190 crore. What is DSO (365-day convention)?",
+      "check": "dso(330, 2190)",
+      "answer": 55.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "DSO = receivables / revenue x 365.",
+      "solutionSteps": [
+        "330 / 2190 x 365.",
+        "Result: 55 days."
+      ],
+      "commonMistake": "Using COGS instead of revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "dso"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-q02",
+      "module": "m1",
+      "topic": "dio",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Inventory is ₹480 crore and COGS is ₹1460 crore. What is DIO?",
+      "options": [
+        "29.59 days",
+        "120 days",
+        "150 days",
+        "1110.21 days"
+      ],
+      "correctIndex": 1,
+      "check": "dio(480, 1460)",
+      "answer": 120.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "DIO = inventory / COGS x 365.",
+      "solutionSteps": [
+        "480 / 1460 = 0.3288.",
+        "x 365 = 120 days."
+      ],
+      "commonMistake": "Inverting the ratio (COGS / inventory).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "dio"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-q03",
+      "module": "m1",
+      "topic": "dpo",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Payables are ₹96 crore and COGS is ₹876 crore. What is DPO (365-day convention)?",
+      "check": "dpo(96, 876)",
+      "answer": 40.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "DPO = payables / COGS x 365.",
+      "solutionSteps": [
+        "96 / 876 x 365.",
+        "Result: 40 days."
+      ],
+      "commonMistake": "Using revenue instead of COGS.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "dpo"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-q04",
+      "module": "m1",
+      "topic": "ccc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "DSO is 48 days, DIO is 75 days and DPO is 60 days. What is the CCC?",
+      "options": [
+        "63 days",
+        "123 days",
+        "183 days",
+        "87 days"
+      ],
+      "correctIndex": 0,
+      "check": "ccc(48, 75, 60)",
+      "answer": 63.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "CCC = DSO + DIO - DPO.",
+      "solutionSteps": [
+        "48 + 75 = 123.",
+        "123 - 60 = 63 days."
+      ],
+      "commonMistake": "Adding DPO instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "ccc"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-q05",
+      "module": "m1",
+      "topic": "cash-release",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "COGS is ₹1095 crore a year. DIO falls from 100 days to 85 days. How much inventory cash (₹ crore) is released?",
+      "check": "(100 - 85) * 1095 / 365",
+      "answer": 45.0,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Daily COGS = 1095 / 365; cash released = days saved x daily COGS.",
+      "solutionSteps": [
+        "Daily COGS = 1095 / 365 = ₹3 crore.",
+        "Days saved = 15.",
+        "Released = 15 x 3 = ₹45 crore."
+      ],
+      "commonMistake": "Using revenue, not COGS, when valuing inventory days.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "dio",
+        "cash-release"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-q06",
+      "module": "m1",
+      "topic": "nwc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Inventory is ₹300 crore, receivables ₹219 crore, payables ₹135 crore, cash ₹70 crore and bank borrowings ₹110 crore. What is operating NWC (₹ crore)?",
+      "options": [
+        "454 ₹ crore",
+        "494 ₹ crore",
+        "384 ₹ crore",
+        "250 ₹ crore"
+      ],
+      "correctIndex": 2,
+      "check": "300 + 219 - 135",
+      "answer": 384.0,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Exclude cash and bank borrowings.",
+      "solutionSteps": [
+        "300 + 219 = 519.",
+        "519 - 135 = 384.",
+        "Cash and bank debt are excluded."
+      ],
+      "commonMistake": "Adding cash or subtracting bank debt into operating NWC.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "nwc"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-q07",
+      "module": "m1",
+      "topic": "nwc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Operating NWC rose from ₹310 crore to ₹372 crore. How much cash did the increase consume (₹ crore, positive figure)?",
+      "check": "372 - 310",
+      "answer": 62.0,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Increase in NWC = cash used.",
+      "solutionSteps": [
+        "Increase = 372 - 310.",
+        "Result: ₹62 crore consumed."
+      ],
+      "commonMistake": "Treating a rise in NWC as a source of cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "nwc",
+        "cash-impact"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-q08",
+      "module": "m1",
+      "topic": "cash-release",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Revenue is ₹1825 crore. DSO falls from 62 days to 48 days. How much cash (₹ crore) is released?",
+      "check": "1825 / 365 * (62 - 48)",
+      "answer": 70.0,
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Daily revenue x days saved.",
+      "solutionSteps": [
+        "Daily revenue = 1825 / 365 = ₹5 crore.",
+        "Days saved = 14.",
+        "Released = 5 x 14 = ₹70 crore."
+      ],
+      "commonMistake": "Forgetting to divide revenue by 365 before multiplying by days.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "dso",
+        "cash-release"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-q09",
+      "module": "m1",
+      "topic": "negative-ccc",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Which statement about a negative cash conversion cycle is correct?",
+      "options": [
+        "The company must be loss-making",
+        "Suppliers and customers effectively finance operations, so growth can generate cash",
+        "Its inventory days must be zero",
+        "Its receivables must be zero"
+      ],
+      "correctIndex": 1,
+      "hint": "Negative CCC means cash comes in before cash goes out to suppliers.",
+      "solutionSteps": [
+        "CCC below zero means DPO is larger than DSO plus DIO.",
+        "Growth then brings in cash ahead of supplier payments."
+      ],
+      "commonMistake": "Assuming a negative CCC implies a loss.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "negative-ccc",
+        "concept"
+      ]
+    },
+    {
+      "id": "m1-working-capital-ccc-q10",
+      "module": "m1",
+      "topic": "avg-balance",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Receivables were ₹180 crore at the start of the year and ₹220 crore at the end. Revenue is ₹1825 crore. What is DSO on average receivables (365-day convention)?",
+      "check": "((180 + 220) / 2) / 1825 * 365",
+      "answer": 40.0,
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "Average the opening and closing balances.",
+      "solutionSteps": [
+        "Average receivables = (180 + 220) / 2 = 200.",
+        "DSO = 200 / 1825 x 365.",
+        "Result: 40 days."
+      ],
+      "commonMistake": "Using the closing balance only when it is not representative.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "average-balance"
+      ]
+    }
+  ]
+}

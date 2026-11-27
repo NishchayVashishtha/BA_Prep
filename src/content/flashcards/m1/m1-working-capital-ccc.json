@@ -1,0 +1,86 @@
+{
+  "lesson": "m1-working-capital-ccc",
+  "module": "m1",
+  "cards": [
+    {
+      "id": "m1-working-capital-ccc-f01",
+      "topic": "nwc-definition",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is operating net working capital?",
+      "back": "Operating current assets (inventory, trade receivables) minus operating current liabilities (trade payables). Cash and bank borrowings are excluded."
+    },
+    {
+      "id": "m1-working-capital-ccc-f02",
+      "topic": "nwc-cash-impact",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does an increase in NWC do to cash?",
+      "back": "It consumes cash. A rise in NWC is a cash outflow even when the company is profitable; a fall releases cash."
+    },
+    {
+      "id": "m1-working-capital-ccc-f03",
+      "topic": "dso",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is DSO and how is it computed?",
+      "back": "Debtor days = trade receivables / revenue x 365. It shows how long customers take to pay."
+    },
+    {
+      "id": "m1-working-capital-ccc-f04",
+      "topic": "dio",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is DIO and what is its base?",
+      "back": "Inventory days = inventory / COGS x 365. Inventory is matched against COGS, not revenue."
+    },
+    {
+      "id": "m1-working-capital-ccc-f05",
+      "topic": "dpo",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is DPO and what is its base?",
+      "back": "Creditor days = trade payables / COGS x 365 (or purchases, if known). It shows how long the company takes to pay suppliers."
+    },
+    {
+      "id": "m1-working-capital-ccc-f06",
+      "topic": "ccc",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the cash conversion cycle?",
+      "back": "CCC = DSO + DIO - DPO. It is the number of days between paying for inputs and collecting cash from customers."
+    },
+    {
+      "id": "m1-working-capital-ccc-f07",
+      "topic": "ccc-levers",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How can a company shorten its CCC, and what is the trade-off?",
+      "back": "Collect receivables faster, hold leaner inventory, or stretch payables. Each lever has a cost: discounts lost, stock-outs, or strained supplier relationships."
+    },
+    {
+      "id": "m1-working-capital-ccc-f08",
+      "topic": "kaveri-ccc",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What is the Narmada Mills FY26 CCC?",
+      "back": "DSO 54.75 days + DIO 100 days - DPO 45 days = 109.75 days."
+    },
+    {
+      "id": "m1-working-capital-ccc-f09",
+      "topic": "cash-per-day",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "How much cash does one day of DSO represent for Narmada Mills?",
+      "back": "One day of revenue = 1460 / 365 = ₹4 crore. Each day cut from DSO releases about ₹4 crore."
+    },
+    {
+      "id": "m1-working-capital-ccc-f10",
+      "topic": "negative-ccc",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When can CCC be negative, and what does it mean?",
+      "back": "When DSO + DIO is less than DPO: suppliers and customers fund the business. Growth then releases cash, as seen in marketplaces and some e-grocers."
+    }
+  ]
+}

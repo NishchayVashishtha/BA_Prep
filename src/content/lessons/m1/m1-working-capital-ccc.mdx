@@ -1,0 +1,279 @@
+---
+id: m1-working-capital-ccc
+module: m1
+title: Working Capital & Cash Conversion Cycle
+priority: P0
+estMinutes: 75
+prerequisites: [m1-three-statements, m1-ratio-analysis]
+days: [2]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Working capital is the cash a business ties up in day-to-day operations, and the cash conversion cycle (DSO plus DIO minus DPO) tells you how many days that cash is stuck.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Operating net working capital (NWC)** = (Trade receivables + Inventories + other operating current assets) minus (Trade payables + other operating current liabilities). Leave out cash and bank borrowings.
+- **Change in NWC** is a cash item. An increase in NWC is cash used; a decrease is cash released. Cash flow from operations includes it.
+- $\text{DSO} = \frac{\text{Trade receivables}}{\text{Revenue}} \times 365$, $\text{DIO} = \frac{\text{Inventories}}{\text{COGS}} \times 365$, $\text{DPO} = \frac{\text{Trade payables}}{\text{COGS}} \times 365$
+- **Cash conversion cycle (CCC)** = DSO + DIO minus DPO. It is the number of days between paying suppliers and collecting from customers.
+- Cash released by cutting a day-count = (Revenue or COGS per day) times the days cut. Growth in revenue usually needs more NWC, so growth consumes cash.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Define operating NWC, separate it from cash and debt, and compute its change from two balance sheets.
+- Compute DSO, DIO, DPO and CCC from a set of financial statements, and pick the right denominator for each.
+- Explain what a higher or lower CCC says about a business, and name the levers that shorten it.
+- Estimate the cash released or absorbed by a change in working days, and the cash needed to fund growth.
+- Explain why some businesses have a negative CCC, and why their growth can generate cash.
+
+## Why this matters at PS
+
+A Business Analyst at Preferred Square is expected to analyse financial and operating data for trends and risks, and to monitor KPIs and benchmark peers. Working capital and CCC are among the first KPIs a finance team looks at. A company can be profitable on paper and still run out of cash because its receivables are growing faster than its sales. When you support a valuation or a due diligence exercise, the working capital assumptions in a financial model can move free cash flow as much as the margin assumptions do. This lesson gives you the vocabulary and the arithmetic to spot that quickly.
+
+## L0 Intuition
+
+Imagine you run a small shop. You buy stock from a wholesaler and pay for it in 30 days. You sell most of it on credit and collect the money after 45 days. Between buying the stock and collecting the cash, your money is stuck in the goods on the shelf and in the unpaid bills from customers. The wholesaler, however, is financing part of it for you by waiting 30 days.
+
+Working capital is that stuck money. The cash conversion cycle is how long it stays stuck. If the cycle is 20 days, every rupee of sales turns back into cash in 20 days. If it is 120 days, the same rupee takes four months, and the business needs far more money on hand to keep running. Growth makes this worse: a bigger shop needs more stock and more credit to customers, so it needs more cash before it earns more cash.
+
+<Callout type="tip" title="The one-line picture">
+Working capital is money locked in the operating cycle. CCC is how many days it stays locked. Shorter is almost always better, but not at any price.
+</Callout>
+
+## L1 Mechanics
+
+### Operating NWC from the balance sheet
+
+Start with the Balance Sheet (see <L id="m1-three-statements">the three financial statements</L>). Pick only the operating items:
+
+- **Operating current assets:** Trade receivables (money customers owe), Inventories (raw material, work in progress and finished goods), and small items like prepaid operating expenses.
+- **Operating current liabilities:** Trade payables (money you owe suppliers) and accrued operating expenses like unpaid salaries or utilities.
+
+Exclude cash and cash equivalents, short-term borrowings, and current maturities of long-term borrowings (the Ind AS and Schedule III label for the current portion of long-term debt). Those are financing items. Including them would mix cash-generation with funding decisions.
+
+$$\text{Operating NWC} = (\text{Receivables} + \text{Inventories} + \text{Other operating CA}) - (\text{Payables} + \text{Other operating CL})$$
+
+### Change in NWC is a cash flow
+
+If NWC rises from one year to the next, the business has tied up more cash in operations. If it falls, cash has been released. In the indirect method of the Statement of Cash Flows, the change appears in cash flow from operations with a sign that is easy to get backwards:
+
+$$\text{Cash effect of NWC} = -(\text{NWC}_{\text{this year}} - \text{NWC}_{\text{last year}})$$
+
+<Callout type="mistake" title="Sign error">
+A rise in receivables reduces operating cash flow even though the sale was already counted as revenue. Profit says you earned it; the cash has not arrived yet.
+</Callout>
+
+### Days ratios and their denominators
+
+The three days ratios turn balances into "days of activity." Use the 365 convention for an annual period unless the company or the exam states otherwise.
+
+| Ratio | Formula | Denominator logic |
+|---|---|---|
+| DSO (days sales outstanding) | Trade receivables / Revenue $\times 365$ | Receivables come from sales, so use revenue |
+| DIO (days inventory outstanding) | Inventories / COGS $\times 365$ | Inventory is valued at cost, so use COGS |
+| DPO (days payables outstanding) | Trade payables / COGS $\times 365$ | Payables relate to purchases, which track COGS |
+| CCC | DSO + DIO $-$ DPO | Net days between cash out and cash in |
+
+Use closing balances for a quick view. For a more accurate view, use the average of opening and closing balances, especially if the business is growing fast or its sales are seasonal.
+
+Two basis choices matter. Use credit sales for DSO if the company discloses them, because cash sales never create receivables; if not, use total revenue and say so. Use purchases instead of COGS for DPO if the purchase figure is disclosed, because payables relate to purchases. Each choice shifts the days, so state it next to any number you quote.
+
+### Reading the CCC
+
+- **Rising DSO:** customers are paying slower, or you are giving looser credit. Check for a slowdown in collections or aggressive sales targets.
+- **Rising DIO:** stock is piling up. This can mean slowing demand, obsolete goods, or a planned build-up before a season.
+- **Falling DPO:** you are paying suppliers faster, which may mean you lost bargaining power or are missing an opportunity to use free supplier credit.
+- **Levers:** collect receivables faster, hold leaner inventory, and negotiate longer payment terms. Each lever has a cost. Tighter credit can lose sales, leaner stock can cause stock-outs, and stretched payables can cost supplier goodwill or early-payment discounts.
+
+The early-payment discount is a useful check on any payables lever. A term such as 2/10 net 30 means you save 2 per cent by paying within 10 days instead of 30. The implied annual cost of passing that discount is $\frac{d}{100-d} \times \frac{365}{\text{net days} - \text{discount days}}$, where $d$ is the discount percentage. For 2/10 net 30 that is about 37 per cent a year, which is far more expensive than most bank loans. That is why paying early is usually a good idea when cash is available, and stretching payables past the discount window is expensive.
+
+### Growth consumes cash
+
+If the days ratios stay the same and revenue grows, receivables and inventory grow with it. Payables grow too, but usually by less. The net effect is that NWC grows in line with revenue, and the extra NWC is cash the business must find before it collects the extra sales. This is why a company can grow 40 per cent, report rising profits, and still run out of cash.
+
+### Negative CCC
+
+If DSO plus DIO is smaller than DPO, the CCC is negative. The business collects cash from customers before it pays its suppliers. Some marketplaces that collect from buyers at checkout and pay sellers later, and some fast-turnover grocery models, run this way. In that case, growth releases cash, because each extra rupee of sales brings in cash before the supplier bill is due. The cash is still a loan from suppliers and customers, so the balance can reverse quickly if sales fall.
+
+<Callout type="alert" title="Interview Alert">
+"Can CCC be negative?" is a common question. Yes. Say that it happens when suppliers finance the business, give a concrete example, and add the risk: a sudden fall in sales reverses the cash flow.
+</Callout>
+
+<Callout type="hinglish" title="Simple yaad rakhne ka tareeka">
+Paisa kahan phansa hai? Receivables (customer ne abhi nahin diya), Inventory (maal shelf par pada hai), aur Payables (supplier ko abhi nahin diya). Pehle do phansa rahe hain, teesra aapke liye loan hai. CCC = Receivables + Inventory minus Payables, ek saath.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Operating NWC and its cash effect for Kaveri Textiles Ltd" time="5 min" difficulty="easy">
+
+Kaveri Textiles Ltd (a fictional company) reports the following operating items in its balance sheet, in ₹ crore.
+
+| Item | FY25 | FY26 |
+|---|---|---|
+| Trade receivables | 100 | 120 |
+| Inventories | 70 | 80 |
+| Prepaid operating expenses | 8 | 10 |
+| Trade payables | 50 | 60 |
+| Accrued operating expenses | 12 | 15 |
+| Cash and bank balances | 30 | 25 |
+
+**Step 1.** Operating NWC excludes cash. For FY26, NWC = (120 + 80 + 10) minus (60 + 15) = 210 minus 75 = ₹135 crore. For FY25, NWC = (100 + 70 + 8) minus (50 + 12) = ₹116 crore.
+
+**Step 2.** The increase in NWC is 135 minus 116 = ₹19 crore.
+
+**Step 3.** An increase in NWC is cash used, so the cash effect is minus ₹19 crore. Cash fell by ₹5 crore for all causes together. The ₹19 crore absorbed by operating NWC is one of the items inside that net figure.
+
+<Result expr="(120+80+10-60-15)-(100+70+8-50-12)" value={19} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="DSO, DIO, DPO and CCC for Kaveri Textiles FY26" time="5 min" difficulty="easy">
+
+Use the FY26 figures from the previous example. Revenue is ₹1,000 crore and COGS is ₹700 crore.
+
+**Step 1: DSO.** Receivables of ₹120 crore on revenue of ₹1,000 crore gives DSO = 120 / 1000 times 365 = 43.8 days.
+
+**Step 2: DIO.** Inventories of ₹80 crore on COGS of ₹700 crore gives DIO = 80 / 700 times 365 = 41.7 days.
+
+**Step 3: DPO.** Payables of ₹60 crore on COGS of ₹700 crore gives DPO = 60 / 700 times 365 = 31.3 days.
+
+**Step 4: CCC.** CCC = 43.8 + 41.7 minus 31.3 = 54.2 days. Kaveri takes about 54 days to turn its operating spend into cash.
+
+**Check on the day-count.** If the company used a 360-day year, DSO would be 120 / 1000 times 360 = 43.2 days. The difference is small here, but it matters when comparing with a company whose annual report uses a different convention.
+
+<Result expr="dso(120, 1000)" value={43.8} unit="days" />
+
+<Result expr="dio(80, 700)" value={41.7} unit="days" />
+
+<Result expr="dpo(60, 700)" value={31.3} unit="days" />
+
+<Result expr="ccc(dso(120, 1000), dio(80, 700), dpo(60, 700))" value={54.2} unit="days" />
+
+<Result expr="dso(120, 1000, 360)" value={43.2} unit="days" />
+
+</WorkedExample>
+
+<WorkedExample title="Cash released by cutting DSO by 10 days" time="3 min" difficulty="easy">
+
+Kaveri's management plans to cut DSO from 43.8 days to about 33.8 days by tightening collections. Revenue stays at ₹1,000 crore.
+
+**Step 1.** Revenue per day = 1000 / 365 = about ₹2.74 crore per day.
+
+**Step 2.** Ten days of faster collection releases 10 times ₹2.74 crore = ₹27.4 crore of cash. Receivables fall from ₹120 crore to about ₹92.6 crore, and that cash arrives in the bank.
+
+**Step 3.** Interpretation: ₹27 crore is the size of the cash prize, which you should compare with the company's operating cash flow and debt levels. The benefit is one-time, because it is a level shift in receivables, not an annual saving. The cost of achieving it, such as early-payment discounts or stricter credit checks, must be weighed against it.
+
+<Result expr="1000/365*10" value={27.4} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Comparing CCC with a peer" time="5 min" difficulty="medium">
+
+Sunrise Apparel Ltd (a fictional peer) has revenue of ₹800 crore, COGS of ₹560 crore, receivables of ₹160 crore, inventories of ₹112 crore and payables of ₹84 crore.
+
+**Step 1: Sunrise's ratios.** DSO = 160 / 800 times 365 = 73.0 days. DIO = 112 / 560 times 365 = 73.0 days. DPO = 84 / 560 times 365 = 54.8 days.
+
+**Step 2: Sunrise's CCC.** 73.0 + 73.0 minus 54.8 = 91.3 days.
+
+**Step 3: Comparison.** Kaveri's CCC is 54.2 days and Sunrise's is 91.3 days, so Kaveri is about 37 days faster. Most of the gap comes from receivables and inventory: Sunrise collects 29 days later and holds stock 31 days longer. Sunrise does get more credit from suppliers, but not enough to close the gap.
+
+**Step 4: What to ask next.** Is Sunrise's inventory high because its product mix needs it, or because demand has slowed? Is its receivables build-up concentrated in a few large retail customers? A CCC gap is a starting point for a question, not a conclusion.
+
+<Result expr="ccc(dso(160, 800), dio(112, 560), dpo(84, 560))" value={91.3} unit="days" />
+
+<Result expr="ccc(dso(160, 800), dio(112, 560), dpo(84, 560)) - ccc(dso(120, 1000), dio(80, 700), dpo(60, 700))" value={37.0} unit="days" />
+
+</WorkedExample>
+
+<WorkedExample title="Cash needed to fund 30 per cent growth" time="5 min" difficulty="medium">
+
+Assume Kaveri's NWC stays at 13.5 per cent of revenue (₹135 crore on ₹1,000 crore). Management expects revenue to grow 30 per cent next year and the days ratios to stay the same.
+
+**Step 1: New revenue.** 1000 times 1.3 = ₹1,300 crore.
+
+**Step 2: NWC needed.** 13.5 per cent of ₹1,300 crore = ₹175.5 crore.
+
+**Step 3: Extra NWC.** 175.5 minus 135 = ₹40.5 crore. Kaveri must find ₹40.5 crore of cash before the extra sales turn into collections.
+
+**Step 4: Cost of funding it.** If the company borrows through a working capital loan at 11 per cent a year, the annual interest is 40.5 times 0.11 = about ₹4.5 crore. That interest cuts into the profit that the growth was supposed to add, so the growth is less valuable than the headline revenue suggests.
+
+<Result expr="1000*1.3*(135/1000) - 135" value={40.5} unit="₹ crore" />
+
+<Result expr="(1000*1.3*(135/1000) - 135)*0.11" value={4.46} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Negative CCC: Orbit Mart e-grocer" time="5 min" difficulty="hard">
+
+Orbit Mart Pvt Ltd (a fictional online grocer) has revenue of ₹2,000 crore, COGS of ₹1,600 crore, receivables of ₹10 crore (most customers pay at checkout), inventories of ₹60 crore and payables of ₹150 crore (suppliers are paid on 30 to 60 day terms).
+
+**Step 1: Ratios.** DSO = 10 / 2000 times 365 = 1.8 days. DIO = 60 / 1600 times 365 = 13.7 days. DPO = 150 / 1600 times 365 = 34.2 days.
+
+**Step 2: CCC.** 1.8 + 13.7 minus 34.2 = minus 18.7 days. Orbit Mart collects cash from customers about 19 days before it pays its suppliers.
+
+**Step 3: Cash from 20 per cent growth.** Operating NWC = 10 + 60 minus 150 = minus ₹80 crore. If the balances scale with revenue, revenue of ₹2,400 crore implies NWC of minus ₹96 crore. NWC falls by ₹16 crore, so the business releases ₹16 crore of cash.
+
+**Step 4: Caveat.** The cash is a supplier-funded loan. If sales fall, payables shrink faster than receivables and inventory, and the same business suddenly needs cash. Analysts should test the negative CCC under a downside case, not just the growth case.
+
+<Result expr="ccc(dso(10, 2000), dio(60, 1600), dpo(150, 1600))" value={-18.7} unit="days" />
+
+<Result expr="-(2000*1.2*(-80/2000) - (-80))" value={16} unit="₹ crore" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Using revenue for every ratio">
+DIO and DPO use COGS because inventory and payables are measured at cost. Using revenue for them makes the days look shorter and the CCC wrong. Use revenue only for DSO.
+</Callout>
+
+<Callout type="mistake" title="Counting cash in operating NWC">
+Cash and bank borrowings are financing or treasury items. Including them makes NWC look bigger or smaller depending on how much cash the company holds, and it hides the operating story.
+</Callout>
+
+<Callout type="mistake" title="Forgetting the day-count convention">
+Some companies and some exam papers use 360 days. If you compare a 365-day ratio with a 360-day ratio, the gap looks like an operating change when it is only a convention.
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+Confirm the day-count convention used in the company's annual report or the data source before you compare ratios. Check whether the data uses closing or average balances, because that changes DSO materially for fast-growing firms. Confirm which balance sheet lines are classed as trade receivables and trade payables, since company presentations differ. Under Ind AS, the Schedule III (Division II) balance sheet format sets the line labels.
+</Callout>
+
+<Callout type="tip" title="Average balances">
+For a quick check, closing balances are fine. For a proper analysis, use (opening plus closing) divided by 2. The two views can differ a lot for a business that grew sharply during the year.
+</Callout>
+
+## Practice questions
+
+Work through these before you open the answers. Focus on the denominator for each ratio.
+
+<PracticeSet lesson="m1-working-capital-ccc" />
+
+## Mini quiz
+
+Answer without notes. The quiz checks the definitions and signs you need in interviews.
+
+<MiniQuiz lesson="m1-working-capital-ccc" />
+
+## L3 Interview angle
+
+Interviewers usually start with a definition and then ask you to reason with numbers. They want to know whether you understand that working capital is a cash issue, not just a balance sheet line.
+
+- Expect "explain CCC and why a CFO cares." Answer with the definition, one example, and the cash consequence.
+- Expect "the company is growing 40 per cent but running out of cash." The answer is that growth ties up NWC before it is collected. Name receivables and inventory as the first suspects.
+- Expect "how would you cut CCC by 15 days?" Give one lever per component, then the trade-off for each, such as discounts, stock-outs or supplier relationships.
+
+<InterviewAngle lesson="m1-working-capital-ccc" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "zerodha-varsity", note: "Modules on financial statements and fundamental analysis; read for the balance sheet items behind working capital" }, { link: "wall-street-prep", note: "Free articles on working capital and the cash conversion cycle" }, { link: "cfi-resources", note: "Articles on days sales outstanding, days inventory and days payables" }, { link: "icai-home", note: "Ind AS presentation of the balance sheet and cash flow statement" }]} />
+
+For the ratio basics that feed these calculations, revisit <L id="m1-ratio-analysis">ratio analysis and DuPont</L>.

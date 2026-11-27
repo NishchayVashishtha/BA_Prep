@@ -1,0 +1,121 @@
+{
+  "lesson": "m2-tvm",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-tvm-i01",
+      "category": "technical",
+      "question": "Explain the time value of money to someone with no finance background.",
+      "whatInterviewerIsTesting": "Can you explain a core finance idea simply, with an example, and without jargon? This is a test of clarity and of whether you understand the logic, not just the formula.",
+      "modelAnswer": "Money today is worth more than the same amount later, for three reasons. First, you can invest it and earn a return, so waiting has a cost. Second, inflation reduces what each rupee can buy next year. Third, a promise of future money carries risk. So to compare money at different times, we bring it to one point in time. If I can earn 10 percent a year, then 110 rupees in a year is worth 100 rupees today, because 100 grown at 10 percent gives 110. That is the present value idea. The reverse, growing money forward, is future value. Every valuation, from a loan EMI to a company's worth, uses this one idea: discount future cash flows at a rate that reflects the return and risk you require.",
+      "followUps": [
+        {
+          "q": "Why does the rate you use matter so much?",
+          "a": "The rate is the return you could earn elsewhere for similar risk. A higher rate means future money is worth less today, so present value falls. This is why a riskier project is discounted at a higher rate."
+        },
+        {
+          "q": "Give me a quick real-life example.",
+          "a": "A fixed deposit is a simple example. If you deposit 1 lakh at 8 percent, you have about 1.08 lakh after one year. Equally, a 1.08 lakh payment due next year is worth about 1 lakh today at 8 percent."
+        }
+      ],
+      "commonMistakes": [
+        "Giving only the formula and not the intuition of opportunity cost.",
+        "Forgetting to mention risk and inflation as reasons, which are part of the answer.",
+        "Using a rate without saying what it represents."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-tvm-i02",
+      "category": "technical",
+      "question": "Why is NPV a better decision tool than IRR or payback?",
+      "whatInterviewerIsTesting": "Do you know the decision rules and their known flaws, and can you defend NPV as the primary metric?",
+      "modelAnswer": "NPV is the best primary tool because it measures the rupee value a project adds, at the cost of capital. Accept if NPV is positive. IRR is the rate that makes NPV zero. It is useful, but it can mislead. It ignores the scale of the project, so a small project with a high IRR can beat a large one that adds more value. It can also give multiple IRRs when cash flows change sign more than once, and it assumes inflows are reinvested at the IRR, which is often unrealistic. Payback ignores time value and any cash after the payback date. Discounted payback fixes the time value point but still ignores cash flows after payback. So I would use NPV to decide, and show IRR and payback as supporting information.",
+      "followUps": [
+        {
+          "q": "When would IRR still be useful?",
+          "a": "For a quick view of a single project's return, or to compare with a hurdle rate, IRR is intuitive. It is also handy for communicating returns to non-finance people, as long as NPV is the basis for the decision."
+        },
+        {
+          "q": "What does an NPV of zero mean?",
+          "a": "It means the project earns exactly the cost of capital. It creates neither extra value nor loss for the owners."
+        }
+      ],
+      "commonMistakes": [
+        "Calling IRR the profit in rupees.",
+        "Saying payback is useless without explaining what it misses: time value and later cash flows.",
+        "Ignoring the reinvestment assumption and the multiple IRR issue."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-tvm-i03",
+      "category": "technical",
+      "question": "A project has an IRR of 15 percent and the cost of capital is 12 percent. Is there any reason to reject it?",
+      "whatInterviewerIsTesting": "Do you know that IRR above cost of capital does not automatically mean accept, and do you check scale, timing and mutually exclusive choices?",
+      "modelAnswer": "On its own, an IRR of 15 percent above a 12 percent cost of capital suggests the project creates value, so I would not reject it on that basis. But I would check a few things before deciding. First, the NPV, because IRR ignores scale. A 15 percent return on a tiny outlay may add less rupee value than a 13 percent return on a large one. Second, the cash flow pattern. If the flows change sign more than once, there may be multiple IRRs, and the 15 percent may not be the only answer. Third, whether this project competes with another for the same capital. If so, I would pick the higher NPV. Fourth, the assumptions behind the cash flows. So the conclusion is: accept on IRR, but confirm with NPV and the project's cash flow pattern.",
+      "followUps": [
+        {
+          "q": "What if the projects are mutually exclusive and cash flows are conventional?",
+          "a": "Choose the project with the higher NPV at the cost of capital. A higher IRR can still have a lower NPV if the scale or timing differs, which is the conflict case."
+        },
+        {
+          "q": "Would your answer change if the cost of capital rose to 16 percent?",
+          "a": "Yes. Then the IRR of 15 percent is below the cost of capital, so the NPV would be negative under conventional cash flows and the project should be rejected."
+        }
+      ],
+      "commonMistakes": [
+        "Accepting or rejecting purely on IRR versus cost of capital without checking the NPV.",
+        "Forgetting that IRR ignores project size.",
+        "Not raising the multiple IRR issue when flows change sign."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-tvm-i04",
+      "category": "technical",
+      "question": "How would you value a stream of cash flows that grows forever? What happens if the growth rate is equal to or higher than the discount rate?",
+      "whatInterviewerIsTesting": "Do you know the growing perpetuity formula, the D1 versus D0 trap, and why the model breaks when g is at or above r?",
+      "modelAnswer": "For a cash flow that grows at a constant rate g forever, discounted at r, the value today is the next year's cash flow divided by (r minus g). The key is that the numerator is next year's cash flow, D1, which is D0 times (1 plus g). For example, if the dividend this year is 12 crore, growing at 5 percent, discounted at 12 percent, the value is 12 times 1.05, which is 12.6, divided by 0.07, giving 180 crore. The formula only works when r is greater than g. If g equals r, the denominator is zero and the value is infinite. If g is greater than r, the value is negative or meaningless. That is not a real outcome. It tells us the growth cannot last forever at that rate, so the model needs a stable long-run growth rate below the discount rate.",
+      "followUps": [
+        {
+          "q": "Why do we use D1 and not D0?",
+          "a": "Because the Gordon formula values payments starting one year from now. Using D0 understates the value, which here would be 171.43 crore instead of 180 crore."
+        },
+        {
+          "q": "How would you value a stream that starts in year 5?",
+          "a": "Value the perpetuity at the end of year 4 using C divided by r, then discount that amount back four years. Here that gives 100 crore at year 4, or about 68.30 crore today at 10 percent."
+        }
+      ],
+      "commonMistakes": [
+        "Using D0 instead of D1 in the Gordon formula.",
+        "Saying the formula works when g is greater than r.",
+        "Forgetting to discount a deferred perpetuity back to today."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-tvm-i05",
+      "category": "technical",
+      "question": "If interest rates rise, what happens to the present value of a stream of future cash flows, and why does a long-dated cash flow move more than a short one?",
+      "whatInterviewerIsTesting": "Do you understand the inverse relation between rate and PV, and the intuition behind duration: longer timing means more sensitivity?",
+      "modelAnswer": "When the discount rate rises, the present value of any future cash flow falls, because each payment is divided by a larger factor, one plus r, raised to a power of time. The effect is bigger for cash flows far in the future. The reason is compounding. A payment ten years away is divided by a factor that grows much faster when rates rise than the factor for a payment one year away. So a bond or a long-term project is more sensitive to rate changes than a short one. This is the intuition behind duration. For a quick mental check, the rule of 72 helps: at 12 percent, money doubles in about 6 years, so a payment 6 years out is worth about half of today's amount in present terms.",
+      "followUps": [
+        {
+          "q": "Can you give a numeric example?",
+          "a": "A 100 rupee payment in 5 years is worth about 62.1 at 10 percent, and about 56.7 at 12 percent. The 2 point rise in rate cuts the PV by about 8.6 percent, which is a bigger move than for a 1 year payment."
+        },
+        {
+          "q": "Why does this matter for a company?",
+          "a": "Higher rates lower the value of long-term projects and the company's valuation, so projects that depend on far-off cash flows become less attractive, even though their cash flows have not changed."
+        }
+      ],
+      "commonMistakes": [
+        "Saying PV rises when rates rise.",
+        "Not explaining why long-dated flows are more sensitive.",
+        "Giving the duration formula without the intuition."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

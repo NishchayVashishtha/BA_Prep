@@ -1,0 +1,116 @@
+{
+  "lesson": "m1-working-capital-ccc",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-working-capital-ccc-i01",
+      "category": "technical",
+      "question": "Explain the cash conversion cycle. Why does a CFO care about it?",
+      "whatInterviewerIsTesting": "Can you link three ratios to cash, not just recite formulas?",
+      "modelAnswer": "CCC = DSO + DIO - DPO. It measures how many days cash is tied up between paying suppliers and collecting from customers. A CFO cares because a shorter cycle frees cash, reduces borrowing and funds growth without new equity. It also signals operating discipline and supplier or customer leverage.",
+      "followUps": [
+        {
+          "q": "Why do we use COGS for DIO and DPO but revenue for DSO?",
+          "a": "Inventory and payables are measured at cost, so they match COGS. Receivables arise from sales at selling price, so they match revenue."
+        },
+        {
+          "q": "If DSO is 55 days, DIO 100 and DPO 45, what is CCC?",
+          "a": "55 + 100 - 45 = 110 days. That is the cash the business must finance for each cycle."
+        }
+      ],
+      "commonMistakes": [
+        "Reciting the formula without saying what it means for cash.",
+        "Using revenue for DIO or DPO."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-working-capital-ccc-i02",
+      "category": "case",
+      "question": "A company is growing revenue 40% a year but keeps running out of cash. Why, and what would you check?",
+      "whatInterviewerIsTesting": "Do you know that growth consumes working capital and that profit is not cash?",
+      "modelAnswer": "Growth raises receivables and inventory before payables catch up, so NWC rises with revenue. Example: Namma Snacks has NWC at 20 percent of revenue. Revenue going from ₹500 crore to ₹700 crore (40 percent growth) needs an extra 0.2 x 200 = ₹40 crore of working capital, even if it is profitable. I would check DSO, DIO and DPO trends, the NWC-to-revenue ratio and the funding mix.",
+      "followUps": [
+        {
+          "q": "What extra NWC does Namma Snacks need in the example above?",
+          "a": "Extra NWC = 0.2 x (700 - 500) = ₹40 crore."
+        },
+        {
+          "q": "What would you check first in the data?",
+          "a": "DSO and DIO trends over the last 8 quarters: if they are rising while revenue grows, the cash is being trapped in receivables and stock."
+        }
+      ],
+      "commonMistakes": [
+        "Saying the company is unprofitable when it may be profitable.",
+        "Ignoring the balance sheet and looking only at the income statement."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-working-capital-ccc-i03",
+      "category": "case",
+      "question": "How would you cut the CCC by 15 days? What are the trade-offs?",
+      "whatInterviewerIsTesting": "Can you size each lever in rupees and name the cost of each?",
+      "modelAnswer": "Split the 15 days across levers. For Narmada Mills (daily revenue about ₹4 crore, daily COGS about ₹3 crore): cut DSO by 8 days (collect faster, early-payment incentives, tighter credit) releasing about ₹32 crore; cut DIO by 7 days (leaner stock, better forecasting) releasing about ₹21 crore. Total about ₹53 crore. Trade-offs: discounts cost margin, tight credit can lose sales, low stock can cause stock-outs. Stretching DPO is cheapest only if suppliers accept it.",
+      "followUps": [
+        {
+          "q": "Why is stretching payables risky?",
+          "a": "Suppliers may raise prices, cut supply or demand early payment, and the discount you give up can be expensive (for example 2/10 net 30 implies about 37 percent a year)."
+        },
+        {
+          "q": "Which lever would you pull first?",
+          "a": "Receivables, if the ageing shows slow payers, because it releases cash without hurting supply. Inventory comes next, after checking the risk of stock-outs."
+        }
+      ],
+      "commonMistakes": [
+        "Listing levers without sizing them in ₹.",
+        "Recommending a lever without naming its cost."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-working-capital-ccc-i04",
+      "category": "technical",
+      "question": "Can the cash conversion cycle be negative? Give an example.",
+      "whatInterviewerIsTesting": "Do you understand that suppliers and customers can finance a business?",
+      "modelAnswer": "Yes. If customers pay almost at once and the company pays suppliers after 40 days while holding little inventory, CCC is negative. Example: a fictional marketplace with DSO 2, DIO 6 and DPO 40 has a CCC of -32 days. Growth then brings in cash before it goes out to sellers.",
+      "followUps": [
+        {
+          "q": "Does a negative CCC guarantee the business is safe?",
+          "a": "No. It depends on the float staying stable. If customer collections slow or supplier terms tighten, the advantage reverses quickly."
+        },
+        {
+          "q": "Which businesses commonly run negative CCC?",
+          "a": "Marketplaces that collect payment from buyers upfront and pay sellers later, and fast-turnover e-grocers that pay suppliers on 30 to 60 day terms. Subscription businesses that bill upfront have a similar float through deferred revenue."
+        }
+      ],
+      "commonMistakes": [
+        "Treating a negative CCC as an error in the data.",
+        "Assuming negative CCC means the company is loss-making."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-working-capital-ccc-i05",
+      "category": "technical",
+      "question": "Is a lower current ratio always bad?",
+      "whatInterviewerIsTesting": "Can you read liquidity ratios together with the cash cycle rather than in isolation?",
+      "modelAnswer": "No. Current ratio = current assets / current liabilities. A ratio below 1 is a warning only if the company cannot turn working capital into cash fast enough. A fast-turning business with negative CCC, such as a marketplace, can run below 1 without distress because suppliers and customers fund it. Judge it with CCC, cash flow from operations and debt maturities.",
+      "followUps": [
+        {
+          "q": "What would make a low current ratio a real problem?",
+          "a": "Rising DSO or DIO, falling operating cash flow, short-term debt due soon, or a shrinking cash balance."
+        },
+        {
+          "q": "What is the quick ratio and why look at it?",
+          "a": "Quick ratio = (current assets - inventory) / current liabilities. It removes slow-moving stock, so it shows the cash-like cover without relying on inventory."
+        }
+      ],
+      "commonMistakes": [
+        "Calling any ratio below 1 a red flag without context.",
+        "Ignoring the cash flow statement."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

@@ -1,0 +1,849 @@
+{
+  "lesson": "m6-blood-relations-direction",
+  "module": "m6",
+  "practice": [
+    {
+      "id": "m6-blood-relations-direction-p01",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Sunita starts facing North. She turns right by 90° and walks 10 m. Which way is she facing now? Give the bearing (North = 0°, East = 90°, South = 180°, West = 270°).",
+      "options": [
+        "0° (North)",
+        "90° (East)",
+        "180° (South)",
+        "270° (West)"
+      ],
+      "correctIndex": 1,
+      "check": "(0+90)%360",
+      "hint": "Start from the bearing of North and add 90° for a right turn.",
+      "solutionSteps": [
+        "Start facing North = 0°.",
+        "Right turn adds 90°: 0 + 90 = 90°, which is East.",
+        "Walking 10 m does not change the facing direction."
+      ],
+      "commonMistake": "Turning right from North gives East, not West. Left and right get swapped.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p02",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Anita walks 9 km south and then 12 km west. What is her shortest distance from the starting point?",
+      "options": [
+        "21 km",
+        "15 km",
+        "3 km",
+        "12 km"
+      ],
+      "correctIndex": 1,
+      "check": "math.hypot(9,12)",
+      "hint": "The two legs are at right angles, so use Pythagoras.",
+      "solutionSteps": [
+        "South leg and west leg are perpendicular.",
+        "Shortest distance = √(9² + 12²) = √(81 + 144) = √225 = 15 km."
+      ],
+      "commonMistake": "Adding the legs (21 km) gives the total distance walked, not the straight-line distance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p03",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A delivery van goes 6 km east, then 6 km west, then 3 km north. What total distance did the van travel?",
+      "answer": 15,
+      "check": "6+6+3",
+      "tolerance": 0.01,
+      "unit": "km",
+      "hint": "Distance is the sum of all the road covered. Displacement is only the straight line from start to end.",
+      "solutionSteps": [
+        "Distance = all legs added together.",
+        "6 + 6 + 3 = 15 km.",
+        "(Its displacement would only be 3 km north.)"
+      ],
+      "commonMistake": "Subtracting the east and west legs (getting 3 km) gives displacement, not distance.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p04",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the morning the sun is in the East. Priya stands facing the sun. In which direction does her shadow fall? Give the bearing.",
+      "options": [
+        "90° (East)",
+        "270° (West)",
+        "0° (North)",
+        "180° (South)"
+      ],
+      "correctIndex": 1,
+      "check": "(90+180)%360",
+      "hint": "Shadow is always opposite to the sun. Facing the sun puts the shadow behind you.",
+      "solutionSteps": [
+        "Sun in East = 90°. Priya faces East.",
+        "Shadow falls behind her, opposite the sun: 90 + 180 = 270° (West)."
+      ],
+      "commonMistake": "Saying the shadow falls toward the sun. The shadow is always away from the sun.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p05",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A man walks 3 km north, then 4 km east, then 3 km south. What is his displacement from the starting point?",
+      "answer": 4,
+      "check": "math.hypot(4, 3-3)",
+      "tolerance": 0.01,
+      "unit": "km",
+      "hint": "Displacement is the straight line from start to finish. Add north and south legs separately.",
+      "solutionSteps": [
+        "Net north-south: 3 north minus 3 south = 0.",
+        "Net east: 4 km.",
+        "Displacement = √(0² + 4²) = 4 km."
+      ],
+      "commonMistake": "Answering 10 km (total distance) when displacement is asked.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p06",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Read the family. Grandfather G (male) and grandmother H (female) are married. They have a son S1 (male) and a daughter D1 (female). S1 is married to W1 (female). D1 is married to H1 (male). S1 and W1 have a son B1 (male) and a daughter G1 (female). D1 and H1 have a daughter G2 (female). How is G2 related to S1?",
+      "hint": "Find G2's parent first, then find that parent's relation to S1.",
+      "solutionSteps": [
+        "G2 is the daughter of D1, and D1 is the sister of S1.",
+        "A sister's daughter is a niece, so G2 is S1's niece.",
+        "Daughter is wrong (S1 is not G2's parent). Sister is wrong (G2 is one generation below S1). Cousin is wrong (G2's parent is S1's sibling, which makes her a niece)."
+      ],
+      "commonMistake": "Answering Cousin because G2 is a grandchild of G and H. Her mother D1 is S1's sister, so G2 is S1's niece.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ],
+      "options": [
+        "Niece",
+        "Daughter",
+        "Sister",
+        "Cousin"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-blood-relations-direction-p07",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Read the family. Grandfather G (male) and grandmother H (female) are married. They have a son S1 (male) and a daughter D1 (female). S1 is married to W1 (female). D1 is married to H1 (male). S1 and W1 have a son B1 (male) and a daughter G1 (female). D1 and H1 have a daughter G2 (female). How is B1 related to G2?",
+      "hint": "Find each person's parent. If the two parents are siblings, the children are cousins.",
+      "solutionSteps": [
+        "B1 is the son of S1, and G2 is the daughter of D1.",
+        "S1 and D1 are siblings (children of G and H), so their children are first cousins.",
+        "Nephew is wrong: B1's parent S1 is not G2's sibling. Brother is wrong: they have different parents. Uncle is wrong: B1 is in G2's generation."
+      ],
+      "commonMistake": "Choosing Nephew because B1 is a grandson of G and H. Cousins are children of two siblings, so B1 and G2 are cousins.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ],
+      "options": [
+        "Cousin",
+        "Nephew",
+        "Brother",
+        "Uncle"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-blood-relations-direction-p08",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Ravi starts facing North. He walks 5 m, turns right, walks 12 m, turns right, walks 5 m, turns right and walks 12 m. How far is he from his starting point?",
+      "options": [
+        "0 m",
+        "12 m",
+        "17 m",
+        "34 m"
+      ],
+      "correctIndex": 0,
+      "check": "math.hypot(12-12, 5-5)",
+      "hint": "Track the net east-west and north-south movement. A closed loop returns you to the start.",
+      "solutionSteps": [
+        "Legs: 5 north, 12 east, 5 south, 12 west.",
+        "Net north = 5 - 5 = 0, net east = 12 - 12 = 0.",
+        "Distance from start = √(0² + 0²) = 0 m."
+      ],
+      "commonMistake": "Adding all the legs (34 m) gives the distance travelled, not the distance from the start.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p09",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Sameer starts facing South and walks 8 m. He turns left, walks 6 m, turns left again and walks 8 m. How far is he from his starting point?",
+      "answer": 6,
+      "check": "math.hypot(6, -8+8)",
+      "tolerance": 0.01,
+      "unit": "m",
+      "hint": "Draw the path on axes: east-west on x, north-south on y. Left from South is East.",
+      "solutionSteps": [
+        "First leg: 8 m south, so y = -8.",
+        "Left turn from South faces East. Walk 6 m: x = 6.",
+        "Left turn from East faces North. Walk 8 m: y = -8 + 8 = 0.",
+        "Distance = √(6² + 0²) = 6 m."
+      ],
+      "commonMistake": "Taking left from South as West. Left from South is East.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p10",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Kavya is facing North. She turns around completely to face the opposite way, then turns left by 90°. Which way is she facing now?",
+      "options": [
+        "90° (East)",
+        "270° (West)",
+        "0° (North)",
+        "180° (South)"
+      ],
+      "correctIndex": 0,
+      "check": "(0+180-90)%360",
+      "hint": "Half a turn is 180°. Then apply the left turn as minus 90°.",
+      "solutionSteps": [
+        "Half turn from North: 0 + 180 = 180° (South).",
+        "Left turn: 180 - 90 = 90°, which is East."
+      ],
+      "commonMistake": "Reading left as right and answering West (270°).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p11",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Asha is a girl. Her mother's only son is Vikram. How is Vikram related to Asha?",
+      "hint": "Gender is given: Asha is a girl. Her mother has one son, so that son is Asha's sibling.",
+      "solutionSteps": [
+        "Vikram is the only son of Asha's mother.",
+        "Asha is a girl and a child of the same mother, so Vikram is her brother.",
+        "Cousin is wrong (they share a mother). Uncle is wrong (same generation). Son is wrong (Vikram is Asha's mother's son, not Asha's child)."
+      ],
+      "commonMistake": "Choosing Cousin or Son. Vikram shares Asha's mother, so he is her brother.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ],
+      "options": [
+        "Brother",
+        "Cousin",
+        "Uncle",
+        "Son"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-blood-relations-direction-p12",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Meena walks 16 m north and then 12 m east. What is the shortest distance from her start?",
+      "answer": 20,
+      "check": "math.hypot(16,12)",
+      "tolerance": 0.01,
+      "unit": "m",
+      "hint": "Two perpendicular legs: use Pythagoras.",
+      "solutionSteps": [
+        "Legs are perpendicular: north 16 m and east 12 m.",
+        "√(16² + 12²) = √(256 + 144) = √400 = 20 m."
+      ],
+      "commonMistake": "Adding 16 + 12 = 28 m, which is the walk length not the straight line.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p13",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Rohit faces West. He turns left by 90°, then turns right by 180°. Which way is he facing now? Give the bearing.",
+      "options": [
+        "90° (East)",
+        "0° (North)",
+        "180° (South)",
+        "270° (West)"
+      ],
+      "correctIndex": 1,
+      "check": "(270-90+180)%360",
+      "hint": "Use the bearing: West = 270°. Left turn subtracts 90°, right turn adds 90°.",
+      "solutionSteps": [
+        "Start: 270°.",
+        "Left 90°: 270 - 90 = 180° (South).",
+        "Right 180°: 180 + 180 = 360, which is 0 mod 360 = North."
+      ],
+      "commonMistake": "Forgetting to wrap around 360 and answering the wrong direction.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p14",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A (a boy) is the son of B's mother's brother. B is a girl. How is A related to B?",
+      "hint": "Find B's mother's brother first, then ask who his son is to B.",
+      "solutionSteps": [
+        "B's mother's brother is B's maternal uncle. He is one generation above B.",
+        "A is his son, so A is the child of B's uncle: A is B's first cousin on the mother's side.",
+        "Uncle is wrong: A is in B's generation, not above. Nephew is wrong for the same reason. Brother is wrong because they have different parents."
+      ],
+      "commonMistake": "Choosing Uncle because A's father is B's uncle. A is the uncle's son, so A is B's cousin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ],
+      "options": [
+        "Cousin",
+        "Uncle",
+        "Brother",
+        "Nephew"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-blood-relations-direction-p15",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Start facing North. Walk 3 km, turn right, walk 4 km, turn left, walk 3 km. What is the shortest distance from the start? Give the answer to two decimals.",
+      "answer": 7.21,
+      "check": "math.hypot(4, 3+3)",
+      "tolerance": 0.01,
+      "unit": "km",
+      "hint": "Add legs on the same line of direction. The first north leg and the last north leg add up.",
+      "solutionSteps": [
+        "North 3 km, East 4 km, then North again 3 km.",
+        "Net east = 4 km. Net north = 3 + 3 = 6 km.",
+        "Distance = √(4² + 6²) = √52 ≈ 7.21 km."
+      ],
+      "commonMistake": "Taking the last leg as south, which gives √(4² + 0²) = 4 km.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p16",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "P is a man and the brother of Q. Q is the father of R. How is P related to R?",
+      "hint": "Decode each link in order: a sibling link stays on the same level, a father link goes one level down.",
+      "solutionSteps": [
+        "P and Q are brothers, so P is in Q's generation.",
+        "Q is the father of R, so R is one generation below Q.",
+        "P is a man in Q's generation, so P is R's father's brother: R's uncle. Father is wrong (P is not R's parent). Brother is wrong (different generations)."
+      ],
+      "commonMistake": "Choosing Brother or Father. P is one generation above R, so he is R's uncle.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ],
+      "options": [
+        "Uncle",
+        "Father",
+        "Brother",
+        "Cousin"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-blood-relations-direction-p17",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Ayaan starts facing East. He walks 6 m, turns left, walks 8 m, turns left, walks 6 m, turns right and walks 4 m. Which way is he facing at the end? Give the bearing.",
+      "options": [
+        "0° (North)",
+        "90° (East)",
+        "180° (South)",
+        "270° (West)"
+      ],
+      "correctIndex": 0,
+      "check": "(90-90-90+90)%360",
+      "hint": "Track the facing after each turn. Left subtracts 90, right adds 90.",
+      "solutionSteps": [
+        "Start 90° (East).",
+        "Left turn: 90 - 90 = 0° (North). Walk 8 m.",
+        "Left turn: 0 - 90 = -90, mod 360 = 270° (West). Walk 6 m.",
+        "Right turn: 270 + 90 = 360, mod 360 = 0° (North). Walk 4 m."
+      ],
+      "commonMistake": "Stopping after the last turn at East, or applying the right turn as a left turn and answering West.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 110,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p18",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Ravi walks 12 m north, turns right and walks 5 m, turns right and walks 8 m, turns right and walks 3 m. How far is he from his starting point? Give two decimals.",
+      "answer": 4.47,
+      "check": "math.hypot(5-3, 12-8)",
+      "tolerance": 0.01,
+      "unit": "m",
+      "hint": "Plot each stop. Start at (0, 0) and track east-west x and north-south y.",
+      "solutionSteps": [
+        "Stop 1: (0, 12). Turn right from North = East, walk 5: (5, 12).",
+        "Turn right = South, walk 8: (5, 4). Turn right = West, walk 3: (2, 4).",
+        "Distance = √(2² + 4²) = √20 ≈ 4.47 m."
+      ],
+      "commonMistake": "Using 5 + 8 = 13 and 12 + 3 = 15 as if the legs were all in one direction.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-p19",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A (a woman) is the sister of B. B (a man) is the father of C. C (a man) is the father of D. How is A related to D?",
+      "hint": "A sister is in the same generation. Each father link goes one generation down.",
+      "solutionSteps": [
+        "A is B's sister, so A is in B's generation.",
+        "B is the father of C, and C is the father of D, so B is D's grandfather.",
+        "A is the sister of D's grandfather, so she is D's great-aunt. Aunt is wrong: D's parent is C, not B. Grandmother is wrong: A is B's sister, not his wife."
+      ],
+      "commonMistake": "Choosing Aunt because A is B's sister. B is D's grandfather, not D's father, so A is a great-aunt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ],
+      "options": [
+        "Great-aunt",
+        "Aunt",
+        "Grandmother",
+        "Cousin"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-blood-relations-direction-p20",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Two friends start from the same point. Ravi walks 9 km north and then 12 km east. Mohan walks 12 km north and then 9 km east. How far apart are they now? Give two decimals.",
+      "answer": 4.24,
+      "check": "math.hypot(12-9, 9-12)",
+      "tolerance": 0.01,
+      "unit": "km",
+      "hint": "Find each friend's position as (east, north), then find the distance between the two points.",
+      "solutionSteps": [
+        "Ravi ends at (12, 9). Mohan ends at (9, 12).",
+        "Difference: east 12 - 9 = 3, north 9 - 12 = -3.",
+        "Distance = √(3² + 3²) = √18 ≈ 4.24 km."
+      ],
+      "commonMistake": "Adding the two final positions instead of subtracting, or using 9 + 12 = 21.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m6-blood-relations-direction-q01",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Kiran is facing North. He turns left by 90° and walks 3 km. Which way is he facing now? Give the bearing.",
+      "options": [
+        "270° (West)",
+        "90° (East)",
+        "180° (South)",
+        "0° (North)"
+      ],
+      "correctIndex": 0,
+      "check": "(0-90)%360",
+      "hint": "Left turn subtracts 90° from the bearing.",
+      "solutionSteps": [
+        "Start at 0° (North).",
+        "Left turn: 0 - 90 = -90, mod 360 = 270° (West)."
+      ],
+      "commonMistake": "Reading left turn as right and answering East.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-q02",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A cyclist rides 20 m east and then 21 m north. What is the shortest distance from the start?",
+      "answer": 29,
+      "check": "math.hypot(20,21)",
+      "tolerance": 0.01,
+      "unit": "m",
+      "hint": "Pythagoras with two perpendicular legs.",
+      "solutionSteps": [
+        "East 20 m and north 21 m are perpendicular legs.",
+        "√(20² + 21²) = √(400 + 441) = √841 = 29 m."
+      ],
+      "commonMistake": "Adding 20 + 21 = 41 m, which is the path length.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-q03",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A bus goes 4 km north, then 4 km south, then 2 km east. What is its displacement from the start?",
+      "options": [
+        "10 km",
+        "8 km",
+        "2 km",
+        "0 km"
+      ],
+      "correctIndex": 2,
+      "check": "math.hypot(2, 4-4)",
+      "hint": "Displacement is the straight line from start to end. Net north-south is zero.",
+      "solutionSteps": [
+        "Net north-south = 4 - 4 = 0.",
+        "Net east = 2 km, so displacement = 2 km."
+      ],
+      "commonMistake": "Answering 10 km which is the total distance travelled.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-q04",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the evening the sun is in the West. Priya stands facing North. In which direction does her shadow point?",
+      "options": [
+        "270° (West)",
+        "0° (North)",
+        "90° (East)",
+        "180° (South)"
+      ],
+      "correctIndex": 2,
+      "check": "(270+180)%360",
+      "hint": "The shadow is always opposite the sun.",
+      "solutionSteps": [
+        "Sun is in the West (270°). The shadow points away from the sun.",
+        "270 + 180 = 450, mod 360 = 90° (East)."
+      ],
+      "commonMistake": "Pointing the shadow towards the sun (West).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-q05",
+      "module": "m6",
+      "topic": "direction-sense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A van goes 5 km east, then 12 km north, then 5 km west. What is its displacement from the start?",
+      "answer": 12,
+      "check": "math.hypot(5-5, 12)",
+      "tolerance": 0.01,
+      "unit": "km",
+      "hint": "Net east-west is zero. Only the north leg remains.",
+      "solutionSteps": [
+        "East and west legs cancel: 5 - 5 = 0.",
+        "Net north = 12 km. Displacement = 12 km."
+      ],
+      "commonMistake": "Adding 5 + 12 + 5 = 22 km, which is the distance, not the displacement.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": [
+        "logical-reasoning",
+        "direction-sense"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-q06",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Read the family. Grandfather G (male) and grandmother H (female) are married. They have a son S (male), a daughter D (female) and a son T (male, unmarried). S is married to W (female). D is married to H1 (male). S and W have a daughter C1 (female). D and H1 have a son C2 (male) and a daughter C3 (female). How is C2 related to S?",
+      "hint": "Find C2's parents first, then check whether one parent is S's sibling.",
+      "solutionSteps": [
+        "C2 is the son of D and H1.",
+        "D is S's sister, so C2 is S's sister's son.",
+        "A sister's son is a nephew. Son is wrong (S is not C2's parent). Cousin and brother are wrong (C2 is one generation below S and is not S's sibling)."
+      ],
+      "commonMistake": "Choosing Brother or Cousin. C2's parent D is S's sister, so C2 is S's nephew, one generation below S.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ],
+      "options": [
+        "Nephew",
+        "Son",
+        "Cousin",
+        "Brother"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-blood-relations-direction-q07",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Read the family and answer: Grandfather G and grandmother H are married. They have a son S, a daughter D and a son T (unmarried). S is married to W. D is married to H1. S and W have a daughter C1. D and H1 have a son C2 and a daughter C3. Males: G, S, T, H1, C2. Females: H, W, D, C1, C3. How many members are in this family in total?",
+      "answer": 10,
+      "check": "2+5+3",
+      "tolerance": 0.01,
+      "unit": "persons",
+      "hint": "Count every named person across the three generations.",
+      "solutionSteps": [
+        "Generation 1: G, H = 2.",
+        "Generation 2: S, D, T, W, H1 = 5.",
+        "Generation 3: C1, C2, C3 = 3.",
+        "Total = 10."
+      ],
+      "commonMistake": "Forgetting the unmarried son T or the in-laws.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ]
+    },
+    {
+      "id": "m6-blood-relations-direction-q08",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "P (a man) is the father of Q (a woman). Q is the mother of R, and R is a boy. How is R related to P?",
+      "hint": "Each parent-to-child link goes one generation down. Count the links from P to R.",
+      "solutionSteps": [
+        "P is Q's father, so Q is one generation below P.",
+        "Q is R's mother, so R is one generation below Q, which is two generations below P.",
+        "R is a boy two generations below P, so he is P's grandson. Son is wrong (he is two generations below, not one). Nephew and brother are wrong (R is P's descendant, not his sibling or sibling's child)."
+      ],
+      "commonMistake": "Choosing Son because R is in P's family line. A son is one generation below his father; R is two below P, so he is a grandson.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ],
+      "options": [
+        "Grandson",
+        "Son",
+        "Nephew",
+        "Brother"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-blood-relations-direction-q09",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Read the family. Grandfather G (male) and grandmother H (female) are married. They have a son S (male), a daughter D (female) and a son T (male, unmarried). S is married to W (female). D is married to H1 (male). S and W have a daughter C1 (female). D and H1 have a son C2 (male) and a daughter C3 (female). How is G related to C3?",
+      "hint": "Trace the link from C3 to her parent D, then from D to G.",
+      "solutionSteps": [
+        "C3 is the daughter of D and H1.",
+        "D is the daughter of G and H, so G is D's father and C3's grandfather.",
+        "Uncle is wrong: G is C3's grandfather, not her parent's brother. Father is wrong (G is two generations above C3). Great-grandfather is wrong (only one generation separates D from G)."
+      ],
+      "commonMistake": "Choosing Uncle because G is one generation above D. G is two generations above C3, so he is her grandfather.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ],
+      "options": [
+        "Grandfather",
+        "Uncle",
+        "Father",
+        "Great-grandfather"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-blood-relations-direction-q10",
+      "module": "m6",
+      "topic": "blood-relations",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Read the family and answer: Grandfather G and grandmother H are married. They have a son S, a daughter D and a son T (unmarried). S is married to W. D is married to H1. S and W have a daughter C1. D and H1 have a son C2 and a daughter C3. Males: G, S, T, H1, C2. Females: H, W, D, C1, C3. How many females in this family are NOT parents?",
+      "answer": 2,
+      "check": "5-3",
+      "tolerance": 0.01,
+      "unit": "persons",
+      "hint": "List females, then remove the female parents.",
+      "solutionSteps": [
+        "Females: H, W, D, C1, C3 = 5.",
+        "Female parents: H, W, D = 3.",
+        "Females who are not parents: C1, C3 = 2."
+      ],
+      "commonMistake": "Counting H as a non-parent because she is a grandmother.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 70,
+      "tags": [
+        "logical-reasoning",
+        "blood-relations"
+      ]
+    }
+  ]
+}

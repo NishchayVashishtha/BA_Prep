@@ -1,0 +1,1464 @@
+{
+  "lesson": "m4-excel-core-functions",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-excel-core-functions-p01",
+      "module": "m4",
+      "topic": "errors",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A `VLOOKUP` formula shows `#N/A`. What is the most likely reason?",
+      "options": [
+        "The lookup value is not found in the first column of the table range",
+        "The column number is larger than the table, which gives a wrong sheet name",
+        "The formula is text because it does not start with a plus sign",
+        "The cell is too narrow to show the number"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about what #N/A means: the formula ran, but found nothing to return.",
+      "solutionSteps": [
+        "`#N/A` means the lookup value was not found in the first column of the range.",
+        "Check for typos, extra spaces, or a number stored as text in the lookup value."
+      ],
+      "commonMistake": "Treating #N/A as a broken formula instead of a 'value not found' signal.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "error-values",
+        "lookups"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p02",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using the sales table below, what is the total number of units sold across all 8 rows? Write the Excel formula you would use.",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "check": "120+80+150+200+60+30+95+40",
+      "answer": 775,
+      "unit": "units",
+      "hint": "Units are in the fourth column. Add all eight values.",
+      "solutionSteps": [
+        "Excel: `=SUM(D2:D9)` adds the Units column.",
+        "Units: 120 + 80 + 150 + 200 + 60 + 30 + 95 + 40 = 775."
+      ],
+      "commonMistake": "Summing the Revenue column instead of the Units column.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "sum",
+        "conditional"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p03",
+      "module": "m4",
+      "topic": "shortcuts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which shortcut converts the selected data range into an Excel Table with filter buttons and banded rows?",
+      "options": [
+        "Ctrl+T",
+        "Ctrl+1",
+        "F12",
+        "Alt+E+S+V"
+      ],
+      "correctIndex": 0,
+      "hint": "Ctrl+T is the Table shortcut. Ctrl+Shift+L only toggles filters.",
+      "solutionSteps": [
+        "Select any cell in the data range.",
+        "Press Ctrl+T, tick 'My table has headers', and click OK."
+      ],
+      "commonMistake": "Using Ctrl+Shift+L and expecting a structured table; it only adds filter arrows.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": [
+        "shortcuts",
+        "tables"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p04",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using the sales table, what is the total Revenue (₹) for all rows where Region is North? Write the SUMIF formula.",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "check": "1440+6750+5400",
+      "answer": 13590,
+      "unit": "₹",
+      "hint": "North rows are rows 2, 4 and 7 of the table shown (Jan Pen, Feb Notebook, Mar Stapler).",
+      "solutionSteps": [
+        "Excel: `=SUMIF(A2:A9, \"North\", E2:E9)`.",
+        "North revenue: 1440 + 6750 + 5400 = 13590."
+      ],
+      "commonMistake": "Including South or East rows, or typing the criterion without quotes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "sumif",
+        "criteria"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p05",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which formula correctly adds Revenue (column E) for rows where Region (column A) is South?",
+      "options": [
+        "=SUMIFS(E2:E9, A2:A9, \"South\")",
+        "=SUMIFS(A2:A9, E2:E9, \"South\")",
+        "=SUMIF(E2:E9, \"South\", A2:A9)",
+        "=SUMIFS(\"South\", A2:A9, E2:E9)"
+      ],
+      "correctIndex": 0,
+      "hint": "In SUMIFS the sum_range comes first, then the criteria pairs.",
+      "solutionSteps": [
+        "SUMIFS syntax: `=SUMIFS(sum_range, criteria_range, criteria)`.",
+        "So the sum range is E2:E9 and the criteria range is A2:A9."
+      ],
+      "commonMistake": "Putting the criteria range first, as in the older SUMIF argument order.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "sumifs",
+        "argument-order"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p06",
+      "module": "m4",
+      "topic": "lookups",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Using the product price list, what does `=XLOOKUP(\"P103\", A2:A5, C2:C5, \"Not found\")` return?",
+      "data": {
+        "kind": "table",
+        "title": "Product price list (practice data, 4 rows)",
+        "columns": [
+          "Product Code",
+          "Product",
+          "Unit Price (₹)"
+        ],
+        "rows": [
+          [
+            "P101",
+            "Pen",
+            12
+          ],
+          [
+            "P102",
+            "Notebook",
+            45
+          ],
+          [
+            "P103",
+            "Stapler",
+            180
+          ],
+          [
+            "P104",
+            "Marker",
+            25
+          ]
+        ]
+      },
+      "options": [
+        "12 (₹)",
+        "45 (₹)",
+        "180 (₹)",
+        "Not found"
+      ],
+      "correctIndex": 2,
+      "check": "180",
+      "unit": "₹",
+      "hint": "Find P103 in the first column, then read the same row from the price column.",
+      "solutionSteps": [
+        "P103 is the third product in the list (sheet row 4 if the header is row 1), and it is the Stapler.",
+        "The price in the same row is 180 (₹)."
+      ],
+      "commonMistake": "Returning the price of the row above, or using the product name instead of the price.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "xlookup",
+        "exact-match"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p07",
+      "module": "m4",
+      "topic": "lookups",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In `=VLOOKUP(lookup, table, col, FALSE)` what does the last argument FALSE mean?",
+      "options": [
+        "FALSE = exact match; TRUE = approximate match on sorted data",
+        "FALSE = approximate match; TRUE = exact match",
+        "FALSE returns the last match; TRUE returns the first match",
+        "They are the same; TRUE is only for text values"
+      ],
+      "correctIndex": 0,
+      "hint": "FALSE asks for an exact match. TRUE (or leaving it out) allows an approximate match.",
+      "solutionSteps": [
+        "FALSE means exact match: the value must match exactly or the result is #N/A.",
+        "TRUE, or no argument, means approximate match and needs sorted data in the first column."
+      ],
+      "commonMistake": "Thinking FALSE means 'no match' and TRUE means 'match found'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "vlookup",
+        "exact-match"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p08",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the sales table, what is the average Revenue (₹) per row for the South region? Write the AVERAGEIF formula.",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "check": "(3600+720+7200)/3",
+      "answer": 3840,
+      "unit": "₹",
+      "hint": "South rows are the Jan Notebook, Mar Pen and Apr Stapler rows.",
+      "solutionSteps": [
+        "Excel: `=AVERAGEIF(A2:A9, \"South\", E2:E9)`.",
+        "Average = (3600 + 720 + 7200) / 3 = 11520 / 3 = 3840."
+      ],
+      "commonMistake": "Dividing by 8 (all rows) instead of by the count of South rows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "averageifs",
+        "average"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p09",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How many North rows have Units of 100 or more? The formula is `=COUNTIFS(A2:A9, \"North\", D2:D9, \">=100\")`.",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "options": [
+        "1 row",
+        "2 rows",
+        "3 rows",
+        "0 rows"
+      ],
+      "correctIndex": 1,
+      "check": "2",
+      "unit": "rows",
+      "hint": "North rows have Units 120, 150 and 30. Count only those at or above 100.",
+      "solutionSteps": [
+        "North units: 120 (yes), 150 (yes), 30 (no).",
+        "Count = 2."
+      ],
+      "commonMistake": "Counting all North rows (3) and forgetting the Units condition.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "countifs",
+        "operators"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p10",
+      "module": "m4",
+      "topic": "text-criteria",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In `=SUMIFS(E2:E9, B2:B9, \"N*\")`, what does the `*` mean in the criteria?",
+      "options": [
+        "Any text that starts with N (wildcard)",
+        "Exactly the letter N only",
+        "Multiply the criteria by N",
+        "Any text that ends with N"
+      ],
+      "correctIndex": 0,
+      "hint": "Asterisk is a wildcard for any number of characters.",
+      "solutionSteps": [
+        "`\"N*\"` matches any text that starts with N.",
+        "In the Product column it matches Notebook only, because Pen and Stapler do not start with N. `?` matches a single character."
+      ],
+      "commonMistake": "Thinking `*` means multiply, or that the criteria must be the exact word.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "wildcards",
+        "criteria"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p11",
+      "module": "m4",
+      "topic": "refs",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Cell B1 holds a price of ₹100. Cell A2 holds 5 and cell A3 holds 8. You type `=A2*B1` in B2 and copy it down to B3 without any `$` signs. What value shows in B3 (₹)?",
+      "check": "8*5*100",
+      "answer": 4000,
+      "unit": "₹",
+      "hint": "When copied down, B1 becomes B2 and A2 becomes A3. B2 already holds a result, not the price.",
+      "solutionSteps": [
+        "B2 is `=A2*B1` = 5 x 100 = 500.",
+        "Copy to B3 gives `=A3*B2` = 8 x 500 = 4000, the wrong answer caused by the relative reference."
+      ],
+      "commonMistake": "Assuming the copied formula still points to B1 for the price.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "relative-reference",
+        "copy"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p12",
+      "module": "m4",
+      "topic": "refs",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Same setup as the previous question, but B2 contains `=A2*$B$1` and is copied down to B3. What value shows in B3 (₹)?",
+      "check": "8*100",
+      "answer": 800,
+      "unit": "₹",
+      "hint": "The dollar signs lock the price cell, so it stays B1 wherever the formula is copied.",
+      "solutionSteps": [
+        "B3 becomes `=A3*$B$1`.",
+        "Value = 8 x 100 = 800 (₹)."
+      ],
+      "commonMistake": "Using `$B1` or `B$1` (mixed) when the whole reference must be fixed.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "absolute-reference",
+        "F4"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p13",
+      "module": "m4",
+      "topic": "pivot",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You build a pivot table from the sales table (Revenue in Values, no filters). What is the Grand Total of Revenue?",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "options": [
+        "31785 (₹)",
+        "31800 (₹)",
+        "24585 (₹)",
+        "20310 (₹)"
+      ],
+      "correctIndex": 0,
+      "check": "1440+3600+6750+2400+720+5400+4275+7200",
+      "unit": "₹",
+      "hint": "Add all eight Revenue values from the table.",
+      "solutionSteps": [
+        "1440 + 3600 + 6750 + 2400 + 720 + 5400 + 4275 + 7200 = 31785.",
+        "The pivot Grand Total equals the SUM of the Revenue column."
+      ],
+      "commonMistake": "Adding only the first and last rows, or confusing Revenue with Units.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "pivot",
+        "grand-total"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p14",
+      "module": "m4",
+      "topic": "dates",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using `=DATEDIF(DATE(2026,1,15), DATE(2026,11,20), \"m\")`, how many complete months are between the two dates?",
+      "check": "11-1",
+      "answer": 10,
+      "unit": "months",
+      "hint": "DATEDIF with \"m\" counts whole months. 20 Nov is past the 15th, so the Nov month is complete.",
+      "solutionSteps": [
+        "Months from January to November is 11 - 1 = 10.",
+        "The 20th is after the 15th, so no month is lost: result = 10 months."
+      ],
+      "commonMistake": "Reporting 11 because you count the calendar months touched.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "datedif",
+        "dates"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p15",
+      "module": "m4",
+      "topic": "logic",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A sales executive closes ₹2,50,000 in a month. The plan pays 2 percent on the first ₹1,00,000, 3 percent on the next ₹1,00,000, and 5 percent on the rest. What is the commission (₹)?",
+      "check": "0.02*100000+0.03*100000+0.05*50000",
+      "answer": 7500,
+      "unit": "₹",
+      "hint": "Each slab applies only to the amount that falls inside it (marginal slabs).",
+      "solutionSteps": [
+        "Slab 1: 2 percent of 1,00,000 = 2000.",
+        "Slab 2: 3 percent of 1,00,000 = 3000.",
+        "Slab 3: 5 percent of 50,000 (the rest) = 2500. Total = 7500 (₹).",
+        "Trap: a flat IFS giving 5 percent of 2,50,000 = 12500 is wrong for a marginal plan."
+      ],
+      "commonMistake": "Applying the top rate to the whole amount with a nested IF or IFS.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 240,
+      "tags": [
+        "ifs",
+        "slab",
+        "commission"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p16",
+      "module": "m4",
+      "topic": "logic",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "The commission rates will change every month. Which design is best in Excel?",
+      "options": [
+        "Keep the rate table on an input sheet and reference it from the formulas",
+        "Type the rate inside each formula so it is easy to see",
+        "Enter the commission by hand each month",
+        "Copy last month's values and overwrite them"
+      ],
+      "correctIndex": 0,
+      "hint": "Good models separate inputs from formulas.",
+      "solutionSteps": [
+        "Put the slab table (limits and rates) on an input sheet in blue.",
+        "Formulas then reference that table, so a rate change needs no formula edits."
+      ],
+      "commonMistake": "Hard-coding 0.02, 0.03 and 0.05 inside formulas, so every change means editing many cells.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "modelling",
+        "hard-coding"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p17",
+      "module": "m4",
+      "topic": "errors",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "text",
+      "question": "In three or four lines, explain why INDEX-MATCH is safer than VLOOKUP when someone inserts a new column in the lookup table.",
+      "answer": "VLOOKUP takes a fixed column number. If a column is inserted in the table, that number now points to a different field, and the formula returns wrong data without any error. INDEX-MATCH finds the row with MATCH and the column with a separate MATCH or range, so the formula still returns the right field after an insert. It also looks left as well as right.",
+      "hint": "VLOOKUP uses a column number. INDEX-MATCH finds the column by its header or position.",
+      "solutionSteps": [
+        "VLOOKUP's column number is fixed, so inserting a column silently returns a different field.",
+        "INDEX-MATCH matches the return column separately, so inserted columns do not break it."
+      ],
+      "commonMistake": "Saying INDEX-MATCH is faster without mentioning the fixed column number problem.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "index-match",
+        "vlookup",
+        "explain"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-p18",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using the sales table, what is the average Revenue per unit (₹ per unit) for the North region? Use Total North Revenue divided by Total North Units.",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "check": "13590/300",
+      "answer": 45.3,
+      "unit": "₹ per unit",
+      "tolerance": 0.01,
+      "hint": "Use the totals for North only, not the average of row ratios.",
+      "solutionSteps": [
+        "North revenue = 13590 and North units = 120 + 150 + 30 = 300.",
+        "Revenue per unit = 13590 / 300 = 45.3 (₹ per unit)."
+      ],
+      "commonMistake": "Averaging the three row-level revenue per unit values, which gives a different answer.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "ratio",
+        "sumif"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-excel-core-functions-q01",
+      "module": "m4",
+      "topic": "lookups",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What does `=XLOOKUP(\"P999\", A2:A5, C2:C5)` return if P999 is not in the list and no if_not_found argument is given?",
+      "options": [
+        "#N/A",
+        "0",
+        "#REF!",
+        "A blank cell"
+      ],
+      "correctIndex": 0,
+      "hint": "XLOOKUP returns #N/A by default when nothing matches.",
+      "solutionSteps": [
+        "No match and no if_not_found means #N/A.",
+        "Add a fourth argument such as \"Not found\" to show clean text instead."
+      ],
+      "commonMistake": "Expecting zero or a blank cell.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "xlookup",
+        "errors"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-q02",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using the sales table, what is the total units sold in the South region?",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "check": "80+60+40",
+      "answer": 180,
+      "unit": "units",
+      "hint": "South rows are Jan, Mar and Apr.",
+      "solutionSteps": [
+        "Excel: `=SUMIF(A2:A9, \"South\", D2:D9)`.",
+        "South units: 80 + 60 + 40 = 180."
+      ],
+      "commonMistake": "Using the Revenue column instead of Units.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "sumif",
+        "criteria"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-q03",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In `SUMIFS(sum_range, criteria_range1, criteria1)`, which argument comes first?",
+      "options": [
+        "sum_range",
+        "criteria_range1",
+        "criteria1",
+        "The last column"
+      ],
+      "correctIndex": 0,
+      "hint": "The first argument is always what you want to add up.",
+      "solutionSteps": [
+        "SUMIFS takes the sum range first.",
+        "SUMIF is the older form where the criteria range comes first."
+      ],
+      "commonMistake": "Copying the SUMIF order into SUMIFS.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "sumifs",
+        "syntax"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-q04",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the total Revenue (₹) of all eight rows in the sales table?",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "check": "1440+3600+6750+2400+720+5400+4275+7200",
+      "answer": 31785,
+      "unit": "₹",
+      "hint": "Add the full Revenue column.",
+      "solutionSteps": [
+        "Excel: `=SUM(E2:E9)`.",
+        "Total = 1440 + 3600 + 6750 + 2400 + 720 + 5400 + 4275 + 7200 = 31785."
+      ],
+      "commonMistake": "Forgetting one row, usually the last one.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "sum"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-q05",
+      "module": "m4",
+      "topic": "errors",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What does `=IFERROR(10/0, \"check\")` return?",
+      "options": [
+        "check",
+        "#DIV/0!",
+        "0",
+        "10"
+      ],
+      "correctIndex": 0,
+      "hint": "IFERROR replaces any error with the value you give it.",
+      "solutionSteps": [
+        "10/0 gives #DIV/0!, which is an error.",
+        "IFERROR returns the second argument, so the result is the text check."
+      ],
+      "commonMistake": "Expecting #DIV/0! to show, when IFERROR is used.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "iferror",
+        "errors"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-q06",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "How many rows in the sales table have Product = \"Notebook\"?",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "check": "1+1+1",
+      "answer": 3,
+      "unit": "rows",
+      "hint": "Look at the Product column.",
+      "solutionSteps": [
+        "Excel: `=COUNTIF(B2:B9, \"Notebook\")`.",
+        "Notebook rows: Jan South, Feb North, Mar East = 3."
+      ],
+      "commonMistake": "Counting by Region instead of Product.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "countif"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-q07",
+      "module": "m4",
+      "topic": "shortcuts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which key cycles a selected cell reference through absolute and mixed forms (for example A1, $A$1, A$1, $A1) in the formula bar?",
+      "options": [
+        "F4",
+        "F2",
+        "F9",
+        "F12"
+      ],
+      "correctIndex": 0,
+      "hint": "This key is one of the most used shortcuts in modelling.",
+      "solutionSteps": [
+        "F4 toggles the dollar signs on the reference under the cursor.",
+        "F2 edits the cell, and F9 recalculates."
+      ],
+      "commonMistake": "Typing the dollar signs by hand every time instead of using F4.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "shortcuts",
+        "F4"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-q08",
+      "module": "m4",
+      "topic": "conditional",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the total Revenue (₹) for the product Stapler in the sales table?",
+      "data": {
+        "kind": "table",
+        "title": "Sales table (practice data, 8 rows)",
+        "columns": [
+          "Region",
+          "Product",
+          "Month",
+          "Units",
+          "Revenue (₹)"
+        ],
+        "rows": [
+          [
+            "North",
+            "Pen",
+            "Jan",
+            120,
+            1440
+          ],
+          [
+            "South",
+            "Notebook",
+            "Jan",
+            80,
+            3600
+          ],
+          [
+            "North",
+            "Notebook",
+            "Feb",
+            150,
+            6750
+          ],
+          [
+            "East",
+            "Pen",
+            "Feb",
+            200,
+            2400
+          ],
+          [
+            "South",
+            "Pen",
+            "Mar",
+            60,
+            720
+          ],
+          [
+            "North",
+            "Stapler",
+            "Mar",
+            30,
+            5400
+          ],
+          [
+            "East",
+            "Notebook",
+            "Mar",
+            95,
+            4275
+          ],
+          [
+            "South",
+            "Stapler",
+            "Apr",
+            40,
+            7200
+          ]
+        ]
+      },
+      "check": "5400+7200",
+      "answer": 12600,
+      "unit": "₹",
+      "hint": "Stapler rows are March (North) and April (South).",
+      "solutionSteps": [
+        "Excel: `=SUMIF(B2:B9, \"Stapler\", E2:E9)`.",
+        "Stapler revenue: 5400 + 7200 = 12600."
+      ],
+      "commonMistake": "Including Notebook or Pen rows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "sumif",
+        "product"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-q09",
+      "module": "m4",
+      "topic": "text-criteria",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What does `=LEFT(\"ORD-7741-IN\", 3)` return?",
+      "options": [
+        "ORD",
+        "7741",
+        "ORD-",
+        "IN"
+      ],
+      "correctIndex": 0,
+      "hint": "LEFT counts characters from the start of the text.",
+      "solutionSteps": [
+        "The first three characters are O, R and D.",
+        "The hyphen is the fourth character and is not included."
+      ],
+      "commonMistake": "Counting the hyphen, or expecting the numeric part 7741.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "text",
+        "LEFT"
+      ]
+    },
+    {
+      "id": "m4-excel-core-functions-q10",
+      "module": "m4",
+      "topic": "dates",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "How many complete months are from 1 March 2026 to 1 November 2026, using `=DATEDIF(start, end, \"m\")`?",
+      "check": "11-3",
+      "answer": 8,
+      "unit": "months",
+      "hint": "Both dates fall on the 1st, so count the month difference.",
+      "solutionSteps": [
+        "Excel: `=DATEDIF(DATE(2026,3,1), DATE(2026,11,1), \"m\")`.",
+        "Result = 11 - 3 = 8 months."
+      ],
+      "commonMistake": "Adding one because both months are counted.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "datedif",
+        "dates"
+      ]
+    }
+  ]
+}

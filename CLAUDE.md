@@ -112,6 +112,8 @@ Body = exactly these 11 H2 headings, in order, each non-empty:
   - `<MiniQuiz lesson="<lessonId>" />` (inside `## Mini quiz`)
   - `<InterviewAngle lesson="<lessonId>" />` (inside `## L3 Interview angle`, after 2–4 lines on how interviewers push)
   - `<FurtherReading items={[{ link: "zerodha-varsity", note: "Module 3 – Fundamental Analysis" }]} />`
+  - `<L id="m1-three-statements">text</L>` for internal links to a lesson (never raw `/learn/...` markdown links — base path differs on GitHub Pages).
+  - `<Download file="m4-excel-core-functions-starter.xlsx">Starter workbook</Download>` for files in `public/downloads/`.
   - `<Formula>` not needed: use KaTeX `$…$` inline and `$$…$$` display.
 - MDX gotchas: never write bare `<` or `{` `}` in prose (write "less than", or use KaTeX). In KaTeX braces are fine. Use `₹` and "crore"/"lakh". Escape nothing else. Tables = GFM markdown tables.
 - Hinglish tips: short, only where they genuinely help.
@@ -153,6 +155,28 @@ Rules:
 `{ "id": "m12-diagnostic", "title": "...", "minutes": 40, "sections": [ { "name": "Quant", "minutes": 12, "questionIds": ["..."] } ], "timeStrategy": "markdown" }`
 Question ids must exist in some questions file (the diagnostic's own bank: `questions/m12/m12-diagnostic.json`, use `quiz` array, `practice: []`).
 
+## Routes
+`/` dashboard · `/roadmap/` · `/outline/` · `/learn/` · `/learn/<lessonId>/` · `/flashcards/` · `/errors/` · `/mock/<mockId>/` · `/profile/`
+
+## curriculum.json (`src/data/curriculum.json`) — full outline of ALL modules
+```json
+{ "modules": [ { "id": "m1", "title": "Accounting from zero", "priority": "P0", "summary": "...",
+    "lessons": [ { "id": "m1-accounting-equation", "title": "...", "priority": "P0", "estMinutes": 60,
+                   "days": [1], "prerequisites": [], "topics": ["assets", "liabilities"], "outline": ["key point", "..."] } ],
+    "extras": [ { "kind": "case|mock|bank|cheatsheet|workbook|interview", "id": "...", "title": "...", "days": [8] } ] } ] }
+```
+A lesson is "ready" iff its MDX exists (the app checks); otherwise shown as Planned. Never write "coming soon".
+
+## plan.json (`src/data/plan.json`) — 13-day roadmap (8 h/day base)
+```json
+{ "startDate": "2026-11-28", "baseHours": 8, "events": [ { "id": "ppt", "label": "Pre-Placement Talk", "start": "2026-12-07T11:30:00+05:30", "end": "2026-12-07T12:30:00+05:30" } ],
+  "days": [ { "day": 1, "date": "2026-11-28", "weekday": "Sat", "theme": "...",
+    "blocks": [ { "id": "d1-b01", "start": "08:00", "minutes": 40, "title": "Diagnostic test", "priority": "P0",
+                  "kind": "lesson|practice|mock|test|fixed|event|review|break", "ref": "m12-diagnostic" } ],
+    "eodTest": { "minutes": 30, "lessons": ["m1-accounting-equation"] } } ] }
+```
+`ref` = lesson id, mock id, case id or omitted. Fixed daily blocks (kind `fixed`): 20 min flashcards, 15 min Error Notebook, 20 min current affairs, 15 min review; plus 30-min end-of-day test (kind `test`).
+
 ## Links (`src/data/links.json`)
 `[ { "id": "zerodha-varsity", "title": "Zerodha Varsity", "url": "https://zerodha.com/varsity/", "topics": ["accounting","valuation"], "verify": true } ]`
 Only stable home/official pages, never invented deep URLs. Starter ids (exist): damodaran-online, zerodha-varsity, khan-finance, khan-stats, cfi-resources, wall-street-prep, macabacus, mode-sql, case-interview-vc, preplounge, minto-pyramid, ms-excel-support, ms-dax-docs, dax-guide, sqlite-docs, pandas-docs, rbi-home, sebi-home, nse-home, bse-home, gst-portal, icai-home, cfa-institute, mospi-home.
@@ -190,6 +214,14 @@ ncr(n, r) npr(n, r) factorial(n)  weighted_avg(values, weights)  mean median mod
 successive_pct(*pcts) -> net percent change   profit_pct(cp, sp)  markup_discount_sp(cp, markup_pct, discount_pct)
 ```
 Plain arithmetic is always allowed in `check`.
+Extra solvers (also exported): `emi(rate,n,pv)`(=pmt) `nper(rate,pmt,pv)` `loan_schedule(principal,rate,n)`->[(k,payment,interest,principal,closing)] `pv_annuity_due(pmt,rate,n)` `rule_of_72(rate_pct)`
+`multiple(value,metric)` `implied_price(ev,debt,cash,shares,minorities=0,preferred=0)` `eps(ni,shares)` `pe_ratio(price,eps)` `payout_ratio(div,ni)` `retention_growth(roe,payout)` `ddm_gordon(d0,re,g)` `peg(pe,growth_pct)` `operating_leverage(contribution,ebit)`
+`markup(cp,markup_pct)` `discount_pct(mp,sp)` `sp_from_profit(cp,profit_pct)` `cp_from_sp(sp,profit_pct)` `mp_from_discount(sp,discount_pct)` `pct_of(p,x)` `reverse_pct(final,change_pct)` `pct_points(old,new)`
+`tsd_time(d,s)` `tsd_distance(s,t)` `tsd_speed(d,t)` `train_cross_time(len1,s1,len2=0,s2=0,same_dir=False)` `boat_speeds(down,up)`->(still,stream) `kmph_to_mps(v)` `mps_to_kmph(v)` `work_rate_days(total,*rates)` `pipes_time(*times)` (outlet = negative)
+`variance(xs,sample=False)` `stdev(xs,sample=False)` `prob(fav,total)` `prob_union(pa,pb,pab=0)` `prob_cond(pab,pb)` `bayes(p_b_given_a,p_a,p_b)` `binom_pmf(n,k,p)` `expected_value(values,probs)` `gcd` `lcm`
+Conventions: `fv/pv/pmt` use positive-sign money (no Excel sign flip). `payback`/`discounted_payback` return years (fractional, None if never). `alligation(c1,c2,cmean)` = (c2-cmean)/(cmean-c1). Explicit question `tolerance` is ABSOLUTE; default max(0.01, 0.5% of |answer|).
+Validator note: `check` sandbox allows abs round min max sum len range float int pow sorted zip enumerate list tuple divmod any all map filter reversed bool set dict str ord chr + solvers + math. banned strings TODO/TBD are matched upper-case only (Hinglish "todo" = break); lorem/coming soon/placeholder case-insensitive. Single lesson: `.venv/bin/python scripts/validate.py --lesson <id>`.
+
 
 ## Quality gates (`npm run validate` → `.venv/bin/python scripts/validate.py` then `astro sync`)
 Every numeric `check`/`<Result>` recomputed; SQL/pandas executed; generated statements balance & CFS reconciles;

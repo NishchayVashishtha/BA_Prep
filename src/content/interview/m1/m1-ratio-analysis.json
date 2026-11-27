@@ -1,0 +1,116 @@
+{
+  "lesson": "m1-ratio-analysis",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-ratio-analysis-i01",
+      "category": "technical",
+      "question": "A company's ROE rose from 12% to 18%. Is that good?",
+      "whatInterviewerIsTesting": "Whether you decompose ROE with DuPont instead of taking the headline number at face value.",
+      "modelAnswer": "Not necessarily. ROE = net margin x asset turnover x equity multiplier. A rise can come from better margins or better asset use (good), or from more debt that shrinks equity (riskier). I would check which driver moved, then check whether leverage and interest cover moved with it before calling it good.",
+      "followUps": [
+        {
+          "q": "What if the rise came only from a higher equity multiplier?",
+          "a": "Then the return is coming from borrowing, not operations. Check net debt / EBITDA, interest cover and whether the extra debt earns more than it costs."
+        },
+        {
+          "q": "Would you use average or year-end equity?",
+          "a": "Average equity, because profit is earned across the year. Year-end equity can distort ROE if the company raised or bought back capital during the year."
+        }
+      ],
+      "commonMistakes": [
+        "Calling a higher ROE good without checking why it rose.",
+        "Ignoring the debt that drove the rise."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-ratio-analysis-i02",
+      "category": "technical",
+      "question": "A company has a current ratio of 0.8. Is that bad?",
+      "whatInterviewerIsTesting": "Whether you know a ratio below 1 is a signal to investigate, not an automatic verdict.",
+      "modelAnswer": "It means current liabilities exceed current assets, which is a warning sign. But it depends on the business: a grocery chain or a cab company with fast cash cycles and negative working capital can run below 1 safely. I would check the quick ratio, the cash conversion cycle, the debt maturity profile and the company's history and peers.",
+      "followUps": [
+        {
+          "q": "Which ratio would you check next, and why?",
+          "a": "The quick ratio, to see how much of the current assets is inventory. Then the cash ratio, to see what cash covers short-term debt."
+        },
+        {
+          "q": "When is a low current ratio actually fine?",
+          "a": "When inflows arrive quickly and reliably, such as cash sales with supplier credit. Negative working capital businesses can run below 1 without distress."
+        }
+      ],
+      "commonMistakes": [
+        "Calling every ratio below 1 a default risk.",
+        "Not comparing against peers in the same industry."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-ratio-analysis-i03",
+      "category": "case",
+      "question": "Which ratios would you use to benchmark two peers, and why?",
+      "whatInterviewerIsTesting": "Whether you pick a balanced set of ratios across liquidity, profitability, leverage and efficiency, and explain each.",
+      "modelAnswer": "I would start with four groups: liquidity (current and quick ratio), profitability (EBITDA margin, net margin, ROCE), leverage (net debt / EBITDA, interest cover) and efficiency (DSO, DIO, DPO and asset turnover). I would compare trends over 3 to 5 years, not one year, and normalise for business model differences such as asset intensity.",
+      "followUps": [
+        {
+          "q": "Why ROCE rather than ROE when comparing peers?",
+          "a": "ROCE is measured before interest, so it compares operating returns without the distortion of different debt levels."
+        },
+        {
+          "q": "What adjustments would you make before comparing?",
+          "a": "Remove one-off items, use consistent accounting policies, and use average balances for the return ratios."
+        }
+      ],
+      "commonMistakes": [
+        "Benchmarking on one ratio.",
+        "Comparing companies in different industries without context."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-ratio-analysis-i04",
+      "category": "technical",
+      "question": "What is the difference between ROE, ROCE and ROA?",
+      "whatInterviewerIsTesting": "Whether you know what each return measures and which profit and capital base it uses.",
+      "modelAnswer": "ROA = net profit / total assets, measuring how efficiently the whole asset base turns into after-tax profit. ROE = net profit / shareholders equity, measuring the return to equity holders and including the effect of leverage. ROCE = EBIT / capital employed, measuring pre-tax operating return on the capital the business uses regardless of how it is financed.",
+      "followUps": [
+        {
+          "q": "Why can ROE be high while ROA is low?",
+          "a": "Heavy borrowing shrinks equity, so the same profit divided by less equity gives a higher ROE."
+        },
+        {
+          "q": "Why use EBIT for ROCE?",
+          "a": "ROCE is a pre-financing measure, so it should use the profit before interest and tax that all capital providers share."
+        }
+      ],
+      "commonMistakes": [
+        "Using PAT in ROCE.",
+        "Using total assets as capital employed without removing current liabilities."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-ratio-analysis-i05",
+      "category": "technical",
+      "question": "How does debt increase ROE, and what is the risk?",
+      "whatInterviewerIsTesting": "Whether you can explain financial leverage with a number and name the downside.",
+      "modelAnswer": "If the borrowed money earns more after tax than the debt costs after tax, borrowing raises ROE because the same profit is spread over a smaller equity base. Take a company with ₹150 crore profit and ₹1,000 crore equity, so ROE is 15.0%. Borrowing ₹200 crore at 9% pre-tax (6.75% after a 25% tax shield) to buy back ₹200 crore of shares takes ROE to 17.06%. The risk: a downturn cuts EBIT while interest is fixed, so interest cover can fall fast and covenant headroom can disappear.",
+      "followUps": [
+        {
+          "q": "When does borrowing stop helping?",
+          "a": "When the after-tax cost of debt is at or above the return the borrowed money earns, or when rising risk pushes up the cost of all capital."
+        },
+        {
+          "q": "Which two ratios would you watch?",
+          "a": "Interest cover (EBIT / interest) and net debt / EBITDA, because they show how much cushion remains if earnings fall."
+        }
+      ],
+      "commonMistakes": [
+        "Describing leverage as free return without mentioning fixed interest.",
+        "Forgetting the tax shield on interest in the calculation."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

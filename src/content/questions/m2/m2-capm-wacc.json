@@ -1,0 +1,783 @@
+{
+  "lesson": "m2-capm-wacc",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-capm-wacc-p01",
+      "module": "m2",
+      "topic": "CAPM cost of equity",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Assume (illustrative) a risk-free rate of 7% and an equity risk premium of 6.5%. A company has a beta of 1.2. What is its cost of equity (Ke) by CAPM? Answer in percent.",
+      "answer": 14.8,
+      "check": "capm(0.07,1.2,0.065)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "CAPM says Ke = rf + beta x ERP. Work in decimals, then multiply by 100.",
+      "solutionSteps": [
+        "Write CAPM: Ke = rf + beta x ERP.",
+        "Put in the numbers: 7% + 1.2 x 6.5% = 7% + 7.8% = 14.8%."
+      ],
+      "commonMistake": "Treating beta as a percentage (1.2%) or forgetting to add the risk-free rate.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "capm",
+        "cost-of-equity"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p02",
+      "module": "m2",
+      "topic": "beta interpretation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A listed stock has a beta of 1.6. Which statement is correct?",
+      "options": [
+        "It has no market risk; all of its risk is company-specific",
+        "Its returns are always 1.6% above the risk-free rate",
+        "It tends to move about 1.6 times as much as the market, so it carries more systematic risk",
+        "It moves 1.6 units in the opposite direction to the market"
+      ],
+      "correctIndex": 2,
+      "hint": "Beta measures how much a stock moves with the market. Above 1 means more market sensitivity than average.",
+      "solutionSteps": [
+        "Beta is the slope of stock returns against market returns, so 1.6 means about 1.6 times the market move.",
+        "Beta above 1 means higher systematic (market) risk, not zero market risk and not a negative move."
+      ],
+      "commonMistake": "Thinking beta is a return premium, or that a beta above 1 means the stock is safer.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "beta",
+        "systematic-risk"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p03",
+      "module": "m2",
+      "topic": "after-tax cost of debt",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A company pays a pre-tax cost of debt of 10%. Assume (illustrative) a tax rate of 25%. What is the after-tax cost of debt, in percent?",
+      "answer": 7.5,
+      "check": "10*(1-0.25)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Interest is tax-deductible, so multiply the pre-tax rate by (1 minus tax rate).",
+      "solutionSteps": [
+        "After-tax Kd = Kd x (1 - t).",
+        "10% x (1 - 0.25) = 10% x 0.75 = 7.5%."
+      ],
+      "commonMistake": "Multiplying by the tax rate instead of (1 minus tax rate), which gives 2.5%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "cost-of-debt",
+        "tax-shield"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p04",
+      "module": "m2",
+      "topic": "risk-free rate in India",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "For a valuation whose cash flows run for many years in rupees, which rate is the usual proxy for the risk-free rate in India?",
+      "options": [
+        "91-day Treasury bill yield",
+        "10-year government security (G-sec) yield",
+        "One-year bank fixed deposit rate",
+        "RBI repo rate"
+      ],
+      "correctIndex": 1,
+      "hint": "Match the horizon of the risk-free rate to the horizon of the cash flows.",
+      "solutionSteps": [
+        "A DCF runs for many years, so the risk-free rate should have a long horizon.",
+        "The 10-year G-sec is the rupee government benchmark with a matching horizon."
+      ],
+      "commonMistake": "Using the 91-day T-bill because it is the shortest-dated government rate.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "risk-free-rate",
+        "india"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p05",
+      "module": "m2",
+      "topic": "CAPM cost of equity",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Assume (illustrative) a risk-free rate of 7%, a beta of 0.8 and an equity risk premium of 6%. What is the CAPM cost of equity, in percent?",
+      "answer": 11.8,
+      "check": "capm(0.07,0.8,0.06)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Ke = rf + beta x ERP.",
+      "solutionSteps": [
+        "Ke = 7% + 0.8 x 6% = 7% + 4.8% = 11.8%.",
+        "Check: 11.8% is the required return on the stock, which is below the 13% market return because beta is under 1."
+      ],
+      "commonMistake": "Using the market return (rf + ERP) directly without scaling it by beta.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "capm",
+        "cost-of-equity"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p06",
+      "module": "m2",
+      "topic": "market value weights",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why should WACC weights use market values of equity and debt rather than book values?",
+      "options": [
+        "Book values are always higher than market values",
+        "Accounting rules require market values in every cost of capital calculation",
+        "Book values only matter for tax computation",
+        "Market values show what investors would pay today, and the cost of capital should reflect that"
+      ],
+      "correctIndex": 3,
+      "hint": "WACC is a forward-looking required return, so the weights should match what capital is worth now.",
+      "solutionSteps": [
+        "WACC is the return investors require today on the capital they hold.",
+        "Book values reflect historical cost, so they can badly misstate the current mix of equity and debt."
+      ],
+      "commonMistake": "Using book equity from the balance sheet because it is easy to find.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "wacc",
+        "weights"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p07",
+      "module": "m2",
+      "topic": "WACC numeric",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Himalaya Cement (fictional) has equity market value of ₹600 crore and debt of ₹400 crore. Its cost of equity is 14.8% and its pre-tax cost of debt is 10%. Assume (illustrative) a 25% tax rate. What is the WACC, in percent?",
+      "answer": 11.88,
+      "check": "wacc(600,400,0.148,0.10,0.25)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Weights: E/V = 600/1000 and D/V = 400/1000. Then WACC = E/V x Ke + D/V x Kd x (1 - t).",
+      "solutionSteps": [
+        "V = 600 + 400 = 1000, so E/V = 60% and D/V = 40%.",
+        "After-tax Kd = 10% x 0.75 = 7.5%.",
+        "WACC = 0.6 x 14.8% + 0.4 x 7.5% = 8.88% + 3.00% = 11.88%."
+      ],
+      "commonMistake": "Using the pre-tax cost of debt (10%) in the formula, which overstates WACC.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "wacc",
+        "numeric"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p08",
+      "module": "m2",
+      "topic": "WACC with market weights",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has market value of equity of ₹900 crore and debt of ₹400 crore. Cost of equity is 14%, pre-tax cost of debt is 9%, and the tax rate is 25% (illustrative). What is the WACC using market weights, in percent to two decimals?",
+      "answer": 11.77,
+      "check": "wacc(900,400,0.14,0.09,0.25)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Total capital V = 900 + 400 = 1300. E/V = 900/1300.",
+      "solutionSteps": [
+        "E/V = 900/1300 = 69.2%, D/V = 400/1300 = 30.8%.",
+        "After-tax Kd = 9% x 0.75 = 6.75%.",
+        "WACC = 0.692 x 14% + 0.308 x 6.75% = 9.69% + 2.08% = 11.77%."
+      ],
+      "commonMistake": "Dividing by debt or using 900 and 400 directly as percentages.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "wacc",
+        "weights"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p09",
+      "module": "m2",
+      "topic": "implied cost of equity",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A share trades at ₹250. Next year's expected dividend is ₹20 per share, and dividends are expected to grow at 6% a year forever (illustrative inputs). Using the Gordon growth model, what cost of equity is implied, in percent?",
+      "answer": 14,
+      "check": "(20/250+0.06)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Gordon: P0 = D1 / (Ke - g). Rearrange to get Ke.",
+      "solutionSteps": [
+        "Rearrange P0 = D1 / (Ke - g) to Ke = D1 / P0 + g.",
+        "D1 / P0 = 20 / 250 = 8%, so Ke = 8% + 6% = 14%."
+      ],
+      "commonMistake": "Using the current dividend D0 instead of next year's D1, or subtracting g instead of adding it.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "gordon",
+        "cost-of-equity"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p10",
+      "module": "m2",
+      "topic": "unlevering beta",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A listed peer has a levered beta of 1.15, a debt-to-equity ratio of 0.5 and a tax rate of 25% (illustrative). Unlever the beta. Give the answer to four decimals.",
+      "answer": 0.8364,
+      "check": "unlever_beta(1.15,0.5,0.25)",
+      "tolerance": 0.001,
+      "hint": "Hamada: bu = bl / (1 + (1 - t) x D/E).",
+      "solutionSteps": [
+        "Denominator: 1 + (1 - 0.25) x 0.5 = 1 + 0.375 = 1.375.",
+        "bu = 1.15 / 1.375 = 0.8364."
+      ],
+      "commonMistake": "Forgetting the (1 - t) factor, which gives 1.15 / 1.5 = 0.7667.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "beta",
+        "hamada"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p11",
+      "module": "m2",
+      "topic": "relevering beta",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An unlevered (asset) beta is 0.9. The target company will have a debt-to-equity ratio of 0.5 and a tax rate of 25% (illustrative). Relever the beta. Give the answer to four decimals.",
+      "answer": 1.2375,
+      "check": "relever_beta(0.9,0.5,0.25)",
+      "tolerance": 0.001,
+      "hint": "Relevering: bl = bu x (1 + (1 - t) x D/E).",
+      "solutionSteps": [
+        "Multiplier: 1 + 0.75 x 0.5 = 1.375.",
+        "bl = 0.9 x 1.375 = 1.2375."
+      ],
+      "commonMistake": "Dividing by the multiplier instead of multiplying, which reverses the direction of the adjustment.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 80,
+      "tags": [
+        "beta",
+        "hamada"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p12",
+      "module": "m2",
+      "topic": "Ke vs Kd",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is the cost of equity usually higher than the pre-tax cost of debt for the same company?",
+      "options": [
+        "Equity gets a tax shield that debt does not",
+        "Equity is cheaper because no interest has to be paid",
+        "Shareholders are paid last and no return is promised, so they need a higher return for the extra risk",
+        "Lenders take more risk because they can sue the company"
+      ],
+      "correctIndex": 2,
+      "hint": "Think about who gets paid first if the company struggles.",
+      "solutionSteps": [
+        "Lenders have a contractual claim and get paid before shareholders.",
+        "Shareholders have a residual claim with no promised return, so they demand a higher required return."
+      ],
+      "commonMistake": "Saying equity is cheaper because it has no fixed interest payment.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": [
+        "cost-of-equity",
+        "risk"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p13",
+      "module": "m2",
+      "topic": "tax rate effect",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Holding everything else constant, what does a higher corporate tax rate do to WACC for a company that uses debt?",
+      "options": [
+        "Raises WACC, because the company pays more tax",
+        "Has no effect on WACC under any condition",
+        "Lowers WACC, because the debt tax shield is bigger and after-tax cost of debt falls",
+        "Raises the cost of equity by the same amount as the tax rate change"
+      ],
+      "correctIndex": 2,
+      "hint": "Look at the after-tax cost of debt term in the WACC formula.",
+      "solutionSteps": [
+        "After-tax Kd = Kd x (1 - t), so a higher t lowers the debt term of WACC.",
+        "If beta is relevered from an unlevered beta, a higher t also lowers the levered beta slightly, so Ke falls a little too. The main effect on WACC is still the lower after-tax Kd."
+      ],
+      "commonMistake": "Assuming a higher tax rate makes every cost higher.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "tax-shield",
+        "wacc"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p14",
+      "module": "m2",
+      "topic": "levered cost of equity",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Assume (illustrative) a risk-free rate of 7%, an equity risk premium of 6.5% and a tax rate of 25%. The business has an unlevered beta of 0.9 and the target debt-to-equity ratio is 0.5. What is the levered cost of equity, in percent to two decimals?",
+      "answer": 15.04,
+      "check": "(0.07+relever_beta(0.9,0.5,0.25)*0.065)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "First relever the beta to D/E = 0.5, then put it into CAPM.",
+      "solutionSteps": [
+        "Relever: bl = 0.9 x (1 + 0.75 x 0.5) = 0.9 x 1.375 = 1.2375.",
+        "Ke = 7% + 1.2375 x 6.5% = 7% + 8.04% = 15.04%."
+      ],
+      "commonMistake": "Using the unlevered beta 0.9 directly in CAPM, which ignores the extra financial risk from debt.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "capm",
+        "relevering"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p15",
+      "module": "m2",
+      "topic": "WACC with relevered beta",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Assume (illustrative) a risk-free rate of 7%, an equity risk premium of 6.5% and a tax rate of 25%. The unlevered beta is 0.9 and the target debt-to-equity ratio is 0.5, so debt is one-third of capital. Pre-tax cost of debt is 9%. What is the WACC, in percent to two decimals?",
+      "answer": 12.28,
+      "check": "wacc(2,1,0.07+relever_beta(0.9,0.5,0.25)*0.065,0.09,0.25)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Relever beta first, then CAPM for Ke, then weight: E/V = 2/3 and D/V = 1/3.",
+      "solutionSteps": [
+        "Relevered beta = 1.2375, so Ke = 7% + 1.2375 x 6.5% = 15.04%.",
+        "After-tax Kd = 9% x 0.75 = 6.75%.",
+        "WACC = (2/3) x 15.04% + (1/3) x 6.75% = 10.03% + 2.25% = 12.28%."
+      ],
+      "commonMistake": "Using D/E = 0.5 as if it were D/V = 0.5, which gives the wrong weights.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "wacc",
+        "relevering"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p16",
+      "module": "m2",
+      "topic": "IRR vs WACC hurdle",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A project needs ₹1,000 crore today (t = 0) and returns ₹300 crore at the end of each of the next five years (illustrative figures). The company WACC is 12%. What is the project IRR, in percent to two decimals? Would you accept it?",
+      "answer": 15.24,
+      "check": "irr([-1000,300,300,300,300,300])*100",
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "IRR is the rate at which NPV equals zero. Accept if IRR is above the hurdle rate.",
+      "solutionSteps": [
+        "Cash flows: -1000 at t = 0, then +300 at t = 1 to 5. IRR solves NPV = 0, which gives about 15.24%.",
+        "NPV at 12% = 81.4 (₹ crore, positive). Since IRR is 15.24% which is above the 12% WACC, accept the project."
+      ],
+      "commonMistake": "Comparing the IRR with the cost of debt instead of the project's WACC or hurdle rate.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "irr",
+        "hurdle-rate"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p17",
+      "module": "m2",
+      "topic": "discount rate sensitivity",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A firm's FCFF next year is ₹100 crore and grows at 5% a year forever (illustrative). What is the firm value (EV) at a WACC of 14%, in ₹ crore to two decimals?",
+      "answer": 1111.11,
+      "check": "perpetuity_pv(100,0.14,0.05)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Growing perpetuity: value = next year's cash flow / (r - g).",
+      "solutionSteps": [
+        "EV = FCF1 / (WACC - g) = 100 / (0.14 - 0.05) = 100 / 0.09.",
+        "EV = ₹1,111.11 crore. At 10% WACC the same firm would be worth 100 / 0.05 = ₹2,000 crore."
+      ],
+      "commonMistake": "Using FCF in the current year instead of next year's cash flow in the formula.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "dcf",
+        "sensitivity"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p18",
+      "module": "m2",
+      "topic": "debt and WACC",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "text",
+      "question": "In 3 to 4 sentences, explain whether adding debt always lowers WACC. Name the two effects that pull in opposite directions.",
+      "answer": "Not always. Debt is cheaper than equity and its interest is tax-deductible, so adding some debt lowers WACC through the tax shield. But more debt raises the risk of financial distress, so lenders and shareholders both demand higher returns. The cost of debt and the levered cost of equity rise. Past a point the distress effect dominates and WACC goes up, so the best structure balances the tax shield against distress risk.",
+      "hint": "One effect is the tax shield, the other is the cost of financial distress.",
+      "solutionSteps": [
+        "State the tax shield: after-tax Kd is lower than pre-tax Kd, which pulls WACC down.",
+        "State the distress effect: higher leverage raises both Kd and Ke, which pulls WACC up beyond a point."
+      ],
+      "commonMistake": "Answering yes without mentioning distress risk or the rise in Ke.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "wacc",
+        "capital-structure"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p19",
+      "module": "m2",
+      "topic": "FCFE discount rate",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Which discount rate should you use to value Free Cash Flow to Equity (FCFE)?",
+      "options": [
+        "WACC",
+        "Cost of equity (Ke)",
+        "After-tax cost of debt",
+        "Risk-free rate"
+      ],
+      "correctIndex": 1,
+      "hint": "FCFE is the cash left after lenders are paid. Who owns that cash?",
+      "solutionSteps": [
+        "FCFE is cash after debt holders are paid, so only equity holders have a claim on it.",
+        "Discount FCFE at Ke. Using WACC would mix in the debt claim and double count it."
+      ],
+      "commonMistake": "Using WACC for FCFE because it is the rate used for FCFF.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "fcfe",
+        "cost-of-equity"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-p20",
+      "module": "m2",
+      "topic": "equity risk premium",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which best describes the equity risk premium (ERP)?",
+      "options": [
+        "The interest rate on government bonds",
+        "The extra return investors expect from the stock market over the risk-free rate",
+        "The company's dividend yield",
+        "The gap between book value and market value of equity"
+      ],
+      "correctIndex": 1,
+      "hint": "Premium means extra. Extra over what?",
+      "solutionSteps": [
+        "ERP = expected market return minus the risk-free rate.",
+        "It is the reward investors demand for holding risky equity in general, before scaling by beta."
+      ],
+      "commonMistake": "Confusing ERP with the risk-free rate or with a company-specific premium.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "erp",
+        "definitions"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-capm-wacc-q01",
+      "module": "m2",
+      "topic": "beta interpretation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A stock has a beta of 0.5. What does this mean?",
+      "options": [
+        "It has half the total risk of the market in every sense",
+        "It moves about half as much as the market on systematic risk, so it is less sensitive to market swings",
+        "It is a risk-free asset",
+        "It always earns half of the market return"
+      ],
+      "correctIndex": 1,
+      "hint": "Beta is sensitivity to the market, not total risk.",
+      "solutionSteps": [
+        "Beta 0.5 means the stock typically moves about half as much as the market.",
+        "Its total risk also includes company-specific risk, so 'half the total risk' is wrong."
+      ],
+      "commonMistake": "Treating beta as total volatility.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "beta"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-q02",
+      "module": "m2",
+      "topic": "after-tax cost of debt",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A company's pre-tax cost of debt is 12%. Assume (illustrative) a tax rate of 30%. What is the after-tax cost of debt, in percent?",
+      "answer": 8.4,
+      "check": "12*(1-0.30)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Multiply by (1 - t).",
+      "solutionSteps": [
+        "After-tax Kd = 12% x (1 - 0.30) = 12% x 0.70 = 8.4%.",
+        "The tax saving on interest is 30% of 12%, which is 3.6%, so the net cost is 12% - 3.6% = 8.4%."
+      ],
+      "commonMistake": "Using 12% x 30% = 3.6% as the after-tax cost.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "cost-of-debt"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-q03",
+      "module": "m2",
+      "topic": "CAPM cost of equity",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Assume (illustrative) a risk-free rate of 6.8%, a beta of 1.0 and an equity risk premium of 6%. What is the CAPM cost of equity, in percent?",
+      "answer": 12.8,
+      "check": "capm(0.068,1.0,0.06)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "With beta 1.0 the stock moves exactly with the market.",
+      "solutionSteps": [
+        "Ke = 6.8% + 1.0 x 6% = 12.8%.",
+        "Since beta is 1.0, the CAPM premium equals the full ERP of 6%."
+      ],
+      "commonMistake": "Forgetting the risk-free rate and reporting only the premium of 6%.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "capm"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-q04",
+      "module": "m2",
+      "topic": "negative beta",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A stock's estimated beta is negative, say -0.3. What does that imply?",
+      "options": [
+        "It is a very risky stock with unlimited upside",
+        "It tends to move opposite to the market, so it can help reduce portfolio risk, though such stocks are rare",
+        "Its CAPM cost of equity is above the expected market return",
+        "Its debt has a negative cost"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about a stock that tends to rise when the market falls.",
+      "solutionSteps": [
+        "A negative beta means returns tend to move against the market.",
+        "Such assets can diversify a portfolio, but a negative beta estimate is rare and should be checked."
+      ],
+      "commonMistake": "Reading a negative beta as a sign of high risk.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 60,
+      "tags": [
+        "beta",
+        "diversification"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-q05",
+      "module": "m2",
+      "topic": "ERP double counting",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An analyst uses an equity risk premium of 6.5% that already includes India's country risk, and then adds a separate 3% country risk premium on top. What is the error?",
+      "options": [
+        "No error; premiums always add up",
+        "Double counting: the country risk is already inside the ERP that was used",
+        "The tax rate should have been added",
+        "The risk-free rate should have been removed"
+      ],
+      "correctIndex": 1,
+      "hint": "Check what the published ERP already includes before adding anything.",
+      "solutionSteps": [
+        "The 6.5% ERP already contains the country risk for India in this example.",
+        "Adding 3% again counts the same risk twice and overstates Ke."
+      ],
+      "commonMistake": "Adding every published premium without checking what it already includes.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "erp",
+        "country-risk"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-q06",
+      "module": "m2",
+      "topic": "WACC numeric",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has market value of equity of ₹500 crore and debt of ₹500 crore. Cost of equity is 13%, pre-tax cost of debt is 8%, and the tax rate is 25% (illustrative). What is the WACC, in percent?",
+      "answer": 9.5,
+      "check": "wacc(500,500,0.13,0.08,0.25)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Each weight is 50%. After-tax Kd = 8% x 0.75.",
+      "solutionSteps": [
+        "E/V = D/V = 50%. After-tax Kd = 6%.",
+        "WACC = 0.5 x 13% + 0.5 x 6% = 6.5% + 3% = 9.5%."
+      ],
+      "commonMistake": "Forgetting to apply the tax shield to debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": [
+        "wacc"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-q07",
+      "module": "m2",
+      "topic": "unlevering beta",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A listed peer has a levered beta of 1.4, a debt-to-equity ratio of 0.4 and a tax rate of 25% (illustrative). What is its unlevered beta? Give the answer to four decimals.",
+      "answer": 1.0769,
+      "check": "unlever_beta(1.4,0.4,0.25)",
+      "tolerance": 0.001,
+      "hint": "bu = bl / (1 + (1 - t) x D/E).",
+      "solutionSteps": [
+        "Denominator: 1 + 0.75 x 0.4 = 1.3.",
+        "bu = 1.4 / 1.3 = 1.0769."
+      ],
+      "commonMistake": "Multiplying by the debt-to-equity ratio instead of dividing.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 80,
+      "tags": [
+        "beta",
+        "hamada"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-q08",
+      "module": "m2",
+      "topic": "project vs company WACC",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A company's WACC is 12%. It is considering a new business line that is much riskier than its current operations. Which discount rate should be used for that project?",
+      "options": [
+        "Always the company's 12% WACC",
+        "The risk-free rate, since the project is new",
+        "A rate that reflects the project's own risk, not the company average, when the risk differs",
+        "The after-tax cost of debt"
+      ],
+      "correctIndex": 2,
+      "hint": "The WACC is an average of the company's risk, not of every project's risk.",
+      "solutionSteps": [
+        "Using the company WACC for a riskier project understates the required return.",
+        "Use a project-specific rate built from comparable businesses when its risk differs from the company's."
+      ],
+      "commonMistake": "Using the company WACC for every project, whatever its risk.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "wacc",
+        "project-hurdle"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-q09",
+      "module": "m2",
+      "topic": "discount rate sensitivity",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A firm's FCFF next year is ₹100 crore and grows at 5% a year forever (illustrative). What is the ratio of firm value at a 10% WACC to firm value at a 14% WACC? Give the answer to two decimals.",
+      "answer": 1.8,
+      "check": "perpetuity_pv(100,0.10,0.05)/perpetuity_pv(100,0.14,0.05)",
+      "tolerance": 0.01,
+      "hint": "Value = FCF1 / (r - g) at each rate, then divide.",
+      "solutionSteps": [
+        "Value at 10% = 100 / 0.05 = ₹2,000 crore.",
+        "Value at 14% = 100 / 0.09 = ₹1,111.11 crore. Ratio = 2000 / 1111.11 = 1.80."
+      ],
+      "commonMistake": "Dividing the discount rates instead of the values.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "dcf",
+        "sensitivity"
+      ]
+    },
+    {
+      "id": "m2-capm-wacc-q10",
+      "module": "m2",
+      "topic": "tax shield",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company's pre-tax cost of debt is 9%. Assume (illustrative) a tax rate of 25%. What is the after-tax cost of debt, in percent?",
+      "answer": 6.75,
+      "check": "9*(1-0.25)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Multiply by (1 - t).",
+      "solutionSteps": [
+        "After-tax Kd = 9% x 0.75 = 6.75%.",
+        "The debt cost after tax is 9% minus the tax saving of 25% of 9% (2.25%), which is 6.75%."
+      ],
+      "commonMistake": "Using the pre-tax rate 9% in WACC, which ignores the tax shield.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "cost-of-debt",
+        "tax-shield"
+      ]
+    }
+  ]
+}

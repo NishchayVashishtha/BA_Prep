@@ -1,0 +1,204 @@
+---
+id: m5-percentages
+module: m5
+title: Percentages
+priority: P0
+estMinutes: 75
+prerequisites: []
+days: [1]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Learn the fraction-percent table, the multiplier method and successive change so you can answer percentage questions in 45 to 90 seconds.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Percent means "out of 100". Convert it to a fraction first, then multiply. Most percent questions are fraction questions in disguise.
+- Memorise the fraction-percent table (1/2 to 1/12 and 1/16). One lookup often replaces a long calculation.
+- x% of y equals y% of x. Swap the two numbers if the swapped version is easier (for example, 4% of 75 is 3% of 100, which is 3).
+- Use the multiplier: +20% means multiply by 1.2, and -20% means multiply by 0.8.
+- Two successive changes a% and b% give a net change of a + b + ab/100 percent. Use the `successive_pct` shortcut.
+- A rise of p% followed by a fall of p% always leaves you lower, by p squared / 100 percent.
+- Percentage points (pp) are the gap between two percentages. Percent change is the gap divided by the starting value. They are not the same.
+- Reverse percent: original = final / (1 + change). Do not subtract the percentage from the final value.
+
+Key formulas:
+
+- Percent of a number: $\frac{p}{100} \times x$
+- Percent change: $\frac{\text{new} - \text{old}}{\text{old}} \times 100$
+- Successive change: $(1 + \frac{a}{100})(1 + \frac{b}{100}) - 1$ as a percent
+- Reverse: $\text{original} = \frac{\text{final}}{1 + \frac{p}{100}}$
+
+</TLDR>
+
+## Learning objectives
+
+- Convert common percentages to and from fractions in your head within 5 seconds.
+- Use the multiplier method for increases, decreases and successive changes.
+- Solve reverse percent problems by dividing, not subtracting.
+- Tell percentage points apart from percent change and state the right one.
+- Finish a percent question in 45 to 90 seconds, using the shortest correct route.
+
+## Why this matters at PS
+
+The Business Analyst role at Preferred Square is about reading numbers and explaining what they mean, such as revenue moving up or down, margins shifting, or a team's share of the total changing. Percentages are the most common way those changes get described. The online assessment on 9 December 2026 runs for 60 minutes, and its format is not known yet, so you should be fast at every basic percent question. Speed in this lesson saves time for the harder data questions that follow.
+
+## L0 Intuition
+
+A percent is a fraction with 100 as the denominator. 25% means 25 out of every 100, which is one quarter. Once you think of a percent as a fraction, most questions become simple multiplication or division.
+
+Think of a percent change as a scale. Going up 20% means you keep the original 100 and add 20 more, so you hold 120. Going down 20% means you keep 80. The base value is always the starting point, which is why the same percent can give different rupee amounts for different starting values.
+
+Two changes do not simply add up. A 20% rise and a 20% fall do not cancel out, because the fall is taken on a bigger number. This is the most common trap in the topic.
+
+## L1 Mechanics
+
+### The fraction-percent table
+
+Learn these by heart. They make the arithmetic fast.
+
+| Fraction | Percent | Fraction | Percent |
+|---|---|---|---|
+| 1/2 | 50% | 1/8 | 12.5% |
+| 1/3 | 33.33% | 1/9 | 11.11% |
+| 1/4 | 25% | 1/10 | 10% |
+| 1/5 | 20% | 1/11 | 9.09% |
+| 1/6 | 16.67% | 1/12 | 8.33% |
+| 1/7 | 14.29% | 1/16 | 6.25% |
+
+Use the table in reverse too. If a number is 12.5% of something, then that something is 8 times the number.
+
+### Shortcuts
+
+- **Fraction route.** To find 16.67% of 2,40,000, take 1/6 of 2,40,000, which is 40,000.
+- **Swap route.** x% of y equals y% of x. So 8% of 50 equals 50% of 8, which is 4.
+- **Multiplier route.** A rise of 15% gives multiplier 1.15, and a fall of 15% gives 0.85. Multiply once and you are done.
+- **Successive route.** For a rise of a% followed by a rise of b%, multiply the two multipliers. Subtract 1 and convert to percent.
+- **Price and consumption.** If price goes up by p%, consumption must drop by $\frac{p}{100 + p} \times 100$ percent to keep the same spending.
+- **Reverse route.** If the final value is 60,000 after a 20% rise, the original is 60,000 / 1.2, which is 50,000. Never subtract 20% of 60,000 (that gives 48,000, which is wrong).
+
+### Percentage points versus percent change
+
+If a margin moves from 12% to 15%, the change is 3 percentage points. The percent change is $\frac{15 - 12}{12} \times 100 = 25\%$. Read the question carefully. "Increased by 3%" is ambiguous, so use "pp" when the question is about the gap between two percentages.
+
+<Callout type="hinglish" title="Ek aasan rule">
+
+Jab bhi "kitna percent badha" puchhe aur percentage ke percentage ho, to pehle socho: starting value kya hai? Base ke bina percent change ka koi matlab nahi hai.
+
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+
+The OA format is unknown. Before you start, check the exam instructions for negative marking and the sectional time limits. If there is negative marking, skip any question that is taking longer than about 90 seconds.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Fraction shortcut on receivables" time="1 min" difficulty="easy">
+
+**Problem.** Kaveri Textiles has ₹2,40,000 in receivables. About 16.67% of this is overdue. What is the overdue amount?
+
+**Target time.** 60 seconds.
+
+**Shortcut solution.** 16.67% is close to 1/6. Take 1/6 of 2,40,000. Divide by 6: 2,40,000 / 6 = 40,000. The exact value at 16.67% is about 40,008, so the fraction route is accurate enough for an option check.
+
+<Result expr="240000/6" value={40000} unit="₹" />
+<Result expr="pct_of(16.67, 240000)" value={40008} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Successive rise and fall in revenue" time="1 min 15 s" difficulty="medium">
+
+**Problem.** Brahma Logistics raises its monthly revenue by 20%. The next month, revenue falls by 15%. What is the net percent change over the two months?
+
+**Target time.** 75 seconds.
+
+**Shortcut solution.** Use multipliers. A rise of 20% is 1.2 and a fall of 15% is 0.85. Multiply: 1.2 x 0.85 = 1.02. The net multiplier is 1.02, so the net change is +2%. Check with the formula: 20 + (-15) + (20 x -15)/100 = 5 - 3 = 2.
+
+<Result expr="successive_pct(20, -15)" value={2} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Price rise and the consumption cut" time="1 min" difficulty="medium">
+
+**Problem.** The price of a packaged snack rises by 25%. By what percent must buyers cut their consumption so that their total spend stays the same?
+
+**Target time.** 60 seconds.
+
+**Shortcut solution.** Use the price-consumption shortcut. The cut is $\frac{25}{100 + 25} \times 100 = \frac{25}{125} \times 100 = 20\%$. Check: a price of 1.25 needs a quantity of 1/1.25 = 0.8, which is a fall of 20%.
+
+<Result expr="25/125*100" value={20} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Margin change: points or percent" time="75 s" difficulty="medium">
+
+**Problem.** The operating margin of Gulmohar Foods moves from 12% to 15%. Find (a) the change in percentage points and (b) the percent change in the margin.
+
+**Target time.** 75 seconds.
+
+**Shortcut solution.** (a) Subtract the two percentages: 15 - 12 = 3 percentage points. (b) Divide the gap by the starting value: 3 / 12 = 1/4 = 25%. The two answers are different, and the question wording tells you which one is wanted.
+
+<Result expr="pct_points(12, 15)" value={3} unit="pp" />
+<Result expr="pct_change(12, 15)" value={25} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Reverse percent on a salary" time="1 min 15 s" difficulty="medium">
+
+**Problem.** After a 20% hike, an employee's salary becomes ₹60,000 per month. What was the salary before the hike?
+
+**Target time.** 75 seconds.
+
+**Shortcut solution.** Use the reverse route. Divide, do not subtract. Original = 60,000 / 1.2 = 50,000. Check: 20% of 50,000 is 10,000, and 50,000 + 10,000 = 60,000.
+
+<Result expr="reverse_pct(60000, 20)" value={50000} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Base effect in a comparison" time="60 s" difficulty="hard">
+
+**Problem.** The sales of Neelkanth Traders in region A are 25% more than in region B. By what percent are sales in region B less than in region A?
+
+**Target time.** 60 seconds.
+
+**Shortcut solution.** Pick a simple base. Let B be 100, so A is 125. The gap is 25, but the question asks about the gap relative to A. B is 100 out of 125, which is 80% of A, so B is 20% less than A. The base is A, which is why the answer is not 25%.
+
+<Result expr="100 - 100/1.25" value={20} unit="%" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Subtracting a percent from the final value in a reverse question. Always divide by 1 + p/100.
+- Adding two successive percent changes. A 20% rise followed by a 20% fall is a net fall of 4%, not zero.
+- Reporting a change in percentage points when the question asks for percent change, or the other way round.
+- Using the wrong base. "A is 25% more than B" and "B is 25% less than A" are different statements.
+- Rounding 16.67% too early, which makes option checks fail when the options are close together.
+- Writing 0.125 when the question wants 12.5 percent. Keep percents in percent form on the exam.
+
+## Practice questions
+
+Try these untimed first, then repeat with a stopwatch to build speed.
+
+<PracticeSet lesson="m5-percentages" />
+
+## Mini quiz
+
+Ten quick questions. Aim for 45 to 75 seconds each.
+
+<MiniQuiz lesson="m5-percentages" />
+
+## L3 Interview angle
+
+Interviewers at consulting and finance firms often ask you to estimate in your head, for example "what share is this of that?" or "roughly how much does the cost grow over three years at 10%?" They are checking whether you can reach a sensible answer quickly and whether you say so when you are approximating. Before you calculate, say the base and the rounding you plan to use.
+
+<InterviewAngle lesson="m5-percentages" />
+
+## Further reading
+
+Practise a 15-minute speed drill every day, with a timer and a mix of fraction, multiplier and reverse questions. Keep an error notebook and write down each wrong answer with the trap you fell into. Before you move on from a question, check the answer against the fractions table, since a mismatch usually shows where the mistake was.
+
+<FurtherReading items={[{ link: "khan-finance", note: "the percentages and growth-rate material, to see the same maths on finance numbers" }]} />

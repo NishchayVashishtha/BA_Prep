@@ -1,0 +1,287 @@
+---
+id: m1-accounting-equation
+module: m1
+title: The Accounting Equation
+priority: P0
+estMinutes: 60
+prerequisites: []
+days: [1]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Every rupee a business uses is either borrowed from outsiders or put in by owners, so Assets always equal Liabilities plus Equity, and every transaction keeps that balance.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Assets** are things a business owns or is owed that carry value: cash, machines, stock, money customers still owe.
+- **Liabilities** are what the business owes to outsiders: bank loans, money owed to suppliers.
+- **Equity** is what is left for owners: share capital plus retained earnings and reserves.
+- Core equation: $\text{Assets} = \text{Liabilities} + \text{Equity}$
+- Expanded form: $\text{Closing Equity} = \text{Opening Equity} + \text{Profit} - \text{Dividends} + \text{Fresh Share Capital}$
+- Every transaction touches at least two items, so the equation always balances.
+- Revenue and expenses change equity through profit. Dividends are a payout to owners, not an expense.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Define assets, liabilities and equity in plain words and give an example of each.
+- Explain why Assets = Liabilities + Equity always holds, using the idea that every transaction has two sides.
+- Classify a balance-sheet item as current or non-current, and as tangible or intangible.
+- Trace the effect of a transaction on assets, liabilities and equity, and check that the equation still balances.
+- Use the expanded equation to roll equity forward from one year to the next, and solve for a missing figure.
+- Explain accrual versus cash basis, the entity concept, going concern and historical cost in one line each.
+
+## Why this matters at PS
+
+A Business Analyst at Preferred Square supports consultants on strategy, investment and portfolio work, builds financial and valuation models, takes part in due diligence, and analyses financial and operating data for trends and risks. Every one of those tasks starts with a balance sheet. If you cannot read what a company owns, what it owes and who funded it, you cannot judge whether its growth is safe or its numbers are sound. This lesson is the base for everything in Module 1.
+
+## L0 Intuition
+
+Think about a home loan. Suppose a flat is worth ₹ 80 lakh and you have a bank loan of ₹ 50 lakh on it. The flat is what you own. The loan is what you owe. The gap between them, ₹ 30 lakh, is your stake in the flat. Nobody can take the flat's value and split it differently; the flat's value is always the loan plus your stake.
+
+| Home loan world | Business world | Accounting name |
+|---|---|---|
+| The flat and its market value | Machines, cash, stock | Assets |
+| The bank loan | Money owed to lenders and suppliers | Liabilities |
+| Your stake in the flat | Money put in by owners plus profits kept in the business | Equity |
+
+A company's balance sheet is the same picture on one page. It is one pile of stuff seen through two lenses. The left lens asks: what do we own? The right lens asks: who funded it, the lenders or the owners? Both lenses describe the same pile, so the two totals must match.
+
+Software engineers will recognise this as a checksum. The balance is an invariant: a rule that must be true after every change. If one entry breaks it, something is wrong with the record, not with the rule.
+
+## L1 Mechanics
+
+### Definitions
+
+| Term | Meaning | Examples at an Indian company |
+|---|---|---|
+| Asset | Resource owned or controlled that will bring future economic benefit | Cash, bank balances, plant and machinery, inventory, trade receivables (money customers owe) |
+| Liability | Present obligation to pay or deliver something because of a past event | Bank borrowings, trade payables (money owed to suppliers), GST payable, salaries payable |
+| Equity | Owners' residual claim: assets minus liabilities | Equity share capital, securities premium, retained earnings, general reserve |
+| Net worth | Another name for equity in everyday usage | Used by investors and lenders when they talk about a company's book value. The Companies Act 2013 definition is narrower and leaves out some reserves, so check it before quoting a net worth figure from a filing |
+
+Equity is a residual. It is not something you can point to. It is what remains after you pay the lenders.
+
+### Current versus non-current
+
+Items are split by how fast they turn into cash or are used up.
+
+| Class | Rule of thumb | Examples |
+|---|---|---|
+| Current assets | Expected to become cash or be used within 12 months | Cash, inventory, trade receivables |
+| Non-current assets | Held for longer than 12 months | Factory building, machinery, goodwill |
+| Current liabilities | Due within 12 months | Trade payables, short-term bank overdraft |
+| Non-current liabilities | Due after 12 months | Long-term bank loan, debentures |
+
+Tangible assets have a physical form, such as land or a truck. Intangible assets do not, such as software licences, brands and patents.
+
+### Equity has parts
+
+| Component | What it is |
+|---|---|
+| Equity share capital | Money shareholders paid for their shares at face value |
+| Securities premium | Extra amount shareholders paid above face value when shares were issued |
+| Retained earnings | Profit kept in the business after dividends, accumulated over the years |
+| Reserves | Other amounts set aside from profit or other sources |
+
+In Ind AS company accounts, the balance sheet shows two main sides: "Assets" and "Equity and Liabilities". Under the second side, equity is shown first, with share capital and "other equity" (which holds premium, retained earnings and reserves).
+
+### How each transaction moves the equation
+
+The rule to remember is simple: every transaction changes at least two things, and the changes must net to zero on the balance. The table below shows the effect of nine common transactions at a fictional company, Namma Snacks. Amounts are in ₹ lakh. Row 5 assumes the snacks cost nothing to make, to keep the table short; the cost of goods sold is covered in the worked examples and in the next lessons.
+
+| # | Transaction | Assets | Liabilities | Equity | Still balances? |
+|---|---|---|---|---|---|
+| 1 | Owners bring ₹ 6 lakh cash for shares | +6 | 0 | +6 | Yes |
+| 2 | Buy equipment for ₹ 3 lakh cash | 0 (cash -3, equipment +3) | 0 | 0 | Yes |
+| 3 | Buy equipment for ₹ 4 lakh on credit | +4 | +4 | 0 | Yes |
+| 4 | Take a bank loan of ₹ 5 lakh | +5 | +5 | 0 | Yes |
+| 5 | Sell snacks for ₹ 8 lakh cash | +8 | 0 | +8 (profit) | Yes |
+| 6 | Pay salaries of ₹ 2 lakh cash | -2 | 0 | -2 (expense) | Yes |
+| 7 | Pay a dividend of ₹ 1 lakh cash | -1 | 0 | -1 (payout to owners) | Yes |
+| 8 | Repay ₹ 3 lakh of the bank loan in cash | -3 | -3 | 0 | Yes |
+| 9 | Buy raw material for ₹ 2 lakh on credit | +2 | +2 | 0 | Yes |
+
+Look at rows 2, 3 and 4. Row 2 changes only the asset side (cash goes down, equipment goes up). Row 3 changes both sides by the same amount. Row 4 raises cash and the loan together. Each row has a matching change somewhere else, which is why the equation survives.
+
+### Expanded equation: where profit fits
+
+Equity does not only change when owners put money in. Profit increases it, and dividends reduce it:
+
+$$\text{Closing Equity} = \text{Opening Equity} + \text{Profit} - \text{Dividends} + \text{Fresh Share Capital}$$
+
+Revenue is income earned from selling goods or services. Expenses are costs used up to earn that revenue. Profit is revenue minus expenses. So profit increases equity, and an expense reduces it. Dividends are different. They are paid out of profit to shareholders, so they are not an expense and they never appear in the Statement of Profit and Loss. They reduce equity directly.
+
+### Accrual basis, not cash
+
+Under the accrual basis, revenue is recorded when it is earned and expenses when they are incurred, even if cash moves later. A sale on credit adds revenue and a receivable today. Cash arrives months later. This is why profit and cash are different numbers in the same period.
+
+### Four background ideas
+
+- **Entity concept:** the business is a separate person in the books. The owner's home expenses are not the company's expenses.
+- **Going concern:** we assume the business will keep operating, so assets are not valued at forced-sale prices unless there is evidence to the contrary.
+- **Historical cost:** assets are usually recorded at what was paid for them, not at today's market value (with exceptions that you will meet later).
+- **Monetary unit:** only items that can be measured in money are recorded.
+
+<Callout type="hinglish" title="Yaad rakhne ka tareeka">
+Jo hai woh asset, jo dena hai woh liability. Jo owner ka hai woh equity. Bas itna hi.
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+Ind AS balance-sheet headings and the Schedule III presentation format are set by the Ministry of Corporate Affairs and can be updated. Before the interview, check the current heading names on the MCA website and on the ICAI home page (linked under Further reading).
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Namma Snacks: six transactions, one balance check" time="4 min" difficulty="easy">
+
+Namma Snacks starts from nothing. Track the balance sheet through these steps (₹ lakh):
+
+1. Owners put in ₹ 10 lakh cash for shares.
+2. Buy equipment for ₹ 4 lakh cash.
+3. Buy raw material for ₹ 2 lakh on credit.
+4. Sell snacks for ₹ 7 lakh cash. The raw material used costs ₹ 2 lakh.
+5. Pay salaries of ₹ 1 lakh cash.
+6. Pay the raw-material supplier ₹ 2 lakh cash.
+
+Find the final equity.
+
+**Solution.**
+
+- After step 1: cash 10, so assets 10. Equity 10. Balance: 10 = 0 + 10.
+- After step 2: cash 6, equipment 4, assets still 10. Equity 10.
+- After step 3: inventory 2, so assets 12. Payables 2. Equity 10. Balance: 12 = 2 + 10.
+- After step 4: cash 13, equipment 4, inventory 0, so assets 17. Profit is 7 minus 2 = 5, so equity is 15. Payables 2. Balance: 17 = 2 + 15.
+- After step 5: cash 12, assets 16. Profit falls to 4, equity 14. Balance: 16 = 2 + 14.
+- After step 6: cash 10, payables 0, assets 14. Equity 14. Balance: 14 = 0 + 14.
+
+Final equity is 10 + 7 - 2 - 1 = 14. The last line on the balance sheet is assets ₹ 14 lakh (cash 10 plus equipment 4), liabilities nil, equity ₹ 14 lakh.
+
+<Result expr="10 + 7 - 2 - 1" value={14} unit="₹ lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Missing figure: solve for equity, then roll it forward" time="3 min" difficulty="easy">
+
+Kaveri Textiles Ltd reports total assets of ₹ 480 crore and total liabilities of ₹ 295 crore. The company then earns a net profit of ₹ 40 crore and keeps all of it in the business (no dividend).
+
+**Step 1.** Use the equation: Equity = Assets minus Liabilities = 480 minus 295 = ₹ 185 crore.
+
+**Step 2.** Add the retained profit: new equity = 185 plus 40 = ₹ 225 crore.
+
+**Step 3.** Check the lenders' share. Share of assets funded by liabilities = 295 divided by 480, which is about 61.5 per cent. The owners fund the rest.
+
+<Result expr="(480 - 295) + 40" value={225} unit="₹ crore" />
+
+<Result expr="pct(295, 480)" value={61.46} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Buying equipment: cash, credit or loan" time="3 min" difficulty="medium">
+
+Before the purchase, a company has total assets of ₹ 90 lakh. It buys equipment for ₹ 12 lakh. Compare three ways of paying.
+
+**Case A: paid in cash.** Cash falls by 12 and equipment rises by 12. Total assets stay at 90. Liabilities and equity do not change.
+
+**Case B: bought on credit.** Equipment rises by 12, and trade payables (a liability) rise by 12. Total assets become 90 plus 12 = 102. Equity is unchanged.
+
+**Case C: bank loan paid directly to the seller.** The loan rises by 12 and equipment rises by 12. Total assets become 102, and liabilities become higher by 12. Equity is unchanged.
+
+The key point: only the cash-paid case leaves total assets unchanged. Credit and loans both increase total assets and liabilities by the same amount.
+
+<Result expr="90 + 12" value={102} unit="₹ lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Equity roll-forward: closing equity" time="3 min" difficulty="medium">
+
+Opening equity of a company is ₹ 150 crore. During the year it earns a profit of ₹ 36 crore, pays a dividend of ₹ 9 crore, and issues fresh shares worth ₹ 20 crore to new investors. Find closing equity.
+
+**Solution.** Use the expanded equation:
+
+Closing equity = Opening equity + Profit minus Dividends + Fresh share capital = 150 + 36 minus 9 + 20.
+
+Notice that the dividend reduces equity even though it is not an expense in the Statement of Profit and Loss.
+
+<Result expr="150 + 36 - 9 + 20" value={197} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Backward solve: what profit explains the change?" time="4 min" difficulty="hard">
+
+Using the same company, suppose you only know the following: opening equity was ₹ 150 crore, closing equity is ₹ 197 crore, the company paid a dividend of ₹ 9 crore, and issued fresh shares worth ₹ 20 crore. Find the profit for the year.
+
+**Solution.** Rearrange the expanded equation:
+
+Profit = Closing equity minus Opening equity plus Dividends minus Fresh share capital = 197 minus 150 plus 9 minus 20.
+
+Profit is ₹ 36 crore. This is how analysts check whether reported profit matches the change in equity. If the two do not reconcile, something else is moving equity, such as an other-comprehensive-income item or a prior-period adjustment, and you should ask why.
+
+<Result expr="197 - 150 + 9 - 20" value={36} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Spot the error: dividend booked as an expense" time="5 min" difficulty="hard">
+
+A junior analyst prepared the numbers for Orbit Cabs Pvt Ltd. The true profit before any payout is ₹ 36 lakh, and the company pays a dividend of ₹ 9 lakh. The analyst recorded the dividend as an expense in the Statement of Profit and Loss, so the reported profit shows ₹ 27 lakh. Opening equity is ₹ 150 lakh.
+
+**Step 1: what is wrong?** The dividend is not an expense. Profit is understated by 9 (36 minus 27).
+
+**Step 2: what is the equity?** The correct closing equity is opening equity plus profit minus dividends = 150 plus 36 minus 9 = ₹ 177 lakh.
+
+**Step 3: does the error change equity?** The analyst's version gives 150 plus 27 = ₹ 177 lakh. Closing equity is the same, but the profit line is wrong by ₹ 9 lakh. That matters for ratios such as net margin and return on equity, which depend on the profit figure. So the error is hidden in the balance sheet and visible only in the profit line.
+
+<Result expr="150 + 36 - 9" value={177} unit="₹ lakh" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Common Mistake">
+Treating dividends as an expense. Dividends are paid from profit to owners. They reduce equity and cash, but they never reduce profit.
+</Callout>
+
+- **Calling share capital a liability.** Shares are owners' money. They sit in equity, because the company does not have to repay shareholders the way it repays a bank.
+- **Forgetting the second side.** Buying equipment on credit changes two items, not one. If you record only the equipment, the balance breaks.
+- **Equating equity with cash.** Equity is a claim on the whole business, not the cash in the bank.
+- **Assuming profit means cash.** A company can report a big profit and still have little cash, because sales on credit are recorded when earned.
+- **Ignoring the current versus non-current split.** Liquidity analysis depends on it. A ₹ 50 lakh loan due in 3 months is very different from one due in 10 years.
+
+## Practice questions
+
+Work these before the quiz. Use a pen and paper for the balance-sheet tables.
+
+<PracticeSet lesson="m1-accounting-equation" />
+
+## Mini quiz
+
+Quick check. Try each question before you look at the answer.
+
+<MiniQuiz lesson="m1-accounting-equation" />
+
+## L3 Interview angle
+
+Interviewers usually start with the equation and then push on the edges. They want to hear you explain it in simple words first, then show you can apply it to a transaction, a loan or a dividend without mixing them up. Expect a question about negative equity or about why profit is not the same as cash. Answer in one clear sentence before you add detail.
+
+<Callout type="alert" title="Interview Alert">
+A strong answer always names both sides of a transaction. If you say "the company buys a machine", the interviewer will ask "and what did it give up or owe?" Be ready for that second question.
+</Callout>
+
+<InterviewAngle lesson="m1-accounting-equation" />
+
+## Further reading
+
+Use these to go deeper. Each link points to a stable home or official page.
+
+<FurtherReading items={[
+  { link: "zerodha-varsity", note: "Fundamental Analysis module – the basics of reading a balance sheet and profit and loss statement" },
+  { link: "cfa-institute", note: "CFA Program Level I curriculum – the financial statement analysis topic area" },
+  { link: "icai-home", note: "Ind AS standards overview – see the verify note above for the Schedule III presentation format" },
+  { link: "wall-street-prep", note: "Accounting basics: three statements and how they connect" }
+]} />
+
+<L id="m1-three-statements">Next: The Three Financial Statements</L> shows how the balance sheet links to the profit and loss statement and the cash flow statement.

@@ -1,0 +1,835 @@
+{
+  "lesson": "m1-three-statements",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-three-statements-p01",
+      "module": "m1",
+      "topic": "statement-purpose",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A lender wants to know what Kaveri Textiles Ltd owned and owed on 31 March. Which statement answers that question?",
+      "hint": "Ask whether the statement is a snapshot at one date or a record over a period.",
+      "solutionSteps": [
+        "The question asks for a position at one date, which is a snapshot.",
+        "The Balance Sheet is the snapshot of assets, equity and liabilities."
+      ],
+      "commonMistake": "Picking the P&L because it is the most-read statement. It covers a period, not a date.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "statements",
+        "concepts"
+      ],
+      "options": [
+        "Balance Sheet",
+        "Statement of Profit and Loss",
+        "Statement of Cash Flows",
+        "Notes to accounts"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m1-three-statements-p02",
+      "module": "m1",
+      "topic": "gross-profit",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Namma Snacks Pvt Ltd reports revenue from operations of ₹480 crore and cost of goods sold of ₹300 crore. What is its gross profit in ₹ crore?",
+      "hint": "Gross profit is revenue minus cost of goods sold only.",
+      "solutionSteps": [
+        "Gross profit = revenue from operations minus COGS.",
+        "480 minus 300 gives 180."
+      ],
+      "commonMistake": "Subtracting employee or other expenses too. Gross profit stops at COGS.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "gross-profit",
+        "p-and-l"
+      ],
+      "answer": 180,
+      "check": "480-300",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p03",
+      "module": "m1",
+      "topic": "gross-margin",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Shivalik Foods Ltd reports revenue from operations of ₹850 crore and COGS of ₹544 crore. What is its gross margin in percent?",
+      "hint": "Gross margin = gross profit divided by revenue, times 100.",
+      "solutionSteps": [
+        "Gross profit = 850 minus 544 = 306.",
+        "Gross margin = 306 divided by 850, times 100 = 36."
+      ],
+      "commonMistake": "Dividing by COGS instead of revenue, which gives a much larger percentage.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "gross-margin",
+        "ratios"
+      ],
+      "answer": 36,
+      "check": "pct(850-544, 850)",
+      "tolerance": 0.01,
+      "unit": "%"
+    },
+    {
+      "id": "m1-three-statements-p04",
+      "module": "m1",
+      "topic": "ebitda",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Orbit Cabs Pvt Ltd has revenue of ₹300 crore, employee costs of ₹95 crore, other expenses of ₹85 crore and depreciation of ₹40 crore. What is its EBITDA?",
+      "hint": "EBITDA is before depreciation. Do not subtract depreciation.",
+      "solutionSteps": [
+        "EBITDA = revenue minus operating costs excluding D&A.",
+        "300 minus 95 minus 85 = 120. Depreciation is excluded."
+      ],
+      "commonMistake": "Subtracting depreciation to get EBITDA. That gives EBIT, which is 80 here.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ebitda",
+        "p-and-l"
+      ],
+      "options": [
+        "₹120 crore",
+        "₹80 crore",
+        "₹40 crore",
+        "₹215 crore"
+      ],
+      "correctIndex": 0,
+      "check": "300-95-85",
+      "answer": 120,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p05",
+      "module": "m1",
+      "topic": "ebitda-margin",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using the Orbit Cabs Pvt Ltd figures from the previous question (revenue ₹300 crore, employee costs ₹95 crore, other expenses ₹85 crore), what is the EBITDA margin in percent?",
+      "hint": "EBITDA margin = EBITDA divided by revenue.",
+      "solutionSteps": [
+        "EBITDA = 300 minus 95 minus 85 = 120.",
+        "Margin = 120 divided by 300, times 100 = 40."
+      ],
+      "commonMistake": "Using EBIT in the numerator. Use EBITDA for an EBITDA margin.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ebitda",
+        "ratios"
+      ],
+      "answer": 40,
+      "check": "pct(300-95-85, 300)",
+      "tolerance": 0.01,
+      "unit": "%"
+    },
+    {
+      "id": "m1-three-statements-p06",
+      "module": "m1",
+      "topic": "pat-from-ebit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Tara Auto Components Ltd has EBIT of ₹140 crore, finance cost of ₹35 crore and other income of ₹10 crore. Its tax rate is 25 percent of profit before tax. What is its profit after tax (PAT) in ₹ crore?",
+      "hint": "Build PBT first: EBIT minus finance cost plus other income. Then apply tax.",
+      "solutionSteps": [
+        "PBT = 140 minus 35 plus 10 = 115.",
+        "PAT = 115 times (1 minus 0.25) = 86.25."
+      ],
+      "commonMistake": "Taxing EBIT instead of PBT, which ignores the finance cost tax shield.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "pat",
+        "tax"
+      ],
+      "data": {
+        "kind": "table",
+        "title": "Tara Auto Components Ltd (FY)",
+        "columns": [
+          "Line item",
+          "Value"
+        ],
+        "rows": [
+          [
+            "EBIT (₹ crore)",
+            140
+          ],
+          [
+            "Finance cost (₹ crore)",
+            35
+          ],
+          [
+            "Other income (₹ crore)",
+            10
+          ],
+          [
+            "Tax rate on PBT",
+            "25%"
+          ]
+        ],
+        "unit": "₹ crore"
+      },
+      "answer": 86.25,
+      "check": "(140-35+10)*(1-0.25)",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p07",
+      "module": "m1",
+      "topic": "cfo-indirect",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Meghana Pharma Ltd reports PAT of ₹120 crore and depreciation of ₹45 crore. Trade receivables rose by ₹30 crore, inventories fell by ₹12 crore and trade payables rose by ₹18 crore. What is cash flow from operations (CFO) under the indirect method, in ₹ crore?",
+      "hint": "Start from PAT, add back non-cash items, then adjust for working capital.",
+      "solutionSteps": [
+        "Add back depreciation: 120 plus 45.",
+        "Receivables up is cash outflow (minus 30); inventory down is inflow (plus 12); payables up is inflow (plus 18). Total 165."
+      ],
+      "commonMistake": "Subtracting depreciation, or treating a fall in inventory as an outflow.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "cfo",
+        "indirect-method"
+      ],
+      "answer": 165,
+      "check": "120+45-30+12+18",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p08",
+      "module": "m1",
+      "topic": "net-change-cash",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Meghana Pharma Ltd has CFO of ₹165 crore, capital expenditure of ₹90 crore (investing outflow) and loan repayments of ₹60 crore (financing outflow). What is the net change in cash?",
+      "hint": "Net change in cash = CFO + CFI + CFF. Capex and repayments are outflows.",
+      "solutionSteps": [
+        "Net change = CFO plus CFI plus CFF.",
+        "165 minus 90 minus 60 = 15."
+      ],
+      "commonMistake": "Adding capex and repayments as inflows, which gives 315 instead.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "cash-reconciliation"
+      ],
+      "options": [
+        "₹105 crore",
+        "₹15 crore",
+        "₹255 crore",
+        "₹75 crore"
+      ],
+      "correctIndex": 1,
+      "check": "165-90-60",
+      "answer": 15,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p09",
+      "module": "m1",
+      "topic": "balance-sheet-missing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Vindhya Engineering Ltd has share capital of ₹50 crore, reserves of ₹370 crore, non-current borrowings of ₹200 crore and current liabilities of ₹180 crore. Its non-current assets are ₹520 crore. What are its current assets, in ₹ crore?",
+      "hint": "Total equity and liabilities must equal total assets. Find the total first.",
+      "solutionSteps": [
+        "Total equity and liabilities = 50 plus 370 plus 200 plus 180 = 800.",
+        "Current assets = 800 minus 520 non-current assets = 280."
+      ],
+      "commonMistake": "Adding current liabilities to the asset side instead of solving for the missing asset.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "balance-sheet",
+        "identity"
+      ],
+      "answer": 280,
+      "check": "(50+370+200+180)-520",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p10",
+      "module": "m1",
+      "topic": "net-debt",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has long-term borrowings of ₹200 crore, current borrowings of ₹40 crore and cash of ₹55 crore. What is its net debt in ₹ crore?",
+      "hint": "Net debt = total borrowings minus cash.",
+      "solutionSteps": [
+        "Total borrowings = 200 plus 40 = 240.",
+        "Net debt = 240 minus 55 = 185."
+      ],
+      "commonMistake": "Subtracting only long-term borrowings, or adding cash instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "net-debt",
+        "leverage"
+      ],
+      "answer": 185,
+      "check": "200+40-55",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p11",
+      "module": "m1",
+      "topic": "eps",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company earns PAT of ₹96 crore and has 12 crore equity shares outstanding. What is its earnings per share (EPS), in ₹ per share?",
+      "hint": "EPS = PAT divided by number of equity shares. Units cancel: crore over crore gives rupees per share.",
+      "solutionSteps": [
+        "EPS = PAT divided by shares outstanding.",
+        "96 divided by 12 = 8 rupees per share."
+      ],
+      "commonMistake": "Dividing by revenue, or forgetting that both numbers are in crore so the ratio is per share.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "eps",
+        "per-share"
+      ],
+      "answer": 8,
+      "check": "96/12",
+      "tolerance": 0.01,
+      "unit": "₹ per share"
+    },
+    {
+      "id": "m1-three-statements-p12",
+      "module": "m1",
+      "topic": "tax-with-interest",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has EBIT of ₹210 crore and interest expense of ₹48 crore. Tax is 30 percent of profit before tax. What is its PAT, in ₹ crore?",
+      "hint": "Interest sits between EBIT and PBT. Tax is applied to PBT, not EBIT.",
+      "solutionSteps": [
+        "PBT = 210 minus 48 = 162.",
+        "PAT = 162 times (1 minus 0.30) = 113.4."
+      ],
+      "commonMistake": "Taxing EBIT first, which overstates tax and understates PAT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "pat",
+        "tax"
+      ],
+      "answer": 113.4,
+      "check": "(210-48)*(1-0.30)",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p13",
+      "module": "m1",
+      "topic": "loan-repayment",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Where does the principal repayment of a long-term bank loan appear?",
+      "hint": "Principal is a financing flow. Only the interest portion touches profit.",
+      "solutionSteps": [
+        "Repaying principal is a financing cash outflow.",
+        "It reduces cash and the loan liability, not profit."
+      ],
+      "commonMistake": "Putting the repayment in the P&L as an expense. Only interest is an expense.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "cash-flow-classification"
+      ],
+      "options": [
+        "Statement of Profit and Loss as an expense",
+        "Statement of Cash Flows under financing activities",
+        "Statement of Cash Flows under operating activities",
+        "Only in the Notes to accounts"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m1-three-statements-p14",
+      "module": "m1",
+      "topic": "profit-vs-cash",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company reports PAT of ₹200 crore and depreciation of ₹60 crore. Its trade receivables rose by ₹150 crore, inventories rose by ₹40 crore and trade payables rose by ₹20 crore. What is its CFO in ₹ crore?",
+      "hint": "Working-capital increases in assets reduce cash. Increases in payables add cash.",
+      "solutionSteps": [
+        "Start with PAT plus depreciation: 260.",
+        "Subtract receivables (150) and inventory (40), add payables (20): 90."
+      ],
+      "commonMistake": "Ignoring the receivables build-up because the company is profitable.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "cfo",
+        "profit-vs-cash"
+      ],
+      "answer": 90,
+      "check": "200+60-150-40+20",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p15",
+      "module": "m1",
+      "topic": "cash-reconciliation",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "An entity has opening cash of ₹40 crore. Its CFO is ₹90 crore, CFI is minus ₹120 crore (investing outflow) and CFF is plus ₹70 crore (net borrowing). What is the closing cash, in ₹ crore?",
+      "hint": "Closing cash = opening cash plus CFO plus CFI plus CFF.",
+      "solutionSteps": [
+        "Net change = 90 minus 120 plus 70 = 40.",
+        "Closing cash = 40 opening plus 40 = 80."
+      ],
+      "commonMistake": "Stopping at the net change of 40 and forgetting the opening balance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "cash-reconciliation"
+      ],
+      "options": [
+        "₹80 crore",
+        "₹130 crore",
+        "₹20 crore",
+        "₹40 crore"
+      ],
+      "correctIndex": 0,
+      "check": "40+90-120+70",
+      "answer": 80,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-p16",
+      "module": "m1",
+      "topic": "fcf-conversion",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Tungabhadra Cement Ltd has CFO of ₹310 crore, capex of ₹180 crore and PAT of ₹200 crore. Taking free cash flow as CFO minus capex, what percentage of PAT is converted into free cash flow?",
+      "hint": "Free cash flow = CFO minus capex. Divide by PAT, then multiply by 100.",
+      "solutionSteps": [
+        "FCF = 310 minus 180 = 130.",
+        "Conversion = 130 divided by 200, times 100 = 65 percent."
+      ],
+      "commonMistake": "Dividing by CFO instead of PAT, or forgetting to subtract capex.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "fcf",
+        "cash-conversion"
+      ],
+      "answer": 65,
+      "check": "pct(310-180, 200)",
+      "tolerance": 0.01,
+      "unit": "%"
+    },
+    {
+      "id": "m1-three-statements-p17",
+      "module": "m1",
+      "topic": "indirect-method",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Under the indirect method, why is depreciation added back to PAT when computing CFO?",
+      "hint": "Depreciation reduces profit but no cash leaves the business in that year.",
+      "solutionSteps": [
+        "Depreciation is recorded in the P&L without any cash payment.",
+        "So it is added back to convert profit into cash."
+      ],
+      "commonMistake": "Thinking the add-back means cash came in. It only reverses a non-cash deduction.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "indirect-method",
+        "non-cash"
+      ],
+      "options": [
+        "It is a non-cash expense already deducted in arriving at PAT",
+        "It is cash received from customers during the year",
+        "It reduces the tax payable to zero",
+        "It is a capital outflow shown in investing activities"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m1-three-statements-p18",
+      "module": "m1",
+      "topic": "interest-cover",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A company has EBIT of ₹260 crore and finance cost of ₹52 crore. What is its interest coverage ratio, in times?",
+      "hint": "Interest coverage = EBIT divided by finance cost.",
+      "solutionSteps": [
+        "Coverage = EBIT divided by interest.",
+        "260 divided by 52 = 5 times."
+      ],
+      "commonMistake": "Using PBT or PAT in the numerator. Standard coverage uses EBIT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "solvency",
+        "ratios"
+      ],
+      "answer": 5,
+      "check": "interest_cover(260, 52)",
+      "tolerance": 0.01,
+      "unit": "times"
+    },
+    {
+      "id": "m1-three-statements-p19",
+      "module": "m1",
+      "topic": "profit-vs-cash-diagnosis",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A company shows EBITDA rising for two years, but its CFO has fallen in both years. Which is the most likely cause to check first?",
+      "hint": "Look for the working-capital lines that absorb cash when sales grow.",
+      "solutionSteps": [
+        "Rising EBITDA with falling CFO points to working capital.",
+        "Receivables and inventory build-up absorb cash even when profit rises."
+      ],
+      "commonMistake": "Blaming depreciation. It is a non-cash item and does not reduce CFO.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "cash-conversion",
+        "diagnosis"
+      ],
+      "options": [
+        "Receivables and inventories growing faster than revenue",
+        "Depreciation rising faster than capex",
+        "A lower effective tax rate",
+        "Higher other income from treasury investments"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m1-three-statements-p20",
+      "module": "m1",
+      "topic": "balance-sheet-classification",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of these is NOT a current asset?",
+      "hint": "Current assets are cash or assets expected to be converted to cash within the operating cycle or one year.",
+      "solutionSteps": [
+        "Receivables, inventories and cash are all current.",
+        "A land and building used for operations is a non-current asset."
+      ],
+      "commonMistake": "Treating any asset with a long life as current. Classification depends on expected conversion to cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "balance-sheet",
+        "current-vs-non-current"
+      ],
+      "options": [
+        "Trade receivables",
+        "Inventories",
+        "Land and building used for operations",
+        "Cash and cash equivalents"
+      ],
+      "correctIndex": 2
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-three-statements-q01",
+      "module": "m1",
+      "topic": "ebitda",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Meghana Pharma Ltd has revenue from operations of ₹640 crore, COGS of ₹400 crore, employee costs of ₹90 crore and other expenses of ₹70 crore. What is its EBITDA?",
+      "hint": "EBITDA deducts all operating costs except depreciation.",
+      "solutionSteps": [
+        "Operating costs before D&A = 400 plus 90 plus 70 = 560.",
+        "EBITDA = 640 minus 560 = 80."
+      ],
+      "commonMistake": "Stopping after COGS and forgetting employee and other expenses.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ebitda",
+        "p-and-l"
+      ],
+      "options": [
+        "₹160 crore",
+        "₹110 crore",
+        "₹240 crore",
+        "₹80 crore"
+      ],
+      "correctIndex": 3,
+      "check": "640-400-90-70",
+      "answer": 80,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-q02",
+      "module": "m1",
+      "topic": "pat-margin",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Namma Snacks Pvt Ltd has PAT of ₹36 crore on revenue from operations of ₹480 crore. What is its PAT margin in percent?",
+      "hint": "PAT margin = PAT divided by revenue, times 100.",
+      "solutionSteps": [
+        "36 divided by 480 = 0.075.",
+        "Times 100 gives 7.5 percent."
+      ],
+      "commonMistake": "Using PBT or EBIT in the numerator.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "pat-margin",
+        "ratios"
+      ],
+      "answer": 7.5,
+      "check": "pct(36, 480)",
+      "tolerance": 0.01,
+      "unit": "%"
+    },
+    {
+      "id": "m1-three-statements-q03",
+      "module": "m1",
+      "topic": "statement-purpose",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which statement answers the question \"how much profit did the business earn over the financial year?\"",
+      "hint": "The question asks for a result over a period.",
+      "solutionSteps": [
+        "Profit over a year is a period measure.",
+        "The Statement of Profit and Loss reports it."
+      ],
+      "commonMistake": "Reading profit off the Balance Sheet. It shows retained earnings at a date, not the year result.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "statements",
+        "concepts"
+      ],
+      "options": [
+        "Balance Sheet",
+        "Statement of Profit and Loss",
+        "Notes to accounts",
+        "Auditor report"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m1-three-statements-q04",
+      "module": "m1",
+      "topic": "balance-sheet-missing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company reports total assets of ₹920 crore, equity of ₹500 crore and non-current liabilities of ₹210 crore. What are its current liabilities, in ₹ crore?",
+      "hint": "Equity plus liabilities must equal total assets.",
+      "solutionSteps": [
+        "Total liabilities plus equity must equal 920.",
+        "Current liabilities = 920 minus 500 minus 210 = 210."
+      ],
+      "commonMistake": "Adding the known items instead of subtracting them from the total.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "balance-sheet",
+        "identity"
+      ],
+      "answer": 210,
+      "check": "920-500-210",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-q05",
+      "module": "m1",
+      "topic": "cfo-indirect",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A company has PAT of ₹75 crore and depreciation of ₹35 crore. Inventories rose by ₹22 crore and trade payables rose by ₹9 crore. What is its CFO under the indirect method, in ₹ crore?",
+      "hint": "Add back non-cash items. Rising inventory uses cash; rising payables adds cash.",
+      "solutionSteps": [
+        "PAT plus depreciation = 110.",
+        "Minus inventory rise (22) plus payables rise (9) = 97."
+      ],
+      "commonMistake": "Adding the inventory increase instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "cfo",
+        "indirect-method"
+      ],
+      "options": [
+        "₹119 crore",
+        "₹75 crore",
+        "₹97 crore",
+        "₹81 crore"
+      ],
+      "correctIndex": 2,
+      "check": "75+35-22+9",
+      "answer": 97,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-q06",
+      "module": "m1",
+      "topic": "pat-from-pbt",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has profit before tax of ₹180 crore and a tax rate of 20 percent. What is its PAT, in ₹ crore?",
+      "hint": "PAT = PBT times (1 minus tax rate).",
+      "solutionSteps": [
+        "Tax = 20 percent of 180 = 36.",
+        "PAT = 180 minus 36 = 144."
+      ],
+      "commonMistake": "Applying the tax rate to PAT, or subtracting the rate as 20 rupees.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "pat",
+        "tax"
+      ],
+      "answer": 144,
+      "check": "180*(1-0.20)",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-q07",
+      "module": "m1",
+      "topic": "closing-cash",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has opening cash of ₹60 crore. Its CFO is ₹150 crore, CFI is minus ₹80 crore and CFF is plus ₹25 crore. What is its closing cash, in ₹ crore?",
+      "hint": "Closing cash = opening cash plus the net of the three sections.",
+      "solutionSteps": [
+        "Net change = 150 minus 80 plus 25 = 95.",
+        "Closing cash = 60 plus 95 = 155."
+      ],
+      "commonMistake": "Leaving out the opening balance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "cash-reconciliation"
+      ],
+      "answer": 155,
+      "check": "60+(150-80+25)",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-q08",
+      "module": "m1",
+      "topic": "working-capital",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A company reports inventories of ₹140 crore, trade receivables of ₹210 crore, cash of ₹55 crore and other current assets of ₹35 crore. Its trade payables are ₹170 crore, short-term borrowings ₹60 crore and provisions ₹20 crore. What is its net working capital, in ₹ crore?",
+      "hint": "Use the simple definition: all current assets (cash included) minus all current liabilities (short-term borrowings included).",
+      "solutionSteps": [
+        "Current assets = 140 plus 210 plus 55 plus 35 = 440.",
+        "Current liabilities = 170 plus 60 plus 20 = 250. NWC = 190."
+      ],
+      "commonMistake": "Excluding cash from current assets or leaving out short-term borrowings from current liabilities.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "working-capital",
+        "balance-sheet"
+      ],
+      "answer": 190,
+      "check": "(140+210+55+35)-(170+60+20)",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-q09",
+      "module": "m1",
+      "topic": "net-debt",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A company has long-term borrowings of ₹300 crore, current borrowings of ₹80 crore and cash of ₹95 crore. What is its net debt?",
+      "hint": "Net debt = all borrowings minus cash.",
+      "solutionSteps": [
+        "Total borrowings = 300 plus 80 = 380.",
+        "Net debt = 380 minus 95 = 285."
+      ],
+      "commonMistake": "Reporting gross debt (380) and forgetting to net off cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "net-debt",
+        "leverage"
+      ],
+      "options": [
+        "₹380 crore",
+        "₹285 crore",
+        "₹475 crore",
+        "₹95 crore"
+      ],
+      "correctIndex": 1,
+      "check": "300+80-95",
+      "answer": 285,
+      "unit": "₹ crore"
+    },
+    {
+      "id": "m1-three-statements-q10",
+      "module": "m1",
+      "topic": "profit-vs-cash",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A company reports PAT of ₹140 crore and depreciation of ₹25 crore. Trade receivables rose by ₹90 crore, trade payables rose by ₹15 crore and inventories fell by ₹10 crore. What is its CFO under the indirect method, in ₹ crore?",
+      "hint": "Non-cash items go back in. Each working-capital line moves cash in the opposite direction to the balance change.",
+      "solutionSteps": [
+        "PAT plus depreciation = 165.",
+        "Minus receivables rise (90), plus payables rise (15), plus inventory fall (10) = 100."
+      ],
+      "commonMistake": "Treating the receivables increase as a cash inflow because revenue was booked.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "cfo",
+        "profit-vs-cash"
+      ],
+      "answer": 100,
+      "check": "140+25-90+15+10",
+      "tolerance": 0.01,
+      "unit": "₹ crore"
+    }
+  ]
+}

@@ -1,0 +1,875 @@
+{
+  "lesson": "m4-excel-finance-functions",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-excel-finance-functions-p01",
+      "module": "m4",
+      "topic": "sign convention",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You type a loan of 50 lakh as a positive pv in `=PMT(rate, nper, pv)`. Excel returns a negative number. What does that negative sign mean?",
+      "hint": "Excel's rule: money you receive is positive, money you pay is negative.",
+      "solutionSteps": [
+        "Read the sign convention: pv is money received today, so it is positive.",
+        "The PMT payments are money paid out each period, so Excel shows them as negative."
+      ],
+      "commonMistake": "Dropping the minus sign and treating the EMI as a positive number, then getting the cash flow direction wrong in a model.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "sign-convention",
+        "pmt"
+      ],
+      "options": [
+        "The EMI is a cash outflow for you: you receive the loan (positive) and pay the EMIs (negative)",
+        "The EMI is negative, so the loan carries a negative interest rate",
+        "Excel has a bug, so take the absolute value and move on",
+        "The loan is already fully repaid"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m4-excel-finance-functions-p02",
+      "module": "m4",
+      "topic": "rate per period",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A fictional lender, Kaveri Finserv, charges 9.6% a year compounded monthly. What is the monthly rate in percent?",
+      "hint": "Divide the annual rate by 12 for a monthly loan.",
+      "solutionSteps": [
+        "Monthly rate = annual rate / 12 = 9.6 / 12.",
+        "Enter it in Excel as `=9.6%/12`."
+      ],
+      "commonMistake": "Using 9.6 as the monthly rate, or using 0.096 without dividing by 12.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "rate-per-period"
+      ],
+      "answer": 0.8,
+      "check": "9.6/12",
+      "unit": "%",
+      "tolerance": 0.001
+    },
+    {
+      "id": "m4-excel-finance-functions-p03",
+      "module": "m4",
+      "topic": "nper",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A home loan runs for 15 years with monthly EMIs. What number of periods (nper) do you enter in Excel?",
+      "hint": "nper must count payments, not years.",
+      "solutionSteps": [
+        "Monthly payments in 15 years = 15 x 12.",
+        "So nper = 180."
+      ],
+      "commonMistake": "Entering 15 as nper, which makes the EMI look huge.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "nper"
+      ],
+      "answer": 180,
+      "check": "15*12",
+      "unit": "months"
+    },
+    {
+      "id": "m4-excel-finance-functions-p04",
+      "module": "m4",
+      "topic": "annuity due",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "An EMI is paid at the start of each month rather than at the end. Which Excel argument captures this?",
+      "hint": "The type argument is 0 or 1.",
+      "solutionSteps": [
+        "Type 0 means payments at end of each period.",
+        "Type 1 means payments at the start, which is an annuity due."
+      ],
+      "commonMistake": "Forgetting type = 1 and understating the future value or overstating the cost by one period.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": [
+        "annuity-due",
+        "type"
+      ],
+      "options": [
+        "type = 0 (end of period, the default)",
+        "type = 1 (start of period)",
+        "type = 2",
+        "type = 12"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-p05",
+      "module": "m4",
+      "topic": "future value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Savings of 1,00,000 rupees earn 8% a year, compounded annually, for 5 years. What is the value after 5 years in rupees?",
+      "hint": "Use FV(rate, nper, 0, pv) or the compounding formula.",
+      "solutionSteps": [
+        "Growth factor = 1.08^5 = 1.4693.",
+        "FV = 100000 x 1.4693 = 146933 (rounded)."
+      ],
+      "commonMistake": "Using simple interest (5 x 8% x 100000 = 40000) instead of compounding.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "fv",
+        "compounding"
+      ],
+      "answer": 146933,
+      "check": "fv(0.08,5,pv=100000)",
+      "unit": "₹",
+      "tolerance": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-p06",
+      "module": "m4",
+      "topic": "cagr via RATE",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Revenue of Kaveri Textiles Ltd grows from 10 crore to 25 crore in 8 years. Find the growth rate per year, which Excel gives with `=RATE(8,,-10,25)`.",
+      "hint": "RATE solves for the rate that makes the future value equal the present value growth.",
+      "solutionSteps": [
+        "Growth factor = 25/10 = 2.5.",
+        "Rate = 2.5^(1/8) - 1 = 12.14%."
+      ],
+      "commonMistake": "Using average growth (150%/8 = 18.75%) instead of the compound rate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "rate",
+        "cagr"
+      ],
+      "answer": 12.14,
+      "check": "cagr(10,25,8)*100",
+      "unit": "%",
+      "tolerance": 0.02
+    },
+    {
+      "id": "m4-excel-finance-functions-p07",
+      "module": "m4",
+      "topic": "NPV gotcha",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Cell B2 holds the upfront outlay of -120 (₹ lakh). Cells B3 to B6 hold the inflows 30, 40, 50 and 60 at the end of years 1 to 4. Which formula gives the correct NPV at 12%?",
+      "hint": "NPV discounts the first value in its range by one full period.",
+      "solutionSteps": [
+        "NPV treats the first cell as the end of period 1.",
+        "So the t=0 outlay must sit outside the NPV range, added at face value."
+      ],
+      "commonMistake": "Putting B2 inside the NPV range, which discounts the outlay by one extra year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 70,
+      "tags": [
+        "npv",
+        "gotcha"
+      ],
+      "options": [
+        "`=NPV(12%,B2:B6)`",
+        "`=NPV(12%,B3:B6)+B2` (outlay kept at t=0)",
+        "`=NPV(12%,B2:B6)-B2`",
+        "`=B2+NPV(12%,B3:B6)*12%`"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-p08",
+      "module": "m4",
+      "topic": "NPV",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same project (outlay -120, inflows 30, 40, 50, 60 at years 1 to 4), what is the correct NPV at 12% in ₹ lakh?",
+      "hint": "Discount each year's flow and add the outlay at t=0.",
+      "solutionSteps": [
+        "Discount factors at 12%: 0.8929, 0.7972, 0.7118, 0.6355 for years 1 to 4.",
+        "Discounted inflows: 26.79 + 31.89 + 35.59 + 38.13 = 132.40 (rounding gives 132.39).",
+        "NPV = 132.39 - 120 = 12.39."
+      ],
+      "commonMistake": "Forgetting the t=0 outflow or discounting it, which gives 11.07 (the wrong NPV).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": [
+        "npv"
+      ],
+      "answer": 12.39,
+      "check": "npv(0.12,[-120,30,40,50,60])",
+      "unit": "₹ lakh",
+      "tolerance": 0.02
+    },
+    {
+      "id": "m4-excel-finance-functions-p09",
+      "module": "m4",
+      "topic": "IRR",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the IRR of the same project (outlay -120, inflows 30, 40, 50, 60), in percent?",
+      "hint": "IRR is the rate where NPV equals zero.",
+      "solutionSteps": [
+        "Cash flows change sign once, so one IRR exists.",
+        "Solve NPV = 0 for r; the answer is about 16.28%."
+      ],
+      "commonMistake": "Reporting IRR as 12% (the hurdle rate) instead of the rate that makes NPV zero.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "irr"
+      ],
+      "answer": 16.28,
+      "check": "irr([-120,30,40,50,60])*100",
+      "unit": "%",
+      "tolerance": 0.02
+    },
+    {
+      "id": "m4-excel-finance-functions-p10",
+      "module": "m4",
+      "topic": "MIRR",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Same project, finance rate 10% and reinvestment rate 12%. What is the MIRR in percent?",
+      "hint": "MIRR = (FV of positive flows at reinvest rate / PV of negative flows at finance rate)^(1/n) - 1.",
+      "solutionSteps": [
+        "Compound the inflows to year 4 at 12%.",
+        "The outlay already sits at t=0, so it is not discounted; divide the compounded total by the outlay, take the 4th root and subtract 1."
+      ],
+      "commonMistake": "Using the IRR as MIRR, which assumes reinvestment at the IRR itself.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "mirr"
+      ],
+      "answer": 14.79,
+      "check": "mirr([-120,30,40,50,60],0.10,0.12)*100",
+      "unit": "%",
+      "tolerance": 0.02
+    },
+    {
+      "id": "m4-excel-finance-functions-p11",
+      "module": "m4",
+      "topic": "XIRR",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Sahyadri Foods pays 1,00,000 rupees on 1 Jan 2024. It receives 60,000 rupees on 1 Jul 2024 and 65,000 rupees on 1 Jan 2025. What is the XIRR in percent?",
+      "hint": "XIRR uses actual days divided by 365.",
+      "solutionSteps": [
+        "Days from the first date are 182 (1 Jan to 1 Jul 2024) and 366 (1 Jan 2024 to 1 Jan 2025, a leap year).",
+        "Solve the XNPV = 0 equation for the rate; result is about 34.58%."
+      ],
+      "commonMistake": "Using IRR, which treats the three flows as equally spaced years.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "xirr"
+      ],
+      "answer": 34.58,
+      "check": "xirr([-100000,60000,65000],['2024-01-01','2024-07-01','2025-01-01'])*100",
+      "unit": "%",
+      "tolerance": 0.05
+    },
+    {
+      "id": "m4-excel-finance-functions-p12",
+      "module": "m4",
+      "topic": "XNPV vs NPV",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Cash flows fall on irregular dates, such as 14 March and 2 September. Which function should you use?",
+      "hint": "The key is whether the gaps between flows are equal.",
+      "solutionSteps": [
+        "NPV assumes equal spacing between flows.",
+        "XNPV uses the actual day count from the first date."
+      ],
+      "commonMistake": "Using NPV on irregular dates, which silently treats every gap as one full year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "xnpv"
+      ],
+      "options": [
+        "NPV, because it is the standard function",
+        "XNPV, because it discounts using actual dates and days/365",
+        "PV, because it ignores timing",
+        "NPER, because it counts periods"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-p13",
+      "module": "m4",
+      "topic": "EMI",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A loan of 80 lakh at 9.5% a year for 15 years, paid monthly. What is the monthly EMI in rupees?",
+      "hint": "Use the rate per month and nper in months.",
+      "solutionSteps": [
+        "Monthly rate = 0.095/12 = 0.0079167; nper = 180.",
+        "EMI = pv x r / (1 - (1+r)^-n) = 83,538."
+      ],
+      "commonMistake": "Using the annual rate in the monthly formula, which gives a far smaller EMI.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": [
+        "pmt",
+        "emi"
+      ],
+      "answer": 83538,
+      "check": "pmt(0.095/12,180,8000000)",
+      "unit": "₹ per month",
+      "tolerance": 5
+    },
+    {
+      "id": "m4-excel-finance-functions-p14",
+      "module": "m4",
+      "topic": "interest portion",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "For the same loan, what is the interest part of the first EMI in rupees?",
+      "hint": "Interest in a month = opening balance x monthly rate.",
+      "solutionSteps": [
+        "Interest = 80,00,000 x 0.095 / 12 = 63,333.",
+        "Principal = 83,538 - 63,333 = 20,205."
+      ],
+      "commonMistake": "Using the annual rate on the opening balance, which gives 7,60,000 rupees for one month.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 70,
+      "tags": [
+        "ipmt",
+        "amortisation"
+      ],
+      "answer": 63333,
+      "check": "loan_schedule(8000000,0.095/12,180)[0][2]",
+      "unit": "₹",
+      "tolerance": 2
+    },
+    {
+      "id": "m4-excel-finance-functions-p15",
+      "module": "m4",
+      "topic": "IPMT sign",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which formula gives the interest part of month 1 on a 10 lakh loan at 10%/12 over 60 months as a positive number?",
+      "hint": "IPMT returns a negative number when pv is positive.",
+      "solutionSteps": [
+        "IPMT follows the same sign convention as PMT.",
+        "Wrap it in a minus sign to show interest as a positive cost."
+      ],
+      "commonMistake": "Forgetting the annual rate must be divided by 12, or the period must match the rate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ipmt",
+        "sign"
+      ],
+      "options": [
+        "`=IPMT(10%/12,1,60,1000000)`",
+        "`=-IPMT(10%/12,1,60,1000000)`",
+        "`=IPMT(10%,1,5,1000000)`",
+        "`=PPMT(10%/12,1,60,1000000)`"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-p16",
+      "module": "m4",
+      "topic": "principal portion",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "For the 80 lakh, 9.5%, 15-year loan, what is the principal part of the 60th EMI in rupees?",
+      "hint": "Principal part = EMI minus interest for that month, using the opening balance of month 60.",
+      "solutionSteps": [
+        "Use the amortisation table: row 60.",
+        "Principal = EMI - interest in month 60."
+      ],
+      "commonMistake": "Using the month 1 principal for month 60, which ignores that the principal grows each month.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "amortisation",
+        "ppmt"
+      ],
+      "answer": 32174,
+      "check": "loan_schedule(8000000,0.095/12,180)[59][3]",
+      "unit": "₹",
+      "tolerance": 2
+    },
+    {
+      "id": "m4-excel-finance-functions-p17",
+      "module": "m4",
+      "topic": "closing balance",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "For the same loan, what is the outstanding balance after 60 EMIs in rupees?",
+      "hint": "Closing balance = opening balance minus principal paid, every month.",
+      "solutionSteps": [
+        "Build the schedule row by row for 60 months.",
+        "Closing balance at month 60 is the remaining amount still owed."
+      ],
+      "commonMistake": "Using the CUMPRINC from month 1 to 60, or subtracting the total EMIs paid from the loan amount.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "balance",
+        "amortisation"
+      ],
+      "answer": 6455916,
+      "check": "loan_schedule(8000000,0.095/12,180)[59][4]",
+      "unit": "₹",
+      "tolerance": 100
+    },
+    {
+      "id": "m4-excel-finance-functions-p18",
+      "module": "m4",
+      "topic": "NPER",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A loan of 20 lakh at 10% a year, paid monthly, has an EMI of 25,000 rupees. How many months to repay?",
+      "hint": "NPER solves for the number of payments.",
+      "solutionSteps": [
+        "Monthly rate = 0.10/12 = 0.008333.",
+        "Months = -ln(1 - PV x r / PMT) / ln(1 + r) = 132.38."
+      ],
+      "commonMistake": "Using the annual rate in the monthly NPER, which gives a far longer answer.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "nper"
+      ],
+      "answer": 132.38,
+      "check": "nper(0.10/12,25000,2000000)",
+      "unit": "months",
+      "tolerance": 0.05
+    },
+    {
+      "id": "m4-excel-finance-functions-p19",
+      "module": "m4",
+      "topic": "SIP future value",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A SIP invests 5,000 rupees at the end of each month for 10 years at 12% a year (1% a month). What is the future value in rupees?",
+      "hint": "Use FV with rate 1% and nper 120, with pmt 5000.",
+      "solutionSteps": [
+        "Months = 120; monthly rate = 1%.",
+        "FV of an ordinary annuity = 5000 x ((1.01)^120 - 1) / 0.01 = 11,50,193."
+      ],
+      "commonMistake": "Using 12% for each month instead of 1%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "fv",
+        "sip"
+      ],
+      "answer": 1150193,
+      "check": "fv(0.01,120,pmt=5000)",
+      "unit": "₹",
+      "tolerance": 10
+    },
+    {
+      "id": "m4-excel-finance-functions-p20",
+      "module": "m4",
+      "topic": "annuity due FV",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "The same SIP, but each 5,000 rupee payment is made at the start of the month (type = 1). What is the future value in rupees?",
+      "hint": "Type = 1 adds one extra month of growth to every payment.",
+      "solutionSteps": [
+        "Annuity due FV = ordinary FV x (1 + r).",
+        "1150193 x 1.01 = 1161695."
+      ],
+      "commonMistake": "Keeping type = 0 for a start-of-month SIP, which understates the value.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 100,
+      "tags": [
+        "fv",
+        "annuity-due"
+      ],
+      "answer": 1161695,
+      "check": "fv(0.01,120,pmt=5000,when=1)",
+      "unit": "₹",
+      "tolerance": 10
+    },
+    {
+      "id": "m4-excel-finance-functions-p21",
+      "module": "m4",
+      "topic": "annuity due PV",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A fictional firm pays 10,000 rupees at the start of each of 5 years, discounted at 8%. What is the PV in rupees?",
+      "hint": "Start-of-period payments are discounted one period less.",
+      "solutionSteps": [
+        "Ordinary annuity PV = 39,927.",
+        "Annuity due PV = 39,927 x 1.08 = 43,121."
+      ],
+      "commonMistake": "Using ordinary annuity PV (39,927), which forgets the first payment is at t=0.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 100,
+      "tags": [
+        "pv",
+        "annuity-due"
+      ],
+      "answer": 43121,
+      "check": "pv_annuity_due(10000,0.08,5)",
+      "unit": "₹",
+      "tolerance": 2
+    },
+    {
+      "id": "m4-excel-finance-functions-p22",
+      "module": "m4",
+      "topic": "doubling time",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using NPER(8%, 0, -100, 200) in Excel, how many years does money take to double at 8% a year?",
+      "hint": "NPER with pmt = 0 is ln(FV/PV) / ln(1 + r).",
+      "solutionSteps": [
+        "ln(2) / ln(1.08) = 0.6931 / 0.07696.",
+        "Answer is 9.01 years; the rule of 72 gives a quick 9."
+      ],
+      "commonMistake": "Using the rule of 72 as exact; it is only an approximation.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "nper",
+        "doubling"
+      ],
+      "answer": 9.01,
+      "check": "math.log(2)/math.log(1.08)",
+      "unit": "years",
+      "tolerance": 0.01
+    },
+    {
+      "id": "m4-excel-finance-functions-p23",
+      "module": "m4",
+      "topic": "IRR caution",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A project's cash flows change sign more than once (for example -100, +300, -250). Which statement is correct?",
+      "hint": "IRR is a root of a polynomial; more sign changes can mean more roots.",
+      "solutionSteps": [
+        "Multiple sign changes can produce multiple roots for the IRR.",
+        "Compare NPV at the candidate rates and report the one that makes business sense, or use MIRR."
+      ],
+      "commonMistake": "Taking the first IRR Excel returns without checking for multiple solutions.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "irr",
+        "multiple-irr"
+      ],
+      "options": [
+        "Excel IRR is always unique, so trust the first answer",
+        "There can be more than one IRR, so check NPV at each rate before choosing",
+        "The NPV is always zero, so IRR cannot be used",
+        "Sign changes make MIRR undefined"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-p24",
+      "module": "m4",
+      "topic": "payback",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using outlay -120 and inflows 30, 40, 50, 60 (₹ lakh) at year-ends, what is the simple payback period in years?",
+      "hint": "Payback is the year when cumulative cash flow turns positive.",
+      "solutionSteps": [
+        "Cumulative: -120, -90, -50, 0 at end of year 3.",
+        "Payback = 3.0 years."
+      ],
+      "commonMistake": "Adding the discounted flows, which gives discounted payback instead.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "payback"
+      ],
+      "answer": 3.0,
+      "check": "payback([-120,30,40,50,60])",
+      "unit": "years",
+      "tolerance": 0.01
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-excel-finance-functions-q01",
+      "module": "m4",
+      "topic": "EMI formula",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which Excel formula gives a positive monthly EMI on a 5 lakh loan at 10% a year for 5 years?",
+      "hint": "Monthly rate and months must match.",
+      "solutionSteps": [
+        "Rate per month = 10%/12; nper = 60.",
+        "Minus sign flips PMT's negative output to positive."
+      ],
+      "commonMistake": "Using the annual rate or the years count with a monthly rate.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "pmt"
+      ],
+      "options": [
+        "`=PMT(10%,5,500000)`",
+        "`=-PMT(10%/12,5*12,500000)`",
+        "`=PMT(10%/12,5,500000)`",
+        "`=PMT(10%,60,500000)`"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-q02",
+      "module": "m4",
+      "topic": "EMI value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the monthly EMI in rupees on a 5 lakh loan at 10% a year for 5 years, monthly payments?",
+      "hint": "Rate = 10%/12, nper = 60.",
+      "solutionSteps": [
+        "Use PMT with rate 0.8333% and 60 payments.",
+        "EMI = 10,623.5, rounded to 10,624."
+      ],
+      "commonMistake": "Using 60 years of payments instead of 60 months.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "pmt"
+      ],
+      "answer": 10624,
+      "check": "pmt(0.10/12,60,500000)",
+      "unit": "₹ per month",
+      "tolerance": 2
+    },
+    {
+      "id": "m4-excel-finance-functions-q03",
+      "module": "m4",
+      "topic": "NPV function",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You enter the upfront cost in B2 and inflows in B3 to B6, then use `=NPV(r,B2:B6)`. What is wrong?",
+      "hint": "Think about which period NPV treats the first cell as.",
+      "solutionSteps": [
+        "NPV puts the first value at t=1.",
+        "Add the t=0 outlay outside the function: `=NPV(r,B3:B6)+B2`."
+      ],
+      "commonMistake": "Believing NPV includes t=0 automatically.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": [
+        "npv"
+      ],
+      "options": [
+        "Nothing, NPV includes the first value at t=0",
+        "NPV discounts the first value by one full period, so the outlay is understated in PV terms",
+        "NPV only works with positive numbers",
+        "NPV requires XIRR instead"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-q04",
+      "module": "m4",
+      "topic": "NPV value",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A project costs 200 thousand rupees now and returns 80, 90 and 100 thousand at year-ends 1 to 3. What is the NPV at 10%, in ₹ thousand?",
+      "hint": "Discount each year, then add the outlay at t=0.",
+      "solutionSteps": [
+        "Discounted inflows = 72.73 + 74.38 + 75.13 = 222.24.",
+        "NPV = 222.24 - 200 = 22.24."
+      ],
+      "commonMistake": "Forgetting to subtract the upfront 200 from the discounted inflows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": [
+        "npv"
+      ],
+      "answer": 22.24,
+      "check": "npv(0.10,[-200,80,90,100])",
+      "unit": "₹ thousand",
+      "tolerance": 0.02
+    },
+    {
+      "id": "m4-excel-finance-functions-q05",
+      "module": "m4",
+      "topic": "IRR value",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Same project (-200, then 80, 90, 100), what is the IRR in percent?",
+      "hint": "IRR is the rate at which NPV equals zero.",
+      "solutionSteps": [
+        "Test 10% gives NPV 22.24; test 20% gives a negative NPV.",
+        "IRR lies between them, about 15.98%."
+      ],
+      "commonMistake": "Reporting the hurdle rate (10%) as IRR.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 70,
+      "tags": [
+        "irr"
+      ],
+      "answer": 15.98,
+      "check": "irr([-200,80,90,100])*100",
+      "unit": "%",
+      "tolerance": 0.02
+    },
+    {
+      "id": "m4-excel-finance-functions-q06",
+      "module": "m4",
+      "topic": "Goal Seek",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which statement about Goal Seek is correct?",
+      "hint": "Goal Seek is a one-variable, one-time solve.",
+      "solutionSteps": [
+        "Goal Seek sets one cell to a target by changing one input.",
+        "The result does not update when other inputs change."
+      ],
+      "commonMistake": "Expecting Goal Seek's answer to stay correct after you change other inputs.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "goal-seek"
+      ],
+      "options": [
+        "It changes several input cells at once and updates live",
+        "It changes one input cell to hit a target value, and the answer is static until you rerun it",
+        "It is the same as a Data Table",
+        "It can only work with XIRR"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-q07",
+      "module": "m4",
+      "topic": "Data Table",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "For a What-If Data Table to work, where must its row and column input cells be?",
+      "hint": "Excel has a same-sheet requirement for Data Table inputs.",
+      "solutionSteps": [
+        "Data Table inputs must be on the same sheet as the table.",
+        "Link the model to those inputs, then build the table on that sheet."
+      ],
+      "commonMistake": "Putting the table on one sheet and the inputs on another, which makes the table fail.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": [
+        "data-table"
+      ],
+      "options": [
+        "On a different sheet, linked by a formula",
+        "On the same sheet as the Data Table",
+        "Inside a merged cell",
+        "In a separate workbook"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m4-excel-finance-functions-q08",
+      "module": "m4",
+      "topic": "doubling time",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using ln(2)/ln(1.07), how many years does 1 lakh take to double at 7% a year?",
+      "hint": "Use ln(FV/PV) / ln(1+r).",
+      "solutionSteps": [
+        "ln(2) = 0.6931; ln(1.07) = 0.06766.",
+        "Years = 0.6931 / 0.06766 = 10.24."
+      ],
+      "commonMistake": "Dividing 72 by 7 and treating it as exact.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "nper",
+        "doubling"
+      ],
+      "answer": 10.24,
+      "check": "math.log(2)/math.log(1.07)",
+      "unit": "years",
+      "tolerance": 0.01
+    },
+    {
+      "id": "m4-excel-finance-functions-q09",
+      "module": "m4",
+      "topic": "closing balance",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A 10 lakh loan at 10% a year, monthly, for 5 years. What is the balance after 12 EMIs, in rupees?",
+      "hint": "Closing balance after 12 months from the amortisation table.",
+      "solutionSteps": [
+        "Monthly EMI = 21,247.",
+        "Build the schedule for 12 rows and read the closing balance."
+      ],
+      "commonMistake": "Subtracting 12 x EMI from the loan amount, which ignores interest.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "balance",
+        "amortisation"
+      ],
+      "answer": 837732,
+      "check": "loan_schedule(1000000,0.10/12,60)[11][4]",
+      "unit": "₹",
+      "tolerance": 20
+    },
+    {
+      "id": "m4-excel-finance-functions-q10",
+      "module": "m4",
+      "topic": "IPMT sign",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "For the first-month interest of a 10 lakh loan at 10%/12 over 60 months, which formula gives a positive interest amount?",
+      "hint": "IPMT returns a negative value when pv is positive.",
+      "solutionSteps": [
+        "IPMT follows the sign convention of PMT.",
+        "The minus sign flips it to a positive interest cost."
+      ],
+      "commonMistake": "Thinking IPMT is a positive quantity by default.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ipmt",
+        "sign"
+      ],
+      "options": [
+        "`=IPMT(10%/12,1,60,1000000)`",
+        "`=-IPMT(10%/12,1,60,1000000)`",
+        "`=PPMT(10%/12,1,60,1000000)`",
+        "`=-PPMT(10%,1,60,1000000)`"
+      ],
+      "correctIndex": 1
+    }
+  ]
+}

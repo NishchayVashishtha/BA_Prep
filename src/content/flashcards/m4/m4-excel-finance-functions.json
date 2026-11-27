@@ -1,0 +1,86 @@
+{
+  "lesson": "m4-excel-finance-functions",
+  "module": "m4",
+  "cards": [
+    {
+      "id": "m4-excel-finance-functions-f01",
+      "topic": "sign convention",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why does `=PMT(rate, nper, pv)` return a negative number when pv is positive?",
+      "back": "Excel's sign rule: money you receive is positive and money you pay is negative. The loan (pv) is received, so each EMI shows as a negative outflow."
+    },
+    {
+      "id": "m4-excel-finance-functions-f02",
+      "topic": "rate per period",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you convert a 9.6% annual loan with monthly EMIs into the rate and nper for PMT?",
+      "back": "Rate = annual rate / 12 (so 9.6%/12 = 0.8% a month). Nper = years x 12 (so 15 years = 180)."
+    },
+    {
+      "id": "m4-excel-finance-functions-f03",
+      "topic": "NPV gotcha",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the NPV function's biggest trap?",
+      "back": "It discounts the first value in its range by one full period. Keep the t=0 outlay outside the range: `=NPV(r, B3:B6) + B2`."
+    },
+    {
+      "id": "m4-excel-finance-functions-f04",
+      "topic": "XNPV",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the discount factor used by XNPV for a flow on date d, with first date d0?",
+      "back": "1 / (1 + r) raised to the power (d - d0) / 365, using actual days and a 365-day year. The first flow is not discounted."
+    },
+    {
+      "id": "m4-excel-finance-functions-f05",
+      "topic": "EMI numbers",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "An 80 lakh loan at 9.5% a year for 15 years, monthly: what is the EMI (illustrative)?",
+      "back": "About ₹83,538 a month. Month 1 interest is about ₹63,333 and principal about ₹20,205."
+    },
+    {
+      "id": "m4-excel-finance-functions-f06",
+      "topic": "IRR",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What must be true of cash flows for Excel IRR to return a valid answer?",
+      "back": "There must be at least one negative and one positive flow (a sign change). Otherwise IRR returns #NUM!, and multiple sign changes can give more than one rate."
+    },
+    {
+      "id": "m4-excel-finance-functions-f07",
+      "topic": "MIRR",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What are the arguments of MIRR and what does the reinvest rate do?",
+      "back": "`MIRR(values, finance_rate, reinvest_rate)`. Positive flows are compounded at the reinvest rate; negative flows are discounted at the finance rate."
+    },
+    {
+      "id": "m4-excel-finance-functions-f08",
+      "topic": "Data Table",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is one hard rule for a What-If Data Table?",
+      "back": "Its row and column input cells must be on the same sheet as the table. The table reruns the model for each grid value, so circular references can make it unstable."
+    },
+    {
+      "id": "m4-excel-finance-functions-f09",
+      "topic": "Goal Seek",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How is Goal Seek different from a Data Table?",
+      "back": "Goal Seek changes one input to hit one target, and the answer is static (it does not update later). A Data Table shows many outcomes across a grid and stays live."
+    },
+    {
+      "id": "m4-excel-finance-functions-f10",
+      "topic": "doubling time",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "How long does money take to double at 8% a year, using NPER(8%, 0, -100, 200)?",
+      "back": "About 9.01 years (ln 2 / ln 1.08). The rule of 72 gives a quick estimate of 9 years."
+    }
+  ]
+}

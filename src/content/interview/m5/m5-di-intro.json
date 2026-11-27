@@ -1,0 +1,98 @@
+{
+  "lesson": "m5-di-intro",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-di-intro-i01",
+      "category": "technical",
+      "question": "Quick mental maths: a segment is 37% of a ₹2,400 crore total. Roughly what is it? Talk me through it.",
+      "whatInterviewerIsTesting": "Speed and a sensible check, not a calculator. Can the candidate split a percentage into easy pieces and sanity check the answer?",
+      "modelAnswer": "It is about ₹888 crore. 37% is a bit more than a third, and a third of 2,400 is 800. The extra 3.7% of 2,400 is about 89, so the total is about 889. Quick check: 40% of 2,400 is 960, and 37% is 3 points less, which is 72 crore. So 960 minus 72 is 888. Both routes agree, so I am confident in about ₹888 crore.",
+      "followUps": [
+        {
+          "q": "What is 63% of the same ₹2,400 crore total?",
+          "a": "63% is 2,400 minus the 37% share, so 2,400 - 888 = ₹1,512 crore. Quick check: 60% is 1,440, plus 3% (72) gives 1,512."
+        },
+        {
+          "q": "Why not just compute 37% of 2,400 exactly?",
+          "a": "In a case or OA the goal is a fast answer that is close enough to pick the right option. Rounding to 40% or one third gives a range to check against the options."
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying 2,400 by 0.37 in a rush and dropping the decimal point, which gives ₹88.8 crore.",
+        "Forgetting the units: answering 888 without saying crore.",
+        "Skipping the sanity check, so an answer of ₹8,880 crore is not caught."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-di-intro-i02",
+      "category": "case",
+      "question": "Kaveri Textiles' EBITDA margin rose from 14% to 17% while revenue grew 10%. By how much did its EBITDA grow?",
+      "whatInterviewerIsTesting": "Whether the candidate knows EBITDA = revenue x margin and can combine two changes correctly without adding percentages. This is the kind of margin question a client asks.",
+      "modelAnswer": "EBITDA grew about 34%. Take revenue of ₹500 crore. At a 14% margin EBITDA is ₹70 crore. Revenue grows 10% to ₹550 crore, and at a 17% margin EBITDA is ₹93.5 crore. That is up 33.6%. The shortcut: 1.10 x (17 / 14) = 1.10 x 1.214 = 1.336, so about 34%. The margin went up 3 points, which is about 21% in relative terms, and that multiplies with the 10% revenue growth.",
+      "followUps": [
+        {
+          "q": "If the margin had stayed at 14%, what would EBITDA growth have been?",
+          "a": "Just the revenue growth, 10%. The whole 33.6% comes from the margin change plus revenue growth together."
+        },
+        {
+          "q": "How far could revenue fall and still keep EBITDA flat at a 17% margin?",
+          "a": "Flat EBITDA means revenue x 17% = 70, so revenue must be about 411.8 crore, which is a fall of 1 - 14/17 = 17.6% from ₹500 crore."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the changes: saying EBITDA grows 14% + 10% = 24%, or 3% + 10% = 13%.",
+        "Treating a 3-point margin rise as 3% growth in EBITDA.",
+        "Applying the new margin to the old revenue, which gives ₹85 crore and misses the revenue growth."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-di-intro-i03",
+      "category": "technical",
+      "question": "A client says its revenue has grown 18% a year for 4 years. Roughly how many times bigger is it now, and how would you sanity check that claim?",
+      "whatInterviewerIsTesting": "Compounding, the rule of 72, and the habit of checking a claim before repeating it. This is what the analyst does when a growth figure looks too good.",
+      "modelAnswer": "It is about 1.94 times bigger, which is nearly double. Compounding gives 1.18 x 1.18 x 1.18 x 1.18 = 1.94, so a total rise of about 94%, not 72%. The rule of 72 agrees: 72 / 18 = 4 years to double. To sanity check, I would ask for the base-year figure and the currency, check whether growth came from acquisitions or one-off items, and compare it with the sector growth rate.",
+      "followUps": [
+        {
+          "q": "What if the growth were 24% a year?",
+          "a": "The rule of 72 gives 72 / 24 = 3 years to double. Check: 1.24 x 1.24 x 1.24 = 1.91, so it doubles in about 3 years."
+        },
+        {
+          "q": "A slide shows one-year revenue growth of 150%. What do you check first?",
+          "a": "The base year. A small base or a one-off deal can produce a huge percentage. Then check the units (lakh vs crore) and whether the period is a full year."
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying 18% by 4 to get 72% total growth, which ignores compounding. The true total is about 94%.",
+        "Saying the company is 4 times bigger, which confuses the number of years with the multiple.",
+        "Accepting the claim without asking for the base year or whether growth is organic."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-di-intro-i04",
+      "category": "fit",
+      "question": "A non-finance manager asks why a margin going from 14% to 17% is not simply a 3% increase. How would you explain it?",
+      "whatInterviewerIsTesting": "Clear communication of the difference between percentage points and percent change. This matters for a Business Analyst who writes for managers who are not from finance.",
+      "modelAnswer": "The margin went up 3 percentage points, from 14% to 17%. That is the gap between the two rates. As a relative change, the margin is up 3 / 14 = 21.4%. Both are correct, but they mean different things. I would say 'up 3 points' when I talk about the rate, and 'up 21% relative' when I talk about how much bigger it got. I would always state the base year and the old margin on the slide.",
+      "followUps": [
+        {
+          "q": "How would you label a chart that shows margin change?",
+          "a": "Use percentage points on the axis or in the label, and state the base margin, for example 'EBITDA margin 14% to 17%, +3 pts'."
+        },
+        {
+          "q": "A deck says margin is up 21%. What do you check?",
+          "a": "Whether it means a relative rise (14% to 17%) or a 21-point rise. The base and the wording decide which one is right."
+        }
+      ],
+      "commonMistakes": [
+        "Writing 'margin up 3%' on a slide when the meaning is 3 percentage points.",
+        "Mixing relative change and point change in the same table without labels.",
+        "Explaining with jargon instead of using one simple example with real numbers."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

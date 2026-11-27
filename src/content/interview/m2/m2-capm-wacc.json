@@ -1,0 +1,121 @@
+{
+  "lesson": "m2-capm-wacc",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-capm-wacc-i01",
+      "category": "technical",
+      "question": "Walk me through WACC and each of its inputs for an Indian company.",
+      "whatInterviewerIsTesting": "Whether you can build WACC from the bottom up in a clear order, and whether you know what each input means and how it is sourced.",
+      "modelAnswer": "WACC is the blended cost of all the capital a company uses, weighted by market values. I start with the cost of equity using CAPM: the risk-free rate plus beta times the equity risk premium. For India, the risk-free rate is the 10-year government security yield, because rupee cash flows run for many years. Beta comes from a regression of the stock against an index, or from listed peers if the company is unlisted. The equity risk premium is a long-run figure, so I take it from a published source. For debt, I use the current pre-tax borrowing rate, not the old coupon, and multiply it by one minus the tax rate. Then I weight equity and debt by their market values. I would say the rates are illustrative until I check the live numbers on the day.",
+      "followUps": [
+        {
+          "q": "Why do we multiply the cost of debt by one minus the tax rate?",
+          "a": "Interest is tax-deductible, so the real cost to the company is lower. For example, 10% interest with a 25% tax rate costs the company 7.5% after tax."
+        },
+        {
+          "q": "What is the most common input error you see?",
+          "a": "Using the coupon rate on old bonds instead of the current yield, or using book values as weights. Both distort the answer."
+        }
+      ],
+      "commonMistakes": [
+        "Using the coupon rate instead of the current yield for the cost of debt",
+        "Mixing a foreign risk-free rate with rupee cash flows",
+        "Using book values of equity and debt as the weights"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-capm-wacc-i02",
+      "category": "technical",
+      "question": "Where do you get the risk-free rate, beta and equity risk premium from?",
+      "whatInterviewerIsTesting": "Whether you know the practical data sources and can justify the horizon and method of each input.",
+      "modelAnswer": "For the risk-free rate, I use the yield on the 10-year Indian government security. Benchmark yields are published through FBIL and CCIL, and the RBI website carries government securities data; the horizon matches a long valuation. For beta, I regress the company's returns against a market index such as Nifty 50 over two to five years, and I cross-check against industry betas. For a private company I use listed peers. For the equity risk premium, I would use a published estimate such as Damodaran's country risk data, which starts from a mature-market premium and adds a country risk premium for India. I would tell the interviewer these numbers are illustrative until I check them on the day, and I would show a sensitivity table so the reader sees how much the answer moves.",
+      "followUps": [
+        {
+          "q": "Why use a 10-year rate and not a 91-day T-bill?",
+          "a": "A DCF runs for many years, so the risk-free rate should match that horizon. A 91-day bill reflects short-term conditions and would not match the cash flows."
+        },
+        {
+          "q": "How do you pick the market index for beta?",
+          "a": "Use the index the stock actually trades against, state the choice, and check how much the beta changes with a sector index."
+        }
+      ],
+      "commonMistakes": [
+        "Quoting a 91-day T-bill rate for a long-term valuation",
+        "Taking beta from a very short window of data",
+        "Using a foreign equity risk premium with rupee cash flows"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-capm-wacc-i03",
+      "category": "technical",
+      "question": "Why do we use market value weights rather than book values in WACC?",
+      "whatInterviewerIsTesting": "Whether you understand that WACC is forward-looking and that weights must reflect the value investors actually hold today.",
+      "modelAnswer": "WACC measures the return investors require today on the capital they hold now. Investors price the company at market value, so the weights should show what equity and debt are worth at market prices. Book values reflect historical cost. For a growing company, the market value of equity is often far above its book value, so book weights would overstate debt and distort WACC. If the market value of debt is not visible, I would use fair value or the market price of traded bonds and say so. If management plans a different capital structure, I use that target weight instead of today's mix.",
+      "followUps": [
+        {
+          "q": "Give me a quick example of the difference.",
+          "a": "Suppose market equity is ₹900 crore and debt is ₹400 crore. Market weights are about 69% equity and 31% debt. If book equity were ₹300 crore, book weights would be about 43% and 57%, which is very different."
+        },
+        {
+          "q": "What if the stock price is very volatile?",
+          "a": "I would use an average market value over a period, or a target structure the company intends to keep over the long term."
+        }
+      ],
+      "commonMistakes": [
+        "Using book equity from the balance sheet as the equity weight",
+        "Ignoring a planned target capital structure when the company is changing its debt",
+        "Using weights that do not sum to 100%"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-capm-wacc-i04",
+      "category": "technical",
+      "question": "How would you estimate beta for an unlisted company?",
+      "whatInterviewerIsTesting": "Whether you know the bottom-up beta method: unlever peers, take a robust central value, and relever at the target company's capital structure.",
+      "modelAnswer": "An unlisted company has no share price, so a regression beta is not available. I use the bottom-up method. First I pick a set of listed peers in the same business with similar size. For each peer, I take the levered beta and unlever it using that peer's debt-to-equity and tax rate, which gives an asset beta that reflects business risk only. I take the median of those asset betas to limit the effect of outliers. Then I relever the median at the target company's debt-to-equity and its tax rate. That gives the beta I use in CAPM. I would say the answer is only as good as the peer set, and I would show the peer table so the choice can be challenged.",
+      "followUps": [
+        {
+          "q": "Why unlever the peers before averaging them?",
+          "a": "Each peer has a different debt level, and levered beta includes financial risk. Unlevering removes that, so the peers are comparable, and relevering then puts back the target company's own debt."
+        },
+        {
+          "q": "Why use the median rather than the average?",
+          "a": "With a small set of peers, one unusual company can pull the average a long way. The median is more robust."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging levered betas without unlevering them first",
+        "Relevering at the peer's debt ratio instead of the target company's",
+        "Using peers from a different business"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-capm-wacc-i05",
+      "category": "case",
+      "question": "What would a WACC of 10% versus 14% do to a company's valuation, and does adding debt always lower WACC?",
+      "whatInterviewerIsTesting": "Whether you can show how sensitive value is to the discount rate with a simple formula, and whether you understand the trade-off in capital structure.",
+      "modelAnswer": "Value is very sensitive to the discount rate. Take a simple growing perpetuity with next-year free cash flow of ₹100 crore growing at 5%. At 10%, value is 100 divided by 0.05, which is ₹2,000 crore. At 14%, value is 100 divided by 0.09, about ₹1,111 crore. A 4 point rise cuts value by about 44%. On debt, adding some debt lowers WACC at first because its after-tax cost is low. But more debt raises the risk of financial distress, so both the cost of debt and the cost of equity go up. WACC falls for a while and then rises, so the best structure balances the two. I would show a range rather than one number.",
+      "followUps": [
+        {
+          "q": "Is a 4 point change in WACC realistic?",
+          "a": "It can happen when risk changes, for example with a new business line or a big rise in leverage. In an interview I would say I would check the inputs before assuming a number."
+        },
+        {
+          "q": "Show me the tax shield in numbers.",
+          "a": "Debt at 9% pre-tax with a 25% tax rate costs about 6.75% after tax, well below an equity cost of about 14%, so the debt portion pulls WACC down."
+        }
+      ],
+      "commonMistakes": [
+        "Saying more debt always lowers WACC and ignoring distress risk",
+        "Quoting the change in value without showing the formula",
+        "Presenting one WACC as certain instead of showing a range"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

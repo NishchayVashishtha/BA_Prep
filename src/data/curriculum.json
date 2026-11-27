@@ -1,0 +1,3579 @@
+{
+ "modules": [
+  {
+   "id": "m1",
+   "title": "Accounting from zero",
+   "priority": "P0",
+   "summary": "Build the accounting language of the job: the equation, double entry, the three statements and how they link, then use ratios, working capital, break-even and unit economics to read a business like an analyst.",
+   "lessons": [
+    {
+     "id": "m1-accounting-equation",
+     "title": "The Accounting Equation",
+     "priority": "P0",
+     "estMinutes": 50,
+     "days": [
+      1
+     ],
+     "prerequisites": [],
+     "topics": [
+      "assets",
+      "liabilities",
+      "equity",
+      "accounting equation",
+      "balance sheet basics"
+     ],
+     "outline": [
+      "Assets = Liabilities + Equity as a statement of who funds what: the business owns assets, and owners and lenders have claims on them.",
+      "Classify items into current vs non-current assets, current vs non-current liabilities, and equity (share capital, reserves, retained earnings).",
+      "Transaction analysis: walk 8 small transactions (capital introduced, loan taken, purchase on credit, sale, expense paid) and watch both sides move while the equation stays balanced.",
+      "Why every transaction has two effects, which is the seed of double entry in the next lesson.",
+      "Reading a simple Indian SME balance sheet in ₹crore: spotting what is owned, what is owed and what is left for owners.",
+      "Common errors: confusing cash with profit, treating drawings or dividends as expenses, mixing up liabilities with equity.",
+      "Interview angle: explain the equation to a non-finance client in two sentences."
+     ]
+    },
+    {
+     "id": "m1-journal-entries",
+     "title": "Journal Entries & Double Entry",
+     "priority": "P0",
+     "estMinutes": 55,
+     "days": [
+      1
+     ],
+     "prerequisites": [
+      "m1-accounting-equation"
+     ],
+     "topics": [
+      "debit",
+      "credit",
+      "journal",
+      "ledger",
+      "trial balance",
+      "T-accounts"
+     ],
+     "outline": [
+      "Debit and credit as left and right, not good and bad: the DEAD CLIC rule for assets, expenses, liabilities, income, capital.",
+      "Journal to ledger to trial balance: post 12 transactions for a fictional Gurugram trading firm and close with a balanced trial balance.",
+      "Standard entries: cash and credit sales, purchases, expenses paid and accrued, prepaid expenses, advances from customers, loan interest.",
+      "Adjusting entries: accruals, prepayments, depreciation and provisions at period end, and why they exist (matching).",
+      "GST-aware entries in simple form: input credit versus output liability as balance sheet items, not expenses.",
+      "Finding errors from a trial balance that does not agree: transposition, omission, one-sided entry.",
+      "Speed drill: write the entry for any transaction in under 20 seconds."
+     ]
+    },
+    {
+     "id": "m1-three-statements",
+     "title": "The Three Financial Statements",
+     "priority": "P0",
+     "estMinutes": 60,
+     "days": [
+      1
+     ],
+     "prerequisites": [
+      "m1-accounting-equation"
+     ],
+     "topics": [
+      "income statement",
+      "balance sheet",
+      "cash flow statement",
+      "EBITDA",
+      "EBIT",
+      "net income"
+     ],
+     "outline": [
+      "What each statement answers: income statement (performance over a period), balance sheet (position at a date), cash flow statement (movement of cash).",
+      "Income statement walk: revenue, COGS, gross profit, operating expenses, EBITDA, depreciation, EBIT, interest, PBT, tax, PAT, EPS.",
+      "Balance sheet layout in Indian format (Schedule III headings in plain words): equity, borrowings, trade payables, fixed assets, inventories, receivables, cash.",
+      "Cash flow statement overview: operating, investing and financing sections and the indirect method starting from PAT.",
+      "Profit is not cash: a 10-line example in which a profitable fictional firm runs out of cash.",
+      "Using a fictional company from the project dataset to read all three statements side by side for 3 years.",
+      "Interview angle: which statement would you look at first for a lender, an equity investor, an acquirer."
+     ]
+    },
+    {
+     "id": "m1-statement-linkages",
+     "title": "How the Three Statements Link",
+     "priority": "P0",
+     "estMinutes": 65,
+     "days": [
+      2
+     ],
+     "prerequisites": [
+      "m1-three-statements"
+     ],
+     "topics": [
+      "linkages",
+      "retained earnings",
+      "cash reconciliation",
+      "balancing the balance sheet",
+      "indirect cash flow"
+     ],
+     "outline": [
+      "The five links: PAT to retained earnings, closing cash to balance sheet cash, depreciation to PP&E, working-capital changes to CFO, debt movement to CFF.",
+      "Build a one-period model by hand: start from opening balance sheet, apply a year of transactions, produce the three statements that tie.",
+      "Indirect cash flow mechanics: add back non-cash items, subtract increase in receivables and inventories, add increase in payables, with sign intuition.",
+      "Debugging imbalance: a 5-step checklist (cash tie-out, retained earnings roll-forward, PP&E roll-forward, debt roll-forward, sign check).",
+      "How a change flows through: raise revenue 10 percent, change DSO, change capex, and trace every statement.",
+      "Link to Excel: set up the check row that proves assets minus liabilities minus equity equals zero.",
+      "Interview angle: if depreciation rises by 10, what happens to each statement (net income, cash, PP&E, tax)?"
+     ]
+    },
+    {
+     "id": "m1-ratio-analysis",
+     "title": "Ratio Analysis & DuPont",
+     "priority": "P0",
+     "estMinutes": 70,
+     "days": [
+      2
+     ],
+     "prerequisites": [
+      "m1-three-statements"
+     ],
+     "topics": [
+      "liquidity",
+      "profitability",
+      "leverage",
+      "efficiency",
+      "DuPont",
+      "ROE",
+      "ROCE"
+     ],
+     "outline": [
+      "Ratio families with the question each answers: liquidity (can it pay), profitability (does it earn), leverage (how risky), efficiency (how hard do assets work), returns (how well is capital used).",
+      "Formula sheet with Indian conventions: current ratio, quick ratio, debt-to-equity, interest cover, gross, EBITDA and net margin, ROE, ROA, ROCE, asset turnover.",
+      "3-step DuPont: ROE = net margin x asset turnover x equity multiplier, and the 5-step extension with tax burden and interest burden.",
+      "Compare two fictional peers: same ROE, completely different drivers; what each strategy implies.",
+      "Trend and peer benchmarking: how to pick the right comparison and avoid mixing year-end and average balances.",
+      "Red flags in ratios: rising receivable days with falling cash conversion, falling interest cover, margin driven by one-offs.",
+      "Interview angle: a client's ROE jumped from 12 to 18 percent, list three possible reasons and how you would test each."
+     ]
+    },
+    {
+     "id": "m1-working-capital-ccc",
+     "title": "Working Capital & Cash Conversion Cycle",
+     "priority": "P0",
+     "estMinutes": 55,
+     "days": [
+      2
+     ],
+     "prerequisites": [
+      "m1-ratio-analysis"
+     ],
+     "topics": [
+      "net working capital",
+      "DSO",
+      "DIO",
+      "DPO",
+      "cash conversion cycle",
+      "operating cash cycle"
+     ],
+     "outline": [
+      "Working capital as the cash trapped between paying suppliers and collecting from customers; net working capital versus operating working capital.",
+      "DSO, DIO, DPO formulas, day-count conventions (365 vs 360) and which base to use (revenue vs COGS).",
+      "Cash conversion cycle = DSO + DIO - DPO and what negative CCC means for business models.",
+      "Cash impact of improving days: how much cash is released if DSO falls by 10 days on ₹500 crore revenue.",
+      "Working-capital financing in India: cash credit, bill discounting, supplier finance, MSME payment rules (verify current terms).",
+      "Diagnosing a working-capital squeeze from a three-year dataset: which component moved and why.",
+      "Interview angle: a growing company is profitable but short of cash; walk through your diagnosis in 90 seconds."
+     ]
+    },
+    {
+     "id": "m1-depreciation-inventory",
+     "title": "Depreciation & Inventory Methods",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      12
+     ],
+     "prerequisites": [
+      "m1-journal-entries"
+     ],
+     "topics": [
+      "straight-line",
+      "WDV",
+      "units of production",
+      "FIFO",
+      "weighted average",
+      "LIFO",
+      "inventory valuation"
+     ],
+     "outline": [
+      "Why we depreciate: matching cost of an asset to the periods it earns revenue; depreciation is allocation, not cash.",
+      "Straight-line and written-down-value methods with a worked machine example; Companies Act useful-life idea versus income tax block depreciation (verify rates).",
+      "Units-of-production and disposal gain or loss: the journal entry and cash flow treatment.",
+      "Inventory cost flow: FIFO versus weighted average (LIFO not permitted under Ind AS), effect on COGS, profit and tax in rising prices.",
+      "Lower of cost and net realisable value, and an inventory write-down walkthrough.",
+      "How depreciation policy changes EBITDA (no effect), EBIT, PAT and ratios.",
+      "Interview angle: two identical firms, different depreciation methods; how do you compare them?"
+     ]
+    },
+    {
+     "id": "m1-revenue-recognition",
+     "title": "Revenue Recognition Basics",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [],
+     "prerequisites": [
+      "m1-journal-entries"
+     ],
+     "topics": [
+      "revenue recognition",
+      "accrual",
+      "deferred revenue",
+      "five-step model",
+      "percentage of completion"
+     ],
+     "outline": [
+      "Accrual versus cash: revenue is recognised when performance obligations are met, not when cash arrives.",
+      "The five-step model (Ind AS 115 / IFRS 15) in plain language with one fictional SaaS contract.",
+      "Point-in-time versus over-time recognition: goods dispatch, subscriptions, construction contracts.",
+      "Deferred revenue and unbilled revenue on the balance sheet and their cash flow meaning.",
+      "Aggressive recognition red flags: channel stuffing, bill-and-hold, round-tripping, rising unbilled revenue.",
+      "Interview angle: how would you check that a startup's reported ARR is real revenue?"
+     ]
+    },
+    {
+     "id": "m1-break-even",
+     "title": "Break-even Analysis",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      12
+     ],
+     "prerequisites": [
+      "m1-three-statements"
+     ],
+     "topics": [
+      "fixed cost",
+      "variable cost",
+      "contribution margin",
+      "break-even point",
+      "margin of safety",
+      "operating leverage"
+     ],
+     "outline": [
+      "Cost behaviour: fixed, variable, semi-variable; the contribution margin per unit and as a ratio.",
+      "Break-even in units and rupees; target-profit and after-tax versions.",
+      "Margin of safety and degree of operating leverage: how profit reacts to a 10 percent change in volume.",
+      "Multi-product break-even with a sales mix; what changes when the mix shifts.",
+      "Decision uses: price cut, new plant, make-versus-buy, with sensitivity in Excel.",
+      "Common errors: treating all costs as fixed, ignoring capacity limits.",
+      "Interview angle: a client wants to launch a ₹12 crore plant, how do you decide if volume is realistic?"
+     ]
+    },
+    {
+     "id": "m1-unit-economics-cac-ltv",
+     "title": "Unit Economics, CAC & LTV",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      9
+     ],
+     "prerequisites": [
+      "m1-break-even"
+     ],
+     "topics": [
+      "unit economics",
+      "CAC",
+      "LTV",
+      "churn",
+      "payback period",
+      "contribution per customer"
+     ],
+     "outline": [
+      "Unit economics = profit and cash on one unit of the business (customer, order, store); why investors use them.",
+      "CAC with fully loaded versus paid-only costs; blended versus channel CAC.",
+      "LTV = ARPU x gross margin / churn, a discounted version, and the limits of the formula.",
+      "LTV to CAC ratio and CAC payback in months: rules of thumb and when they mislead.",
+      "Cohort view: how retention curves change LTV; link to the SQL retention lesson in M8.",
+      "Worked case: a fictional Indian subscription startup; decide whether to scale marketing.",
+      "Interview angle: LTV to CAC looks great at 5 but cash is burning; explain why."
+     ]
+    },
+    {
+     "id": "m1-ind-as-ifrs",
+     "title": "Ind AS vs IFRS Overview",
+     "priority": "P2",
+     "estMinutes": 25,
+     "days": [],
+     "prerequisites": [
+      "m1-three-statements"
+     ],
+     "topics": [
+      "Ind AS",
+      "IFRS",
+      "convergence",
+      "carve-outs",
+      "Schedule III"
+     ],
+     "outline": [
+      "What Ind AS is: India's converged accounting standards, applicability by net worth thresholds (verify on the MCA site).",
+      "Where Ind AS and IFRS match (most standards) and a few notable differences stated carefully.",
+      "Headline standards an analyst meets: Ind AS 115 revenue, 116 leases, 109 financial instruments.",
+      "Effect of lease accounting on EBITDA, debt and ratios (compare like with like).",
+      "Interview angle: why does lease accounting change make EV/EBITDA comparisons tricky?"
+     ]
+    }
+   ],
+   "extras": []
+  },
+  {
+   "id": "m2",
+   "title": "Corporate finance & valuation",
+   "priority": "P0",
+   "summary": "From time value of money to DCF, multiples, LBO and SOTP: the valuation toolkit a Business Analyst uses to build models from scratch and defend them.",
+   "lessons": [
+    {
+     "id": "m2-tvm",
+     "title": "Time Value of Money",
+     "priority": "P0",
+     "estMinutes": 55,
+     "days": [
+      3
+     ],
+     "prerequisites": [],
+     "topics": [
+      "present value",
+      "future value",
+      "annuity",
+      "perpetuity",
+      "effective rate",
+      "compounding"
+     ],
+     "outline": [
+      "Why ₹100 today beats ₹100 next year: opportunity cost, inflation and risk.",
+      "Future value and present value formulas and the timeline method for every problem.",
+      "Annuities (ordinary and due), growing annuities and perpetuities; EMI and sinking-fund examples in rupees.",
+      "Nominal versus effective rate, monthly compounding, continuous compounding idea.",
+      "Solving for rate, time and payment using Excel PV, FV, RATE, NPER, PMT in step with the formulas.",
+      "Common errors: mismatched period and rate, forgetting beginning-of-period flows.",
+      "Interview angle: value a ₹10 lakh a year perpetuity growing at 5 percent at a 12 percent rate."
+     ]
+    },
+    {
+     "id": "m2-capital-budgeting",
+     "title": "NPV, IRR & Payback",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      4
+     ],
+     "prerequisites": [
+      "m2-tvm"
+     ],
+     "topics": [
+      "NPV",
+      "IRR",
+      "payback",
+      "discounted payback",
+      "profitability index",
+      "MIRR"
+     ],
+     "outline": [
+      "NPV rule: accept if the present value of cash flows beats cost; why NPV maximises wealth.",
+      "IRR as the rate that sets NPV to zero, and the multiple-IRR and scale problems.",
+      "Payback and discounted payback: speed and liquidity versus ignoring later cash.",
+      "Profitability index and capital rationing; MIRR as the fix for reinvestment assumption.",
+      "Ranking mutually exclusive projects when NPV and IRR disagree, with a numeric example.",
+      "Compute all five metrics for a fictional ₹40 crore plant expansion and recommend.",
+      "Interview angle: IRR is 22 percent but NPV is negative at the hurdle, is that possible?"
+     ]
+    },
+    {
+     "id": "m2-cash-flow-types",
+     "title": "CFO, FCFF and FCFE",
+     "priority": "P0",
+     "estMinutes": 55,
+     "days": [
+      3
+     ],
+     "prerequisites": [
+      "m1-statement-linkages"
+     ],
+     "topics": [
+      "CFO",
+      "FCFF",
+      "FCFE",
+      "capex",
+      "change in NWC",
+      "net borrowing"
+     ],
+     "outline": [
+      "Three cash flows and who each belongs to: CFO (the business before financing decisions), FCFF (all capital providers), FCFE (shareholders).",
+      "FCFF from EBIT: EBIT(1-t) + D&A - capex - change in NWC; from net income and from CFO with the interest tax shield adjustment.",
+      "FCFE = FCFF - interest(1-t) + net borrowing, and the direct net-income route.",
+      "Consistency rule: discount FCFF at WACC to get EV, FCFE at cost of equity to get equity value.",
+      "Worked reconciliation: derive the three cash flows for a fictional company from its statements.",
+      "Common errors: double counting depreciation, using interest expense in FCFF, wrong sign of NWC.",
+      "Interview angle: why do we ignore interest in FCFF but the tax shield still matters?"
+     ]
+    },
+    {
+     "id": "m2-capm-wacc",
+     "title": "CAPM and WACC",
+     "priority": "P0",
+     "estMinutes": 60,
+     "days": [
+      3
+     ],
+     "prerequisites": [
+      "m2-tvm"
+     ],
+     "topics": [
+      "CAPM",
+      "beta",
+      "risk-free rate",
+      "equity risk premium",
+      "cost of debt",
+      "WACC",
+      "capital structure"
+     ],
+     "outline": [
+      "Risk and return: systematic versus idiosyncratic risk; what beta measures.",
+      "CAPM: Re = Rf + beta x MRP, choosing Rf and ERP for India (state the source and mark VERIFY ON THE DAY for live numbers).",
+      "Beta mechanics: raw, adjusted, unlevering and relevering with the Hamada formula, peer-set betas.",
+      "Cost of debt: pre-tax versus post-tax, marginal versus historical.",
+      "WACC with market-value weights; target versus current capital structure.",
+      "Worked WACC for a fictional mid-cap with a sensitivity of WACC to gearing.",
+      "Interview angle: why does WACC not simply fall when you add cheap debt?"
+     ]
+    },
+    {
+     "id": "m2-dcf-step-by-step",
+     "title": "DCF Step by Step",
+     "priority": "P0",
+     "estMinutes": 70,
+     "days": [
+      4
+     ],
+     "prerequisites": [
+      "m2-cash-flow-types",
+      "m2-capm-wacc",
+      "m2-capital-budgeting"
+     ],
+     "topics": [
+      "DCF",
+      "forecast drivers",
+      "discounting",
+      "mid-year convention",
+      "enterprise value",
+      "sanity checks"
+     ],
+     "outline": [
+      "The 7-step DCF: forecast drivers, build FCFF, choose WACC, terminal value, discount, EV to equity, sanity check.",
+      "Forecast design: revenue growth path, margins, capex and NWC linked to revenue; keeping assumptions few and explicit.",
+      "Explicit period length and fade to a steady state; mid-year versus year-end discounting.",
+      "Worked DCF for a fictional Indian company over 5 years with all numbers reproducible.",
+      "Sanity checks: implied exit multiple, terminal value as a share of EV, reinvestment rate versus growth, ROIC versus WACC.",
+      "Common mistakes: growth above nominal GDP forever, terminal capex below depreciation, mismatched cash flow and discount rate.",
+      "Interview angle: your DCF gives ₹900 per share, the stock is at ₹600; what do you do?"
+     ]
+    },
+    {
+     "id": "m2-terminal-value",
+     "title": "Terminal Value: Gordon Growth & Exit Multiple",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      4
+     ],
+     "prerequisites": [
+      "m2-dcf-step-by-step"
+     ],
+     "topics": [
+      "terminal value",
+      "Gordon growth",
+      "exit multiple",
+      "implied growth",
+      "implied multiple"
+     ],
+     "outline": [
+      "Why terminal value is 60 to 80 percent of most DCFs and why that makes it the biggest judgement call.",
+      "Gordon growth: TV = FCF(n+1)/(r - g), choosing g, normalising the final-year cash flow.",
+      "Exit multiple method: EV/EBITDA from comps, timing, and cross-checking with implied growth.",
+      "Converting between methods: implied perpetual growth from an exit multiple and the reverse.",
+      "Discounting TV correctly (year n, not n+1) and mid-year adjustments.",
+      "Worked cross-check on the fictional DCF; interpret a gap between the two methods.",
+      "Interview angle: how would you defend a 4 percent terminal growth rate for an Indian consumer company?"
+     ]
+    },
+    {
+     "id": "m2-ev-equity-bridge",
+     "title": "EV to Equity Bridge",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      5
+     ],
+     "prerequisites": [
+      "m2-dcf-step-by-step"
+     ],
+     "topics": [
+      "enterprise value",
+      "net debt",
+      "minority interest",
+      "preferred",
+      "equity value per share",
+      "dilution"
+     ],
+     "outline": [
+      "Enterprise value as the value of operations; equity value as what shareholders own after other claims.",
+      "Bridge items: debt, leases (treatment consistent with EBITDA), cash and equivalents, minority interest, preferred, associates, pensions.",
+      "Per-share value using diluted shares: options, convertibles and the treasury stock method.",
+      "Two-way bridge: EV from market cap and equity from DCF EV, numeric examples.",
+      "Common errors: subtracting gross debt, forgetting minorities, mixing book and market values.",
+      "Interview angle: a company has ₹800 crore cash against ₹1,000 crore debt, how does that change the multiple you would apply?"
+     ]
+    },
+    {
+     "id": "m2-trading-comps",
+     "title": "Trading Comparables",
+     "priority": "P0",
+     "estMinutes": 55,
+     "days": [
+      5
+     ],
+     "prerequisites": [
+      "m2-ev-equity-bridge"
+     ],
+     "topics": [
+      "peer selection",
+      "LTM",
+      "NTM",
+      "calendarisation",
+      "trading multiples",
+      "outliers"
+     ],
+     "outline": [
+      "The logic of relative valuation: similar assets should trade at similar prices after adjusting for growth, risk and margins.",
+      "Peer selection: sector, geography, size, growth, margin and business-model filters; documenting why each peer is in or out.",
+      "Spread-sheet mechanics: market cap, EV, LTM and NTM metrics, calendarisation of Indian March year-ends.",
+      "Statistics of the set: mean, median, quartiles, handling outliers.",
+      "Applying multiples to the target and moving from EV to equity value.",
+      "Using the fictional comps set from the project dataset: a full build and a football-field input.",
+      "Interview angle: your peer set has just two listed companies, how do you still benchmark?"
+     ]
+    },
+    {
+     "id": "m2-precedent-transactions",
+     "title": "Precedent Transactions",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      5
+     ],
+     "prerequisites": [
+      "m2-trading-comps"
+     ],
+     "topics": [
+      "control premium",
+      "deal multiples",
+      "synergies",
+      "transaction comps",
+      "private market deals"
+     ],
+     "outline": [
+      "What precedents show: prices paid for control, including synergies and premium.",
+      "Sourcing data (company filings, exchange disclosures, databases) and the limits in India for private deals (state limitations, never invent deals).",
+      "Selecting and adjusting deals by date, size and market conditions.",
+      "Premium analysis and how it differs from trading value.",
+      "Using the fictional deal set to value a target, with a range and rationale.",
+      "Interview angle: why do precedent multiples usually exceed trading multiples?"
+     ]
+    },
+    {
+     "id": "m2-valuation-multiples",
+     "title": "Valuation Multiples: EV/EBITDA, P/E, P/B, EV/Sales",
+     "priority": "P0",
+     "estMinutes": 50,
+     "days": [
+      5
+     ],
+     "prerequisites": [
+      "m2-trading-comps"
+     ],
+     "topics": [
+      "EV/EBITDA",
+      "P/E",
+      "P/B",
+      "EV/Sales",
+      "PEG",
+      "multiple selection"
+     ],
+     "outline": [
+      "Numerator and denominator consistency rule: EV multiples pair with pre-financing metrics; equity multiples pair with post-financing metrics.",
+      "Each multiple: formula, what it embeds (growth, margin, risk), when it fits (banks P/B, SaaS EV/Sales, industrials EV/EBITDA).",
+      "Linking multiples to fundamentals: P/E from payout, growth and Re; EV/EBITDA from FCF conversion and growth.",
+      "Why Indian banks and NBFCs use P/B and ROE rather than EV-based multiples.",
+      "Choosing a multiple for five fictional sectors and defending it in 30 seconds.",
+      "Interview angle: two companies at the same EV/EBITDA, which is cheaper and why?"
+     ]
+    },
+    {
+     "id": "m2-sensitivity-football-field",
+     "title": "Sensitivity Tables & Football Field",
+     "priority": "P1",
+     "estMinutes": 40,
+     "days": [],
+     "prerequisites": [
+      "m2-dcf-step-by-step",
+      "m2-trading-comps"
+     ],
+     "topics": [
+      "sensitivity analysis",
+      "data table",
+      "scenario",
+      "football field",
+      "valuation range"
+     ],
+     "outline": [
+      "Why one point estimate misleads: building two-way tables of WACC versus g and WACC versus exit multiple.",
+      "Excel data tables, the circularity pitfalls and the manual alternative with formulas.",
+      "Scenario analysis: base, upside, downside with probability weights.",
+      "Football field chart: combining DCF, trading comps, precedents and 52-week range into one range chart.",
+      "Presenting a range and a point recommendation to a client.",
+      "Interview angle: how wide a range is credible for a high-growth company?"
+     ]
+    },
+    {
+     "id": "m2-lbo-basics",
+     "title": "LBO Basics",
+     "priority": "P1",
+     "estMinutes": 55,
+     "days": [
+      5
+     ],
+     "prerequisites": [
+      "m2-capital-budgeting",
+      "m2-ev-equity-bridge"
+     ],
+     "topics": [
+      "LBO",
+      "sources and uses",
+      "leverage",
+      "IRR",
+      "MOIC",
+      "debt paydown",
+      "value creation"
+     ],
+     "outline": [
+      "How a leveraged buyout works: sponsor equity plus debt buy a company, cash flows repay debt, equity is sold at exit.",
+      "Sources and uses table with fees, debt tranches and the sponsor equity cheque.",
+      "Returns maths: IRR and MOIC from entry price, exit multiple and debt paydown.",
+      "Value-creation bridge: EBITDA growth, multiple expansion, deleveraging.",
+      "Paper LBO in 5 minutes with a fictional Indian target; India context: structures used by PE funds, acquisition finance limits (verify current rules).",
+      "Interview angle: what makes a business a good LBO candidate and what could break the returns?"
+     ]
+    },
+    {
+     "id": "m2-sotp",
+     "title": "Sum-of-the-Parts Valuation",
+     "priority": "P1",
+     "estMinutes": 40,
+     "days": [
+      5
+     ],
+     "prerequisites": [
+      "m2-trading-comps"
+     ],
+     "topics": [
+      "SOTP",
+      "conglomerate discount",
+      "holding company",
+      "segment valuation"
+     ],
+     "outline": [
+      "When SOTP fits: conglomerates, holding companies with listed subsidiaries, multi-segment groups.",
+      "Valuing each segment with the multiple suited to it and allocating shared costs.",
+      "Netting holding company debt, adding stakes in listed associates at market value less a holding discount.",
+      "Worked SOTP for a fictional Indian group, with a conglomerate discount sensitivity.",
+      "Interview angle: when is the sum of parts higher than the market value and why might it stay that way?"
+     ]
+    },
+    {
+     "id": "m2-cfa-l1-overview",
+     "title": "CFA Level 1 Overview & How to Talk About It",
+     "priority": "P2",
+     "estMinutes": 35,
+     "days": [],
+     "prerequisites": [],
+     "topics": [
+      "CFA curriculum",
+      "ethics",
+      "quantitative methods",
+      "FSA",
+      "equity",
+      "fixed income"
+     ],
+     "outline": [
+      "The ten Level 1 topic areas in plain language and what each gives a Business Analyst.",
+      "Exam structure and time commitment stated carefully (verify on the CFA Institute website).",
+      "Mapping CFA topics to this course so you know what you already know.",
+      "How to talk about CFA in an interview: a plan, not a claim; honest line if you have not enrolled.",
+      "Interview angle: why CFA, and what will you do about it after joining?"
+     ]
+    }
+   ],
+   "extras": []
+  },
+  {
+   "id": "m3",
+   "title": "Consulting skills",
+   "priority": "P0",
+   "summary": "Structured problem solving for advisory work: MECE, issue trees, hypotheses, the six core frameworks, market sizing, due diligence, feasibility, business plans, fundraising materials and investor types, practised through 15 full cases.",
+   "lessons": [
+    {
+     "id": "m3-mece-issue-trees",
+     "title": "MECE & Issue Trees",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      6
+     ],
+     "prerequisites": [],
+     "topics": [
+      "MECE",
+      "issue tree",
+      "driver tree",
+      "structuring",
+      "segmentation"
+     ],
+     "outline": [
+      "MECE in one line: no overlaps, no gaps; test with a quick count of buckets and a 'what is missing' check.",
+      "Three ways to split anything: by process, by components of a formula, by segments (customer, product, geography).",
+      "Issue trees versus driver trees: asking 'why' versus decomposing a metric.",
+      "Build 4 trees live: falling profits, rising attrition, a delayed plant, a loan book with rising NPAs.",
+      "Pruning by hypothesis and prioritising branches by impact and ease of testing.",
+      "Common errors: category lists that overlap, trees that are too wide, mixing levels.",
+      "Interview angle: structure out loud in 60 seconds, then take interviewer pushback."
+     ]
+    },
+    {
+     "id": "m3-hypothesis-driven",
+     "title": "Hypothesis-driven Approach",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      6
+     ],
+     "prerequisites": [
+      "m3-mece-issue-trees"
+     ],
+     "topics": [
+      "hypothesis",
+      "answer-first",
+      "analysis plan",
+      "Pyramid Principle",
+      "iteration"
+     ],
+     "outline": [
+      "Start with an answer, then try to disprove it: why this beats open-ended analysis under time pressure.",
+      "Writing a good hypothesis: specific, testable, linked to a decision.",
+      "Turning hypotheses into an analysis plan: what data would prove or kill each branch.",
+      "Updating after new data without defending the old view.",
+      "Worked example: a fictional Indian two-wheeler dealer group losing share.",
+      "Interview angle: how to say 'my hypothesis is X because Y, and I will test it by Z'."
+     ]
+    },
+    {
+     "id": "m3-profitability-framework",
+     "title": "Profitability Framework",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      6
+     ],
+     "prerequisites": [
+      "m3-mece-issue-trees",
+      "m1-break-even"
+     ],
+     "topics": [
+      "profit tree",
+      "revenue drivers",
+      "cost structure",
+      "margins",
+      "diagnosis"
+     ],
+     "outline": [
+      "Profit = revenue - costs, then price x volume, fixed versus variable, product and customer mix.",
+      "Diagnostic order: is it a revenue or a cost problem, one-off or structural, company or industry?",
+      "Customer, product, channel and region cuts; benchmarking against peers.",
+      "Quantifying the gap and sizing levers (price, volume, mix, procurement, productivity).",
+      "Worked mini-case: a fictional packaged-food manufacturer with falling EBITDA margin.",
+      "Interview angle: close with a recommendation, risks and next steps in 30 seconds."
+     ]
+    },
+    {
+     "id": "m3-market-entry-framework",
+     "title": "Market Entry Framework",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      6
+     ],
+     "prerequisites": [
+      "m3-mece-issue-trees"
+     ],
+     "topics": [
+      "market attractiveness",
+      "competition",
+      "capabilities",
+      "entry mode",
+      "financials"
+     ],
+     "outline": [
+      "Four blocks: market attractiveness, competitive landscape, company capabilities, entry mode and economics.",
+      "Entry modes compared: organic, partnership or joint venture, acquisition, licensing, franchise.",
+      "Quantifying the prize: market size, achievable share, break-even and payback.",
+      "India-specific considerations: regulatory approvals, state-level variation, distribution reach, price points (state them as questions to verify).",
+      "Worked mini-case: a fictional global brand entering Indian tier-2 cities.",
+      "Interview angle: how to decide go or no-go with only 3 data points."
+     ]
+    },
+    {
+     "id": "m3-ma-framework",
+     "title": "M&A Framework",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [],
+     "prerequisites": [
+      "m3-market-entry-framework",
+      "m2-valuation-multiples"
+     ],
+     "topics": [
+      "strategic rationale",
+      "synergies",
+      "valuation",
+      "integration",
+      "deal structure"
+     ],
+     "outline": [
+      "Why deals happen: scale, capability, access, vertical integration, diversification.",
+      "Framework blocks: strategic fit, valuation and price, synergies (cost and revenue), financing and structure, integration risk.",
+      "Synergy sizing and the haircut rule; who pays for synergies, buyer or seller.",
+      "Accretion and dilution on EPS in 5 lines with a fictional example.",
+      "Indian context: promoter-led companies, open offers, regulatory approvals (verify current thresholds).",
+      "Interview angle: a client wants to buy a competitor at 12x EBITDA, what do you check first?"
+     ]
+    },
+    {
+     "id": "m3-pricing-growth-frameworks",
+     "title": "Pricing & Growth Frameworks",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [],
+     "prerequisites": [
+      "m3-profitability-framework"
+     ],
+     "topics": [
+      "cost-plus",
+      "value-based",
+      "competitor pricing",
+      "Ansoff",
+      "organic growth",
+      "inorganic growth"
+     ],
+     "outline": [
+      "Three pricing logics: cost-plus, competitor-based, value-based; price elasticity and break-even volume change.",
+      "Pricing case structure: customers, costs, competition, company objectives, and test-and-learn.",
+      "Growth framework: existing versus new customers, existing versus new products (Ansoff), organic versus inorganic.",
+      "Sizing growth options with a simple opportunity matrix of impact versus feasibility.",
+      "Worked mini-cases: price rise on a fictional B2B software firm; growth plan for a regional chain.",
+      "Interview angle: how to answer when asked 'how would you grow revenue by 20 percent'."
+     ]
+    },
+    {
+     "id": "m3-investment-appraisal-framework",
+     "title": "Investment Appraisal Framework",
+     "priority": "P1",
+     "estMinutes": 25,
+     "days": [],
+     "prerequisites": [
+      "m2-capital-budgeting"
+     ],
+     "topics": [
+      "investment case",
+      "scenario analysis",
+      "risk",
+      "strategic fit",
+      "go/no-go"
+     ],
+     "outline": [
+      "Structure for 'should the client invest': market, company and project economics, risks, alternatives.",
+      "Using NPV, IRR and payback in a case rather than a textbook problem.",
+      "Scenario and break-even thinking: what has to be true for this investment to work.",
+      "Non-financial factors: strategy, option value, regulation, execution capability.",
+      "Interview angle: recommend, quantify risk, and state the one assumption that matters most."
+     ]
+    },
+    {
+     "id": "m3-market-sizing",
+     "title": "Market Sizing",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      6
+     ],
+     "prerequisites": [
+      "m3-mece-issue-trees",
+      "m5-percentages"
+     ],
+     "topics": [
+      "top-down",
+      "bottom-up",
+      "estimation",
+      "triangulation",
+      "India population ratios"
+     ],
+     "outline": [
+      "Top-down versus bottom-up and why you triangulate with both.",
+      "India building blocks to memorise carefully (population, households, urbanisation) with a VERIFY ON THE DAY callout for live figures.",
+      "Rounding rules, sanity checks and how to state assumptions aloud.",
+      "Four worked sizings: smartphones, two-wheeler EVs, home loans, cloud kitchens; each with the full structure and arithmetic.",
+      "Common errors: mixing households and persons, annual versus stock figures, double-counting.",
+      "Practice with the 20-question solved bank and a 4-minute timer.",
+      "Interview angle: deliver structure, numbers and a 'so what' in under 4 minutes."
+     ]
+    },
+    {
+     "id": "m3-due-diligence-financial",
+     "title": "Financial Due Diligence",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m1-ratio-analysis",
+      "m1-statement-linkages"
+     ],
+     "topics": [
+      "quality of earnings",
+      "net debt",
+      "normalised working capital",
+      "proof of cash",
+      "debt-like items"
+     ],
+     "outline": [
+      "Purpose of DD: confirm what you are buying, price it correctly, find deal breakers.",
+      "Quality of earnings: normalisation adjustments, one-offs, run-rate EBITDA.",
+      "Net debt and debt-like items: leases, contingent liabilities, deferred consideration, related-party dues.",
+      "Normalised working capital and the peg mechanism; locked box versus completion accounts at concept level.",
+      "Proof of revenue and cash: bank statements versus reported sales, receivables ageing.",
+      "Worked example on a fictional target with three seeded findings.",
+      "Interview angle: your first five data requests and why."
+     ]
+    },
+    {
+     "id": "m3-due-diligence-commercial-operational",
+     "title": "Commercial & Operational Due Diligence",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m3-due-diligence-financial"
+     ],
+     "topics": [
+      "market study",
+      "customer concentration",
+      "competitive position",
+      "capacity",
+      "supply chain",
+      "KPIs"
+     ],
+     "outline": [
+      "Commercial DD questions: is the market real, is growth sustainable, is the target's position defensible.",
+      "Evidence sources: customer calls, expert interviews, channel checks, pricing audits, third-party data.",
+      "Customer analysis: concentration, churn, cohort behaviour, contract terms.",
+      "Operational DD: capacity utilisation, unit costs, supply chain, IT, people and key-person dependency.",
+      "Turning findings into valuation adjustments and a 100-day plan.",
+      "Interview angle: how you would run commercial DD for a regional logistics company in two weeks."
+     ]
+    },
+    {
+     "id": "m3-red-flags",
+     "title": "Red Flags in Financials & Deals",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m3-due-diligence-financial",
+      "m1-ratio-analysis"
+     ],
+     "topics": [
+      "red flags",
+      "aggressive accounting",
+      "related parties",
+      "cash conversion",
+      "governance"
+     ],
+     "outline": [
+      "Ten financial red flags: receivables outpacing sales, inventory build, falling CFO to PAT, frequent exceptional items, auditor changes, and more.",
+      "Related-party transactions and promoter pledging as governance flags for Indian companies.",
+      "Linking flags to hypotheses: what would you ask next for each.",
+      "Run the red-flag checklist on a fictional company dataset with seeded issues.",
+      "Distinguishing red flags from normal business seasonality.",
+      "Interview angle: you see CFO is half of PAT for three years, what do you say?"
+     ]
+    },
+    {
+     "id": "m3-feasibility-study",
+     "title": "Feasibility Studies",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m3-investment-appraisal-framework"
+     ],
+     "topics": [
+      "technical feasibility",
+      "market feasibility",
+      "financial feasibility",
+      "regulatory",
+      "go/no-go"
+     ],
+     "outline": [
+      "Feasibility versus viability: can it be done, and should it be done.",
+      "Dimensions: market, technical, operational, financial, regulatory, timeline and risk.",
+      "Report structure: question, approach, findings, options, recommendation, conditions.",
+      "Financial feasibility in an Excel model: capex, ramp-up, break-even, NPV, sensitivities.",
+      "Worked example: feasibility of a fictional cold-chain facility in Haryana.",
+      "Interview angle: what would make you recommend 'no-go' even with positive NPV?"
+     ]
+    },
+    {
+     "id": "m3-business-plan",
+     "title": "Business Plan Structure",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m3-feasibility-study"
+     ],
+     "topics": [
+      "business plan",
+      "executive summary",
+      "go-to-market",
+      "financial projections",
+      "KPIs"
+     ],
+     "outline": [
+      "Sections of a lender or investor business plan and what each must prove.",
+      "Executive summary craft: the ask, the opportunity, the proof, the numbers.",
+      "Go-to-market, operations and team sections with evidence not adjectives.",
+      "Three-statement projections: how assumptions flow into the model and the narrative.",
+      "Common errors: hockey-stick growth with no drivers, ignoring working capital, inconsistent numbers.",
+      "Interview angle: critique a one-page plan in 3 minutes."
+     ]
+    },
+    {
+     "id": "m3-fundraising-materials",
+     "title": "Fundraising Materials: Teaser, IM & Pitch Deck",
+     "priority": "P1",
+     "estMinutes": 35,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m3-business-plan"
+     ],
+     "topics": [
+      "teaser",
+      "information memorandum",
+      "pitch deck",
+      "data room",
+      "investment highlights"
+     ],
+     "outline": [
+      "Three documents and their purposes: anonymous teaser, detailed information memorandum, investor pitch deck.",
+      "Teaser structure on one page: business snapshot, highlights, financial summary, process.",
+      "Information memorandum contents and tone: facts that survive diligence.",
+      "Pitch deck storyline: problem, solution, market, traction, model, team, ask.",
+      "Consistency checks across documents and the model; confidentiality and data room basics.",
+      "Interview angle: what goes in the first slide of a growth-equity pitch and why."
+     ]
+    },
+    {
+     "id": "m3-investor-types",
+     "title": "Investor Types: PE, VC, Family Offices & AIFs",
+     "priority": "P1",
+     "estMinutes": 25,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m3-fundraising-materials"
+     ],
+     "topics": [
+      "private equity",
+      "venture capital",
+      "family office",
+      "AIF",
+      "SEBI categories",
+      "growth equity"
+     ],
+     "outline": [
+      "Who invests, at what stage, with what return expectations and holding period.",
+      "VC versus growth equity versus buyout; strategic versus financial investors.",
+      "AIF Category I, II, III in plain words (verify current SEBI framework) and family offices.",
+      "How investor type changes the pitch, valuation expectations and deal terms.",
+      "Matching a fictional company to the right investor and arguing why.",
+      "Interview angle: a founder asks whether to raise from VC or a family office."
+     ]
+    },
+    {
+     "id": "m3-case-delivery",
+     "title": "Case Delivery: Maths, Synthesis & Recommendation",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      8
+     ],
+     "prerequisites": [
+      "m3-hypothesis-driven"
+     ],
+     "topics": [
+      "case interview",
+      "clarifying questions",
+      "case maths",
+      "synthesis",
+      "recommendation"
+     ],
+     "outline": [
+      "Case flow: clarify, structure, analyse, synthesise; time guide for a 25-minute case.",
+      "Clarifying questions that add value and the ones that waste time.",
+      "Case maths habits: write the formula first, round sensibly, sanity-check the order of magnitude.",
+      "Reading charts and tables aloud: insight first, number second.",
+      "The 30-second recommendation: answer, three reasons, risks, next steps.",
+      "How interviewers score and how to use the scorecard in the 15 practice cases.",
+      "Interview angle: recover when your structure is challenged or maths is wrong."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "case",
+     "id": "case-01",
+     "title": "Margin squeeze at a Gurugram packaged-snacks maker",
+     "days": [
+      8
+     ],
+     "caseType": "profitability",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-02",
+     "title": "Tier-2 expansion for a fictional quick-service restaurant chain",
+     "days": [
+      8
+     ],
+     "caseType": "market-entry",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-03",
+     "title": "Pricing a B2B payroll software subscription",
+     "days": [
+      8
+     ],
+     "caseType": "pricing",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-04",
+     "title": "Growth options for a regional pharmacy chain",
+     "days": [
+      8
+     ],
+     "caseType": "growth",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-05",
+     "title": "Acquiring a competitor: a mid-size logistics deal",
+     "days": [
+      8
+     ],
+     "caseType": "M&A",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-06",
+     "title": "Should a textile firm invest ₹60 crore in a new plant",
+     "days": [
+      8
+     ],
+     "caseType": "investment",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-07",
+     "title": "Valuing a fictional specialty-chemicals company",
+     "days": [
+      10
+     ],
+     "caseType": "valuation",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-08",
+     "title": "Due diligence on a consumer-lending NBFC target",
+     "days": [
+      10
+     ],
+     "caseType": "DD",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-09",
+     "title": "Benchmarking three fictional private hospitals",
+     "days": [
+      10
+     ],
+     "caseType": "benchmarking",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-10",
+     "title": "Falling profits at a two-wheeler dealer group",
+     "days": [
+      10
+     ],
+     "caseType": "profitability",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-11",
+     "title": "EV charging network: enter or not",
+     "days": [
+      10
+     ],
+     "caseType": "market-entry",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-12",
+     "title": "Merger of two regional dairy cooperatives",
+     "days": [
+      10
+     ],
+     "caseType": "M&A",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-13",
+     "title": "Subscription pricing reset for an ed-tech platform",
+     "days": [],
+     "caseType": "pricing",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-14",
+     "title": "Growth plan for a D2C personal-care brand",
+     "days": [],
+     "caseType": "growth",
+     "estMinutes": 20
+    },
+    {
+     "kind": "case",
+     "id": "case-15",
+     "title": "Pre-deal diligence on a SaaS roll-up",
+     "days": [],
+     "caseType": "DD",
+     "estMinutes": 20
+    },
+    {
+     "kind": "bank",
+     "id": "m3-bank-market-sizing",
+     "title": "Market sizing bank: 20 India-specific solved estimates",
+     "days": [
+      6
+     ],
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "m4",
+   "title": "Excel & PowerPoint",
+   "priority": "P0",
+   "summary": "Job-ready Excel and PowerPoint: the 60 most useful functions, 40 shortcuts, clean modelling practice, 30 guided exercises with workbooks, and consulting slides built on action titles and the Pyramid Principle.",
+   "lessons": [
+    {
+     "id": "m4-excel-core-functions",
+     "title": "Excel Core Functions (lookups, logic, pivots)",
+     "priority": "P0",
+     "estMinutes": 60,
+     "days": [
+      2
+     ],
+     "prerequisites": [],
+     "topics": [
+      "VLOOKUP",
+      "XLOOKUP",
+      "INDEX MATCH",
+      "IF",
+      "SUMIFS",
+      "COUNTIFS",
+      "pivot tables"
+     ],
+     "outline": [
+      "Logic and conditional aggregation: IF, IFS, AND, OR, SUMIFS, COUNTIFS, AVERAGEIFS, with 10 drills.",
+      "Lookups: VLOOKUP and its limits, INDEX-MATCH, XLOOKUP; exact versus approximate match.",
+      "Pivot tables in 6 steps: clean source range, rows, columns, values, grouping dates, calculated field.",
+      "Absolute versus relative references and named ranges; fix the dollar-sign habit.",
+      "Error handling with IFERROR and a short list of common errors (#N/A, #REF!, #VALUE!) and their causes.",
+      "Guided exercises using the project dataset: monthly KPI pivot, lookup of customer segment.",
+      "Interview angle: how you would reconcile two lists of 10,000 rows in Excel."
+     ]
+    },
+    {
+     "id": "m4-excel-finance-functions",
+     "title": "Excel Finance Functions",
+     "priority": "P0",
+     "estMinutes": 55,
+     "days": [
+      3
+     ],
+     "prerequisites": [
+      "m2-tvm"
+     ],
+     "topics": [
+      "PV",
+      "FV",
+      "PMT",
+      "NPV",
+      "IRR",
+      "XIRR",
+      "XNPV",
+      "RATE",
+      "NPER"
+     ],
+     "outline": [
+      "Sign conventions and period matching for PV, FV, PMT, RATE, NPER.",
+      "NPV (starts at t=1) versus XNPV; IRR versus XIRR with dated flows; MIRR.",
+      "Loan amortisation schedule with PMT, IPMT, PPMT and a check that balance reaches zero.",
+      "Depreciation functions: SLN, DB, DDB and a manual WDV schedule.",
+      "Building a small investment appraisal sheet with scenario switch.",
+      "Common errors: NPV including t=0, annual rate with monthly periods, sign mismatch.",
+      "Interview angle: IRR returns an error or two different answers, what do you do?"
+     ]
+    },
+    {
+     "id": "m4-excel-functions-reference",
+     "title": "Top 60 Functions Reference: Text, Date, Stats & Dynamic Arrays",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m4-excel-core-functions"
+     ],
+     "topics": [
+      "TEXT functions",
+      "date functions",
+      "SUMPRODUCT",
+      "OFFSET",
+      "INDEX",
+      "FILTER",
+      "UNIQUE",
+      "LET"
+     ],
+     "outline": [
+      "Text functions: LEFT, MID, RIGHT, TRIM, CLEAN, TEXTJOIN, TEXTSPLIT, SUBSTITUTE.",
+      "Date and time: EOMONTH, EDATE, DATEDIF, NETWORKDAYS, WORKDAY, TEXT formats for months and quarters.",
+      "Statistical and math: SUMPRODUCT, LARGE, SMALL, RANK, PERCENTILE, ROUND family, MOD.",
+      "Dynamic arrays: FILTER, SORT, UNIQUE, SEQUENCE, LET, XMATCH, and how spill ranges behave.",
+      "Lookup and reference: INDEX, MATCH, CHOOSE, OFFSET and INDIRECT (and why to avoid volatile ones).",
+      "Master table of all 60 functions grouped by job (clean, look up, aggregate, finance, date) with one-line use cases.",
+      "Interview angle: pick the right function for 5 spoken scenarios in 10 seconds each."
+     ]
+    },
+    {
+     "id": "m4-excel-shortcuts",
+     "title": "40 Essential Excel Shortcuts",
+     "priority": "P0",
+     "estMinutes": 25,
+     "days": [
+      9
+     ],
+     "prerequisites": [],
+     "topics": [
+      "keyboard shortcuts",
+      "navigation",
+      "formatting",
+      "formulas",
+      "speed"
+     ],
+     "outline": [
+      "Navigation: Ctrl+arrows, Ctrl+Shift+arrows, Ctrl+Home, Ctrl+Page Up/Down, F5/Ctrl+G.",
+      "Editing and formulas: F2, F4, Alt+=, Ctrl+Enter, Ctrl+Shift+Enter, Ctrl+` to show formulas.",
+      "Formatting: Ctrl+1, Ctrl+Shift+1/4/5, Alt+H sequences, Format Painter.",
+      "Sheets, selection and audit: Ctrl+[ to trace precedents, Alt+M, Ctrl+T, Ctrl+Shift+L.",
+      "A 5-minute spaced practice routine: 8 shortcuts a day for 5 days.",
+      "Windows and Mac equivalents table; excel-in-the-interview-room etiquette."
+     ]
+    },
+    {
+     "id": "m4-modelling-best-practice",
+     "title": "Modelling Best Practice",
+     "priority": "P0",
+     "estMinutes": 30,
+     "days": [
+      12
+     ],
+     "prerequisites": [
+      "m4-excel-core-functions"
+     ],
+     "topics": [
+      "colour coding",
+      "no hardcodes",
+      "checks",
+      "model structure",
+      "audit"
+     ],
+     "outline": [
+      "Structure: inputs, calculations, outputs; one assumption sheet, consistent timeline across columns.",
+      "Colour coding: blue inputs, black formulas, green links; and named-style conventions.",
+      "No hardcodes inside formulas; units and scale labels; one formula per row.",
+      "Checks: balance sheet check, cash tie-out, sum checks and a master error flag.",
+      "Reviewing someone else's model in 10 minutes: trace precedents, scan for hardcodes, test with extreme inputs.",
+      "Version control habits and documentation for handover.",
+      "Interview angle: how to tell a client that their model is fragile, politely."
+     ]
+    },
+    {
+     "id": "m4-excel-guided-dcf-build",
+     "title": "Guided Excel Build: DCF with Sensitivity",
+     "priority": "P0",
+     "estMinutes": 90,
+     "days": [
+      4
+     ],
+     "prerequisites": [
+      "m2-dcf-step-by-step",
+      "m4-excel-finance-functions"
+     ],
+     "topics": [
+      "DCF build",
+      "assumptions sheet",
+      "FCFF schedule",
+      "sensitivity table",
+      "checks"
+     ],
+     "outline": [
+      "Set up assumption, forecast, DCF and output tabs for a fictional Indian company; download the starter workbook.",
+      "Build revenue, EBITDA, depreciation, capex and NWC schedules with driver-based formulas.",
+      "FCFF and discount factors with mid-year toggle; terminal value by Gordon and exit multiple.",
+      "EV to equity bridge and per-share value; add check cells that tie to the solved file.",
+      "Two-way sensitivity of WACC versus g and WACC versus exit multiple using a data table.",
+      "Compare with the solved workbook and log differences in the Error Notebook.",
+      "Interview angle: narrate the model in 3 minutes from the assumptions to the output."
+     ]
+    },
+    {
+     "id": "m4-excel-three-statement-build",
+     "title": "Guided Excel Build: Three-Statement Model",
+     "priority": "P1",
+     "estMinutes": 50,
+     "days": [],
+     "prerequisites": [
+      "m1-statement-linkages",
+      "m4-modelling-best-practice"
+     ],
+     "topics": [
+      "three-statement model",
+      "debt schedule",
+      "PP&E schedule",
+      "working capital schedule",
+      "cash sweep"
+     ],
+     "outline": [
+      "Order of build: assumptions, revenue and costs, working capital, PP&E, debt, equity, then statements.",
+      "Making the cash flow statement drive the balance sheet cash; the balance check.",
+      "Interest on average balances and how to avoid circularity (toggle or opening balance).",
+      "Scenario switch for base, upside, downside.",
+      "Debugging the common imbalances using the checklist from the linkages lesson.",
+      "Interview angle: what would you change in the model for a company with seasonality?"
+     ]
+    },
+    {
+     "id": "m4-ppt-consulting-slides",
+     "title": "Consulting Slides: Action Titles & Layouts",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      7
+     ],
+     "prerequisites": [],
+     "topics": [
+      "action title",
+      "slide layout",
+      "one message per slide",
+      "visual hierarchy",
+      "formatting"
+     ],
+     "outline": [
+      "The slide test: can someone read only the titles and know the story.",
+      "Writing action titles: a complete sentence with the 'so what', max two lines.",
+      "Layouts that work: chart plus takeaway, table with highlights, 2x2, process chevrons, issue tree.",
+      "Visual hygiene: alignment, whitespace, fonts, consistent colour, source and footnote lines.",
+      "Before and after: rewrite five weak slides into clear ones.",
+      "PowerPoint speed tools: slide master, alignment, format painter, selection pane, keyboard shortcuts.",
+      "Interview angle: critique a slide aloud in 90 seconds."
+     ]
+    },
+    {
+     "id": "m4-ppt-pyramid-storyline",
+     "title": "Pyramid Principle, Storyline & Chart Choice",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m4-ppt-consulting-slides"
+     ],
+     "topics": [
+      "Pyramid Principle",
+      "storyline",
+      "SCQA",
+      "chart choice",
+      "executive summary"
+     ],
+     "outline": [
+      "Pyramid Principle: lead with the answer, support with three grouped arguments, order logically.",
+      "SCQA (situation, complication, question, answer) for openings.",
+      "Building a storyline as titles on a page ('ghost deck') before any slide is drawn.",
+      "Chart choice: bar for comparison, line for trend, waterfall for bridge, stacked for composition, scatter for relationship.",
+      "Executive summary and recommendation slide structure.",
+      "Interview angle: given a data table, choose the chart and write its title."
+     ]
+    },
+    {
+     "id": "m4-ppt-worked-storylines",
+     "title": "Three Worked Storylines",
+     "priority": "P1",
+     "estMinutes": 40,
+     "days": [],
+     "prerequisites": [
+      "m4-ppt-pyramid-storyline"
+     ],
+     "topics": [
+      "storyline",
+      "deck outline",
+      "valuation deck",
+      "market entry deck",
+      "DD summary"
+     ],
+     "outline": [
+      "Storyline 1: valuation recommendation deck for a fictional mid-cap, 8 slides with titles.",
+      "Storyline 2: market entry recommendation for a fictional consumer brand, with the ghost deck and charts.",
+      "Storyline 3: due diligence red-flag summary for a lender.",
+      "For each: audience, key message, slide-by-slide titles, one chart choice explained.",
+      "Rewrite drill: convert descriptive titles into action titles for each storyline.",
+      "Interview angle: sketch a 5-slide storyline on a whiteboard in 5 minutes."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "workbook",
+     "id": "m4-workbook-a-lookups-logic",
+     "title": "Guided workbook A: lookups, logic and conditional sums (exercises 1-5)",
+     "days": [
+      2
+     ],
+     "count": 5,
+     "items": [
+      "m4-ex-01",
+      "m4-ex-02",
+      "m4-ex-03",
+      "m4-ex-04",
+      "m4-ex-05"
+     ]
+    },
+    {
+     "kind": "workbook",
+     "id": "m4-workbook-b-pivots-cleaning",
+     "title": "Guided workbook B: pivots, text cleaning and dates (exercises 6-10)",
+     "days": [
+      10
+     ],
+     "count": 5,
+     "items": [
+      "m4-ex-06",
+      "m4-ex-07",
+      "m4-ex-08",
+      "m4-ex-09",
+      "m4-ex-10"
+     ]
+    },
+    {
+     "kind": "workbook",
+     "id": "m4-workbook-c-finance-loans",
+     "title": "Guided workbook C: finance functions and loan amortisation (exercises 11-15)",
+     "days": [
+      3
+     ],
+     "count": 5,
+     "items": [
+      "m4-ex-11",
+      "m4-ex-12",
+      "m4-ex-13",
+      "m4-ex-14",
+      "m4-ex-15"
+     ]
+    },
+    {
+     "kind": "workbook",
+     "id": "m4-workbook-d-three-statement",
+     "title": "Guided workbook D: three-statement model build (exercises 16-20)",
+     "days": [],
+     "count": 5,
+     "items": [
+      "m4-ex-16",
+      "m4-ex-17",
+      "m4-ex-18",
+      "m4-ex-19",
+      "m4-ex-20"
+     ]
+    },
+    {
+     "kind": "workbook",
+     "id": "m4-workbook-e-dcf-sensitivity",
+     "title": "Guided workbook E: DCF with sensitivity table (exercises 21-25)",
+     "days": [
+      4
+     ],
+     "count": 5,
+     "items": [
+      "m4-ex-21",
+      "m4-ex-22",
+      "m4-ex-23",
+      "m4-ex-24",
+      "m4-ex-25"
+     ]
+    },
+    {
+     "kind": "workbook",
+     "id": "m4-workbook-f-comps-dashboard",
+     "title": "Guided workbook F: comps table and KPI dashboard (exercises 26-30)",
+     "days": [
+      5
+     ],
+     "count": 5,
+     "items": [
+      "m4-ex-26",
+      "m4-ex-27",
+      "m4-ex-28",
+      "m4-ex-29",
+      "m4-ex-30"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m5",
+   "title": "Quantitative aptitude & Data Interpretation",
+   "priority": "P0",
+   "summary": "Speed and accuracy on the OA quant section: percentages to probability, plus data interpretation, data sufficiency and approximation, practised with 300+ questions.",
+   "lessons": [
+    {
+     "id": "m5-percentages",
+     "title": "Percentages",
+     "priority": "P0",
+     "estMinutes": 50,
+     "days": [
+      1
+     ],
+     "prerequisites": [],
+     "topics": [
+      "percentage",
+      "percentage change",
+      "successive change",
+      "fractions table",
+      "base effect"
+     ],
+     "outline": [
+      "Percent as per hundred: the fraction-percent table 1/2 to 1/20 that you must know cold.",
+      "Percentage change versus percentage points; base effect and why +20 then -20 is not zero.",
+      "Successive percentage changes and the net-effect shortcut (a + b + ab/100).",
+      "Reverse percentages and 'what percent of' phrasing traps.",
+      "Population, price, salary and consumption word-problem patterns with 30-second target times.",
+      "Mental-maths tricks: 10 percent anchors, splitting, using 1/8 = 12.5 percent.",
+      "Practice ladder: easy, medium, hard sets; log slow items in the Error Notebook."
+     ]
+    },
+    {
+     "id": "m5-ratio-proportion",
+     "title": "Ratio & Proportion",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      1
+     ],
+     "prerequisites": [
+      "m5-percentages"
+     ],
+     "topics": [
+      "ratio",
+      "proportion",
+      "partnership",
+      "variation",
+      "componendo-dividendo"
+     ],
+     "outline": [
+      "Ratios as parts: expressing, simplifying, comparing and combining ratios.",
+      "Direct, inverse and joint variation with unit-method shortcuts.",
+      "Dividing a quantity in a given ratio; change in ratio after adding or removing quantities.",
+      "Partnership profit sharing with unequal capital and time.",
+      "Componendo and dividendo and when they save time.",
+      "Age and money-split problems; setting equations quickly.",
+      "Practice ladder with 4 typical OA traps explained."
+     ]
+    },
+    {
+     "id": "m5-profit-loss",
+     "title": "Profit & Loss",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      2
+     ],
+     "prerequisites": [
+      "m5-percentages"
+     ],
+     "topics": [
+      "cost price",
+      "selling price",
+      "markup",
+      "discount",
+      "successive discount",
+      "margin"
+     ],
+     "outline": [
+      "CP, SP, profit and loss percent on cost versus on selling price.",
+      "Markup, marked price and discount chains; the SP = CP(1+p)(1-d) route.",
+      "Successive discounts and the false-weight, dishonest-dealer variants.",
+      "Break-even markup and two-article problems (one at gain, one at loss).",
+      "Link to finance: gross margin versus markup in 3 quick conversions.",
+      "Speed ladder: solving most items in 40 seconds with fraction anchors."
+     ]
+    },
+    {
+     "id": "m5-averages",
+     "title": "Averages",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      2
+     ],
+     "prerequisites": [
+      "m5-percentages"
+     ],
+     "topics": [
+      "mean",
+      "weighted average",
+      "average speed",
+      "replacement",
+      "assumed mean"
+     ],
+     "outline": [
+      "Average as total over count; the deviation (assumed mean) shortcut.",
+      "Adding or removing an item, replacement problems and the 'old minus new times n' method.",
+      "Weighted averages in grades, prices and mixture-lite problems.",
+      "Average speed over equal distances (harmonic) versus equal times (arithmetic).",
+      "Consecutive numbers and arithmetic progressions in averages.",
+      "Practice ladder with a time cap per item."
+     ]
+    },
+    {
+     "id": "m5-si-ci",
+     "title": "Simple & Compound Interest",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      2
+     ],
+     "prerequisites": [
+      "m5-percentages"
+     ],
+     "topics": [
+      "simple interest",
+      "compound interest",
+      "half-yearly compounding",
+      "difference CI-SI",
+      "instalments"
+     ],
+     "outline": [
+      "SI = PRT/100 and CI via (1+r)^n; amount versus interest.",
+      "Compounding frequency: half-yearly, quarterly, and effective rate.",
+      "Difference between CI and SI for 2 and 3 years in a single formula.",
+      "Equal annual instalments and rate-time-sum problems.",
+      "Doubling, tripling time and the rule of 72 as a check.",
+      "Link to TVM lesson: same maths, finance names.",
+      "Practice ladder with calculation shortcuts (successive 10 percent steps)."
+     ]
+    },
+    {
+     "id": "m5-tsd",
+     "title": "Time, Speed & Distance",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      4
+     ],
+     "prerequisites": [
+      "m5-ratio-proportion"
+     ],
+     "topics": [
+      "speed",
+      "relative speed",
+      "trains",
+      "boats and streams",
+      "races",
+      "circular tracks"
+     ],
+     "outline": [
+      "Speed = distance / time, unit conversion (km/h to m/s as 5/18).",
+      "Relative speed: same direction, opposite direction, meeting and overtaking.",
+      "Trains crossing poles, platforms and each other with length handling.",
+      "Boats and streams: upstream, downstream, still-water speed.",
+      "Races, head starts and circular-track meeting points.",
+      "Average speed trap and the ratio method (speed and time inversely proportional).",
+      "Practice ladder, 45-second target."
+     ]
+    },
+    {
+     "id": "m5-time-work",
+     "title": "Time & Work",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      4
+     ],
+     "prerequisites": [
+      "m5-ratio-proportion"
+     ],
+     "topics": [
+      "work rate",
+      "efficiency",
+      "pipes and cisterns",
+      "alternate days",
+      "wages"
+     ],
+     "outline": [
+      "Work as a unit: rate = 1/time and the LCM (total work) method.",
+      "Combined work, working with leaving and joining midway.",
+      "Pipes and cisterns with inlets and leaks.",
+      "Alternate-day patterns and efficiency ratios.",
+      "Wages divided in proportion to work done.",
+      "Practice ladder with sneak-peek shortcuts."
+     ]
+    },
+    {
+     "id": "m5-mixtures-alligation",
+     "title": "Mixtures & Alligation",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      4
+     ],
+     "prerequisites": [
+      "m5-ratio-proportion",
+      "m5-averages"
+     ],
+     "topics": [
+      "alligation",
+      "mixture",
+      "replacement",
+      "concentration",
+      "cost mix"
+     ],
+     "outline": [
+      "Weighted average as a mixture: the cross (alligation) method for two ingredients.",
+      "Replacement problems: repeated removal and the (1 - x/V)^n formula.",
+      "Concentration and price mixtures; profit on mixing.",
+      "Three-ingredient mixtures with simple ratios.",
+      "Common errors: ratio flipped, using quantity instead of price.",
+      "Practice ladder with 3 mixed-set drills."
+     ]
+    },
+    {
+     "id": "m5-number-system",
+     "title": "Number System",
+     "priority": "P1",
+     "estMinutes": 35,
+     "days": [
+      3
+     ],
+     "prerequisites": [
+      "m5-percentages"
+     ],
+     "topics": [
+      "divisibility",
+      "remainders",
+      "factors",
+      "HCF LCM",
+      "units digit",
+      "base systems"
+     ],
+     "outline": [
+      "Divisibility rules (2 to 13) and the factor-counting formula.",
+      "HCF and LCM word problems, co-prime tricks.",
+      "Remainders: cyclicity, units digit of powers, remainder theorem in simple form.",
+      "Prime, composite and perfect squares: quick identification.",
+      "Recurring decimals and surds in basic form.",
+      "Practice ladder with 10 OA-style items."
+     ]
+    },
+    {
+     "id": "m5-pnc",
+     "title": "Permutations & Combinations",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      6
+     ],
+     "prerequisites": [
+      "m5-number-system"
+     ],
+     "topics": [
+      "fundamental principle",
+      "permutations",
+      "combinations",
+      "circular",
+      "arrangement with repetition"
+     ],
+     "outline": [
+      "Rule of product and sum; slot method with restrictions.",
+      "nPr and nCr, and when order matters (a quick decision test).",
+      "Arrangements with identical items, circular permutations and committees.",
+      "Complementary counting ('at least one').",
+      "Distribution of identical items (stars and bars) at OA depth.",
+      "Practice ladder with common traps."
+     ]
+    },
+    {
+     "id": "m5-probability",
+     "title": "Probability",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      6
+     ],
+     "prerequisites": [
+      "m5-pnc"
+     ],
+     "topics": [
+      "sample space",
+      "conditional probability",
+      "independent events",
+      "expected value",
+      "Bayes basics"
+     ],
+     "outline": [
+      "Classical probability: favourable over total, with cards, dice, coins and balls.",
+      "Addition and multiplication rules; independent versus mutually exclusive.",
+      "Conditional probability and tree diagrams; Bayes' idea with a medical-test style example.",
+      "Expected value for simple games and decisions (links to scenario analysis).",
+      "Complementary events and 'at least one'.",
+      "Practice ladder with 30-second set-up routines."
+     ]
+    },
+    {
+     "id": "m5-algebra",
+     "title": "Algebra",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [],
+     "prerequisites": [
+      "m5-ratio-proportion"
+     ],
+     "topics": [
+      "linear equations",
+      "quadratics",
+      "inequalities",
+      "functions",
+      "word problem set-up"
+     ],
+     "outline": [
+      "Linear equations and simultaneous equations by substitution and elimination.",
+      "Quadratics: factorising, sum and product of roots, discriminant.",
+      "Inequalities and modulus basics; maxima and minima via AM-GM at OA depth.",
+      "Setting up word problems: assign variables, write the one equation.",
+      "Functions and sequences in brief (AP and GP formulas).",
+      "Practice ladder with option-testing shortcuts."
+     ]
+    },
+    {
+     "id": "m5-di-intro",
+     "title": "Data Interpretation: Tables & Bar Charts",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      3
+     ],
+     "prerequisites": [
+      "m5-percentages",
+      "m5-ratio-proportion"
+     ],
+     "topics": [
+      "tables",
+      "bar charts",
+      "percentage change",
+      "growth rate",
+      "share"
+     ],
+     "outline": [
+      "DI workflow: read the title, units and legend before the question; mark the rows and columns you need.",
+      "Tables: per cent of total, change, growth rate, ratios; use approximation to save time.",
+      "Bar charts: clustered and stacked; reading differences, shares and trends.",
+      "Common traps: units (thousand versus lakh versus crore), base year, percentage versus percentage points.",
+      "Select-the-right-question strategy for a 60-minute OA.",
+      "Practice with 20 charts and tables from the DI dataset; target 90 seconds per question."
+     ]
+    },
+    {
+     "id": "m5-di-line-pie",
+     "title": "Data Interpretation: Line Charts & Pie Charts",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      6
+     ],
+     "prerequisites": [
+      "m5-di-intro"
+     ],
+     "topics": [
+      "line chart",
+      "pie chart",
+      "angles",
+      "trend",
+      "combined charts"
+     ],
+     "outline": [
+      "Line charts: slope as growth, reading dual axes and gaps.",
+      "Pie charts: degrees to percent to value; two-pie comparisons.",
+      "Combination charts and multi-series with different units.",
+      "Estimating from charts: how much precision you need for MCQ options.",
+      "Practice with 20 charts and a skip rule."
+     ]
+    },
+    {
+     "id": "m5-di-caselets",
+     "title": "Data Interpretation: Caselets & Mixed Sets",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      6
+     ],
+     "prerequisites": [
+      "m5-di-intro"
+     ],
+     "topics": [
+      "caselets",
+      "paragraph DI",
+      "mixed sets",
+      "data extraction",
+      "table building"
+     ],
+     "outline": [
+      "Convert text into a table in 60 seconds; label rows, columns and unknowns.",
+      "Caselets with percentages, ratios and overlapping groups.",
+      "Multi-chart sets that need cross-referencing.",
+      "Time management: attempt, skip or return decisions.",
+      "Practice with 10 caselets of increasing difficulty."
+     ]
+    },
+    {
+     "id": "m5-data-sufficiency",
+     "title": "Data Sufficiency",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      8
+     ],
+     "prerequisites": [
+      "m5-number-system"
+     ],
+     "topics": [
+      "data sufficiency",
+      "statements",
+      "sufficiency logic",
+      "quant DS",
+      "logical DS"
+     ],
+     "outline": [
+      "The five answer options and the decision tree: statement 1 alone, 2 alone, both, either, neither.",
+      "Do not solve, decide: how to stop as soon as you know sufficiency.",
+      "Typical quant DS: values, yes/no questions, inequalities and geometry traps.",
+      "DS in business form: 'can we find the margin from these two facts'.",
+      "Error pattern: using both statements while one is enough.",
+      "Practice with 20 items and 90 seconds each."
+     ]
+    },
+    {
+     "id": "m5-approximation-speed-maths",
+     "title": "Approximation & Speed Maths",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      9
+     ],
+     "prerequisites": [
+      "m5-percentages"
+     ],
+     "topics": [
+      "approximation",
+      "squares and cubes",
+      "Vedic tricks",
+      "mental maths",
+      "calculation tables"
+     ],
+     "outline": [
+      "Memorise: squares to 30, cubes to 15, tables to 20, reciprocals 1/2 to 1/20 with percent values.",
+      "Rounding rules and tolerance: approximate until options differ.",
+      "Multiplication tricks: near-100 numbers, 11, 25, 125, squaring numbers ending in 5.",
+      "Percentage and fraction conversions at speed, and estimating roots.",
+      "Drill with timed 5-minute sets and track accuracy against the mental-math cheat sheet."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "bank",
+     "id": "m5-bank-quant-300",
+     "title": "Quant question bank: 300+ questions across all topics",
+     "days": [],
+     "count": 300
+    },
+    {
+     "kind": "bank",
+     "id": "m5-bank-di-60",
+     "title": "Data interpretation bank: 60+ sets with generated charts and tables",
+     "days": [
+      3,
+      6
+     ],
+     "count": 60
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m5-cheatsheet-aptitude-formulas",
+     "title": "Aptitude formulas cheat sheet",
+     "days": []
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m5-cheatsheet-mental-math",
+     "title": "Mental-math tables cheat sheet",
+     "days": [
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m6",
+   "title": "Logical reasoning",
+   "priority": "P0",
+   "summary": "Pattern recognition and deduction for the OA: series, coding, relations, direction, seating, puzzles, syllogisms and analytical reasoning, with 150+ questions.",
+   "lessons": [
+    {
+     "id": "m6-series-coding",
+     "title": "Series & Coding-Decoding",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      3
+     ],
+     "prerequisites": [],
+     "topics": [
+      "number series",
+      "letter series",
+      "coding decoding",
+      "pattern types",
+      "alphabet positions"
+     ],
+     "outline": [
+      "Number series families: difference, ratio, squares and cubes, alternating, mixed operations.",
+      "Letter series and alphabet position maths (A=1 to Z=26 and the opposite letter trick).",
+      "Coding-decoding: letter shifting, substitution, number codes and conditional codes.",
+      "A 20-second approach: test differences first, then ratios, then alternate terms.",
+      "Practice ladder with 20+ items and a 45-second target."
+     ]
+    },
+    {
+     "id": "m6-blood-relations-direction",
+     "title": "Blood Relations & Direction Sense",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      3
+     ],
+     "prerequisites": [],
+     "topics": [
+      "family tree",
+      "coded relations",
+      "directions",
+      "distance",
+      "shortest path"
+     ],
+     "outline": [
+      "Drawing a family tree with symbols for gender and generation; decode phrases like 'son of my mother's only brother'.",
+      "Coded relation puzzles (A + B means ...) with a systematic method.",
+      "Direction sense: coordinate method, turns and final facing; shortest distance with Pythagoras.",
+      "Shadow problems and clock-direction variants.",
+      "Practice ladder with 20+ items."
+     ]
+    },
+    {
+     "id": "m6-seating-arrangements",
+     "title": "Seating Arrangements",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      7
+     ],
+     "prerequisites": [
+      "m6-blood-relations-direction"
+     ],
+     "topics": [
+      "linear arrangement",
+      "circular arrangement",
+      "facing in or out",
+      "conditions",
+      "tables"
+     ],
+     "outline": [
+      "Linear and circular arrangements: draw first, place definite clues first.",
+      "Inside facing versus outside facing; left-right inversion trap.",
+      "Handling conditional and negative clues; branching on two cases.",
+      "Multi-parameter seating with attributes (profession, city, colour) via a grid.",
+      "Practice ladder with time limits (4 minutes per set)."
+     ]
+    },
+    {
+     "id": "m6-puzzles",
+     "title": "Puzzles: Grids, Ordering & Scheduling",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      11
+     ],
+     "prerequisites": [
+      "m6-seating-arrangements"
+     ],
+     "topics": [
+      "puzzles",
+      "grids",
+      "ordering",
+      "scheduling",
+      "truth tellers"
+     ],
+     "outline": [
+      "Choosing a representation: table, grid, line or tree for each puzzle type.",
+      "Ordering and ranking, comparison puzzles and day or month scheduling.",
+      "Floor-and-flat, box and team assignment puzzles.",
+      "Truth-teller and liar puzzles with systematic checking.",
+      "Skip policy: when a set is too long for the section time.",
+      "Practice with 10 sets."
+     ]
+    },
+    {
+     "id": "m6-syllogisms",
+     "title": "Syllogisms & Venn Reasoning",
+     "priority": "P0",
+     "estMinutes": 25,
+     "days": [
+      8
+     ],
+     "prerequisites": [],
+     "topics": [
+      "syllogism",
+      "Venn diagram",
+      "all some no",
+      "either or",
+      "possibility cases"
+     ],
+     "outline": [
+      "Four statement types (all, some, no, some-not) and their Venn pictures.",
+      "Conclusion checking: only what must be true, and the 'possibility' option.",
+      "Either-or and complementary pair rule.",
+      "Mixed statements with three terms; common error of treating 'some' as 'all'.",
+      "Practice ladder with 20 items and a 60-second target."
+     ]
+    },
+    {
+     "id": "m6-analytical-reasoning",
+     "title": "Analytical Reasoning: Statements, Assumptions & Inference",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [],
+     "prerequisites": [
+      "m6-syllogisms"
+     ],
+     "topics": [
+      "assumptions",
+      "arguments",
+      "inferences",
+      "course of action",
+      "strong weak arguments"
+     ],
+     "outline": [
+      "Statement and assumption: what must be taken for granted.",
+      "Strong versus weak arguments; relevance and universality.",
+      "Course of action and inference questions with a business bent.",
+      "Cause and effect, strengthening and weakening arguments (OA verbal logic style).",
+      "Practice ladder with 15 items."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "bank",
+     "id": "m6-bank-reasoning-150",
+     "title": "Logical reasoning bank: 150+ questions",
+     "days": [],
+     "count": 150
+    }
+   ]
+  },
+  {
+   "id": "m7",
+   "title": "Verbal & business communication",
+   "priority": "P0",
+   "summary": "English for the OA and the interview room: reading comprehension, grammar, para jumbles and vocabulary, plus business emails and answer-first speaking.",
+   "lessons": [
+    {
+     "id": "m7-reading-comprehension",
+     "title": "Reading Comprehension",
+     "priority": "P0",
+     "estMinutes": 50,
+     "days": [
+      5
+     ],
+     "prerequisites": [],
+     "topics": [
+      "main idea",
+      "inference",
+      "tone",
+      "vocabulary in context",
+      "business passages"
+     ],
+     "outline": [
+      "Read for structure: main idea, author's purpose and paragraph roles in the first pass.",
+      "Question types: fact, inference, tone, vocabulary in context, 'except' and title questions.",
+      "Elimination method: extreme words, out-of-scope options, reversed meaning.",
+      "Speed habits: 400-word passage in 4 minutes, with a keyword margin map.",
+      "Business and economy passages (RBI, markets, startups) with fictional text.",
+      "Practice with 6 passages and timed sets."
+     ]
+    },
+    {
+     "id": "m7-grammar-sentence-correction",
+     "title": "Grammar & Sentence Correction",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      5
+     ],
+     "prerequisites": [],
+     "topics": [
+      "subject-verb agreement",
+      "tenses",
+      "parallelism",
+      "modifiers",
+      "prepositions",
+      "error spotting"
+     ],
+     "outline": [
+      "Top 10 error types: agreement, tense, pronouns, parallelism, modifiers, articles, prepositions, comparisons, conditionals, redundancy.",
+      "Sentence improvement: pick the clearest option, not the longest.",
+      "Error spotting with a 4-part scan technique.",
+      "Cloze tests and fill-in-the-blanks: use grammar and logic clues.",
+      "Business English style: crisp, active voice, no filler.",
+      "Practice with 40 items and rules cards."
+     ]
+    },
+    {
+     "id": "m7-para-jumbles-vocabulary",
+     "title": "Para Jumbles, Vocabulary & Business Words",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      1
+     ],
+     "prerequisites": [
+      "m7-reading-comprehension"
+     ],
+     "topics": [
+      "para jumbles",
+      "sentence ordering",
+      "connectors",
+      "vocabulary",
+      "synonyms antonyms",
+      "idioms",
+      "finance vocabulary"
+     ],
+     "outline": [
+      "Identify the opener: general statement, no pronouns, introduces the topic.",
+      "Mandatory pairs: pronoun-antecedent, cause-effect, connectors (however, thus), chronology.",
+      "Eliminate using pairs, then confirm the full order.",
+      "Odd-one-out sentences and paragraph completion.",
+      "Business and finance word list of 150 words grouped by theme, with roots, prefixes and suffixes.",
+      "Synonyms, antonyms, one-word substitutions and idioms; use context clues for vocabulary-in-context.",
+      "Spaced practice: 15 words a day inside the flashcard routine; 20 para-jumble sets at 90 seconds each."
+     ]
+    },
+    {
+     "id": "m7-business-emails-speaking",
+     "title": "Business Emails & Answer-first Speaking",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      6
+     ],
+     "prerequisites": [],
+     "topics": [
+      "email structure",
+      "tone",
+      "subject lines",
+      "follow-up",
+      "answer-first",
+      "structure",
+      "signposting",
+      "filler words"
+     ],
+     "outline": [
+      "Structure: subject that says the action, answer first, supporting points, clear ask and deadline.",
+      "Tone: formal but warm; avoiding hedges and over-apologising.",
+      "Templates: sharing analysis, asking for data, flagging a delay, thanking an interviewer, responding to feedback.",
+      "Edit drill: cut a 200-word email to 90 words without losing meaning.",
+      "Answer-first speaking: answer, three reasons, example, recap; signposting phrases.",
+      "Pace, pauses and filler words: record, count, reduce; reasoning aloud when you do not know.",
+      "Spoken-answer timer drill with 10 typical interview prompts and an email to HR about CTC clarification."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "bank",
+     "id": "m7-bank-verbal-120",
+     "title": "Verbal bank: 120+ questions",
+     "days": [],
+     "count": 120
+    }
+   ]
+  },
+  {
+   "id": "m8",
+   "title": "Data skills (revision-grade)",
+   "priority": "P1",
+   "summary": "Fast revision of SQL, pandas, DAX and statistics at the level the resume claims, with question banks and KPI design.",
+   "lessons": [
+    {
+     "id": "m8-sql-joins-aggregation",
+     "title": "SQL: Joins, Filtering & Aggregation",
+     "priority": "P1",
+     "estMinutes": 35,
+     "days": [
+      8
+     ],
+     "prerequisites": [],
+     "topics": [
+      "SELECT",
+      "WHERE",
+      "GROUP BY",
+      "HAVING",
+      "INNER JOIN",
+      "LEFT JOIN",
+      "CASE"
+     ],
+     "outline": [
+      "Query order of execution: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.",
+      "Join types with a 3-table dataset; the LEFT JOIN plus NULL anti-join pattern.",
+      "Aggregations with CASE for pivot-like summaries; COUNT(*) versus COUNT(DISTINCT).",
+      "Traps: duplicating rows with one-to-many joins, filters in WHERE versus ON.",
+      "10 warm-up queries on the project dataset with the in-browser playground."
+     ]
+    },
+    {
+     "id": "m8-sql-ctes-windows-cohorts",
+     "title": "SQL: CTEs, Window Functions, Cohorts & Dedup",
+     "priority": "P1",
+     "estMinutes": 45,
+     "days": [
+      8
+     ],
+     "prerequisites": [
+      "m8-sql-joins-aggregation"
+     ],
+     "topics": [
+      "CTE",
+      "ROW_NUMBER",
+      "RANK",
+      "LAG",
+      "running total",
+      "cohort retention",
+      "deduplication"
+     ],
+     "outline": [
+      "CTEs for readable multi-step queries; when to use a subquery instead.",
+      "Window functions: ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, SUM OVER, moving averages.",
+      "Deduplication: keep the latest record per key with ROW_NUMBER.",
+      "Running totals and percent-of-total.",
+      "Cohort and retention table: first-purchase month, months since, retention percent.",
+      "12 practice queries from the 40-question bank, with expected results."
+     ]
+    },
+    {
+     "id": "m8-pandas-revision",
+     "title": "pandas Revision",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [
+      8
+     ],
+     "prerequisites": [
+      "m8-sql-joins-aggregation"
+     ],
+     "topics": [
+      "DataFrame",
+      "groupby",
+      "merge",
+      "pivot_table",
+      "apply",
+      "datetime",
+      "missing data"
+     ],
+     "outline": [
+      "Selecting, filtering and assigning columns; vectorised operations over loops.",
+      "groupby-agg, merge types, pivot_table, melt and concat.",
+      "Datetime handling, resampling and rolling windows.",
+      "Missing data and outliers: dropna, fillna, clip.",
+      "SQL-to-pandas translation table; 10 exercises from the 25-question bank."
+     ]
+    },
+    {
+     "id": "m8-dax-revision",
+     "title": "Power BI & DAX Revision",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [
+      8
+     ],
+     "prerequisites": [],
+     "topics": [
+      "measures",
+      "CALCULATE",
+      "FILTER",
+      "time intelligence",
+      "DIVIDE",
+      "star schema",
+      "row context"
+     ],
+     "outline": [
+      "Star schema and the model: facts, dimensions, relationships.",
+      "Measures versus calculated columns; row versus filter context.",
+      "CALCULATE with filters, ALL, ALLEXCEPT, VALUES; DIVIDE for safe ratios.",
+      "Time intelligence: TOTALYTD, SAMEPERIODLASTYEAR, DATEADD with a date table.",
+      "Explaining a dashboard you built: KPIs, slicers, drill-through (resume defence link).",
+      "10 exercises from the 25-question bank with valid DAX only."
+     ]
+    },
+    {
+     "id": "m8-stats-for-analysts",
+     "title": "Statistics for Analysts",
+     "priority": "P1",
+     "estMinutes": 40,
+     "days": [],
+     "prerequisites": [
+      "m5-averages"
+     ],
+     "topics": [
+      "hypothesis test",
+      "p-value",
+      "correlation",
+      "regression",
+      "A/B testing",
+      "diff-in-diff",
+      "outliers"
+     ],
+     "outline": [
+      "Descriptive statistics, skew and outliers: IQR and z-score rules.",
+      "Hypothesis tests in words: null, alternative, p-value, type I and II errors; t-test and chi-square use cases.",
+      "Correlation versus causation; simple and multiple regression, reading coefficients and R-squared.",
+      "A/B testing: sample size intuition, peeking, practical versus statistical significance.",
+      "Difference-in-differences for policy or pricing effects with a fictional example.",
+      "10 exercises from the 25-question stats bank."
+     ]
+    },
+    {
+     "id": "m8-kpi-design",
+     "title": "KPI Design, LTV & Churn Definitions",
+     "priority": "P1",
+     "estMinutes": 25,
+     "days": [],
+     "prerequisites": [
+      "m1-unit-economics-cac-ltv"
+     ],
+     "topics": [
+      "KPI",
+      "leading lagging indicators",
+      "churn",
+      "retention",
+      "LTV definition",
+      "north star metric"
+     ],
+     "outline": [
+      "Good KPI tests: measurable, actionable, comparable, tied to a decision.",
+      "Leading versus lagging indicators and guardrail metrics.",
+      "Churn: customer versus revenue churn, gross versus net revenue retention.",
+      "Definitions that must be written down: active user, cohort, period, denominators.",
+      "Design a KPI dashboard for a fictional lender (links to peer benchmarking).",
+      "Interview angle: choose 5 KPIs for a SaaS company and defend them."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "bank",
+     "id": "m8-bank-sql",
+     "title": "SQL question bank (40)",
+     "days": [
+      8
+     ],
+     "count": 40
+    },
+    {
+     "kind": "bank",
+     "id": "m8-bank-pandas",
+     "title": "pandas question bank (25)",
+     "days": [
+      8
+     ],
+     "count": 25
+    },
+    {
+     "kind": "bank",
+     "id": "m8-bank-dax",
+     "title": "DAX question bank (25)",
+     "days": [
+      8
+     ],
+     "count": 25
+    },
+    {
+     "kind": "bank",
+     "id": "m8-bank-stats",
+     "title": "Statistics question bank (25)",
+     "days": [],
+     "count": 25
+    }
+   ]
+  },
+  {
+   "id": "m9",
+   "title": "AI for finance & consulting",
+   "priority": "P1",
+   "summary": "How to use AI tools responsibly in modelling, research and decks: prompt patterns, verification, confidentiality and a narratable AI-assisted DCF demo.",
+   "lessons": [
+    {
+     "id": "m9-prompt-library",
+     "title": "Prompt Library for Analysts",
+     "priority": "P1",
+     "estMinutes": 35,
+     "days": [
+      9
+     ],
+     "prerequisites": [],
+     "topics": [
+      "prompt engineering",
+      "role context task format",
+      "modelling prompts",
+      "research prompts",
+      "data cleaning prompts"
+     ],
+     "outline": [
+      "A prompt template: role, context, task, constraints, output format, examples.",
+      "Modelling prompts: assumption brainstorming, formula explanation, error finding.",
+      "Research prompts: industry primer, peer list, question tree; summarising long documents.",
+      "Deck prompts: storyline outline, action-title rewrite, speaker notes.",
+      "Data cleaning prompts: regex, pandas snippets, dedup rules.",
+      "A personal library of 20 reusable prompts from the Vanderbilt course takeaways."
+     ]
+    },
+    {
+     "id": "m9-verification-confidentiality",
+     "title": "Verification, Hallucinations & Confidentiality",
+     "priority": "P1",
+     "estMinutes": 35,
+     "days": [
+      9
+     ],
+     "prerequisites": [
+      "m9-prompt-library"
+     ],
+     "topics": [
+      "hallucination",
+      "source triangulation",
+      "verification",
+      "confidentiality",
+      "data privacy"
+     ],
+     "outline": [
+      "Typical failure modes: invented numbers and sources, outdated facts, calculation errors.",
+      "Verification routine: recompute, cross-check two sources, trace to filings, ask for reasoning and sources.",
+      "Confidentiality: what must never be pasted into public tools; client NDA and firm policy.",
+      "Bias and over-reliance: AI as a draft, the analyst owns the answer.",
+      "A 6-line checklist to attach to every AI-assisted deliverable."
+     ]
+    },
+    {
+     "id": "m9-ai-dcf-research-demo",
+     "title": "Narratable Demo: AI-assisted DCF & Research Brief",
+     "priority": "P1",
+     "estMinutes": 35,
+     "days": [
+      9
+     ],
+     "prerequisites": [
+      "m9-verification-confidentiality",
+      "m2-dcf-step-by-step"
+     ],
+     "topics": [
+      "AI-assisted modelling",
+      "research brief",
+      "accuracy checks",
+      "demo script"
+     ],
+     "outline": [
+      "Demo storyline: define the question, ask for structure, build the model, verify, present.",
+      "Step 1: AI proposes driver assumptions; you justify or change each.",
+      "Step 2: AI drafts Excel formulas; you test with edge cases and recompute by hand.",
+      "Step 3: AI drafts a research brief; you check each claim against sources.",
+      "Accuracy log: three errors caught and how.",
+      "A 2-minute spoken version for the interview."
+     ]
+    },
+    {
+     "id": "m9-ai-interview-qa",
+     "title": "AI Interview Q&A",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [],
+     "prerequisites": [
+      "m9-verification-confidentiality"
+     ],
+     "topics": [
+      "AI interview questions",
+      "ethics",
+      "productivity",
+      "limits"
+     ],
+     "outline": [
+      "20 likely questions: where AI helps, where it fails, how you verify, how you protect data.",
+      "Answer frames: example, check, limit.",
+      "Handling 'will AI replace analysts'.",
+      "Connecting prompt engineering to the JD line on AI tools.",
+      "Rehearse three answers aloud: a time AI saved effort, a time you caught an error, and a boundary you would set."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "bank",
+     "id": "m9-bank-ai-qa",
+     "title": "AI interview Q&A bank (20)",
+     "days": [
+      9
+     ],
+     "count": 20
+    },
+    {
+     "kind": "bank",
+     "id": "m9-bank-prompt-library",
+     "title": "Prompt library (20 prompts)",
+     "days": [
+      9
+     ],
+     "count": 20
+    }
+   ]
+  },
+  {
+   "id": "m10",
+   "title": "Indian economy & markets",
+   "priority": "P1",
+   "summary": "Working knowledge of Indian regulators, markets, banking, funding and macro, with a 20-minute news routine and 30 likely questions. Live numbers are never memorised, always marked VERIFY ON THE DAY.",
+   "lessons": [
+    {
+     "id": "m10-regulators-exchanges",
+     "title": "SEBI, RBI, NSE & BSE",
+     "priority": "P1",
+     "estMinutes": 35,
+     "days": [
+      8
+     ],
+     "prerequisites": [],
+     "topics": [
+      "SEBI",
+      "RBI",
+      "NSE",
+      "BSE",
+      "monetary policy",
+      "market structure"
+     ],
+     "outline": [
+      "Who does what: RBI (monetary policy, banks, payments), SEBI (securities markets), IRDAI, MCA at a glance.",
+      "Monetary policy tools: repo rate, CRR, SLR, MSF, in plain words; what each does to credit and rates (rates themselves: VERIFY ON THE DAY on rbi.org.in).",
+      "Exchanges: NSE and BSE, indices (Nifty 50, Sensex) and how they are built; index levels are VERIFY ON THE DAY.",
+      "Market participants: FPIs, DIIs, mutual funds, retail; settlement basics.",
+      "Interview angle: how does a repo rate cut change an NBFC's margin?"
+     ]
+    },
+    {
+     "id": "m10-ipo-process",
+     "title": "IPO Process",
+     "priority": "P1",
+     "estMinutes": 25,
+     "days": [],
+     "prerequisites": [
+      "m10-regulators-exchanges"
+     ],
+     "topics": [
+      "IPO",
+      "DRHP",
+      "book building",
+      "anchor investors",
+      "listing",
+      "OFS"
+     ],
+     "outline": [
+      "Steps: appoint bankers, DRHP, SEBI review, RHP, price band, subscription, allotment, listing.",
+      "Book building, anchor investors, QIB, NII, retail categories; OFS versus fresh issue.",
+      "Valuing an IPO with comps; grey market as noise.",
+      "SME platforms and recent listing trends: VERIFY ON THE DAY.",
+      "Interview angle: how would you decide if an IPO price is fair?"
+     ]
+    },
+    {
+     "id": "m10-gst-banking-upi",
+     "title": "GST, Banking & UPI",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [],
+     "prerequisites": [],
+     "topics": [
+      "GST",
+      "input tax credit",
+      "NPA",
+      "CASA",
+      "NIM",
+      "UPI",
+      "payments"
+     ],
+     "outline": [
+      "GST in 10 lines: destination-based tax, input tax credit, slabs (rates: VERIFY ON THE DAY on gst.gov.in).",
+      "Bank economics: CASA, NIM, credit-deposit ratio, NPA, provisioning, capital adequacy at concept level.",
+      "NBFCs versus banks; priority sector basics.",
+      "UPI and digital payments: how the rails work and why margins are thin (volumes: VERIFY ON THE DAY).",
+      "Interview angle: what does a rise in GNPA signal and what would you check?"
+     ]
+    },
+    {
+     "id": "m10-startups-funding-ma",
+     "title": "Startups, Funding & M&A in India",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [],
+     "prerequisites": [
+      "m3-investor-types"
+     ],
+     "topics": [
+      "funding rounds",
+      "unicorn",
+      "valuation",
+      "M&A",
+      "open offer",
+      "regulatory approval"
+     ],
+     "outline": [
+      "Funding stages, instruments (equity, CCPS, convertible notes) and typical investors.",
+      "Startup valuation logic: revenue multiples, growth, burn, and why markets reset.",
+      "M&A in India: strategic versus financial buyers, CCI approval, SEBI open offer concept (thresholds: VERIFY ON THE DAY).",
+      "Exits: IPO, secondary, strategic sale.",
+      "Interview angle: pick one recent deal and explain the logic: choose it fresh the morning of the interview."
+     ]
+    },
+    {
+     "id": "m10-global-macro-ai-finance",
+     "title": "Global Macro & AI in Finance",
+     "priority": "P1",
+     "estMinutes": 30,
+     "days": [],
+     "prerequisites": [
+      "m10-regulators-exchanges"
+     ],
+     "topics": [
+      "inflation",
+      "interest rates",
+      "currency",
+      "crude oil",
+      "capital flows",
+      "AI in finance"
+     ],
+     "outline": [
+      "Macro links: US rates, dollar, crude oil, FPI flows and the rupee.",
+      "Inflation and growth data: what CPI, WPI, IIP and GDP tell you (values: VERIFY ON THE DAY on mospi.gov.in).",
+      "How macro hits a company: input costs, funding cost, demand.",
+      "AI in finance: credit scoring, fraud, research automation, risks.",
+      "Interview angle: how would a weaker rupee affect an IT exporter and an importer?"
+     ]
+    },
+    {
+     "id": "m10-news-reading-daily-note",
+     "title": "Reading ET, Mint & Business Standard in 20 Minutes",
+     "priority": "P1",
+     "estMinutes": 25,
+     "days": [
+      10
+     ],
+     "prerequisites": [],
+     "topics": [
+      "news reading",
+      "daily note",
+      "current affairs",
+      "so-what"
+     ],
+     "outline": [
+      "A 20-minute routine: headlines, three deep reads, one chart, one deal.",
+      "The 3-line daily note: what happened, why it matters, what I would ask.",
+      "Building a deal and policy log; what to ignore.",
+      "Turning a headline into an interview talking point in 60 seconds.",
+      "30 likely questions and answer frameworks (see the M10 question bank)."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "bank",
+     "id": "m10-bank-questions",
+     "title": "Indian economy and markets: 30 likely questions with answer frameworks",
+     "days": [],
+     "count": 30
+    }
+   ]
+  },
+  {
+   "id": "m11",
+   "title": "Interview readiness",
+   "priority": "P0",
+   "summary": "Everything about the human side: decoding the JD, your fit story, researching PS without inventing facts, the Pre-Placement Talk, the CTC conversation, resume defence, HR answers and logistics.",
+   "lessons": [
+    {
+     "id": "m11-jd-decoder",
+     "title": "Decoding the PS Job Description",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      1
+     ],
+     "prerequisites": [],
+     "topics": [
+      "job description",
+      "responsibilities",
+      "requirements",
+      "skills map",
+      "gap plan"
+     ],
+     "outline": [
+      "Break the JD into verbs: support, build, analyse, monitor, prepare, communicate; each is a testable skill.",
+      "Line-by-line decoder: for each JD line, what the interviewer will test, the module here that prepares you, and one sample question.",
+      "The process facts: PPT 7 Dec, OA 9 Dec (60 min, format unknown), interviews 10 Dec; every round eliminates.",
+      "Mapping your resume skills to JD lines; mark strong, adequate and gap.",
+      "Unknowns to prepare for: OA format, CTC clarity (Fixed 5.9 LPA versus INR 7,38,848 listed).",
+      "Create your personal 13-day focus from the decoder: top five risks."
+     ]
+    },
+    {
+     "id": "m11-fit-story-gap-plan",
+     "title": "Fit Story & Honest Gap Plan",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      10
+     ],
+     "prerequisites": [
+      "m11-jd-decoder"
+     ],
+     "topics": [
+      "fit story",
+      "gap plan",
+      "value proposition",
+      "CS to finance",
+      "strengths"
+     ],
+     "outline": [
+      "One-line positioning: 'a CS student with data skills moving into finance and consulting'.",
+      "Three proof points from your profile for each JD theme (analysis, modelling, communication).",
+      "Honest gap plan: what you do not know yet, what you did in the last 13 days and what you will do in 90 days.",
+      "Avoiding two traps: overclaiming and apologising.",
+      "Draft the 60-second fit story and test it against the JD decoder."
+     ]
+    },
+    {
+     "id": "m11-ps-research-checklist",
+     "title": "PS Research Checklist",
+     "priority": "P0",
+     "estMinutes": 35,
+     "days": [
+      10
+     ],
+     "prerequisites": [
+      "m11-jd-decoder"
+     ],
+     "topics": [
+      "company research",
+      "questions to answer",
+      "sources",
+      "what not to claim"
+     ],
+     "outline": [
+      "Research questions to answer: what does PS do, whom does it serve, what mandates, what size, what recent public news.",
+      "Where to look: the PS website, LinkedIn, news, the PPT itself; record source and date for each fact.",
+      "Rule: write only verified facts; mark everything else as a question to ask.",
+      "Prepare 5 sharp questions for the interviewer from your research.",
+      "Fill the research sheet on D10 after the Pre-Placement Talk."
+     ]
+    },
+    {
+     "id": "m11-ppt-notes-template",
+     "title": "Pre-Placement Talk: 15 Questions & Notes Template",
+     "priority": "P0",
+     "estMinutes": 30,
+     "days": [
+      10
+     ],
+     "prerequisites": [
+      "m11-ps-research-checklist"
+     ],
+     "topics": [
+      "Pre-Placement Talk",
+      "questions to ask",
+      "notes template",
+      "etiquette"
+     ],
+     "outline": [
+      "What to listen for: roles, mandates, team structure, assessment format, evaluation criteria, timelines, growth path.",
+      "15 questions to ask, grouped (role, process, development, culture), including OA format and CTC clarity (asked politely).",
+      "Notes template with sections: facts, numbers, names, answers to my questions, follow-ups.",
+      "Etiquette: arrive early, one thoughtful question, no salary-first questions in public.",
+      "After the talk: a 10-minute update to the research sheet and story bank."
+     ]
+    },
+    {
+     "id": "m11-ctc-clarification",
+     "title": "CTC Clarification Script",
+     "priority": "P0",
+     "estMinutes": 30,
+     "days": [
+      11
+     ],
+     "prerequisites": [
+      "m11-jd-decoder"
+     ],
+     "topics": [
+      "CTC",
+      "fixed pay",
+      "variable pay",
+      "LPA",
+      "benefits",
+      "HR questions"
+     ],
+     "outline": [
+      "The ambiguity: listed pay INR 7,38,848 p.a. and 'Fixed 5.9 LPA'; you must ask, not guess.",
+      "Possible relationships stated neutrally (fixed plus variable plus benefits) without asserting which applies.",
+      "Polite HR questions: fixed versus variable, variable payout rules, benefits, joining and notice terms, relocation or hybrid terms.",
+      "Salary-expectation answer frame: defer to the company's band, show market awareness.",
+      "Timing: ask HR, not the panel; after results unless invited.",
+      "Rehearse the 45-second script aloud."
+     ]
+    },
+    {
+     "id": "m11-resume-skill-defence",
+     "title": "Resume Skill Defence",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      9
+     ],
+     "prerequisites": [
+      "m11-jd-decoder"
+     ],
+     "topics": [
+      "resume",
+      "Excel",
+      "SQL",
+      "Python",
+      "Power BI",
+      "prompt engineering",
+      "unit economics",
+      "benchmarking"
+     ],
+     "outline": [
+      "Rule: every resume word is a potential question; prepare 3 levels of depth for each.",
+      "Skill-by-skill defence: Excel, PowerPoint, SQL, Python, Power BI/DAX, prompt engineering, working capital, unit economics, LTV, peer benchmarking, feasibility and root-cause analysis, KPI monitoring.",
+      "For each: what I did, a concrete example, a limitation, a stretch question and answer.",
+      "STAR scaffolding for course and project examples; only claim what you can demonstrate.",
+      "Live test: pick five items, give 60-second answers, record and review."
+     ]
+    },
+    {
+     "id": "m11-internship-cgpa-cs-finance",
+     "title": "Internship, CGPA & Why CS to Finance",
+     "priority": "P0",
+     "estMinutes": 40,
+     "days": [
+      12
+     ],
+     "prerequisites": [
+      "m11-fit-story-gap-plan"
+     ],
+     "topics": [
+      "internship defence",
+      "CGPA 7.33",
+      "why finance",
+      "UI/UX internship",
+      "transferable skills"
+     ],
+     "outline": [
+      "Rannlab UI/UX internship: what you did, what you learned, transferable skills (user research, synthesis, presenting).",
+      "CGPA answer framework: state it, give context, show momentum and proof of ability.",
+      "Why CS to finance: curiosity, the data angle, the courses you took, the certificates, what you did in 13 days.",
+      "Handling 'you have no finance background' with evidence, not defensiveness.",
+      "Certificate takeaways: Google Data Analytics, Power BI, Vanderbilt prompt engineering, one lesson each."
+     ]
+    },
+    {
+     "id": "m11-hr-bank-star",
+     "title": "HR Bank & STAR Answers",
+     "priority": "P0",
+     "estMinutes": 60,
+     "days": [
+      10
+     ],
+     "prerequisites": [
+      "m11-fit-story-gap-plan"
+     ],
+     "topics": [
+      "HR questions",
+      "STAR",
+      "strengths",
+      "weaknesses",
+      "relocation",
+      "June 2027 joining",
+      "salary"
+     ],
+     "outline": [
+      "STAR and the SAR-short version; length and structure for each answer type.",
+      "The core 12: tell me about yourself, why BA, why consulting, why PS, strengths, weaknesses, failure, conflict, teamwork, five-year goal, why hire you, questions for us.",
+      "Sensitive questions: salary, relocation to Gurugram, joining in June 2027, other offers, backlogs.",
+      "Walk through 10 model answers from the 60-question bank, personalised from your profile.",
+      "Record and review answers; trim to 60 to 90 seconds."
+     ]
+    },
+    {
+     "id": "m11-tmay-why-answers",
+     "title": "TMAY & Why Answers (30s / 60s / 2 min)",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      11
+     ],
+     "prerequisites": [
+      "m11-fit-story-gap-plan"
+     ],
+     "topics": [
+      "tell me about yourself",
+      "why BA",
+      "why consulting",
+      "why PS",
+      "5-year goal"
+     ],
+     "outline": [
+      "Present-past-future structure for TMAY; three lengths from one script.",
+      "Why Business Analyst, why consulting, why PS (using only verified facts), why CS to finance.",
+      "Strengths and weaknesses with evidence and a plan.",
+      "Five-year goal that is ambitious, honest and role-aligned.",
+      "Two fully written sample answers for a fictional candidate and your personalised versions."
+     ]
+    },
+    {
+     "id": "m11-story-bank",
+     "title": "Story Bank (10 Slots)",
+     "priority": "P0",
+     "estMinutes": 45,
+     "days": [
+      12
+     ],
+     "prerequisites": [
+      "m11-hr-bank-star"
+     ],
+     "topics": [
+      "stories",
+      "STAR",
+      "leadership",
+      "teamwork",
+      "failure",
+      "initiative"
+     ],
+     "outline": [
+      "Ten slots: leadership, teamwork, conflict, failure, initiative, deadline pressure, learning fast, data insight, feedback, ethics.",
+      "Fill each slot with one real experience from academics, internship or projects.",
+      "Tag each story with the questions it can answer so you can reuse it flexibly.",
+      "Polish pass: 90 seconds, a number in every result, clear 'I'.",
+      "Spoken run-through with a timer."
+     ]
+    },
+    {
+     "id": "m11-etiquette-logistics",
+     "title": "Dress, Body Language, Logistics & PPT Etiquette",
+     "priority": "P0",
+     "estMinutes": 30,
+     "days": [
+      12,
+      13
+     ],
+     "prerequisites": [],
+     "topics": [
+      "dress code",
+      "body language",
+      "logistics",
+      "punctuality",
+      "thank-you note"
+     ],
+     "outline": [
+      "Dress: business formal, neat, comfortable; the night-before kit list.",
+      "Body language: posture, eye contact, voice, handshake or greeting norms; virtual versus on campus.",
+      "Logistics for 9 and 10 Dec: reporting time, documents, ID, resume copies, charger, water, backup plan.",
+      "Waiting-room etiquette, group interactions, how to leave the room.",
+      "Thank-you note template and when to send it."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "bank",
+     "id": "m11-bank-hr",
+     "title": "HR bank: 60+ questions with STAR model answers",
+     "days": [
+      10
+     ],
+     "count": 60
+    },
+    {
+     "kind": "bank",
+     "id": "m11-bank-resume-defence",
+     "title": "Resume-skill defence bank",
+     "days": [
+      9
+     ]
+    },
+    {
+     "kind": "bank",
+     "id": "m11-bank-ppt-questions",
+     "title": "Pre-Placement Talk: 15 questions to ask",
+     "days": [
+      10
+     ],
+     "count": 15
+    },
+    {
+     "kind": "interview",
+     "id": "m11-story-bank-template",
+     "title": "Story bank template (10 slots)",
+     "days": [
+      12
+     ],
+     "count": 10
+    },
+    {
+     "kind": "interview",
+     "id": "m11-internship-defence-bank",
+     "title": "Internship and CGPA defence bank",
+     "days": [
+      12
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m12",
+   "title": "Mocks & vault",
+   "priority": "P0",
+   "summary": "Timed practice and final preparation: diagnostic, five mock OAs, three scripted mock interviews, cheat sheets and last-day checklists.",
+   "lessons": [
+    {
+     "id": "m12-oa-strategy",
+     "title": "OA Strategy for an Unknown Format",
+     "priority": "P0",
+     "estMinutes": 30,
+     "days": [
+      9
+     ],
+     "prerequisites": [
+      "m12-diagnostic"
+     ],
+     "topics": [
+      "time strategy",
+      "section order",
+      "skip rule",
+      "guessing",
+      "palette"
+     ],
+     "outline": [
+      "The format is unknown: prepare for aptitude, finance MCQs, Excel, reasoning, verbal, and possibly short SQL or Python.",
+      "60-minute plan: scan first 2 minutes, easy marks first, 90-second skip rule, return pass.",
+      "Negative marking: expected-value rule for guessing; check the instructions first.",
+      "Mark-for-review discipline and using the palette.",
+      "Calculator or no calculator: practise both."
+     ]
+    },
+    {
+     "id": "m12-mock-analysis-method",
+     "title": "Mock Analysis: Topic, Time, Accuracy & What to Skip",
+     "priority": "P0",
+     "estMinutes": 25,
+     "days": [
+      9
+     ],
+     "prerequisites": [
+      "m12-oa-strategy"
+     ],
+     "topics": [
+      "post-test analysis",
+      "error classification",
+      "skip strategy",
+      "error notebook"
+     ],
+     "outline": [
+      "Three lenses: accuracy by topic, time per question, error type (concept, careless, time-out).",
+      "Classify each wrong answer and decide the fix: relearn, drill, or skip next time.",
+      "Build the 'skip list' and the 'bank list' of reliable marks.",
+      "Update the Error Notebook and schedule a re-test.",
+      "Write one rule for the next mock, for example: skip any DI set that needs more than three chart reads."
+     ]
+    },
+    {
+     "id": "m12-final-24h-checklist",
+     "title": "Final 24-Hour Checklist",
+     "priority": "P0",
+     "estMinutes": 20,
+     "days": [
+      12
+     ],
+     "prerequisites": [],
+     "topics": [
+      "checklist",
+      "revision",
+      "sleep",
+      "logistics"
+     ],
+     "outline": [
+      "What to revise: formula sheets, error notebook top 20, story bank, JD decoder.",
+      "What to avoid: new topics, late-night cramming.",
+      "Logistics and documents; sleep target and morning routine.",
+      "Mental rehearsal: first 60 seconds of the interview.",
+      "Pack the evening before: ID, resume copies, notebook, pen, charger, water."
+     ]
+    },
+    {
+     "id": "m12-final-2h-checklist",
+     "title": "Final 2-Hour Checklist",
+     "priority": "P0",
+     "estMinutes": 15,
+     "days": [
+      13
+     ],
+     "prerequisites": [
+      "m12-final-24h-checklist"
+     ],
+     "topics": [
+      "checklist",
+      "warm-up",
+      "mindset",
+      "breathing"
+     ],
+     "outline": [
+      "Pack and travel; arrive early.",
+      "Five-minute warm-up: TMAY, five formulas, two stories.",
+      "Breathing and posture reset.",
+      "Handling nerves in the room: pause, structure, answer first.",
+      "After each round: breathe, reset, forget the last answer."
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "kind": "mock",
+     "id": "m12-diagnostic",
+     "title": "Diagnostic Test (40 min)",
+     "days": [
+      1
+     ],
+     "priority": "P0",
+     "minutes": 40
+    },
+    {
+     "kind": "mock",
+     "id": "m12-mock-oa-1",
+     "title": "Mock OA 1 (60 min)",
+     "days": [
+      9
+     ],
+     "minutes": 60
+    },
+    {
+     "kind": "mock",
+     "id": "m12-mock-oa-2",
+     "title": "Mock OA 2 (60 min)",
+     "days": [
+      11
+     ],
+     "minutes": 60
+    },
+    {
+     "kind": "mock",
+     "id": "m12-mock-oa-3",
+     "title": "Mock OA 3 (60 min)",
+     "days": [
+      11
+     ],
+     "minutes": 60
+    },
+    {
+     "kind": "mock",
+     "id": "m12-mock-oa-4",
+     "title": "Mock OA 4 (60 min)",
+     "days": [],
+     "minutes": 60
+    },
+    {
+     "kind": "mock",
+     "id": "m12-mock-oa-5",
+     "title": "Mock OA 5 (60 min)",
+     "days": [],
+     "minutes": 60
+    },
+    {
+     "kind": "interview",
+     "id": "m12-mock-interview-1",
+     "title": "Mock interview 1: technical (finance, Excel, resume skills)",
+     "days": [
+      11
+     ]
+    },
+    {
+     "kind": "interview",
+     "id": "m12-mock-interview-2",
+     "title": "Mock interview 2: case and finance",
+     "days": [
+      11
+     ]
+    },
+    {
+     "kind": "interview",
+     "id": "m12-mock-interview-3",
+     "title": "Mock interview 3: HR and fit",
+     "days": [
+      12
+     ]
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m12-cheatsheet-finance-formulas",
+     "title": "Cheat sheet: finance formulas",
+     "days": [
+      12
+     ]
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m12-cheatsheet-valuation",
+     "title": "Cheat sheet: valuation",
+     "days": [
+      12
+     ]
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m12-cheatsheet-excel",
+     "title": "Cheat sheet: Excel functions and shortcuts",
+     "days": []
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m12-cheatsheet-sql",
+     "title": "Cheat sheet: SQL",
+     "days": [
+      8
+     ]
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m12-cheatsheet-dax",
+     "title": "Cheat sheet: DAX",
+     "days": [
+      8
+     ]
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m12-cheatsheet-frameworks",
+     "title": "Cheat sheet: consulting frameworks",
+     "days": []
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m12-cheatsheet-aptitude",
+     "title": "Cheat sheet: aptitude formulas",
+     "days": []
+    },
+    {
+     "kind": "cheatsheet",
+     "id": "m12-cheatsheet-mental-math",
+     "title": "Cheat sheet: mental-math tables",
+     "days": [
+      9
+     ]
+    }
+   ]
+  }
+ ]
+}

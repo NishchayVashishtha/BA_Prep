@@ -1,0 +1,318 @@
+---
+id: m1-journal-entries
+module: m1
+title: Journal Entries & Double Entry
+priority: P0
+estMinutes: 75
+prerequisites: ["m1-accounting-equation"]
+days: [1]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Learn how every business transaction becomes balanced debit and credit entries, flows into ledger accounts, and is checked with a trial balance.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Every transaction changes **at least two accounts**, and the debit total always equals the credit total.
+- **Debit (Dr)** is the left side of an account. **Credit (Cr)** is the right side. Neither word means good or bad.
+- Increase rules: **Assets and Expenses go up with Dr**. **Liabilities, Equity and Revenue go up with Cr**.
+- A **journal** records each transaction in date order. A **ledger** (T-account) collects all entries for one account. A **trial balance** lists every ledger balance to check that debits equal credits.
+- Adjusting entries at period end record depreciation, prepaid expenses, accrued expenses and unearned revenue.
+- Key formula: $\text{Total Dr} = \text{Total Cr}$ for every journal and every trial balance.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- State the debit and credit increase rules for the five account types without looking them up.
+- Write a journal entry for a common transaction, including a credit sale, a credit purchase and a prepaid expense.
+- Post journal entries to T-accounts and find a closing balance.
+- Build a trial balance and explain what it does and does not prove.
+- Compute depreciation, a prepaid expense release and an accrued salary for a period-end adjustment.
+
+## Why this matters at PS
+
+A Business Analyst at Preferred Square is expected to analyse financial and operating data for trends and risks, build financial models, and support due diligence. Every number in those tasks is the end result of journal entries. If you do not know how a sale turns into receivables and revenue, or how a depreciation charge reduces profit without moving cash, you will read a statement without knowing what it is hiding. This lesson gives you the machinery that sits underneath the three statements in the next lesson.
+
+## L0 Intuition
+
+Think of double entry like a bank transfer. Money never appears or disappears. When ₹10 moves from your savings account to a friend, one account goes down and another goes up by the same amount. Accounting works the same way: every transaction has a "from" side and a "to" side.
+
+<Callout type="tip" title="The analogy that helps">
+
+Think of double entry like an atomic database commit. A transaction either writes both rows or neither, and a checksum confirms they match. Here the checksum is "total debits equal total credits". If the checksum fails, you have a bug somewhere, even if each single entry looks reasonable.
+
+</Callout>
+
+Debit and credit are just names for the two sides of a ledger. They are not "plus" and "minus". The same word can increase one account and decrease another. The rule that decides which way an account moves depends only on its type.
+
+## L1 Mechanics
+
+### The five account types and their normal balance
+
+| Account type | Examples | Increases with | Normal balance |
+|---|---|---|---|
+| Asset | Cash, Vehicles, Trade receivables, Inventory, Prepaid insurance | Debit | Debit |
+| Expense | Salaries, Rent, Depreciation, Interest | Debit | Debit |
+| Liability | Trade payables, Bank loan, Rent payable, Unearned revenue | Credit | Credit |
+| Equity | Share capital, Retained earnings | Credit | Credit |
+| Revenue (Income) | Fare revenue, Sales | Credit | Credit |
+
+Assets and expenses sit on the debit side. Liabilities, equity and revenue sit on the credit side. A quick way to remember it is DEA-LIR: Dividends, Expenses and Assets increase with Debit; Liabilities, Income and Revenue increase with Credit.
+
+<Callout type="hinglish" title="Hinglish">
+
+Debit = left side; asset aur expense badhao debit se. Liability, capital aur income badhao credit se. Ek baar ye rule pakka ho gaya, toh baaki sab isi se nikalta hai.
+
+</Callout>
+
+<Callout type="mistake" title="Common Mistake">
+
+Students often say "debit means decrease" because they link it to a bank statement. On a bank statement, a debit reduces your balance because the bank records your balance as a liability to you. Inside a business, cash is an asset, so a debit increases it. Always decide by the account type, never by the word.
+
+</Callout>
+
+### Golden rules for entries
+
+Many textbooks teach three golden rules for choosing the sides of an entry:
+
+| Account type | Rule | Example |
+|---|---|---|
+| Real account (asset, property) | Debit what comes in, credit what goes out | Cash received: Dr Cash |
+| Personal account (person or organisation) | Debit the receiver, credit the giver | Sold goods to a customer on credit: Dr Customer (receivable) |
+| Nominal account (income, expense) | Debit all expenses and losses, credit all incomes and gains | Salary paid: Dr Salaries |
+
+### Journal, ledger and trial balance
+
+1. **Journal**: the book of original entry. Each transaction is written in date order with the account debited, the account credited and the amount.
+2. **Ledger**: one account per page. Each journal entry is posted to the debit or credit side of the matching T-account. The closing balance is the difference between the two sides.
+3. **Trial balance**: a list of every ledger account with its closing balance, shown as a debit or credit. If the two columns total the same, the books are arithmetically consistent.
+
+<Callout type="alert" title="Interview Alert">
+
+A balanced trial balance proves only that debits equal credits. It does not prove the entries are correct. A wrong account, a missing transaction, or a transaction recorded twice with equal and opposite sides still gives a balanced trial balance. Be ready to say this if asked why the check is weak.
+
+</Callout>
+
+### Adjusting entries at period end
+
+Some amounts change over time without a fresh cash event. Adjusting entries bring them into the right period:
+
+- **Depreciation**: Dr Depreciation expense, Cr Accumulated depreciation. No cash moves.
+- **Prepaid expense**: you paid in advance. When you pay, Dr Prepaid expense. As time passes, move the used part to expense.
+- **Accrued expense**: you owe for a service already received but not yet paid. Dr Expense, Cr Expense payable.
+- **Unearned revenue**: you received cash for a service not yet delivered. Cr Unearned revenue (a liability), then release to revenue as delivered.
+- **Credit sale**: Dr Trade receivables, Cr Sales. The customer owes you until they pay.
+
+<Callout type="tip" title="Ind AS wording">
+
+Under Ind AS 115, unearned revenue is usually called a **contract liability**. Schedule III balance sheets use the labels Trade receivables and Trade payables, and they usually show prepaid expenses under other current assets. This lesson uses the plain names from the entries above, so map them to the Ind AS label when you quote a statement.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Journalise six transactions of Orbit Cabs Pvt Ltd" time="8 min" difficulty="easy">
+
+Orbit Cabs Pvt Ltd (a fictional company) has these transactions in its first month:
+
+1. Shareholders subscribe ₹50 lakh in cash for share capital.
+2. A car costing ₹12 lakh is bought on credit from a dealer.
+3. Cash fares of ₹3.4 lakh are collected from riders.
+4. Drivers' salary of ₹1.2 lakh is paid in cash.
+5. A bank loan of ₹10 lakh is received in cash.
+6. Office rent of ₹0.6 lakh is due for the month but not yet paid.
+
+Write the journal entries and total the debits and credits.
+
+**Solution**
+
+| # | Account | Dr (₹ lakh) | Cr (₹ lakh) |
+|---|---|---|---|
+| 1 | Cash | 50 | |
+| | Share capital | | 50 |
+| 2 | Vehicles | 12 | |
+| | Trade payables | | 12 |
+| 3 | Cash | 3.4 | |
+| | Fare revenue | | 3.4 |
+| 4 | Salaries expense | 1.2 | |
+| | Cash | | 1.2 |
+| 5 | Cash | 10 | |
+| | Bank loan | | 10 |
+| 6 | Rent expense | 0.6 | |
+| | Rent payable | | 0.6 |
+
+Total debits = 50 + 12 + 3.4 + 1.2 + 10 + 0.6 = 77.2. Total credits are the same, so the journal balances.
+
+<Result expr="50+12+3.4+1.2+10+0.6" value={77.2} unit="lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Post to T-accounts and extract the trial balance" time="8 min" difficulty="medium">
+
+Use the Orbit Cabs entries from Example 1. Find the closing cash balance and then the trial balance totals.
+
+**Solution**
+
+Cash T-account:
+
+| Dr side (in) | Amount | Cr side (out) | Amount |
+|---|---|---|---|
+| Share capital | 50 | Salaries | 1.2 |
+| Fare revenue | 3.4 | | |
+| Bank loan | 10 | | |
+| **Total** | **63.4** | | **1.2** |
+
+Closing cash = 63.4 − 1.2 = 62.2 lakh (debit balance).
+
+Trial balance (closing balances only):
+
+| Account | Debit (₹ lakh) | Credit (₹ lakh) |
+|---|---|---|
+| Cash | 62.2 | |
+| Vehicles | 12 | |
+| Salaries expense | 1.2 | |
+| Rent expense | 0.6 | |
+| Share capital | | 50 |
+| Trade payables | | 12 |
+| Fare revenue | | 3.4 |
+| Bank loan | | 10 |
+| Rent payable | | 0.6 |
+| **Total** | **76.0** | **76.0** |
+
+Debit column total = 62.2 + 12 + 1.2 + 0.6 = 76.0. Credit column total = 50 + 12 + 3.4 + 10 + 0.6 = 76.0.
+
+<Result expr="62.2+12+1.2+0.6" value={76.0} unit="lakh" />
+
+<Result expr="50+12+3.4+10+0.6" value={76.0} unit="lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Namma Snacks: inventory on credit, sale on credit, partial collection" time="10 min" difficulty="medium">
+
+Namma Snacks (fictional) runs these steps in one quarter:
+
+1. Buys snack inventory costing ₹5 lakh on credit from a supplier.
+2. Sells all of it on credit to a retailer for ₹8 lakh. Assume the inventory is recorded at cost ₹5 lakh and moved to cost of goods sold (perpetual system).
+3. Collects ₹5 lakh from the retailer.
+
+Find gross profit, gross margin, and the receivable still outstanding.
+
+**Solution**
+
+| Step | Account | Dr (₹ lakh) | Cr (₹ lakh) |
+|---|---|---|---|
+| 1 | Inventory | 5 | |
+| | Trade payables | | 5 |
+| 2a | Trade receivables | 8 | |
+| | Sales | | 8 |
+| 2b | Cost of goods sold | 5 | |
+| | Inventory | | 5 |
+| 3 | Cash | 5 | |
+| | Trade receivables | | 5 |
+
+Gross profit = Sales − COGS = 8 − 5 = 3 lakh.
+
+Gross margin = gross profit / sales = 3 / 8 = 0.375, which is 37.5%.
+
+Receivable outstanding = 8 − 5 = 3 lakh. Notice that profit (3 lakh) is recognised at the sale, not at collection. Cash received is only 5 lakh.
+
+<Result expr="8-5" value={3} unit="lakh" />
+
+<Result expr="gross_margin(8,5)*100" value={37.5} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Period-end adjustments: depreciation, prepaid insurance, accrued salary" time="12 min" difficulty="medium">
+
+A fictional firm, Kaveri Textiles Ltd, closes its books on 31 March. Three adjustments are needed:
+
+1. A machine costing ₹24 lakh, salvage value ₹4 lakh, useful life 5 years, straight-line depreciation. Find the annual charge and the book value after 2 years.
+2. An insurance policy of ₹1.8 lakh for 12 months was paid on 1 October. Find the expense for October to March (6 months) and the prepaid balance left.
+3. Monthly salary is ₹2.4 lakh. The last 15 days of March are unpaid. Find the accrued salary.
+
+**Solution**
+
+Depreciation: (24 − 4) / 5 = 4 lakh a year. Entry: Dr Depreciation expense 4, Cr Accumulated depreciation 4. No cash moves.
+
+After 2 years, accumulated depreciation = 8 lakh, so book value = 24 − 8 = 16 lakh.
+
+Prepaid insurance: expense for 6 of 12 months = 1.8 × 6 / 12 = 0.9 lakh. Entry: Dr Insurance expense 0.9, Cr Prepaid insurance 0.9. Prepaid balance left = 1.8 − 0.9 = 0.9 lakh (an asset).
+
+Accrued salary: 15 of 30 days = 2.4 × 15 / 30 = 1.2 lakh. Entry: Dr Salaries expense 1.2, Cr Salaries payable 1.2.
+
+<Result expr="sl_depreciation(24,4,5)" value={4} unit="lakh" />
+
+<Result expr="24-2*sl_depreciation(24,4,5)" value={16} unit="lakh" />
+
+<Result expr="1.8*6/12" value={0.9} unit="lakh" />
+
+<Result expr="2.4*15/30" value={1.2} unit="lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Detective work: why is the trial balance out?" time="10 min" difficulty="hard">
+
+A trial balance shows total debits of ₹15,62,400 and total credits of ₹15,62,130. The difference is ₹270.
+
+Part A: A payment of ₹4,850 was posted on the credit side as ₹4,580 (digits swapped), and the debit side was correct. Confirm that this explains the gap.
+
+Part B: A ₹36,000 credit was posted to a ledger but its matching debit was never posted. What would the gap look like?
+
+**Solution**
+
+Part A: The gap is 1,562,400 − 1,562,130 = 270, with debits higher. Credits are ₹270 too low, which matches the credit side carrying ₹4,580 instead of ₹4,850. A transposition error (two digits swapped) always gives a difference divisible by 9, and 270 / 9 = 30, so the pattern fits. Here 4,850 − 4,580 = 270 confirms the swap size.
+
+<Result expr="1562400-1562130" value={270} unit="₹" />
+
+<Result expr="4850-4580" value={270} unit="₹" />
+
+Part B: A one-sided credit of ₹36,000 leaves credits higher than debits by exactly ₹36,000, the amount of that one entry. A gap that equals one journal amount points to a one-sided or omitted entry, so you would search the journal for a ₹36,000 entry with only one side posted. (36,000 is also divisible by 9, so divisibility alone never identifies the cause.)
+
+<Result expr="36000" value={36000} unit="₹" />
+
+<Callout type="verify" title="Verify on the day">
+
+Check the trial balance difference first. Does it equal a single journal amount? Then suspect a one-sided or omitted entry and search for that amount. Is it divisible by 9? Then suspect a transposition, but many gaps pass this test too, so confirm against the source document before you correct anything.
+
+</Callout>
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Reversing Dr and Cr for liabilities**: a loan received is a credit to Bank loan, not a debit. Cash goes up with a debit.
+- **Recording profit at collection**: a credit sale recognises revenue at the sale. Cash comes later and clears receivables.
+- **Forgetting the adjusting entry**: a prepaid expense left in full on the balance sheet overstates profit for the current period.
+- **Treating depreciation as cash**: depreciation is a non-cash expense. Its entry never touches Cash.
+- **Assuming a balanced trial balance means no errors**: it catches only one-sided and unequal entries.
+
+## Practice questions
+
+Work through these before the mini quiz. Show each journal entry in Dr and Cr form.
+
+<PracticeSet lesson="m1-journal-entries" />
+
+## Mini quiz
+
+Quick check on the core rules. Answer without notes first.
+
+<MiniQuiz lesson="m1-journal-entries" />
+
+## L3 Interview angle
+
+Interviewers at consulting-style firms often test whether you understand accounting as a system rather than as memorised rules. They push on three things: why the entries balance, what a credit sale does to cash versus profit, and what a non-cash expense does to the statements. Answer with the mechanism first, then a short example with a number.
+
+<InterviewAngle lesson="m1-journal-entries" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "zerodha-varsity", note: "Fundamental Analysis module: how to read the financial statements that these entries produce" },
+  { link: "khan-finance", note: "Free finance and accounting lessons: debit and credit basics and simple ledgers" },
+  { link: "cfi-resources", note: "Free accounting articles: journal entries, trial balance and adjusting entries" },
+  { link: "icai-home", note: "Ind AS guidance from the Institute of Chartered Accountants of India; check the current text before quoting any standard" }
+]} />

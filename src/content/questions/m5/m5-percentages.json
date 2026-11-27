@@ -1,0 +1,1073 @@
+{
+ "lesson": "m5-percentages",
+ "module": "m5",
+ "practice": [
+  {
+   "id": "m5-percentages-p01",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Find 12.5% of ₹8,00,000. Tip: 12.5% is the same as 1/8, so use the fraction table.",
+   "options": [
+    "₹80,000 (took 1/10)",
+    "₹64,000 (took 8%)",
+    "₹1,00,000 (1/8 of ₹8,00,000)",
+    "₹1,25,000 (used ₹10 lakh as the base)"
+   ],
+   "correctIndex": 2,
+   "answer": 100000,
+   "check": "pct_of(12.5, 800000)",
+   "unit": "₹",
+   "hint": "12.5% = 1/8, so divide the amount by 8.",
+   "solutionSteps": [
+    "Recognise 12.5% as 1/8 from the fraction table.",
+    "Divide ₹8,00,000 by 8 to get ₹1,00,000.",
+    "Cross-check by adding 10% of the base and 2.5% of the base, which gives the same figure."
+   ],
+   "commonMistake": "Dividing by 10 (treating 12.5% as roughly 10%) or using 8% by mistake.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 35,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "fractions"
+   ]
+  },
+  {
+   "id": "m5-percentages-p02",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Find 36% of 250. Tip: x% of y equals y% of x, so you can swap the two to make the maths easier.",
+   "options": [
+    "9 (25% of 36)",
+    "90 (250% of 36)",
+    "86.4 (36% of 240)",
+    "100 (40% of 250)"
+   ],
+   "correctIndex": 1,
+   "answer": 90,
+   "check": "pct_of(36, 250)",
+   "unit": "units",
+   "hint": "Swap the numbers: 36% of 250 is the same as 250% of 36.",
+   "solutionSteps": [
+    "Apply the swap rule x% of y = y% of x.",
+    "250% of 36 is 2.5 times 36, which gives 90.",
+    "Confirm: 36% of 250 gives the same value as the swapped form."
+   ],
+   "commonMistake": "Shifting the decimal point (reading 25% of 36 as the answer) or treating 36% of 240 as the same question.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "multiplier"
+   ]
+  },
+  {
+   "id": "m5-percentages-p03",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A kirana store's monthly bill of ₹4,500 rises by 18%. What is the new bill? Use the multiplier method.",
+   "options": [
+    "₹4,518 (added 18 rupees, not 18%)",
+    "₹5,400 (took 20%)",
+    "₹3,690 (cut by 18%)",
+    "₹5,310 (multiplier 1.18)"
+   ],
+   "correctIndex": 3,
+   "answer": 5310,
+   "check": "4500*1.18",
+   "unit": "₹",
+   "hint": "A rise of 18% means the multiplier is 1.18.",
+   "solutionSteps": [
+    "Multiplier for +18% is 1.18.",
+    "₹4,500 times 1.18 gives ₹5,310."
+   ],
+   "commonMistake": "Adding 18 rupees instead of 18% of the bill.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 35,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "multiplier"
+   ]
+  },
+  {
+   "id": "m5-percentages-p04",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Revenue of Brahma Logistics rises 20% in April and then falls 10% in May. What is the net % change over the two months?",
+   "options": [
+    "10% (simply 20 minus 10)",
+    "30% (just added 20 and 10)",
+    "8.0% net rise",
+    "-8% (sign reversed)"
+   ],
+   "correctIndex": 2,
+   "answer": 8.0,
+   "check": "successive_pct(20, -10)",
+   "unit": "%",
+   "hint": "Multiply the two multipliers, do not add the percentages.",
+   "solutionSteps": [
+    "Multipliers are 1.20 for the rise and 0.90 for the fall.",
+    "Net multiplier is 1.08, so the net change is 8.0%."
+   ],
+   "commonMistake": "Adding or subtracting the two percentages (20 minus 10 gives 10) instead of compounding them.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "successive-change"
+   ]
+  },
+  {
+   "id": "m5-percentages-p05",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "Ananya scored 360 out of 480 marks in an internal exam. What is her percentage?",
+   "answer": 75.0,
+   "check": "pct(360, 480)",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "Percentage = part divided by whole, times 100.",
+   "solutionSteps": [
+    "Part is 360 and whole is 480.",
+    "360 divided by 480, times 100, gives 75.00%."
+   ],
+   "commonMistake": "Flipping the ratio (480 over 360) or using the wrong total.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 40,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "pass-fail"
+   ]
+  },
+  {
+   "id": "m5-percentages-p06",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A monthly budget of ₹80,000 is split as: rent 35%, food 25% and transport 10%. The rest is saved. How much is saved each month?",
+   "options": [
+    "₹24,000 (rest after 70% is spent)",
+    "₹56,000 (the 70% spent, not saved)",
+    "₹16,000 (took only 20%)",
+    "₹40,000 (took 50%)"
+   ],
+   "correctIndex": 0,
+   "answer": 24000,
+   "check": "80000*(1-0.35-0.25-0.10)",
+   "unit": "₹",
+   "hint": "Add the three spends, subtract from 100%, then take that share of the budget.",
+   "solutionSteps": [
+    "Total spent is 70% of the budget.",
+    "Savings = 30% of ₹80,000, which is ₹24,000."
+   ],
+   "commonMistake": "Taking the 70% spent as the savings, or stopping after the first item.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "expenditure-split"
+   ]
+  },
+  {
+   "id": "m5-percentages-p07",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "What is ₹1,00,000 as a percent of ₹6,00,000? Give your answer to two decimals.",
+   "options": [
+    "600% (ratio inverted)",
+    "1.67% (decimal slip)",
+    "20% (took 1/5)",
+    "16.67% (1/6 of ₹6,00,000)"
+   ],
+   "correctIndex": 3,
+   "answer": 16.67,
+   "check": "pct(100000, 600000)",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "1/6 is about 16.67%. Use the fraction table.",
+   "solutionSteps": [
+    "1,00,000 out of 6,00,000 is the fraction 1/6.",
+    "1/6 as a percent is 16.67%."
+   ],
+   "commonMistake": "Inverting the ratio (600%) or misplacing the decimal point.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 40,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "fractions"
+   ]
+  },
+  {
+   "id": "m5-percentages-p08",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Kaveri Textiles' sales move +10% in Q1, -20% in Q2 and +25% in Q3. What is the net % change across the three quarters?",
+   "options": [
+    "15% (just added the three changes)",
+    "10.0% net rise",
+    "-10% (net fall)",
+    "0% (ignored the first change)"
+   ],
+   "correctIndex": 1,
+   "answer": 10.0,
+   "check": "successive_pct(10, -20, 25)",
+   "unit": "%",
+   "hint": "Chain the three multipliers 1.10, 0.80 and 1.25.",
+   "solutionSteps": [
+    "Net multiplier = 1.10 times 0.80 times 1.25, which is 1.10.",
+    "Net change = 10.0%."
+   ],
+   "commonMistake": "Adding the three percentages (15%) or ignoring the first change because it looks small.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "successive-change",
+    "three-step"
+   ]
+  },
+  {
+   "id": "m5-percentages-p09",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A stationery item's price rises 20% and then falls 20%. What is the final % change in price?",
+   "options": [
+    "0% (the two changes cancel)",
+    "-40% (added the two changes)",
+    "-4.0% (a net fall)",
+    "4% (a net rise)"
+   ],
+   "correctIndex": 2,
+   "answer": -4.0,
+   "check": "successive_pct(20, -20)",
+   "unit": "%",
+   "hint": "The fall is applied to the higher price, so the two changes do not cancel out.",
+   "solutionSteps": [
+    "Multiplier route: 1.20 times 0.80 gives 0.96.",
+    "Final change = -4.0%, a small fall."
+   ],
+   "commonMistake": "Saying the two changes cancel out to 0%, or adding the percentages to get 40%.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "increase-then-decrease"
+   ]
+  },
+  {
+   "id": "m5-percentages-p10",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The price of cooking oil rises 25%. By what % must a household cut its oil consumption to keep its monthly oil spend unchanged?",
+   "options": [
+    "25% cut (same as the price rise)",
+    "33.33% cut (25 ÷ 75)",
+    "20.00% cut (25 ÷ 125)",
+    "15% cut (guessed)"
+   ],
+   "correctIndex": 2,
+   "answer": 20.0,
+   "check": "100*25/(100+25)",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "Spend stays the same, so the cut equals x divided by (100 plus x).",
+   "solutionSteps": [
+    "Keep spend equal: new price times new quantity equals old spend.",
+    "Cut % = 25 divided by 125, times 100, which is 20.00%."
+   ],
+   "commonMistake": "Cutting by the same 25% as the price rise, or dividing by 75.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "price-consumption"
+   ]
+  },
+  {
+   "id": "m5-percentages-p11",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Sales at Brahma Logistics (A) are 25% more than sales at Kaveri Textiles (B). By what % is B less than A?",
+   "options": [
+    "25% (same 25 reused)",
+    "20.00% (100 against 125)",
+    "16.67% (25 out of 150, wrong base)",
+    "33.33% (25 ÷ 75, wrong base)"
+   ],
+   "correctIndex": 1,
+   "answer": 20.0,
+   "check": "-pct_change(125, 100)",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "The base is A, not B. Take the gap as a share of A.",
+   "solutionSteps": [
+    "Set A = 125 and B = 100 (A is 25% more than B). The gap is measured against A, the base.",
+    "Gap = 25 out of 125, which is 20.00% of A."
+   ],
+   "commonMistake": "Using B as the base and reusing 25%.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "base-effect"
+   ]
+  },
+  {
+   "id": "m5-percentages-p12",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The margin of Kaveri Textiles rose from 12% to 15% of sales. What is the rise in percentage points, and what is the relative rise in margin?",
+   "options": [
+    "3 pp (25% relative rise)",
+    "25 pp (relative rise read as points)",
+    "12 pp (took the old margin)",
+    "15 pp (took the new margin)"
+   ],
+   "correctIndex": 0,
+   "answer": 3,
+   "check": "pct_points(12, 15)",
+   "unit": "pp",
+   "hint": "Percentage points are a simple difference. Relative rise divides that difference by the old margin.",
+   "solutionSteps": [
+    "Difference of the two margins is 3 percentage points.",
+    "Relative rise = 3 divided by 12, times 100, which is 25%."
+   ],
+   "commonMistake": "Calling the 3 point change a 3% rise, or quoting the relative rise as points.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 65,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "percentage-points"
+   ]
+  },
+  {
+   "id": "m5-percentages-p13",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "After a 20% hike, Ananya's salary is ₹60,000. What was her salary before the hike?",
+   "options": [
+    "₹48,000 (took 20% off)",
+    "₹72,000 (added 20% again)",
+    "₹45,000 (took 25% off)",
+    "₹50,000 (60,000 ÷ 1.2)"
+   ],
+   "correctIndex": 3,
+   "answer": 50000,
+   "check": "reverse_pct(60000, 20)",
+   "unit": "₹",
+   "hint": "The hike is on the old salary, so divide the final salary by the multiplier 1.20.",
+   "solutionSteps": [
+    "Old salary times 1.20 equals ₹60,000.",
+    "Old salary = 60,000 divided by 1.20, which is ₹50,000."
+   ],
+   "commonMistake": "Taking 20% off ₹60,000 instead of dividing by 1.20.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "reverse-percent"
+   ]
+  },
+  {
+   "id": "m5-percentages-p14",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Kaveri Textiles' market share fell from 20% to 16% while the total market grew 25%. What is the % change in its absolute sales?",
+   "options": [
+    "-4% (drop in share points, ignored market growth)",
+    "-20% (drop in share only)",
+    "0% (no change in sales)",
+    "25% (only the market growth)"
+   ],
+   "correctIndex": 2,
+   "answer": 0,
+   "check": "pct_change(20, 16*1.25)",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "Sales = share times total market. Compare share times market in both years.",
+   "solutionSteps": [
+    "Old sales = 20 times market, new sales = 16 times (1.25 times market).",
+    "16 times 1.25 is 20, same as 20, so the change is 0%."
+   ],
+   "commonMistake": "Looking only at the share drop and ignoring the market growth.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "market-share"
+   ]
+  },
+  {
+   "id": "m5-percentages-p15",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Ravi's gross salary is ₹50,000 a month. Deductions are 12% first, then 5% of the remaining amount. What is his take-home pay?",
+   "options": [
+    "₹41,500 (added 12% and 5%)",
+    "₹41,800 (sequential deductions)",
+    "₹44,000 (only 12% deducted)",
+    "₹47,500 (only 5% deducted)"
+   ],
+   "correctIndex": 1,
+   "answer": 41800,
+   "check": "50000*(1-0.12)*(1-0.05)",
+   "tolerance": 1,
+   "unit": "₹",
+   "hint": "Apply the second deduction to what is left after the first, not to the gross.",
+   "solutionSteps": [
+    "After 12% off, 88% remains.",
+    "After a further 5% off that amount, the take-home is ₹41,800."
+   ],
+   "commonMistake": "Adding the two deduction percentages (17%) instead of applying them one after another.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "salary-deduction"
+   ]
+  },
+  {
+   "id": "m5-percentages-p16",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Use the table. What share of total revenue comes from Advisory and Others together?",
+   "data": {
+    "kind": "table",
+    "title": "Revenue by segment, FY26",
+    "columns": [
+     "Segment",
+     "Revenue (₹ cr)"
+    ],
+    "rows": [
+     [
+      "Lending",
+      240
+     ],
+     [
+      "Insurance",
+      120
+     ],
+     [
+      "Advisory",
+      90
+     ],
+     [
+      "Others",
+      50
+     ]
+    ],
+    "unit": "₹ cr"
+   },
+   "options": [
+    "28.0% (140 of 500)",
+    "18% (only Advisory)",
+    "31.8% (140 over 440, wrong total)",
+    "50% (read Others' ₹50 cr as 50%)"
+   ],
+   "correctIndex": 0,
+   "answer": 28.0,
+   "check": "pct(90+50, 240+120+90+50)",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "Find the total, then add the two segments and divide.",
+   "solutionSteps": [
+    "Total revenue is the sum of all four segments.",
+    "Advisory plus Others is 140, and 140 out of the total gives 28.0%."
+   ],
+   "commonMistake": "Using only Advisory, or dividing by the wrong total.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "revenue-mix"
+   ]
+  },
+  {
+   "id": "m5-percentages-p17",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "30% of 40% of a number is ₹36,000. What is the number?",
+   "answer": 300000,
+   "check": "36000/(0.3*0.4)",
+   "tolerance": 1,
+   "unit": "₹",
+   "hint": "Undo the chain: divide by 0.30 and then by 0.40, or divide by their product.",
+   "solutionSteps": [
+    "Product of the two fractions is 0.30 times 0.40 = 0.12.",
+    "Number = 36,000 divided by 0.12, which is ₹3,00,000."
+   ],
+   "commonMistake": "Dividing by only one of the two percentages.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 100,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "percent-of-percent"
+   ]
+  },
+  {
+   "id": "m5-percentages-p18",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Meerpur town had 2,00,000 residents in 2020. Its population grows 10% in 2021, grows 10% in 2022 and then falls 20% in 2023. What is the population in 2023?",
+   "options": [
+    "2,00,000 people (growth and fall cancel)",
+    "1,93,600 people",
+    "1,92,000 people (took 20% as total growth)",
+    "1,76,000 people (only one year of growth)"
+   ],
+   "correctIndex": 1,
+   "answer": 193600,
+   "check": "200000*1.1*1.1*0.8",
+   "tolerance": 1,
+   "unit": "people",
+   "hint": "Multiply the three multipliers in turn. Growth and fall do not cancel.",
+   "solutionSteps": [
+    "Multipliers are 1.10, 1.10 and 0.80.",
+    "Population in 2023 = 2,00,000 times 1.10 times 1.10 times 0.80, which is 1,93,600."
+   ],
+   "commonMistake": "Adding the three percentages (+10, +10, -20) and getting no change.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 110,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "population-growth"
+   ]
+  },
+  {
+   "id": "m5-percentages-p19",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "X is 40% of Y, and Y is 25% of Z. X is what % of Z?",
+   "options": [
+    "10.0% (40% of 25%)",
+    "65% (added 40 and 25)",
+    "62.5% (25 ÷ 40, inverted ratio)",
+    "16% (40% of 40%)"
+   ],
+   "correctIndex": 0,
+   "answer": 10.0,
+   "check": "40*25/100",
+   "unit": "%",
+   "hint": "Chain the two percentages: multiply the fractions.",
+   "solutionSteps": [
+    "X = 0.40 times Y, and Y = 0.25 times Z.",
+    "So X = 10.0% of Z."
+   ],
+   "commonMistake": "Adding the two percentages (65%) or inverting the second ratio (62.5%).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 100,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "ratio-of-percentages"
+   ]
+  },
+  {
+   "id": "m5-percentages-p20",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "Meera has scored 310 marks in four papers of 100 marks each. For 75% overall across five papers of 100 marks each, how many marks must she score in the fifth paper?",
+   "answer": 65,
+   "check": "0.75*500-310",
+   "tolerance": 0.01,
+   "unit": "marks",
+   "hint": "Find the total needed for 75% across five papers, then subtract what she already has.",
+   "solutionSteps": [
+    "Total for five papers is 500, and 75% of that is 375.",
+    "Marks needed in the fifth paper = 375 minus 310, which is 65."
+   ],
+   "commonMistake": "Calculating 75% of only one paper, or forgetting to subtract the marks already scored.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 110,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "target-marks"
+   ]
+  },
+  {
+   "id": "m5-percentages-p21",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Alloy A is 30% copper and alloy B is 50% copper. 2 kg of A is mixed with 3 kg of B. What is the copper % of the mix?",
+   "options": [
+    "42.0% (weighted by kg)",
+    "40% (simple average of 30 and 50)",
+    "38% (weights swapped)",
+    "35% (divided by 6 by mistake)"
+   ],
+   "correctIndex": 0,
+   "answer": 42.0,
+   "check": "(2*30+3*50)/(2+3)",
+   "unit": "%",
+   "hint": "Weight each alloy by its mass, then divide by the total mass.",
+   "solutionSteps": [
+    "Copper in the mix = 2 times 30 plus 3 times 50, which is 210 in units of percent kg.",
+    "Divide by the total 5 kg to get 42.0%."
+   ],
+   "commonMistake": "Taking a simple average of 30 and 50, which ignores the weights.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 110,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "mixtures"
+   ]
+  },
+  {
+   "id": "m5-percentages-p22",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Use the table. What is the % change in total revenue from FY25 to FY26?",
+   "data": {
+    "kind": "table",
+    "title": "Regional revenue",
+    "columns": [
+     "Region",
+     "FY25 (₹ cr)",
+     "FY26 (₹ cr)"
+    ],
+    "rows": [
+     [
+      "North",
+      180,
+      210
+     ],
+     [
+      "South",
+      140,
+      126
+     ],
+     [
+      "West",
+      120,
+      150
+     ],
+     [
+      "East",
+      60,
+      54
+     ]
+    ],
+    "unit": "₹ cr"
+   },
+   "options": [
+    "5.4% (average of the regional % changes)",
+    "-8.0% (sign reversed)",
+    "25% (only the West rise)",
+    "8.0% (500 to 540)"
+   ],
+   "correctIndex": 3,
+   "answer": 8.0,
+   "check": "pct_change(180+140+120+60, 210+126+150+54)",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "Sum each year first. Do not average the regional percentages.",
+   "solutionSteps": [
+    "FY25 total is 500 and FY26 total is 540.",
+    "Change = 40 out of 500, which is 8.0%."
+   ],
+   "commonMistake": "Averaging the four regional percentage changes, which gives a different answer.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 110,
+   "tags": [
+    "speed-maths",
+    "percentages",
+    "table-growth"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "m5-percentages-q01",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Brahma Logistics has 1,200 employees. 35% work in sales and 40% work in operations. The rest work in support. How many employees work in support?",
+   "options": [
+    "300 employees",
+    "480 employees",
+    "420 employees",
+    "660 employees"
+   ],
+   "correctIndex": 0,
+   "answer": 300,
+   "check": "1200*(1-0.35-0.40)",
+   "tolerance": 0.01,
+   "unit": "employees",
+   "hint": "Add the two named shares, then take the remaining share of 1,200. Do not take 35% or 40% of 1,200.",
+   "solutionSteps": [
+    "Sales plus operations = 35% + 40% = 75%.",
+    "Support = 100% - 75% = 25%.",
+    "Shortcut: 25% is one quarter, so 1,200 / 4 = 300."
+   ],
+   "commonMistake": "Taking 40% of 1,200 (480) because it is the biggest share. The question asks for the leftover share, not one named team.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "remainder"
+   ]
+  },
+  {
+   "id": "m5-percentages-q02",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A food delivery team forecast 240 orders for a day. The actual orders were 210. What is the forecast error as a percentage of actual orders? Round to 2 decimals.",
+   "options": [
+    "12.5%",
+    "14.29%",
+    "28.57%",
+    "16.67%"
+   ],
+   "correctIndex": 1,
+   "check": "abs(240-210)/210*100",
+   "tolerance": 0.01,
+   "hint": "The base is the actual orders (210), not the forecast (240). The error is the gap between the two numbers.",
+   "solutionSteps": [
+    "Gap = 240 - 210 = 30 orders.",
+    "Error as % of actual = 30 / 210 x 100 = 14.29%.",
+    "Shortcut: 30 / 210 is about 1/7, and 1/7 is about 14.29%."
+   ],
+   "commonMistake": "Dividing by the forecast (30 / 240 = 12.5%). Forecast error is measured against what actually happened.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 55,
+   "tags": [
+    "speed-maths",
+    "base-selection"
+   ]
+  },
+  {
+   "id": "m5-percentages-q03",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Monthly active users of a delivery app fell from 8,400 to 7,140. What is the percentage fall?",
+   "options": [
+    "17.65%",
+    "20%",
+    "15%",
+    "25%"
+   ],
+   "correctIndex": 2,
+   "check": "abs(pct_change(8400,7140))",
+   "tolerance": 0.01,
+   "hint": "Find the fall first, then divide by the starting number (8,400), not the ending number.",
+   "solutionSteps": [
+    "Fall = 8,400 - 7,140 = 1,260.",
+    "Percentage fall = 1,260 / 8,400 x 100 = 15%.",
+    "Shortcut: 15% of 8,400 is 1,260 (10% is 840, 5% is 420, total 1,260)."
+   ],
+   "commonMistake": "Dividing the fall by the new value (1,260 / 7,140 = 17.65%). The base for a fall is always the old value.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "percent-change"
+   ]
+  },
+  {
+   "id": "m5-percentages-q04",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A trader buys a product for ₹1,000 and sets the selling price with a 20% markup on cost. What is the profit as a percentage of the selling price? Round to 2 decimals.",
+   "options": [
+    "20%",
+    "18%",
+    "25%",
+    "16.67%"
+   ],
+   "correctIndex": 3,
+   "check": "(1000*1.2-1000)/(1000*1.2)*100",
+   "tolerance": 0.01,
+   "hint": "Work out the selling price first. The profit is then divided by the selling price, not by the cost.",
+   "solutionSteps": [
+    "Selling price = 1,000 x 1.20 = ₹1,200.",
+    "Profit = 1,200 - 1,000 = ₹200.",
+    "Profit on selling price = 200 / 1,200 x 100 = 16.67%.",
+    "Shortcut: 20% markup on cost gives a margin of 1/6 on the selling price, and 1/6 is 16.67%."
+   ],
+   "commonMistake": "Answering 20%. The 20% is a markup on cost, and a markup is not the same as a margin on selling price.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 65,
+   "tags": [
+    "speed-maths",
+    "markup-vs-margin"
+   ]
+  },
+  {
+   "id": "m5-percentages-q05",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Kaveri Textiles starts the year with 800 staff. During the year 15% of staff leave, and the firm hires 150 new people. What is the percentage change in headcount over the year? Give the answer to 2 decimals.",
+   "answer": 3.75,
+   "check": "pct_change(800, 800*0.85+150)",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "Work out the year-end headcount first: leavers come off the opening number, then hires are added.",
+   "solutionSteps": [
+    "Leavers = 15% of 800 = 120, so 680 staff remain.",
+    "Year-end headcount = 680 + 150 = 830.",
+    "Change = 830 - 800 = 30, and 30 / 800 x 100 = 3.75%."
+   ],
+   "commonMistake": "Taking the net hiring of 150 - 120 = 30 and calling it 30%. The percentage must be taken on the opening headcount of 800.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "business-framing"
+   ]
+  },
+  {
+   "id": "m5-percentages-q06",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The price of a toy rose 10% in April and then rose another 10% in October. It now sells for ₹4,840. What was the price before the two rises?",
+   "options": [
+    "₹4,000",
+    "₹4,400",
+    "₹4,033",
+    "₹3,920"
+   ],
+   "correctIndex": 0,
+   "check": "reverse_pct(reverse_pct(4840,10),10)",
+   "tolerance": 0.01,
+   "unit": "₹",
+   "hint": "Undo each rise in turn, dividing by 1.10 each time. Do not subtract 10% of the final price.",
+   "solutionSteps": [
+    "Two rises of 10% multiply the price by 1.10 x 1.10 = 1.21.",
+    "Original = 4,840 / 1.21 = ₹4,000.",
+    "Shortcut: 1.21 x 4,000 = 4,840, so the original is 4,000."
+   ],
+   "commonMistake": "Dividing by 1.2 (treating the two rises as one 20% rise) or taking 10% off twice. Each rise compounds on the previous price.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "reverse-percent"
+   ]
+  },
+  {
+   "id": "m5-percentages-q07",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Kaveri Textiles had revenue of ₹500 crore and costs of ₹400 crore. Next year revenue grows 25% and costs grow 20%. By what percentage does profit grow?",
+   "options": [
+    "5%",
+    "45%",
+    "25%",
+    "20%"
+   ],
+   "correctIndex": 1,
+   "check": "pct_change(500-400, 625-480)",
+   "tolerance": 0.01,
+   "hint": "Compute profit in both years (revenue minus cost), then take the change on the old profit of ₹100 crore.",
+   "solutionSteps": [
+    "This year profit = 500 - 400 = ₹100 crore.",
+    "Next year revenue = 500 x 1.25 = ₹625 crore; costs = 400 x 1.20 = ₹480 crore.",
+    "Next year profit = 625 - 480 = ₹145 crore.",
+    "Growth = 45 / 100 x 100 = 45%."
+   ],
+   "commonMistake": "Subtracting the growth rates (25% - 20% = 5%). Profit is a gap between two big numbers, so a small cost change moves it by much more.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "operating-leverage"
+   ]
+  },
+  {
+   "id": "m5-percentages-q08",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "How much more is 12.5% of ₹1,600 than 8% of ₹1,000?",
+   "options": [
+    "₹80",
+    "₹128",
+    "₹200",
+    "₹120"
+   ],
+   "correctIndex": 3,
+   "check": "0.125*1600-0.08*1000",
+   "tolerance": 0.01,
+   "unit": "₹",
+   "hint": "12.5% is one eighth, so 12.5% of 1,600 is 1,600 / 8. Then find 8% of 1,000 and subtract.",
+   "solutionSteps": [
+    "12.5% of 1,600 = 1,600 / 8 = ₹200.",
+    "8% of 1,000 = ₹80.",
+    "Difference = 200 - 80 = ₹120."
+   ],
+   "commonMistake": "Taking 8% of 1,600 (₹128) by mixing up the two bases. Each percentage must be applied to its own number.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "fraction-percent"
+   ]
+  },
+  {
+   "id": "m5-percentages-q09",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "A cafe chain's revenue rose 20% this year. Its operating margin rose from 10% to 12%. By what percentage did operating profit grow?",
+   "options": [
+    "20%",
+    "40%",
+    "44%",
+    "22%"
+   ],
+   "correctIndex": 2,
+   "check": "pct_change(10, 120*0.12)",
+   "tolerance": 0.01,
+   "hint": "Take base revenue as 100. Profit = revenue x margin, so compare 100 x 10% with 120 x 12%.",
+   "solutionSteps": [
+    "Old profit = 100 x 10% = 10.",
+    "New profit = 120 x 12% = 14.4.",
+    "Growth = 4.4 / 10 x 100 = 44%.",
+    "Shortcut: revenue multiplier 1.2 x margin multiplier 1.2 = 1.44, so profit is up 44%."
+   ],
+   "commonMistake": "Adding the two changes (20% + 20% = 40%) or treating 10% to 12% as '2%' growth. Margin changes are multipliers that multiply with revenue.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 80,
+   "tags": [
+    "speed-maths",
+    "margin-growth"
+   ]
+  },
+  {
+   "id": "m5-percentages-q10",
+   "module": "m5",
+   "topic": "percentages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "A store's monthly spend on three products last month was: X ₹2 lakh, Y ₹3 lakh, Z ₹5 lakh. This month the prices changed: X up 10%, Y down 5%, Z up 20%. Quantities stay the same. What is the percentage change in the total spend? Give the answer to 1 decimal.",
+   "answer": 10.5,
+   "check": "((2*1.10+3*0.95+5*1.20)-10)/10*100",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "Spend moves in proportion to price when quantities are fixed. Find each new spend, add them, and compare with the old total of ₹10 lakh.",
+   "solutionSteps": [
+    "Old total = 2 + 3 + 5 = ₹10 lakh.",
+    "New X = 2 x 1.10 = ₹2.2 lakh; new Y = 3 x 0.95 = ₹2.85 lakh; new Z = 5 x 1.20 = ₹6 lakh.",
+    "New total = 2.2 + 2.85 + 6 = ₹11.05 lakh.",
+    "Change = 1.05 / 10 x 100 = 10.5%.",
+    "Shortcut: weight each price change by its spend share (X 20%, Y 30%, Z 50%): 0.2 x 10 + 0.3 x (-5) + 0.5 x 20 = 10.5."
+   ],
+   "commonMistake": "Taking the simple average of the three price changes ((10 - 5 + 20) / 3 = 8.33%). A change in total spend is weighted by each product's share of spend.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 100,
+   "tags": [
+    "speed-maths",
+    "weighted-change"
+   ]
+  }
+ ]
+}

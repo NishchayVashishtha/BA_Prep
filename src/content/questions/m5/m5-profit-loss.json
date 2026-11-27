@@ -1,0 +1,1015 @@
+{
+ "lesson": "m5-profit-loss",
+ "module": "m5",
+ "practice": [
+  {
+   "id": "m5-profit-loss-p01",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "An article is bought for ₹800 and sold for ₹920. What is the profit percent?",
+   "options": [
+    "15%",
+    "13.04%",
+    "18%",
+    "20%"
+   ],
+   "correctIndex": 0,
+   "check": "profit_pct(800, 920)",
+   "unit": "%",
+   "hint": "Profit percent is always calculated on the cost price (CP).",
+   "solutionSteps": [
+    "Profit = SP - CP = 920 - 800 = ₹120.",
+    "Profit % = profit / CP x 100 = 120 / 800 x 100 = 15%.",
+    "Shortcut: SP / CP = 920 / 800 = 1.15, so profit is 15%."
+   ],
+   "commonMistake": "Dividing the profit by the selling price (SP) gives 13.04%, which is wrong for profit %.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p02",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "An item costs ₹450 to make. The shop wants a 20% profit on cost. What should the selling price be?",
+   "options": [
+    "₹495",
+    "₹562.50",
+    "₹510",
+    "₹540"
+   ],
+   "correctIndex": 3,
+   "check": "sp_from_profit(450, 20)",
+   "unit": "₹",
+   "hint": "SP = CP x (1 + profit % / 100).",
+   "solutionSteps": [
+    "Profit % is on CP, so SP = 450 x 1.20.",
+    "450 x 1.20 = ₹540.",
+    "Shortcut: 20% of 450 is 90, so SP = 450 + 90 = ₹540."
+   ],
+   "commonMistake": "Taking 20% of the selling price, or dividing by 0.8, gives ₹562.50 which is wrong here.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p03",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A trader sells a bag for ₹340 and makes a loss of 15%. What was the cost price?",
+   "options": [
+    "₹289",
+    "₹400",
+    "₹391",
+    "₹425"
+   ],
+   "correctIndex": 1,
+   "check": "cp_from_sp(340, -15)",
+   "unit": "₹",
+   "hint": "Loss is on CP. SP = CP x (1 - loss % / 100), so CP = SP / (1 - loss %/100).",
+   "solutionSteps": [
+    "SP is 85% of CP, so CP = SP / 0.85.",
+    "CP = 340 / 0.85 = ₹400.",
+    "Check: 15% of 400 is 60, and 400 - 60 = 340."
+   ],
+   "commonMistake": "Multiplying SP by 0.85 gives ₹289, which reverses the direction of the loss.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p04",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "After a 20% discount on the marked price, a jacket sells for ₹1,520. What was the marked price in ₹?",
+   "answer": 1900,
+   "tolerance": 0.01,
+   "check": "mp_from_discount(1520, 20)",
+   "unit": "₹",
+   "hint": "SP is 80% of the marked price (MP).",
+   "solutionSteps": [
+    "SP = MP x 0.80, so MP = SP / 0.80.",
+    "MP = 1520 / 0.80 = ₹1,900.",
+    "Shortcut: for a 20% discount, multiply SP by 5/4, so 1520 x 1.25 = ₹1,900."
+   ],
+   "commonMistake": "Adding 20% to the SP gives ₹1,824, which is wrong because the discount was on the MP.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p05",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Two successive discounts of 20% and 10% are given on a bill. What is the single equivalent discount percent?",
+   "options": [
+    "26%",
+    "27%",
+    "28%",
+    "30%"
+   ],
+   "correctIndex": 2,
+   "check": "-successive_pct(-20, -10)",
+   "unit": "%",
+   "hint": "Successive discounts multiply: remaining = (1 - a) x (1 - b).",
+   "solutionSteps": [
+    "Remaining after 20% off = 0.80. Remaining after 10% more = 0.80 x 0.90 = 0.72.",
+    "So total discount = 100 - 72 = 28%.",
+    "Shortcut: a + b - ab/100 = 20 + 10 - 2 = 28%."
+   ],
+   "commonMistake": "Adding the two discounts gives 30%, which ignores that the second discount is on the reduced price.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p06",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Two radios are each sold for ₹2,400. One is sold at a 20% gain and the other at a 20% loss. What is the net result of both sales?",
+   "options": [
+    "4% loss",
+    "0% (neither gain nor loss)",
+    "2% loss",
+    "8% loss"
+   ],
+   "correctIndex": 0,
+   "check": "abs(successive_pct(20, -20))",
+   "unit": "%",
+   "hint": "Same selling price, equal gain and loss %: the net loss % is x squared / 100.",
+   "solutionSteps": [
+    "Net loss % = 20 x 20 / 100 = 4%.",
+    "Shortcut: equal gain and loss x% always give a net loss of x^2/100 %.",
+    "Check: SP of the gain radio is 1.2 CP and SP of the loss radio is 0.8 CP, so total CP is 2,000 + 3,000 = 5,000 and total SP is 4,800."
+   ],
+   "commonMistake": "Saying there is no loss because the gain and loss are equal is the classic mistake.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p07",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A cost price is ₹1,200. The shopkeeper marks the item 30% above cost, then gives a 20% discount on the marked price. What is his profit percent?",
+   "options": [
+    "3%",
+    "6%",
+    "10%",
+    "4%"
+   ],
+   "correctIndex": 3,
+   "check": "profit_pct(1200, markup_discount_sp(1200, 30, 20))",
+   "unit": "%",
+   "hint": "Apply the markup first, then the discount, on the marked price. Profit % is on CP.",
+   "solutionSteps": [
+    "Marked price = 1200 x 1.30 = ₹1,560.",
+    "After 20% discount, SP = 1560 x 0.80 = ₹1,248.",
+    "Profit = 1248 - 1200 = ₹48, so profit % = 48 / 1200 x 100 = 4%."
+   ],
+   "commonMistake": "Subtracting 30 - 20 = 10% and calling that the profit is the common mistake. Markup and discount do not simply add or subtract.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p08",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Three successive discounts of 10%, 20% and 30% are given on one item. What is the single equivalent discount percent?",
+   "options": [
+    "45%",
+    "49.6%",
+    "50.4%",
+    "60%"
+   ],
+   "correctIndex": 1,
+   "check": "-successive_pct(-10, -20, -30)",
+   "unit": "%",
+   "hint": "Multiply the remaining fractions: (0.9)(0.8)(0.7) gives the final price as a fraction of list.",
+   "solutionSteps": [
+    "Remaining = 0.90 x 0.80 x 0.70 = 0.504.",
+    "Single discount = 100 - 50.4 = 49.6%.",
+    "Shortcut: the equivalent discount is always less than the simple sum of 60%."
+   ],
+   "commonMistake": "Adding 10 + 20 + 30 = 60% overstates the discount because each discount applies to a smaller price.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p09",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A shopkeeper uses a 900 g weight in place of 1 kg while selling, but sells at the cost price per kg. What is his gain percent on the goods he gives?",
+   "options": [
+    "9.09%",
+    "10%",
+    "11.11%",
+    "12.5%"
+   ],
+   "correctIndex": 2,
+   "check": "(1000 - 900) / 900 * 100",
+   "unit": "%",
+   "hint": "Gain % due to a false weight = error / (true weight - error) x 100, where error = 1000 - 900 = 100 g.",
+   "solutionSteps": [
+    "Error = 1000 - 900 = 100 g.",
+    "Gain % = 100 / (1000 - 100) x 100 = 100 / 900 x 100 = 11.11%.",
+    "Shortcut: the gain is error / (true - error), not error / true."
+   ],
+   "commonMistake": "Dividing the error by the true weight gives 10%, which understates the gain.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p10",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A dealer marks his goods 20% above cost. He sells at the marked price per kg but uses a 750 g weight instead of 1 kg. What is his overall gain percent on cost?",
+   "options": [
+    "60%",
+    "20%",
+    "33.33%",
+    "45%"
+   ],
+   "correctIndex": 0,
+   "check": "(1.2 / 0.75 - 1) * 100",
+   "unit": "%",
+   "hint": "Combine the markup and the false weight: customer pays marked price for 1 kg but receives 0.75 kg.",
+   "solutionSteps": [
+    "Cost per kg = c. Marked price per kg = 1.20c.",
+    "Customer pays 1.20c for 1 kg but gets only 0.75 kg, so effective price per actual kg = 1.20c / 0.75 = 1.60c.",
+    "Gain % = (1.60c - c) / c x 100 = 60%."
+   ],
+   "commonMistake": "Ignoring the 20% markup and using only the weight error gives 33.33%, which is incomplete.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p11",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The cost price of 25 pens is equal to the selling price of 20 pens. What is the profit percent?",
+   "options": [
+    "20%",
+    "22%",
+    "30%",
+    "25%"
+   ],
+   "correctIndex": 3,
+   "check": "(25 - 20) / 20 * 100",
+   "unit": "%",
+   "hint": "Use the 'CP of m = SP of n' idea: profit % = (m - n) / n x 100.",
+   "solutionSteps": [
+    "Selling 20 pens brings in the same money as the cost of 25 pens.",
+    "Profit = 25 - 20 = 5 units of CP on a base of 20 units of SP.",
+    "Profit % = 5 / 20 x 100 = 25%."
+   ],
+   "commonMistake": "Dividing by 25 gives 20%, which uses the wrong base. Profit % is taken on the cost of the 20 pens sold.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p12",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "A shop runs a 'buy 3, get 1 free' offer. What single equivalent discount percent does a customer get on the list price?",
+   "answer": 25,
+   "tolerance": 0.01,
+   "check": "(1 - 3/4) * 100",
+   "unit": "%",
+   "hint": "The customer pays for 3 of every 4 items.",
+   "solutionSteps": [
+    "Customer pays for 3 of 4 items, so pays 3/4 of the list price.",
+    "Discount = 1 - 3/4 = 1/4 = 25%.",
+    "Shortcut: free items / total items x 100 = 1/4 x 100 = 25%."
+   ],
+   "commonMistake": "Taking 1/3 as the discount gives 33.33%, but the free item is one out of four items.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p13",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Ravi buys goods from a wholesaler at 20% below a list price of ₹1,500. He sells them for ₹1,650. What is his profit percent?",
+   "options": [
+    "10%",
+    "37.5%",
+    "27.27%",
+    "50%"
+   ],
+   "correctIndex": 1,
+   "check": "profit_pct(1500 * (1 - 20 / 100), 1650)",
+   "unit": "%",
+   "hint": "Find the actual CP first (20% below list), then compute profit % on that CP.",
+   "solutionSteps": [
+    "CP = 1500 x 0.80 = ₹1,200.",
+    "Profit = 1650 - 1200 = ₹450.",
+    "Profit % = 450 / 1200 x 100 = 37.5%."
+   ],
+   "commonMistake": "Using the list price as CP gives 10%, and dividing profit by SP gives 27.27%.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p14",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A trader wants a 25% profit on a cost of ₹960, but he will give a 10% discount on the marked price. At what marked price should he list the item?",
+   "options": [
+    "₹1,200",
+    "₹1,320",
+    "₹1,333.33",
+    "₹1,500"
+   ],
+   "correctIndex": 2,
+   "check": "mp_from_discount(sp_from_profit(960, 25), 10)",
+   "unit": "₹",
+   "hint": "First find the SP needed for 25% profit, then gross it up for the 10% discount.",
+   "solutionSteps": [
+    "Required SP = 960 x 1.25 = ₹1,200.",
+    "SP = MP x 0.90, so MP = 1200 / 0.90 = ₹1,333.33.",
+    "Shortcut: 1200 / 0.9 is about 1333."
+   ],
+   "commonMistake": "Multiplying the SP by 1.10 gives ₹1,320, which reverses the discount.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 80,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p15",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A product has a markup of 25% on its cost price. What is the gross margin on its selling price?",
+   "options": [
+    "20%",
+    "16%",
+    "25%",
+    "33.33%"
+   ],
+   "correctIndex": 0,
+   "check": "25 / (100 + 25) * 100",
+   "unit": "%",
+   "hint": "Margin on SP = markup / (100 + markup) x 100.",
+   "solutionSteps": [
+    "Let CP = 100. SP = 125.",
+    "Margin on SP = (125 - 100) / 125 x 100 = 20%.",
+    "Shortcut: margin = markup / (100 + markup) = 25 / 125 = 20%."
+   ],
+   "commonMistake": "Quoting the 25% markup as the margin mixes up markup on cost with margin on selling price.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p16",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A trader mixes rice costing ₹40 per kg with rice costing ₹60 per kg in the ratio 3:1. He sells the mixture at ₹56 per kg. What is his profit percent?",
+   "options": [
+    "12%",
+    "19.64%",
+    "40%",
+    "24.44%"
+   ],
+   "correctIndex": 3,
+   "check": "(56 - (3 * 40 + 1 * 60) / 4) / ((3 * 40 + 1 * 60) / 4) * 100",
+   "unit": "%",
+   "hint": "Find the weighted average cost of the mixture first, then compute profit % on that cost.",
+   "solutionSteps": [
+    "Mixture CP = (3 x 40 + 1 x 60) / 4 = 180 / 4 = ₹45 per kg.",
+    "Profit per kg = 56 - 45 = ₹11.",
+    "Profit % = 11 / 45 x 100 = 24.44%."
+   ],
+   "commonMistake": "Using a simple average of 40 and 60 gives ₹50 and a wrong answer. Dividing profit by SP gives 19.64%.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p17",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "A dishonest dealer uses a 1.1 kg weight while buying, so he gets 1.1 kg for every 1 kg he pays for. He sells using a 900 g weight, so the customer gets 0.9 kg for every 1 kg paid. Prices per kg are the same. What is his overall gain percent on cost?",
+   "options": [
+    "20%",
+    "22.22%",
+    "10%",
+    "25%"
+   ],
+   "correctIndex": 1,
+   "check": "(1.1 / 0.9 - 1) * 100",
+   "unit": "%",
+   "hint": "Compare the actual cost per real kg with the actual selling price per real kg.",
+   "solutionSteps": [
+    "Real cost per kg bought = c / 1.1. Price the customer pays per real kg = c / 0.9.",
+    "Gain % = (c/0.9 - c/1.1) / (c/1.1) x 100 = (1.1/0.9 - 1) x 100.",
+    "1.1 / 0.9 = 1.2222, so the gain is 22.22%."
+   ],
+   "commonMistake": "Adding the two errors (10% + 10%) gives 20%, which is wrong because the errors compound on different bases.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 110,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p18",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Product A costs ₹200 and is sold at 20% profit; 300 units are sold. Product B costs ₹500 and is sold at 10% profit; 100 units are sold. What is the overall profit percent on total cost?",
+   "options": [
+    "12.5%",
+    "17%",
+    "15.45%",
+    "20%"
+   ],
+   "correctIndex": 2,
+   "check": "(300 * 200 * 0.2 + 100 * 500 * 0.1) / (300 * 200 + 100 * 500) * 100",
+   "unit": "%",
+   "hint": "Total profit / total CP x 100, using units x CP for each product.",
+   "solutionSteps": [
+    "Profit A = 300 x 200 x 0.20 = ₹12,000. CP A = 300 x 200 = ₹60,000.",
+    "Profit B = 100 x 500 x 0.10 = ₹5,000. CP B = 100 x 500 = ₹50,000.",
+    "Overall profit % = 17,000 / 1,10,000 x 100 = 15.45%."
+   ],
+   "commonMistake": "Averaging 20% and 10% gives 15%, but the two products have different cost bases, so a weighted calculation is needed.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 120,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p19",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "The cost of an item rises by 20%, but its selling price stays the same. Earlier the profit was 25% on cost. What is the new profit percent on the new cost?",
+   "options": [
+    "4.17%",
+    "3%",
+    "5%",
+    "20%"
+   ],
+   "correctIndex": 0,
+   "check": "(125 - 120) / 120 * 100",
+   "unit": "%",
+   "hint": "Take the old CP as 100. Then old SP = 125 and new CP = 120.",
+   "solutionSteps": [
+    "Old CP = 100, so old SP = 125.",
+    "New CP = 100 x 1.20 = 120.",
+    "New profit % = (125 - 120) / 120 x 100 = 4.17%."
+   ],
+   "commonMistake": "Saying profit falls by 20 percentage points gives 5%. Profit % must be recalculated on the new, higher cost.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 100,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p20",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "A trader buys 60 kg of sugar at ₹40 per kg. He sells 40% of it at a 10% loss and sells the rest at a gain, so that his overall profit is 20%. What percent gain must he make on the rest?",
+   "options": [
+    "30%",
+    "35%",
+    "50%",
+    "40%"
+   ],
+   "correctIndex": 3,
+   "check": "((2400 * 1.2 - 960 * 0.9) - 36 * 40) / (36 * 40) * 100",
+   "unit": "%",
+   "hint": "Work on total CP and the total SP target. Then find the SP needed from the remaining stock.",
+   "solutionSteps": [
+    "Total CP = 60 x 40 = ₹2,400. Target total SP = 2400 x 1.20 = ₹2,880.",
+    "First 24 kg cost ₹960 and sell at a 10% loss, so SP = 0.90 x 960 = ₹864. Remaining SP needed = 2880 - 864 = ₹2,016.",
+    "Remaining CP = 36 x 40 = ₹1,440, so gain % = (2016 - 1440) / 1440 x 100 = 40%."
+   ],
+   "commonMistake": "Using 20% as the gain on the rest ignores the loss on the first part of the stock.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 120,
+   "tags": [
+    "speed-maths",
+    "profit-loss"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p21",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "The table gives the cost price (CP), selling price (SP) per unit, and units sold for three products. What is the overall profit percent on the total cost of all three products?",
+   "data": {
+    "kind": "table",
+    "title": "Sales of three products",
+    "columns": [
+     "Product",
+     "CP per unit (₹)",
+     "SP per unit (₹)",
+     "Units sold"
+    ],
+    "rows": [
+     [
+      "Pen",
+      20,
+      26,
+      500
+     ],
+     [
+      "Notebook",
+      50,
+      55,
+      200
+     ],
+     [
+      "Bag",
+      400,
+      480,
+      30
+     ]
+    ],
+    "unit": "₹"
+   },
+   "options": [
+    "16.67%",
+    "20%",
+    "22%",
+    "25%"
+   ],
+   "correctIndex": 1,
+   "check": "(500 * (26 - 20) + 200 * (55 - 50) + 30 * (480 - 400)) / (500 * 20 + 200 * 50 + 30 * 400) * 100",
+   "unit": "%",
+   "hint": "Profit = units x (SP - CP) for each product. Divide total profit by total CP, not total SP.",
+   "solutionSteps": [
+    "Profit per product = units x (SP - CP): Pen 500 x 6 = 3,000; Notebook 200 x 5 = 1,000; Bag 30 x 80 = 2,400. Total = ₹6,400.",
+    "Total CP = 500 x 20 + 200 x 50 + 30 x 400 = 10,000 + 10,000 + 12,000 = ₹32,000.",
+    "Overall profit % = 6,400 / 32,000 x 100 = 20%."
+   ],
+   "commonMistake": "Dividing by total SP (₹38,400) gives 16.67%, which uses the wrong base.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 110,
+   "tags": [
+    "speed-maths",
+    "profit-loss",
+    "data-table"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-p22",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "The table shows three stores of one chain. Each store sells the units shown at the profit per unit shown. What is the total profit in ₹ across the three stores?",
+   "data": {
+    "kind": "table",
+    "title": "Store-wise sales",
+    "columns": [
+     "Store",
+     "Units sold",
+     "Profit per unit (₹)"
+    ],
+    "rows": [
+     [
+      "Store North",
+      120,
+      85
+     ],
+     [
+      "Store South",
+      80,
+      140
+     ],
+     [
+      "Store East",
+      200,
+      45
+     ]
+    ],
+    "unit": "₹"
+   },
+   "answer": 30400,
+   "tolerance": 0.01,
+   "check": "120 * 85 + 80 * 140 + 200 * 45",
+   "unit": "₹",
+   "hint": "Total profit = sum of (units x profit per unit) for each store.",
+   "solutionSteps": [
+    "Store North: 120 x 85 = ₹10,200.",
+    "Store South: 80 x 140 = ₹11,200.",
+    "Store East: 200 x 45 = ₹9,000. Total = 10,200 + 11,200 + 9,000 = ₹30,400."
+   ],
+   "commonMistake": "Adding the profit per unit values first, or ignoring units, gives a wrong total.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 100,
+   "tags": [
+    "speed-maths",
+    "profit-loss",
+    "data-table"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "m5-profit-loss-q01",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "The cost of a raw material rises 10% in April and then another 20% in June. By what percent has its cost risen over the original price?",
+   "options": [
+    "30%",
+    "32%",
+    "34%",
+    "36%"
+   ],
+   "correctIndex": 1,
+   "check": "successive_pct(10,20)",
+   "hint": "Do not add 10 and 20. Multiply the growth factors: 1.1 times 1.2.",
+   "solutionSteps": [
+    "Growth factors: 1.10 and 1.20.",
+    "Net factor = 1.10 x 1.20 = 1.32, so the rise is 32%. Shortcut: 10 + 20 + (10 x 20)/100 = 32."
+   ],
+   "commonMistake": "Adding 10 + 20 = 30 and forgetting the cross term 2 (10 x 20)/100.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "successive-change"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-q02",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A trader buys a bag for ₹1,800 and sells it for ₹2,160. What is his profit percent?",
+   "options": [
+    "16.67%",
+    "18%",
+    "20%",
+    "25%"
+   ],
+   "correctIndex": 2,
+   "check": "profit_pct(1800,2160)",
+   "hint": "Profit % is always on cost price, not selling price.",
+   "solutionSteps": [
+    "Profit = 2,160 - 1,800 = ₹360.",
+    "Profit % = 360 / 1,800 x 100 = 20%. (Shortcut: 360 is one-fifth of 1,800, so 20%.)"
+   ],
+   "commonMistake": "Dividing by the selling price (360 / 2,160 = 16.67%).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-q03",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "A kiosk bought an item for ₹1,450 and sold it for ₹1,160. What is the loss percent on cost price? (Enter a positive number.)",
+   "answer": 20.0,
+   "check": "-profit_pct(1450,1160)",
+   "unit": "%",
+   "tolerance": 0.01,
+   "hint": "Loss = CP - SP. Loss % is still calculated on CP.",
+   "solutionSteps": [
+    "Loss = 1,450 - 1,160 = ₹290.",
+    "Loss % = 290 / 1,450 x 100 = 20%. Shortcut: 290 is one-fifth of 1,450."
+   ],
+   "commonMistake": "Dividing the loss by the selling price (290 / 1,160 = 25%).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-q04",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "On a marked price, a shop gives 25% off, and then 10% more off the reduced price. What single discount gives the same final price?",
+   "options": [
+    "30%",
+    "32.5%",
+    "35%",
+    "37.5%"
+   ],
+   "correctIndex": 1,
+   "check": "-successive_pct(-25,-10)",
+   "hint": "The second discount applies to the already reduced price, so do not add the two discounts.",
+   "solutionSteps": [
+    "Remaining after first discount: 75% of MP. After second: 0.75 x 0.9 = 0.675, so 67.5% of MP remains.",
+    "Single discount = 100 - 67.5 = 32.5%. Shortcut: 25 + 10 - (25 x 10)/100 = 32.5."
+   ],
+   "commonMistake": "Answering 35% by adding the two discounts.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "successive-discount"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-q05",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A dealer marks his goods 40% above cost price. What is the maximum discount (on the marked price) he can give without making a loss?",
+   "options": [
+    "40%",
+    "30%",
+    "28.57%",
+    "25%"
+   ],
+   "correctIndex": 2,
+   "check": "(1 - 1/(1+40/100))*100",
+   "tolerance": 0.01,
+   "hint": "Break-even means SP = CP. Find the fraction of MP that equals CP.",
+   "solutionSteps": [
+    "Let CP = 100. MP = 140. For SP = 100, discount = 40 out of 140.",
+    "Discount = 40/140 = 2/7 = 28.57%. Shortcut: discount = markup/(100 + markup) x 100."
+   ],
+   "commonMistake": "Answering 40% (the markup itself) as the discount.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "break-even-discount"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-q06",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The cost price of 9 pens equals the selling price of 6 pens. What is the profit percent on each pen?",
+   "options": [
+    "33.33%",
+    "50%",
+    "40%",
+    "60%"
+   ],
+   "correctIndex": 1,
+   "check": "(9/6-1)*100",
+   "hint": "Write the cost of 9 pens equal to the selling price of 6 pens, then compare per pen.",
+   "solutionSteps": [
+    "Let each pen cost c and sell for s. Then 9c = 6s, so s = 9c/6 = 1.5c.",
+    "Profit % = 0.5c / c = 50%. Shortcut: profit % = (n/m - 1) x 100 = (9/6 - 1) x 100."
+   ],
+   "commonMistake": "Dividing the gain of 3 units by 9 gives 33.33%, which uses the wrong base.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-q07",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A client is quoted a list price of ₹2,000. He gets a 20% trade discount, and then a 5% cash discount on the reduced price. How much does he pay?",
+   "options": [
+    "₹1,500",
+    "₹1,520",
+    "₹1,540",
+    "₹1,600"
+   ],
+   "correctIndex": 1,
+   "check": "2000*(1-0.2)*(1-0.05)",
+   "hint": "Apply the two discounts one after the other, the second on the reduced price.",
+   "solutionSteps": [
+    "After 20% trade discount: 2,000 x 0.8 = ₹1,600.",
+    "After 5% cash discount: 1,600 x 0.95 = ₹1,520. Shortcut: 1,600 minus 5% of 1,600 = 1,600 - 80 = 1,520."
+   ],
+   "commonMistake": "Adding the discounts (25% off gives ₹1,500).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 55,
+   "tags": [
+    "speed-maths",
+    "trade-cash-discount"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-q08",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A stall has fixed costs of ₹24,000 a month. Each unit costs ₹60 to make and sells for ₹100. How many units must it sell to break even?",
+   "options": [
+    "600 units",
+    "400 units",
+    "240 units",
+    "1,200 units"
+   ],
+   "correctIndex": 0,
+   "check": "break_even_units(24000,100,60)",
+   "hint": "Contribution per unit = selling price minus variable cost per unit.",
+   "solutionSteps": [
+    "Contribution per unit = 100 - 60 = ₹40.",
+    "Break-even units = 24,000 / 40 = 600 units."
+   ],
+   "commonMistake": "Dividing fixed cost by the selling price (240) or by the variable cost (400).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "break-even"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-q09",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "A dealer buys goods at ₹40 per kg. He bills ₹50 for each 1 kg, but his scale gives only 800 g. What is his profit percent, taking cost as the price of the 800 g he actually hands over?",
+   "options": [
+    "25%",
+    "50%",
+    "62.5%",
+    "56.25%"
+   ],
+   "correctIndex": 3,
+   "check": "profit_pct(0.8*40,50)",
+   "hint": "Cost is for the 800 g he actually hands over, and revenue is the full ₹50 billed.",
+   "solutionSteps": [
+    "Cost of the goods given = 0.8 kg x ₹40 = ₹32.",
+    "Profit = 50 - 32 = ₹18. Profit % = 18 / 32 x 100 = 56.25%. Shortcut: profit % = (price per billed kg - cost of goods given) / cost of goods given."
+   ],
+   "commonMistake": "Using 1 kg as cost (profit 25%), which ignores the short weight.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "false-weight"
+   ]
+  },
+  {
+   "id": "m5-profit-loss-q10",
+   "module": "m5",
+   "topic": "profit-loss",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "A shop marks goods 40% above cost price. It then gives two successive discounts of 10% each on the marked price. What is the profit percent on cost price? (Enter the number only.)",
+   "answer": 13.4,
+   "check": "profit_pct(100, markup(100,40)*(1-0.10)*(1-0.10))",
+   "unit": "%",
+   "tolerance": 0.01,
+   "hint": "Take CP = 100 so that the numbers are easy. Markup first, then the two discounts.",
+   "solutionSteps": [
+    "CP = 100, MP = 140.",
+    "After two 10% discounts: 140 x 0.9 x 0.9 = 113.4, so profit = 13.4% on cost."
+   ],
+   "commonMistake": "Using one 19% discount (adding the two 10% discounts) or taking the profit on the SP.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "markup-discount"
+   ]
+  }
+ ]
+}

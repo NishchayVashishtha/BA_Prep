@@ -1,0 +1,307 @@
+{
+ "ok": true,
+ "failures": 0,
+ "warnings": 0,
+ "gates": {
+  "result": {
+   "checks": 9,
+   "failures": 0
+  },
+  "numeric": {
+   "checks": 18,
+   "failures": 0
+  },
+  "ids": {
+   "checks": 30,
+   "failures": 0
+  },
+  "flashcard": {
+   "checks": 10,
+   "failures": 0
+  },
+  "counts": {
+   "checks": 5,
+   "failures": 0
+  },
+  "lesson": {
+   "checks": 1,
+   "failures": 0
+  },
+  "banned": {
+   "checks": 4,
+   "failures": 0
+  },
+  "sections": {
+   "checks": 1,
+   "failures": 0
+  },
+  "interview": {
+   "checks": 5,
+   "failures": 0
+  },
+  "links": {
+   "checks": 28,
+   "failures": 0
+  },
+  "question": {
+   "checks": 30,
+   "failures": 0
+  },
+  "components": {
+   "checks": 3,
+   "failures": 0
+  },
+  "urls": {
+   "checks": 4,
+   "failures": 0
+  }
+ },
+ "modules": [
+  {
+   "module": "m1",
+   "lessons": 0,
+   "planned": 5,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m2",
+   "lessons": 1,
+   "planned": 11,
+   "worked": 7,
+   "practice": 20,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "cases": 0
+  },
+  {
+   "module": "m3",
+   "lessons": 0,
+   "planned": 16,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m4",
+   "lessons": 0,
+   "planned": 8,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m5",
+   "lessons": 0,
+   "planned": 11,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m6",
+   "lessons": 0,
+   "planned": 4,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m7",
+   "lessons": 0,
+   "planned": 4,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m8",
+   "lessons": 0,
+   "planned": 6,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m9",
+   "lessons": 0,
+   "planned": 4,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m10",
+   "lessons": 0,
+   "planned": 6,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m11",
+   "lessons": 0,
+   "planned": 10,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  },
+  {
+   "module": "m12",
+   "lessons": 0,
+   "planned": 4,
+   "worked": 0,
+   "practice": 0,
+   "quiz": 0,
+   "flashcards": 0,
+   "interview": 0,
+   "cases": 0
+  }
+ ],
+ "lessons": [
+  {
+   "id": "m2-capm-wacc",
+   "module": "m2",
+   "priority": "P0",
+   "worked": 7,
+   "practice": 20,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  }
+ ],
+ "planned": [
+  "m1-break-even",
+  "m1-depreciation-inventory",
+  "m1-ind-as-ifrs",
+  "m1-revenue-recognition",
+  "m1-unit-economics-cac-ltv",
+  "m10-global-macro-ai-finance",
+  "m10-gst-banking-upi",
+  "m10-ipo-process",
+  "m10-news-reading-daily-note",
+  "m10-regulators-exchanges",
+  "m10-startups-funding-ma",
+  "m11-ctc-clarification",
+  "m11-etiquette-logistics",
+  "m11-fit-story-gap-plan",
+  "m11-hr-bank-star",
+  "m11-internship-cgpa-cs-finance",
+  "m11-ppt-notes-template",
+  "m11-ps-research-checklist",
+  "m11-resume-skill-defence",
+  "m11-story-bank",
+  "m11-tmay-why-answers",
+  "m12-final-24h-checklist",
+  "m12-final-2h-checklist",
+  "m12-mock-analysis-method",
+  "m12-oa-strategy",
+  "m2-capital-budgeting",
+  "m2-cfa-l1-overview",
+  "m2-dcf-step-by-step",
+  "m2-ev-equity-bridge",
+  "m2-lbo-basics",
+  "m2-precedent-transactions",
+  "m2-sensitivity-football-field",
+  "m2-sotp",
+  "m2-terminal-value",
+  "m2-trading-comps",
+  "m2-valuation-multiples",
+  "m3-business-plan",
+  "m3-case-delivery",
+  "m3-due-diligence-commercial-operational",
+  "m3-due-diligence-financial",
+  "m3-feasibility-study",
+  "m3-fundraising-materials",
+  "m3-hypothesis-driven",
+  "m3-investment-appraisal-framework",
+  "m3-investor-types",
+  "m3-ma-framework",
+  "m3-market-entry-framework",
+  "m3-market-sizing",
+  "m3-mece-issue-trees",
+  "m3-pricing-growth-frameworks",
+  "m3-profitability-framework",
+  "m3-red-flags",
+  "m4-excel-functions-reference",
+  "m4-excel-guided-dcf-build",
+  "m4-excel-shortcuts",
+  "m4-excel-three-statement-build",
+  "m4-modelling-best-practice",
+  "m4-ppt-consulting-slides",
+  "m4-ppt-pyramid-storyline",
+  "m4-ppt-worked-storylines",
+  "m5-algebra",
+  "m5-approximation-speed-maths",
+  "m5-data-sufficiency",
+  "m5-di-caselets",
+  "m5-di-line-pie",
+  "m5-mixtures-alligation",
+  "m5-number-system",
+  "m5-pnc",
+  "m5-probability",
+  "m5-time-work",
+  "m5-tsd",
+  "m6-analytical-reasoning",
+  "m6-puzzles",
+  "m6-seating-arrangements",
+  "m6-syllogisms",
+  "m7-business-emails-speaking",
+  "m7-grammar-sentence-correction",
+  "m7-para-jumbles-vocabulary",
+  "m7-reading-comprehension",
+  "m8-dax-revision",
+  "m8-kpi-design",
+  "m8-pandas-revision",
+  "m8-sql-ctes-windows-cohorts",
+  "m8-sql-joins-aggregation",
+  "m8-stats-for-analysts",
+  "m9-ai-dcf-research-demo",
+  "m9-ai-interview-qa",
+  "m9-prompt-library",
+  "m9-verification-confidentiality"
+ ],
+ "errors": {},
+ "warningsByFile": {},
+ "lessonFilter": "m2-capm-wacc"
+}

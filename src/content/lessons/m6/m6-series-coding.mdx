@@ -1,0 +1,223 @@
+---
+id: m6-series-coding
+module: m6
+title: Series & Coding-Decoding
+priority: P0
+estMinutes: 75
+prerequisites: []
+days: [3]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Find the rule behind number and letter series, and crack letter codes, in under a minute each, using the same pattern-spotting you need for KPI trends.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Series rule search order:** gaps (differences) first, then ratios, then squares or cubes with a plus or minus, then two interleaved series (odd and even positions), then Fibonacci type (sum of the last two terms).
+- **Letters:** convert to positions A=1 to Z=26, solve on the numbers, convert back. Opposite letter of position p is $27-p$.
+- **Coding:** find the shift from one example, check it on a second example, then apply it. Never guess a shift from one letter.
+- **Useful forms:** $n(n+1)$ gives 2, 6, 12, 20, 30; $n^2+1$ gives 2, 5, 10, 17, 26; running sum of squares gives 1, 5, 14, 30, 55.
+- **Time:** 45 to 75 seconds per question. If no rule shows after 60 seconds, mark it and move on.
+
+</TLDR>
+
+## Learning objectives
+
+- Name the pattern type of a number series in under 20 seconds (difference, ratio, squares, alternating, Fibonacci type, $n^2 \pm n$).
+- Solve letter series by converting letters to positions and back, including skips and reversals.
+- Solve alphanumeric series by treating the letter part and the number part as two separate series.
+- Decode shift codes, reverse-alphabet codes, number codes and word-to-word codes, and check the shift against a second example.
+
+## Why this matters at PS
+
+A Business Analyst reads numbers that move in patterns: monthly revenue that grows at a steady rate, a cost line that rises by a fixed amount each quarter, a margin that dips and recovers. Spotting the rule behind a series is the same skill as spotting whether a KPI is growing linearly, compounding, or swinging. This lesson trains the habit of checking gaps and ratios before you trust a trend. Logical-reasoning questions are also a common screen in aptitude rounds, so fast answers here save time for the quant section.
+
+## L0 Intuition
+
+A series is a list that follows a rule. Your job is to find the smallest rule that fits every shown term, then apply it once more.
+
+<Callout type="hinglish" title="Soch ka tarika">
+Pehle gap dekho (farq), phir ratio. Agar dono kaam na karein, toh position ke saath square ya cube try karo. Rule ek hi line mein likh sakte ho toh woh sahi rule hai.
+</Callout>
+
+Two checks settle most series within seconds:
+
+1. **Subtract neighbours.** If the gaps are equal, it is an arithmetic pattern. If the gaps grow in a steady way, look at the gaps themselves.
+2. **Divide neighbours.** If the ratio is equal, it is geometric. If not, the rule may add a term or use the position number.
+
+## L1 Mechanics
+
+### Number series patterns
+
+| Pattern | How to spot it | Example | Next term |
+|---|---|---|---|
+| Constant gap | all gaps equal | 5, 9, 13, 17 | 21 |
+| Growing gap | gaps rise by a fixed step | 5, 8, 13, 20, 29 (gaps 3, 5, 7, 9) | 40 |
+| Constant ratio | each term times the same number | 3, 6, 12, 24 | 48 |
+| Squares plus or minus | term is position squared plus or minus a number | 2, 5, 10, 17 ($n^2+1$) | 26 |
+| $n(n+1)$ | products of consecutive numbers | 2, 6, 12, 20, 30 | 42 |
+| Cubes | term is position cubed, maybe plus or minus | 1, 8, 27, 64 | 125 |
+| Alternating (two series) | odd and even positions follow different rules | 2, 6, 4, 8, 6, 10 | 8 |
+| Fibonacci type | each term is the sum of the two before | 3, 4, 7, 11, 18 | 29 |
+| Running sum | each term adds a growing amount | 1, 5, 14, 30 (adds 4, 9, 16) | 55 |
+
+<Callout type="tip" title="Two-series trick">
+If a series looks random, write the odd positions and the even positions on separate lines. Each line is often a simple series.
+</Callout>
+
+### Letter series
+
+Convert each letter to its position: A=1, B=2, ..., Z=26. Solve the gaps on the numbers, then convert back. A jump past Z is a wrap-around only if the question says so; most questions stay inside the alphabet.
+
+- **Skips:** A, C, E, G skips one letter each time, so the gap is 2.
+- **Reversals:** Z, X, U, Q goes back 2, 3, 4, so the backward gap grows.
+- **Alternating:** A, Z, C, X, E, V runs two series: forward letters A, C, E and backward letters Z, X, V.
+
+### Alphanumeric series
+
+Split each term into a letter part and a number part. Solve each part as its own series, then join them. Example: A1, C3, E5, G7 gives letters with gap 2 and numbers with gap 2, so the next term is I9.
+
+### Coding-decoding
+
+| Type | Rule | Check |
+|---|---|---|
+| Letter shift | each letter moves k places | do the same shift on a second example |
+| Reverse alphabet | letter p becomes $27-p$ (A to Z, B to Y) | apply to one letter; it should swap |
+| Number code | each letter is coded by its position, or words by a sum | add positions, do not add the letter order |
+| Word-to-word | the whole code is given for words | find the shift from the pairs |
+| Multi-step | shift, then reverse, etc. | keep the steps in the order given |
+
+<Callout type="mistake" title="Shift direction">
+A shift from DOG to EPH is plus 1. Read the example as "original letter to coded letter" and count forward in the same direction for every letter.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Growing gaps" time="1 min" difficulty="easy">
+
+**Problem:** Find the next term: 4, 7, 12, 19, 28, ?
+
+**Step 1.** Gaps between terms: 3, 5, 7, 9.
+
+**Step 2.** The gaps rise by 2, so the next gap is 11.
+
+**Step 3.** Next term = 28 + 11 = 39.
+
+<Result expr="28+11" value={39} />
+
+</WorkedExample>
+
+<WorkedExample title="Constant ratio" time="1 min" difficulty="easy">
+
+**Problem:** Find the next term: 2, 6, 18, 54, ?
+
+**Step 1.** Ratios: 6/2 = 3, 18/6 = 3, 54/18 = 3.
+
+**Step 2.** Ratio is constant at 3, so multiply the last term by 3.
+
+**Step 3.** Next term = 54 × 3 = 162.
+
+<Result expr="54*3" value={162} />
+
+</WorkedExample>
+
+<WorkedExample title="Product of consecutive numbers" time="2 min" difficulty="medium">
+
+**Problem:** Find the next term: 2, 6, 12, 20, 30, ?
+
+**Step 1.** Write each term as a product: 1×2, 2×3, 3×4, 4×5, 5×6.
+
+**Step 2.** The next product is 6×7.
+
+**Step 3.** Next term = 6 × 7 = 42. The gaps (4, 6, 8, 10) grow by 2, which confirms the rule.
+
+<Result expr="6*7" value={42} />
+
+</WorkedExample>
+
+<WorkedExample title="Letter series with growing skips" time="1 min" difficulty="medium">
+
+**Problem:** Find the next letter: D, F, I, M, ?
+
+**Step 1.** Positions: D=4, F=6, I=9, M=13.
+
+**Step 2.** Gaps: 2, 3, 4. The next gap is 5.
+
+**Step 3.** Next position = 13 + 5 = 18, which is R.
+
+<Result expr="13+5" value={18} />
+
+</WorkedExample>
+
+<WorkedExample title="Shift code" time="1 min" difficulty="easy">
+
+**Problem:** In a code, DOG is written as EPH. How is CAT written?
+
+**Step 1.** Each letter in DOG moves one place forward: D to E, O to P, G to H.
+
+**Step 2.** Apply the same shift to CAT: C to D, A to B, T to U.
+
+**Step 3.** Answer: DBU.
+
+</WorkedExample>
+
+<WorkedExample title="Running sum of squares" time="2 min" difficulty="hard">
+
+**Problem:** Find the next term: 1, 5, 14, 30, ?
+
+**Step 1.** Gaps: 4, 9, 16. These are the squares 2², 3², 4².
+
+**Step 2.** The next gap is 5² = 25.
+
+**Step 3.** Next term = 30 + 25 = 55.
+
+<Result expr="30+25" value={55} />
+
+</WorkedExample>
+
+<WorkedExample title="Letter sum (number code)" time="1 min" difficulty="easy">
+
+**Problem:** With A=1 to Z=26, find the total of the letter positions in BIRD.
+
+**Step 1.** B=2, I=9, R=18, D=4.
+
+**Step 2.** Add: 2 + 9 + 18 + 4.
+
+**Step 3.** Total = 33.
+
+<Result expr="2+9+18+4" value={33} />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Stopping at the first pattern.** A gap of 2 for three terms does not prove a constant gap. Check every gap before you answer.
+- **Using the wrong operation.** In a doubling series, adding the previous term gives a wrong answer. Check the ratio.
+- **Forgetting the position number.** Squares and cubes depend on the position of the term, not on its value.
+- **Mixing up the two series in an alternating pattern.** Split odd and even positions first.
+- **Shifting in the wrong direction.** Check whether the example moves forward or backward.
+- **Reading a letter from the end.** A=1 is at the start; Z=26 is the end. Reverse-alphabet codes swap A with Z.
+- **Using one example to fix a code.** Confirm the shift on a second word before you apply it.
+
+## Practice questions
+
+<PracticeSet lesson="m6-series-coding" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m6-series-coding" />
+
+## L3 Interview angle
+
+Interviewers use logical-reasoning questions to see how you handle an unknown rule under time pressure. They may ask you to explain your steps out loud, so practise saying the rule in one sentence.
+
+<InterviewAngle lesson="m6-series-coding" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "preplounge", note: "Reasoning practice sets; check the current question format before the OA" }]} />
+
+<Callout type="verify" title="Verify on the day">
+Confirm whether the online test has a separate logical-reasoning section and its time limit. The section format is not published here, so check the instructions in the test invitation.
+</Callout>

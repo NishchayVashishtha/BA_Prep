@@ -1,0 +1,1177 @@
+{
+ "lesson": "m12-diagnostic",
+ "module": "m12",
+ "practice": [],
+ "quiz": [
+  {
+   "id": "m12-diagnostic-q01",
+   "module": "m12",
+   "topic": "Percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "Kaveri Textiles' headcount rose from 480 to 540 in a year. By what percent did headcount rise?",
+   "hint": "Percent change = (new minus old) divided by old, times 100.",
+   "solutionSteps": [
+    "Change = 540 minus 480 = 60.",
+    "Divide by the OLD headcount: 60 divided by 480 = 0.125, so 12.5%.",
+    "Shortcut: 60 is one-eighth of 480, so 12.5%."
+   ],
+   "commonMistake": "Dividing by the new value (540) instead of the old value (480) gives 11.1%.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "quant",
+    "percentages"
+   ],
+   "type": "mcq",
+   "options": [
+    "11.1% (divided by the new headcount)",
+    "12.5% (change over old headcount)",
+    "60% (absolute gain written as percent)",
+    "25% (change counted twice)"
+   ],
+   "correctIndex": 1,
+   "unit": "",
+   "check": "pct_change(480,540)"
+  },
+  {
+   "id": "m12-diagnostic-q02",
+   "module": "m12",
+   "topic": "Ratio & Proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "Brahma Logistics shares a bonus pool of ₹1,80,000 between two teams in the ratio 2:3. How much does Team A get?",
+   "hint": "Total parts = 2 + 3 = 5. Team A gets 2 of the 5 parts.",
+   "solutionSteps": [
+    "Total parts = 2 + 3 = 5.",
+    "Each part = 1,80,000 divided by 5 = 36,000.",
+    "Team A gets 2 parts = 72,000. Shortcut: 2/5 of 1,80,000 = 72,000."
+   ],
+   "commonMistake": "Using 3 parts for Team A (reversing the ratio) gives ₹1,08,000.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "quant",
+    "ratio-proportion"
+   ],
+   "type": "mcq",
+   "options": [
+    "₹72,000 (Team A share)",
+    "₹90,000 (equal split)",
+    "₹1,08,000 (Team A got 3 parts)",
+    "₹1,20,000 (2/3 of the pool)"
+   ],
+   "correctIndex": 0,
+   "unit": "",
+   "check": "180000*2/(2+3)"
+  },
+  {
+   "id": "m12-diagnostic-q03",
+   "module": "m12",
+   "topic": "Profit & Loss",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "Sahyadri Foods buys a pack for ₹400 and marks it up by 25%. It then gives a 10% discount on the marked price. What is the selling price?",
+   "hint": "Use the multiplier method: SP = CP times (1 + markup) times (1 minus discount).",
+   "solutionSteps": [
+    "Marked price = 400 times 1.25 = 500.",
+    "Discount = 10% of 500 = 50, so SP = 450.",
+    "Multiplier shortcut: 400 times 1.25 times 0.90 = 450."
+   ],
+   "commonMistake": "Adding the markup and discount (25% minus 10% = 15%) gives ₹460, which is wrong because the discount applies to the marked price.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "quant",
+    "profit-loss"
+   ],
+   "type": "mcq",
+   "options": [
+    "₹450 (selling price)",
+    "₹460 (added 25% and 10% as net 15%)",
+    "₹500 (discount forgotten)",
+    "₹360 (markup forgotten)"
+   ],
+   "correctIndex": 0,
+   "unit": "",
+   "check": "400*1.25*0.9"
+  },
+  {
+   "id": "m12-diagnostic-q04",
+   "module": "m12",
+   "topic": "Simple & Compound Interest",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "A loan of ₹20,000 is taken at 8% per year simple interest for 3 years. What is the interest amount?",
+   "hint": "Simple interest = principal times rate times time, with no compounding.",
+   "solutionSteps": [
+    "SI = 20,000 times 0.08 times 3.",
+    "= 1,600 per year times 3 = 4,800.",
+    "Shortcut: 8% of 20,000 is 1,600 a year, so 3 years gives 4,800."
+   ],
+   "commonMistake": "Using compound interest gives about ₹5,194, which is too high for simple interest.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "quant",
+    "simple-compound-interest"
+   ],
+   "type": "mcq",
+   "options": [
+    "₹5,194.24 (compound interest for same period)",
+    "₹1,600 (one year only)",
+    "₹4,800 (simple interest)",
+    "₹6,400 (four years)"
+   ],
+   "correctIndex": 2,
+   "unit": "",
+   "check": "si(20000,0.08,3)"
+  },
+  {
+   "id": "m12-diagnostic-q05",
+   "module": "m12",
+   "topic": "Time, Speed & Distance",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "A Brahma Logistics truck drives 240 km to a depot at 60 km/h and returns the same 240 km at 40 km/h. What is its average speed for the whole trip, in km/h?",
+   "hint": "Average speed = total distance divided by total time. Do not average the two speeds.",
+   "solutionSteps": [
+    "Total distance = 240 + 240 = 480 km.",
+    "Time going = 240/60 = 4 hours; time returning = 240/40 = 6 hours.",
+    "Total time = 10 hours, so average speed = 480/10 = 48 km/h. Shortcut: for equal distances, use 2 times the product of speeds divided by their sum: 2 times 60 times 40 divided by 100 = 48."
+   ],
+   "commonMistake": "Taking the simple mean of 60 and 40 (which gives 50) ignores that the truck spends more time at the slower speed.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 80,
+   "tags": [
+    "quant",
+    "time-speed-distance"
+   ],
+   "type": "numeric",
+   "answer": 48,
+   "unit": "km/h",
+   "tolerance": 0.05,
+   "check": "avg_speed([240,240],[60,40])"
+  },
+  {
+   "id": "m12-diagnostic-q06",
+   "module": "m12",
+   "topic": "Time & Work",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "Person A finishes a job alone in 12 days and Person B alone in 18 days. Working together at their own rates, how many days will they take to finish the job?",
+   "hint": "Add the work rates (fractions of job per day), not the days.",
+   "solutionSteps": [
+    "Rate of A = 1/12, rate of B = 1/18.",
+    "Combined rate = 1/12 + 1/18 = 5/36 of the job per day.",
+    "Days = 36/5 = 7.2 days. Shortcut: days = (12 times 18) divided by (12 + 18) = 216/30 = 7.2."
+   ],
+   "commonMistake": "Averaging the two days (15) or adding them (30) is wrong; together the time must be less than the faster worker's time.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "quant",
+    "time-and-work"
+   ],
+   "type": "mcq",
+   "options": [
+    "15 days (average of 12 and 18)",
+    "6 days (treated both as 12-day workers)",
+    "30 days (days added)",
+    "7.2 days (together)"
+   ],
+   "correctIndex": 3,
+   "unit": "",
+   "check": "combined_days(12,18)"
+  },
+  {
+   "id": "m12-diagnostic-q07",
+   "module": "m12",
+   "topic": "Permutation & Combination",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "Preferred Square's team has 8 analysts. In how many ways can a committee of 3 analysts be chosen, where the order of members does not matter?",
+   "hint": "Order does not matter, so use combinations: nCr.",
+   "solutionSteps": [
+    "Use 8C3 = 8! divided by (3! times 5!).",
+    "= (8 times 7 times 6) divided by (3 times 2 times 1) = 336/6 = 56.",
+    "Shortcut: 8C3 = 8C5 = 56, or count 336 ordered picks and divide by 3! = 6."
+   ],
+   "commonMistake": "Using permutations (order matters) gives 336, which overcounts the same committee in 6 different orders.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "quant",
+    "permutation-combination"
+   ],
+   "type": "mcq",
+   "options": [
+    "336 (order matters)",
+    "28 (chose 2 instead of 3)",
+    "56 committees",
+    "512 (8 times 8 times 8)"
+   ],
+   "correctIndex": 2,
+   "unit": "",
+   "check": "ncr(8,3)"
+  },
+  {
+   "id": "m12-diagnostic-q08",
+   "module": "m12",
+   "topic": "Probability",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "A fair coin is tossed 3 times. What is the probability of getting at least one head, as a percent?",
+   "hint": "At least one = 1 minus the probability of no heads at all.",
+   "solutionSteps": [
+    "Probability of all tails = (1/2) times (1/2) times (1/2) = 1/8.",
+    "At least one head = 1 minus 1/8 = 7/8.",
+    "As percent: 7/8 times 100 = 87.5%."
+   ],
+   "commonMistake": "Counting exactly one head (37.5%) or only the all-tails case (12.5%) answers a different question.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 80,
+   "tags": [
+    "quant",
+    "probability"
+   ],
+   "type": "mcq",
+   "options": [
+    "37.5% (exactly one head)",
+    "12.5% (all tails)",
+    "75% (only two tosses)",
+    "87.5% (at least one head)"
+   ],
+   "correctIndex": 3,
+   "unit": "",
+   "check": "(1-(0.5)**3)*100"
+  },
+  {
+   "id": "m12-diagnostic-q09",
+   "module": "m12",
+   "topic": "Data Interpretation: Tables",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "Refer to the data above. By what percent did quarterly revenue grow from Q1 to Q4?",
+   "hint": "Use percent change with Q1 as the base.",
+   "solutionSteps": [
+    "Q1 revenue = 240; Q4 revenue = 330.",
+    "Change = 330 minus 240 = 90.",
+    "Percent change = 90/240 times 100 = 37.5%."
+   ],
+   "commonMistake": "Dividing by Q4 revenue (330) gives 27.3%, which uses the wrong base.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "di",
+    "data-interpretation-tables"
+   ],
+   "data": {
+    "kind": "table",
+    "title": "Kaveri Textiles Ltd: quarterly revenue and cost, one year",
+    "columns": [
+     "Quarter",
+     "Revenue",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "Q1",
+      240,
+      180
+     ],
+     [
+      "Q2",
+      270,
+      200
+     ],
+     [
+      "Q3",
+      300,
+      240
+     ],
+     [
+      "Q4",
+      330,
+      255
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "type": "mcq",
+   "options": [
+    "27.3% (divided by Q4 revenue)",
+    "37.5% (change over Q1 revenue)",
+    "90% (₹90 crore written as percent)",
+    "137.5% (Q4 as percent of Q1, forgot to subtract 100)"
+   ],
+   "correctIndex": 1,
+   "unit": "",
+   "check": "pct_change(240,330)"
+  },
+  {
+   "id": "m12-diagnostic-q10",
+   "module": "m12",
+   "topic": "Data Interpretation: Tables",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "Refer to the data above. What share of the four quarters' total revenue came from Q3? Answer to 1 decimal place.",
+   "hint": "Share = part divided by total. Total revenue = 240 + 270 + 300 + 330.",
+   "solutionSteps": [
+    "Total revenue = 240 + 270 + 300 + 330 = 1,140.",
+    "Q3 share = 300/1140 times 100 = 26.3%.",
+    "Quick check: one quarter out of four would be 25%, so a bit above 25% is right."
+   ],
+   "commonMistake": "Assuming equal shares (25%) ignores that Q3 is larger than Q1 and Q2.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "di",
+    "data-interpretation-tables"
+   ],
+   "data": {
+    "kind": "table",
+    "title": "Kaveri Textiles Ltd: quarterly revenue and cost, one year",
+    "columns": [
+     "Quarter",
+     "Revenue",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "Q1",
+      240,
+      180
+     ],
+     [
+      "Q2",
+      270,
+      200
+     ],
+     [
+      "Q3",
+      300,
+      240
+     ],
+     [
+      "Q4",
+      330,
+      255
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "type": "mcq",
+   "options": [
+    "25.0% (equal quarterly shares)",
+    "28.9% (took Q4 share)",
+    "21.1% (took Q1 share)",
+    "26.3% (Q3 share of total)"
+   ],
+   "correctIndex": 3,
+   "unit": "",
+   "check": "pct(300,1140)"
+  },
+  {
+   "id": "m12-diagnostic-q11",
+   "module": "m12",
+   "topic": "Data Interpretation: Tables",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "Refer to the data above. Profit margin for a quarter = (revenue minus cost) divided by revenue, in percent. What is the simple average of the four quarterly margins? Answer to 1 decimal place.",
+   "hint": "Find each quarter's margin first, then take a plain average of the four margins.",
+   "solutionSteps": [
+    "Margins: Q1 = 60/240 = 25.0%; Q2 = 70/270 = 25.9%; Q3 = 60/300 = 20.0%; Q4 = 75/330 = 22.7%.",
+    "Simple average = (25.0 + 25.9 + 20.0 + 22.7) divided by 4 = 23.4%.",
+    "Weighted check: total profit 265 divided by total revenue 1,140 = 23.2%, which is a different figure because it weights big quarters more."
+   ],
+   "commonMistake": "Dividing total profit by total revenue gives 23.2%, a weighted figure, not the simple average the question asks for.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 110,
+   "tags": [
+    "di",
+    "data-interpretation-tables"
+   ],
+   "data": {
+    "kind": "table",
+    "title": "Kaveri Textiles Ltd: quarterly revenue and cost, one year",
+    "columns": [
+     "Quarter",
+     "Revenue",
+     "Cost"
+    ],
+    "rows": [
+     [
+      "Q1",
+      240,
+      180
+     ],
+     [
+      "Q2",
+      270,
+      200
+     ],
+     [
+      "Q3",
+      300,
+      240
+     ],
+     [
+      "Q4",
+      330,
+      255
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "type": "mcq",
+   "options": [
+    "23.4% (simple average of margins)",
+    "23.2% (total profit over total revenue)",
+    "25.0% (Q1 margin only)",
+    "22.7% (Q4 margin only)"
+   ],
+   "correctIndex": 0,
+   "unit": "",
+   "check": "mean([(240-180)/240*100,(270-200)/270*100,(300-240)/300*100,(330-255)/330*100])"
+  },
+  {
+   "id": "m12-diagnostic-q12",
+   "module": "m12",
+   "topic": "Data Interpretation: Bar Charts",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "Refer to the data above. What was the difference in sales between South and North in 2024?",
+   "hint": "Read the two 2024 bars and subtract.",
+   "solutionSteps": [
+    "South 2024 = 260; North 2024 = 200.",
+    "Difference = 260 minus 200 = 60 (₹ crore)."
+   ],
+   "commonMistake": "Reading the 2023 values (South 230, North 165) gives 65, which is the wrong year.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "di",
+    "data-interpretation-bar-charts"
+   ],
+   "data": {
+    "kind": "bar",
+    "title": "Brahma Logistics: regional sales by year",
+    "columns": [
+     "Year",
+     "North",
+     "South",
+     "West"
+    ],
+    "rows": [
+     [
+      "2021",
+      120,
+      200,
+      90
+     ],
+     [
+      "2022",
+      150,
+      210,
+      120
+     ],
+     [
+      "2023",
+      165,
+      230,
+      180
+     ],
+     [
+      "2024",
+      200,
+      260,
+      210
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "type": "mcq",
+   "options": [
+    "₹65 crore (2023 gap)",
+    "₹60 crore (South minus North, 2024)",
+    "₹50 crore (South minus West, 2024)",
+    "₹80 crore (2021 gap)"
+   ],
+   "correctIndex": 1,
+   "unit": "",
+   "check": "260-200"
+  },
+  {
+   "id": "m12-diagnostic-q13",
+   "module": "m12",
+   "topic": "Data Interpretation: Bar Charts",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "Refer to the data above. What is the compound annual growth rate (CAGR) of West's sales from 2021 to 2024? Give the answer in percent, to 1 decimal place.",
+   "hint": "CAGR = (end divided by start) to the power 1/years, minus 1. From 2021 to 2024 there are 3 years of growth.",
+   "solutionSteps": [
+    "Start = 90 (2021); end = 210 (2024); years = 3.",
+    "Ratio = 210/90 = 2.33; cube root of 2.33 = 1.326.",
+    "CAGR = 32.6%. Shortcut: total growth is 133%, and a 3-year CAGR is well below total growth divided by 3 (44%)."
+   ],
+   "commonMistake": "Using 4 years (the number of data points) instead of 3 years of growth gives 23.6%. Dividing total growth by 3 gives 44.4%, which is a simple average, not a compound rate.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 80,
+   "tags": [
+    "di",
+    "data-interpretation-bar-charts"
+   ],
+   "data": {
+    "kind": "bar",
+    "title": "Brahma Logistics: regional sales by year",
+    "columns": [
+     "Year",
+     "North",
+     "South",
+     "West"
+    ],
+    "rows": [
+     [
+      "2021",
+      120,
+      200,
+      90
+     ],
+     [
+      "2022",
+      150,
+      210,
+      120
+     ],
+     [
+      "2023",
+      165,
+      230,
+      180
+     ],
+     [
+      "2024",
+      200,
+      260,
+      210
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "type": "mcq",
+   "options": [
+    "44.4% (simple average growth per year)",
+    "32.6% (CAGR, 3 years of growth)",
+    "133.3% (total growth, not annualised)",
+    "23.6% (used 4 years)"
+   ],
+   "correctIndex": 1,
+   "unit": "",
+   "check": "cagr(90,210,3)*100"
+  },
+  {
+   "id": "m12-diagnostic-q14",
+   "module": "m12",
+   "topic": "Data Interpretation: Bar Charts",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "Refer to the data above. Compare 2024 sales with 2021 sales for each region. Which region has the highest ratio of 2024 to 2021 sales, and what is that ratio? Give it to 2 decimal places.",
+   "hint": "Compute the ratio for each region separately, then pick the largest. Do not use the combined total.",
+   "solutionSteps": [
+    "North: 200/120 = 1.67; South: 260/200 = 1.30; West: 210/90 = 2.33.",
+    "West has the highest ratio, 2.33.",
+    "Combined ratio (670/410 = 1.63) is smaller than West's and is not a region."
+   ],
+   "commonMistake": "Comparing absolute increases instead of ratios picks the wrong region (South gained ₹60 crore, but on a larger base it grew only 1.30 times). Using the combined total gives 1.63, which hides the regional spread.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 100,
+   "tags": [
+    "di",
+    "data-interpretation-bar-charts"
+   ],
+   "data": {
+    "kind": "bar",
+    "title": "Brahma Logistics: regional sales by year",
+    "columns": [
+     "Year",
+     "North",
+     "South",
+     "West"
+    ],
+    "rows": [
+     [
+      "2021",
+      120,
+      200,
+      90
+     ],
+     [
+      "2022",
+      150,
+      210,
+      120
+     ],
+     [
+      "2023",
+      165,
+      230,
+      180
+     ],
+     [
+      "2024",
+      200,
+      260,
+      210
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "type": "mcq",
+   "options": [
+    "1.67 (North)",
+    "1.30 (South)",
+    "2.33 (West)",
+    "1.63 (all three regions combined)"
+   ],
+   "correctIndex": 2,
+   "unit": "",
+   "check": "210/90"
+  },
+  {
+   "id": "m12-diagnostic-q15",
+   "module": "m12",
+   "topic": "Accounting Equation",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "Kaveri Textiles has total assets of ₹850 lakh and total liabilities of ₹400 lakh. Using the accounting equation, what is owners' equity, in ₹ lakh?",
+   "hint": "Assets = Liabilities + Owners' equity, so equity = assets minus liabilities.",
+   "solutionSteps": [
+    "Assets = Liabilities + Equity.",
+    "Equity = 850 minus 400 = 450.",
+    "Shortcut: equity is whatever part of assets is not owed to outsiders."
+   ],
+   "commonMistake": "Adding liabilities to assets (₹1,250 lakh) reverses the equation.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "accounting",
+    "accounting-equation"
+   ],
+   "type": "numeric",
+   "answer": 450,
+   "unit": "₹ lakh",
+   "tolerance": 0.01,
+   "check": "850-400"
+  },
+  {
+   "id": "m12-diagnostic-q16",
+   "module": "m12",
+   "topic": "Financial Statements",
+   "priority": "P0",
+   "difficulty": "easy",
+   "question": "Which financial statement shows a company's revenue, expenses and net profit over a period of time?",
+   "hint": "Think: which statement answers 'how much did the business earn over the year?'",
+   "solutionSteps": [
+    "The balance sheet is a snapshot on one date, so it is not for a period.",
+    "The cash flow statement tracks cash movements, not accrual profit.",
+    "The income statement (profit and loss account) lists revenue minus expenses over the period, giving net profit."
+   ],
+   "commonMistake": "Choosing the balance sheet because it is the most familiar statement; it shows position on a date, not performance over a period.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "accounting",
+    "financial-statements"
+   ],
+   "type": "mcq",
+   "options": [
+    "Income statement (profit and loss account)",
+    "Balance sheet",
+    "Cash flow statement",
+    "Statement of changes in equity"
+   ],
+   "correctIndex": 0,
+   "unit": ""
+  },
+  {
+   "id": "m12-diagnostic-q17",
+   "module": "m12",
+   "topic": "Working Capital & Current Ratio",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "Brahma Logistics has current assets of ₹360 lakh (including ₹120 lakh of inventory) and current liabilities of ₹240 lakh. What is its current ratio?",
+   "hint": "Current ratio = current assets divided by current liabilities. Inventory stays in the numerator for the current ratio.",
+   "solutionSteps": [
+    "Current ratio = current assets / current liabilities = 360 / 240.",
+    "= 1.5 times.",
+    "Shortcut: 360/240 is 1.5 because 240 times 1.5 = 360."
+   ],
+   "commonMistake": "Flipping the ratio (CL divided by CA) gives 0.67; removing inventory gives the quick ratio of 1.00, which is a different measure.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "accounting",
+    "working-capital-current-ratio"
+   ],
+   "type": "mcq",
+   "options": [
+    "0.67 times (liabilities divided by assets)",
+    "1.00 times (quick ratio, inventory removed)",
+    "1.50 times (current assets divided by current liabilities)",
+    "3.00 times (assets divided by inventory)"
+   ],
+   "correctIndex": 2,
+   "unit": "",
+   "check": "current_ratio(360,240)"
+  },
+  {
+   "id": "m12-diagnostic-q18",
+   "module": "m12",
+   "topic": "Net Present Value",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "A project costs ₹1,000 lakh today and returns ₹450 lakh at the end of each of the next three years. The discount rate is 10%. What is the project's NPV? Give it in ₹ lakh to 1 decimal place.",
+   "hint": "NPV = present value of inflows minus the upfront cost. Cash flow at time 0 is the cost (negative).",
+   "solutionSteps": [
+    "Annuity factor for 3 years at 10% = 2.4869.",
+    "PV of inflows = 450 times 2.4869 = 1,119.1.",
+    "NPV = 1,119.1 minus 1,000 = 119.1 lakh."
+   ],
+   "commonMistake": "Forgetting to subtract the upfront cost gives 1,119.1; using 12% instead of 10% gives 80.8; ignoring discounting (350) is also wrong.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 110,
+   "tags": [
+    "finance",
+    "net-present-value"
+   ],
+   "type": "mcq",
+   "options": [
+    "80.8 lakh (wrong rate, 12%)",
+    "119.1 lakh (NPV at 10%)",
+    "350 lakh (undiscounted net cash)",
+    "1,119.1 lakh (PV of inflows, cost forgotten)"
+   ],
+   "correctIndex": 1,
+   "unit": "",
+   "check": "npv(0.10,[-1000,450,450,450])"
+  },
+  {
+   "id": "m12-diagnostic-q19",
+   "module": "m12",
+   "topic": "Excel Lookups: VLOOKUP",
+   "priority": "P0",
+   "difficulty": "medium",
+   "question": "Refer to the commission slab table below. Column A is sorted in ascending order and the table is in A2:B5.\n\n| A (Sales, ₹ lakh) | B (Rate) |\n|---|---|\n| 0 | 5% |\n| 50 | 8% |\n| 100 | 12% |\n| 200 | 15% |\n\nA cell contains `=120*VLOOKUP(120,A2:B5,2,TRUE)`. What value does the cell show?",
+   "hint": "TRUE means approximate match: VLOOKUP finds the largest value in column A that is not more than the lookup value.",
+   "solutionSteps": [
+    "Lookup value 120; the largest value in column A not above 120 is 100, so the rate is 12%.",
+    "Commission = 120 times 12% = 14.4 (₹ lakh).",
+    "Check: exact match (FALSE) would return #N/A because 120 is not in the table."
+   ],
+   "commonMistake": "Reading the row for 200 (15%) gives ₹18 lakh, because approximate match takes the row BELOW the lookup value, not the next row up.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 80,
+   "tags": [
+    "excel",
+    "excel-lookups-vlookup"
+   ],
+   "type": "mcq",
+   "options": [
+    "₹14.4 lakh (12% slab from the 100 row)",
+    "₹18 lakh (15% slab, next row up)",
+    "₹9.6 lakh (8% slab from the 50 row)",
+    "₹6 lakh (5% first row)"
+   ],
+   "correctIndex": 0,
+   "unit": "",
+   "check": "120*12/100"
+  },
+  {
+   "id": "m12-diagnostic-q20",
+   "module": "m12",
+   "topic": "Enterprise Value vs Equity Value",
+   "priority": "P0",
+   "difficulty": "hard",
+   "question": "Sahyadri Foods has an enterprise value (EV) of ₹2,400 crore, debt of ₹700 crore, cash of ₹250 crore and minority interest of ₹100 crore. What is its equity value?",
+   "hint": "Equity value = EV minus debt, plus cash, minus minority interest (and other claims).",
+   "solutionSteps": [
+    "Start with EV = 2,400.",
+    "Subtract debt 700 gives 1,700; add cash 250 gives 1,950; subtract minority interest 100 gives 1,850.",
+    "Shortcut: equity = EV plus net cash minus claims that rank ahead of shareholders."
+   ],
+   "commonMistake": "Forgetting minority interest gives ₹1,950 crore; subtracting cash instead of adding it gives ₹1,350 crore; treating EV as equity gives ₹2,400 crore.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 100,
+   "tags": [
+    "finance",
+    "enterprise-value-vs-equity-value"
+   ],
+   "type": "mcq",
+   "options": [
+    "1,950 crore (minorities ignored)",
+    "2,400 crore (EV taken as equity)",
+    "1,350 crore (cash subtracted)",
+    "1,850 crore (equity value)"
+   ],
+   "correctIndex": 3,
+   "unit": "",
+   "check": "equity_from_ev(2400,700,250,100)"
+  },
+  {
+   "id": "m12-diagnostic-q21",
+   "module": "m12",
+   "topic": "Number series",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Find the next term in the series: 5, 8, 14, 26, 50, ?",
+   "options": [
+    "100 (doubling the last term)",
+    "86 (adding 36)",
+    "98",
+    "74 (adding 24)"
+   ],
+   "correctIndex": 2,
+   "check": "(lambda s: s[-1]+3*2**(len(s)-1))([5,8,14,26,50])",
+   "hint": "Look at the gaps between terms first, not the terms themselves.",
+   "solutionSteps": [
+    "Differences: 8-5=3, 14-8=6, 26-14=12, 50-26=24.",
+    "Each gap doubles: 3, 6, 12, 24, so the next gap is 48.",
+    "Next term = 50 + 48 = 98. Shortcut: each gap is double the previous one."
+   ],
+   "commonMistake": "Stopping at the last gap (24) and adding it again, which gives 74.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "logical-reasoning",
+    "number-series"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q22",
+   "module": "m12",
+   "topic": "Coding-decoding (letter shift)",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "In a code, every letter is replaced by the letter two places after it in the alphabet (A becomes C, B becomes D, and so on). The word BRAIN is written in this code. What is the alphabet position (A=1, B=2, and so on) of the 4th letter of the coded word?",
+   "options": [
+    "9 (letter I)",
+    "12 (letter L)",
+    "7 (letter G)",
+    "11 (letter K)"
+   ],
+   "correctIndex": 3,
+   "check": "ord(''.join(chr((ord(c)-65+2)%26+65) for c in 'BRAIN')[3])-64",
+   "hint": "Shift each letter of BRAIN forward by 2 to get the code, then find the 4th letter.",
+   "solutionSteps": [
+    "Shift each letter forward by 2: B to D, R to T, A to C, I to K, N to P. Coded word = DTCKP.",
+    "The 4th letter of DTCKP is K.",
+    "K is the 11th letter of the alphabet (A=1), so the answer is 11."
+   ],
+   "commonMistake": "Shifting backward (I to G) or by 3 (I to L), or reading the uncoded letter I.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "logical-reasoning",
+    "coding-decoding"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q23",
+   "module": "m12",
+   "topic": "Blood relations",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Rekha (female) is the mother of Meena (female) and Ravi (male). Meena is married to Sunil (male), and their son is Anil (male). Ravi is married to Asha (female). Using only this information, how many uncles or aunts (including uncles and aunts by marriage) does Anil have?",
+   "options": [
+    "1 (Ravi only)",
+    "2 (Ravi and Asha)",
+    "3 (Ravi, Asha and Rekha)",
+    "0 (none)"
+   ],
+   "correctIndex": 1,
+   "check": "2",
+   "hint": "Draw the family: Anil is Meena's son, so check Meena's brothers and their wives.",
+   "solutionSteps": [
+    "Anil's mother is Meena. Her brother Ravi is Anil's maternal uncle.",
+    "Ravi's wife Asha is Anil's aunt by marriage.",
+    "Sunil is Anil's father and Rekha is his grandmother, so neither counts. Total = 2."
+   ],
+   "commonMistake": "Counting only Ravi and forgetting the aunt by marriage, or counting Anil's grandmother.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "logical-reasoning",
+    "blood-relations"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q24",
+   "module": "m12",
+   "topic": "Direction sense",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Ravi starts from his house, walks 6 km north, then 8 km east, then 2 km south, and then 3 km west. How far is Ravi from his house in a straight line?",
+   "options": [
+    "6.4 km",
+    "9 km (added east-west and north-south distances)",
+    "5 km",
+    "4 km"
+   ],
+   "correctIndex": 0,
+   "check": "math.hypot(8-3, 6-2)",
+   "hint": "Net east-west movement is 8 minus 3, and net north-south movement is 6 minus 2. Use Pythagoras.",
+   "solutionSteps": [
+    "Net east = 8 - 3 = 5 km. Net north = 6 - 2 = 4 km.",
+    "Straight-line distance = square root of (5 squared + 4 squared) = square root of 41 = 6.4 km (1 dp)."
+   ],
+   "commonMistake": "Adding all the distances travelled (9 km, which is the walking route on a grid) or stopping at the net east movement (5 km).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "logical-reasoning",
+    "direction-sense"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q25",
+   "module": "m12",
+   "topic": "Syllogism (two statements, three conclusions)",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Statements: (1) No auditor is a trader. (2) Some traders are investors.\n\nConclusions: I. Some investors are not auditors. II. Some investors are auditors. III. No investor is an auditor.\n\nWhich option is correct?",
+   "options": [
+    "0 - None of the conclusions follows",
+    "2 - Only I and III follow",
+    "1 - Only conclusion I follows",
+    "3 - All three conclusions follow"
+   ],
+   "correctIndex": 2,
+   "check": "1",
+   "hint": "Test each conclusion against the statements: can you imagine a case where the statements are true and the conclusion is false?",
+   "solutionSteps": [
+    "Statement 2 only says some traders are investors, so only those investors are certain to be non-auditors.",
+    "Conclusion I: the investors who are traders are not auditors, so I follows.",
+    "Conclusion II needs some investor to be an auditor, which is not forced. Conclusion III says no investor is an auditor, which is also not forced. Only I follows."
+   ],
+   "commonMistake": "Treating 'some traders are investors' as 'all investors are traders', or assuming 'some' means 'all'.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "logical-reasoning",
+    "syllogism"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q26",
+   "module": "m12",
+   "topic": "Seating arrangement (five people in a row)",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Five people, Ravi, Meena, Asha, Sunil and Dev, sit in a single row. All face the same direction (towards the board), and left is from their own point of view. Clues: (1) Ravi and Meena sit at the two ends of the row. (2) Asha does not sit next to Dev. (3) Ravi sits immediately to the left of Asha. How many people sit between Ravi and Dev?",
+   "options": [
+    "1 (Sunil only)",
+    "0 (Ravi and Dev sit together)",
+    "3 (Asha, Sunil and Meena)",
+    "2 (Asha and Sunil)"
+   ],
+   "correctIndex": 3,
+   "check": "abs(0-3)-1",
+   "hint": "Start with the clue that fixes the most seats: the two ends. Then place Ravi and Asha as a pair.",
+   "solutionSteps": [
+    "Ravi and Meena take the ends. Ravi must be on the left end (seat 1) so that Asha can be immediately to his right (seat 2).",
+    "Dev cannot be next to Asha, so Dev is in seat 4, Sunil is in seat 3 and Meena is in seat 5: Ravi, Asha, Sunil, Dev, Meena.",
+    "Ravi is in seat 1 and Dev in seat 4, so the people between them are seats 2 and 3: Asha and Sunil, which is 2 people."
+   ],
+   "commonMistake": "Counting the seats between them instead of the people, or placing Ravi on the right end of the row.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 100,
+   "tags": [
+    "logical-reasoning",
+    "seating-arrangement"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q27",
+   "module": "m12",
+   "topic": "Subject-verb agreement",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "How many of the following sentences use correct subject-verb agreement?\n\n(a) Neither the manager nor the analysts were ready for the audit.\n(b) Everyone in the migration team are working on the upgrade.\n(c) Each of the invoices has been checked twice.\n(d) Either the director or the managers has approved the budget.",
+   "options": [
+    "1 - Only one sentence is correct",
+    "2 - Two sentences are correct",
+    "3 - Three sentences are correct",
+    "4 - All four sentences are correct"
+   ],
+   "correctIndex": 1,
+   "check": "sum([True, False, True, False])",
+   "hint": "Find the real subject, then check whether it is singular or plural. With 'either/neither ... or', the verb agrees with the nearer subject.",
+   "solutionSteps": [
+    "(a) Neither ... nor: the nearer subject is 'analysts' (plural), so 'were' is correct.",
+    "(b) 'Everyone' is singular, so it should be 'is working'. The words 'in the migration team' do not change the subject. Wrong.",
+    "(c) 'Each' is singular, so 'has been checked' is correct. (d) The nearer subject is 'managers' (plural), so 'have approved' is needed. Wrong. Correct count = 2."
+   ],
+   "commonMistake": "Treating the plural noun inside a prepositional phrase ('migration team') as the subject, or ignoring that 'each' and 'everyone' are singular.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "verbal",
+    "subject-verb-agreement"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q28",
+   "module": "m12",
+   "topic": "Tense and preposition",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "How many of the following sentences are grammatically correct in tense and preposition?\n\n(a) We have finished the report yesterday.\n(b) She has been working at the firm since 2019.\n(c) The review meeting is scheduled on Friday morning.\n(d) He depends on his manager for approval.",
+   "options": [
+    "3 - Three sentences are correct",
+    "1 - Only one sentence is correct",
+    "2 - Two sentences are correct",
+    "4 - All four sentences are correct"
+   ],
+   "correctIndex": 0,
+   "check": "sum([False, True, True, True])",
+   "hint": "Look for a finished-past time word (yesterday, last year) with the present perfect, and check the preposition that goes with the verb.",
+   "solutionSteps": [
+    "(a) 'Yesterday' is a finished past time, so use 'finished', not 'have finished'. Wrong.",
+    "(b) 'Since 2019' with 'has been working' is correct. (c) 'On Friday morning' is correct with 'scheduled'.",
+    "(d) 'Depends on' is the correct preposition. Count = 3."
+   ],
+   "commonMistake": "Accepting 'have finished ... yesterday' because the sentence sounds recent, or using 'depends in' for 'depends on'.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "verbal",
+    "tense-preposition"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q29",
+   "module": "m12",
+   "topic": "Sentence correction",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Which option is the best corrected version of this sentence?\n\n\"Despite of the heavy rain, the delivery trucks has reached the warehouse on time.\"",
+   "options": [
+    "Despite the heavy rain, the delivery trucks reached the warehouse on time.",
+    "Despite of the heavy rain, the delivery trucks reached the warehouse on time.",
+    "Despite the heavy rain, the delivery trucks has reached the warehouse on time.",
+    "Inspite heavy rain, the delivery trucks reached the warehouse on time."
+   ],
+   "correctIndex": 0,
+   "hint": "Check two things: 'despite' takes no 'of', and 'trucks' is plural so the verb must not be 'has'.",
+   "solutionSteps": [
+    "'Despite' is never followed by 'of'. Remove it.",
+    "'Trucks' is plural, so the verb is 'reached' (simple past, as the action is complete). Option 1 fixes both errors.",
+    "Options 2 and 3 each keep one error. Option 4 has a spelling error ('Inspite') and drops 'of'."
+   ],
+   "commonMistake": "Choosing 'In spite of' with 'Despite' in the same phrase, or accepting an option that fixes only one error.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "verbal",
+    "sentence-correction"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q30",
+   "module": "m12",
+   "topic": "Vocabulary (word meaning in context)",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The auditor's reply was so terse that the client asked for a longer explanation. In this sentence, what does 'terse' mean?",
+   "options": [
+    "cheerful and warm",
+    "long and detailed",
+    "confused and unclear",
+    "brief and abrupt, using few words"
+   ],
+   "correctIndex": 3,
+   "hint": "Use the second half of the sentence: the client wanted more explanation, so the reply was short.",
+   "solutionSteps": [
+    "'Terse' means using very few words, often in a sharp or abrupt way.",
+    "The clue is that the client asked for a longer explanation, which suggests the reply was too short.",
+    "Option 4 matches. 'Long and detailed' is the opposite of terse."
+   ],
+   "commonMistake": "Picking 'long and detailed' because 'terse' sounds like 'thorough', or confusing it with 'verse'.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "verbal",
+    "vocabulary-in-context"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q31",
+   "module": "m12",
+   "topic": "Reading comprehension: inference",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Read the passage and answer the question.\n\n**Passage:** Kaveri Textiles, a family-run weaving unit in Erode, reported a 14 per cent rise in orders last quarter. Its owner, Mr Ramesh Iyer, nevertheless cut the sales team's incentive pool by a third. He said the firm needs to keep cash ready for a new dyeing machine due in March. Two regional buyers have asked for longer credit terms, and the finance head, Ms Leela Dsouza, warned that such terms could tie up nearly 40 days of collections. The board has agreed to review the incentive plan once the machine is running and the receivables cycle is clearer. Staff were told that the cut is temporary, and the sales team will get a briefing next week.\n\nWhich statement can be inferred from the passage?",
+   "options": [
+    "Kaveri Textiles has stopped growing because its orders fell last quarter.",
+    "The cut in the incentive pool is linked to the firm's near-term cash needs, including the new machine.",
+    "Granting the buyers' longer credit terms would free up cash for the firm.",
+    "The board has already reversed the cut in the incentive pool."
+   ],
+   "correctIndex": 1,
+   "hint": "Find the owner's reason for the cut. Ignore the claims that are not in the passage.",
+   "solutionSteps": [
+    "The owner says he cut the incentive pool because the firm needs cash for a new machine due in March.",
+    "Longer credit terms would tie up collections, not free up cash, so option 3 is wrong.",
+    "The board will only review the plan later, so option 4 is not supported. Option 2 is the only inference."
+   ],
+   "commonMistake": "Choosing option 3 because it sounds like a fix, without noticing the passage says longer terms tie up cash.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "verbal",
+    "reading-comprehension"
+   ]
+  },
+  {
+   "id": "m12-diagnostic-q32",
+   "module": "m12",
+   "topic": "Reading comprehension: main idea and tone",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Read the passage and answer the question.\n\n**Passage:** Kaveri Textiles, a family-run weaving unit in Erode, reported a 14 per cent rise in orders last quarter. Its owner, Mr Ramesh Iyer, nevertheless cut the sales team's incentive pool by a third. He said the firm needs to keep cash ready for a new dyeing machine due in March. Two regional buyers have asked for longer credit terms, and the finance head, Ms Leela Dsouza, warned that such terms could tie up nearly 40 days of collections. The board has agreed to review the incentive plan once the machine is running and the receivables cycle is clearer. Staff were told that the cut is temporary, and the sales team will get a briefing next week.\n\nWhich option best describes the main idea and tone of the passage?",
+   "options": [
+    "Celebratory: a record quarter has made the firm's growth an unqualified success.",
+    "Alarmed: the incentive cut has triggered a staff exodus and a collapse in sales.",
+    "Cautious: a growing firm is balancing new orders against tight cash and credit pressure.",
+    "Critical: the owner is ignoring the finance head's warning about credit."
+   ],
+   "correctIndex": 2,
+   "hint": "Ask two questions: what is the central point, and how does the writer sound (happy, worried, or measured)?",
+   "solutionSteps": [
+    "The passage is about a growing firm that is protecting its cash while it deals with credit and new equipment.",
+    "The tone is measured: it reports the growth, the cut, the warning and the review without celebrating or panicking.",
+    "Option 1 ignores the cash concern. Option 2 invents a staff exodus. Option 4 says the owner ignores the warning, which the passage does not say."
+   ],
+   "commonMistake": "Picking the option with the strongest emotion (celebratory or alarmed) instead of the measured tone the passage actually has.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "verbal",
+    "reading-comprehension"
+   ]
+  }
+ ]
+}

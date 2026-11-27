@@ -1,0 +1,1104 @@
+{
+ "lesson": "m5-ratio-proportion",
+ "module": "m5",
+ "practice": [
+  {
+   "id": "m5-ratio-proportion-p01",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Kaveri Textiles spends ₹360 a month on marketing and ₹540 on logistics. Simplify the ratio marketing : logistics to lowest terms. What is the sum of its two terms?",
+   "options": [
+    "900 (added the rupee amounts)",
+    "3 (only the logistics term)",
+    "25 (divided by 36, not the HCF)",
+    "5 (ratio 2 : 3)"
+   ],
+   "correctIndex": 3,
+   "answer": 5,
+   "check": "(360//math.gcd(360,540))+(540//math.gcd(360,540))",
+   "tolerance": 0.025,
+   "hint": "Find the HCF of 360 and 540, divide both terms by it, then add the simplified terms.",
+   "solutionSteps": [
+    "HCF of 360 and 540 is 180, so 360 : 540 = 2 : 3.",
+    "Sum of terms = 2 + 3 = 5. Shortcut: divide both by the HCF, then add."
+   ],
+   "commonMistake": "Adding the original rupee amounts (900) instead of the simplified terms.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "ratio",
+    "simplify",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p02",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Brahma Logistics shares a bonus pool of ₹2,40,000 among three teams in the ratio 2 : 3 : 5. How much does the team with share 5 receive?",
+   "options": [
+    "₹48,000 (took the smallest part)",
+    "₹72,000 (took the middle part)",
+    "₹1,20,000 (5 of 10 parts)",
+    "₹2,40,000 (used 5 as the total parts)"
+   ],
+   "correctIndex": 2,
+   "answer": 120000.0,
+   "check": "240000*5/10",
+   "tolerance": 600.0,
+   "hint": "Total parts = 2 + 3 + 5 = 10. Each part is one-tenth of the pool.",
+   "solutionSteps": [
+    "Total parts = 10, so the pool is 10 parts of ₹24,000 each.",
+    "Team with 5 parts gets 5 x ₹24,000 = ₹1,20,000. Shortcut: fraction = 5/10."
+   ],
+   "commonMistake": "Using the total of the ratio as 5 (the last term) instead of 2 + 3 + 5 = 10.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "ratio",
+    "divide-amount",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p03",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Find the third proportional to 12 and 18, that is the value of x in 12 : 18 = 18 : x.",
+   "options": [
+    "30 (added 12 to 18)",
+    "27 (18 x 18 / 12)",
+    "24 (doubled the first term)",
+    "8 (swapped the terms in the formula)"
+   ],
+   "correctIndex": 1,
+   "answer": 27.0,
+   "check": "18*18/12",
+   "tolerance": 0.135,
+   "hint": "For a : b = b : x, x = b x b / a.",
+   "solutionSteps": [
+    "Write 12 : 18 = 18 : x, so 12 x x = 18 x 18.",
+    "x = 324 / 12 = 27. Shortcut: x = 18 x 18 / 12 directly."
+   ],
+   "commonMistake": "Multiplying the outer terms (12 x x) and inner terms the wrong way round, giving 8.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "ratio",
+    "proportion",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p04",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Find the mean proportional between 9 and 16, that is the positive x in 9 : x = x : 16.",
+   "options": [
+    "12 (x squared = 9 x 16 = 144)",
+    "25 (added the two numbers)",
+    "7 (took the difference)",
+    "144 (took the product, not its square root)"
+   ],
+   "correctIndex": 0,
+   "answer": 12.0,
+   "check": "math.sqrt(9*16)",
+   "tolerance": 0.06,
+   "hint": "Mean proportional = square root of the product of the two numbers.",
+   "solutionSteps": [
+    "x squared = 9 x 16 = 144.",
+    "x = sqrt(144) = 12. Shortcut: sqrt(product) for any two numbers."
+   ],
+   "commonMistake": "Reporting the product 144 instead of its square root.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "ratio",
+    "mean-proportional",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p05",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Compound the ratios 2 : 3 and 4 : 5. What is the second term of the compounded ratio?",
+   "options": [
+    "8 (first terms multiplied, wrong term)",
+    "12 (mixed second term of one with first of the other)",
+    "20 (only the second ratio)",
+    "15 (compounded ratio 8 : 15)"
+   ],
+   "correctIndex": 3,
+   "answer": 15,
+   "check": "3*5",
+   "tolerance": 0.075,
+   "hint": "Compound ratio = multiply the first terms together and the second terms together.",
+   "solutionSteps": [
+    "First terms: 2 x 4 = 8. Second terms: 3 x 5 = 15.",
+    "Compounded ratio is 8 : 15, so the second term is 15."
+   ],
+   "commonMistake": "Pairing the second term of one ratio with the first term of the other.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 40,
+   "tags": [
+    "ratio",
+    "compounded",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p06",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A bus takes 40 minutes over a route at 45 km/h. At 60 km/h, how many minutes does the same trip take?",
+   "options": [
+    "53.33 minutes (treated as direct proportion)",
+    "25 minutes (subtracted the speed gain)",
+    "30 minutes (time is inversely proportional to speed)",
+    "35 minutes (simple average of times)"
+   ],
+   "correctIndex": 2,
+   "answer": 30.0,
+   "check": "40*45/60",
+   "tolerance": 0.15,
+   "hint": "Same distance means time x speed is constant, so this is inverse proportion.",
+   "solutionSteps": [
+    "Time x speed is constant: 40 x 45 = 1800.",
+    "New time = 1800 / 60 = 30 minutes. Shortcut: new time = old time x old speed / new speed."
+   ],
+   "commonMistake": "Multiplying the time by the speed ratio (40 x 60 / 45) as if it were direct proportion.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "ratio",
+    "speed-time",
+    "inverse-proportion",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p07",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A family's monthly budget is split so that A gets one-third of the total, B gets one-quarter, and C gets the rest. Write the shares as A : B : C in lowest terms. What is the sum of its terms?",
+   "options": [
+    "7 (only A and B, forgot C)",
+    "12 (A : B : C = 4 : 3 : 5)",
+    "8 (only B and C)",
+    "5 (only C's part)"
+   ],
+   "correctIndex": 1,
+   "answer": 12.0,
+   "check": "(1/3)*12+(1/4)*12+(1-1/3-1/4)*12",
+   "tolerance": 0.06,
+   "hint": "Multiply all fractions by the LCM of the denominators (12) to get whole numbers.",
+   "solutionSteps": [
+    "Multiply each fraction by 12: A = 4, B = 3, C = 12 - 4 - 3 = 5.",
+    "A : B : C = 4 : 3 : 5, sum of terms = 12. Shortcut: scale by LCM of denominators."
+   ],
+   "commonMistake": "Summing only two of the three terms, or giving only C's term (5) as the answer.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "ratio",
+    "fractions-to-ratio",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p08",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Two ratios link three rates: A : B = 2 : 3 and B : C = 4 : 5. The total of A, B and C is ₹1,75,000. How much is A's share?",
+   "options": [
+    "₹40,000 (A : B : C = 8 : 12 : 15)",
+    "₹60,000 (that is B's share)",
+    "₹50,000 (chained A : C as 2 : 5)",
+    "₹35,000 (treated A : B : C as 2 : 3 : 5)"
+   ],
+   "correctIndex": 0,
+   "answer": 40000.0,
+   "check": "175000*8/35",
+   "tolerance": 200.0,
+   "hint": "Make the common term (B) equal in both ratios before chaining.",
+   "solutionSteps": [
+    "LCM of 3 and 4 is 12: A : B = 8 : 12 and B : C = 12 : 15, so A : B : C = 8 : 12 : 15.",
+    "Total parts = 35, A = 8/35 x ₹1,75,000 = ₹40,000. Shortcut: chain first, then one division."
+   ],
+   "commonMistake": "Chaining without equalising B (using 2 : 3 : 5 directly).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 80,
+   "tags": [
+    "ratio",
+    "chaining",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p09",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The ratio of two numbers is 3 : 5. When 8 is added to each number, the ratio becomes 2 : 3. What is the larger original number?",
+   "options": [
+    "24 (the smaller number)",
+    "120 (added 8 only to the smaller number)",
+    "64 (solved k wrongly)",
+    "40"
+   ],
+   "correctIndex": 3,
+   "answer": 40.0,
+   "check": "5*8*(2-3)/(3*3-2*5)",
+   "tolerance": 0.2,
+   "hint": "Let the numbers be 3k and 5k. Form (3k + 8) : (5k + 8) = 2 : 3 and solve for k.",
+   "solutionSteps": [
+    "3(3k + 8) = 2(5k + 8) gives 9k + 24 = 10k + 16, so k = 8.",
+    "Larger original number = 5k = 40. Shortcut: k = 8 x (3 - 2) / (3 x 3 - 2 x 5)."
+   ],
+   "commonMistake": "Adding 8 to only one number, or stopping at k and reporting 3k.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 85,
+   "tags": [
+    "ratio",
+    "addition",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p10",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Meera's age and her brother's age are in the ratio 3 : 5 now. After 6 years the ratio becomes 2 : 3. What is Meera's present age in years?",
+   "options": [
+    "30 years (brother's present age)",
+    "12 years (her age 6 years ago)",
+    "18 years",
+    "24 years (her age after 6 years)"
+   ],
+   "correctIndex": 2,
+   "answer": 18.0,
+   "check": "3*6*(2-3)/(3*3-2*5)",
+   "tolerance": 0.09,
+   "hint": "Use k for the present ages (3k, 5k). The age after 6 years is 3k + 6 and 5k + 6.",
+   "solutionSteps": [
+    "(3k + 6) : (5k + 6) = 2 : 3 gives 9k + 18 = 10k + 12, so k = 6.",
+    "Meera's present age = 3k = 18 years. Shortcut: k = 6 x (2 - 3) / (3 x 3 - 2 x 5)."
+   ],
+   "commonMistake": "Reporting her age after 6 years (24) or the brother's age (30).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 80,
+   "tags": [
+    "ratio",
+    "age",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p11",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Ravi and Asha start a textile venture with ₹4 lakh and ₹6 lakh for the same period. The year's profit is ₹1,50,000. What is Asha's share of the profit?",
+   "options": [
+    "₹60,000 (Ravi's share)",
+    "₹90,000 (capital ratio 2 : 3)",
+    "₹75,000 (split equally)",
+    "₹1,00,000 (used 2 : 3 as the profit split)"
+   ],
+   "correctIndex": 1,
+   "answer": 90000.0,
+   "check": "150000*6/(4+6)",
+   "tolerance": 450.0,
+   "hint": "When time is equal, profit is split in the ratio of capitals.",
+   "solutionSteps": [
+    "Capital ratio 4 : 6 = 2 : 3, total 5 parts.",
+    "Asha's share = 3/5 x ₹1,50,000 = ₹90,000."
+   ],
+   "commonMistake": "Splitting profit equally or taking 2/3 of it as Asha's share.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "ratio",
+    "partnership",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p12",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A invests ₹3 lakh for 8 months and B invests ₹5 lakh for 6 months in a joint venture. The profit is ₹2,70,000. What is B's share?",
+   "options": [
+    "₹1,50,000 (B: 5 x 6 = 30, A: 3 x 8 = 24)",
+    "₹1,68,750 (split by capital only)",
+    "₹1,20,000 (gave A's share)",
+    "₹1,35,000 (split equally)"
+   ],
+   "correctIndex": 0,
+   "answer": 150000.0,
+   "check": "270000*30/(24+30)",
+   "tolerance": 750.0,
+   "hint": "Profit share is proportional to capital multiplied by time.",
+   "solutionSteps": [
+    "Capital x months: A = 3 x 8 = 24, B = 5 x 6 = 30, total = 54 units.",
+    "B's share = 30/54 x ₹2,70,000 = ₹1,50,000. Shortcut: 5/9 of profit."
+   ],
+   "commonMistake": "Using capital alone, ignoring the different time periods.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 85,
+   "tags": [
+    "ratio",
+    "partnership",
+    "time",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p13",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Pooja's expenses and her salary are in the ratio 3 : 5. Her salary is ₹60,000 a month. How much does she save each month?",
+   "options": [
+    "₹36,000 (her expenses, not savings)",
+    "₹40,000 (took savings to expenses ratio)",
+    "₹20,000 (took one-third of salary)",
+    "₹24,000 (expenses ₹36,000)"
+   ],
+   "correctIndex": 3,
+   "answer": 24000.0,
+   "check": "60000-60000*3/5",
+   "tolerance": 120.0,
+   "hint": "Savings = salary minus expenses. Find expenses first from the ratio.",
+   "solutionSteps": [
+    "Expenses = 3/5 x ₹60,000 = ₹36,000.",
+    "Savings = ₹60,000 - ₹36,000 = ₹24,000. Shortcut: savings fraction = 1 - 3/5 = 2/5."
+   ],
+   "commonMistake": "Reporting expenses as savings.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "ratio",
+    "savings",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p14",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A cash box has ₹1, ₹2 and ₹5 coins in the ratio 3 : 4 : 5 by number of coins. The total value is ₹1,440. How many ₹2 coins are there?",
+   "options": [
+    "120 coins (the ₹1 coins)",
+    "200 coins (the ₹5 coins)",
+    "160 coins (4 parts)",
+    "40 coins (one part)"
+   ],
+   "correctIndex": 2,
+   "answer": 160.0,
+   "check": "1440/(3*1+4*2+5*5)*4",
+   "tolerance": 0.8,
+   "hint": "Let the counts be 3k, 4k, 5k. Value = 3k x 1 + 4k x 2 + 5k x 5.",
+   "solutionSteps": [
+    "Value = 3k + 8k + 25k = 36k = 1440, so k = 40.",
+    "Number of ₹2 coins = 4k = 160. Shortcut: value per part = 36, so one part = 1440/36 = 40."
+   ],
+   "commonMistake": "Counting value per part wrongly, for example treating the ratio as values instead of counts.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "ratio",
+    "coins",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p15",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Solution X is 8 L of a milk-water mix with milk : water = 3 : 1. Solution Y is 12 L with milk : water = 1 : 1. If both are mixed, what percent of the new 20 L mixture is milk?",
+   "options": [
+    "62.5% (simple average of 75% and 50%)",
+    "60% (6 L + 6 L of milk out of 20 L)",
+    "40% (used the water fraction for X)",
+    "100% (divided by Y's volume)"
+   ],
+   "correctIndex": 1,
+   "answer": 60.0,
+   "check": "(8*3/4+12*1/2)/20*100",
+   "tolerance": 0.3,
+   "hint": "Milk in each solution = volume x milk fraction. Add the milk and divide by the total volume.",
+   "solutionSteps": [
+    "Milk from X = 8 x 3/4 = 6 L. Milk from Y = 12 x 1/2 = 6 L.",
+    "Milk % = 12 / 20 = 60%. Shortcut: weighted by volume, not a simple average."
+   ],
+   "commonMistake": "Averaging the two percentages (75% and 50%) without weighting by volume.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "ratio",
+    "mixture",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p16",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "18 workers finish a job in 20 days. How many workers are needed to finish the same job in 12 days, assuming all workers work at the same rate?",
+   "answer": 30,
+   "check": "18*20/12",
+   "tolerance": 0.01,
+   "unit": "workers",
+   "hint": "Workers and days are in inverse proportion for a fixed amount of work.",
+   "solutionSteps": [
+    "Work = 18 x 20 = 360 worker-days.",
+    "Workers needed = 360 / 12 = 30. Shortcut: new workers = old workers x old days / new days."
+   ],
+   "commonMistake": "Using direct proportion (18 x 12 / 20 = 10.8), which gives fewer workers although the deadline is shorter.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "ratio",
+    "work",
+    "inverse-proportion",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p17",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "A cloth merchant sells 18 metres of cloth for ₹2,430. At the same rate per metre, what does 25 metres cost?",
+   "options": [
+    "₹1,750 (inverse proportion, wrong)",
+    "₹3,645 (assumed a 50% higher cost)",
+    "₹3,240 (used 24 metres)",
+    "₹3,375 (₹135 per metre)"
+   ],
+   "correctIndex": 3,
+   "answer": 3375.0,
+   "check": "2430/18*25",
+   "tolerance": 16.875,
+   "hint": "Cost is directly proportional to length. Find the rate per metre first.",
+   "solutionSteps": [
+    "Rate = ₹2,430 / 18 = ₹135 per metre.",
+    "Cost of 25 m = 25 x ₹135 = ₹3,375. Shortcut: 2430 / 18 x 25."
+   ],
+   "commonMistake": "Using inverse proportion (2430 x 18 / 25), which lowers the cost when length rises.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "ratio",
+    "direct-proportion",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p18",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "A company has 5 lakh shares held by Arun, Bina and Chetan in the ratio 2 : 3 : 5. Arun sells 40% of his shares to Chetan. The company then pays a dividend of ₹3 per share. How much dividend does Chetan receive?",
+   "options": [
+    "₹7,50,000 (ignored the share transfer)",
+    "₹1,80,000 (Arun's remaining shares)",
+    "₹8,70,000 (290,000 shares x ₹3)",
+    "₹6,00,000 (took 40% of all shares, 2 lakh x ₹3)"
+   ],
+   "correctIndex": 2,
+   "answer": 870000.0,
+   "check": "(5/10*500000+0.4*2/10*500000)*3",
+   "tolerance": 4350.0,
+   "hint": "First update the share holdings after the transfer, then multiply by the dividend per share.",
+   "solutionSteps": [
+    "Arun has 2/10 x 5 lakh = 1 lakh shares; he sells 40% = 40,000 to Chetan.",
+    "Chetan holds 2.5 lakh + 0.4 lakh = 2.9 lakh shares; dividend = 2.9 lakh x ₹3 = ₹8,70,000."
+   ],
+   "commonMistake": "Forgetting that the 40,000 shares moved from Arun to Chetan, or taking 40% of total shares.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 100,
+   "tags": [
+    "ratio",
+    "shares",
+    "dividend",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p19",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Two friends have incomes in the ratio 4 : 5 and expenditures in the ratio 3 : 4. Each of them saves the same amount. If each saves ₹4,000, what is the first friend's income?",
+   "options": [
+    "₹12,000 (the first friend's expenditure)",
+    "₹16,000 (income 4k with k = 4000)",
+    "₹20,000 (the second friend's income)",
+    "₹4,000 (took the savings as the income)"
+   ],
+   "correctIndex": 1,
+   "answer": 16000,
+   "check": "4*4000",
+   "tolerance": 80.0,
+   "hint": "Let incomes be 4k, 5k and expenditures 3m, 4m. Equal savings gives 4k - 3m = 5k - 4m.",
+   "solutionSteps": [
+    "4k - 3m = 5k - 4m gives m = k, so savings = k.",
+    "Savings = ₹4,000 means k = 4000, so first income = 4k = ₹16,000."
+   ],
+   "commonMistake": "Equating the expenditures instead of the savings, or taking the expenditure as the income.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 100,
+   "tags": [
+    "ratio",
+    "income-expenditure",
+    "savings",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p20",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "In a class the ratio of boys to girls is 5 : 4. If 6 boys leave the class, the ratio of boys to girls becomes 1 : 1. How many boys were in the class originally?",
+   "options": [
+    "30 boys",
+    "24 (the number of girls)",
+    "36 (added 6 instead of removing 6)",
+    "6 (the value of k)"
+   ],
+   "correctIndex": 0,
+   "answer": 30.0,
+   "check": "6*5/(5-4)",
+   "tolerance": 0.15,
+   "hint": "Let the class have 5k boys and 4k girls. After 6 boys leave, 5k - 6 = 4k.",
+   "solutionSteps": [
+    "5k - 6 = 4k, so k = 6.",
+    "Original boys = 5k = 30. Shortcut: boys = 6 x 5 / (5 - 4)."
+   ],
+   "commonMistake": "Reporting k (6) or the girls' count (24) as the number of boys.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "ratio",
+    "change",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p21",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Using the table, the budget per head of Tech is how many times the budget per head of Ops? Give the value to three decimals.",
+   "data": {
+    "kind": "table",
+    "title": "Department headcount and budget",
+    "columns": [
+     "Department",
+     "Headcount",
+     "Budget (₹ lakh)"
+    ],
+    "rows": [
+     [
+      "Sales",
+      24,
+      96
+     ],
+     [
+      "Ops",
+      16,
+      64
+     ],
+     [
+      "Tech",
+      40,
+      220
+     ]
+    ]
+   },
+   "options": [
+    "0.727 (inverted: Ops over Tech)",
+    "2.750 (Tech budget over total headcount)",
+    "1.158 (compared with company average)",
+    "1.375 (11 : 8)"
+   ],
+   "correctIndex": 3,
+   "answer": 1.375,
+   "check": "(220/40)/(64/16)",
+   "tolerance": 0.001,
+   "hint": "Budget per head = budget / headcount for each department, then take the ratio of the two values.",
+   "solutionSteps": [
+    "Tech: 220 / 40 = 5.5 lakh per head. Ops: 64 / 16 = 4 lakh per head.",
+    "Ratio = 5.5 / 4 = 1.375 (11 : 8). Shortcut: compare the per-head values directly."
+   ],
+   "commonMistake": "Inverting the ratio, or dividing by the company's total headcount.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 100,
+   "tags": [
+    "ratio",
+    "table",
+    "per-head",
+    "speed-maths"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-p22",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "Using the table, find the ratio of revenue per staff member in Gurugram to that in Jaipur. Give the answer as a decimal.",
+   "data": {
+    "kind": "table",
+    "title": "Branch revenue and staff",
+    "columns": [
+     "Branch",
+     "Revenue (₹ lakh)",
+     "Staff"
+    ],
+    "rows": [
+     [
+      "Gurugram",
+      180,
+      30
+     ],
+     [
+      "Pune",
+      126,
+      21
+     ],
+     [
+      "Jaipur",
+      96,
+      24
+     ]
+    ]
+   },
+   "answer": 1.5,
+   "check": "(180/30)/(96/24)",
+   "tolerance": 0.01,
+   "hint": "Revenue per staff = revenue / staff for each branch. Then divide the Gurugram value by the Jaipur value.",
+   "solutionSteps": [
+    "Gurugram: 180 / 30 = 6 lakh per staff. Jaipur: 96 / 24 = 4 lakh per staff.",
+    "Ratio = 6 / 4 = 1.5. Shortcut: 6 : 4 = 3 : 2."
+   ],
+   "commonMistake": "Taking the ratio of total revenues (180 : 96) or of staff only, instead of per-staff revenue.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 100,
+   "tags": [
+    "ratio",
+    "table",
+    "per-head",
+    "speed-maths"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "m5-ratio-proportion-q01",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "36 kg of rice costs ₹2,160 at a fixed rate per kg. What does 45 kg cost at the same rate?",
+   "options": [
+    "₹1,728 (inverse proportion, wrong)",
+    "₹2,160 (kept the old cost)",
+    "₹2,700",
+    "₹3,240 (used 54 kg)"
+   ],
+   "correctIndex": 2,
+   "answer": 2700,
+   "check": "2160/36*45",
+   "tolerance": 0.01,
+   "unit": "₹",
+   "hint": "Cost is directly proportional to quantity. Find the rate per kg first, then multiply.",
+   "solutionSteps": [
+    "Shortcut: cost ratio equals quantity ratio, so cost = 2160 x 45/36.",
+    "Rate = ₹2,160 / 36 = ₹60 per kg.",
+    "Cost for 45 kg = 45 x ₹60 = ₹2,700."
+   ],
+   "commonMistake": "Using inverse proportion (₹1,728), which lowers the cost when the quantity rises, or keeping the old cost (₹2,160).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "speed-maths",
+    "direct-proportion"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-q02",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "A bag holds red and blue marbles in the ratio 7:5 by number. There are 84 marbles in total. How many more red marbles than blue marbles are there?",
+   "answer": 14,
+   "check": "84/12*(7-5)",
+   "tolerance": 0.01,
+   "unit": "₹",
+   "hint": "Find the total parts, then the value of one part. The answer is the gap between the two parts times that value.",
+   "solutionSteps": [
+    "Total parts = 7 + 5 = 12, so one part = 84 / 12 = 7 marbles.",
+    "Red = 7 x 7 = 49 and blue = 5 x 7 = 35.",
+    "Difference = 49 - 35 = 14. Shortcut: difference = 84/12 x (7 - 5) = 14."
+   ],
+   "commonMistake": "Reporting the number of red marbles (49) instead of the difference, or splitting 84 equally (42 each), which gives a difference of 0.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "coins"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-q03",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A total of ₹2,40,000 is shared among A, B and C. A gets one-half of the total, B gets one-fifth, and C gets the rest. How much does C get?",
+   "options": [
+    "₹48,000 (B's share)",
+    "₹72,000",
+    "₹1,20,000 (A's share)",
+    "₹1,68,000 (added B's fraction instead of subtracting)"
+   ],
+   "correctIndex": 1,
+   "answer": 72000,
+   "check": "240000*(1-1/2-1/5)",
+   "tolerance": 0.01,
+   "unit": "₹",
+   "hint": "Convert the fractions to rupees, then subtract from the total. Do not add the fractions as if they were ratios.",
+   "solutionSteps": [
+    "Shortcut: C's share = 1 - 1/2 - 1/5 = (10 - 5 - 2)/10 = 3/10 of the total.",
+    "3/10 of ₹2,40,000 = ₹24,000 x 3 = ₹72,000.",
+    "Check: A = ₹1,20,000 and B = ₹48,000, which sum with C to ₹2,40,000."
+   ],
+   "commonMistake": "Stopping at A's share (₹1,20,000) or B's share (₹48,000) instead of finding what is left for C.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "speed-maths",
+    "fractions-to-ratio"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-q04",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Nisha invests ₹5,00,000 in Kaveri Textiles for 9 months. Rahul invests ₹4,00,000 for the full 10 months. The year's profit of ₹1,70,000 is shared in proportion to capital multiplied by time. What is Nisha's share?",
+   "options": [
+    "₹80,000",
+    "₹85,000",
+    "₹90,000",
+    "₹94,444"
+   ],
+   "correctIndex": 2,
+   "answer": 90000,
+   "check": "170000*(5*9)/(5*9+4*10)",
+   "tolerance": 0.01,
+   "unit": "₹",
+   "hint": "Multiply each capital by its months to get the shares of the profit. Then split the profit in that ratio.",
+   "solutionSteps": [
+    "Shortcut: capital x months. Nisha = 5 x 9 = 45; Rahul = 4 x 10 = 40.",
+    "Ratio = 45 : 40 = 9 : 8, so total parts = 17.",
+    "Nisha's share = 9/17 x ₹1,70,000 = ₹90,000."
+   ],
+   "commonMistake": "Splitting the profit equally (₹85,000) or by capital alone (₹94,444 ignores time), or reversing the ratio (₹80,000).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "partnership"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-q05",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Tea of ₹180 per kg is mixed with tea of ₹240 per kg to get a blend that sells at ₹200 per kg. How many kg of the ₹180 tea are needed for every 3 kg of the ₹240 tea?",
+   "options": [
+    "6 kg",
+    "1.5 kg",
+    "3 kg (treated the ratio as 1 : 1)",
+    "9 kg (used a 3 : 1 ratio)"
+   ],
+   "correctIndex": 0,
+   "answer": 6,
+   "check": "3*(240-200)/(200-180)",
+   "tolerance": 0.01,
+   "unit": "kg",
+   "hint": "Use the alligation cross-rule: the quantity of each grade is inversely related to its distance from the mean price.",
+   "solutionSteps": [
+    "Shortcut (alligation): cheaper : dearer = (240 - 200) : (200 - 180) = 40 : 20 = 2 : 1.",
+    "So the ₹180 tea is 2 parts for every 1 part of the ₹240 tea.",
+    "For 3 kg of ₹240 tea, the ₹180 tea needed = 2 x 3 = 6 kg."
+   ],
+   "commonMistake": "Reversing the cross-rule (giving 1.5 kg) or treating the ratio as 1 : 1 (giving 3 kg).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 65,
+   "tags": [
+    "speed-maths",
+    "alligation",
+    "mixture"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-q06",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Ravi and Sunil are analysts. Their monthly incomes are in the ratio 5:4 (Ravi ₹50,000 and Sunil ₹40,000). Their expenses are in the ratio 3:2, and both end up saving exactly the same amount. How much does each save per month?",
+   "options": [
+    "₹10,000",
+    "₹20,000",
+    "₹30,000",
+    "₹40,000"
+   ],
+   "correctIndex": 1,
+   "answer": 20000,
+   "check": "50000-3*(50000-40000)/(3-2)",
+   "tolerance": 0.01,
+   "unit": "₹",
+   "hint": "Let expenses be 3m and 2m. Equal savings means the two income minus expense gaps are equal, so solve for m.",
+   "solutionSteps": [
+    "Shortcut: equal savings gives 50,000 - 3m = 40,000 - 2m, so m = ₹10,000.",
+    "Ravi's expense = 3 x ₹10,000 = ₹30,000, so Ravi saves ₹50,000 - ₹30,000 = ₹20,000.",
+    "Sunil's expense = 2 x ₹10,000 = ₹20,000, so Sunil saves ₹40,000 - ₹20,000 = ₹20,000. Both match."
+   ],
+   "commonMistake": "Taking ₹30,000 (Ravi's expense) as the saving, or using ₹10,000 (the multiplier m) as the answer.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "income-expenditure"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-q07",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A fixed budget of ₹2,340 buys 45 kg of sugar at ₹52 per kg. At ₹65 per kg, how many kg does the same budget buy?",
+   "options": [
+    "56.25 kg (treated as direct proportion)",
+    "36 kg",
+    "32 kg (subtracted the ₹13 price rise from 45 kg)",
+    "45 kg (assumed the quantity does not change)"
+   ],
+   "correctIndex": 1,
+   "answer": 36,
+   "check": "2340/65",
+   "tolerance": 0.01,
+   "unit": "hours",
+   "hint": "The budget is fixed, so price x quantity stays constant. This is inverse proportion, so a higher price buys fewer kg.",
+   "solutionSteps": [
+    "Budget is fixed: 45 kg x ₹52 = ₹2,340, so price x quantity = 2,340 is constant.",
+    "New quantity = 2,340 / 65 = 36 kg.",
+    "Shortcut: new kg = old kg x old price / new price = 45 x 52 / 65 = 36."
+   ],
+   "commonMistake": "Multiplying instead of dividing (45 x 65 / 52 = 56.25 kg), which treats the relation as direct proportion.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "speed-maths",
+    "inverse-proportion",
+    "work"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-q08",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "In a training batch, the ratio of boys to girls is 5:6. After 10 more girls join, the ratio of boys to girls becomes 5:7. How many students were in the batch originally?",
+   "options": [
+    "120 students",
+    "90 students",
+    "96 students",
+    "110 students"
+   ],
+   "correctIndex": 3,
+   "answer": 110,
+   "check": "11*10",
+   "tolerance": 0.01,
+   "unit": "students",
+   "hint": "Write boys as 5k and girls as 6k. The boys are unchanged, so use boys : (girls + 10) = 5 : 7 to find k.",
+   "solutionSteps": [
+    "Let boys = 5k and girls = 6k. Boys stay the same, so 5k : (6k + 10) = 5 : 7.",
+    "Cross-multiply: 35k = 30k + 50, so k = 10.",
+    "Original batch = 5k + 6k = 11k = 110 students (boys 50, girls 60)."
+   ],
+   "commonMistake": "Adding 10 to the total (120) instead of to the girls, or forgetting that only the girls changed.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 70,
+   "tags": [
+    "speed-maths",
+    "ratio-after-addition"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-q09",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Brahma Logistics has three departments. Sales has 24 staff and a budget of ₹96 lakh. Support has 16 staff and a budget of ₹40 lakh. Tech has 30 staff and a budget of ₹150 lakh. Taking Sales and Support together, what is the budget per head in ₹ lakh?",
+   "options": [
+    "₹3.4 lakh",
+    "₹3.25 lakh",
+    "₹2.5 lakh",
+    "₹4 lakh"
+   ],
+   "correctIndex": 0,
+   "answer": 3.4,
+   "check": "(96+40)/(24+16)",
+   "tolerance": 0.01,
+   "unit": "₹ lakh per head",
+   "data": {
+    "kind": "table",
+    "title": "Department headcount and budget",
+    "columns": [
+     "Department",
+     "Headcount",
+     "Budget (₹ lakh)"
+    ],
+    "rows": [
+     [
+      "Sales",
+      24,
+      96
+     ],
+     [
+      "Support",
+      16,
+      40
+     ],
+     [
+      "Tech",
+      30,
+      150
+     ]
+    ],
+    "unit": "₹ lakh"
+   },
+   "hint": "Budget per head for a group is total budget divided by total heads. Do not average the two per-head figures.",
+   "solutionSteps": [
+    "Combined budget = 96 + 40 = ₹136 lakh; combined heads = 24 + 16 = 40.",
+    "Budget per head = 136 / 40 = ₹3.4 lakh (Sales is ₹4 lakh per head and Support is ₹2.5 lakh per head).",
+    "Shortcut: a simple average of 4 and 2.5 gives 3.25, but that ignores the different head counts, so it is wrong."
+   ],
+   "commonMistake": "Averaging the two per-head figures (₹3.25 lakh) instead of dividing total budget by total headcount.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "table",
+    "per-head"
+   ]
+  },
+  {
+   "id": "m5-ratio-proportion-q10",
+   "module": "m5",
+   "topic": "ratio-proportion",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "Kaveri Textiles' revenue to cost ratio is 5:4. Next year revenue rises by 20% and cost falls by 10%. What is the new revenue-to-cost ratio as a decimal, rounded to 2 places?",
+   "answer": 1.67,
+   "check": "5*1.2/(4*0.9)",
+   "tolerance": 0.01,
+   "unit": "times",
+   "hint": "Scale each side of the ratio by its percentage change, then divide. Do not add the 20% and the 10% together.",
+   "solutionSteps": [
+    "Shortcut: new revenue = 5 x 1.20 = 6.0 and new cost = 4 x 0.90 = 3.6.",
+    "New ratio = 6.0 / 3.6 = 1.666..., which rounds to 1.67.",
+    "Wrong shortcut: treating the changes as one net +10% on the ratio gives 1.25 x 1.10 = 1.375, which is not right because the two sides move separately."
+   ],
+   "commonMistake": "Adding the percentage changes (+20% and -10% as +10% net) or applying them only to one side of the ratio.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "speed-maths",
+    "ratio-percent-link"
+   ]
+  }
+ ]
+}

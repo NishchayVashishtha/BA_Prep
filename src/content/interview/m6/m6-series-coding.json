@@ -1,0 +1,98 @@
+{
+  "lesson": "m6-series-coding",
+  "module": "m6",
+  "questions": [
+    {
+      "id": "m6-series-coding-i01",
+      "category": "fit",
+      "question": "How is spotting a pattern in a number series similar to spotting a trend in a KPI dashboard?",
+      "whatInterviewerIsTesting": "Whether you can link a reasoning habit to real analyst work: checking the change from period to period before believing a trend.",
+      "modelAnswer": "Both start with the gaps. In a series I check whether the difference between terms is constant, grows steadily, or changes at random. For a KPI such as monthly revenue, the same check tells me whether growth is linear (same rupee gain each month), compounding (same percentage gain), or noisy. I would not call a trend from two or three points. I look for a rule that holds across the whole period, then ask whether one spike or a single outlier is breaking it. If the rule fails, I look for a second driver, such as a seasonal month or a one-off order, before I explain the change.",
+      "followUps": [
+        {
+          "q": "What is the equivalent of trying a ratio in a KPI?",
+          "a": "Looking at month-on-month percentage growth. If the percentage stays flat, the metric is compounding; if the rupee change stays flat, it is linear. Choosing the right view decides the forecast."
+        },
+        {
+          "q": "What is the risk of finding a pattern too early?",
+          "a": "Overfitting. Three points can fit many rules. I test the rule on an extra period, or on another segment, before I trust it."
+        }
+      ],
+      "commonMistakes": [
+        "Calling a trend from two data points.",
+        "Ignoring an outlier that breaks the rule instead of explaining it.",
+        "Using a percentage view for a metric that grows in fixed rupee amounts."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m6-series-coding-i02",
+      "category": "technical",
+      "question": "You are stuck on a logical-reasoning question in an online test with about 40 seconds left. What do you do?",
+      "whatInterviewerIsTesting": "Time management under pressure and whether you can make a reasoned guess instead of freezing.",
+      "modelAnswer": "I would check the quickest tests first: parity of the terms, the last digit, whether the answer options differ by a clear step, and which options break an obvious gap pattern. I eliminate options that fail the shown terms, then pick the best remaining option. I would not spend the remaining time on one question. If I cannot get a rule in about 60 seconds, I mark it, move on, and come back only if time allows. The same habit applies to analysis at work: time-box an open question, state the assumption, and move to the next part.",
+      "followUps": [
+        {
+          "q": "Is guessing always the right move?",
+          "a": "Only after elimination. A reasoned guess from two eliminated options is far better than a random pick, and it keeps the rest of the test on track."
+        },
+        {
+          "q": "How do you practise this?",
+          "a": "Set a 60-second timer on each series question and record which pattern type you missed. Repeat the same types until your first check is automatic."
+        }
+      ],
+      "commonMistakes": [
+        "Spending three minutes on one series and missing the rest of the section.",
+        "Picking an answer without checking it against every shown term.",
+        "Changing a correct answer at the last moment without a reason."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m6-series-coding-i03",
+      "category": "case",
+      "question": "Explain the difference between an arithmetic pattern and a geometric pattern using a business example.",
+      "whatInterviewerIsTesting": "Whether you can turn a series concept into a business forecast and explain why the two patterns behave differently over time.",
+      "modelAnswer": "An arithmetic pattern adds the same amount each period. For example, a subscription base that gains 200 new users every month grows by a fixed number each month, so the line is straight. A geometric pattern multiplies by the same rate each period. For example, revenue that grows 10 percent a month compounds, so the rupee gain gets bigger every month. Over a long horizon the geometric pattern pulls far ahead, which is why a fixed-rupee forecast and a fixed-percentage forecast can look similar for a few months and then split apart.",
+      "followUps": [
+        {
+          "q": "Which one is more likely for a mature business with a stable customer base?",
+          "a": "Usually arithmetic, or slow growth close to linear, because the customer base cannot double each month. Geometric growth is more typical in early-stage growth, but it cannot last forever."
+        },
+        {
+          "q": "How would you test which pattern fits a metric?",
+          "a": "Compare the absolute change and the percentage change over the last six to twelve periods. The one that stays steady is the better description of the trend."
+        }
+      ],
+      "commonMistakes": [
+        "Describing compounding as a fixed rupee gain.",
+        "Assuming a geometric pattern continues forever without a check.",
+        "Giving an example that does not match the pattern type."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m6-series-coding-i04",
+      "category": "technical",
+      "question": "How would you check that a pattern you have found is the right rule before you answer or present it?",
+      "whatInterviewerIsTesting": "Discipline in verifying a hypothesis, which matters for any analysis that goes to a manager.",
+      "modelAnswer": "First, I test the rule on every shown term, not only the last one. A rule that fits the last two terms but not the first two is wrong. Second, I check for a second rule that also fits the shown terms; if two rules fit, I look for the one that is simpler or more natural. Third, I apply the rule once to predict the next term and see if it looks plausible. In an analysis, the same steps mean back-testing a forecast on the last period we already know, checking a second segment, and stating the assumption so a reviewer can challenge it.",
+      "followUps": [
+        {
+          "q": "Give an example where two rules fit the same shown terms.",
+          "a": "Terms 2, 4, 8 fit doubling, and they also fit a rule where the gap grows by 2 each time (gaps 2 then 4). The simpler rule, doubling, is the one to choose unless the question gives more terms."
+        },
+        {
+          "q": "What do you say in a presentation if the pattern breaks?",
+          "a": "State the break point, the likely cause, and what would change the forecast. A visible assumption is better than a hidden one."
+        }
+      ],
+      "commonMistakes": [
+        "Checking only the last pair of terms.",
+        "Presenting one rule without testing whether a second rule also fits.",
+        "Stating a forecast without saying what would make it wrong."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

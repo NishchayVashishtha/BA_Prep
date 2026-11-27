@@ -1,0 +1,111 @@
+{
+  "lesson": "m1-statement-linkages",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-statement-linkages-i01",
+      "category": "technical",
+      "question": "If depreciation goes up by ₹10 crore, what happens to all three statements?",
+      "whatInterviewerIsTesting": "That you know depreciation is non-cash, that it flows through tax, and that the balance sheet still balances after the change.",
+      "modelAnswer": "Income statement: EBIT and PBT fall by 10. Tax falls by 2.5 at 25%, so PAT falls by 7.5. Cash flow statement: PAT is down 7.5, depreciation is added back +10, so CFO rises by 2.5. Investing and financing do not change, so closing cash rises by 2.5. Balance sheet: net PP&E falls by 10, retained earnings fall by 7.5, and cash rises by 2.5. Assets fall by 7.5 and equity falls by 7.5, so the balance sheet still balances.",
+      "followUps": [
+        {
+          "q": "Why does cash go up when profit goes down?",
+          "a": "Depreciation is a non-cash charge, so it is added back in CFO. The only real cash effect is the tax saved, 2.5."
+        },
+        {
+          "q": "What happens if the company is loss-making and pays no tax?",
+          "a": "There is no tax shield, so PAT falls by the full 10. The add-back of 10 cancels it, so CFO and cash do not change. Retained earnings and PP&E both fall by 10, and the balance sheet still balances."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to add back depreciation in CFO.",
+        "Saying cash falls because profit falls.",
+        "Applying tax to the wrong line or ignoring it."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-statement-linkages-i02",
+      "category": "case",
+      "question": "A company buys ₹100 crore of equipment, first with cash and then with a bank loan. Walk me through both.",
+      "whatInterviewerIsTesting": "Whether you can trace one transaction through the statements and separate cash deals from non-cash deals.",
+      "modelAnswer": "Cash purchase: PP&E rises 100, cash falls 100. The cash flow statement shows a 100 outflow in investing. No expense hits the income statement in the year of purchase; depreciation starts later. Total assets are unchanged. Debt-funded purchase: PP&E rises 100 and loans rise 100. Cash does not change. If the loan goes straight to the seller, there is no cash movement and no cash flow line, which is disclosed as a non-cash transaction. If the loan is drawn into the bank first, the cash flow statement shows a 100 financing inflow and a 100 investing outflow, which net to zero.",
+      "followUps": [
+        {
+          "q": "Does either case change net debt?",
+          "a": "Yes. Both raise net debt by 100 crore. In the cash-funded case, cash falls by 100 so debt minus cash rises by 100. In the debt-funded case, debt rises by 100 with cash unchanged."
+        },
+        {
+          "q": "When does the purchase start to affect the income statement?",
+          "a": "From the date the asset is ready for use, through depreciation. The purchase itself creates no expense."
+        }
+      ],
+      "commonMistakes": [
+        "Putting the equipment purchase through the income statement.",
+        "Calling the debt-funded purchase a cash outflow when no cash moves.",
+        "Forgetting that depreciation starts only once the asset is in use."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-statement-linkages-i03",
+      "category": "technical",
+      "question": "How do you check that a three-statement model is right?",
+      "whatInterviewerIsTesting": "Whether you have a structured review routine rather than trusting one check.",
+      "modelAnswer": "Run the balance check every year: assets minus liabilities and equity must be zero. Tie cash on the balance sheet to closing cash in the cash flow statement. Roll forward retained earnings, PP&E and debt and confirm each closes to the balance sheet. Check signs on working capital and that non-cash items are added back. Stress one input (for example, a higher depreciation or a higher receivable) and confirm the balance sheet still balances. Hand-check one year with a small calculation.",
+      "followUps": [
+        {
+          "q": "The balance check passes but cash looks wrong. What now?",
+          "a": "Two errors can offset, so the balance check alone is not enough. Trace the cash flow line by line: working capital signs, non-cash add-backs and the financing lines."
+        },
+        {
+          "q": "Which single check catches the most errors?",
+          "a": "The balance check, run every year and under stressed inputs. In the practice question on the balance check, a gap of 40 crore matches a missing D&A add-back of the same size. A gap equal to one line item is a strong clue to the broken link, though not proof."
+        }
+      ],
+      "commonMistakes": [
+        "Relying on the balance check alone.",
+        "Forcing cash to balance.",
+        "Not testing with a changed input."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-statement-linkages-i04",
+      "category": "technical",
+      "question": "Why is cash on the balance sheet the plug?",
+      "whatInterviewerIsTesting": "That you understand cash is derived from the cash flow statement and that the balance check is the test.",
+      "modelAnswer": "Cash is not typed in. It is the closing figure from the cash flow statement, which records every change in non-cash balance sheet items. So if all links are right, the balance sheet balances with cash as the last figure. If it does not balance, a non-cash link is missing, and the gap tells you roughly where to look. Cash works as the balancing item because of this, not because it is forced.",
+      "followUps": [
+        {
+          "q": "Is it ever right to force cash to balance?",
+          "a": "No. A forced cash figure hides the error. If the business needs funding, use a revolver (a short-term credit line drawn when cash falls below a minimum). It is modelled as a debt line with its own schedule."
+        }
+      ],
+      "commonMistakes": [
+        "Saying cash is a typed input.",
+        "Calling a plug a fudge without explaining the link."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-statement-linkages-i05",
+      "category": "technical",
+      "question": "Receivables rise by ₹20 crore in a year. What is the effect on the three statements?",
+      "whatInterviewerIsTesting": "Whether you know a credit sale has no cash effect at booking and that the rise in receivables is a working-capital use of cash.",
+      "modelAnswer": "Assume the credit sales behind the rise were booked as revenue this year, so PAT already includes them. Income statement: the receivable rise adds no new line; the revenue is already in PAT. Cash flow statement: PAT includes the 20 of revenue, but none of it arrived as cash, so the working-capital line reduces CFO by 20. Balance sheet: receivables rise 20 and retained earnings rise 20 through PAT, cash is unchanged, so total assets and equity both rise 20 and the balance sheet still balances.",
+      "followUps": [
+        {
+          "q": "What if the company also books a bad-debt provision of ₹5 crore?",
+          "a": "The provision is an expense, so PAT falls by 3.75 at 25% tax. It is non-cash, so it is added back, and cash changes only by the tax saved, 1.25. Net receivables rise by 15 rather than 20."
+        }
+      ],
+      "commonMistakes": [
+        "Treating a credit sale as cash in the year of sale.",
+        "Putting the receivables rise through the income statement."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

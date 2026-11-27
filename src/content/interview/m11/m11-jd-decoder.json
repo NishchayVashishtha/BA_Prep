@@ -1,0 +1,71 @@
+{
+  "lesson": "m11-jd-decoder",
+  "module": "m11",
+  "questions": [
+    {
+      "id": "m11-jd-decoder-i01",
+      "category": "hr",
+      "question": "Why this role?",
+      "whatInterviewerIsTesting": "Whether you read the JD closely, can connect its tasks to your own skills, and have a real reason for wanting this work rather than any finance job.",
+      "modelAnswer": "The JD asks for the mix I have been building: Excel modelling, PowerPoint decks, data analysis and prompt engineering, plus research and benchmarking. Excel modelling and peer benchmarking are both on my resume, so those lines match my skills. The part I am deliberately building now is valuation and due diligence, because the role needs both. I want a role where I learn from Consultants on real mandates, and this one puts data and analysis at the centre.",
+      "followUps": [
+        { "q": "Which line of the JD do you feel least ready for?", "a": "Valuation from scratch. My Excel modelling is listed, but I have not yet built a DCF end to end. I am covering the time value of money, CAPM and WACC first, and then a linked valuation model." },
+        { "q": "What would you do in your first month?", "a": "Learn the team’s templates and tools, support the Consultant with data and models, and ask for feedback on each piece of work so I can improve quickly." }
+      ],
+      "commonMistakes": ["Giving a generic answer that could apply to any company.", "Claiming finance experience that is not in the profile."],
+      "priority": "P0"
+    },
+    {
+      "id": "m11-jd-decoder-i02",
+      "category": "fit",
+      "question": "Why this role for a CS student?",
+      "whatInterviewerIsTesting": "Whether your move from computer science to finance is deliberate, backed by skills you already have, and honest about what you still need to learn.",
+      "modelAnswer": "A CS degree gives me structured problem-solving and comfort with data. Through my certificates in Google Data Analytics and Microsoft Power BI, and my skills in SQL, Python and DAX, I have practised working with data end to end. Finance needs the same thing: clean data, clear logic and checks. What I am adding is the finance layer: accounting, valuation and how businesses are judged. The role lets me use the technical skills I have while learning the finance I need.",
+      "followUps": [
+        { "q": "Do you have any finance coursework?", "a": "I am building it now through accounting, time value of money and CAPM and WACC. I would rather say that plainly than overstate what I have done." },
+        { "q": "Why not a software role?", "a": "I want my technical skills to answer business questions, not just build products. My UI/UX internship at Rannlab (June to July 2025) was design work, and I want to bring a user-focused, detail-driven approach to business decisions." }
+      ],
+      "commonMistakes": ["Saying you dislike programming.", "Overclaiming finance knowledge to close the gap."],
+      "priority": "P0"
+    },
+    {
+      "id": "m11-jd-decoder-i03",
+      "category": "technical",
+      "question": "What do you understand by due diligence?",
+      "whatInterviewerIsTesting": "Whether you know the three types (financial, commercial, operational), the purpose (verify before a deal), and the difference from feasibility.",
+      "modelAnswer": "Due diligence is the investigation a buyer or investor does before a deal to check the facts behind the price. It has three parts: financial due diligence checks the quality of the earnings, working capital and net debt; commercial due diligence checks the market, customers and competition and whether the growth story holds; operational due diligence checks whether processes, capacity and people can deliver what the numbers assume. It is backward-looking verification of an existing target, unlike a feasibility study, which asks whether a proposed project can work.",
+      "followUps": [
+        { "q": "What would you check in a target’s receivables?", "a": "Ageing, concentration by customer, days sales outstanding over several years, and any bad-debt provisions or disputes. A rising DSO is a signal to test, not a conclusion." },
+        { "q": "What is a red flag?", "a": "A finding that could change the price or the decision, such as revenue that does not match cash receipts, one customer that makes up most sales, or liabilities missing from the accounts." }
+      ],
+      "commonMistakes": ["Listing only financial due diligence.", "Describing due diligence as a project appraisal."],
+      "priority": "P0"
+    },
+    {
+      "id": "m11-jd-decoder-i04",
+      "category": "technical",
+      "question": "What does a Business Analyst do at an advisory firm?",
+      "whatInterviewerIsTesting": "Whether you understand the support role under Consultants, and whether you can describe the outputs without inventing facts about the firm.",
+      "modelAnswer": "A Business Analyst supports Consultants on client work. Typical outputs, based on the JD, are financial and valuation models, due diligence and feasibility analysis, industry research, analysis of financial and operating data, KPI tracking and peer benchmarking, and slides or business plans for the client. I would not claim to know the firm’s exact daily routine, so I would ask about team structure and tools. My strongest fit is data analysis, benchmarking and Excel and PowerPoint work, and I am building the valuation and due diligence side now.",
+      "followUps": [
+        { "q": "What is the difference between a Consultant and an Analyst here?", "a": "I would expect the Consultant to own the client relationship and the answer, and the analyst to build the analysis that supports it. I would confirm that in the PPT or with the team." },
+        { "q": "What would make you a good analyst?", "a": "Attention to detail, clear checks on numbers, and clear written and spoken communication. I can show the first with my data work and the last with my interview practice." }
+      ],
+      "commonMistakes": ["Inventing PS client names, deal sizes or tools.", "Describing only the Excel part and missing research and communication."],
+      "priority": "P0"
+    },
+    {
+      "id": "m11-jd-decoder-i05",
+      "category": "fit",
+      "question": "How would you use AI tools responsibly?",
+      "whatInterviewerIsTesting": "Whether you treat AI as a drafting aid with checks, not as a source of truth, and whether you respect client confidentiality.",
+      "modelAnswer": "I would use AI tools to draft formula structures, check formula logic, summarise research and outline slides. I would not paste confidential client or company data into a public tool unless the firm’s policy allowed it. I would check every number against its source, rebuild key formulas by hand, and test the terminal value and discount rate for reasonableness. I would keep a note of what came from AI and what I checked. The output is my responsibility, so the verification is part of the work. I hold a prompt engineering certificate, and I apply the same care to checking the answers.",
+      "followUps": [
+        { "q": "Give an example of an AI error you would catch.", "a": "An AI tool might produce a formula that divides by the wrong base, such as using revenue instead of receivables for DSO. I would catch it by checking one result by hand with simple numbers." },
+        { "q": "What would you never share with an AI tool?", "a": "Confidential client data, unpublished deal information or any personal data, unless the firm has approved the tool for that use." }
+      ],
+      "commonMistakes": ["Saying AI is always accurate.", "Ignoring confidentiality."],
+      "priority": "P0"
+    }
+  ]
+}

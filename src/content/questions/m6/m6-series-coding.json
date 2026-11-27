@@ -1,0 +1,903 @@
+{
+  "lesson": "m6-series-coding",
+  "module": "m6",
+  "practice": [
+    {
+      "id": "m6-series-coding-p01",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the next number in the series: 5, 8, 13, 20, 29, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [3, 5, 7, 9]. Rule: the gap increases by 2 each step (3, 5, 7, 9, ...)",
+        "Apply the rule to the last shown term 29: the next term is 40.",
+        "Shortcut: the gap is odd and grows by 2, so the next gap is 11"
+      ],
+      "commonMistake": "Adding a fixed 9 because the last gap was 9. The gap keeps growing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "differences"
+      ],
+      "options": [
+        "38",
+        "40",
+        "41",
+        "39"
+      ],
+      "correctIndex": 1,
+      "check": "(lambda s: [s.append(s[-1]+2*n-1) for n in range(2,7)] and s[-1])([5])",
+      "answer": 40
+    },
+    {
+      "id": "m6-series-coding-p02",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the next number in the series: 3, 6, 12, 24, 48, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [3, 6, 12, 24]. Rule: each term is double the previous term",
+        "Apply the rule to the last shown term 48: the next term is 96.",
+        "Shortcut: ratio 2 throughout, so double the last term"
+      ],
+      "commonMistake": "Adding the previous term (72) instead of doubling. Check the ratio first.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "ratios"
+      ],
+      "options": [
+        "72",
+        "78",
+        "96",
+        "60"
+      ],
+      "correctIndex": 2,
+      "check": "(lambda s: [s.append(s[-1]*2) for n in range(2,7)] and s[-1])([3])",
+      "answer": 96
+    },
+    {
+      "id": "m6-series-coding-p03",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the next number in the series: 2, 5, 10, 17, 26, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [3, 5, 7, 9]. Rule: term equals (position)^2 + 1 (1, 4, 9, 16 plus 1)",
+        "Apply the rule to the last shown term 26: the next term is 37.",
+        "Shortcut: Square the position number and add 1. Position 6 gives 36 + 1."
+      ],
+      "commonMistake": "Using the gap method and missing that the gaps are not constant.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "squares"
+      ],
+      "answer": 37,
+      "check": "(lambda s: [s.append(n*n+1) for n in range(2,7)] and s[-1])([2])"
+    },
+    {
+      "id": "m6-series-coding-p04",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the next number in the series: 2, 6, 4, 8, 6, 10, 8, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [4, -2, 4, -2, 4, -2]. Rule: two interleaved series: odd positions 2, 4, 6, 8 and even positions 6, 8, 10, 12",
+        "Apply the rule to the last shown term 8: the next term is 12.",
+        "Shortcut: Ignore the neighbours; the term two places back plus 2 gives the answer"
+      ],
+      "commonMistake": "Looking only at the previous term. In alternating series, look two places back.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "alternating"
+      ],
+      "options": [
+        "10",
+        "14",
+        "6",
+        "12"
+      ],
+      "correctIndex": 3,
+      "check": "(lambda s: [s.append(s[-2]+2) for n in range(3,9)] and s[-1])([2, 6])",
+      "answer": 12
+    },
+    {
+      "id": "m6-series-coding-p05",
+      "module": "m6",
+      "topic": "coding-decoding",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In a code language, CAT is written as DBU. How will DOG be written in the same code?",
+      "hint": "Find the shift or the rule from the example first, then apply it to the new word.",
+      "solutionSteps": [
+        "Each letter in CAT moves one place forward: C to D, A to B, T to U.",
+        "Apply the same shift to DOG: D to E, O to P, G to H, which gives EPH.",
+        "Shortcut: find the shift once (plus 1) and apply it to every letter."
+      ],
+      "commonMistake": "Moving the shift backward (CNF), or using a shift of 2 (FQI).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "coding-decoding",
+        "letter-shift"
+      ],
+      "options": [
+        "EPH",
+        "CNF",
+        "FQI",
+        "HPE"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-series-coding-p06",
+      "module": "m6",
+      "topic": "coding-decoding",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In a reverse-alphabet code, A is written as Z, B as Y, C as X and so on. How is MONEY written in this code?",
+      "hint": "Find the shift or the rule from the example first, then apply it to the new word.",
+      "solutionSteps": [
+        "A pairs with Z and B with Y, so letter position p becomes 27 minus p.",
+        "M becomes N, O becomes L, N becomes M, E becomes V, Y becomes B, which gives NLMVB.",
+        "Shortcut: write the opposite letter for each letter in the word."
+      ],
+      "commonMistake": "Reversing the word order (YENOM) or shifting forward by one (NPOFZ).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "coding-decoding",
+        "reverse-alphabet"
+      ],
+      "options": [
+        "NPOFZ",
+        "LNMDX",
+        "YENOM",
+        "NLMVB"
+      ],
+      "correctIndex": 3
+    },
+    {
+      "id": "m6-series-coding-p07",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Find the next letter in the series: A, C, E, G, ?",
+      "hint": "Convert letters to positions A=1 to Z=26 and look at the gaps.",
+      "solutionSteps": [
+        "Positions of shown letters: [1, 3, 5, 7]. Gaps: [2, 2, 2]. Rule: each letter is 2 places ahead of the previous one (skip one letter)",
+        "Apply the rule: position 7 becomes 9, which is the letter I.",
+        "Shortcut: Count two steps ahead each time: A, C, E, G, then I."
+      ],
+      "commonMistake": "Moving one step (B, D, F) instead of two. Check the gap in positions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "logical-reasoning",
+        "letter-series",
+        "skips"
+      ],
+      "options": [
+        "I",
+        "J",
+        "H",
+        "K"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-series-coding-p08",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the next number in the series: 2, 6, 12, 20, 30, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [4, 6, 8, 10]. Rule: term equals n times (n plus 1), i.e. 1x2, 2x3, 3x4 ...",
+        "Apply the rule to the last shown term 30: the next term is 42.",
+        "Shortcut: Recognise the product of two consecutive numbers, then multiply the next pair."
+      ],
+      "commonMistake": "Using the gap method and guessing 40 (gap 10). Gaps grow by 2 each time, which the product rule explains.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "n-squared-plus-minus-n"
+      ],
+      "options": [
+        "42",
+        "40",
+        "41",
+        "39"
+      ],
+      "correctIndex": 0,
+      "check": "(lambda s: [s.append(n*(n+1)) for n in range(2,7)] and s[-1])([2])",
+      "answer": 42
+    },
+    {
+      "id": "m6-series-coding-p09",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the next number in the series: 3, 4, 7, 11, 18, 29, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [1, 3, 4, 7, 11]. Rule: each term is the sum of the two terms before it (Fibonacci type)",
+        "Apply the rule to the last shown term 29: the next term is 47.",
+        "Shortcut: Add the last two terms to get the next one."
+      ],
+      "commonMistake": "Adding one extra or using a constant gap of 11. Check the sum of the last two terms.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "fibonacci"
+      ],
+      "options": [
+        "48",
+        "47",
+        "40",
+        "41"
+      ],
+      "correctIndex": 1,
+      "check": "(lambda s: [s.append(s[-1]+s[-2]) for n in range(3,8)] and s[-1])([3, 4])",
+      "answer": 47
+    },
+    {
+      "id": "m6-series-coding-p10",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the next number in the series: 2, 9, 28, 65, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [7, 19, 37]. Rule: term equals (position) cubed plus 1",
+        "Apply the rule to the last shown term 65: the next term is 126.",
+        "Shortcut: Cube the position number and add 1. Position 5 gives 125 + 1."
+      ],
+      "commonMistake": "Dropping the +1 and answering 125 (the pure cube).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "cubes"
+      ],
+      "options": [
+        "125",
+        "127",
+        "126",
+        "130"
+      ],
+      "correctIndex": 2,
+      "check": "(lambda s: [s.append(n**3+1) for n in range(2,6)] and s[-1])([2])",
+      "answer": 126
+    },
+    {
+      "id": "m6-series-coding-p11",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the next number in the series: 4, 7, 13, 25, 49, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [3, 6, 12, 24]. Rule: each term is double the previous term minus 1",
+        "Apply the rule to the last shown term 49: the next term is 97.",
+        "Shortcut: Double the last term, then subtract 1."
+      ],
+      "commonMistake": "Doubling without subtracting 1 (98), or adding 1 instead (99).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "ratios"
+      ],
+      "options": [
+        "98",
+        "99",
+        "61",
+        "97"
+      ],
+      "correctIndex": 3,
+      "check": "(lambda s: [s.append(2*s[-1]-1) for n in range(2,7)] and s[-1])([4])",
+      "answer": 97
+    },
+    {
+      "id": "m6-series-coding-p12",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Find the next letter in the series: B, D, G, K, ?",
+      "hint": "Convert letters to positions A=1 to Z=26 and look at the gaps.",
+      "solutionSteps": [
+        "Positions of shown letters: [2, 4, 7, 11]. Gaps: [2, 3, 4]. Rule: the gap increases by 1 each time (2, 3, 4, 5, ...)",
+        "Apply the rule: position 11 becomes 16, which is the letter P.",
+        "Shortcut: Gaps are 2, 3, 4 so the next gap is 5."
+      ],
+      "commonMistake": "Keeping the gap constant at 4, which lands on a different letter.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "letter-series",
+        "increasing-gaps"
+      ],
+      "options": [
+        "O",
+        "P",
+        "Q",
+        "R"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m6-series-coding-p13",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Find the next letter in the series: A, Z, C, X, E, V, ?",
+      "hint": "Convert letters to positions A=1 to Z=26 and look at the gaps.",
+      "solutionSteps": [
+        "Positions of shown letters: [1, 26, 3, 24, 5, 22]. Gaps: [25, -23, 21, -19, 17]. Rule: two alternating moves: the forward letters (A, C, E, G) go forward 2 each time and the backward letters (Z, X, V, T) go back 2 each time.",
+        "The shown terms alternate forward, backward, forward, backward, forward, backward. The next term is forward again: the forward line A, C, E is followed by G (position 7).",
+        "Shortcut: track the two sub-series separately: forward A, C, E, G and backward Z, X, V, T. The next term is G."
+      ],
+      "commonMistake": "Continuing the backward move for every letter, which gives a letter that is not the answer.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "logical-reasoning",
+        "letter-series",
+        "alternating"
+      ],
+      "options": [
+        "G",
+        "T",
+        "Z",
+        "X"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-series-coding-p14",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Find the next letter in the series: A, C, F, J, O, ?",
+      "hint": "Convert letters to positions A=1 to Z=26 and look at the gaps.",
+      "solutionSteps": [
+        "Positions of shown letters: [1, 3, 6, 10, 15]. Gaps: [2, 3, 4, 5]. Rule: the gap increases by 1 each time (2, 3, 4, 5, 6)",
+        "Apply the rule: position 15 becomes 21, which is the letter U.",
+        "Shortcut: The positions are 1, 3, 6, 10, 15, so the next gap is 6."
+      ],
+      "commonMistake": "Using a gap of 5 (T) instead of 6. Check the gap pattern before answering.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "letter-series",
+        "triangular-gaps"
+      ],
+      "options": [
+        "T",
+        "V",
+        "U",
+        "W"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "m6-series-coding-p15",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Find the next term in the series: A1, C3, E5, G7, ?",
+      "hint": "Split the term into its letter part and its number part, then solve each part separately.",
+      "solutionSteps": [
+        "Letter positions: [1, 3, 5, 7], gaps [2, 2, 2]. Number parts: [1, 3, 5, 7], gaps [2, 2, 2].",
+        "Rule: the letter moves 2 places and the number rises by 2 each time. Next letter position 9 gives I; next number 9.",
+        "Shortcut: Solve the letter part and the number part separately, then join them."
+      ],
+      "commonMistake": "Changing only one part (for example I8) or moving the letter by 1 only.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "alphanumeric",
+        "series"
+      ],
+      "options": [
+        "I9",
+        "H9",
+        "J9",
+        "I8"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-series-coding-p16",
+      "module": "m6",
+      "topic": "coding-decoding",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a code, BRAVE is written as CSBWF and LIGHT is written as MJHIU. How is CODE written in the same code?",
+      "hint": "Find the shift or the rule from the example first, then apply it to the new word.",
+      "solutionSteps": [
+        "BRAVE to CSBWF: each letter moves 1 place forward (B to C, R to S, A to B, V to W, E to F).",
+        "LIGHT to MJHIU confirms the same shift of +1.",
+        "Apply +1 to CODE: C to D, O to P, D to E, E to F, which gives DPEF."
+      ],
+      "commonMistake": "Reading the code backward (FEPD) or using a shift of minus 1 (BNCD).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "coding-decoding",
+        "word-to-word"
+      ],
+      "options": [
+        "BNCD",
+        "EQFG",
+        "DPEF",
+        "FEPD"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "m6-series-coding-p17",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "What is the next number in the series: 1, 5, 14, 30, 55, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [4, 9, 16, 25]. Rule: each term adds the square of the position to the previous term (running sum of squares)",
+        "Apply the rule to the last shown term 55: the next term is 91.",
+        "Shortcut: Build a running total of squares: 1, 1+4, 5+9, 14+16, 30+25."
+      ],
+      "commonMistake": "Adding a fixed gap (for example 25) instead of the square of the position.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "running-sum"
+      ],
+      "answer": 91,
+      "check": "(lambda s: [s.append(s[-1]+n*n) for n in range(2,7)] and s[-1])([1])"
+    },
+    {
+      "id": "m6-series-coding-p18",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "What is the next number in the series: 10, 11, 13, 17, 25, 41, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [1, 2, 4, 8, 16]. Rule: the gap doubles each time (1, 2, 4, 8, 16, 32)",
+        "Apply the rule to the last shown term 41: the next term is 73.",
+        "Shortcut: Write the gaps first: 1, 2, 4, 8, 16. The next gap is 32."
+      ],
+      "commonMistake": "Using a gap of 16 (repeating the last one) or treating the gaps as constant.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "doubling-gaps"
+      ],
+      "answer": 73,
+      "check": "(lambda s: [s.append(s[-1]+2**(n-2)) for n in range(2,8)] and s[-1])([10])"
+    },
+    {
+      "id": "m6-series-coding-p19",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Find the next term in the series: B2, D4, G8, K16, ?",
+      "hint": "Split the term into its letter part and its number part, then solve each part separately.",
+      "solutionSteps": [
+        "Letter positions: [2, 4, 7, 11], gaps [2, 3, 4]. Number parts: [2, 4, 8, 16], gaps [2, 4, 8].",
+        "Rule: letter gaps grow 2, 3, 4, 5 and the number doubles each time. Next letter position 16 gives P; next number 32.",
+        "Shortcut: The letter part and the number part follow different rules. Solve them separately."
+      ],
+      "commonMistake": "Adding 8 to the number instead of doubling it (P24), or forgetting the number doubles.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "logical-reasoning",
+        "alphanumeric",
+        "mixed-rules"
+      ],
+      "options": [
+        "P24",
+        "P32",
+        "Q32",
+        "P16"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m6-series-coding-p20",
+      "module": "m6",
+      "topic": "coding-decoding",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In a code, each letter is moved two places forward and the resulting word is then written backwards. How is RISE written?",
+      "hint": "Find the shift or the rule from the example first, then apply it to the new word.",
+      "solutionSteps": [
+        "Shift each letter 2 forward: R to T, I to K, S to U, E to G, giving TKUG.",
+        "Write TKUG backwards: G, U, K, T, which gives GUKT.",
+        "Shortcut: do the shift on each letter, then reverse the string once."
+      ],
+      "commonMistake": "Skipping the reverse step (TKUG), or shifting the wrong way before reversing.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 105,
+      "tags": [
+        "logical-reasoning",
+        "coding-decoding",
+        "multi-step"
+      ],
+      "options": [
+        "GUKT",
+        "TKUG",
+        "CQGP",
+        "FTJS"
+      ],
+      "correctIndex": 0
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m6-series-coding-q01",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the next number in the series: 4, 9, 19, 39, 79, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [5, 10, 20, 40]. Rule: each term is double the previous term plus 1",
+        "Apply the rule to the last shown term 79: the next term is 159.",
+        "Shortcut: Double the last term and add 1."
+      ],
+      "commonMistake": "Adding 2 or doubling without the +1.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "ratios"
+      ],
+      "answer": 159,
+      "check": "(lambda s: [s.append(s[-1]*2+1) for n in range(2,7)] and s[-1])([4])"
+    },
+    {
+      "id": "m6-series-coding-q02",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the next number in the series: 1, 8, 27, 64, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [7, 19, 37]. Rule: term equals position cubed",
+        "Apply the rule to the last shown term 64: the next term is 125.",
+        "Shortcut: Cube the position number."
+      ],
+      "commonMistake": "Off-by-one answers (126 or 124), or adding a square to the last term.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "cubes"
+      ],
+      "options": [
+        "126",
+        "124",
+        "139",
+        "125"
+      ],
+      "correctIndex": 3,
+      "check": "(lambda s: [s.append(n**3) for n in range(2,6)] and s[-1])([1])",
+      "answer": 125
+    },
+    {
+      "id": "m6-series-coding-q03",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the next number in the series: 6, 12, 10, 20, 18, 36, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [6, -2, 10, -2, 18]. Rule: odd positions subtract 2 and even positions double",
+        "Apply the rule to the last shown term 36: the next term is 34.",
+        "Shortcut: Check whether the next position is odd or even before choosing the operation."
+      ],
+      "commonMistake": "Doubling on every step, or using the wrong operation for the position.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "alternating"
+      ],
+      "options": [
+        "34",
+        "72",
+        "32",
+        "38"
+      ],
+      "correctIndex": 0,
+      "check": "(lambda s: [s.append(s[-1]*2 if n%2==0 else s[-1]-2) for n in range(2,8)] and s[-1])([6])",
+      "answer": 34
+    },
+    {
+      "id": "m6-series-coding-q04",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the next number in the series: 5, 8, 13, 21, 34, ?",
+      "hint": "Check the gaps or the ratio between consecutive terms before anything else.",
+      "solutionSteps": [
+        "Gaps between the shown terms: [3, 5, 8, 13]. Rule: each term is the sum of the two previous terms (Fibonacci type)",
+        "Apply the rule to the last shown term 34: the next term is 55.",
+        "Shortcut: Add the last two terms."
+      ],
+      "commonMistake": "Adding one extra, or doubling the last term.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "logical-reasoning",
+        "number-series",
+        "fibonacci"
+      ],
+      "options": [
+        "56",
+        "53",
+        "55",
+        "68"
+      ],
+      "correctIndex": 2,
+      "check": "(lambda s: [s.append(s[-1]+s[-2]) for n in range(3,7)] and s[-1])([5, 8])",
+      "answer": 55
+    },
+    {
+      "id": "m6-series-coding-q05",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Find the next letter in the series: K, N, Q, T, ?",
+      "hint": "Convert letters to positions A=1 to Z=26 and look at the gaps.",
+      "solutionSteps": [
+        "Positions of shown letters: [11, 14, 17, 20]. Gaps: [3, 3, 3]. Rule: each letter is 3 places ahead of the previous letter",
+        "Apply the rule: position 20 becomes 23, which is the letter W.",
+        "Shortcut: K, N, Q, T is a jump of 3 each time, so the next is W."
+      ],
+      "commonMistake": "Moving 2 or 4 places, which lands on V or X.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "logical-reasoning",
+        "letter-series",
+        "fixed-jump"
+      ],
+      "options": [
+        "V",
+        "W",
+        "X",
+        "Y"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m6-series-coding-q06",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Find the next letter in the series: Z, X, U, Q, ?",
+      "hint": "Convert letters to positions A=1 to Z=26 and look at the gaps.",
+      "solutionSteps": [
+        "Positions of shown letters: [26, 24, 21, 17]. Gaps: [-2, -3, -4]. Rule: the backward gap grows by 1 each time (2, 3, 4, 5)",
+        "Apply the rule: position 17 becomes 12, which is the letter L.",
+        "Shortcut: Count the backward gaps: 2, 3, 4, so the next is 5 back from Q."
+      ],
+      "commonMistake": "Going back 4 from Q (M) instead of 5.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "letter-series",
+        "decreasing-gaps"
+      ],
+      "options": [
+        "M",
+        "K",
+        "L",
+        "J"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "m6-series-coding-q07",
+      "module": "m6",
+      "topic": "series",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Find the next term in the series: C2, F5, I8, L11, ?",
+      "hint": "Split the term into its letter part and its number part, then solve each part separately.",
+      "solutionSteps": [
+        "Letter positions: [3, 6, 9, 12], gaps [3, 3, 3]. Number parts: [2, 5, 8, 11], gaps [3, 3, 3].",
+        "Rule: both the letter and the number rise by 3 each time. Next letter position 15 gives O; next number 14.",
+        "Shortcut: Solve the letter and number parts separately, then join them."
+      ],
+      "commonMistake": "Changing only one part, for example N14 (letter one step back).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "alphanumeric",
+        "series"
+      ],
+      "options": [
+        "O14",
+        "N14",
+        "O13",
+        "P14"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "id": "m6-series-coding-q08",
+      "module": "m6",
+      "topic": "coding-decoding",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a code, MANGO is written as NBOHP. How is APPLE written in the same code?",
+      "hint": "Find the shift or the rule from the example first, then apply it to the new word.",
+      "solutionSteps": [
+        "Rule: each letter moves 1 place forward.",
+        "Apply it to the word: the code is BQQMF.",
+        "Shortcut: Find the shift from MANGO, then apply it to APPLE."
+      ],
+      "commonMistake": "Moving the letters backward (ZOOKD) or reversing the word after the shift.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "coding-decoding",
+        "letter-shift"
+      ],
+      "options": [
+        "ZOOKD",
+        "BQQMF",
+        "CRRNG",
+        "FMQQB"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "id": "m6-series-coding-q09",
+      "module": "m6",
+      "topic": "coding-decoding",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In a code, each letter is replaced by the letter at the same distance from the end of the alphabet (A becomes Z, B becomes Y, and so on). How is LOVE written?",
+      "hint": "Find the shift or the rule from the example first, then apply it to the new word.",
+      "solutionSteps": [
+        "Rule: each letter is replaced by its opposite (A to Z, B to Y, ...).",
+        "Apply it to the word: the code is OLEV.",
+        "Shortcut: Map each letter to 27 minus its position: L to O, O to L, V to E, E to V."
+      ],
+      "commonMistake": "Using 26 minus position (NKDU), which is off by one.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "logical-reasoning",
+        "coding-decoding",
+        "opposite-letters"
+      ],
+      "options": [
+        "NKDU",
+        "MPWF",
+        "OLEV",
+        "VELO"
+      ],
+      "correctIndex": 2
+    },
+    {
+      "id": "m6-series-coding-q10",
+      "module": "m6",
+      "topic": "coding-decoding",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using A=1, B=2 and so on up to Z=26, what is the total of the letter positions in the word LOGIC?",
+      "hint": "Look up each letter position, then add them up.",
+      "solutionSteps": [
+        "L=12, O=15, G=7, I=9, C=3.",
+        "Add them: 12 + 15 + 7 + 9 + 3 = 46.",
+        "Shortcut: use the position table; do not add the letter order."
+      ],
+      "commonMistake": "Adding the letter order (1 to 5) instead of the letter positions, or using 0 for A.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "logical-reasoning",
+        "coding-decoding",
+        "number-codes"
+      ],
+      "answer": 46,
+      "check": "sum(ord(c)-64 for c in 'LOGIC')"
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "lesson": "m5-si-ci",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-si-ci-i01",
+      "category": "technical",
+      "question": "A bank offers a loan at 12% a year compounded half-yearly, and a second loan at 12% a year compounded yearly. For ₹10 lakh borrowed for one year, which one costs more and by how much?",
+      "whatInterviewerIsTesting": "Whether you know that the nominal rate is not the effective rate, and whether you can compute the gap quickly in your head without a calculator.",
+      "modelAnswer": "The half-yearly loan charges 6% per half-year. Over the year the factor is 1.06 x 1.06 = 1.1236, so the effective rate is 12.36%. The yearly loan is exactly 12%. On ₹10 lakh the gap is 0.36% of ₹10 lakh, which is ₹3,600. So the half-yearly loan costs more by about ₹3,600 in year 1. A quick way to remember it: effective rate is about the rate plus the square of half the rate, which is 12 + 0.36.",
+      "followUps": [
+        {
+          "q": "What if the same 12% compounds quarterly?",
+          "a": "Each quarter charges 3%, so the factor is 1.03^4 = 1.1255, an effective rate of about 12.55%. On ₹10 lakh that is about ₹5,500 more than the yearly loan in year 1."
+        },
+        {
+          "q": "Why does the half-yearly loan cost more, in one sentence?",
+          "a": "The interest added at mid-year starts earning interest for the second half-year, so the extra 0.36% is interest on interest."
+        }
+      ],
+      "commonMistakes": [
+        "Treating 12% half-yearly as if it were simply 12% for the year, and saying the costs are equal.",
+        "Adding 6% + 6% and then getting the answer right by luck, without being able to explain the interest on interest.",
+        "Quoting the gap as 0.36 rupees instead of 0.36% of the loan amount."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-si-ci-i02",
+      "category": "case",
+      "question": "Kaveri Textiles has revenue of ₹100 crore and expects 8% growth every year for 3 years. Estimate the year 3 revenue quickly and say whether the total growth is close to 25%.",
+      "whatInterviewerIsTesting": "Whether you can estimate a compounded number with rounded figures, sanity check it against the simple sum of growth rates, and state the answer with a short reason.",
+      "modelAnswer": "Compounding gives 1.08 x 1.08 x 1.08. Round it to about 1.26, so the revenue is about ₹126 crore. Sanity check: 3 x 8% would be 24%, and compounding should be a little above that, so about 26% total growth is right. The exact figure is ₹125.97 crore. So yes, the total growth is close to 25%, a bit above, and I would call the estimate ₹126 crore.",
+      "followUps": [
+        {
+          "q": "What is the year 3 figure if growth falls to 6%?",
+          "a": "1.06^3 = 1.191, so about ₹119 crore, which is about 19% total growth. The drop from 8% to 6% costs about ₹6.9 crore in year 3."
+        },
+        {
+          "q": "How would you get 1.08 squared quickly?",
+          "a": "1.08 squared = 1.08 + 0.08 x 1.08 = 1.1664, so you can square any small rate as 1 plus 2 times the rate plus the rate squared: 1 + 0.16 + 0.0064."
+        }
+      ],
+      "commonMistakes": [
+        "Adding 8% three times to get 24% and presenting that as the year 3 total without checking the compounding effect.",
+        "Forgetting that growth in year 2 applies to the bigger year 1 base.",
+        "Giving a precise number like ₹125.97 crore without saying that a rounded estimate is enough in a case discussion."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-si-ci-i03",
+      "category": "case",
+      "question": "A client is offered 20% off list price, and then an extra 10% off at checkout. Is that the same as a single 30% discount? Work out the final price on a ₹50 lakh list price.",
+      "whatInterviewerIsTesting": "Whether you know that successive percentage changes multiply, not add, and whether you can quote the effective discount and final price in one breath.",
+      "modelAnswer": "No. Successive discounts multiply: 0.8 x 0.9 = 0.72, so the total discount is 28%, not 30%. On a ₹50 lakh list price the final price is ₹36 lakh, not ₹35 lakh. The client pays ₹1 lakh more than they would under a flat 30% discount, so the offer is less generous than it sounds.",
+      "followUps": [
+        {
+          "q": "What single discount equals 20% followed by another 20%?",
+          "a": "0.8 x 0.8 = 0.64, so the effective discount is 36%, not 40%."
+        },
+        {
+          "q": "A price goes up 25% and then gets cut by 20%. What is the net change?",
+          "a": "1.25 x 0.8 = 1.00, so the net change is zero. The cut exactly undoes the rise, which is a common trick question."
+        }
+      ],
+      "commonMistakes": [
+        "Adding 20% and 10% to get 30% and presenting it as the same offer.",
+        "Applying the second discount to the list price instead of the already discounted price.",
+        "Forgetting to convert the factor back to a percentage, so you quote 0.72 instead of 28% off."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-si-ci-i04",
+      "category": "fit",
+      "question": "Explain compound interest to a non-finance client in one minute, using a number they can remember.",
+      "whatInterviewerIsTesting": "Whether you can turn a formula into a plain-English example with a number, and whether you can keep it short and clear for a client who does not work with numbers daily.",
+      "modelAnswer": "Take ₹1 lakh at 10% for 2 years. Simple interest pays ₹10,000 a year, so ₹20,000 in total. Compound interest pays ₹10,000 in year 1, then 10% on that ₹10,000 gives ₹1,000 more in year 2, so ₹21,000 in total. The extra ₹1,000 is the interest earning interest. Over 3 years the gap is about ₹3,100, and it keeps growing, which is why the time you leave money in matters.",
+      "followUps": [
+        {
+          "q": "What is the gap after 3 years?",
+          "a": "Compound gives ₹1,00,000 x 1.331 = ₹1,33,100, so interest of ₹33,100. Simple gives ₹30,000. The gap is ₹3,100."
+        },
+        {
+          "q": "How would you explain the rule of 72 to the same client?",
+          "a": "Divide 72 by the interest rate in percent to get roughly the years to double. At 9% it is about 8 years, against an exact 8.04 years."
+        }
+      ],
+      "commonMistakes": [
+        "Explaining the formula instead of giving a number, which loses a non-finance listener.",
+        "Saying that compound interest is always double simple interest.",
+        "Going past about one minute, or explaining the formula before the example."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

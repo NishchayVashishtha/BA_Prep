@@ -1,0 +1,98 @@
+{
+  "lesson": "m5-profit-loss",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-profit-loss-i01",
+      "category": "technical",
+      "question": "A shop buys an item for ₹800, marks it up 40% and then gives 25% off the marked price. What is the profit percent? Do it in your head.",
+      "whatInterviewerIsTesting": "Speed and order of operations: markup first, discount on the marked price, profit always on cost.",
+      "modelAnswer": "Quick route: marked price is 800 + 40% = ₹1,120. Discount 25% of 1,120 is ₹280, so selling price is ₹840. Profit is ₹40 on ₹800, which is 5%. Check: 1.4 x 0.75 = 1.05, so 5% profit. I would say 'about 5%' and move on.",
+      "followUps": [
+        {
+          "q": "What discount would make it break even?",
+          "a": "Break-even discount = 1 - 1/1.4 = 28.57% of the marked price (₹1,120 x 0.7143 = ₹800)."
+        },
+        {
+          "q": "What if the discount is only 10%?",
+          "a": "1,120 x 0.9 = ₹1,008, so profit = ₹208 on ₹800 = 26%."
+        }
+      ],
+      "commonMistakes": [
+        "Adding the 40% markup and the 25% discount to get 15%.",
+        "Applying the discount to the cost price instead of the marked price.",
+        "Dividing profit by the selling price (40/840 = 4.76%)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-profit-loss-i02",
+      "category": "case",
+      "question": "A retail client prices goods at 25% markup on cost. Their supplier raises the cost by 10% and the client keeps the shelf price the same. What happens to their profit percent?",
+      "whatInterviewerIsTesting": "Client-flavoured margin change: can you turn a cost shock into a profit % and a price fix in under a minute?",
+      "modelAnswer": "Use cost = 100 and price = 125. Cost rises to 110 and the price stays at 125. New profit = 15 on 110 = 13.6%. So profit % falls from 25% to about 13.6%, a drop of about 11.4 points, not 10. To restore 25%, price must rise by 10% (125 x 1.1 = 137.5 on a cost of 110 gives 25%).",
+      "followUps": [
+        {
+          "q": "Why is the drop more than 10 points?",
+          "a": "Profit is measured on the new cost, and the cost base has grown, so the same ₹25 profit shrinks as a share of cost. Profit % falls faster than cost rises when the price is fixed."
+        },
+        {
+          "q": "How much must the price rise to restore a 25% margin on cost?",
+          "a": "The price must rise 10% to ₹137.5 (110 x 1.25)."
+        }
+      ],
+      "commonMistakes": [
+        "Saying profit falls by exactly 10 points.",
+        "Mixing up profit on cost (25%) with margin on price (20%).",
+        "Forgetting that the price is fixed and only cost moves."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-profit-loss-i03",
+      "category": "case",
+      "question": "Your client's cost is ₹700 and the list price is ₹1,000. A key customer asks for 15% off the list price. What is the profit percent on the deal, and how many extra units must they sell to keep total profit the same?",
+      "whatInterviewerIsTesting": "Discounting logic: profit % on the deal, and the volume needed to compensate for a discount, with rounded mental maths.",
+      "modelAnswer": "List profit: 300 on 700 = 42.9%. After 15% off, selling price = 850, so profit = 150 on 700 = 21.4%. Profit per unit halves, so to keep total profit the same they need double the volume. The discount roughly halves profit per unit, so volume must double. Max discount that keeps 0 profit is 30%.",
+      "followUps": [
+        {
+          "q": "What is the maximum discount before a loss?",
+          "a": "1 - 700/1000 = 30% of list price."
+        },
+        {
+          "q": "If profit per unit is ₹300 and the discount takes it to ₹150, what volume increase is needed to keep ₹300 total?",
+          "a": "Double the units (2x), since 300 x 1 = 150 x 2."
+        }
+      ],
+      "commonMistakes": [
+        "Saying the profit % drops by 15 points (it drops from 42.9% to 21.4%).",
+        "Thinking a 15% discount means volume must rise 15%.",
+        "Calculating the discount on cost instead of list price."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-profit-loss-i04",
+      "category": "fit",
+      "question": "A client's sales team tells you their margin on selling price is 40%, and their markup on cost is also 40%. How would you sanity check that claim in a minute, and what would you say to them?",
+      "whatInterviewerIsTesting": "Sanity checking: knowing margin and markup are different bases, and being able to explain it to a non-finance client without sounding pedantic.",
+      "modelAnswer": "Those two numbers cannot both be right on the same base. A 40% markup on cost gives a margin of 40/140 = 28.6% on selling price. A 40% margin on selling price means markup of 66.7% on cost. I would ask which base they used, then confirm with a simple cost and price pair from their books. I would say it politely: 'Both can be true only on different bases, so let us confirm which one the P&L uses.'",
+      "followUps": [
+        {
+          "q": "What markup corresponds to a 40% margin on selling price?",
+          "a": "Markup = margin / (100 - margin) = 40 / 60 = 66.7% on cost."
+        },
+        {
+          "q": "What other checks would you run on a margin claim?",
+          "a": "Margin must be below 100%, check it against unit cost and price in a sample invoice, and compare with sector norms before presenting."
+        }
+      ],
+      "commonMistakes": [
+        "Treating markup and margin as the same number.",
+        "Challenging the client without offering a quick test they can run.",
+        "Quoting a sector benchmark without a source or a range."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

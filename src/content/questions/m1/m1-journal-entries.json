@@ -1,0 +1,839 @@
+{
+  "lesson": "m1-journal-entries",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-journal-entries-p01",
+      "module": "m1",
+      "topic": "debit-credit-rules",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In double entry, which side is used to **increase** an asset account such as Cash?",
+      "options": [
+        "Debit",
+        "Credit",
+        "Both sides",
+        "Neither side"
+      ],
+      "correctIndex": 0,
+      "hint": "Remember: Dr is the left side. Assets and expenses go up with a debit.",
+      "solutionSteps": [
+        "Cash is an asset.",
+        "Assets increase on the debit (left) side, so Cash is debited when money comes in."
+      ],
+      "commonMistake": "Thinking 'debit = bad, credit = good' and debiting the wrong account.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "debit-credit",
+        "increase-rules"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p02",
+      "module": "m1",
+      "topic": "debit-credit-rules",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A customer pays a service fee in cash. Which entry increases the Revenue account?",
+      "options": [
+        "Debit Revenue",
+        "Credit Revenue",
+        "Debit Cash and credit Revenue both",
+        "Revenue is never journalised"
+      ],
+      "correctIndex": 1,
+      "hint": "Revenue is a nominal account. It increases with a credit.",
+      "solutionSteps": [
+        "Revenue increases on the credit side.",
+        "So the sale is credited to Revenue and Cash is debited."
+      ],
+      "commonMistake": "Debiting revenue because cash is 'coming in' on the debit side; the debit goes to Cash, not Revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "revenue",
+        "credit-side"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p03",
+      "module": "m1",
+      "topic": "t-accounts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Opening cash balance is ₹150000 (debit balance). During the month cash received is ₹45000 and cash paid is ₹70000. What is the closing cash balance in ₹?",
+      "answer": 125000,
+      "check": "150000+45000-70000",
+      "unit": "₹",
+      "hint": "Cash is an asset: receipts are debits and payments are credits.",
+      "solutionSteps": [
+        "Opening debit balance 150000.",
+        "Add receipts 45000, subtract payments 70000, giving 125000 (debit)."
+      ],
+      "commonMistake": "Subtracting receipts or adding payments; closing balance of an asset is a debit balance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "t-account",
+        "closing-balance"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p04",
+      "module": "m1",
+      "topic": "trial-balance",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A trial balance for Namma Snacks shows total debits of ₹940000 and total credits of ₹910000. By how much do the debits exceed the credits?",
+      "options": [
+        "₹30000 (debits higher)",
+        "₹20000 (debits higher)",
+        "₹40000 (credits higher)",
+        "₹50000 (debits higher)"
+      ],
+      "correctIndex": 0,
+      "check": "940000-910000",
+      "answer": 30000,
+      "unit": "₹",
+      "hint": "The difference is the amount by which one column is bigger than the other.",
+      "solutionSteps": [
+        "Debit total 940000 minus credit total 910000.",
+        "Gap is 30000, so the trial balance does not agree and an error must be found."
+      ],
+      "commonMistake": "Reading the gap as the correct profit or treating a non-agreeing trial balance as proof the books are right.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "trial-balance",
+        "error-check"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p05",
+      "module": "m1",
+      "topic": "depreciation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Orbit Cabs buys a car for ₹600000, with no salvage value and a useful life of 10 years. Using straight line depreciation, what is the annual depreciation charge in ₹?",
+      "answer": 60000.0,
+      "check": "sl_depreciation(600000,0,10)",
+      "unit": "₹",
+      "hint": "Straight line = (cost minus salvage) divided by life.",
+      "solutionSteps": [
+        "Depreciable amount is 600000 minus 0 equals 600000.",
+        "Divide by 10 years to get 60000 per year."
+      ],
+      "commonMistake": "Forgetting to divide by life, or subtracting depreciation from cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "depreciation",
+        "straight-line"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p06",
+      "module": "m1",
+      "topic": "prepaid-expense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Orbit Cabs pays ₹240000 for a 12-month insurance policy in advance. Four months have expired. How much prepaid insurance (asset) remains in ₹?",
+      "answer": 160000.0,
+      "check": "240000*8/12",
+      "unit": "₹",
+      "hint": "Unexpired portion = total premium times remaining months divided by 12.",
+      "solutionSteps": [
+        "Remaining months are 12 minus 4 equals 8.",
+        "Remaining prepaid is 240000 times 8 divided by 12, which is 160000."
+      ],
+      "commonMistake": "Using the expired portion (80000) as the balance, or forgetting the expense already used.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "prepaid",
+        "adjusting-entry"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p07",
+      "module": "m1",
+      "topic": "trial-balance",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "The trial balance below lists the balances at month end. What is the total of the debit column in ₹?",
+      "answer": 700000,
+      "check": "250000+400000+50000",
+      "unit": "₹",
+      "hint": "Add only the debit column. Blank cells are zero.",
+      "solutionSteps": [
+        "Debit entries are Cash 250000, Equipment 400000 and Salaries 50000.",
+        "Their sum is 700000, which equals the credit total."
+      ],
+      "commonMistake": "Adding the credit column by mistake, or leaving out a debit account.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "trial-balance",
+        "column-total"
+      ],
+      "data": {
+        "kind": "table",
+        "title": "Kaveri Textiles Ltd: month-end trial balance",
+        "columns": [
+          "Account",
+          "Debit (₹)",
+          "Credit (₹)"
+        ],
+        "rows": [
+          [
+            "Cash",
+            250000,
+            null
+          ],
+          [
+            "Equipment",
+            400000,
+            null
+          ],
+          [
+            "Salaries",
+            50000,
+            null
+          ],
+          [
+            "Loan from bank",
+            null,
+            300000
+          ],
+          [
+            "Share capital",
+            null,
+            400000
+          ]
+        ],
+        "unit": "₹"
+      }
+    },
+    {
+      "id": "m1-journal-entries-p08",
+      "module": "m1",
+      "topic": "depreciation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Kaveri Textiles Ltd buys machinery for ₹18 lakh with a salvage value of ₹3 lakh and a useful life of 6 years. What is the annual straight line depreciation in ₹?",
+      "answer": 250000.0,
+      "check": "sl_depreciation(1800000,300000,6)",
+      "unit": "₹",
+      "hint": "Convert lakh to rupees first: 18 lakh is 1800000.",
+      "solutionSteps": [
+        "Depreciable amount is 1800000 minus 300000 equals 1500000.",
+        "Divide by 6 years to get 250000."
+      ],
+      "commonMistake": "Using the cost instead of cost minus salvage, or leaving lakh unconverted.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "depreciation",
+        "units"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p09",
+      "module": "m1",
+      "topic": "unearned-revenue",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A client pays ₹2.4 lakh upfront for a 12-month retainer. After 3 months of service, how much unearned revenue (a liability) remains in ₹?",
+      "answer": 180000.0,
+      "check": "240000*9/12",
+      "unit": "₹",
+      "hint": "Unearned revenue left = amount received times undelivered months divided by 12.",
+      "solutionSteps": [
+        "Undelivered months are 12 minus 3 equals 9.",
+        "Liability left is 240000 times 9 divided by 12, which is 180000. Revenue earned so far is 60000."
+      ],
+      "commonMistake": "Showing the full 2.4 lakh as revenue on receipt, or treating the liability as the earned part.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "unearned-revenue",
+        "adjusting-entry"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p10",
+      "module": "m1",
+      "topic": "accrued-expense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A firm pays a monthly salary of ₹85000 for a 30-day month. Staff are unpaid for the last 9 days of the period. What accrued salary expense must be recorded in ₹?",
+      "answer": 25500.0,
+      "check": "85000*9/30",
+      "unit": "₹",
+      "hint": "Accrue the unpaid days in proportion to the monthly salary.",
+      "solutionSteps": [
+        "Daily salary is 85000 divided by 30.",
+        "Nine unpaid days give 85000 times 9 divided by 30, which is 25500. Dr Salary expense, Cr Accrued salary."
+      ],
+      "commonMistake": "Recording it as a debit to Cash or skipping the accrual because it has not been paid.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "accrued-expense",
+        "adjusting-entry"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p11",
+      "module": "m1",
+      "topic": "t-accounts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Opening bank balance is ₹4.2 lakh (debit). Receipts of ₹1.85 lakh and payments of ₹2.6 lakh are posted. What is the closing bank balance in ₹, with debit balances positive?",
+      "answer": 345000,
+      "check": "420000+185000-260000",
+      "unit": "₹",
+      "hint": "Post each side to the T-account, then total it.",
+      "solutionSteps": [
+        "Opening debit 420000, plus receipts 185000 gives 605000.",
+        "Less payments 260000 gives 345000 (debit balance)."
+      ],
+      "commonMistake": "Reversing the sign on payments or reading a debit balance as negative.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "t-account",
+        "closing-balance"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p12",
+      "module": "m1",
+      "topic": "ledger-to-statements",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Sales are ₹650000 and cost of goods sold is ₹455000. What is the gross margin in percent?",
+      "answer": 30.0,
+      "check": "pct(650000-455000,650000)",
+      "unit": "%",
+      "hint": "Gross profit first, then divide by sales.",
+      "solutionSteps": [
+        "Gross profit is 650000 minus 455000 equals 195000.",
+        "Gross margin is 195000 divided by 650000, which is 30.0 percent."
+      ],
+      "commonMistake": "Dividing by cost of goods sold, or leaving the answer as 0.3 instead of percent.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "gross-margin",
+        "percent"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p13",
+      "module": "m1",
+      "topic": "equity-effect",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Orbit Cabs pays a salary of ₹75000 in cash. What is the effect on owner's equity?",
+      "options": [
+        "₹75000 decrease",
+        "₹75000 increase",
+        "No change in equity",
+        "₹150000 decrease"
+      ],
+      "correctIndex": 0,
+      "check": "75000",
+      "answer": 75000,
+      "unit": "₹",
+      "hint": "An expense reduces profit and therefore equity. Check the accounting equation.",
+      "solutionSteps": [
+        "Salary is an expense: Dr Salary expense, Cr Cash.",
+        "Expense reduces retained earnings, so equity falls by 75000."
+      ],
+      "commonMistake": "Thinking that paying cash leaves equity unchanged because it is an asset swap.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "equity-effect",
+        "expense"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p14",
+      "module": "m1",
+      "topic": "accounting-equation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Kaveri Textiles Ltd has total assets of ₹24 lakh and total liabilities of ₹9 lakh. What is owner's equity in ₹?",
+      "answer": 1500000,
+      "check": "2400000-900000",
+      "unit": "₹",
+      "hint": "Use Assets equals Liabilities plus Equity.",
+      "solutionSteps": [
+        "Equity equals Assets minus Liabilities.",
+        "24 lakh minus 9 lakh is 15 lakh, or 1500000."
+      ],
+      "commonMistake": "Adding liabilities to assets.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "accounting-equation",
+        "equity"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p15",
+      "module": "m1",
+      "topic": "depreciation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Machinery costing ₹900000 with a salvage value of ₹90000 and a life of 7 years is depreciated straight line. What is the accumulated depreciation after 3 years, in ₹ rounded to the nearest rupee?",
+      "answer": 347143,
+      "check": "round(3*sl_depreciation(900000,90000,7))",
+      "unit": "₹",
+      "hint": "Annual charge times number of years. Round at the end.",
+      "solutionSteps": [
+        "Annual charge is (900000 minus 90000) divided by 7, about 115714.29.",
+        "Three years gives about 347142.86, which rounds to 347143."
+      ],
+      "commonMistake": "Rounding the annual charge first and then multiplying, which can drift by a few rupees.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "depreciation",
+        "accumulated"
+      ],
+      "tolerance": 1
+    },
+    {
+      "id": "m1-journal-entries-p16",
+      "module": "m1",
+      "topic": "accrued-expense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Namma Snacks has an unpaid loan of ₹8 lakh at 10 percent a year. Interest for 5 months is unpaid at period end. What accrued interest must be booked, in ₹ rounded to the nearest rupee?",
+      "answer": 33333,
+      "check": "round(800000*0.10*5/12)",
+      "unit": "₹",
+      "hint": "Interest = principal times rate times time in years.",
+      "solutionSteps": [
+        "Time is 5/12 of a year.",
+        "800000 times 0.10 times 5/12 is about 33333.33, which rounds to 33333."
+      ],
+      "commonMistake": "Using 5 instead of 5/12 for time, or booking it as paid.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "accrued-interest",
+        "rounding"
+      ],
+      "tolerance": 1
+    },
+    {
+      "id": "m1-journal-entries-p17",
+      "module": "m1",
+      "topic": "error-detection",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A payment of ₹45000 was entered as ₹54000 in the Rent account (debit side). The cash credit was correctly posted as ₹45000. By how much does the debit total exceed the credit total in ₹?",
+      "answer": 9000,
+      "check": "54000-45000",
+      "unit": "₹",
+      "hint": "Compare the amount posted on each side of the same transaction.",
+      "solutionSteps": [
+        "Debit side is 54000 and credit side is 45000.",
+        "Difference is 9000, which is divisible by 9, a hint of a transposition error."
+      ],
+      "commonMistake": "Thinking the books balance because the trial balance is adding; or dividing by 9 without checking the sides.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "error-detection",
+        "transposition"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p18",
+      "module": "m1",
+      "topic": "profit-from-entries",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Namma Snacks has revenue of ₹800000, cost of goods sold of ₹500000, accrued salary of ₹60000, depreciation of ₹75000, prepaid insurance expired of ₹25000 and accrued interest of ₹15000. What is profit before tax in ₹?",
+      "answer": 125000,
+      "check": "800000-500000-60000-75000-25000-15000",
+      "unit": "₹",
+      "hint": "Start from revenue and deduct every expense, including the adjusting entries.",
+      "solutionSteps": [
+        "Deduct cost of goods sold to get gross profit of 300000.",
+        "Deduct the other four items totalling 175000 to get 125000."
+      ],
+      "commonMistake": "Leaving out the accrued items because no cash moved.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "profit",
+        "adjusting-entries"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p19",
+      "module": "m1",
+      "topic": "suspense-account",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Trial balance debits are ₹1250000 and credits are ₹1190000. What amount must be posted to a suspense account, on the side that is short, to make the totals agree, in ₹?",
+      "answer": 60000,
+      "check": "1250000-1190000",
+      "unit": "₹",
+      "hint": "The suspense account balances the gap and goes on the side that is short.",
+      "solutionSteps": [
+        "Debits exceed credits by 60000.",
+        "A suspense credit of 60000 is needed. It is a temporary holding account to be cleared once the error is found."
+      ],
+      "commonMistake": "Treating suspense as a permanent balance or putting it on the debit side.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "suspense",
+        "error-detection"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p20",
+      "module": "m1",
+      "topic": "gross-profit",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Opening inventory is ₹120000, purchases are ₹480000 and closing inventory is ₹150000. Sales are ₹700000. What is gross profit in ₹?",
+      "answer": 250000,
+      "check": "700000-(120000+480000-150000)",
+      "unit": "₹",
+      "hint": "Cost of goods sold = opening stock plus purchases minus closing stock.",
+      "solutionSteps": [
+        "Cost of goods sold is 120000 plus 480000 minus 150000, which is 450000.",
+        "Gross profit is 700000 minus 450000, which is 250000."
+      ],
+      "commonMistake": "Subtracting opening stock instead of closing stock, or adding closing stock.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 180,
+      "tags": [
+        "gross-profit",
+        "inventory"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-p21",
+      "module": "m1",
+      "topic": "trial-balance",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A purchase of ₹5000 for cash is never recorded at all. Will the trial balance show the error?",
+      "options": [
+        "Yes, the totals will differ",
+        "No, the debits and credits both drop out so the totals still agree",
+        "Yes, but only if the purchase was on credit",
+        "No, because the cash account always agrees with the bank"
+      ],
+      "correctIndex": 1,
+      "hint": "A trial balance only tests that each recorded entry has equal debits and credits.",
+      "solutionSteps": [
+        "Omitting a whole transaction removes equal debits and credits, so the columns still agree.",
+        "Only the bank reconciliation or a review of source documents will catch it."
+      ],
+      "commonMistake": "Assuming a balanced trial balance proves that every transaction was recorded.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "trial-balance",
+        "errors-of-omission"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-journal-entries-q01",
+      "module": "m1",
+      "topic": "debit-credit-rules",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Machinery is bought for cash. Which journal entry is correct?",
+      "options": [
+        "Debit Machinery, credit Cash",
+        "Debit Cash, credit Machinery",
+        "Debit Machinery, credit Machinery depreciation",
+        "Debit Expenses, credit Cash"
+      ],
+      "correctIndex": 0,
+      "hint": "Assets increase with a debit; the cash account goes down, so it is credited.",
+      "solutionSteps": [
+        "Machinery is an asset and increases with a debit.",
+        "Cash is an asset and decreases, so it is credited."
+      ],
+      "commonMistake": "Debiting cash because cash is paid out.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "journal-entry",
+        "asset-purchase"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-q02",
+      "module": "m1",
+      "topic": "prepaid-expense",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Orbit Cabs pays ₹360000 for a 24-month software licence in advance. After 12 months, how much prepaid expense (asset) remains in ₹?",
+      "answer": 180000.0,
+      "check": "360000*(24-12)/24",
+      "unit": "₹",
+      "hint": "Remaining prepaid is the unexpired share of the payment.",
+      "solutionSteps": [
+        "Unexpired months are 24 minus 12 equals 12.",
+        "Balance is 360000 times 12 divided by 24, which is 180000."
+      ],
+      "commonMistake": "Writing off the whole premium at payment, or using the expired half as the balance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "prepaid",
+        "adjusting-entry"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-q03",
+      "module": "m1",
+      "topic": "depreciation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Equipment costing ₹1000000 with a salvage value of ₹100000 and a 9-year life is depreciated straight line. What is accumulated depreciation after 4 years?",
+      "options": [
+        "₹400000 after 4 years",
+        "₹360000 after 4 years",
+        "₹100000 after 4 years",
+        "₹450000 after 4 years"
+      ],
+      "correctIndex": 0,
+      "check": "4*sl_depreciation(1000000,100000,9)",
+      "answer": 400000.0,
+      "unit": "₹",
+      "hint": "Accumulated depreciation is the sum of the charges to date.",
+      "solutionSteps": [
+        "Annual charge is (1000000 minus 100000) divided by 9, which is 100000.",
+        "Four years of charges is 400000."
+      ],
+      "commonMistake": "Using the net book value instead of accumulated depreciation.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "depreciation",
+        "accumulated"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-q04",
+      "module": "m1",
+      "topic": "accrued-expense",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Rent of ₹42000 per month has been unpaid for 2 months at year end. How much rent expense must be accrued in ₹?",
+      "answer": 84000,
+      "check": "42000*2",
+      "unit": "₹",
+      "hint": "Accrued expense equals the unpaid months times the monthly rent.",
+      "solutionSteps": [
+        "Two unpaid months at 42000 each.",
+        "Dr Rent expense 84000, Cr Accrued rent 84000."
+      ],
+      "commonMistake": "Debiting Accrued rent instead of crediting it, or leaving the accrual out because nothing was paid.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "accrued-expense"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-q05",
+      "module": "m1",
+      "topic": "accounting-equation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Liabilities are ₹650000 and equity is ₹1100000. What must total assets be?",
+      "options": [
+        "₹1750000",
+        "₹1650000",
+        "₹1850000",
+        "₹450000"
+      ],
+      "correctIndex": 0,
+      "check": "650000+1100000",
+      "answer": 1750000,
+      "unit": "₹",
+      "hint": "Assets equals liabilities plus equity.",
+      "solutionSteps": [
+        "650000 plus 1100000 is 1750000.",
+        "Assets must equal the total of the two claims."
+      ],
+      "commonMistake": "Subtracting equity from liabilities.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "accounting-equation"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-q06",
+      "module": "m1",
+      "topic": "t-accounts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Trade receivables open at ₹310000 (debit). Credit sales of ₹540000 are made and collections of ₹395000 are received. What is the closing receivables balance in ₹?",
+      "answer": 455000,
+      "check": "310000+540000-395000",
+      "unit": "₹",
+      "hint": "Credit sales debit receivables; collections credit them.",
+      "solutionSteps": [
+        "310000 plus 540000 is 850000.",
+        "Less 395000 collected gives 455000 (debit)."
+      ],
+      "commonMistake": "Debiting receivables for collections.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 100,
+      "tags": [
+        "t-account",
+        "receivables"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-q07",
+      "module": "m1",
+      "topic": "unearned-revenue",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A client pays ₹960000 upfront for a 24-month contract. Nine months have been delivered. How much revenue has been recognised so far in ₹?",
+      "answer": 360000.0,
+      "check": "960000*9/24",
+      "unit": "₹",
+      "hint": "Recognise revenue in proportion to the service delivered.",
+      "solutionSteps": [
+        "Delivered share is 9 divided by 24.",
+        "960000 times 9 divided by 24 is 360000. The rest stays as unearned revenue."
+      ],
+      "commonMistake": "Recognising the full amount on receipt.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 100,
+      "tags": [
+        "unearned-revenue"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-q08",
+      "module": "m1",
+      "topic": "ledger-to-statements",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Opening stock is ₹95000, purchases during the year are ₹310000 and closing stock is ₹120000. What is cost of goods sold in ₹?",
+      "answer": 285000,
+      "check": "95000+310000-120000",
+      "unit": "₹",
+      "hint": "Cost of goods sold = opening stock plus purchases minus closing stock.",
+      "solutionSteps": [
+        "95000 plus 310000 is 405000.",
+        "Less closing stock 120000 gives 285000."
+      ],
+      "commonMistake": "Subtracting opening stock instead of adding it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 100,
+      "tags": [
+        "inventory",
+        "cost-of-goods-sold"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-q09",
+      "module": "m1",
+      "topic": "gross-margin",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Sales are ₹800000 and cost of goods sold is ₹520000. What is the gross margin?",
+      "options": [
+        "35.0%",
+        "30.0%",
+        "65.0%",
+        "52.0%"
+      ],
+      "correctIndex": 0,
+      "check": "pct(800000-520000,800000)",
+      "answer": 35.0,
+      "unit": "%",
+      "hint": "Gross margin is gross profit as a share of sales.",
+      "solutionSteps": [
+        "Gross profit is 800000 minus 520000, which is 280000.",
+        "280000 divided by 800000 is 35.0 percent."
+      ],
+      "commonMistake": "Dividing gross profit by cost instead of sales.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 100,
+      "tags": [
+        "gross-margin",
+        "percent"
+      ]
+    },
+    {
+      "id": "m1-journal-entries-q10",
+      "module": "m1",
+      "topic": "profit-from-entries",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Revenue is ₹1250000, cost of goods sold ₹740000, salaries ₹180000, depreciation on a ₹600000 asset with ₹60000 salvage over 6 years, and expired insurance of ₹35000. What is profit before tax in ₹?",
+      "answer": 205000.0,
+      "check": "1250000-740000-180000-sl_depreciation(600000,60000,6)-35000",
+      "unit": "₹",
+      "hint": "Depreciation is straight line; deduct all expenses from revenue.",
+      "solutionSteps": [
+        "Depreciation is (600000 minus 60000) divided by 6, which is 90000.",
+        "1250000 minus 740000, 180000, 90000 and 35000 is 205000."
+      ],
+      "commonMistake": "Forgetting depreciation because it is a non-cash expense.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 180,
+      "tags": [
+        "profit",
+        "depreciation"
+      ]
+    }
+  ]
+}

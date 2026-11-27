@@ -1,0 +1,86 @@
+{
+  "lesson": "m1-statement-linkages",
+  "module": "m1",
+  "cards": [
+    {
+      "id": "m1-statement-linkages-f01",
+      "topic": "retained earnings",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What moves retained earnings in a simple rollforward?",
+      "back": "Closing retained earnings = opening + PAT - dividends. Only profit and dividends move it in this rollforward."
+    },
+    {
+      "id": "m1-statement-linkages-f02",
+      "topic": "PP&E rollforward",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Write the net PP&E rollforward.",
+      "back": "Closing net PP&E = opening + capex - depreciation - book value of disposals."
+    },
+    {
+      "id": "m1-statement-linkages-f03",
+      "topic": "cash rollforward",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How does closing cash come from the cash flow statement?",
+      "back": "Closing cash = opening cash + CFO + CFI + CFF. Outflows (such as capex) are negative."
+    },
+    {
+      "id": "m1-statement-linkages-f04",
+      "topic": "depreciation is non-cash",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why does depreciation reduce PAT but not cash?",
+      "back": "It lowers PBT, so tax falls and PAT falls by less than the charge. CFO adds it back because no cash leaves the company in the year. The only real cash effect is the tax saved."
+    },
+    {
+      "id": "m1-statement-linkages-f05",
+      "topic": "depreciation walk",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Depreciation rises by ₹10 crore at a 25% tax rate. What happens to PAT and CFO?",
+      "back": "PAT falls by ₹7.5 crore. CFO rises by ₹2.5 crore (only the tax saved). PP&E falls by ₹10 crore and retained earnings fall by ₹7.5 crore."
+    },
+    {
+      "id": "m1-statement-linkages-f06",
+      "topic": "working capital",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How does an increase in net working capital affect CFO?",
+      "back": "Increase in NWC = increase in receivables + increase in inventory - increase in payables. An increase in NWC reduces CFO."
+    },
+    {
+      "id": "m1-statement-linkages-f07",
+      "topic": "buying inventory on credit",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the cash effect of buying inventory on credit?",
+      "back": "None on the day of purchase. Inventory and trade payables both rise, with no P&L and no cash. Cash moves only when the supplier is paid."
+    },
+    {
+      "id": "m1-statement-linkages-f08",
+      "topic": "tax shield",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "A company pays ₹40 crore of interest and the tax rate is 25%. What is the after-tax cost of interest?",
+      "back": "After-tax cost = ₹30 crore. The tax shield is ₹10 crore."
+    },
+    {
+      "id": "m1-statement-linkages-f09",
+      "topic": "balance check",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What should the balance check show every year?",
+      "back": "Assets minus (liabilities plus equity) equals zero. A gap of ₹40 crore points to a missing or doubled link."
+    },
+    {
+      "id": "m1-statement-linkages-f10",
+      "topic": "why cash is the plug",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why is cash the balancing item in a three-statement model?",
+      "back": "Closing cash comes from the cash flow statement, which records every non-cash balance sheet change. A failed balance check means a link is missing; never force cash to balance."
+    }
+  ]
+}

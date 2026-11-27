@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-percentages",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-percentages-f01",
+      "topic": "Percentage change",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for percentage change from an old value to a new value?",
+      "back": "% change = (new minus old) / old x 100. The base is always the OLD value. A fall from 8,400 to 7,140 is 1,260 / 8,400 = 15% fall."
+    },
+    {
+      "id": "m5-percentages-f02",
+      "topic": "Multiplier method",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What are the multipliers for +20% and for -20%?",
+      "back": "+20% is x 1.20 and -20% is x 0.80. One step: new = old x (1 plus or minus p/100). Use the multiplier to get the answer in one move."
+    },
+    {
+      "id": "m5-percentages-f03",
+      "topic": "Successive change",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "A value rises 20% and then falls 15%. What is the net percentage change?",
+      "back": "Net = a + b + (a x b)/100 with signs kept: 20 - 15 + (20 x -15)/100 = 5 - 3 = +2%. Check: 1.20 x 0.85 = 1.02."
+    },
+    {
+      "id": "m5-percentages-f04",
+      "topic": "Reverse percentage",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "After a 20% rise, a salary is 60,000. What was the original salary?",
+      "back": "Original = final / (1 + x/100) = 60,000 / 1.20 = 50,000. Never subtract 20% of 60,000 (that gives 48,000, which is wrong)."
+    },
+    {
+      "id": "m5-percentages-f05",
+      "topic": "Percentage points",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "A cafe's margin rises from 12% to 15%. Is that a 3% rise or a 3 percentage point rise?",
+      "back": "It is a 3 percentage point (pp) rise. In relative terms it is 25% growth, because 3 / 12 = 25%. Keep pp and % separate in every answer."
+    },
+    {
+      "id": "m5-percentages-f06",
+      "topic": "Increase then decrease",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "A price rises 10% and then falls 10%. Is it back to the start?",
+      "back": "No. The net effect is a loss of p squared / 100 percent, which is 1% here (1.10 x 0.90 = 0.99). Equal percentage rises and falls never cancel."
+    },
+    {
+      "id": "m5-percentages-f07",
+      "topic": "Base of comparison",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "If A is 25% more than B, by what percentage is B less than A?",
+      "back": "B is 20% less than A, not 25%. Take B = 100 so A = 125. The gap of 25 is 20% of A (25 / 125), because the base is A, the bigger number."
+    },
+    {
+      "id": "m5-percentages-f08",
+      "topic": "Fraction to percent",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are 1/8 and 1/6 as percentages?",
+      "back": "1/8 = 12.5% and 1/6 = 16.67%. Speed trick: 12.5% of 1,600 = 1,600 / 8 = 200."
+    },
+    {
+      "id": "m5-percentages-f09",
+      "topic": "Squares for quick maths",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are the squares of 11 to 15, and what is 25 squared?",
+      "back": "11 squared = 121, 12 squared = 144, 13 squared = 169, 14 squared = 196, 15 squared = 225. 25 squared = 625."
+    },
+    {
+      "id": "m5-percentages-f10",
+      "topic": "Rule-of-thumb values",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are 1/7, 1/9 and 1/11 as percentages (2 decimals)?",
+      "back": "1/7 = 14.29%, 1/9 = 11.11%, 1/11 = 9.09%. Use these to estimate quickly, e.g. 1/9 of 900 is about 100."
+    }
+  ]
+}

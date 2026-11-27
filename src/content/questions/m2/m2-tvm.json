@@ -1,0 +1,789 @@
+{
+  "lesson": "m2-tvm",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-tvm-p01",
+      "module": "m2",
+      "topic": "future value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Kaveri Textiles Ltd keeps ₹ 5 lakh in a fixed deposit earning 8% a year, compounded yearly. What will it be worth after 6 years? Answer in ₹ lakh, 2 decimals.",
+      "answer": 7.93,
+      "check": "fv(0.08, 6, pv=5)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Future value = PV x (1 + r) to the power n. Here PV = 5, r = 0.08, n = 6.",
+      "solutionSteps": [
+        "Identify the inputs: PV = 5 (₹ lakh), r = 8% = 0.08, n = 6 years.",
+        "Growth factor = 1.08 to the power 6 = 1.5869.",
+        "FV = 5 x 1.5869 = 7.93 (₹ lakh)."
+      ],
+      "commonMistake": "Multiplying by 8% x 6 = 48% (simple interest logic) instead of compounding each year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "fv",
+        "compounding"
+      ]
+    },
+    {
+      "id": "m2-tvm-p02",
+      "module": "m2",
+      "topic": "rule of 72",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Using the rule of 72, roughly how many years does it take for money to double at 9% a year?",
+      "options": [
+        "4 years",
+        "8 years",
+        "9 years",
+        "12 years"
+      ],
+      "correctIndex": 1,
+      "check": "72/9",
+      "hint": "Rule of 72: years to double is about 72 divided by the rate in percent.",
+      "solutionSteps": [
+        "Rule of 72: years to double = 72 / rate (in percent).",
+        "72 / 9 = 8 years.",
+        "Exact answer is about 8.04 years, so the rule is a close shortcut."
+      ],
+      "commonMistake": "Using 9 (the rate) as the answer, or using 72 as the rate in decimals.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "rule-of-72",
+        "mental-maths"
+      ]
+    },
+    {
+      "id": "m2-tvm-p03",
+      "module": "m2",
+      "topic": "present value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Sahyadri Foods Ltd expects to receive ₹ 250 crore from a customer in 4 years. At a discount rate of 11%, what is that receivable worth today? Answer in ₹ crore, 2 decimals.",
+      "answer": 164.68,
+      "check": "pv(0.11, 4, fv=250)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Present value = FV / (1 + r) to the power n.",
+      "solutionSteps": [
+        "Inputs: FV = 250, r = 0.11, n = 4.",
+        "Discount factor = 1 / 1.11 to the power 4 = 1 / 1.5181 = 0.6587.",
+        "PV = 250 x 0.6587 = 164.68 (₹ crore)."
+      ],
+      "commonMistake": "Multiplying by (1 + r) instead of dividing, which gives a value higher than the future amount.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "pv",
+        "discounting"
+      ]
+    },
+    {
+      "id": "m2-tvm-p04",
+      "module": "m2",
+      "topic": "time value of money concept",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "text",
+      "question": "Give three reasons why ₹ 100 received today is worth more than ₹ 100 received one year from now.",
+      "answer": "1) Opportunity cost: money today can be invested and earn a return. 2) Inflation: the same rupees buy less next year. 3) Risk: a promised future payment may not arrive, so cash in hand is certain.",
+      "hint": "Think about what you could do with the money in the meantime, what prices do, and whether the promise is safe.",
+      "solutionSteps": [
+        "Opportunity cost: cash today can earn interest, so waiting costs you that return.",
+        "Inflation: purchasing power falls over time.",
+        "Risk: a future receipt is uncertain; today's cash is certain."
+      ],
+      "commonMistake": "Saying only interest matters and forgetting inflation and risk.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "concept",
+        "why-tvm"
+      ]
+    },
+    {
+      "id": "m2-tvm-p05",
+      "module": "m2",
+      "topic": "discount rate and present value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If the discount rate used for a fixed future cash flow goes UP, what happens to its present value?",
+      "options": [
+        "It goes up, because the cash flow is worth more when rates are high",
+        "It goes down, because the same future amount is divided by a larger factor, (1 + r) to the power n",
+        "It stays the same, because the cash flow is fixed",
+        "It goes up only if the cash flow is negative"
+      ],
+      "correctIndex": 1,
+      "hint": "PV = FV / (1 + r) to the power n. What happens to the denominator when r rises?",
+      "solutionSteps": [
+        "PV divides the future amount by (1 + r) to the power n.",
+        "A higher r makes the denominator bigger.",
+        "So the PV falls. This inverse link is the core of valuation."
+      ],
+      "commonMistake": "Thinking a higher rate means a higher value because the rate is a return.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "pv",
+        "concept"
+      ]
+    },
+    {
+      "id": "m2-tvm-p06",
+      "module": "m2",
+      "topic": "effective annual rate",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A bank quotes 12% per year, compounded monthly. What is the effective annual rate (EAR)? Answer in percent, 2 decimals.",
+      "answer": 12.68,
+      "check": "effective_rate(0.12, 12)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "EAR = (1 + nominal / m) to the power m, minus 1, where m is the number of compounding periods.",
+      "solutionSteps": [
+        "Monthly rate = 12% / 12 = 1%.",
+        "EAR = 1.01 to the power 12, minus 1 = 0.12683.",
+        "EAR = 12.68%."
+      ],
+      "commonMistake": "Reporting the nominal 12% as the true annual return, ignoring the effect of monthly compounding.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "ear",
+        "compounding"
+      ]
+    },
+    {
+      "id": "m2-tvm-p07",
+      "module": "m2",
+      "topic": "effective annual rate",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which option gives the correct effective annual rate for 12% nominal compounded monthly?",
+      "options": [
+        "12.68% (monthly compounding of 12%)",
+        "12.00% (EAR always equals the nominal rate)",
+        "12.15% (11.8% compounded half-yearly)",
+        "11.80% (compounding reduces the rate)"
+      ],
+      "correctIndex": 0,
+      "check": "effective_rate(0.12, 12)*100",
+      "hint": "Compound 1% for 12 months, not 12% once.",
+      "solutionSteps": [
+        "Monthly rate 1%, 12 periods.",
+        "1.01 to the power 12 = 1.12683, so EAR = 12.68%.",
+        "Option 3 is the EAR of 11.8% compounded half-yearly, a different loan, so it is a distractor."
+      ],
+      "commonMistake": "Picking the option that equals the nominal rate, because EAR is only the nominal rate when compounding is once a year.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ear",
+        "comparison"
+      ]
+    },
+    {
+      "id": "m2-tvm-p08",
+      "module": "m2",
+      "topic": "EMI",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A home loan of ₹ 50 lakh at 9% per year is repaid in 20 years with equal monthly instalments (EMI). What is the monthly EMI? Answer in ₹ lakh, 4 decimals.",
+      "answer": 0.4499,
+      "check": "pmt(0.09/12, 240, 50)",
+      "tolerance": 0.0005,
+      "unit": "₹ lakh per month",
+      "hint": "Use the monthly rate (9% / 12) and the number of months (20 x 12 = 240).",
+      "solutionSteps": [
+        "Monthly rate = 0.75%, n = 240 months.",
+        "EMI = PV x r / (1 - (1 + r) to the power minus n) = 50 x 0.0075 / (1 - 1.0075 to the power minus 240).",
+        "EMI = 0.4499 lakh, which is about ₹ 44,986 per month."
+      ],
+      "commonMistake": "Using the annual rate 9% with 20 periods, which gives a far larger and wrong EMI.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "emi",
+        "loan"
+      ]
+    },
+    {
+      "id": "m2-tvm-p09",
+      "module": "m2",
+      "topic": "EMI and interest",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "For the same ₹ 50 lakh loan at 9% for 20 years (monthly EMI), what is the total interest paid over the full loan? Answer in ₹ lakh, 2 decimals.",
+      "answer": 57.97,
+      "check": "pmt(0.09/12, 240, 50)*240 - 50",
+      "tolerance": 0.02,
+      "unit": "₹ lakh",
+      "hint": "Total interest = total of all EMIs minus the principal borrowed.",
+      "solutionSteps": [
+        "Total paid = EMI x 240 = 0.4499 x 240 = 107.97 lakh.",
+        "Interest = total paid minus principal = 107.97 minus 50.",
+        "Total interest = 57.97 lakh, more than the loan itself."
+      ],
+      "commonMistake": "Forgetting to subtract the principal, so the answer shows total repayment instead of interest.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "emi",
+        "interest"
+      ]
+    },
+    {
+      "id": "m2-tvm-p10",
+      "module": "m2",
+      "topic": "annuity PV",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Sahyadri Foods Ltd will receive ₹ 3 crore at the END of each year for 8 years. At 10%, what is the present value of this ordinary annuity? Answer in ₹ crore, 2 decimals.",
+      "answer": 16.0,
+      "check": "annuity_pv(3, 0.10, 8)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "PV of ordinary annuity = C x [1 - (1 + r) to the power minus n] / r.",
+      "solutionSteps": [
+        "Annuity factor = [1 - 1.1 to the power minus 8] / 0.10 = 5.3349.",
+        "PV = 3 x 5.3349 = 16.00 (₹ crore)."
+      ],
+      "commonMistake": "Adding up the 8 cash flows without discounting, which gives 24 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "annuity",
+        "pv"
+      ]
+    },
+    {
+      "id": "m2-tvm-p11",
+      "module": "m2",
+      "topic": "annuity due",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Same as the previous question, but each ₹ 3 crore is received at the START of each year (annuity due) for 8 years at 10%. What is the PV? Answer in ₹ crore, 2 decimals.",
+      "answer": 17.61,
+      "check": "pv(0.10, 8, pmt=3, when=1)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "An annuity due is an ordinary annuity multiplied by (1 + r).",
+      "solutionSteps": [
+        "Ordinary annuity PV = 16.00 crore.",
+        "Annuity due PV = 16.00 x 1.10 = 17.61 (₹ crore).",
+        "Every payment comes one year earlier, so each is discounted one year less."
+      ],
+      "commonMistake": "Forgetting that the first payment at t = 0 is not discounted, so the value is understated.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "annuity-due"
+      ]
+    },
+    {
+      "id": "m2-tvm-p12",
+      "module": "m2",
+      "topic": "growing perpetuity",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Kaveri Textiles Ltd paid a dividend of ₹ 12 crore this year (D0). The dividend grows at 5% a year forever. The required return is 12%. What is the value of the stock's dividend stream today? Answer in ₹ crore.",
+      "answer": 180,
+      "check": "perpetuity_pv(12*1.05, 0.12, 0.05)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "The Gordon formula uses the NEXT year's cash flow, D1 = D0 x (1 + g).",
+      "solutionSteps": [
+        "D1 = 12 x 1.05 = 12.6 crore.",
+        "Value = D1 / (r - g) = 12.6 / (0.12 - 0.05) = 12.6 / 0.07.",
+        "Value = 180 (₹ crore)."
+      ],
+      "commonMistake": "Using D0 = 12 in the formula, which gives 171.43 and understates the value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "perpetuity",
+        "gordon"
+      ]
+    },
+    {
+      "id": "m2-tvm-p13",
+      "module": "m2",
+      "topic": "NPV",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Kaveri Textiles Ltd is buying a machine for ₹ 120 crore (year 0). It brings in ₹ 30, ₹ 40, ₹ 50 and ₹ 60 crore at the end of years 1 to 4. The cost of capital is 12%. What is the NPV? Answer in ₹ crore, 2 decimals.",
+      "answer": 12.39,
+      "check": "npv(0.12, [-120, 30, 40, 50, 60])",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Discount each year's cash flow back to t = 0 and add the year 0 outlay.",
+      "solutionSteps": [
+        "PV of inflows: 30/1.12 = 26.79; 40/1.2544 = 31.89; 50/1.4049 = 35.59; 60/1.5735 = 38.13.",
+        "Sum of PV of inflows = 132.39.",
+        "NPV = 132.39 minus 120 = 12.39 (₹ crore). Positive, so accept."
+      ],
+      "commonMistake": "Discounting the year 0 outlay as well, or leaving the outlay out of the sum.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "npv",
+        "capital-budgeting"
+      ]
+    },
+    {
+      "id": "m2-tvm-p14",
+      "module": "m2",
+      "topic": "IRR",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "For the same machine (outlay ₹ 120 crore, inflows ₹ 30, 40, 50, 60 crore in years 1 to 4), what is the IRR? Answer in percent, 2 decimals.",
+      "answer": 16.28,
+      "check": "irr([-120, 30, 40, 50, 60])*100",
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "IRR is the discount rate at which NPV = 0. Since NPV is 12.39 at 12%, the IRR must be higher than 12%.",
+      "solutionSteps": [
+        "NPV at 12% is positive (12.39), so the IRR is above 12%.",
+        "Trial and error: NPV falls as the rate rises; NPV = 0 at about 16.28%.",
+        "IRR = 16.28%, which is above the 12% cost of capital."
+      ],
+      "commonMistake": "Comparing IRR with the NPV amount, or thinking IRR is the profit in rupees.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "irr"
+      ]
+    },
+    {
+      "id": "m2-tvm-p15",
+      "module": "m2",
+      "topic": "payback and discounted payback",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "For the same machine at a 12% discount rate, what is the discounted payback period in years? Answer to 2 decimals.",
+      "answer": 3.67,
+      "check": "discounted_payback(0.12, [-120, 30, 40, 50, 60])",
+      "tolerance": 0.01,
+      "unit": "years",
+      "hint": "Discount each cash flow first, then find when the cumulative discounted cash flow turns positive.",
+      "solutionSteps": [
+        "Discounted flows: -120, 26.79, 31.89, 35.59, 38.13.",
+        "Cumulative: -120, -93.21, -61.32, -25.74, +12.39.",
+        "Payback falls in year 4: 3 + 25.74 / 38.13 = 3.67 years."
+      ],
+      "commonMistake": "Using the undiscounted payback (3.00 years) here, which ignores the time value of money.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "payback",
+        "discounted-payback"
+      ]
+    },
+    {
+      "id": "m2-tvm-p16",
+      "module": "m2",
+      "topic": "deferred perpetuity",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A plant will pay ₹ 10 crore a year forever, starting from year 5 (first payment at the end of year 5). At 10%, what is its value today? Answer in ₹ crore, 2 decimals.",
+      "answer": 68.3,
+      "check": "pv(0.10, 4, fv=10/0.10)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "A perpetuity starting at year 5 has its value at year 4 equal to C / r. Then discount that value back 4 years.",
+      "solutionSteps": [
+        "Value of the perpetuity at the end of year 4 (one period before the first payment) = 10 / 0.10 = 100 crore.",
+        "Discount 100 back 4 years: 100 / 1.10 to the power 4 = 100 / 1.4641 = 68.30.",
+        "Value today = 68.30 crore."
+      ],
+      "commonMistake": "Discounting the perpetuity value only 5 years, or treating the first payment as year 4.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "deferred",
+        "perpetuity"
+      ]
+    },
+    {
+      "id": "m2-tvm-p17",
+      "module": "m2",
+      "topic": "solving for a payment",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Monthly SIP: how much must you invest at the end of each month to reach ₹ 1 crore in 15 years, if the investment earns 12% a year (1% a month)? Answer in rupees per month, nearest rupee.",
+      "answer": 20017,
+      "check": "-pmt(0.01, 180, 0, fv=10000000)",
+      "tolerance": 5,
+      "unit": "₹ per month",
+      "hint": "Use the monthly rate, the number of months, and the future value as the target. Solve for the payment.",
+      "solutionSteps": [
+        "Monthly rate = 1%, n = 15 x 12 = 180 months, FV = ₹ 1,00,00,000.",
+        "Payment = FV x r / ((1 + r) to the power n minus 1) = 1,00,00,000 x 0.01 / (5.9958 minus 1) = ₹ 20,017 per month (approx).",
+        "Check: the total paid is about ₹ 36 lakh, and the rest of the crore is growth."
+      ],
+      "commonMistake": "Using 12% per month, or the annual rate with 15 periods.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "sip",
+        "solve-for-pmt"
+      ]
+    },
+    {
+      "id": "m2-tvm-p18",
+      "module": "m2",
+      "topic": "solving for time (n)",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A deposit of ₹ 10 lakh earns 8% a year, compounded yearly. After how many years will it grow to ₹ 30 lakh, so that money triples? Answer in years, 2 decimals.",
+      "answer": 14.27,
+      "check": "math.log(3)/math.log(1.08)",
+      "tolerance": 0.01,
+      "unit": "years",
+      "hint": "Set 10 x (1.08) to the power n = 30, so (1.08) to the power n = 3. Take natural logs of both sides: n = ln(3) / ln(1.08).",
+      "solutionSteps": [
+        "Growth needed: 30 / 10 = 3 times, so (1.08) to the power n = 3.",
+        "Take natural logs: n x ln(1.08) = ln(3), so n = ln(3) / ln(1.08) = 1.0986 / 0.07696.",
+        "n = 14.27 years. Check: 1.08 to the power 14.27 is about 3.0, and the rule of 72 gives about 9 years to double, so about 14 years to triple is consistent."
+      ],
+      "commonMistake": "Dividing 1.0986 by 0.08 (the rate) instead of by ln(1.08), or using 72 / 8 = 9 years, which is the doubling time, not the tripling time.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "solve-for-n",
+        "logs"
+      ]
+    },
+    {
+      "id": "m2-tvm-p19",
+      "module": "m2",
+      "topic": "solving for a growth rate",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Sahyadri Foods Ltd grew its revenue from ₹ 200 crore to ₹ 350 crore over 5 years. What constant annual growth rate (CAGR) does this imply? Answer in percent, 2 decimals.",
+      "answer": 11.84,
+      "check": "cagr(200, 350, 5)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "CAGR = (end / begin) to the power (1 / years) minus 1. Here end / begin = 1.75 and years = 5.",
+      "solutionSteps": [
+        "Growth multiple = 350 / 200 = 1.75 over 5 years.",
+        "CAGR = 1.75 to the power (1/5) minus 1 = 1.1184 minus 1 = 0.1184.",
+        "Required growth rate = 11.84% a year."
+      ],
+      "commonMistake": "Using the simple average growth, 75% / 5 = 15%, which overstates the rate because it ignores compounding.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "cagr",
+        "solve-for-rate"
+      ]
+    },
+    {
+      "id": "m2-tvm-p20",
+      "module": "m2",
+      "topic": "loan balance after k payments",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A ₹ 20 lakh loan at 10% a year (monthly rate 10% / 12) is repaid in 120 equal monthly EMIs. What is the outstanding loan balance just after the 24th EMI is paid? Answer in ₹ lakh, 2 decimals.",
+      "answer": 17.42,
+      "check": "loan_schedule(20, 0.10/12, 120)[23][4]",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Work out the EMI first, then track the balance month by month. The closing balance after payment k is row k of the loan schedule, which is the fifth value in each row.",
+      "solutionSteps": [
+        "Monthly rate = 0.10 / 12 = 0.008333, n = 120 months, and the EMI is about ₹ 26,430 (0.2643 lakh).",
+        "After 24 payments, the balance = PV of the remaining 96 EMIs, so balance = 0.2643 x (1 - (1.008333) to the power minus 96) / 0.008333.",
+        "Closing balance after EMI 24 = ₹ 17.42 lakh. Only about ₹ 2.58 lakh of principal has been repaid in two years, because early EMIs are mostly interest."
+      ],
+      "commonMistake": "Subtracting 24 x EMI from the loan (about ₹ 6.34 lakh repaid), which ignores that part of each EMI is interest.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "loan",
+        "amortisation"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-tvm-q01",
+      "module": "m2",
+      "topic": "future value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "₹ 2 lakh is invested at 10% a year, compounded yearly, for 3 years. What is the future value? Answer in ₹ lakh, 2 decimals.",
+      "answer": 2.66,
+      "check": "fv(0.10, 3, pv=2)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "FV = PV x (1 + r) to the power n.",
+      "solutionSteps": [
+        "1.10 to the power 3 = 1.331.",
+        "FV = 2 x 1.331 = 2.66 (₹ lakh)."
+      ],
+      "commonMistake": "Adding 10% of 2 three times (simple interest), which gives 2.60.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "fv"
+      ]
+    },
+    {
+      "id": "m2-tvm-q02",
+      "module": "m2",
+      "topic": "rule of 72",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Using the rule of 72, roughly how many years for money to double at 6% a year?",
+      "options": [
+        "6 years",
+        "12 years",
+        "18 years",
+        "72 years"
+      ],
+      "correctIndex": 1,
+      "check": "72/6",
+      "hint": "Years to double is about 72 divided by the rate in percent.",
+      "solutionSteps": [
+        "72 / 6 = 12 years.",
+        "The exact answer is about 11.9 years."
+      ],
+      "commonMistake": "Multiplying 72 by the rate instead of dividing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "rule-of-72"
+      ]
+    },
+    {
+      "id": "m2-tvm-q03",
+      "module": "m2",
+      "topic": "present value",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A customer will pay ₹ 80 lakh in 5 years. At a 10% discount rate, what is the PV today? Answer in ₹ lakh, 2 decimals.",
+      "answer": 49.67,
+      "check": "pv(0.10, 5, fv=80)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "PV = FV / (1 + r) to the power n.",
+      "solutionSteps": [
+        "1.10 to the power 5 = 1.6105.",
+        "PV = 80 / 1.6105 = 49.67 (₹ lakh)."
+      ],
+      "commonMistake": "Multiplying 80 by 1.6105 instead of dividing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "pv"
+      ]
+    },
+    {
+      "id": "m2-tvm-q04",
+      "module": "m2",
+      "topic": "effective annual rate",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which is the effective annual rate for 8% nominal compounded quarterly?",
+      "options": [
+        "8.00%",
+        "8.24% (quarterly compounding)",
+        "8.50%",
+        "9.00%"
+      ],
+      "correctIndex": 1,
+      "check": "effective_rate(0.08, 4)*100",
+      "hint": "Quarterly rate = 2%, for 4 quarters.",
+      "solutionSteps": [
+        "Quarterly rate = 8% / 4 = 2%.",
+        "1.02 to the power 4 = 1.0824, so EAR = 8.24%."
+      ],
+      "commonMistake": "Choosing 8.00% because the EAR looks the same as the nominal rate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ear"
+      ]
+    },
+    {
+      "id": "m2-tvm-q05",
+      "module": "m2",
+      "topic": "annuity PV",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "₹ 1 lakh is received at the end of each year for 5 years. At 10%, what is the PV of this ordinary annuity? Answer in ₹ lakh, 2 decimals.",
+      "answer": 3.79,
+      "check": "annuity_pv(1, 0.10, 5)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Annuity factor for 5 years at 10% is about 3.79.",
+      "solutionSteps": [
+        "Annuity factor = [1 - 1.1 to the power minus 5] / 0.10 = 3.7908.",
+        "PV = 1 x 3.7908 = 3.79 (₹ lakh)."
+      ],
+      "commonMistake": "Using 5 as the answer (just the sum of payments).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "annuity"
+      ]
+    },
+    {
+      "id": "m2-tvm-q06",
+      "module": "m2",
+      "topic": "perpetuity",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A bond pays ₹ 10 lakh a year forever, first payment next year. At 10%, what is its PV?",
+      "options": [
+        "50 lakh",
+        "100 lakh",
+        "110 lakh",
+        "10 lakh"
+      ],
+      "correctIndex": 1,
+      "check": "perpetuity_pv(10, 0.10)",
+      "hint": "PV of a perpetuity = C / r.",
+      "solutionSteps": [
+        "PV = C / r = 10 / 0.10 = 100 (₹ lakh).",
+        "Option 3 adds a year of cash flow, which is not the formula."
+      ],
+      "commonMistake": "Dividing by 0.20 (wrong) or adding the first payment on top of C / r.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "perpetuity"
+      ]
+    },
+    {
+      "id": "m2-tvm-q07",
+      "module": "m2",
+      "topic": "NPV",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A project costs ₹ 50 crore today and returns ₹ 20, ₹ 20 and ₹ 25 crore at the end of years 1, 2 and 3. The discount rate is 10%. What is the NPV? Answer in ₹ crore, 2 decimals.",
+      "answer": 3.49,
+      "check": "npv(0.10, [-50, 20, 20, 25])",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Discount each inflow to today, then subtract the 50 crore outlay.",
+      "solutionSteps": [
+        "PV of inflows: 20/1.1 = 18.18; 20/1.21 = 16.53; 25/1.331 = 18.78.",
+        "Total = 53.49. NPV = 53.49 minus 50 = 3.49 (₹ crore)."
+      ],
+      "commonMistake": "Adding inflows without discounting, which gives NPV = 25 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "npv"
+      ]
+    },
+    {
+      "id": "m2-tvm-q08",
+      "module": "m2",
+      "topic": "NPV decision rule",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A project has a positive NPV at the company's cost of capital. What is the right decision on NPV grounds alone?",
+      "options": [
+        "Accept, because the project adds value above the cost of capital",
+        "Reject, because the project returns cash later than year 1",
+        "Reject, because the IRR must be below the NPV",
+        "Accept only if the project pays back in under one year"
+      ],
+      "correctIndex": 0,
+      "hint": "Positive NPV means the project earns more than the required return.",
+      "solutionSteps": [
+        "NPV greater than 0 means the project returns more than the cost of capital.",
+        "So the NPV rule says accept."
+      ],
+      "commonMistake": "Rejecting a project because its payback is long, even though NPV is positive.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "npv-rule"
+      ]
+    },
+    {
+      "id": "m2-tvm-q09",
+      "module": "m2",
+      "topic": "EMI",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A car loan of ₹ 10 lakh at 12% a year is repaid in 5 years with equal monthly EMIs. What is the monthly EMI? Answer in ₹ lakh, 4 decimals.",
+      "answer": 0.2224,
+      "check": "pmt(0.12/12, 60, 10)",
+      "tolerance": 0.0005,
+      "unit": "₹ lakh per month",
+      "hint": "Monthly rate = 1%, n = 60 months.",
+      "solutionSteps": [
+        "Monthly rate = 1%, n = 60.",
+        "EMI = 0.2224 lakh, which is about ₹ 22,244 per month."
+      ],
+      "commonMistake": "Dividing the loan by 60 months and forgetting interest, which gives 0.1667 lakh.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "emi"
+      ]
+    },
+    {
+      "id": "m2-tvm-q10",
+      "module": "m2",
+      "topic": "real rate (Fisher)",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A deposit pays 10% nominal a year and inflation is 6%. What is the approximate real return? Use the exact Fisher form (1 + nominal) / (1 + inflation) minus 1. Answer in percent, 2 decimals.",
+      "answer": 3.77,
+      "check": "(1.10/1.06 - 1)*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Real return = (1 + nominal) / (1 + inflation) minus 1. The shortcut (10 minus 6 = 4%) is only an estimate.",
+      "solutionSteps": [
+        "1.10 / 1.06 = 1.0377.",
+        "Real return = 3.77%."
+      ],
+      "commonMistake": "Using the shortcut 10% minus 6% = 4% and calling it exact.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "fisher",
+        "inflation"
+      ]
+    }
+  ]
+}

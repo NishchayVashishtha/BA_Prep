@@ -1,0 +1,2313 @@
+{
+ "startDate": "2026-11-28",
+ "baseHours": 8,
+ "events": [
+  {
+   "id": "ppt",
+   "label": "Pre-Placement Talk (on campus)",
+   "start": "2026-12-07T11:30:00+05:30",
+   "end": "2026-12-07T12:30:00+05:30"
+  },
+  {
+   "id": "oa",
+   "label": "Online Assessment (virtual, 60 min, format unknown)",
+   "start": "2026-12-09T11:30:00+05:30",
+   "end": "2026-12-09T12:30:00+05:30"
+  },
+  {
+   "id": "interviews",
+   "label": "Personal Interviews (on campus; results 7 PM)",
+   "start": "2026-12-10T09:30:00+05:30",
+   "end": "2026-12-10T17:00:00+05:30"
+  }
+ ],
+ "days": [
+  {
+   "day": 1,
+   "date": "2026-11-28",
+   "weekday": "Sat",
+   "theme": "Foundations: diagnostic, JD, accounting basics, first quant",
+   "blocks": [
+    {
+     "id": "d1-b01",
+     "start": "08:00",
+     "minutes": 40,
+     "title": "Diagnostic test (40 min)",
+     "priority": "P0",
+     "kind": "mock",
+     "ref": "m12-diagnostic"
+    },
+    {
+     "id": "d1-b02",
+     "start": "08:40",
+     "minutes": 30,
+     "title": "Diagnostic review: tag weak topics and set targets",
+     "priority": "P0",
+     "kind": "review"
+    },
+    {
+     "id": "d1-b03",
+     "start": "09:10",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d1-b04",
+     "start": "09:30",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d1-b05",
+     "start": "09:40",
+     "minutes": 45,
+     "title": "Decoding the PS Job Description",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-jd-decoder"
+    },
+    {
+     "id": "d1-b06",
+     "start": "10:25",
+     "minutes": 50,
+     "title": "The Accounting Equation",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m1-accounting-equation"
+    },
+    {
+     "id": "d1-b07",
+     "start": "11:15",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d1-b08",
+     "start": "11:25",
+     "minutes": 55,
+     "title": "Journal Entries & Double Entry",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m1-journal-entries"
+    },
+    {
+     "id": "d1-b09",
+     "start": "12:20",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d1-b10",
+     "start": "12:40",
+     "minutes": 60,
+     "title": "The Three Financial Statements",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m1-three-statements"
+    },
+    {
+     "id": "d1-b11",
+     "start": "13:40",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d1-b12",
+     "start": "14:25",
+     "minutes": 50,
+     "title": "Percentages",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-percentages"
+    },
+    {
+     "id": "d1-b13",
+     "start": "15:15",
+     "minutes": 40,
+     "title": "Ratio & Proportion",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-ratio-proportion"
+    },
+    {
+     "id": "d1-b14",
+     "start": "15:55",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d1-b15",
+     "start": "16:05",
+     "minutes": 35,
+     "title": "Para Jumbles, Vocabulary & Business Words",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m7-para-jumbles-vocabulary"
+    },
+    {
+     "id": "d1-b16",
+     "start": "16:40",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d1-b17",
+     "start": "16:55",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d1-b18",
+     "start": "17:10",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m1-accounting-equation",
+     "m1-journal-entries",
+     "m1-three-statements",
+     "m5-percentages",
+     "m5-ratio-proportion"
+    ]
+   }
+  },
+  {
+   "day": 2,
+   "date": "2026-11-29",
+   "weekday": "Sun",
+   "theme": "Statement linkages, ratios, working capital, Excel core, aptitude set",
+   "blocks": [
+    {
+     "id": "d2-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d2-b02",
+     "start": "08:20",
+     "minutes": 65,
+     "title": "How the Three Statements Link",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m1-statement-linkages"
+    },
+    {
+     "id": "d2-b03",
+     "start": "09:25",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d2-b04",
+     "start": "09:35",
+     "minutes": 70,
+     "title": "Ratio Analysis & DuPont",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m1-ratio-analysis"
+    },
+    {
+     "id": "d2-b05",
+     "start": "10:45",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d2-b06",
+     "start": "11:05",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d2-b07",
+     "start": "11:15",
+     "minutes": 55,
+     "title": "Working Capital & Cash Conversion Cycle",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m1-working-capital-ccc"
+    },
+    {
+     "id": "d2-b08",
+     "start": "12:10",
+     "minutes": 60,
+     "title": "Excel Core Functions (lookups, logic, pivots)",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m4-excel-core-functions"
+    },
+    {
+     "id": "d2-b09",
+     "start": "13:10",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d2-b10",
+     "start": "13:55",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d2-b11",
+     "start": "14:10",
+     "minutes": 45,
+     "title": "Profit & Loss",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-profit-loss"
+    },
+    {
+     "id": "d2-b12",
+     "start": "14:55",
+     "minutes": 35,
+     "title": "Averages",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-averages"
+    },
+    {
+     "id": "d2-b13",
+     "start": "15:30",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d2-b14",
+     "start": "15:40",
+     "minutes": 45,
+     "title": "Simple & Compound Interest",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-si-ci"
+    },
+    {
+     "id": "d2-b15",
+     "start": "16:25",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d2-b16",
+     "start": "16:40",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m1-statement-linkages",
+     "m1-ratio-analysis",
+     "m1-working-capital-ccc",
+     "m4-excel-core-functions",
+     "m5-profit-loss"
+    ]
+   }
+  },
+  {
+   "day": 3,
+   "date": "2026-11-30",
+   "weekday": "Mon",
+   "theme": "Valuation basics: TVM, cash flows, WACC; Excel finance; reasoning and DI start",
+   "blocks": [
+    {
+     "id": "d3-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d3-b02",
+     "start": "08:20",
+     "minutes": 55,
+     "title": "Time Value of Money",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-tvm"
+    },
+    {
+     "id": "d3-b03",
+     "start": "09:15",
+     "minutes": 55,
+     "title": "CFO, FCFF and FCFE",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-cash-flow-types"
+    },
+    {
+     "id": "d3-b04",
+     "start": "10:10",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d3-b05",
+     "start": "10:20",
+     "minutes": 60,
+     "title": "CAPM and WACC",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-capm-wacc"
+    },
+    {
+     "id": "d3-b06",
+     "start": "11:20",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d3-b07",
+     "start": "11:40",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d3-b08",
+     "start": "11:50",
+     "minutes": 55,
+     "title": "Excel Finance Functions",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m4-excel-finance-functions"
+    },
+    {
+     "id": "d3-b09",
+     "start": "12:45",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d3-b10",
+     "start": "13:30",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d3-b11",
+     "start": "13:45",
+     "minutes": 40,
+     "title": "Series & Coding-Decoding",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m6-series-coding"
+    },
+    {
+     "id": "d3-b12",
+     "start": "14:25",
+     "minutes": 40,
+     "title": "Blood Relations & Direction Sense",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m6-blood-relations-direction"
+    },
+    {
+     "id": "d3-b13",
+     "start": "15:05",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d3-b14",
+     "start": "15:15",
+     "minutes": 45,
+     "title": "Data Interpretation: Tables & Bar Charts",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-di-intro"
+    },
+    {
+     "id": "d3-b15",
+     "start": "16:00",
+     "minutes": 35,
+     "title": "Number System",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m5-number-system"
+    },
+    {
+     "id": "d3-b16",
+     "start": "16:35",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d3-b17",
+     "start": "16:45",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d3-b18",
+     "start": "17:00",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m2-tvm",
+     "m2-cash-flow-types",
+     "m2-capm-wacc",
+     "m4-excel-finance-functions",
+     "m5-di-intro"
+    ]
+   }
+  },
+  {
+   "day": 4,
+   "date": "2026-12-01",
+   "weekday": "Tue",
+   "theme": "DCF in depth and guided Excel build; time-based quant",
+   "blocks": [
+    {
+     "id": "d4-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d4-b02",
+     "start": "08:20",
+     "minutes": 45,
+     "title": "NPV, IRR & Payback",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-capital-budgeting"
+    },
+    {
+     "id": "d4-b03",
+     "start": "09:05",
+     "minutes": 70,
+     "title": "DCF Step by Step",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-dcf-step-by-step"
+    },
+    {
+     "id": "d4-b04",
+     "start": "10:15",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d4-b05",
+     "start": "10:25",
+     "minutes": 45,
+     "title": "Terminal Value: Gordon Growth & Exit Multiple",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-terminal-value"
+    },
+    {
+     "id": "d4-b06",
+     "start": "11:10",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d4-b07",
+     "start": "11:30",
+     "minutes": 90,
+     "title": "Guided Excel Build: DCF with Sensitivity",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m4-excel-guided-dcf-build"
+    },
+    {
+     "id": "d4-b08",
+     "start": "13:00",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d4-b09",
+     "start": "13:45",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d4-b10",
+     "start": "14:00",
+     "minutes": 45,
+     "title": "Time, Speed & Distance",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-tsd"
+    },
+    {
+     "id": "d4-b11",
+     "start": "14:45",
+     "minutes": 40,
+     "title": "Time & Work",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-time-work"
+    },
+    {
+     "id": "d4-b12",
+     "start": "15:25",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d4-b13",
+     "start": "15:35",
+     "minutes": 40,
+     "title": "Mixtures & Alligation",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-mixtures-alligation"
+    },
+    {
+     "id": "d4-b14",
+     "start": "16:15",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d4-b15",
+     "start": "16:30",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m2-dcf-step-by-step",
+     "m2-terminal-value",
+     "m4-excel-guided-dcf-build",
+     "m5-tsd",
+     "m5-time-work"
+    ]
+   }
+  },
+  {
+   "day": 5,
+   "date": "2026-12-02",
+   "weekday": "Wed",
+   "theme": "Relative valuation, LBO and SOTP; verbal",
+   "blocks": [
+    {
+     "id": "d5-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d5-b02",
+     "start": "08:20",
+     "minutes": 40,
+     "title": "EV to Equity Bridge",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-ev-equity-bridge"
+    },
+    {
+     "id": "d5-b03",
+     "start": "09:00",
+     "minutes": 55,
+     "title": "Trading Comparables",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-trading-comps"
+    },
+    {
+     "id": "d5-b04",
+     "start": "09:55",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d5-b05",
+     "start": "10:05",
+     "minutes": 45,
+     "title": "Precedent Transactions",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-precedent-transactions"
+    },
+    {
+     "id": "d5-b06",
+     "start": "10:50",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d5-b07",
+     "start": "11:10",
+     "minutes": 50,
+     "title": "Valuation Multiples: EV/EBITDA, P/E, P/B, EV/Sales",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m2-valuation-multiples"
+    },
+    {
+     "id": "d5-b08",
+     "start": "12:00",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d5-b09",
+     "start": "12:10",
+     "minutes": 55,
+     "title": "LBO Basics",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m2-lbo-basics"
+    },
+    {
+     "id": "d5-b10",
+     "start": "13:05",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d5-b11",
+     "start": "13:50",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d5-b12",
+     "start": "14:05",
+     "minutes": 40,
+     "title": "Sum-of-the-Parts Valuation",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m2-sotp"
+    },
+    {
+     "id": "d5-b13",
+     "start": "14:45",
+     "minutes": 50,
+     "title": "Reading Comprehension",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m7-reading-comprehension"
+    },
+    {
+     "id": "d5-b14",
+     "start": "15:35",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d5-b15",
+     "start": "15:45",
+     "minutes": 45,
+     "title": "Grammar & Sentence Correction",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m7-grammar-sentence-correction"
+    },
+    {
+     "id": "d5-b16",
+     "start": "16:30",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d5-b17",
+     "start": "16:45",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m2-trading-comps",
+     "m2-valuation-multiples",
+     "m2-lbo-basics",
+     "m7-reading-comprehension",
+     "m7-grammar-sentence-correction"
+    ]
+   }
+  },
+  {
+   "day": 6,
+   "date": "2026-12-03",
+   "weekday": "Thu",
+   "theme": "Consulting toolkit, market sizing, DI deep dive, counting and probability",
+   "blocks": [
+    {
+     "id": "d6-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d6-b02",
+     "start": "08:20",
+     "minutes": 45,
+     "title": "MECE & Issue Trees",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-mece-issue-trees"
+    },
+    {
+     "id": "d6-b03",
+     "start": "09:05",
+     "minutes": 35,
+     "title": "Hypothesis-driven Approach",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-hypothesis-driven"
+    },
+    {
+     "id": "d6-b04",
+     "start": "09:40",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d6-b05",
+     "start": "09:50",
+     "minutes": 45,
+     "title": "Profitability Framework",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-profitability-framework"
+    },
+    {
+     "id": "d6-b06",
+     "start": "10:35",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d6-b07",
+     "start": "10:55",
+     "minutes": 40,
+     "title": "Market Entry Framework",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-market-entry-framework"
+    },
+    {
+     "id": "d6-b08",
+     "start": "11:35",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d6-b09",
+     "start": "11:45",
+     "minutes": 40,
+     "title": "Business Emails & Answer-first Speaking",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m7-business-emails-speaking"
+    },
+    {
+     "id": "d6-b10",
+     "start": "12:25",
+     "minutes": 45,
+     "title": "Market Sizing",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-market-sizing"
+    },
+    {
+     "id": "d6-b11",
+     "start": "13:10",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d6-b12",
+     "start": "13:55",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d6-b13",
+     "start": "14:10",
+     "minutes": 40,
+     "title": "Data Interpretation: Line Charts & Pie Charts",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-di-line-pie"
+    },
+    {
+     "id": "d6-b14",
+     "start": "14:50",
+     "minutes": 35,
+     "title": "Data Interpretation: Caselets & Mixed Sets",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-di-caselets"
+    },
+    {
+     "id": "d6-b15",
+     "start": "15:25",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d6-b16",
+     "start": "15:35",
+     "minutes": 40,
+     "title": "Permutations & Combinations",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-pnc"
+    },
+    {
+     "id": "d6-b17",
+     "start": "16:15",
+     "minutes": 40,
+     "title": "Probability",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-probability"
+    },
+    {
+     "id": "d6-b18",
+     "start": "16:55",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d6-b19",
+     "start": "17:05",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d6-b20",
+     "start": "17:20",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m3-mece-issue-trees",
+     "m3-market-sizing",
+     "m5-di-line-pie",
+     "m5-pnc",
+     "m5-probability"
+    ]
+   }
+  },
+  {
+   "day": 7,
+   "date": "2026-12-04",
+   "weekday": "Fri",
+   "theme": "Due diligence, business planning, fundraising, PowerPoint storytelling, reasoning 2",
+   "blocks": [
+    {
+     "id": "d7-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d7-b02",
+     "start": "08:20",
+     "minutes": 45,
+     "title": "Financial Due Diligence",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-due-diligence-financial"
+    },
+    {
+     "id": "d7-b03",
+     "start": "09:05",
+     "minutes": 40,
+     "title": "Commercial & Operational Due Diligence",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-due-diligence-commercial-operational"
+    },
+    {
+     "id": "d7-b04",
+     "start": "09:45",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d7-b05",
+     "start": "09:55",
+     "minutes": 35,
+     "title": "Red Flags in Financials & Deals",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-red-flags"
+    },
+    {
+     "id": "d7-b06",
+     "start": "10:30",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d7-b07",
+     "start": "10:50",
+     "minutes": 35,
+     "title": "Feasibility Studies",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-feasibility-study"
+    },
+    {
+     "id": "d7-b08",
+     "start": "11:25",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d7-b09",
+     "start": "11:35",
+     "minutes": 30,
+     "title": "Business Plan Structure",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m3-business-plan"
+    },
+    {
+     "id": "d7-b10",
+     "start": "12:05",
+     "minutes": 35,
+     "title": "Fundraising Materials: Teaser, IM & Pitch Deck",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m3-fundraising-materials"
+    },
+    {
+     "id": "d7-b11",
+     "start": "12:40",
+     "minutes": 25,
+     "title": "Investor Types: PE, VC, Family Offices & AIFs",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m3-investor-types"
+    },
+    {
+     "id": "d7-b12",
+     "start": "13:05",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d7-b13",
+     "start": "13:50",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d7-b14",
+     "start": "14:05",
+     "minutes": 40,
+     "title": "Consulting Slides: Action Titles & Layouts",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m4-ppt-consulting-slides"
+    },
+    {
+     "id": "d7-b15",
+     "start": "14:45",
+     "minutes": 40,
+     "title": "Pyramid Principle, Storyline & Chart Choice",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m4-ppt-pyramid-storyline"
+    },
+    {
+     "id": "d7-b16",
+     "start": "15:25",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d7-b17",
+     "start": "15:35",
+     "minutes": 35,
+     "title": "Seating Arrangements",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m6-seating-arrangements"
+    },
+    {
+     "id": "d7-b18",
+     "start": "16:10",
+     "minutes": 40,
+     "title": "Top 60 Functions Reference: Text, Date, Stats & Dynamic Arrays",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m4-excel-functions-reference"
+    },
+    {
+     "id": "d7-b19",
+     "start": "16:50",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d7-b20",
+     "start": "17:05",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m3-due-diligence-financial",
+     "m3-feasibility-study",
+     "m3-fundraising-materials",
+     "m4-ppt-pyramid-storyline",
+     "m6-seating-arrangements"
+    ]
+   }
+  },
+  {
+   "day": 8,
+   "date": "2026-12-05",
+   "weekday": "Sat",
+   "theme": "Indian markets, data-skills revision, cases 1-6, data sufficiency",
+   "blocks": [
+    {
+     "id": "d8-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d8-b02",
+     "start": "08:20",
+     "minutes": 35,
+     "title": "SEBI, RBI, NSE & BSE",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m10-regulators-exchanges"
+    },
+    {
+     "id": "d8-b03",
+     "start": "08:55",
+     "minutes": 35,
+     "title": "SQL: Joins, Filtering & Aggregation",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m8-sql-joins-aggregation"
+    },
+    {
+     "id": "d8-b04",
+     "start": "09:30",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d8-b05",
+     "start": "09:40",
+     "minutes": 45,
+     "title": "SQL: CTEs, Window Functions, Cohorts & Dedup",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m8-sql-ctes-windows-cohorts"
+    },
+    {
+     "id": "d8-b06",
+     "start": "10:25",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d8-b07",
+     "start": "10:45",
+     "minutes": 30,
+     "title": "pandas Revision",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m8-pandas-revision"
+    },
+    {
+     "id": "d8-b08",
+     "start": "11:15",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d8-b09",
+     "start": "11:25",
+     "minutes": 30,
+     "title": "Power BI & DAX Revision",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m8-dax-revision"
+    },
+    {
+     "id": "d8-b10",
+     "start": "11:55",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d8-b11",
+     "start": "12:10",
+     "minutes": 40,
+     "title": "Case Delivery: Maths, Synthesis & Recommendation",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m3-case-delivery"
+    },
+    {
+     "id": "d8-b12",
+     "start": "12:50",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d8-b13",
+     "start": "13:35",
+     "minutes": 20,
+     "title": "Case: Margin squeeze at a Gurugram packaged-snacks maker",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-01"
+    },
+    {
+     "id": "d8-b14",
+     "start": "13:55",
+     "minutes": 20,
+     "title": "Case: Tier-2 expansion for a fictional quick-service restaurant chain",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-02"
+    },
+    {
+     "id": "d8-b15",
+     "start": "14:15",
+     "minutes": 20,
+     "title": "Case: Pricing a B2B payroll software subscription",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-03"
+    },
+    {
+     "id": "d8-b16",
+     "start": "14:35",
+     "minutes": 20,
+     "title": "Case: Growth options for a regional pharmacy chain",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-04"
+    },
+    {
+     "id": "d8-b17",
+     "start": "14:55",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d8-b18",
+     "start": "15:05",
+     "minutes": 20,
+     "title": "Case: Acquiring a competitor: a mid-size logistics deal",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-05"
+    },
+    {
+     "id": "d8-b19",
+     "start": "15:25",
+     "minutes": 20,
+     "title": "Case: Should a textile firm invest ₹60 crore in a new plant",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-06"
+    },
+    {
+     "id": "d8-b20",
+     "start": "15:45",
+     "minutes": 40,
+     "title": "Data Sufficiency",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-data-sufficiency"
+    },
+    {
+     "id": "d8-b21",
+     "start": "16:25",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d8-b22",
+     "start": "16:35",
+     "minutes": 25,
+     "title": "Syllogisms & Venn Reasoning",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m6-syllogisms"
+    },
+    {
+     "id": "d8-b23",
+     "start": "17:00",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d8-b24",
+     "start": "17:15",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m8-sql-ctes-windows-cohorts",
+     "m10-regulators-exchanges",
+     "m5-data-sufficiency"
+    ]
+   }
+  },
+  {
+   "day": 9,
+   "date": "2026-12-06",
+   "weekday": "Sun",
+   "theme": "Mock OA 1, AI for analysis, resume defence, speed maths",
+   "blocks": [
+    {
+     "id": "d9-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d9-b02",
+     "start": "08:20",
+     "minutes": 30,
+     "title": "OA Strategy for an Unknown Format",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m12-oa-strategy"
+    },
+    {
+     "id": "d9-b03",
+     "start": "08:50",
+     "minutes": 60,
+     "title": "Mock OA 1 (60 min)",
+     "priority": "P0",
+     "kind": "mock",
+     "ref": "m12-mock-oa-1"
+    },
+    {
+     "id": "d9-b04",
+     "start": "09:50",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d9-b05",
+     "start": "10:00",
+     "minutes": 25,
+     "title": "Mock Analysis: Topic, Time, Accuracy & What to Skip",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m12-mock-analysis-method"
+    },
+    {
+     "id": "d9-b06",
+     "start": "10:25",
+     "minutes": 25,
+     "title": "Mock OA 1 analysis: error classification and Error Notebook entries",
+     "priority": "P0",
+     "kind": "review",
+     "ref": "m12-mock-oa-1"
+    },
+    {
+     "id": "d9-b07",
+     "start": "10:50",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d9-b08",
+     "start": "11:10",
+     "minutes": 35,
+     "title": "Prompt Library for Analysts",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m9-prompt-library"
+    },
+    {
+     "id": "d9-b09",
+     "start": "11:45",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d9-b10",
+     "start": "11:55",
+     "minutes": 35,
+     "title": "Verification, Hallucinations & Confidentiality",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m9-verification-confidentiality"
+    },
+    {
+     "id": "d9-b11",
+     "start": "12:30",
+     "minutes": 35,
+     "title": "Narratable Demo: AI-assisted DCF & Research Brief",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m9-ai-dcf-research-demo"
+    },
+    {
+     "id": "d9-b12",
+     "start": "13:05",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d9-b13",
+     "start": "13:50",
+     "minutes": 25,
+     "title": "40 Essential Excel Shortcuts",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m4-excel-shortcuts"
+    },
+    {
+     "id": "d9-b14",
+     "start": "14:15",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d9-b15",
+     "start": "14:30",
+     "minutes": 45,
+     "title": "Resume Skill Defence",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-resume-skill-defence"
+    },
+    {
+     "id": "d9-b16",
+     "start": "15:15",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d9-b17",
+     "start": "15:25",
+     "minutes": 35,
+     "title": "Approximation & Speed Maths",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m5-approximation-speed-maths"
+    },
+    {
+     "id": "d9-b18",
+     "start": "16:00",
+     "minutes": 45,
+     "title": "Unit Economics, CAC & LTV",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m1-unit-economics-cac-ltv"
+    },
+    {
+     "id": "d9-b19",
+     "start": "16:45",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d9-b20",
+     "start": "16:55",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d9-b21",
+     "start": "17:10",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m9-prompt-library",
+     "m11-resume-skill-defence",
+     "m5-approximation-speed-maths"
+    ]
+   }
+  },
+  {
+   "day": 10,
+   "date": "2026-12-07",
+   "weekday": "Mon",
+   "theme": "Pre-Placement Talk, company notes, HR and behavioural prep, cases 7-12",
+   "blocks": [
+    {
+     "id": "d10-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d10-b02",
+     "start": "08:20",
+     "minutes": 35,
+     "title": "PS Research Checklist",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-ps-research-checklist"
+    },
+    {
+     "id": "d10-b03",
+     "start": "08:55",
+     "minutes": 30,
+     "title": "Pre-Placement Talk: 15 Questions & Notes Template",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-ppt-notes-template"
+    },
+    {
+     "id": "d10-b04",
+     "start": "09:25",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d10-b05",
+     "start": "09:35",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d10-b06",
+     "start": "09:55",
+     "minutes": 40,
+     "title": "Fit Story & Honest Gap Plan",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-fit-story-gap-plan"
+    },
+    {
+     "id": "d10-b07",
+     "start": "10:35",
+     "minutes": 25,
+     "title": "Reading ET, Mint & Business Standard in 20 Minutes",
+     "priority": "P1",
+     "kind": "lesson",
+     "ref": "m10-news-reading-daily-note"
+    },
+    {
+     "id": "d10-b08",
+     "start": "11:00",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d10-b09",
+     "start": "11:10",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d10-b10",
+     "start": "11:25",
+     "minutes": 5,
+     "title": "Buffer / travel",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d10-b11",
+     "start": "11:30",
+     "minutes": 60,
+     "title": "Pre-Placement Talk (on campus)",
+     "priority": "P0",
+     "kind": "event"
+    },
+    {
+     "id": "d10-b12",
+     "start": "12:30",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d10-b13",
+     "start": "13:15",
+     "minutes": 20,
+     "title": "Post-talk notes: update research sheet and questions list",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "m11-ps-research-checklist"
+    },
+    {
+     "id": "d10-b14",
+     "start": "13:35",
+     "minutes": 60,
+     "title": "HR Bank & STAR Answers",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-hr-bank-star"
+    },
+    {
+     "id": "d10-b15",
+     "start": "14:35",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d10-b16",
+     "start": "14:45",
+     "minutes": 20,
+     "title": "Case: Valuing a fictional specialty-chemicals company",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-07"
+    },
+    {
+     "id": "d10-b17",
+     "start": "15:05",
+     "minutes": 20,
+     "title": "Case: Due diligence on a consumer-lending NBFC target",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-08"
+    },
+    {
+     "id": "d10-b18",
+     "start": "15:25",
+     "minutes": 20,
+     "title": "Case: Benchmarking three fictional private hospitals",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-09"
+    },
+    {
+     "id": "d10-b19",
+     "start": "15:45",
+     "minutes": 20,
+     "title": "Case: Falling profits at a two-wheeler dealer group",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-10"
+    },
+    {
+     "id": "d10-b20",
+     "start": "16:05",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d10-b21",
+     "start": "16:15",
+     "minutes": 20,
+     "title": "Case: EV charging network: enter or not",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-11"
+    },
+    {
+     "id": "d10-b22",
+     "start": "16:35",
+     "minutes": 20,
+     "title": "Case: Merger of two regional dairy cooperatives",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "case-12"
+    },
+    {
+     "id": "d10-b23",
+     "start": "16:55",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d10-b24",
+     "start": "17:10",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m11-ppt-notes-template",
+     "m11-hr-bank-star"
+    ]
+   }
+  },
+  {
+   "day": 11,
+   "date": "2026-12-08",
+   "weekday": "Tue",
+   "theme": "Mock OA 2 and 3, Error Notebook repair, mock interviews 1 and 2",
+   "blocks": [
+    {
+     "id": "d11-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d11-b02",
+     "start": "08:20",
+     "minutes": 60,
+     "title": "Mock OA 2 (60 min)",
+     "priority": "P0",
+     "kind": "mock",
+     "ref": "m12-mock-oa-2"
+    },
+    {
+     "id": "d11-b03",
+     "start": "09:20",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d11-b04",
+     "start": "09:30",
+     "minutes": 20,
+     "title": "Mock OA 2 analysis",
+     "priority": "P0",
+     "kind": "review",
+     "ref": "m12-mock-oa-2"
+    },
+    {
+     "id": "d11-b05",
+     "start": "09:50",
+     "minutes": 60,
+     "title": "Mock OA 3 (60 min)",
+     "priority": "P0",
+     "kind": "mock",
+     "ref": "m12-mock-oa-3"
+    },
+    {
+     "id": "d11-b06",
+     "start": "10:50",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d11-b07",
+     "start": "11:00",
+     "minutes": 20,
+     "title": "Mock OA 3 analysis",
+     "priority": "P0",
+     "kind": "review",
+     "ref": "m12-mock-oa-3"
+    },
+    {
+     "id": "d11-b08",
+     "start": "11:20",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d11-b09",
+     "start": "11:40",
+     "minutes": 30,
+     "title": "Error Notebook repair: re-test top weak topics",
+     "priority": "P0",
+     "kind": "practice"
+    },
+    {
+     "id": "d11-b10",
+     "start": "12:10",
+     "minutes": 45,
+     "title": "Mock interview 1: technical (finance, Excel, resume skills)",
+     "priority": "P0",
+     "kind": "mock",
+     "ref": "m12-mock-interview-1"
+    },
+    {
+     "id": "d11-b11",
+     "start": "12:55",
+     "minutes": 45,
+     "title": "Lunch",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d11-b12",
+     "start": "13:40",
+     "minutes": 45,
+     "title": "Mock interview 2: case and finance",
+     "priority": "P0",
+     "kind": "mock",
+     "ref": "m12-mock-interview-2"
+    },
+    {
+     "id": "d11-b13",
+     "start": "14:25",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d11-b14",
+     "start": "14:40",
+     "minutes": 45,
+     "title": "TMAY & Why Answers (30s / 60s / 2 min)",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-tmay-why-answers"
+    },
+    {
+     "id": "d11-b15",
+     "start": "15:25",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d11-b16",
+     "start": "15:35",
+     "minutes": 30,
+     "title": "CTC Clarification Script",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-ctc-clarification"
+    },
+    {
+     "id": "d11-b17",
+     "start": "16:05",
+     "minutes": 35,
+     "title": "Puzzles: Grids, Ordering & Scheduling",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m6-puzzles"
+    },
+    {
+     "id": "d11-b18",
+     "start": "16:40",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d11-b19",
+     "start": "16:55",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m11-tmay-why-answers",
+     "m11-ctc-clarification",
+     "m6-puzzles"
+    ]
+   }
+  },
+  {
+   "day": 12,
+   "date": "2026-12-09",
+   "weekday": "Wed",
+   "theme": "OA day: warm-up, OA 11:30, rest, mock interview 3 (HR), story polish",
+   "blocks": [
+    {
+     "id": "d12-b01",
+     "start": "08:00",
+     "minutes": 20,
+     "title": "Flashcards: spaced review (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d12-b02",
+     "start": "08:20",
+     "minutes": 45,
+     "title": "Story Bank (10 Slots)",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-story-bank"
+    },
+    {
+     "id": "d12-b03",
+     "start": "09:05",
+     "minutes": 40,
+     "title": "Internship, CGPA & Why CS to Finance",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-internship-cgpa-cs-finance"
+    },
+    {
+     "id": "d12-b04",
+     "start": "09:45",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d12-b05",
+     "start": "09:55",
+     "minutes": 15,
+     "title": "Error Notebook: review and re-test (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d12-b06",
+     "start": "10:10",
+     "minutes": 20,
+     "title": "Current affairs: ET / Mint / BS (20 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d12-b07",
+     "start": "10:30",
+     "minutes": 30,
+     "title": "Formula warm-up: finance and valuation cheat sheets (30 min)",
+     "priority": "P0",
+     "kind": "review",
+     "ref": "m12-cheatsheet-finance-formulas"
+    },
+    {
+     "id": "d12-b08",
+     "start": "11:00",
+     "minutes": 15,
+     "title": "Buffer / travel",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d12-b09",
+     "start": "11:15",
+     "minutes": 15,
+     "title": "Settle in, check login and logistics before the OA",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d12-b10",
+     "start": "11:30",
+     "minutes": 60,
+     "title": "Online Assessment (virtual, 60 min, format unknown)",
+     "priority": "P0",
+     "kind": "event"
+    },
+    {
+     "id": "d12-b11",
+     "start": "12:30",
+     "minutes": 60,
+     "title": "Rest, lunch and reset after the OA",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d12-b12",
+     "start": "13:30",
+     "minutes": 45,
+     "title": "Mock interview 3: HR and fit",
+     "priority": "P0",
+     "kind": "mock",
+     "ref": "m12-mock-interview-3"
+    },
+    {
+     "id": "d12-b13",
+     "start": "14:15",
+     "minutes": 30,
+     "title": "Dress, Body Language, Logistics & PPT Etiquette",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-etiquette-logistics"
+    },
+    {
+     "id": "d12-b14",
+     "start": "14:45",
+     "minutes": 30,
+     "title": "Story polish: tighten each story to 90 seconds",
+     "priority": "P0",
+     "kind": "practice",
+     "ref": "m11-story-bank"
+    },
+    {
+     "id": "d12-b15",
+     "start": "15:15",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d12-b16",
+     "start": "15:25",
+     "minutes": 45,
+     "title": "Depreciation & Inventory Methods",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m1-depreciation-inventory"
+    },
+    {
+     "id": "d12-b17",
+     "start": "16:10",
+     "minutes": 35,
+     "title": "Break-even Analysis",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m1-break-even"
+    },
+    {
+     "id": "d12-b18",
+     "start": "16:45",
+     "minutes": 10,
+     "title": "Short break",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d12-b19",
+     "start": "16:55",
+     "minutes": 30,
+     "title": "Modelling Best Practice",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m4-modelling-best-practice"
+    },
+    {
+     "id": "d12-b20",
+     "start": "17:25",
+     "minutes": 20,
+     "title": "Final 24-Hour Checklist",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m12-final-24h-checklist"
+    },
+    {
+     "id": "d12-b21",
+     "start": "17:45",
+     "minutes": 15,
+     "title": "Daily review: revision list D+1, D+3, D+7 (15 min)",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d12-b22",
+     "start": "18:00",
+     "minutes": 30,
+     "title": "End-of-day test (30 min)",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 30,
+    "lessons": [
+     "m11-etiquette-logistics",
+     "m11-story-bank",
+     "m12-final-24h-checklist"
+    ]
+   }
+  },
+  {
+   "day": 13,
+   "date": "2026-12-10",
+   "weekday": "Thu",
+   "theme": "Interview day: checklist, logistics, mindset, thank-you note",
+   "blocks": [
+    {
+     "id": "d13-b01",
+     "start": "07:00",
+     "minutes": 45,
+     "title": "Morning checklist (45 min): documents, formulas skim, TMAY and top-3 stories, route and timing",
+     "priority": "P0",
+     "kind": "review",
+     "ref": "m12-final-2h-checklist"
+    },
+    {
+     "id": "d13-b02",
+     "start": "07:45",
+     "minutes": 20,
+     "title": "Flashcards skim: formulas and numbers only",
+     "priority": "P0",
+     "kind": "fixed"
+    },
+    {
+     "id": "d13-b03",
+     "start": "08:05",
+     "minutes": 30,
+     "title": "Logistics, dress and etiquette re-read",
+     "priority": "P0",
+     "kind": "lesson",
+     "ref": "m11-etiquette-logistics"
+    },
+    {
+     "id": "d13-b04",
+     "start": "08:35",
+     "minutes": 15,
+     "title": "Mindset reset: breathing, posture, answer-first reminder",
+     "priority": "P0",
+     "kind": "practice"
+    },
+    {
+     "id": "d13-b05",
+     "start": "08:50",
+     "minutes": 30,
+     "title": "Travel and report on campus, buffer",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d13-b06",
+     "start": "09:30",
+     "minutes": 450,
+     "title": "Personal interviews (on campus 09:30 to 17:00; each round eliminates)",
+     "priority": "P0",
+     "kind": "event"
+    },
+    {
+     "id": "d13-b07",
+     "start": "17:00",
+     "minutes": 30,
+     "title": "Rest and reflect between rounds / after interview",
+     "priority": "P0",
+     "kind": "break"
+    },
+    {
+     "id": "d13-b08",
+     "start": "19:00",
+     "minutes": 15,
+     "title": "Results at 19:00 (IST)",
+     "priority": "P0",
+     "kind": "event"
+    },
+    {
+     "id": "d13-b09",
+     "start": "19:15",
+     "minutes": 15,
+     "title": "Send thank-you note (template in logistics lesson)",
+     "priority": "P1",
+     "kind": "practice",
+     "ref": "m11-etiquette-logistics"
+    },
+    {
+     "id": "d13-b10",
+     "start": "19:30",
+     "minutes": 15,
+     "title": "End-of-day reflection (replaces the test): what went well, what to improve",
+     "priority": "P0",
+     "kind": "test"
+    }
+   ],
+   "eodTest": {
+    "minutes": 15,
+    "lessons": []
+   }
+  }
+ ]
+}

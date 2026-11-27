@@ -1,0 +1,346 @@
+---
+id: m4-excel-finance-functions
+module: m4
+title: Excel Finance Functions
+priority: P0
+estMinutes: 90
+prerequisites: [m4-excel-core-functions, m2-tvm]
+days: [3]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Use Excel's NPV, XNPV, IRR, XIRR, PMT, IPMT, PPMT, FV, NPER and RATE correctly, with the sign convention, per-period rates and checks that stop silent errors in valuation models.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Excel's finance functions are time value of money (see <L id="m2-tvm">TVM</L>) written as cell formulas. Most errors come from signs and periods, not from the maths.
+- Sign rule: money you pay out is negative, money you receive is positive. Keep one sign convention for the whole sheet.
+- Rate and number of periods must match. A monthly EMI needs the annual rate divided by 12 and the years multiplied by 12.
+- NPV discounts its first value by one full period. Put the t=0 cash flow outside the function: `=NPV(12%,C3:C6)+C2`.
+- Use XNPV and XIRR when cash flows fall on irregular dates (actual days divided by 365). Plain IRR assumes equal yearly gaps.
+- A loan schedule is built row by row (opening, interest, principal, closing). Always check that the closing balance reaches zero.
+- Data Table gives a sensitivity grid and Goal Seek finds one break-even input. Both are What-If tools; they do not replace a checked formula.
+- Key formulas: $NPV = \sum_{t=0}^{n} \frac{CF_t}{(1+r)^t}$, $EMI = \frac{P\,r}{1-(1+r)^{-n}}$, $FV = PV(1+r)^n + PMT\,\frac{(1+r)^n-1}{r}$
+
+</TLDR>
+
+## Learning objectives
+
+- Write each Excel finance function with every argument in the right order and the right sign.
+- Convert an annual rate and a number of years into the per-period rate and period count.
+- Spot the NPV first-value trap and fix it, or switch to XNPV.
+- Compute and interpret IRR, XIRR, MIRR and payback, and know when each one misleads.
+- Build a loan amortisation schedule with interest, principal and closing balance, and check it.
+- Run a sensitivity with a Data Table and a break-even with Goal Seek, and pick the right tool.
+
+## Why this matters at PS
+
+The role description asks you to build financial models and valuation analyses such as DCF and comps. Every one of those models sits on the functions in this lesson: a DCF discounts forecast cash flows with NPV or a similar formula, a debt schedule uses PMT and IPMT, and a sensitivity table uses a Data Table. A single sign error or an NPV range that starts one cell too early changes the valuation without any error message. Interviewers at finance and consulting firms test this with a small cash flow and ask for the NPV, or hand you a formula and ask what is wrong with it.
+
+## L0 Intuition
+
+Think of a bank passbook. Every deposit is a plus, every withdrawal is a minus, and the balance at any date is the sum of the entries so far. Excel's finance functions read your cash flows the same way. If you enter a loan you receive as plus and the EMIs you pay as minus, the sheet tells the truth. If you mix the two, the answer is still a number, but it is the wrong number, and Excel will not warn you.
+
+Each function answers one question about that passbook:
+
+| Question | Function | Plain meaning |
+|---|---|---|
+| What is a future amount worth today? | PV | Discount it back |
+| What will money grow to? | FV | Compound it forward |
+| What level payment clears a loan or goal? | PMT | Equal instalment |
+| How many periods does it take? | NPER | Time to reach the target |
+| What rate links the two amounts? | RATE | Growth or interest rate |
+| What is a whole series of flows worth? | NPV, XNPV | Sum of discounted flows |
+| What rate makes the series break even? | IRR, XIRR | Return on the project |
+
+<Callout type="hinglish" title="Sign ka rule">
+
+Paisa jaaye to minus, paisa aaye to plus. Decide the rule once at the top of the model and never change it halfway.
+
+</Callout>
+
+## L1 Mechanics
+
+### Sign convention and argument order
+
+Every finance function has the same four building blocks: rate, number of periods, present value, and payment. Excel puts them in a fixed order, and the signs must agree with each other.
+
+| Function | Arguments in order | Returns |
+|---|---|---|
+| `PMT` | rate, nper, pv, fv, type | Payment per period |
+| `FV` | rate, nper, pmt, pv, type | Future value |
+| `PV` | rate, nper, pmt, fv, type | Present value |
+| `NPER` | rate, pmt, pv, fv, type | Number of periods |
+| `RATE` | nper, pmt, pv, fv, type, guess | Rate per period |
+| `IPMT` / `PPMT` | rate, per, nper, pv, fv, type | Interest or principal in period per |
+
+Type 0 means payments fall at the end of each period (arrears). Type 1 means payments fall at the start (annuity due). If you leave type out, Excel uses 0.
+
+The sign trick: if you receive the loan (pv = +80), then `PMT(9.5%/12,180,80)` returns a negative number, because the payment goes out. Put a minus in front, `=-PMT(9.5%/12,180,80)`, and you get the EMI as a positive number. This is the single most common source of wrong answers in these functions.
+
+### Where the EMI formula comes from
+
+A loan of P is repaid by equal payments EMI at rate r per period for n periods. The lender's view is that P equals the present value of those payments:
+
+$$P = EMI \cdot \frac{1-(1+r)^{-n}}{r}$$
+
+Rearranging gives the EMI:
+
+$$EMI = \frac{P\,r}{1-(1+r)^{-n}}$$
+
+The factor $\frac{1-(1+r)^{-n}}{r}$ is the present value of a one-rupee annuity. Excel's PMT is this formula in disguise.
+
+For a future value, a SIP of PMT per period grows as:
+
+$$FV = PV(1+r)^n + PMT\,\frac{(1+r)^n-1}{r}$$
+
+With type 1 (payments at the start), multiply the annuity part by $(1+r)$.
+
+### Rate per period
+
+Rate and nper must describe the same period. A 12% yearly rate paid monthly is 1% per month for 120 months in 10 years. The rule is: rate divided by periods per year, nper multiplied by periods per year. Write it in the cell as `=PMT(12%/12,10*12,-5000)` so the conversion is visible. Mixing a yearly rate with a monthly nper is the classic silent error.
+
+### NPV and the first-value trap
+
+NPV in Excel is:
+
+$$NPV = \sum_{t=1}^{n} \frac{CF_t}{(1+r)^t}$$
+
+The first value in the range is discounted by one period. Your t=0 cash flow, usually the outlay, is not discounted at all. So the correct formula is the t=0 flow added outside the function:
+
+$$NPV = CF_0 + \sum_{t=1}^{n} \frac{CF_t}{(1+r)^t}$$
+
+Excel: `=NPV(12%,C3:C6)+C2`, where C2 holds the outlay and C3 to C6 hold the years 1 to 4. The formula `=NPV(12%,C2:C6)` treats the outlay as year 1 and pushes every inflow back a year, so it silently understates the NPV.
+
+| Cell | Entry | Meaning |
+|---|---|---|
+| C2 | -120 | t=0, outlay |
+| C3:C6 | 30, 40, 50, 60 | t=1 to t=4 |
+| Wrong | `=NPV(12%,C2:C6)` | Outlay moved to year 1, every inflow discounted one year too far |
+| Right | `=NPV(12%,C3:C6)+C2` | Outlay at t=0 |
+
+### XNPV and XIRR
+
+When cash flows fall on actual dates, use XNPV and XIRR. They discount by days divided by 365, and the first date is t=0:
+
+$$XNPV = \sum_{i} \frac{CF_i}{(1+r)^{(d_i-d_1)/365}}$$
+
+The first cash flow is inside the range and is not discounted. XIRR is the rate that makes XNPV zero. Excel: `=XIRR(C2:C5,A2:A5)` with dates in A2:A5 and flows in C2:C5. Plain IRR treats every flow as one year apart, so it misstates the return when dates are uneven.
+
+### IRR, MIRR and payback
+
+IRR is the rate r where NPV equals zero. It has no closed form, so Excel searches for it, and the `guess` argument tells the search where to start. Two cautions:
+
+- IRR needs at least one sign change in the flows. If all flows are positive or all negative, Excel returns `#NUM!`.
+- With more than one sign change (for example an outflow for decommissioning at the end), there can be several IRRs. Check the NPV at the IRR as well.
+
+MIRR fixes the reinvestment assumption. Positive flows are compounded forward at the reinvest rate, negative flows are discounted back at the finance rate, and the result is:
+
+$$MIRR = \left(\frac{FV_{\text{positives}}}{PV_{\text{negatives}}}\right)^{1/n} - 1$$
+
+Payback is the time until cumulative flows turn positive. It ignores flows after that point and ignores the time value of money, so it is a liquidity check, not a valuation.
+
+### Amortisation: IPMT, PPMT and the schedule
+
+Each EMI splits into two parts. Interest in a period is the opening balance times the periodic rate. Principal is the EMI minus that interest, and the closing balance is the opening balance minus principal.
+
+| Column | Formula (row k) | Meaning |
+|---|---|---|
+| Opening | previous closing | Balance at start |
+| Interest | opening times rate per month | Interest portion |
+| Principal | EMI minus interest | Capital repaid |
+| Closing | opening minus principal | Balance at end |
+
+Excel can do the split directly: `=-IPMT(9.5%/12,k,180,80)` for interest in month k and `=-PPMT(9.5%/12,k,180,80)` for principal. Each EMI equals interest plus principal, so the two always add up to the EMI.
+
+Build the schedule row by row for the whole loan. Two checks: the closing balance after the last row is zero, and the total principal repaid equals the loan. CUMIPMT and CUMPRINC sum these parts over a range of periods, which is useful for tax-year interest.
+
+Use absolute references, such as `$B$3` for the rate, so you can copy the row down without shifting the inputs.
+
+### Data Table, Goal Seek and Solver
+
+| Tool | What it does | Limits |
+|---|---|---|
+| Data Table (What-If) | Recalculates an output for a grid of one or two inputs | Input cells must be on the same sheet; the table is an array `{=TABLE()}` that you cannot edit cell by cell |
+| Goal Seek | Changes one input until one output equals a target | One variable only; the answer is static, so rerun after any change |
+| Solver | Changes several inputs under constraints | Needs an add-in and more setup; use when Goal Seek is not enough |
+
+Data Tables slow a large model. If the sheet is set to "Automatic except data tables", press F9 to refresh them. A DCF that refers back to itself (circularity) can make a Data Table unstable, so break the loop first.
+
+Goal Seek works in three entries: set cell (the output), to value (the target), by changing cell (the input). Use it for a single break-even, such as the outlay at which NPV is zero.
+
+### Model hygiene
+
+- Put every input in one block, coloured blue, and every formula in black.
+- Use named ranges for the rate, the tax rate and the discount rate.
+- Never type a number inside a formula. `=NPV(12%,C3:C6)` hides the 12% in the formula, so put it in a cell and refer to it.
+- Add a check cell: loan closing balance zero, balance sheet balancing, NPV equal to the schedule total. A check that shows FALSE is the cheapest error alarm you can build.
+
+| Common setup | Excel | Solver |
+|---|---|---|
+| EMI, loan received | `=-PMT(r/12,n*12,P)` | `pmt(r/12,n*12,P)` |
+| Interest in month k | `=-IPMT(r/12,k,n*12,P)` | `loan_schedule(P,r/12,n*12)[k-1][2]` |
+| Principal in month k | `=-PPMT(r/12,k,n*12,P)` | `loan_schedule(P,r/12,n*12)[k-1][3]` |
+
+<Callout type="verify" title="Live rates are not in this lesson">
+
+The 9.5% rate in the examples is illustrative, not current. Before using any loan rate in a real model, check the latest bank and housing-finance lending rates on the RBI home page and the lender's own site, and use the rate from that day.
+
+</Callout>
+
+## L2 Worked examples
+
+Download the practice workbook and work through each sheet alongside the examples. Sheets: Ex1_NPV (NPV vs XNPV and profitability index), Ex2_IRR (IRR, XIRR, MIRR, cumulative cash flow and payback), Ex3_Loan (PMT, IPMT, PPMT and the monthly schedule), Ex4_FV_PV (FV, PV, RATE, NPER, a SIP goal and an annuity), Ex5_DataTable (two-way NPV sensitivity grid), Ex6_GoalSeek (break-even price and the rate that zeroes NPV). A Checks sheet shows PASS or FAIL against the expected values.
+
+<Download file="m4-excel-finance-functions-starter.xlsx">Starter workbook</Download> and <Download file="m4-excel-finance-functions-solved.xlsx">Solved workbook</Download>
+
+<WorkedExample title="The NPV first-value trap" time="4 min" difficulty="easy">
+
+A project needs ₹120 lakh today (t=0) and returns ₹30, ₹40, ₹50 and ₹60 lakh at the end of years 1 to 4. The discount rate is 12%. Find the NPV correctly, and show what the naive formula gives.
+
+1. Enter -120 in C2 and 30, 40, 50, 60 in C3 to C6.
+2. Naive formula: `=NPV(12%,C2:C6)`. Excel discounts -120 by one year as if it came at t=1. This gives 11.07 (₹ lakh), which is wrong.
+3. Correct formula: `=NPV(12%,C3:C6)+C2`. The outlay stays at t=0 and the four inflows are discounted by 1 to 4 years. This gives 12.39 (₹ lakh).
+4. Sanity check: NPV is positive at 12%, so the IRR should be above 12%. The IRR is 16.28%, which agrees.
+
+<Result expr="npv(0.12,[-120,30,40,50,60])" value={12.39} unit="₹ lakh" />
+<Result expr="npv(0.12,[0,-120,30,40,50,60])" value={11.07} unit="₹ lakh (naive)" />
+<Result expr="irr([-120,30,40,50,60])*100" value={16.28} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="XNPV and XIRR with uneven dates" time="5 min" difficulty="medium">
+
+You invest ₹10 lakh on 1 April 2026. You receive ₹3 lakh on 1 October 2026, ₹4 lakh on 30 June 2027 and ₹5 lakh on 31 March 2028. Find the XNPV at 12% and the XIRR, and compare XIRR with plain IRR.
+
+1. Days from the first date: 0, 183, 455 and 730. Put the dates in A2:A5 and the flows in C2:C5 (C2 = -10).
+2. XNPV at 12%: each flow is discounted by days divided by 365. The result is ₹0.29 lakh, so the deal is slightly better than 12%.
+3. XIRR: `=XIRR(C2:C5,A2:A5)` gives 14.46%. Check: XNPV at 14.46% is zero.
+4. Plain IRR treats the four flows as years 0, 1, 2 and 3 and gives 8.90%. That is far off, because the flows arrive at uneven intervals.
+
+<Result expr="-10+3/1.12**(183/365)+4/1.12**(455/365)+5/1.12**(730/365)" value={0.2933} unit="₹ lakh" />
+<Result expr="-10+3/1.144624**(183/365)+4/1.144624**(455/365)+5/1.144624**(730/365)" value={0} unit="₹ lakh (XNPV at XIRR)" />
+<Result expr="irr([-10,3,4,5])*100" value={8.9} unit="% (plain IRR, wrong for these dates)" />
+
+</WorkedExample>
+
+<WorkedExample title="EMI and total interest on a home loan" time="3 min" difficulty="easy">
+
+A borrower takes ₹80 lakh for 15 years at 9.5% a year, paid monthly. Find the EMI and the total interest over the loan.
+
+1. Per-month rate: 9.5% divided by 12. Number of months: 15 times 12 = 180.
+2. EMI: `=-PMT(9.5%/12,15*12,80)` returns 0.8354 (₹ lakh per month), about ₹83,538.
+3. Total paid: 0.8354 times 180 = 150.37 lakh. Total interest is that minus the loan, 150.37 minus 80, which is 70.37 lakh.
+
+<Result expr="pmt(0.095/12,180,80)" value={0.8354} unit="₹ lakh per month" />
+<Result expr="pmt(0.095/12,180,80)*180-80" value={70.37} unit="₹ lakh total interest" />
+
+</WorkedExample>
+
+<WorkedExample title="Interest, principal and balance in month 1 and month 60" time="5 min" difficulty="medium">
+
+Using the same loan (₹80 lakh, 9.5%, 180 months, EMI 0.8354 lakh), find the interest in month 1, the interest and principal in month 60, and the outstanding balance after 60 months.
+
+1. Month 1 interest: opening balance 80 times 9.5% divided by 12 = 0.6333. Principal = 0.8354 minus 0.6333 = 0.2020. Closing balance = 79.80.
+2. Month 60: the opening balance is about 64.88 lakh. Interest = 64.88 times 0.79167% = 0.5136. Principal = 0.8354 minus 0.5136 = 0.3217.
+3. Balance after month 60 is the closing figure, 64.56 lakh. Excel: `=-FV(9.5%/12,60,-EMI,80)`, where EMI is the cell holding 0.8354.
+4. Interest falls and principal rises every month. That is why early prepayment saves so much interest.
+
+<Result expr="loan_schedule(80,0.095/12,180)[0][2]" value={0.6333} unit="₹ lakh (month 1 interest)" />
+<Result expr="loan_schedule(80,0.095/12,180)[59][2]" value={0.5136} unit="₹ lakh (month 60 interest)" />
+<Result expr="loan_schedule(80,0.095/12,180)[59][3]" value={0.3217} unit="₹ lakh (month 60 principal)" />
+<Result expr="fv(0.095/12,60,80,-pmt(0.095/12,180,80))" value={64.56} unit="₹ lakh (balance after 60 months)" />
+
+</WorkedExample>
+
+<WorkedExample title="NPER and RATE: doubling time, growth rate and loan tenure" time="4 min" difficulty="medium">
+
+Three questions. (a) How many years does money take to double at 8%? (b) What yearly growth turns ₹10 lakh into ₹25 lakh in 8 years? (c) How many months does a ₹80 lakh loan take to repay with an EMI of ₹1 lakh at 9.5%?
+
+1. (a) Excel: `=NPER(8%,0,-1,2)` gives 9.01 years. The rule of 72 gives 9.0, which is a quick check.
+2. (b) Excel: `=RATE(8,0,-10,25)` gives 12.14% a year. This is the same as CAGR, (25 divided by 10) to the power 1 over 8, minus 1.
+3. (c) Excel: `=NPER(9.5%/12,-1,80)` gives 127.2 months, about 10.6 years. The tenure is shorter than 15 years because the EMI is higher.
+
+<Result expr="math.log(2)/math.log(1.08)" value={9.006} unit="years" />
+<Result expr="cagr(10,25,8)*100" value={12.14} unit="%" />
+<Result expr="nper(0.095/12,1.0,80)" value={127.2} unit="months" />
+
+</WorkedExample>
+
+<WorkedExample title="SIP goal: arrears versus advance payments" time="5 min" difficulty="medium">
+
+You invest ₹5,000 a month for 10 years in a fund that earns 12% a year, paid as 1% a month. Find the maturity value with payments at month end and at month start. How much of it is growth?
+
+1. Monthly rate 1%, periods 10 times 12 = 120, payment 0.05 lakh (₹5,000).
+2. End of month (type 0): `=FV(1%,120,-5000)` gives about ₹11.50 lakh.
+3. Start of month (type 1): `=FV(1%,120,-5000,0,1)` gives about ₹11.62 lakh, because each payment earns one extra month.
+4. Total invested is 0.05 times 120 = 6.00 lakh. Growth in the end-of-month case is 11.50 minus 6.00 = 5.50 lakh.
+
+<Result expr="fv(0.01,120,pmt=0.05)" value={11.50} unit="₹ lakh (end of month)" />
+<Result expr="fv(0.01,120,pmt=0.05,when=1)" value={11.62} unit="₹ lakh (start of month)" />
+<Result expr="fv(0.01,120,pmt=0.05)-0.05*120" value={5.50} unit="₹ lakh growth" />
+
+</WorkedExample>
+
+<WorkedExample title="Project appraisal: IRR, MIRR, NPV at two rates, payback and break-even outlay" time="7 min" difficulty="hard">
+
+A project needs ₹100 lakh today and returns ₹30, ₹40, ₹50 and ₹60 lakh at the end of years 1 to 4. Find the IRR, MIRR (finance rate 10%, reinvest rate 12%), payback, NPV at 10% and at 14% (a two-point Data Table), and the largest outlay that still earns 12% (a Goal Seek break-even).
+
+1. IRR: `=IRR(C2:C6)` with C2 = -100 gives 24.89%.
+2. MIRR: `=MIRR(C2:C6,10%,12%)` gives 20.14%. It is lower than the IRR because the inflows are reinvested at 12%, not at the 24.89% IRR.
+3. Payback: after year 2 the cumulative flow is -30. Year 3 adds 50, so the outlay is recovered after 2 + 30/50 = 2.6 years.
+4. NPV at 10%: `=NPV(10%,C3:C6)+C2` gives 38.88 lakh. At 14% it gives 26.37 lakh. The project is positive at both rates, as expected since 24.89% is above both. This pair is the one-variable Data Table you would build.
+5. Goal Seek break-even: set the cell holding NPV at 12% (`=NPV(12%,C3:C6)+C2`) to 0 by changing C2. The break-even outlay is the PV of the inflows at 12%, which is 132.39 lakh. Paying more than that means the project earns less than 12%.
+
+<Result expr="irr([-100,30,40,50,60])*100" value={24.89} unit="%" />
+<Result expr="mirr([-100,30,40,50,60],0.10,0.12)*100" value={20.14} unit="%" />
+<Result expr="payback([-100,30,40,50,60])" value={2.6} unit="years" />
+<Result expr="npv(0.10,[-100,30,40,50,60])" value={38.88} unit="₹ lakh at 10%" />
+<Result expr="npv(0.14,[-100,30,40,50,60])" value={26.37} unit="₹ lakh at 14%" />
+<Result expr="npv(0.12,[0,30,40,50,60])" value={132.39} unit="₹ lakh break-even outlay at 12%" />
+
+</WorkedExample>
+
+<Callout type="mistake" title="The sign flip that costs marks">
+
+If `=PMT(9.5%/12,180,80)` shows -0.8354, the answer is not wrong, it is just signed for the lender's view. Adding a minus gives the EMI. Do not "fix" the sign by changing the rate or the period count.
+
+</Callout>
+
+<Callout type="tip" title="Use a check cell on every schedule">
+
+Put `=ROUND(closing_last_row,2)=0` in a check cell. If it shows FALSE, the EMI, the rate or the period count is out of step. Do this before showing any model to a reviewer.
+
+</Callout>
+
+## Common mistakes
+
+- Writing `=NPV(r,C2:C6)` with the outlay inside the range. The outlay is then treated as year 1 and every inflow is discounted one year too far. Use `=NPV(r,C3:C6)+C2`.
+- Mixing a yearly rate with monthly periods, such as 9.5% with 180 months and no division by 12.
+- Entering a loan you receive as a positive pv and then reading the PMT output as the EMI without the minus sign.
+- Using IRR on flows with irregular dates. Switch to XIRR with the actual dates.
+- Reading IRR as the only answer when there are several sign changes. Check the NPV at that rate as well.
+- Building a Data Table with input cells on a different sheet, or with a circular DCF behind it, and then trusting a frozen grid.
+- Copying a schedule row down without absolute references, so the rate or loan amount shifts row by row.
+- Skipping the closing-balance check, so an error in the EMI goes unnoticed until someone asks why the loan does not end at zero.
+
+## Practice questions
+
+Work through these in the workbook first, then check your answers against the solved sheets.
+
+<PracticeSet lesson="m4-excel-finance-functions" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m4-excel-finance-functions" />
+
+## L3 Interview angle
+
+Interviewers usually push in three steps: first they ask for a simple NPV, then they change one input and ask what happens, then they ask what is wrong with a formula you wrote. Expect them to test the sign convention and the first-value trap before anything else, so answer those precisely. When they ask about sensitivity, they want to hear both the Data Table mechanics and the circularity risk.
+
+<InterviewAngle lesson="m4-excel-finance-functions" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "ms-excel-support", note: "Microsoft's support pages for the finance functions (PMT, IPMT, PPMT, NPV, XNPV, IRR, XIRR, MIRR, FV, NPER, RATE) and What-If tools such as Data Table and Goal Seek" }, { link: "wall-street-prep", note: "Excel modelling guides on DCF, sensitivity tables and debt schedules, generic sections only" }, { link: "macabacus", note: "Financial modelling conventions for colour coding, checks and named inputs" }, { link: "damodaran-online", note: "Lecture and spreadsheet material on discounting, IRR and valuation of cash flows, general sections" }, { link: "cfi-resources", note: "Free articles and templates on NPV, IRR and loan amortisation schedules" }]} />

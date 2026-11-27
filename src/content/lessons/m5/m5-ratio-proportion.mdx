@@ -1,0 +1,223 @@
+---
+id: m5-ratio-proportion
+module: m5
+title: Ratio & Proportion
+priority: P0
+estMinutes: 70
+prerequisites: []
+days: [1]
+jd: "Support business plans, feasibility studies and financial models with quantitative analysis"
+summary: Split amounts, compare ratios and solve proportion problems fast using chaining, the k method and cross-multiplication.
+---
+
+## TL;DR
+
+<TLDR>
+
+- A ratio $a:b$ compares two quantities. Its value is the fraction $a/b$, and it does not change when both parts are multiplied by the same number.
+- To share a total $T$ in ratio $a:b:c$, the parts are $T \times a/(a+b+c)$, $T \times b/(a+b+c)$ and $T \times c/(a+b+c)$.
+- To chain ratios, make the common term equal first. $A:B = 2:3$ and $B:C = 4:5$ give $B = 12$ in both, so $A:B:C = 8:12:15$.
+- To compare $a:b$ with $c:d$, cross-multiply: $a \times d$ against $b \times c$. If $ad > bc$, then $a:b$ is the bigger ratio.
+- Direct proportion: $y \propto x$, so $y/x$ is constant. Inverse proportion: $y \propto 1/x$, so $x \times y$ is constant. Use inverse for "more people, fewer days".
+- If the same quantity $x$ is added to both terms of $a:b$, solve $(a+x)/(b+x) = $ new ratio. Cross-multiply to get $x$ in one step.
+- Age problems and partnership problems are ratio problems. Write each unknown as $k$ times a ratio part, then solve for $k$.
+- Partnership profit splits by capital times months, not by capital alone.
+- Mean proportional of $p$ and $q$ is $\sqrt{pq}$. Use it only when the question asks for a middle term.
+
+**Key shortcut:** Total parts first, then one multiplication per person. Parts of ₹ $T$ for a ratio part $r$ is $T \times r / \text{sum}$.
+
+</TLDR>
+
+## Learning objectives
+
+- Simplify any ratio and rewrite it as a share of the total.
+- Chain two or three ratios into one combined ratio in under 30 seconds.
+- Split a total, a profit or a cost in a given ratio, and reverse it when only one share is given.
+- Solve age, partnership and "add the same number to both" questions using the $k$ method.
+- Recognise direct and inverse proportion from the wording and set up the equation without thinking twice.
+- Compare two ratios by cross-multiplication without computing decimals.
+
+## Why this matters at PS
+
+The Preferred Square online assessment is on 9 Dec 2026, and it is 60 minutes long. The exact format is not known yet, so practise ratio questions as a fast, self-contained skill that can appear in any quant section. Business Analyst work involves splitting budgets across teams, comparing cost per head across departments and checking whether a model's proportions make sense. Those tasks are ratio work at heart, so speed here helps both the assessment and the day-to-day job. Do not assume any specific PS format until the exam instructions say so.
+
+## L0 Intuition
+
+A ratio tells you how many parts of one thing go with how many parts of another. If a team has boys and girls in the ratio $3:2$, the team could have 3 boys and 2 girls, or 30 boys and 20 girls. The ratio is the same, only the scale differs.
+
+Think of a ratio as a recipe. You do not need to know the exact quantities to understand the mix. You only need to know how many parts go in, and the total number of parts tells you how big each share is. The shortcut is to always count parts first and then scale to the actual total.
+
+Proportion is the same idea written as an equation. When one quantity grows, the other grows at the same rate (direct) or shrinks at the same rate (inverse). Once you see that, you can skip the algebra most of the time.
+
+## L1 Mechanics
+
+**Simplify.** Divide both parts by their HCF. $36:48 = 3:4$.
+
+**Share in a ratio.** Add the parts, then give each person their part over the sum. Splitting ₹ $T$ in $a:b:c$ gives $T \times a/(a+b+c)$ for the first share.
+
+**Chain.** Make the common term the same, using the LCM. Then read off the combined ratio.
+
+**Compare ratios.** For $a:b$ and $c:d$, compare $ad$ and $bc$. If $ad > bc$, then $a/b > c/d$.
+
+**Fractions table (memorise).**
+
+| Fraction | Decimal | Percent | Common use in ratio problems |
+|---|---|---|---|
+| 1/2 | 0.5 | 50% | half split |
+| 1/3 | 0.333 | 33.3% | one of three equal parts |
+| 1/4 | 0.25 | 25% | quarter share |
+| 1/5 | 0.2 | 20% | fifth share |
+| 2/5 | 0.4 | 40% | two of five parts |
+| 3/7 | 0.4286 | 42.9% | three of seven parts |
+| 1/8 | 0.125 | 12.5% | eighth share |
+
+**Proportion formulas.**
+
+$$
+\text{Direct: } \frac{y_1}{x_1} = \frac{y_2}{x_2} \qquad \text{Inverse: } x_1 y_1 = x_2 y_2
+$$
+
+**Mean proportional.** If $x : m = m : y$, then $m = \sqrt{xy}$.
+
+**Adding the same quantity.** If $a:b$ becomes $c:d$ after adding $x$ to both, then $d(a+x) = c(b+x)$. Solve for $x$.
+
+<Callout type="hinglish" title="Ratio ka dimaag">
+Har ratio ko pehle "kitne parts" mein todo. Total parts nikaalo, phir har person ka share = total ÷ sum × apna part. Chain karte waqt common term ko LCM se barabar karo, phir dono ratios ko jod do.
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+The PS OA format is not known yet. On the exam day, read the instructions for negative marking and sectional time limits before you start. If there is a sectional limit, plan roughly 2 minutes per ratio question and skip any question that takes more than that on your first pass.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Chain two ratios and share a total" time="1 min" difficulty="medium">
+
+**Problem.** $A:B = 2:3$ and $B:C = 4:5$. A total of ₹1,75,000 is split among A, B and C in the combined ratio. Find A's share.
+
+**Target solve time:** 60 seconds.
+
+**Shortcut route.** Make $B$ equal in both. LCM of 3 and 4 is 12. Scale the first ratio by 4 and the second by 3: $A:B = 8:12$ and $B:C = 12:15$. So $A:B:C = 8:12:15$, with 35 parts. A's share is $8/35$ of the total.
+
+**Solution.** A's share $= 175000 \times 8/35 = ₹40,000$.
+
+<Result expr="8/35*175000" value={40000} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Partnership: capital times months" time="1 min" difficulty="medium">
+
+**Problem.** Kaveri Textiles has two partners. A puts in ₹3 lakh for 8 months and B puts in ₹4 lakh for 9 months. The year's profit is ₹85,000. Find A's share.
+
+**Target solve time:** 75 seconds.
+
+**Shortcut route.** Profit follows capital times time. A gives $3 \times 8 = 24$ and B gives $4 \times 9 = 36$. The ratio is $24:36 = 2:3$, with 5 parts in total.
+
+**Solution.** A's share $= 85000 \times 2/5 = ₹34,000$.
+
+<Result expr="2/5*85000" value={34000} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Age ratio after a fixed gap" time="1 min" difficulty="medium">
+
+**Problem.** Two siblings, Ravi and his sister, have ages in the ratio $3:5$ now. After 6 years, the ratio will be $2:3$. Find Ravi's present age.
+
+**Target solve time:** 80 seconds.
+
+**Shortcut route.** Let the ages be $3k$ and $5k$. After 6 years: $(3k+6)/(5k+6) = 2/3$. Cross-multiply: $9k + 18 = 10k + 12$, so $k = 6$.
+
+**Solution.** Ravi's present age is $3 \times 6 = 18$ years. Check: after 6 years, 24 and 36, which is $2:3$.
+
+<Result expr="3*6" value={18} unit="years" />
+
+</WorkedExample>
+
+<WorkedExample title="Same number added to both terms" time="1 min" difficulty="medium">
+
+**Problem.** Two numbers are in the ratio $4:7$. The same number is added to both, and the new ratio is $2:3$. Find that number.
+
+**Target solve time:** 60 seconds.
+
+**Shortcut route.** Let the number be $x$. Then $3(4+x) = 2(7+x)$. So $12 + 3x = 14 + 2x$, and $x = 2$. The fast form is: (new first term times old second term) minus (new second term times old first term), all over (new second term minus new first term). Here that is $(2 \times 7 - 3 \times 4)/(3-2)$.
+
+**Solution.** The number added is 2. Check: $6:9 = 2:3$.
+
+<Result expr="(2*7-3*4)/(3-2)" value={2} unit="units" />
+
+</WorkedExample>
+
+<WorkedExample title="Inverse proportion: analysts and days" time="45 sec" difficulty="easy">
+
+**Problem.** 12 analysts finish a model review in 15 days. How many days will 9 analysts take, if each works at the same speed?
+
+**Target solve time:** 45 seconds.
+
+**Shortcut route.** Work is fixed, so people times days is constant. Inverse proportion: $12 \times 15 = 9 \times d$.
+
+**Solution.** $d = 12 \times 15 / 9 = 20$ days.
+
+<Result expr="12*15/9" value={20} unit="days" />
+
+</WorkedExample>
+
+<WorkedExample title="Compare two ratios by cross-multiplying" time="45 sec" difficulty="easy">
+
+**Problem.** Which is bigger, $7:9$ or $11:14$?
+
+**Target solve time:** 45 seconds.
+
+**Shortcut route.** Cross-multiply: $7 \times 14 = 98$ and $9 \times 11 = 99$. Since $ad = 98$ is smaller than $bc = 99$, the fraction $7/9$ is smaller than $11/14$.
+
+**Solution.** $11:14$ is the bigger ratio. The gap is $99 - 98 = 1$ unit of cross-product.
+
+<Result expr="9*11-7*14" value={1} unit="units" />
+
+</WorkedExample>
+
+<WorkedExample title="Mean proportional" time="45 sec" difficulty="easy">
+
+**Problem.** Find the mean proportional between 4 and 36.
+
+**Target solve time:** 45 seconds.
+
+**Shortcut route.** Mean proportional of $p$ and $q$ is $\sqrt{pq}$. Here $pq = 4 \times 36 = 144$, and $\sqrt{144} = 12$.
+
+**Solution.** The mean proportional is 12, because $4 : 12 = 12 : 36$, both equal to $1:3$.
+
+<Result expr="(4*36)**0.5" value={12} unit="units" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Adding instead of chaining.** For $A:B = 2:3$ and $B:C = 4:5$, students write $A:B:C = 2:3:5$. The common term must match first, so B must be 12 in both.
+- **Splitting by one party's capital alone.** In partnership, multiply capital by months before taking the ratio.
+- **Using the wrong ratio direction.** "A is to B" is $A:B$. Reading $B:A$ flips the answer.
+- **Forgetting to add the same amount in age problems.** Each person gets the same number of years added, so the two ages become $3k+6$ and $5k+6$, never $3k+6$ and $5k+6k$.
+- **Treating inverse as direct.** More workers means fewer days. Check the direction before setting up the equation.
+- **Rounding too early.** Keep the fraction as $8/35$ and multiply last. Rounding $8/35$ to 0.23 first gives ₹40,250 instead of ₹40,000.
+
+## Practice questions
+
+Aim for 45 to 90 seconds per question, using the shortcut route rather than full algebra.
+
+<PracticeSet lesson="m5-ratio-proportion" />
+
+## Mini quiz
+
+Ten quick questions to check your speed before you move on.
+
+<MiniQuiz lesson="m5-ratio-proportion" />
+
+## L3 Interview angle
+
+Interviewers at consulting and finance firms often give a ratio or split question with no paper, and then ask you to estimate the answer before you calculate it exactly. They want to see whether you check the direction, pick the right shortcut and give a sensible answer quickly. Expect follow-ups such as "what if the second partner joins six months later" or "what changes if headcount is cut by a third".
+
+<InterviewAngle lesson="m5-ratio-proportion" />
+
+## Further reading
+
+For this topic, practise with a daily 15-minute speed drill. Solve five ratio questions with a timer, then mark your answers and note which shortcut you missed. Keep an error notebook with three columns: question type, mistake, and the shortcut that would have saved time. Before you finish a session, check each answer against the fractions table above, because most ratio answers simplify to a fraction you already know.
+
+<FurtherReading items={[{ link: "cfi-resources", note: "the free guides on ratios and financial ratios, for the same ratio thinking on company numbers" }]} />

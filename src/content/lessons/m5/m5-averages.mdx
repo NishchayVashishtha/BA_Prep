@@ -1,0 +1,227 @@
+---
+id: m5-averages
+module: m5
+title: Averages
+priority: P0
+estMinutes: 70
+prerequisites: ["m5-percentages"]
+days: [2]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Learn the fast ways to find, update and combine averages (deviation method, weighted average, replacement and average speed) so you can answer data questions in under 90 seconds each.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Average = Sum divided by count. Always ask: what is the sum, and what is the count?
+- Deviation method: pick a convenient assumed mean, find the average of the deviations, add it back.
+- Weighted average: $\text{Avg} = \frac{\sum w_i x_i}{\sum w_i}$. Use it for branches, classes and price mixes.
+- Two groups combined: $\frac{n_1 A_1 + n_2 A_2}{n_1 + n_2}$. Shortcut: the answer sits closer to the bigger group.
+- Adding or replacing one item: new average = old average + (change in value) / n. Use the difference, not the full total.
+- Equal distances at speeds $a$ and $b$: average speed = $\frac{2ab}{a+b}$ (harmonic mean). Equal times: plain average.
+- Consecutive or AP numbers: average = (first + last) / 2 = middle value.
+- Wrong entry: corrected average = old average + (correct value − wrong value) / n.
+
+**Key formulas**
+- Average of first $n$ natural numbers = $\frac{n+1}{2}$
+- Average of first $n$ even numbers = $n+1$; of first $n$ odd numbers = $n$
+- Target for last $k$ items = $\frac{\text{Target total} - \text{Sum so far}}{k}$
+
+</TLDR>
+
+## Learning objectives
+
+1. Compute a simple, weighted and combined average without writing a long sum.
+2. Use the deviation method when numbers are large and close to each other.
+3. Update an average when an item is added, removed, replaced or corrected, using the difference method.
+4. Solve average speed questions for equal distances and equal times.
+5. Work out the target needed in the remaining periods to reach a cumulative average.
+6. Read average and median values from a small data table, and say when an average can mislead.
+
+## Why this matters at PS
+
+The Preferred Square online assessment (OA) is on 9 Dec 2026. It runs for about 60 minutes, and its format is not yet confirmed. The Business Analyst role is about analysing financial and operating data for trends and risks, so averages are a basic tool: they turn many monthly figures, branch results or team numbers into one comparable number. Speed matters more than the formula itself. Practise until a standard average question takes under 90 seconds.
+
+## L0 Intuition
+
+An average is the value every item would have if the total were shared out equally. Think of five monthly sales figures of ₹40 lakh, ₹44 lakh, ₹46 lakh, ₹50 lakh and ₹45 lakh. Their total is ₹225 lakh, so the average is ₹45 lakh.
+
+Two ideas make averages quick:
+
+- **Averages move towards the crowd.** A weighted average always lies between the smallest and largest value, and nearer to the group with more weight.
+- **Only the difference matters when one item changes.** If one of ten numbers goes up by 6, the total rises by 6, so the average rises by 6 divided by 10, which is 0.6. You do not need to recompute everything.
+
+## L1 Mechanics
+
+**Core relations**
+
+$$\text{Average} = \frac{\text{Sum of values}}{\text{Number of values}}$$
+
+$$\text{Sum} = \text{Average} \times n$$
+
+**Deviation method (assumed mean).** Choose an assumed mean $A$ near the middle of the data. Write each value minus $A$. Then:
+
+$$\text{Average} = A + \frac{\sum (x_i - A)}{n}$$
+
+**Changing a group.**
+
+| Change | New average |
+|---|---|
+| One item added with value $x$ | $\text{old} + \frac{x - \text{old}}{n+1}$ |
+| One item of value $x$ leaves | $\text{old} + \frac{\text{old} - x}{n-1}$ |
+| Value $x$ replaced by $y$ | $\text{old} + \frac{y - x}{n}$ |
+| Wrong entry $w$ corrected to $c$ | $\text{old} + \frac{c - w}{n}$ |
+
+**Average of a group of groups.** Use the weighted average formula with the group sizes as weights.
+
+**Average speed.**
+
+| Situation | Formula |
+|---|---|
+| Equal distances at $a$ and $b$ | $\frac{2ab}{a+b}$ |
+| Equal times at $a$ and $b$ | $\frac{a+b}{2}$ |
+
+**Quick fractions table for averages.** Many answers are simple fractions. Memorise these:
+
+| Fraction | Decimal | Fraction | Decimal |
+|---|---|---|---|
+| 1/3 | 0.333 | 2/3 | 0.667 |
+| 1/6 | 0.1667 | 5/6 | 0.833 |
+| 1/7 | 0.1429 | 3/7 | 0.4286 |
+| 1/8 | 0.125 | 3/8 | 0.375 |
+
+**Median and mode.** The median is the middle value after sorting (for an even count, the average of the two middle values). The mode is the value that appears most often. The median is not affected by one extreme value, which makes it useful when the average is pulled up by an outlier.
+
+**Growth caution.** An average of yearly growth rates is not the same as the compound annual growth rate (CAGR). Growth compounds, so for real money questions, use the geometric method from <L id="m2-tvm">Time Value of Money</L>.
+
+<Callout type="hinglish" title="Shortcut ka funda">
+
+Jab bhi ek item badalta hai, pura total mat dobara jodo. Sirf farak nikaalo aur uske n se bhaag do. Example: 10 log, average 24, ek ka score 46 ki jagah 64 hai. Farak 18 hai, 18/10 = 1.8, toh naya average 25.8.
+
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+
+The PS OA format is not confirmed. On the day, read the exam instructions first and check: whether there is negative marking for wrong answers, whether there are sectional time limits, and whether a calculator is allowed. Then decide how many seconds per question you can spend.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Deviation method on five monthly sales figures" time="1 min" difficulty="easy">
+
+**Problem.** Kaveri Textiles recorded monthly sales (in ₹ lakh) of 42, 48, 45, 51 and 44. Find the average.
+
+**Target solve time:** 60 s.
+
+**Shortcut route.** Take the assumed mean $A = 45$. Deviations: $-3, +3, 0, +6, -1$. Sum of deviations = $5$. Average of deviations = $5/5 = 1$. So the average = $45 + 1 = 46$.
+
+Answer: ₹46 lakh per month.
+
+<Result expr="mean([42,48,45,51,44])" value={46} unit="lakh" />
+</WorkedExample>
+
+<WorkedExample title="Weighted average of two branches" time="1 min" difficulty="easy">
+
+**Problem.** Brahma Logistics has Branch A with 120 staff on an average salary of ₹32,000 per month, and Branch B with 80 staff on an average salary of ₹40,000 per month. Find the average salary across both branches.
+
+**Target solve time:** 60 s.
+
+**Shortcut route.** Start from A and add the share of the gap. The gap is $40{,}000 - 32{,}000 = 8{,}000$. B's share of the total staff is $80/200 = 2/5$. Average = $32{,}000 + \frac{2}{5} \times 8{,}000 = 32{,}000 + 3{,}200 = 35{,}200$.
+
+Answer: ₹35,200 per month.
+
+<Result expr="weighted_avg([32000,40000],[120,80])" value={35200} unit="₹" />
+</WorkedExample>
+
+<WorkedExample title="Team age after one leaves and one joins" time="1 min" difficulty="medium">
+
+**Problem.** An 11-member team has an average age of 28 years. A member aged 38 leaves and a new member joins. The new average age is 29 years. What is the new member's age?
+
+**Target solve time:** 75 s.
+
+**Shortcut route.** Replacement changes the sum by (new − old). The average goes up by 1, so the total goes up by $1 \times 11 = 11$. So $\text{new} - 38 = 11$, which gives new = 49.
+
+Check: total before = $28 \times 11 = 308$. After = $308 - 38 + 49 = 319$. $319 / 11 = 29$. Correct.
+
+<Result expr="28+(49-38)/11" value={29} unit="years" />
+</WorkedExample>
+
+<WorkedExample title="Correcting a wrong entry" time="1 min" difficulty="medium">
+
+**Problem.** The average of 10 test scores is 24. Later it is found that one score was entered as 46, but the correct score is 64. Find the correct average.
+
+**Target solve time:** 60 s.
+
+**Shortcut route.** The wrong entry was too low by $64 - 46 = 18$. The total was too low by 18, so the average was too low by $18/10 = 1.8$. Correct average = $24 + 1.8 = 25.8$.
+
+<Result expr="24+(64-46)/10" value={25.8} unit="marks" />
+</WorkedExample>
+
+<WorkedExample title="Average speed for equal distances" time="1 min" difficulty="medium">
+
+**Problem.** A delivery van goes from a depot to a warehouse at 40 kmph and returns by the same road at 60 kmph. Find the average speed for the whole trip.
+
+**Target solve time:** 60 s.
+
+**Shortcut route.** Equal distances, so use the harmonic formula: $\frac{2 \times 40 \times 60}{40 + 60} = \frac{4800}{100} = 48$. Do not use $(40+60)/2 = 50$. That is the common trap.
+
+<Result expr="round(avg_speed([1,1],[40,60]),2)" value={48} unit="kmph" />
+</WorkedExample>
+
+<WorkedExample title="Target needed in the last three months" time="1 min" difficulty="medium">
+
+**Problem.** Nilgiri Foods has a yearly target that works out to an average of ₹10 lakh per month for 12 months. In the first 9 months, actual sales total ₹84 lakh. What average monthly sale is needed in the last 3 months to meet the target?
+
+**Target solve time:** 75 s.
+
+**Shortcut route.** Target total = $10 \times 12 = 120$. Remaining needed = $120 - 84 = 36$. Average needed over 3 months = $36/3 = 12$.
+
+<Result expr="(10*12-84)/3" value={12} unit="lakh per month" />
+</WorkedExample>
+
+<WorkedExample title="Average of the first 20 even numbers" time="45 sec" difficulty="easy">
+
+**Problem.** Find the average of the first 20 even numbers (2, 4, 6, and so on).
+
+**Target solve time:** 45 s.
+
+**Shortcut route.** For the first $n$ even numbers, the average is $n + 1$. Here $n = 20$, so the average is 21. Check with the consecutive rule: (first + last) / 2 = (2 + 40) / 2 = 21.
+
+<Result expr="(2+40)/2" value={21} unit="" />
+</WorkedExample>
+
+## Common mistakes
+
+- Using the simple average of two rates when the groups have different sizes. Always use the weighted average.
+- Taking the average speed of equal distances as $(a+b)/2$. The correct answer is the harmonic mean, $2ab/(a+b)$.
+- Dividing the change by the old count instead of the new count when an item is added. Use $n+1$.
+- Forgetting that the sum is what changed. Recomputing the full total wastes time.
+- Mixing up the average and the total when a question says "sum of the last three months" versus "average of the last three months".
+- Counting the number of values wrongly in a range, for example 11 to 47 odd numbers, which has 19 values, not 18.
+- Using the average when the question asks for the median after one extreme value.
+
+## Practice questions
+
+Each question is timed. Aim for 45 to 90 seconds, and check your answer against the explanation before moving on.
+
+<PracticeSet lesson="m5-averages" />
+
+## Mini quiz
+
+Ten quick questions. Try them without a calculator and time yourself.
+
+<MiniQuiz lesson="m5-averages" />
+
+## L3 Interview angle
+
+Consulting and finance interviewers often give you a number and ask for the new average straight away, to test whether you can handle a change without a full recalculation. They may also ask for an estimate, such as "roughly what is the average?", and check whether you round sensibly. Expect a follow-up about whether the average is a fair summary when one value is very high, which leads to the median.
+
+<InterviewAngle lesson="m5-averages" />
+
+## Further reading
+
+Practise a 15-minute speed drill every day: ten averages, timed, with a note of every error. Keep an error notebook and write down the rule you missed, such as the harmonic speed trap or the $n+1$ count. Check your results against the fractions table so that you learn to spot clean answers quickly.
+
+<FurtherReading items={[{ link: "khan-stats", note: "the section on mean, median and mode, for the averages basics behind the shortcuts" }]} />

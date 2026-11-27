@@ -1,0 +1,365 @@
+---
+id: m4-excel-core-functions
+module: m4
+title: "Excel Core Functions (lookups, logic, pivots)"
+priority: P0
+estMinutes: 90
+prerequisites: []
+days: [2]
+jd: "Excel / data analysis for reporting and modelling"
+summary: Learn the lookup, logic, conditional total, text, date and pivot functions that do most of the spreadsheet work in finance reporting.
+---
+
+## TL;DR
+
+<TLDR>
+
+- A formula starts with `=`. Excel follows brackets first, then multiply and divide, then add and subtract.
+- Relative references like `B2` shift when you copy them. Absolute references like `$B$2` do not. Press F4 to switch between them.
+- Lookups find a key in one column and return a value from another column. Prefer `XLOOKUP` (Excel 2021 or 365) or `INDEX` with `MATCH` (works in every version). Avoid `VLOOKUP` unless you know its limits.
+- `IF` chooses between two results, `IFS` checks a list of conditions in order, and `IFERROR` replaces an error with a fallback. Do not use `IFERROR` to hide a broken formula.
+- `SUMIFS`, `COUNTIFS` and `AVERAGEIFS` apply several criteria at once. In `SUMIFS` the sum range comes first, unlike the older `SUMIF`.
+- Excel stores every date as a serial number, so the gap between two dates is plain subtraction. `EOMONTH` and `DATEDIF` cover most month-end and tenure questions.
+- A pivot table summarises a table by drag and drop. It needs a refresh after the data changes. `SUMIFS` gives the same number for one cell and stays live.
+- Key formulas: `=XLOOKUP(key, lookup_col, return_col, "Not found", 0)`, `=INDEX(return_col, MATCH(key, lookup_col, 0))`, `=SUMIFS(sum_range, crit_range1, crit1, crit_range2, crit2)`, `=EOMONTH(date, 0)`.
+
+</TLDR>
+
+## Learning objectives
+
+- Explain what a cell, a range and a formula are, and how Excel orders the steps of a calculation.
+- Choose between relative, absolute and mixed references and predict what happens when a formula is copied.
+- Build and compare `VLOOKUP`, `INDEX` with `MATCH` and `XLOOKUP` for the same lookup.
+- Write `IF`, `IFS`, `AND`, `OR` and `IFERROR` logic, including a slab-style commission.
+- Use `SUMIFS`, `COUNTIFS` and `AVERAGEIFS` with two or more criteria, including comparison operators and wildcards.
+- Convert dates into serial numbers in your head and use `EOMONTH`, `DATEDIF` and a financial-year helper.
+- Build a pivot table from a clean table and check its grand total against a `SUM` or `SUMIFS`.
+
+## Why this matters at PS
+
+Business Analyst work in finance and consulting is mostly turning raw data into numbers that a manager can trust. That work happens in Excel. A reporting pack, a valuation model or a client dashboard is built from lookups that pull prices, logic that flags exceptions, totals that respect region and month, and pivots that summarise a large list. If you can read a formula, predict its output and spot a wrong reference, you will move faster in the job and answer the Excel questions in the interview with confidence.
+
+## L0 Intuition
+
+Think of an Excel sheet as a large school attendance register. Every cell is a box with a row number and a column letter, like "row 4, column C". A formula is an instruction you write in a box, starting with an equals sign, that tells Excel how to fill the box from other boxes.
+
+A lookup is like finding a student's roll number in the register. You know the name (the key), you scan the name column, and then you read the roll number on that same row (the return value). `XLOOKUP` and `INDEX` with `MATCH` are two ways of doing that scan.
+
+Logic functions are like a traffic signal. `IF` shows one of two lights. `IFS` checks a list of rules from top to bottom and stops at the first rule that is true.
+
+Conditional totals are like a teacher adding up marks only for students in Class 9 who passed. You give the rules (class and result) and Excel adds only the rows that satisfy all of them.
+
+## L1 Mechanics
+
+### Cells, ranges and order of operations
+
+A range is a block of cells, written as the top-left cell, a colon and the bottom-right cell, for example `A2:A10`. Excel reads a formula in the same order you learned in school: brackets, then multiplication and division, then addition and subtraction. So `=2+3*4` gives 14, not 20. Use brackets to say what you mean: `=(2+3)*4` gives 20.
+
+### Relative, absolute and mixed references
+
+A reference tells Excel where to read from. When you copy a formula, Excel shifts the reference by the same number of rows and columns you moved. That is useful for row-by-row formulas and dangerous for fixed inputs.
+
+| Type | Example | Copied one row down |
+|---|---|---|
+| Relative | `B2` | becomes `B3` |
+| Absolute | `$B$2` | stays `$B$2` |
+| Mixed (column fixed) | `$B2` | row moves, column stays B |
+| Mixed (row fixed) | `B$2` | column moves, row stays 2 |
+
+Put the cursor on a reference in the formula bar and press F4 to cycle through the four forms.
+
+### Error values
+
+Excel shows an error instead of a number when something is wrong. Each error has a usual cause.
+
+- `#N/A`: a lookup could not find its key.
+- `#REF!`: a reference points to a deleted cell or sheet.
+- `#DIV/0!`: a formula divides by zero or by a blank cell.
+- `#VALUE!`: the wrong type of data was used, often text where a number was needed.
+- `#NAME?`: Excel does not recognise a function name or a range name, often because of a typing mistake.
+
+### Lookups: VLOOKUP, INDEX with MATCH, XLOOKUP
+
+Start with the logic. Suppose the table is a list of codes in column A and prices in column C. The job is: given a code, find the matching row, then read the price on that row.
+
+`VLOOKUP` does the whole job in one step: `=VLOOKUP(key, table, column_number, FALSE)`. It scans the first column of the table from top to bottom, stops at the first match, and returns the value in the column number you typed. Three limits follow from this design. The key must sit in the first column of the table. The column number is typed by hand, so inserting a column silently returns the wrong field. The last argument must be `FALSE` for an exact match. If you leave it out or write `TRUE`, Excel may return a close but wrong answer.
+
+`INDEX` and `MATCH` split the job into two steps. `MATCH(key, lookup_col, 0)` returns the position of the key inside the column, for example 3 if it is the third item. `INDEX(return_col, position)` then returns the item in that same position from a different column. Because the two columns are chosen separately, the return column can sit to the left of the key, and a two-way lookup is possible: `=INDEX(grid, MATCH(row_key, row_labels, 0), MATCH(col_key, col_labels, 0))`.
+
+`XLOOKUP` combines the two steps with named arguments: `=XLOOKUP(key, lookup_col, return_col, if_not_found, match_mode)`. Setting `if_not_found` to `"Not found"` avoids a `#N/A` error, and `match_mode` 0 means exact match.
+
+<Callout type="verify" title="Check the Excel version before using XLOOKUP">
+XLOOKUP works in Excel 2021 and Excel 365. It does not work in Excel 2016 or 2019, and a shared file opened there shows an error. Before you rely on it in a test or a client file, confirm the version the test or client uses. If you are not sure, use INDEX with MATCH. Check the version on the day in your Excel under File, then Account.
+</Callout>
+
+### Logic: IF, IFS, AND, OR, IFERROR
+
+`IF` has three parts: `=IF(test, value_if_true, value_if_false)`. For more than two outcomes you can nest `IF` inside `IF`, but the brackets quickly become hard to read. `IFS` lists the pairs in order: `=IFS(test1, result1, test2, result2, TRUE, default)`. The `TRUE` at the end is a catch-all that returns the default when no earlier test holds.
+
+`AND` returns TRUE only if every condition is TRUE. `OR` returns TRUE if at least one condition is TRUE. They are usually placed inside `IF` as the test, for example `=IF(AND(score>=700, income>=300000), "Approve", "Review")`.
+
+`IFERROR(value, fallback)` returns the value, or the fallback if the value is an error. It is useful for a known blank, such as a lookup where a missing code should show zero. It is dangerous as a blanket wrap. If you wrap a formula that divides by a wrong range, the error disappears and the wrong number stays. Use it only on the one step where a missing value is expected.
+
+### Conditional totals: SUMIFS, COUNTIFS, AVERAGEIFS
+
+Each of these functions follows the same logic. It looks at every row and keeps the row only if every criteria pair is TRUE, then sums, counts or averages the kept rows.
+
+`=SUMIFS(sum_range, criteria_range1, criteria1, criteria_range2, criteria2)` is the standard form. The sum range is first. `SUMIF`, the older single-criterion function, has the sum range last, so mixing the two orders gives wrong results or errors.
+
+Criteria written with an operator must be in quotes, for example `">=60000"` or `"<>North"` (not equal to North). Wildcards work in text criteria. `"*Fan*"` matches any text containing Fan, and `"?"` matches exactly one character.
+
+`SUMPRODUCT` is the next step up. `=SUMPRODUCT((A2:A7="North")*(E2:E7))` multiplies a TRUE/FALSE list by the revenue list. TRUE counts as 1 and FALSE as 0. You will see it in older models, and it does the same job as `SUMIFS` for one condition.
+
+### Text functions
+
+Text functions clean and split data. `LEFT(text, n)`, `RIGHT(text, n)` and `MID(text, start, n)` cut out part of a string. `LEN` counts characters. `FIND` and `SEARCH` give the position of a piece of text (`SEARCH` ignores capitals). `TRIM` removes extra spaces. `SUBSTITUTE(text, old, new)` replaces text. `TEXT(value, format)` turns a number or date into a formatted string, for example `=TEXT(A2, "dd-mmm-yyyy")`. `CONCAT` and `TEXTJOIN` join pieces together. For example `=LEFT("KAV-2026-07", 3)` returns `KAV`.
+
+### Dates are serial numbers
+
+Excel counts dates as the number of days since 30 December 1899. So 1 January 2026 is serial 46023. Check it: 1 January 2026 is serial 46023, so the serial number makes date gaps plain subtraction. The day gap from 14 March 2026 (serial 46095) to 20 November 2026 (serial 46346) is 46346 minus 46095, which is 251 days.
+
+Useful date functions:
+
+- `TODAY()` gives today's date. It changes each day, so do not use it for a fixed report date.
+- `EDATE(date, months)` moves a date by whole months.
+- `EOMONTH(date, 0)` gives the last day of the same month. Use `1` for the next month end.
+- `DATEDIF(start, end, "m")` counts complete months. Use `"d"` for days and `"y"` for complete years.
+- `NETWORKDAYS(start, end)` counts working days, skipping weekends. Add a holiday list as a third argument.
+- `YEAR(date)` and `MONTH(date)` pull out parts of a date.
+
+A financial-year helper is common in Indian reporting, where the year runs from April to March. `=YEAR(A2)+IF(MONTH(A2)>=4, 1, 0)` returns the calendar year in which the financial year ends. For 20 November 2026 the formula gives 2027, which means FY 2026-27.
+
+<Callout type="mistake" title="Dates typed as text">
+If a date is left-aligned in its cell, Excel has stored it as text and date maths will fail or return errors. Use Data, then Text to Columns, or re-type the date in a format your Excel recognises. Right-aligned dates are real dates.
+</Callout>
+
+### Pivot tables
+
+A pivot table is a summary that you build without writing formulas.
+
+1. Turn the source range into a table first. Click inside the data and press Ctrl+T, so the pivot picks up new rows.
+2. Click Insert, then PivotTable, and choose the table as the source and a new sheet as the destination.
+3. Drag Region into Rows, Product into Columns, and Revenue into Values. Make sure Values shows Sum, not Count.
+4. Drag Month into Filters if you want a slicer-style choice.
+5. Right-click a date field and choose Group to combine days into months or quarters.
+6. After you change the source data, click Data, then Refresh All. A pivot never updates by itself.
+
+A calculated field is a formula that works on the pivot's own totals, such as a margin built from two sums. Its result can be misleading when a ratio is summed across rows, because adding ratios does not give the ratio of the totals. Prefer a helper column in the source table for row-level calculations.
+
+Pivot versus `SUMIFS`: a pivot is quick for exploring and grouping many categories at once. `SUMIFS` is better when you need one specific number in one cell that a model or a check will read. A good habit is to check that the pivot's grand total equals `=SUM` of the source column.
+
+### Shortcuts
+
+Shortcuts save time in a test. The table below lists twenty that come up most in finance work (Windows Excel).
+
+| Shortcut | What it does |
+|---|---|
+| Ctrl+Shift+L | Turn the filter buttons on or off |
+| Ctrl+T | Turn the selected range into a table |
+| F4 | Cycle references between relative and absolute; repeat last action |
+| Ctrl+; | Enter today's date as a fixed value |
+| Ctrl+Shift+; | Enter the current time as a fixed value |
+| Alt+= | Insert AutoSum for the range above or to the left |
+| Ctrl+Arrow | Jump to the edge of the current data block |
+| Ctrl+Shift+Arrow | Select from the cell to the edge of the data block |
+| F2 | Edit the active cell |
+| Ctrl+1 | Open the Format Cells dialog |
+| Alt, E, S, V, then Enter | Paste values only, from the Paste Special dialog |
+| Ctrl+Alt+V | Open Paste Special |
+| Ctrl+Z | Undo |
+| Ctrl+Y | Redo |
+| Ctrl+Home | Go to cell A1 |
+| F12 | Save As |
+| Ctrl+D | Fill the selected cells down from the top cell |
+| Ctrl+R | Fill the selected cells right from the left cell |
+| Ctrl+Space | Select the whole column of the active cell |
+| Ctrl+F | Find |
+
+### Data hygiene and colour convention
+
+Keep one table per sheet, with one header row, no merged cells and no blank rows inside the data. Merged cells and blank rows break sorting, filters, pivots and `SUMIFS` ranges. Many analysts colour inputs blue (typed numbers), formulas black (calculations) and links to other sheets green. A consistent colour code lets a reviewer spot a hard-coded number in a formula row at a glance.
+
+### Downloads
+
+Practise the lessons on the workbook. The starter file has blank answer cells and the solved file shows one correct way to fill them.
+
+<Download file="m4-excel-core-functions-starter.xlsx">Starter workbook</Download>
+
+<Download file="m4-excel-core-functions-solved.xlsx">Solved workbook</Download>
+
+<Callout type="hinglish" title="Quick tip">
+Agar formula copy karne par answer ajeeb aaye, pehle F2 daba kar dekho ki kaunsa reference shift ho raha hai. Fixed input par F4 daba kar dollar sign laga do.
+</Callout>
+
+## L2 Worked examples
+
+The workbook sheets for this lesson are Ex1_Lookups (lookups), Ex2_Logic (IF, IFS, IFERROR, AND and OR on loan and credit data), Ex3_Conditional (SUMIFS, COUNTIFS and AVERAGEIFS on a 30-row sales table), Ex4_Text_Dates (text and date functions), Ex5_Refs (references and the multiplication table) and Ex6_Pivot (a pivot built from the sales table). The examples below use small tables so you can check each step by hand. Every number is checked with Python before this lesson was written.
+
+<WorkedExample title="Price lookup three ways" time="4 min" difficulty="medium">
+
+A small price list sits in A2:C5. Column A holds the product code, column B the product, and column C the price in rupees.
+
+| Code | Product | Price (₹) |
+|---|---|---|
+| P101 | Ceiling fan | 2400 |
+| P102 | LED bulb | 180 |
+| P103 | Mixer grinder | 3150 |
+| P104 | Water heater | 6800 |
+
+Find the price of code P103 and the total for 2 units. The code is typed in F2.
+
+1. Put the key in F2: P103.
+2. XLOOKUP: `=XLOOKUP(F2, A2:A5, C2:C5, "Not found", 0)` returns 3150.
+3. INDEX with MATCH: `=INDEX(C2:C5, MATCH(F2, A2:A5, 0))` returns 3150. MATCH gives position 3, and INDEX reads the third price.
+4. VLOOKUP: `=VLOOKUP(F2, A2:C5, 3, FALSE)` returns 3150. The 3 is the column number of the price.
+5. Total for 2 units: 3150 multiplied by 2 is 6300.
+6. Test a missing code: if F2 holds P999, XLOOKUP returns "Not found" while the other two return a `#N/A` error.
+
+<Result expr="3150*2" value={6300} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="SUMIFS with two criteria" time="3 min" difficulty="easy">
+
+The sales table below has six rows. Columns: A Region, B Product, C Month, D Units, E Revenue in rupees.
+
+| Region | Product | Month | Units | Revenue (₹) |
+|---|---|---|---|---|
+| North | Fan | Jan | 40 | 96000 |
+| South | Fan | Jan | 25 | 60000 |
+| North | Bulb | Jan | 300 | 54000 |
+| North | Fan | Feb | 35 | 84000 |
+| West | Fan | Feb | 50 | 120000 |
+| North | Fan | Mar | 20 | 48000 |
+
+Find the total revenue for the North region and the Fan product.
+
+1. The formula is `=SUMIFS(E2:E7, A2:A7, "North", B2:B7, "Fan")`. The sum range E2:E7 comes first.
+2. Rows that pass both tests: row 1 (96000), row 4 (84000) and row 6 (48000).
+3. Row 3 fails on product (Bulb). Row 2 fails on region (South). Row 5 fails on region (West).
+4. Total: 96000 plus 84000 plus 48000 equals 228000.
+
+<Result expr="96000+84000+48000" value={228000} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="COUNTIFS and AVERAGEIFS for average order value" time="4 min" difficulty="medium">
+
+Using the same sales table, find two things for the North region. First, how many North rows have revenue of at least ₹60,000. Second, the average revenue per North row, which is the average order value.
+
+1. North rows are 1, 3, 4 and 6, with revenue 96000, 54000, 84000 and 48000.
+2. Count with `=COUNTIFS(A2:A7, "North", E2:E7, ">=60000")`. Only 96000 and 84000 pass, so the count is 2.
+3. Average with `=AVERAGEIFS(E2:E7, A2:A7, "North")`. The sum is 96000 plus 54000 plus 84000 plus 48000, which is 282000.
+4. Divide by the count of 4 rows: 282000 divided by 4 is 70500.
+
+<Result expr="len([96000,84000])" value={2} unit="orders" />
+
+<Result expr="(96000+54000+84000+48000)/4" value={70500} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="IFS slab commission, flat and marginal" time="5 min" difficulty="medium">
+
+A sales executive closes ₹7,50,000 of business in a month. The illustrative plan has three bands: 2 percent up to ₹5,00,000, 3 percent from ₹5,00,000 to ₹10,00,000, and 4 percent above ₹10,00,000. Use the sales figure in B2.
+
+1. Flat version, where the band rate applies to all sales: `=IFS(B2>1000000, B2*4%, B2>500000, B2*3%, TRUE, B2*2%)`. Sales of 750000 fall in the middle band, so the rate is 3 percent on the whole amount. That gives 750000 multiplied by 0.03, which is 22500.
+2. Marginal version, where each rate applies only to the part of sales inside its band: the first 500000 earns 2 percent, which is 10000. The next 250000 earns 3 percent, which is 7500. The total is 17500.
+3. The marginal version is how income-tax-style slabs work. Read the plan document before you choose the formula.
+
+<Callout type="verify" title="Commission rates are illustrative">
+The band limits and rates above are made up for practice, not a real plan. Check the actual scheme in the client's or employer's commission policy before using any rate.
+</Callout>
+
+<Result expr="750000*0.03" value={22500} unit="₹" />
+
+<Result expr="500000*0.02+250000*0.03" value={17500} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Date maths: serial gap, DATEDIF and EOMONTH" time="5 min" difficulty="hard">
+
+An invoice is dated 14 March 2026 (serial 46095) and paid on 20 November 2026 (serial 46346). Find the day gap, the complete months between the two dates, and the month-end of the payment month (serial 46356).
+
+1. Day gap: `=B2-A2` gives 46346 minus 46095, which is 251 days.
+2. Complete months: `=DATEDIF(A2, B2, "m")` counts 14 March to 14 November as 8 full months. The 20 November date is short of a ninth full month, so the answer is 8.
+3. Month end: `=EOMONTH(B2, 0)` returns 30 November 2026, serial 46356.
+4. Days from payment to month end: 46356 minus 46346 is 10.
+5. Format the result cells as dates, not numbers, so the answer displays as 30-Nov-2026.
+
+<Result expr="46346-46095" value={251} unit="days" />
+
+<Result expr="8" value={8} unit="months" />
+
+<Result expr="46356" value={46356} unit="serial" />
+
+</WorkedExample>
+
+<WorkedExample title="The absolute reference trap" time="4 min" difficulty="medium">
+
+Three items sit in A2:A4 with prices in B2:B4 (100, 250 and 400). The GST rate of 18 percent is typed in E1. In C2 you write `=B2*E1` and copy it down to C3 and C4.
+
+| Cell | Formula after copying | Result |
+|---|---|---|
+| C2 | `=B2*E1` | 18 |
+| C3 | `=B3*E2` | 0 |
+| C4 | `=B4*E3` | 0 |
+
+1. The reference E1 is relative, so each copy moves it down. E2 and E3 are empty, so the tax is zero. The result is silently wrong.
+2. Fix it with `=B2*$E$1`. The dollar signs lock the rate cell.
+3. With the fix: C2 gives 18, C3 gives 250 multiplied by 0.18, which is 45, and C4 gives 400 multiplied by 0.18, which is 72.
+
+<Result expr="400*0.18" value={72} unit="₹" />
+
+<Result expr="400*0" value={0} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Pivot grand total checked with SUMIFS" time="5 min" difficulty="medium">
+
+Build a pivot from the six-row sales table in the first example. Rows show Region, Values show Sum of Revenue. The pivot gives:
+
+| Region | Sum of Revenue (₹) |
+|---|---|
+| North | 282000 |
+| South | 60000 |
+| West | 120000 |
+| Grand Total | 462000 |
+
+1. Check the grand total with `=SUM(E2:E7)`, which also gives 462000.
+2. The region totals add up: 282000 plus 60000 plus 120000 is 462000.
+3. For one region, `=SUMIFS(E2:E7, A2:A7, "North")` gives 282000, the same as the pivot row. If the two numbers disagree, the pivot is stale or the source has a blank or text row.
+
+<Result expr="282000+60000+120000" value={462000} unit="₹" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Using `VLOOKUP` with the last argument missing or set to TRUE, so Excel returns a close but wrong row without a warning.
+- Copying a formula that points to a fixed input without `$` signs, so the reference shifts and returns zero or the wrong rate.
+- Writing `SUMIF`-style arguments in `SUMIFS`, with the criteria first and the sum range last, which gives wrong totals or errors.
+- Typing a comparison criterion without quotes, such as `>=60000` written as a bare expression, instead of `">=60000"`.
+- Wrapping whole formulas in `IFERROR`, which hides `#DIV/0!` and broken links so the wrong number looks clean.
+- Leaving dates as text, so date subtraction and `DATEDIF` fail.
+- Merged cells, blank rows or a total row inside the data range, which break sorting, filters, pivots and `SUMIFS` ranges.
+- Refreshing nothing after the source data changes, so a pivot shows last week's totals.
+
+## Practice questions
+
+Each table in these questions is self-contained practice data. It is not the starter workbook. Type a table into a blank sheet, check each formula in Excel, and only then read the solution.
+
+<PracticeSet lesson="m4-excel-core-functions" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m4-excel-core-functions" />
+
+## L3 Interview angle
+
+Interviewers usually start with "why INDEX with MATCH rather than VLOOKUP?" and then ask what breaks when someone inserts a column. Give the answer in one line, then the reason: the return column is chosen separately and does not depend on a typed column number. Expect a follow-up on how you would audit a model you inherit, and a scenario such as building a commission by slab. Show that you would use a clear input block, absolute references for the rates and checks against a `SUM` or pivot total.
+
+<InterviewAngle lesson="m4-excel-core-functions" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "ms-excel-support", note: "Microsoft's official help pages for each Excel function, including syntax and the argument order for lookups and conditional totals" }, { link: "wall-street-prep", note: "Free articles on Excel modelling habits, such as colour conventions, absolute references and building clean input blocks" }, { link: "macabacus", note: "Guides on financial-model formatting and shortcuts, useful for practising the modelling conventions in this lesson" }]} />
