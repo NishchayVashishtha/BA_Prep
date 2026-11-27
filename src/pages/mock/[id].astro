@@ -1,0 +1,22 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import MockRunner from '../../islands/MockRunner';
+import { allQuestions } from '../../lib/content';
+import { md } from '../../lib/md';
+
+export async function getStaticPaths() {
+  const mocks = await getCollection('mocks');
+  const bank = await allQuestions();
+  return mocks.map((m) => {
+    const ids = new Set(m.data.sections.flatMap((s) => s.questionIds));
+    return { params: { id: m.id }, props: { mock: m.data, questions: bank.filter((q) => ids.has(q.id)) } };
+  });
+}
+const { mock, questions } = Astro.props;
+---
+<Base title={mock.title} wide>
+  <h1 class="h-page">{mock.title}</h1>
+  <p class="sub mb-4">{mock.minutes} min · timed mock</p>
+  <MockRunner client:load id={mock.id} title={mock.title} minutes={mock.minutes} sections={mock.sections} timeStrategyHtml={md(mock.timeStrategy)} questions={questions} />
+</Base>

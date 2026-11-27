@@ -1,0 +1,16 @@
+---
+import { links } from '../lib/data';
+import { mdInline } from '../lib/md';
+interface Props { items: { link: string; note?: string }[] }
+const { items = [] } = Astro.props;
+const rows = items.map((i) => ({ ...i, l: links.find((x) => x.id === i.link) }));
+---
+<ul class="not-prose my-3 space-y-2">
+  {rows.map(({ link, note, l }) => (
+    <li class="card !p-3 text-sm">
+      {l ? <a href={l.url} rel="noopener noreferrer" target="_blank" class="font-semibold">{l.title} ↗</a> : <span class="font-semibold text-muted">{link}</span>}
+      {l?.verify !== false && l && <span class="tag ml-2" title="Open the link and confirm it still points to the right resource">verify link</span>}
+      {note && <span class="text-muted"> — <Fragment set:html={mdInline(note)} /></span>}
+    </li>
+  ))}
+</ul>

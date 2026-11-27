@@ -1,0 +1,7 @@
+---
+interface Props { expr: string; value: number; unit?: string }
+const { value, unit } = Astro.props;
+---
+<p class="my-3 inline-flex items-center gap-2 rounded-lg border border-ok/40 bg-oksoft px-3 py-1.5 text-sm font-semibold text-ok">
+  <span aria-hidden="true">✓</span> Answer: <span class="tabular-nums">{value}{unit ? ` ${unit}` : ''}</span>
+</p>

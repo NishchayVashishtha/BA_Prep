@@ -1,0 +1,17 @@
+---
+interface Props { type?: 'tip' | 'hinglish' | 'alert' | 'mistake' | 'example' | 'verify'; title?: string }
+const { type = 'tip', title } = Astro.props;
+const cfg = {
+  tip: ['Tip', 'var(--accent)', 'var(--accent-soft)', '💡'],
+  hinglish: ['Hinglish Tip', 'var(--c4)', 'color-mix(in srgb, var(--c4) 12%, var(--surface))', '🗣️'],
+  alert: ['Interview Alert', 'var(--bad)', 'var(--bad-soft)', '🎯'],
+  mistake: ['Common Mistake', 'var(--warn)', 'var(--warn-soft)', '⚠️'],
+  example: ['Real-world Example', 'var(--ok)', 'var(--ok-soft)', '🏢'],
+  verify: ['VERIFY ON THE DAY', 'var(--bad)', 'var(--warn-soft)', '🔎'],
+} as const;
+const [label, cc, cb, ico] = cfg[type] ?? cfg.tip;
+---
+<aside class="callout" style={`--cc:${cc};--cb:${cb}`} role="note" aria-label={label}>
+  <div class="ct"><span aria-hidden="true">{ico}</span> {label}{title ? ` — ${title}` : ''}</div>
+  <div class="cbody"><slot /></div>
+</aside>

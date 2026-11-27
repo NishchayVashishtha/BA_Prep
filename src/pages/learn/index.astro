@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadOutline } from '../../lib/content';
+import { lessonUrl } from '../../lib/base';
+const { modules } = await loadOutline();
+---
+<Base title="All lessons">
+  <h1 class="h-page">Lessons</h1>
+  <p class="sub mb-5">Planned lessons are greyed out until written.</p>
+  {modules.map((m) => (
+    <section class="mb-6"><h2 class="mb-2 font-semibold"><span class="text-muted">{m.id.toUpperCase()}</span> {m.title}</h2>
+      <ul class="grid gap-2 sm:grid-cols-2">
+        {m.lessons.map((l) => l.ready ? (
+          <li><a href={lessonUrl(l.id)} data-lesson-id={l.id} class="card block no-underline hover:bg-surface2"><span class={`tag tag-${l.priority}`}>{l.priority}</span> <span class="font-medium text-fg">{l.title}</span><span class="done-mark ml-2 text-ok"></span>
+            <span class="block text-xs text-muted">{l.estMinutes} min{l.summary ? ` · ${l.summary}` : ''}</span></a></li>
+        ) : (
+          <li class="card opacity-50"><span class={`tag tag-${l.priority}`}>{l.priority}</span> {l.title} <span class="block text-xs text-muted">Planned · {l.estMinutes} min</span></li>
+        ))}
+      </ul></section>))}
+</Base>

@@ -1,82 +1,90 @@
 {
  "ok": true,
  "failures": 0,
- "warnings": 0,
+ "warnings": 2,
  "gates": {
   "result": {
-   "checks": 9,
-   "failures": 0
-  },
-  "numeric": {
-   "checks": 18,
-   "failures": 0
-  },
-  "ids": {
-   "checks": 30,
-   "failures": 0
-  },
-  "flashcard": {
-   "checks": 10,
-   "failures": 0
-  },
-  "counts": {
-   "checks": 5,
-   "failures": 0
-  },
-  "lesson": {
-   "checks": 1,
-   "failures": 0
-  },
-  "banned": {
-   "checks": 4,
-   "failures": 0
-  },
-  "sections": {
-   "checks": 1,
-   "failures": 0
-  },
-  "interview": {
-   "checks": 5,
-   "failures": 0
-  },
-  "links": {
-   "checks": 28,
-   "failures": 0
-  },
-  "question": {
-   "checks": 30,
+   "checks": 223,
    "failures": 0
   },
   "components": {
-   "checks": 3,
+   "checks": 60,
+   "failures": 0
+  },
+  "flashcard": {
+   "checks": 200,
    "failures": 0
   },
   "urls": {
-   "checks": 4,
+   "checks": 94,
+   "failures": 0
+  },
+  "lesson": {
+   "checks": 20,
+   "failures": 0
+  },
+  "interview": {
+   "checks": 91,
+   "failures": 0
+  },
+  "links": {
+   "checks": 124,
+   "failures": 0
+  },
+  "sections": {
+   "checks": 20,
+   "failures": 0
+  },
+  "mock": {
+   "checks": 1,
+   "failures": 0
+  },
+  "counts": {
+   "checks": 100,
+   "failures": 0
+  },
+  "financials": {
+   "checks": 22,
+   "failures": 0
+  },
+  "numeric": {
+   "checks": 513,
+   "failures": 0
+  },
+  "ids": {
+   "checks": 642,
+   "failures": 0
+  },
+  "banned": {
+   "checks": 95,
+   "failures": 0
+  },
+  "question": {
+   "checks": 642,
    "failures": 0
   }
  },
  "modules": [
   {
    "module": "m1",
-   "lessons": 0,
+   "lessons": 6,
    "planned": 5,
-   "worked": 0,
-   "practice": 0,
-   "quiz": 0,
-   "flashcards": 0,
-   "interview": 0,
+   "worked": 32,
+   "practice": 123,
+   "quiz": 60,
+   "flashcards": 60,
+   "interview": 29,
    "cases": 0
   },
   {
    "module": "m2",
-   "lessons": 1,
+   "lessons": 3,
    "planned": 11,
-   "worked": 7,
-   "practice": 20,
-   "quiz": 10,
-   "flashcards": 10,
-   "interview": 5,
+   "worked": 24,
+   "practice": 56,
+   "quiz": 30,
+   "flashcards": 30,
+   "interview": 15,
    "cases": 0
   },
   {
@@ -92,35 +100,35 @@
   },
   {
    "module": "m4",
-   "lessons": 0,
+   "lessons": 2,
    "planned": 8,
-   "worked": 0,
-   "practice": 0,
-   "quiz": 0,
-   "flashcards": 0,
-   "interview": 0,
+   "worked": 14,
+   "practice": 42,
+   "quiz": 20,
+   "flashcards": 20,
+   "interview": 10,
    "cases": 0
   },
   {
    "module": "m5",
-   "lessons": 0,
+   "lessons": 6,
    "planned": 11,
-   "worked": 0,
-   "practice": 0,
-   "quiz": 0,
-   "flashcards": 0,
-   "interview": 0,
+   "worked": 40,
+   "practice": 132,
+   "quiz": 60,
+   "flashcards": 60,
+   "interview": 24,
    "cases": 0
   },
   {
    "module": "m6",
-   "lessons": 0,
+   "lessons": 2,
    "planned": 4,
-   "worked": 0,
-   "practice": 0,
-   "quiz": 0,
-   "flashcards": 0,
-   "interview": 0,
+   "worked": 14,
+   "practice": 40,
+   "quiz": 20,
+   "flashcards": 20,
+   "interview": 8,
    "cases": 0
   },
   {
@@ -169,13 +177,13 @@
   },
   {
    "module": "m11",
-   "lessons": 0,
+   "lessons": 1,
    "planned": 10,
-   "worked": 0,
-   "practice": 0,
-   "quiz": 0,
-   "flashcards": 0,
-   "interview": 0,
+   "worked": 6,
+   "practice": 17,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
    "cases": 0
   },
   {
@@ -184,13 +192,139 @@
    "planned": 4,
    "worked": 0,
    "practice": 0,
-   "quiz": 0,
+   "quiz": 32,
    "flashcards": 0,
    "interview": 0,
    "cases": 0
   }
  ],
  "lessons": [
+  {
+   "id": "m1-accounting-equation",
+   "module": "m1",
+   "priority": "P0",
+   "worked": 6,
+   "practice": 20,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m1-journal-entries",
+   "module": "m1",
+   "priority": "P0",
+   "worked": 5,
+   "practice": 21,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 4,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m1-ratio-analysis",
+   "module": "m1",
+   "priority": "P0",
+   "worked": 5,
+   "practice": 21,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m1-statement-linkages",
+   "module": "m1",
+   "priority": "P0",
+   "worked": 5,
+   "practice": 20,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m1-three-statements",
+   "module": "m1",
+   "priority": "P0",
+   "worked": 5,
+   "practice": 20,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m1-working-capital-ccc",
+   "module": "m1",
+   "priority": "P0",
+   "worked": 6,
+   "practice": 21,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m11-jd-decoder",
+   "module": "m11",
+   "priority": "P0",
+   "worked": 6,
+   "practice": 17,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
   {
    "id": "m2-capm-wacc",
    "module": "m2",
@@ -203,6 +337,222 @@
    "targets": {
     "worked": 5,
     "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m2-cash-flow-types",
+   "module": "m2",
+   "priority": "P0",
+   "worked": 8,
+   "practice": 16,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m2-tvm",
+   "module": "m2",
+   "priority": "P0",
+   "worked": 9,
+   "practice": 20,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m4-excel-core-functions",
+   "module": "m4",
+   "priority": "P0",
+   "worked": 7,
+   "practice": 18,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m4-excel-finance-functions",
+   "module": "m4",
+   "priority": "P0",
+   "worked": 7,
+   "practice": 24,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 5,
+   "targets": {
+    "worked": 5,
+    "practice": 15,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m5-averages",
+   "module": "m5",
+   "priority": "P0",
+   "worked": 7,
+   "practice": 22,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 4,
+   "targets": {
+    "worked": 5,
+    "practice": 20,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m5-di-intro",
+   "module": "m5",
+   "priority": "P0",
+   "worked": 6,
+   "practice": 22,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 4,
+   "targets": {
+    "worked": 5,
+    "practice": 20,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m5-percentages",
+   "module": "m5",
+   "priority": "P0",
+   "worked": 6,
+   "practice": 22,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 4,
+   "targets": {
+    "worked": 5,
+    "practice": 20,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m5-profit-loss",
+   "module": "m5",
+   "priority": "P0",
+   "worked": 8,
+   "practice": 22,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 4,
+   "targets": {
+    "worked": 5,
+    "practice": 20,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m5-ratio-proportion",
+   "module": "m5",
+   "priority": "P0",
+   "worked": 7,
+   "practice": 22,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 4,
+   "targets": {
+    "worked": 5,
+    "practice": 20,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m5-si-ci",
+   "module": "m5",
+   "priority": "P0",
+   "worked": 6,
+   "practice": 22,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 4,
+   "targets": {
+    "worked": 5,
+    "practice": 20,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m6-blood-relations-direction",
+   "module": "m6",
+   "priority": "P0",
+   "worked": 7,
+   "practice": 20,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 4,
+   "targets": {
+    "worked": 5,
+    "practice": 20,
+    "quiz": 10,
+    "flashcards": 10,
+    "interview": 3
+   },
+   "under": []
+  },
+  {
+   "id": "m6-series-coding",
+   "module": "m6",
+   "priority": "P0",
+   "worked": 7,
+   "practice": 20,
+   "quiz": 10,
+   "flashcards": 10,
+   "interview": 4,
+   "targets": {
+    "worked": 5,
+    "practice": 20,
     "quiz": 10,
     "flashcards": 10,
     "interview": 3
@@ -302,6 +652,13 @@
   "m9-verification-confidentiality"
  ],
  "errors": {},
- "warningsByFile": {},
- "lessonFilter": "m2-capm-wacc"
+ "warningsByFile": {
+  "src/content/lessons/m11/m11-jd-decoder.mdx": [
+   "[result] worked example #1 has no <Result> (ok only if non-numeric)"
+  ],
+  "src/content/lessons/m6/m6-series-coding.mdx": [
+   "[result] worked example #5 has no <Result> (ok only if non-numeric)"
+  ]
+ },
+ "lessonFilter": null
 }

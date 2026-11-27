@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import ErrorNotebook from '../../islands/ErrorNotebook';
+---
+<Base title="Error Notebook">
+  <h1 class="h-page">Error Notebook</h1>
+  <p class="sub mb-4">Every wrong or skipped question lands here. Add a note about why, then re-test until it clears.</p>
+  <ErrorNotebook client:load />
+</Base>

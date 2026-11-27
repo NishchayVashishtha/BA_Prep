@@ -1,0 +1,11 @@
+---
+import { getEntry } from 'astro:content';
+import { prepQuestion } from '../lib/content';
+import PracticeSetIsland from '../islands/PracticeSet';
+interface Props { lesson: string }
+const { lesson } = Astro.props;
+const e = await getEntry('questions', lesson);
+const qs = e ? e.data.practice.map((q) => prepQuestion(q, lesson, 'practice')) : [];
+---
+{qs.length === 0 ? <p class="sub">Practice questions for this lesson are not available yet.</p> :
+  <PracticeSetIsland client:visible questions={qs} lesson={lesson} />}

@@ -190,7 +190,7 @@
    "topic": "Permutation & Combination",
    "priority": "P0",
    "difficulty": "medium",
-   "question": "Preferred Square's team has 8 analysts. In how many ways can a committee of 3 analysts be chosen, where the order of members does not matter?",
+   "question": "A fictional consulting team has 8 analysts. In how many ways can a committee of 3 analysts be chosen, where the order of members does not matter?",
    "hint": "Order does not matter, so use combinations: nCr.",
    "solutionSteps": [
     "Use 8C3 = 8! divided by (3! times 5!).",
@@ -929,7 +929,7 @@
     "Net east = 8 - 3 = 5 km. Net north = 6 - 2 = 4 km.",
     "Straight-line distance = square root of (5 squared + 4 squared) = square root of 41 = 6.4 km (1 dp)."
    ],
-   "commonMistake": "Adding all the distances travelled (9 km, which is the walking route on a grid) or stopping at the net east movement (5 km).",
+   "commonMistake": "Adding the net east-west and north-south movements (5 + 4 = 9 km) instead of using Pythagoras, or stopping at the net east movement (5 km).",
    "interviewFrequency": "high",
    "estimatedSeconds": 45,
    "tags": [

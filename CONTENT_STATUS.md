@@ -103,6 +103,43 @@ Topics not given a day in the master 13-day plan, and where they were placed (al
 - Base plan: 13 days; D1-D12 each about 8 h of study (480 min +/- 30), D13 is checklist and interview day.
 - Total lesson time in the outline: 73 h across 109 lessons; scheduled in the plan: about 63.4 h; reserve about 9.6 h.
 
+## Pilot status (2026-11-27) — validator PASS, build PASS
+
+Ready: 20 of 109 lessons + diagnostic mock (32 Qs). Columns: status, lesson, priority, WE, practice, quiz, flashcards, interview (have/target).
+
+| status | lesson | P | WE | practice | quiz | flashcards |
+|---|---|---|---|---|---|---|
+| OK | m1-accounting-equation | P0 | 6/5 | 20/15 | 10/10 | 10/10 |
+| OK | m1-journal-entries | P0 | 5/5 | 21/15 | 10/10 | 10/10 |
+| OK | m1-ratio-analysis | P0 | 5/5 | 21/15 | 10/10 | 10/10 |
+| OK | m1-statement-linkages | P0 | 5/5 | 20/15 | 10/10 | 10/10 |
+| OK | m1-three-statements | P0 | 5/5 | 20/15 | 10/10 | 10/10 |
+| OK | m1-working-capital-ccc | P0 | 6/5 | 21/15 | 10/10 | 10/10 |
+| OK | m11-jd-decoder | P0 | 6/5 | 17/15 | 10/10 | 10/10 |
+| OK | m2-capm-wacc | P0 | 7/5 | 20/15 | 10/10 | 10/10 |
+| OK | m2-cash-flow-types | P0 | 8/5 | 16/15 | 10/10 | 10/10 |
+| OK | m2-tvm | P0 | 9/5 | 20/15 | 10/10 | 10/10 |
+| OK | m4-excel-core-functions | P0 | 7/5 | 18/15 | 10/10 | 10/10 |
+| OK | m4-excel-finance-functions | P0 | 7/5 | 24/15 | 10/10 | 10/10 |
+| OK | m5-averages | P0 | 7/5 | 22/20 | 10/10 | 10/10 |
+| OK | m5-di-intro | P0 | 6/5 | 22/20 | 10/10 | 10/10 |
+| OK | m5-percentages | P0 | 6/5 | 22/20 | 10/10 | 10/10 |
+| OK | m5-profit-loss | P0 | 8/5 | 22/20 | 10/10 | 10/10 |
+| OK | m5-ratio-proportion | P0 | 7/5 | 22/20 | 10/10 | 10/10 |
+| OK | m5-si-ci | P0 | 6/5 | 22/20 | 10/10 | 10/10 |
+| OK | m6-blood-relations-direction | P0 | 7/5 | 20/20 | 10/10 | 10/10 |
+| OK | m6-series-coding | P0 | 7/5 | 20/20 | 10/10 | 10/10 |
+
+Every lesson had an independent Haiku review pass (re-solving examples and questions); errors found were fixed.
+
 ## Needs human check
 
-(none yet)
+- Fictional company naming: "Kaveri Textiles" is reused across M1 lessons with different figures and clashes with generated "Kaveri Precision Components"; standardise names and confirm none are real companies.
+- Ind AS / Schedule III references (Ind AS 1, 7, 33, 115; prepaid placement) written from memory — check against ICAI/MCA.
+- Illustrative rates: 25% / 25.17% tax, 7.0% G-sec, 6.5% ERP (m2-capm-wacc) — in VERIFY callouts; check on the day.
+- m2-capm-wacc ex. 4 relevers a food-company peer beta for a cement company; use a same-industry peer.
+- m4 workbooks: Data Table and Pivot sheets are formula equivalents (openpyxl cannot write TABLE()/pivots).
+- m11-jd-decoder: links to planned lessons are plain text; switch to <L> now that curriculum.json exists. CTC gap marked NEEDS HR CLARIFICATION. Rannlab internship details to be confirmed by student.
+- Diagnostic answers recomputed in code, not blind-solved; m6-series-coding q09 difficulty tag (hard) is generous.
+- SQL questions not executed yet (public/data/ps.db arrives with M8 in Phase 4).
+

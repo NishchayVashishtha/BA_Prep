@@ -1,0 +1,70 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import LessonDone from '../../islands/LessonDone';
+import { loadOutline } from '../../lib/content';
+import { lessonUrl, url } from '../../lib/base';
+import TLDR from '../../components/TLDR.astro';
+import Callout from '../../components/Callout.astro';
+import WorkedExample from '../../components/WorkedExample.astro';
+import Result from '../../components/Result.astro';
+import PracticeSet from '../../components/PracticeSet.astro';
+import MiniQuiz from '../../components/MiniQuiz.astro';
+import InterviewAngle from '../../components/InterviewAngle.astro';
+import FurtherReading from '../../components/FurtherReading.astro';
+import L from '../../components/L.astro';
+import Download from '../../components/Download.astro';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  return lessons.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const { modules, flat } = await loadOutline();
+const readyFlat = flat.filter((l) => l.ready);
+const idx = readyFlat.findIndex((l) => l.id === entry.id);
+const prev = idx > 0 ? readyFlat[idx - 1] : null;
+const next = idx >= 0 && idx < readyFlat.length - 1 ? readyFlat[idx + 1] : null;
+const mod = modules.find((m) => m.id === entry.data.module);
+const toc = headings.filter((h) => h.depth === 2);
+const words = (entry.body ?? '').split(/\s+/).filter(Boolean).length;
+const readMin = Math.max(1, Math.round(words / 200));
+const d = entry.data;
+const components = { TLDR, Callout, WorkedExample, Result, PracticeSet, MiniQuiz, InterviewAngle, FurtherReading, L, Download };
+---
+<Base title={d.title} description={d.summary} current={entry.id} wide>
+  <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_14rem] xl:gap-8">
+    <article data-pagefind-body>
+      <nav aria-label="Breadcrumb" class="mb-3 text-sm text-muted no-print">
+        <ol class="flex flex-wrap gap-1.5">
+          <li><a href={url('')}>Home</a></li><li aria-hidden="true">/</li>
+          <li><a href={url('learn/')}>Lessons</a></li><li aria-hidden="true">/</li>
+          <li><a href={url(`outline/#${d.module}`)}>{mod ? `${d.module.toUpperCase()} ${mod.title}` : d.module.toUpperCase()}</a></li><li aria-hidden="true">/</li>
+          <li aria-current="page">{d.title}</li>
+        </ol>
+      </nav>
+      <header class="mb-4">
+        <h1 class="text-3xl font-bold tracking-tight" data-pagefind-meta="title">{d.title}</h1>
+        <p class="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span class={`tag tag-${d.priority}`}>{d.priority}</span><span>~{readMin} min read</span><span>· est. {d.estMinutes} min with practice</span>
+          {d.days.length > 0 && <span>· Day {d.days.join(', ')}</span>}
+        </p>
+        {d.summary && <p class="mt-2 text-lg">{d.summary}</p>}
+        {d.jd && <p class="mt-2 rounded-lg bg-surface2 px-3 py-2 text-sm"><strong>JD link:</strong> {d.jd}</p>}
+      </header>
+      <div class="prose dark:prose-invert-off"><Content components={components} /></div>
+      <LessonDone client:load id={entry.id} />
+      <nav class="mt-6 grid gap-3 border-t border-line pt-4 sm:grid-cols-2 no-print" aria-label="Previous and next lesson">
+        {prev ? <a class="card no-underline hover:bg-surface2" rel="prev" href={lessonUrl(prev.id)}><span class="text-xs text-muted">← Previous</span><br /><span class="font-medium text-fg">{prev.title}</span></a> : <span />}
+        {next ? <a class="card text-right no-underline hover:bg-surface2" rel="next" href={lessonUrl(next.id)}><span class="text-xs text-muted">Next →</span><br /><span class="font-medium text-fg">{next.title}</span></a> : <span />}
+      </nav>
+    </article>
+    <aside class="hidden xl:block no-print" aria-label="On this page">
+      <div class="sticky top-20 text-sm">
+        <p class="mb-2 text-xs font-bold uppercase tracking-wide text-muted">On this page</p>
+        <ul class="space-y-1 border-l border-line">{toc.map((h) => <li><a class="block border-l-2 border-transparent py-0.5 pl-3 text-muted no-underline hover:text-fg" href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </div>
+    </aside>
+  </div>
+</Base>

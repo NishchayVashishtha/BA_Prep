@@ -1,0 +1,27 @@
+---
+import { getEntry } from 'astro:content';
+import { md } from '../lib/md';
+interface Props { lesson: string }
+const { lesson } = Astro.props;
+const e = await getEntry('interview', lesson);
+const qs = e?.data.questions ?? [];
+const cat: Record<string, string> = { technical: 'Technical', case: 'Case', hr: 'HR', fit: 'Fit', resume: 'Resume' };
+---
+{qs.length === 0 ? <p class="sub">Interview questions for this lesson are not available yet.</p> :
+<div class="not-prose my-4 space-y-3">
+  {qs.map((q) => (
+    <details class="card !p-0">
+      <summary class="flex items-start gap-2 px-4 py-3 font-semibold">
+        <span class="tag mt-0.5">{cat[q.category]}</span><span class="mdhtml" set:html={md(q.question)} />
+      </summary>
+      <div class="space-y-3 border-t border-line px-4 py-3 text-sm">
+        <div><p class="text-xs font-bold uppercase text-muted">What the interviewer is testing</p><div class="mdhtml" set:html={md(q.whatInterviewerIsTesting)} /></div>
+        <div><p class="text-xs font-bold uppercase text-ok">Model answer</p><div class="mdhtml" set:html={md(q.modelAnswer)} /></div>
+        {q.followUps.length > 0 && <div><p class="text-xs font-bold uppercase text-muted">Follow-ups</p>
+          <ul class="mt-1 space-y-2">{q.followUps.map((f) => <li><div class="mdhtml font-medium" set:html={md('Q: ' + f.q)} /><div class="mdhtml" set:html={md('A: ' + f.a)} /></li>)}</ul></div>}
+        {q.commonMistakes.length > 0 && <div><p class="text-xs font-bold uppercase text-bad">Common mistakes</p>
+          <ul class="ml-4 list-disc">{q.commonMistakes.map((m) => <li set:html={md(m).replace(/^<p>|<\/p>\s*$/g, '')} />)}</ul></div>}
+      </div>
+    </details>
+  ))}
+</div>}

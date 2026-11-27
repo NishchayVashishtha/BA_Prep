@@ -1,0 +1,40 @@
+---
+import { loadOutline } from '../lib/content';
+import { url, lessonUrl } from '../lib/base';
+interface Props { current?: string }
+const { current } = Astro.props;
+const { modules } = await loadOutline();
+const curMod = modules.find((m) => m.lessons.some((l) => l.id === current))?.id;
+const nav = [['', 'Dashboard'], ['roadmap/', 'Roadmap'], ['outline/', 'Outline'], ['learn/', 'All lessons'], ['flashcards/', 'Flashcards'], ['errors/', 'Error Notebook'], ['mock/m12-diagnostic/', 'Diagnostic test'], ['profile/', 'Profile']];
+---
+<aside id="sidebar" aria-label="Course navigation"
+  class="fixed inset-y-0 left-0 z-40 w-72 -translate-x-full overflow-y-auto border-r border-line bg-surface pt-14 transition-transform lg:translate-x-0 data-[open=true]:translate-x-0">
+  <nav class="p-3 text-sm lg:hidden" aria-label="Main">
+    <ul class="grid grid-cols-2 gap-1">
+      {nav.map(([h, t]) => <li><a class="block rounded px-2 py-1.5 text-fg hover:bg-surface2 no-underline" href={url(h)}>{t}</a></li>)}
+    </ul>
+  </nav>
+  <nav class="p-3 text-sm" aria-label="Modules">
+    {modules.map((m) => {
+      const done = m.lessons.filter((l) => l.ready).length;
+      return (
+      <details class="mb-1" open={m.id === curMod}>
+        <summary class="flex cursor-pointer items-center justify-between rounded px-2 py-1.5 font-semibold hover:bg-surface2">
+          <span><span class="text-muted">{m.id.toUpperCase()}</span> {m.title}</span>
+          <span class="text-xs text-muted">{done}/{m.lessons.length}</span>
+        </summary>
+        <ul class="mt-1 ml-2 border-l border-line pl-2">
+          {m.lessons.map((l) => l.ready ? (
+            <li><a data-lesson-id={l.id} aria-current={l.id === current ? 'page' : undefined}
+              class={`group flex items-start gap-1.5 rounded px-2 py-1 no-underline hover:bg-surface2 ${l.id === current ? 'bg-accentsoft font-semibold text-accent' : 'text-fg'}`}
+              href={lessonUrl(l.id)}><span class="done-mark mt-0.5 w-3 text-ok" aria-hidden="true"></span><span>{l.title}</span></a></li>
+          ) : (
+            <li class="flex items-start gap-1.5 px-2 py-1 text-muted opacity-60" title="Planned — not written yet"><span class="w-3"></span><span>{l.title} <em class="text-[10px] not-italic uppercase">planned</em></span></li>
+          ))}
+        </ul>
+      </details>);
+    })}
+    {modules.length === 0 && <p class="p-2 text-muted">Curriculum not loaded yet.</p>}
+  </nav>
+</aside>
+<div id="scrim" class="fixed inset-0 z-30 hidden bg-black/40 lg:hidden" aria-hidden="true"></div>

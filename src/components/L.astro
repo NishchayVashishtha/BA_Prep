@@ -1,0 +1,6 @@
+---
+import { lessonUrl } from '../lib/base';
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<a href={lessonUrl(id)} data-internal-lesson={id}><slot /></a>

@@ -1,0 +1,11 @@
+---
+import { getEntry } from 'astro:content';
+import { prepQuestion } from '../lib/content';
+import QuizRunner from '../islands/QuizRunner';
+interface Props { lesson: string }
+const { lesson } = Astro.props;
+const e = await getEntry('questions', lesson);
+const qs = e ? e.data.quiz.map((q) => prepQuestion(q, lesson, 'quiz')) : [];
+---
+{qs.length === 0 ? <p class="sub">Quiz for this lesson is not available yet.</p> :
+  <QuizRunner client:visible questions={qs} id={`quiz:${lesson}`} title={`Mini quiz — ${lesson}`} kind="quiz" />}

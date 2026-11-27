@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Profile from '../../islands/Profile';
+import { profile } from '../../lib/data';
+---
+<Base title="Profile & settings">
+  <h1 class="h-page">Profile & settings</h1>
+  <Profile client:load defaults={profile} />
+</Base>

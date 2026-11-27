@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadOutline } from '../../lib/content';
+import { lessonUrl, url } from '../../lib/base';
+import { getCollection } from 'astro:content';
+const mockIds = (await getCollection('mocks')).map((m) => m.id);
+const { modules, flat } = await loadOutline();
+const ready = flat.filter((l) => l.ready).length;
+---
+<Base title="Outline" wide>
+  <h1 class="h-page">Course outline</h1>
+  <p class="sub mb-5">{modules.length} modules · {flat.length} lessons · <strong>{ready} ready</strong> · {flat.length - ready} planned</p>
+  <div class="space-y-6">
+    {modules.map((m) => { const r = m.lessons.filter((l) => l.ready).length; return (
+      <section class="card" id={m.id}>
+        <h2 class="text-lg font-semibold"><span class="text-muted">{m.id.toUpperCase()}</span> {m.title} {m.priority && <span class={`tag tag-${m.priority}`}>{m.priority}</span>}
+          <span class="ml-2 text-sm font-normal text-muted">{r}/{m.lessons.length} ready</span></h2>
+        {m.summary && <p class="sub">{m.summary}</p>}
+        {[['', m.lessons.filter((l) => l.days?.length)], ['Reserve (not scheduled in the 13 days)', m.lessons.filter((l) => !l.days?.length)]].map(([label, ls]) => (ls as any[]).length > 0 && (
+          <>
+          {label && <h3 class="mt-4 text-sm font-bold uppercase tracking-wide text-muted">{label as string}</h3>}
+          <ul class="mt-2 divide-y divide-line">
+            {(ls as any[]).map((l) => (
+            <li class={`flex flex-wrap items-start gap-2 py-2 ${l.ready ? '' : 'opacity-60'}`}>
+              <span class={`tag tag-${l.priority}`}>{l.priority}</span>
+              <div class="min-w-0 flex-1">
+                {l.ready ? <a href={lessonUrl(l.id)} class="font-medium">{l.title}</a> : <span class="font-medium">{l.title}</span>}
+                <span class="text-xs text-muted"> · {l.estMinutes} min{l.days?.length ? ` · day ${l.days.join(', ')}` : ''}</span>
+                {(l as any).outline?.length > 0 && <details class="text-sm"><summary class="text-xs text-muted">outline</summary><ul class="ml-5 list-disc">{(l as any).outline.map((o: string) => <li>{o}</li>)}</ul></details>}
+              </div>
+              <span class={`tag ${l.ready ? 'bg-oksoft text-ok' : ''}`}>{l.ready ? 'Ready' : 'Planned'}</span>
+            </li>            ))}
+          </ul></>))}
+        {m.extras && m.extras.length > 0 && <div class="mt-4"><h3 class="text-sm font-bold uppercase tracking-wide text-muted">Extras</h3>
+          <ul class="mt-1 text-sm">{m.extras.map((x) => <li class="py-0.5">{x.kind === 'mock' && mockIds.includes(x.id) ? <a href={url(`mock/${x.id}/`)}>{x.title}</a> : x.title} <span class="text-xs text-muted">· {x.kind}{x.days?.length ? ` · day ${x.days.join(', ')}` : ' · reserve'}</span></li>)}</ul></div>}
+      </section>); })}
+    {modules.length === 0 && <p class="sub">curriculum.json not available yet.</p>}
+  </div>
+</Base>

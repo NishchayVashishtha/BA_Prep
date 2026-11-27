@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Flashcards from '../../islands/Flashcards';
+---
+<Base title="Flashcards">
+  <h1 class="h-page">Flashcards</h1>
+  <p class="sub mb-4">Spaced repetition (SM-2). Again / Hard / Good / Easy. Keyboard: Space to flip, 1–4 to grade.</p>
+  <Flashcards client:load />
+</Base>

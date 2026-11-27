@@ -1,0 +1,6 @@
+---
+import { url } from '../lib/base';
+interface Props { file: string }
+const { file } = Astro.props;
+---
+<a class="btn no-underline" href={url('downloads/' + file)} download>⬇ <slot /></a>

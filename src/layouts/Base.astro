@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+import { url } from '../lib/base';
+interface Props { title: string; description?: string; current?: string; wide?: boolean; noSidebar?: boolean }
+const { title, description = 'PS Launchpad — Business Analyst interview prep', current, wide, noSidebar } = Astro.props;
+const nav = [['', 'Dashboard'], ['roadmap/', 'Roadmap'], ['outline/', 'Outline'], ['learn/', 'Lessons'], ['flashcards/', 'Flashcards'], ['errors/', 'Errors'], ['profile/', 'Profile']];
+const path = Astro.url.pathname;
+const isActive = (h: string) => { const full = url(h); return h === '' ? path === full : path.startsWith(full); };
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title} · PS Launchpad</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#1d4ed8" />
+  <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+  <script is:inline>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('psl:v1') || '{}');
+        var t = (s.settings && s.settings.theme) || 'system';
+        var dark = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="min-h-screen">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-accent focus:px-3 focus:py-2 focus:text-accentfg">Skip to content</a>
+  <header class="fixed inset-x-0 top-0 z-50 flex h-14 items-center gap-2 border-b border-line bg-surface/95 px-3 backdrop-blur no-print">
+    {!noSidebar && <button id="menu-btn" class="btn lg:hidden" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">☰</button>}
+    <a href={url('')} class="mr-2 font-bold text-fg no-underline">PS Launchpad</a>
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Primary">
+      {nav.map(([h, t]) => <a href={url(h)} aria-current={isActive(h) ? 'page' : undefined}
+        class={`rounded px-2.5 py-1.5 text-sm no-underline hover:bg-surface2 ${isActive(h) ? 'bg-accentsoft font-semibold text-accent' : 'text-fg'}`}>{t}</a>)}
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <button id="search-btn" class="btn" aria-label="Search (Ctrl+K)"><span aria-hidden="true">🔍</span><span class="hidden sm:inline">Search</span><kbd class="hidden rounded border border-line px-1 text-[10px] text-muted sm:inline">Ctrl K</kbd></button>
+      <button id="theme-btn" class="btn" aria-label="Toggle dark mode" title="Toggle dark / light"><span aria-hidden="true" id="theme-ico">◐</span></button>
+    </div>
+  </header>
+  {!noSidebar && <Sidebar current={current} />}
+  <main id="main" class={`pt-14 ${noSidebar ? '' : 'lg:pl-72'}`}>
+    <div class={`mx-auto px-4 py-6 sm:px-6 ${wide ? 'max-w-7xl' : 'max-w-5xl'}`}>
+      <slot />
+    </div>
+  </main>
+  <dialog id="search-dialog" class="m-auto w-[min(42rem,94vw)] rounded-xl border border-line bg-surface p-4 text-fg backdrop:bg-black/50" aria-label="Search">
+    <div class="mb-2 flex justify-between"><strong>Search lessons</strong><button id="search-close" class="btn" aria-label="Close search">✕</button></div>
+    <div id="search-root"><p class="sub">Loading search…</p></div>
+  </dialog>
+  <script>
+    import { snapshot, setSettings, applyTheme, addMinutes, subscribe } from '../lib/storage';
+    const q = <T extends Element>(s: string) => document.querySelector<T>(s);
+    // theme
+    q('#theme-btn')?.addEventListener('click', () => {
+      const dark = !document.documentElement.classList.contains('dark');
+      setSettings({ theme: dark ? 'dark' : 'light' }); applyTheme(dark ? 'dark' : 'light');
+    });
+    // drawer
+    const sb = q<HTMLElement>('#sidebar'); const btn = q<HTMLButtonElement>('#menu-btn'); const scrim = q<HTMLElement>('#scrim');
+    const setOpen = (o: boolean) => { if (!sb) return; sb.dataset.open = String(o); btn?.setAttribute('aria-expanded', String(o)); scrim?.classList.toggle('hidden', !o); };
+    btn?.addEventListener('click', () => setOpen(sb?.dataset.open !== 'true'));
+    scrim?.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    // lesson done marks in sidebar
+    const mark = () => {
+      const done = snapshot().lessonsDone;
+      document.querySelectorAll<HTMLAnchorElement>('a[data-lesson-id]').forEach((a) => {
+        const m = a.querySelector('.done-mark'); if (m) m.textContent = done[a.dataset.lessonId!] ? '✓' : '';
+      });
+    };
+    mark(); subscribe(mark);
+    // search (Pagefind)
+    const dlg = q<HTMLDialogElement>('#search-dialog'); let loaded = false;
+    const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+    async function openSearch() {
+      dlg?.showModal();
+      if (loaded) { setTimeout(() => dlg?.querySelector<HTMLInputElement>('input')?.focus(), 30); return; }
+      const root = q('#search-root')!;
+      try {
+        const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'pagefind/pagefind-ui.css'; document.head.appendChild(css);
+        await new Promise<void>((res, rej) => { const s = document.createElement('script'); s.src = base + 'pagefind/pagefind-ui.js'; s.onload = () => res(); s.onerror = () => rej(); document.head.appendChild(s); });
+        root.innerHTML = '';
+        // @ts-ignore
+        new window.PagefindUI({ element: '#search-root', showSubResults: true, baseUrl: base, autofocus: true, resetStyles: false });
+        loaded = true;
+      } catch { root.innerHTML = '<p class="sub">Search index not available. Run <code>npm run build</code> (Pagefind runs after build) and use <code>npm run preview</code>.</p>'; }
+    }
+    q('#search-btn')?.addEventListener('click', openSearch);
+    q('#search-close')?.addEventListener('click', () => dlg?.close());
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
+    // study-minutes heartbeat (counts only while visible and recently active)
+    let lastAct = Date.now();
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach((ev) => addEventListener(ev, () => (lastAct = Date.now()), { passive: true }));
+    setInterval(() => { if (document.visibilityState === 'visible' && Date.now() - lastAct < 120000) addMinutes(0.5); }, 30000);
+  </script>
+</body>
+</html>
