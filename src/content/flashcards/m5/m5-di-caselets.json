@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-di-caselets",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-di-caselets-f01",
+      "topic": "text-to-table",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the 60-second rule when starting any DI caselet?",
+      "back": "Before touching any arithmetic, draw a grid with labelled rows, columns, and a Total row/column; fill known numbers, put %/ratios in brackets, and mark unknowns with `?`."
+    },
+    {
+      "id": "m5-di-caselets-f02",
+      "topic": "overlapping-groups",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Two-set overlap formula when 'neither' is given?",
+      "back": "|A U B| = Total - Neither, and Both = |A| + |B| - |A U B|. Never subtract Total directly if Neither > 0."
+    },
+    {
+      "id": "m5-di-caselets-f03",
+      "topic": "overlapping-groups",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you get 'Only A' from a 2-set Venn or 2x2 grid?",
+      "back": "Only A = Total A - Both (A and B). Standard survey counts ('380 use App A') include the overlap unless 'only' is stated."
+    },
+    {
+      "id": "m5-di-caselets-f04",
+      "topic": "ratios",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you split a total T in the ratio a : b?",
+      "back": "First part = (a / (a + b)) x T; second part = (b / (a + b)) x T. Always divide by the sum of parts (a + b)."
+    },
+    {
+      "id": "m5-di-caselets-f05",
+      "topic": "percentages",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Trap: '40% of total in A, and 50% of the remaining in B.' What is B's share of total?",
+      "back": "30% of total (50% of the remaining 60%), NOT 50% of total. Always check whether the base is 'total' or 'remaining'."
+    },
+    {
+      "id": "m5-di-caselets-f06",
+      "topic": "multi-chart",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you compute overall EBITDA margin from a Revenue-share chart and a Margin table?",
+      "back": "Compute each segment's EBITDA = (Total Rev x Share%) x Margin%, sum all segments' EBITDA, and divide by Total Rev. Never average the margins directly."
+    },
+    {
+      "id": "m5-di-caselets-f07",
+      "topic": "unit-conversion",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Quick unit bridge: (lakh units) x (₹ per unit) = ? in ₹ crore",
+      "back": "Divide by 100. Because 1 lakh x ₹1 = ₹1 lakh, and 100 lakh = 1 crore. Example: 40 lakh x ₹250 = 10,000 lakh = ₹100 crore."
+    },
+    {
+      "id": "m5-di-caselets-f08",
+      "topic": "unit-conversion",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Quick unit bridge: (thousand units) x (₹ lakh per unit) = ? in ₹ crore",
+      "back": "Multiply by 10. Because 1,000 x ₹1 lakh = ₹1,000 lakh = ₹10 crore. Example: 150 thousand x ₹1.2 lakh = ₹1,800 crore."
+    },
+    {
+      "id": "m5-di-caselets-f09",
+      "topic": "time-management",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "In an OA, when should you skip or defer a DI caselet during the 30-second triage?",
+      "back": "Skip/defer if it has 3+ interdependent unknowns, messy non-terminating fractions, or a 3-way Venn without a subset clue—lock in clean-grid sets first."
+    },
+    {
+      "id": "m5-di-caselets-f10",
+      "topic": "time-management",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why should you finish the 4th question of an already-gridded set before starting a new caselet?",
+      "back": "The 60-second table setup is already sunk/completed, so the marginal question takes under 30 seconds compared to 2+ minutes for a brand-new set."
+    }
+  ]
+}

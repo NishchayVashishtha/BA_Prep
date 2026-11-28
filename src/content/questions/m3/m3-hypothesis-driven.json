@@ -1,0 +1,658 @@
+{
+  "lesson": "m3-hypothesis-driven",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-hypothesis-driven-p01",
+      "module": "m3",
+      "topic": "hypothesis-rationale",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why does a hypothesis-driven approach outperform open-ended data exploration under tight consulting deadlines?",
+      "options": [
+        "It eliminates the need to collect any quantitative data.",
+        "It focuses analysis on the highest-impact branches first instead of boiling the ocean.",
+        "It guarantees that your Day-1 answer will be 100% correct.",
+        "It replaces the need for an issue tree."
+      ],
+      "correctIndex": 1,
+      "answer": "It focuses analysis on the highest-impact branches first instead of boiling the ocean.",
+      "hint": "Think about how consultants allocate limited analyst hours when a client needs a decision in days.",
+      "solutionSteps": [
+        "Open-ended exploration pulls every table before forming a view, wasting time on low-impact details.",
+        "A hypothesis-driven approach starts with a tentative answer and tests only the data needed to prove or kill the biggest drivers first."
+      ],
+      "commonMistake": "Thinking hypothesis-driven means skipping data or assuming your Day-1 guess is final.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["hypothesis", "answer-first"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p02",
+      "module": "m3",
+      "topic": "hypothesis-anatomy",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which three qualities define a strong business hypothesis?",
+      "options": [
+        "Broad, qualitative, and permanent",
+        "Specific, testable, and linked to a decision",
+        "Optimistic, consensus-driven, and unmeasurable",
+        "High-level, historical, and exhaustive"
+      ],
+      "correctIndex": 1,
+      "answer": "Specific, testable, and linked to a decision",
+      "hint": "Ask what makes a statement useful for an analyst who has to prove or disprove it with data and recommend an action.",
+      "solutionSteps": [
+        "A good hypothesis names a specific segment or driver rather than a vague symptom.",
+        "It must be testable (falsifiable with data) and linked to a concrete management decision."
+      ],
+      "commonMistake": "Writing broad topic statements like 'costs are high' and calling them hypotheses.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["hypothesis", "structuring"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p03",
+      "module": "m3",
+      "topic": "hypothesis-anatomy",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A regional courier firm is losing e-commerce clients. Which statement is the strongest hypothesis?",
+      "options": [
+        "We should analyse all customer complaints from the last three years.",
+        "Customer service is poor and needs improvement.",
+        "E-commerce churn in South India is driven by greater than 48-hour reverse-pickup delays, which can be fixed by adding two hub shifts.",
+        "Revenue growth slowed down because the market is competitive."
+      ],
+      "correctIndex": 2,
+      "answer": "E-commerce churn in South India is driven by greater than 48-hour reverse-pickup delays, which can be fixed by adding two hub shifts.",
+      "hint": "Look for the option that names a segment, a measurable driver, and a clear action.",
+      "solutionSteps": [
+        "Options 1 and 2 are vague tasks or observations without a testable threshold.",
+        "Option 3 specifies the segment (South India e-commerce), the testable metric (greater than 48-hour reverse-pickup delays), and the decision (adding two hub shifts)."
+      ],
+      "commonMistake": "Confusing an open-ended workplan ('analyse all complaints') with a falsifiable hypothesis.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["hypothesis", "testable"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p04",
+      "module": "m3",
+      "topic": "analysis-plan",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In an analysis plan, what is the purpose of setting 'kill criteria' before pulling data?",
+      "options": [
+        "To ensure the final deck has fewer slides.",
+        "To pre-commit to the exact data threshold that would disprove a branch so you do not defend a wrong guess.",
+        "To decide which employees should be laid off.",
+        "To avoid calculating percentages."
+      ],
+      "correctIndex": 1,
+      "answer": "To pre-commit to the exact data threshold that would disprove a branch so you do not defend a wrong guess.",
+      "hint": "Think about confirmation bias—why decide the falsification threshold before seeing the chart?",
+      "solutionSteps": [
+        "Without pre-set kill criteria, analysts tend to rationalise weak numbers to protect their initial guess.",
+        "Defining the prove/kill threshold upfront keeps the team objective and speeds up pivoting."
+      ],
+      "commonMistake": "Setting vague criteria like 'check if delays are bad' instead of a numeric threshold.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["analysis-plan", "kill-criteria"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p05",
+      "module": "m3",
+      "topic": "market-share-diagnosis",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A fictional two-wheeler dealer group sold 4,800 units in a 32,000-unit regional market last year. This year it sold 4,500 units in a 36,000-unit market. By how many percentage points did its market share fall?",
+      "data": {
+        "kind": "table",
+        "title": "Regional Two-Wheeler Sales",
+        "columns": ["Period", "Dealer Units", "Total Market Units"],
+        "rows": [
+          ["Last Year", 4800, 32000],
+          ["This Year", 4500, 36000]
+        ],
+        "unit": "units"
+      },
+      "answer": 2.5,
+      "check": "pct(4800, 32000) - pct(4500, 36000)",
+      "unit": "percentage points",
+      "hint": "Compute market share for each year as (Dealer Units / Total Market Units) × 100, then take the difference.",
+      "solutionSteps": [
+        "Last year share = (4,800 / 32,000) × 100 = 15.0%.",
+        "This year share = (4,500 / 36,000) × 100 = 12.5%.",
+        "Market share fell by 15.0 − 12.5 = 2.5 percentage points."
+      ],
+      "commonMistake": "Computing the percentage drop in dealer units (6.25%) instead of the percentage-point change in market share.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["market-share", "percentage-points"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p06",
+      "module": "m3",
+      "topic": "branch-sizing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "To prioritise which branch of a profitability tree to test first, you size the profit drop. Segment B has ₹80 crore in revenue and its EBITDA margin fell by 2.0 percentage points. What is Segment B's EBITDA drop in ₹ crore?",
+      "answer": 1.6,
+      "check": "80 * 0.02",
+      "unit": "₹ crore",
+      "hint": "Multiply revenue base by the margin drop expressed as a decimal (2.0 percentage points = 0.02).",
+      "solutionSteps": [
+        "EBITDA drop = Revenue × Margin change.",
+        "80 × 0.02 = ₹1.6 crore."
+      ],
+      "commonMistake": "Dividing by 2 instead of multiplying by 0.02.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["branch-sizing", "profitability"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p07",
+      "module": "m3",
+      "topic": "branch-sizing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Segment A (₹25 crore revenue) had a 4 percentage point margin drop, while Segment B (₹75 crore revenue) also had a 4 percentage point margin drop. What percentage of the total rupee profit drop is explained by Segment B?",
+      "options": ["25%", "50%", "75%", "80%"],
+      "correctIndex": 2,
+      "answer": "75%",
+      "check": "pct(75 * 0.04, 25 * 0.04 + 75 * 0.04)",
+      "hint": "Compute the rupee drop for each segment (Revenue × 0.04), then divide Segment B's drop by the total drop.",
+      "solutionSteps": [
+        "Segment A drop = 25 × 0.04 = ₹1.0 crore.",
+        "Segment B drop = 75 × 0.04 = ₹3.0 crore.",
+        "Segment B share = 3.0 / (1.0 + 3.0) = 75%."
+      ],
+      "commonMistake": "Assuming both branches matter equally because both had the same 4 percentage point drop.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["branch-sizing", "prioritisation"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p08",
+      "module": "m3",
+      "topic": "updating-hypothesis",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Your initial hypothesis was that a retail chain's sales fell due to lower store footfall. The data shows footfall actually rose 8% YoY, while average bill value fell 15%. What should you do next?",
+      "options": [
+        "Argue that the footfall data must be noisy and keep testing footfall.",
+        "State that the footfall hypothesis is disproven, and pivot to testing why basket size or average selling price fell.",
+        "Restart the entire project with no hypothesis.",
+        "Present footfall growth as the main recommendation."
+      ],
+      "correctIndex": 1,
+      "answer": "State that the footfall hypothesis is disproven, and pivot to testing why basket size or average selling price fell.",
+      "hint": "Follow the 3-step update loop: state the disproof plainly, isolate what data shows, pivot to the new hypothesis.",
+      "solutionSteps": [
+        "Footfall rising 8% directly kills the 'lower footfall' hypothesis.",
+        "The 15% drop in average bill value points immediately to units per transaction, product mix, or discounting."
+      ],
+      "commonMistake": "Doubling down on a disproven branch or abandoning structured hypotheses altogether.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["iteration", "updating"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p09",
+      "module": "m3",
+      "topic": "branch-sizing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A factory faces a ₹10 crore cost overrun across three branches: H1 (Raw material waste = ₹6.5 crore), H2 (Overtime labour = ₹2.5 crore), and H3 (Freight = ₹1.0 crore). What percentage of the overrun is explained by H1?",
+      "answer": 65,
+      "check": "pct(6.5, 10)",
+      "unit": "%",
+      "hint": "Divide H1's rupee overrun by the total overrun and multiply by 100.",
+      "solutionSteps": [
+        "H1 share = (6.5 / 10.0) × 100.",
+        "H1 explains 65% of the cost overrun, so it should be tested first."
+      ],
+      "commonMistake": "Testing freight first because the data is easiest to pull, even though it is only 10% of the problem.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["prioritisation", "percentages"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p10",
+      "module": "m3",
+      "topic": "analysis-plan",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You have 2 hours before a client check-in and two untested branches: Branch 1 (₹12 crore impact, 30-minute ERP pull) and Branch 2 (₹14 crore impact, 3-week primary customer survey). Which should you test first?",
+      "options": [
+        "Branch 2, because ₹14 crore is slightly larger than ₹12 crore.",
+        "Branch 1, because it combines high impact with immediate ease of testing.",
+        "Neither; wait 3 weeks until both are ready.",
+        "Test both equally without prioritising."
+      ],
+      "correctIndex": 1,
+      "answer": "Branch 1, because it combines high impact with immediate ease of testing.",
+      "hint": "Prioritisation uses both Impact AND Ease/Speed of testing.",
+      "solutionSteps": [
+        "Branch 1 has nearly the same impact (₹12 crore vs ₹14 crore) and can be proven or killed in 30 minutes.",
+        "Prioritising by Impact × Ease gives the client an actionable answer before the check-in."
+      ],
+      "commonMistake": "Ranking branches purely by theoretical impact without checking data availability and time-to-test.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["analysis-plan", "prioritisation"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p11",
+      "module": "m3",
+      "topic": "logistics-diagnosis",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A courier network handles 2,000 monthly shipments at 85% on-time delivery (300 late shipments). Operations data shows 180 of those late shipments are caused by dispatch delays at the Mumbai hub. If the Mumbai hub bottleneck is fixed completely, what will the new on-time delivery percentage be?",
+      "answer": 94,
+      "check": "pct(2000 - (300 - 180), 2000)",
+      "unit": "%",
+      "hint": "Subtract the 180 eliminated delays from 300 late shipments to find remaining late shipments, then compute on-time %. ",
+      "solutionSteps": [
+        "Remaining late shipments after fixing Mumbai hub = 300 − 180 = 120.",
+        "On-time shipments = 2,000 − 120 = 1,880.",
+        "New OTD = (1,880 / 2,000) × 100 = 94%."
+      ],
+      "commonMistake": "Adding 180/2000 directly to 85% works (85% + 9% = 94%), but dividing 180 by 300 (60%) gives the share of delays, not the new OTD%.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["analysis-plan", "operations"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p12",
+      "module": "m3",
+      "topic": "issue-tree-vs-hypothesis",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How do MECE issue trees and hypotheses work together in a consulting case?",
+      "options": [
+        "Issue trees are used only in finance; hypotheses are used only in marketing.",
+        "The MECE issue tree maps all possible drivers, while the hypothesis selects which branch to test first.",
+        "Once you have a hypothesis, you should delete the rest of the issue tree.",
+        "They are two different names for the exact same diagram."
+      ],
+      "correctIndex": 1,
+      "answer": "The MECE issue tree maps all possible drivers, while the hypothesis selects which branch to test first.",
+      "hint": "Think of the tree as the complete map and the hypothesis as your chosen route.",
+      "solutionSteps": [
+        "A MECE issue tree ensures no major driver is missed (no gaps, no overlaps).",
+        "A hypothesis overlays judgement onto the tree so you test the highest-priority branch first."
+      ],
+      "commonMistake": "Treating hypothesis-driven thinking as an excuse to skip MECE structuring.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["mece", "hypothesis"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p13",
+      "module": "m3",
+      "topic": "branch-sizing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A pharmacy chain has 10 flagship stores and 40 neighbourhood stores. Your hypothesis is that revenue fell only at flagship stores. Data shows each flagship store lost ₹12 lakh in quarterly revenue. What is the total quarterly revenue drop across all 10 flagship stores (in ₹ lakh)?",
+      "answer": 120,
+      "check": "10 * 12",
+      "unit": "₹ lakh",
+      "hint": "Multiply the number of flagship stores by the revenue drop per flagship store.",
+      "solutionSteps": [
+        "Flagship store count = 10.",
+        "Total flagship revenue drop = 10 × ₹12 lakh = ₹120 lakh."
+      ],
+      "commonMistake": "Multiplying by all 50 stores instead of isolating the 10 flagship stores.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 30,
+      "tags": ["branch-sizing", "retail"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p14",
+      "module": "m3",
+      "topic": "interview-delivery",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which spoken statement best follows the X–Y–Z interview formula?",
+      "options": [
+        "'Let us look at revenue and costs to see what is happening.'",
+        "'I am sure the problem is high rent because commercial real estate is expensive.'",
+        "'My initial hypothesis is that gross margin fell due to product-mix shift toward ₹10 packs, because revenue grew 25% while gross profit fell; I will test this first by checking gross margin by SKU.'",
+        "'Could you give me all financial statements for the last five years?'"
+      ],
+      "correctIndex": 2,
+      "answer": "'My initial hypothesis is that gross margin fell due to product-mix shift toward ₹10 packs, because revenue grew 25% while gross profit fell; I will test this first by checking gross margin by SKU.'",
+      "hint": "Check for X (specific claim), Y (logic/clue), and Z (exact test).",
+      "solutionSteps": [
+        "X = gross margin fell due to product-mix shift toward ₹10 packs.",
+        "Y = because revenue grew 25% while gross profit fell.",
+        "Z = test first by checking gross margin by SKU."
+      ],
+      "commonMistake": "Giving X without Y or Z, which sounds like a blind guess.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["interview", "communication"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p15",
+      "module": "m3",
+      "topic": "branch-sizing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A B2B software firm has two customer tiers: Enterprise (₹60 crore ARR, annual churn rose from 5% to 10%) and SMB (₹15 crore ARR, annual churn rose from 10% to 18%). How much incremental ARR (in ₹ crore) was lost in the Enterprise tier?",
+      "data": {
+        "kind": "table",
+        "title": "ARR Churn by Tier",
+        "columns": ["Tier", "ARR (₹ cr)", "Old Churn %", "New Churn %"],
+        "rows": [
+          ["Enterprise", 60, 5, 10],
+          ["SMB", 15, 10, 18]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 3,
+      "check": "60 * (0.10 - 0.05)",
+      "unit": "₹ crore",
+      "hint": "Multiply Enterprise ARR by the change in Enterprise churn rate (10% minus 5% = 5%).",
+      "solutionSteps": [
+        "Enterprise churn increase = 10% − 5% = 5 percentage points (0.05).",
+        "Incremental Enterprise ARR lost = 60 × 0.05 = ₹3.0 crore (vs only ₹1.2 crore in SMB)."
+      ],
+      "commonMistake": "Focusing on SMB because 18% churn sounds higher than 10%, ignoring that Enterprise is 4× larger.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["branch-sizing", "saas"]
+    },
+    {
+      "id": "m3-hypothesis-driven-p16",
+      "module": "m3",
+      "topic": "pyramid-principle",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How does a surviving hypothesis connect to the Pyramid Principle when you present your final recommendation?",
+      "options": [
+        "The surviving hypothesis becomes the top-line recommendation, supported by the proven branches underneath.",
+        "You present all disproven hypotheses first and save the recommendation for the appendix.",
+        "You avoid stating a recommendation and let the client choose.",
+        "You list raw data tables on Slide 1."
+      ],
+      "correctIndex": 0,
+      "answer": "The surviving hypothesis becomes the top-line recommendation, supported by the proven branches underneath.",
+      "hint": "Pyramid Principle = answer first, then supporting arguments.",
+      "solutionSteps": [
+        "Once a hypothesis survives data testing, it forms the governing answer at the top of the pyramid.",
+        "The proven sub-branches become the 2–3 supporting pillars beneath it."
+      ],
+      "commonMistake": "Walking the client chronologically through every dead-end test you ran instead of leading with the answer.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["pyramid-principle", "synthesis"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-hypothesis-driven-q01",
+      "module": "m3",
+      "topic": "hypothesis-rationale",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does 'boiling the ocean' mean in consulting?",
+      "options": [
+        "Running a fast, hypothesis-led diagnostic on the top driver.",
+        "Trying to analyse all available data without a hypothesis before forming a view.",
+        "Presenting the final recommendation on Slide 1.",
+        "Killing a disproven branch early."
+      ],
+      "correctIndex": 1,
+      "answer": "Trying to analyse all available data without a hypothesis before forming a view.",
+      "hint": "It refers to an exhaustive, unfocused search that wastes time.",
+      "solutionSteps": [
+        "Boiling the ocean means pulling and slicing every dataset without prioritising by hypothesis.",
+        "It slows down insight generation under tight deadlines."
+      ],
+      "commonMistake": "Thinking more data pulls automatically equal better consulting.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["hypothesis", "terminology"]
+    },
+    {
+      "id": "m3-hypothesis-driven-q02",
+      "module": "m3",
+      "topic": "hypothesis-anatomy",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following is NOT a valid testable hypothesis?",
+      "options": [
+        "Gross margin fell in Q3 because raw cotton prices rose 18% while selling prices stayed flat.",
+        "Store conversion dropped in North India because stock-outs on top-10 SKUs exceeded 20%.",
+        "Sales are declining because management needs to work harder on strategy.",
+        "Loan approval turnaround time above 48 hours is causing 125cc scooter buyers to switch to rival dealers."
+      ],
+      "correctIndex": 2,
+      "answer": "Sales are declining because management needs to work harder on strategy.",
+      "hint": "Find the statement that cannot be proven or disproven with a concrete metric.",
+      "solutionSteps": [
+        "'Work harder on strategy' has no measurable metric or clear operational test.",
+        "The other three options name specific drivers (cotton prices, stock-outs > 20%, TAT > 48 hrs) that can be tested with data."
+      ],
+      "commonMistake": "Accepting management clichés as testable hypotheses.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["hypothesis", "testable"]
+    },
+    {
+      "id": "m3-hypothesis-driven-q03",
+      "module": "m3",
+      "topic": "market-share-diagnosis",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A two-wheeler dealer sold 3,600 units out of a 24,000-unit market last year, and 3,900 units out of a 30,000-unit market this year. By how many percentage points did its market share drop?",
+      "answer": 2,
+      "check": "pct(3600, 24000) - pct(3900, 30000)",
+      "unit": "percentage points",
+      "hint": "Calculate share in both years and subtract.",
+      "solutionSteps": [
+        "Last year share = (3,600 / 24,000) × 100 = 15.0%.",
+        "This year share = (3,900 / 30,000) × 100 = 13.0%.",
+        "Share drop = 15.0 − 13.0 = 2.0 percentage points."
+      ],
+      "commonMistake": "Saying share grew because unit sales rose from 3,600 to 3,900—total market grew faster (25%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["market-share", "percentage-points"]
+    },
+    {
+      "id": "m3-hypothesis-driven-q04",
+      "module": "m3",
+      "topic": "updating-hypothesis",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In a case interview, the interviewer gives you a chart that clearly disproves your initial hypothesis. What earns the highest score?",
+      "options": [
+        "Explain why the chart might have measurement errors.",
+        "Acknowledge the disproof in one sentence, state what the chart reveals, and propose the updated hypothesis.",
+        "Stay silent and wait for the interviewer to tell you the next step.",
+        "Repeat your original hypothesis with more confidence."
+      ],
+      "correctIndex": 1,
+      "answer": "Acknowledge the disproof in one sentence, state what the chart reveals, and propose the updated hypothesis.",
+      "hint": "Interviewers test intellectual honesty and agility, not whether your first guess was lucky.",
+      "solutionSteps": [
+        "Good candidates kill disproven hypotheses without ego.",
+        "Pivot immediately to the next logical branch based on the new evidence."
+      ],
+      "commonMistake": "Defending a dead hypothesis out of fear of looking wrong.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["interview", "updating"]
+    },
+    {
+      "id": "m3-hypothesis-driven-q05",
+      "module": "m3",
+      "topic": "mix-shift",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "To test a mix-shift hypothesis at a snacks company, you check two lines: Product A has ₹40 crore revenue at 30% gross margin, and Product B has ₹60 crore revenue at 20% gross margin. What is the blended gross margin (%)?",
+      "answer": 24,
+      "check": "pct(40 * 0.30 + 60 * 0.20, 40 + 60)",
+      "unit": "%",
+      "hint": "Compute total gross profit (in ₹ crore) divided by total revenue (₹100 crore), then express as a percentage.",
+      "solutionSteps": [
+        "Product A gross profit = 40 × 0.30 = ₹12 crore.",
+        "Product B gross profit = 60 × 0.20 = ₹12 crore.",
+        "Blended gross margin = (24 / 100) × 100 = 24%."
+      ],
+      "commonMistake": "Taking a simple average of 30% and 20% (25%) instead of weighting by revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["mix-shift", "weighted-average"]
+    },
+    {
+      "id": "m3-hypothesis-driven-q06",
+      "module": "m3",
+      "topic": "analysis-plan",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which column is essential in a consulting analysis plan alongside 'Metric' and 'Data source'?",
+      "options": [
+        "Font size for the final slide",
+        "Prove / kill threshold (decision rule)",
+        "Author's favourite chart type",
+        "Competitor's stock ticker"
+      ],
+      "correctIndex": 1,
+      "answer": "Prove / kill threshold (decision rule)",
+      "hint": "An analysis plan tells you what number confirms or rejects the hypothesis.",
+      "solutionSteps": [
+        "Without a prove/kill threshold, pulling a metric does not tell you whether the hypothesis lives or dies.",
+        "Every row in an analysis plan needs a clear decision rule."
+      ],
+      "commonMistake": "Listing data sources without defining what result would disprove the branch.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["analysis-plan", "kill-criteria"]
+    },
+    {
+      "id": "m3-hypothesis-driven-q07",
+      "module": "m3",
+      "topic": "branch-sizing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Branch X (₹40 crore base) suffered a 10% revenue drop, while Branch Y (₹120 crore base) suffered a 10% revenue drop. What share of the total rupee revenue drop comes from Branch Y?",
+      "options": ["50%", "60%", "75%", "80%"],
+      "correctIndex": 2,
+      "answer": "75%",
+      "check": "pct(120 * 0.10, 40 * 0.10 + 120 * 0.10)",
+      "hint": "Calculate the rupee drop in each branch, then divide Branch Y's drop by the combined drop.",
+      "solutionSteps": [
+        "Branch X drop = 40 × 0.10 = ₹4 crore.",
+        "Branch Y drop = 120 × 0.10 = ₹12 crore.",
+        "Branch Y share = 12 / (4 + 12) = 75%."
+      ],
+      "commonMistake": "Thinking both branches contribute 50% because both fell by 10%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["branch-sizing", "prioritisation"]
+    },
+    {
+      "id": "m3-hypothesis-driven-q08",
+      "module": "m3",
+      "topic": "interview-delivery",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the X–Y–Z hypothesis statement ('My hypothesis is X because Y, and I will test it by Z'), what does Z represent?",
+      "options": [
+        "Your final recommendation at the end of the case",
+        "The specific data cut or metric you will check first to test X",
+        "The client's mission statement",
+        "A backup excuse if X is wrong"
+      ],
+      "correctIndex": 1,
+      "answer": "The specific data cut or metric you will check first to test X",
+      "hint": "X is the claim, Y is the reasoning, Z is the immediate test.",
+      "solutionSteps": [
+        "Z turns a hypothesis into an actionable request to the interviewer.",
+        "For example: 'I will test this by checking scooter vs motorcycle sales split over the last 4 quarters.'"
+      ],
+      "commonMistake": "Skipping Z and leaving the interviewer wondering what data you want next.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["interview", "communication"]
+    },
+    {
+      "id": "m3-hypothesis-driven-q09",
+      "module": "m3",
+      "topic": "branch-sizing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A diagnostics chain lost 2,400 monthly walk-in patients at its hospital-adjacent centres, with an average bill value of ₹750. What is the monthly revenue loss in ₹ lakh?",
+      "answer": 18,
+      "check": "2400 * 750 / 100000",
+      "unit": "₹ lakh",
+      "hint": "Multiply 2,400 by 750 to get rupees, then divide by 1,00,000 to convert to ₹ lakh.",
+      "solutionSteps": [
+        "Revenue loss in ₹ = 2,400 × 750 = ₹18,00,000.",
+        "Divide by 1,00,000 = ₹18 lakh per month."
+      ],
+      "commonMistake": "Dividing by 10,000 instead of 1,00,000 when converting rupees to lakh.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["branch-sizing", "case-maths"]
+    },
+    {
+      "id": "m3-hypothesis-driven-q10",
+      "module": "m3",
+      "topic": "hypothesis-rationale",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which behaviour best demonstrates a hypothesis-driven mindset on Day 1 of a Preferred Square client project?",
+      "options": [
+        "Requesting every historical Excel file from the last 10 years before meeting the team.",
+        "Drafting a MECE tree, forming a testable top hypothesis from initial clues, and requesting 2–3 targeted data cuts to prove or kill it.",
+        "Writing the final PowerPoint recommendation before looking at any numbers.",
+        "Refusing to state a view until all 50 interviews are completed."
+      ],
+      "correctIndex": 1,
+      "answer": "Drafting a MECE tree, forming a testable top hypothesis from initial clues, and requesting 2–3 targeted data cuts to prove or kill it.",
+      "hint": "Balance structure (MECE tree), speed (targeted data), and rigour (prove or kill).",
+      "solutionSteps": [
+        "Starting with a MECE tree plus a prioritised hypothesis focuses data requests immediately.",
+        "It avoids both blind guessing (no data) and boiling the ocean (all data)."
+      ],
+      "commonMistake": "Confusing 'answer-first' with 'skipping verification'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["hypothesis", "ps-context"]
+    }
+  ]
+}

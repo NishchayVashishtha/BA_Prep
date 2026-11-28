@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-probability",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-probability-f01",
+      "topic": "classical-probability",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the classical probability formula and its valid range?",
+      "back": "P(E) = (Number of favourable equally likely outcomes) / (Total number of outcomes in S). Always 0 <= P(E) <= 1."
+    },
+    {
+      "id": "m5-probability-f02",
+      "topic": "complementary-events",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the 5-second shortcut for 'at least one' probability problems?",
+      "back": "P(at least one) = 1 - P(none). Compute the probability of zero successes across all trials and subtract from 1."
+    },
+    {
+      "id": "m5-probability-f03",
+      "topic": "addition-rule",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "State the general Addition Rule for P(A or B).",
+      "back": "P(A union B) = P(A) + P(B) - P(A intersect B). Subtracting the overlap prevents double-counting."
+    },
+    {
+      "id": "m5-probability-f04",
+      "topic": "independence",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do mutually exclusive events differ from independent events?",
+      "back": "Mutually exclusive: cannot occur together, so P(A and B) = 0. Independent: knowing A occurred does not change P(B), so P(A and B) = P(A) * P(B). Non-zero probability events cannot be both."
+    },
+    {
+      "id": "m5-probability-f05",
+      "topic": "conditional-probability",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Define conditional probability P(A | B).",
+      "back": "P(A | B) = P(A and B) / P(B), for P(B) > 0. Intuitively, restrict the sample space to B and find the share of A inside B."
+    },
+    {
+      "id": "m5-probability-f06",
+      "topic": "bayes-theorem",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "State Bayes' theorem and the fast mental method to apply it.",
+      "back": "P(A | B) = P(B | A) * P(A) / P(B), where P(B) = P(B|A)P(A) + P(B|A^c)P(A^c). Fast method: convert percentages into a 1,000-unit frequency table."
+    },
+    {
+      "id": "m5-probability-f07",
+      "topic": "binomial",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the Binomial PMF for exact k successes in n independent trials?",
+      "back": "P(X = k) = C(n, k) * p^k * (1 - p)^(n - k), where p is the single-trial success probability."
+    },
+    {
+      "id": "m5-probability-f08",
+      "topic": "expected-value",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you compute Expected Value E[X] for discrete scenarios?",
+      "back": "E[X] = sum of [x_i * P(x_i)] across all mutually exclusive, exhaustive outcomes (sum of probabilities = 1)."
+    },
+    {
+      "id": "m5-probability-f09",
+      "topic": "classical-probability",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Standard 52-card deck breakdown & two-dice total outcomes?",
+      "back": "Deck: 52 cards = 4 suits * 13 ranks (26 red, 26 black, 12 face cards J/Q/K, 4 Aces). Two dice: 36 ordered pairs; sum 7 is most frequent (6/36 = 1/6)."
+    },
+    {
+      "id": "m5-probability-f10",
+      "topic": "bayes-theorem",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is base-rate neglect in screening / fraud-detection problems?",
+      "back": "Confusing test sensitivity P(Flag | Fraud) with posterior probability P(Fraud | Flag). When the base rate P(Fraud) is very low, false positives outnumber true positives."
+    }
+  ]
+}

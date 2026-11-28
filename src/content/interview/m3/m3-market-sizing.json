@@ -1,0 +1,99 @@
+{
+  "lesson": "m3-market-sizing",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-market-sizing-i01",
+      "category": "case",
+      "question": "Estimate the annual retail market for electric two-wheelers (E2Ws) in India in ₹ crore. You have 4 minutes.",
+      "whatInterviewerIsTesting": "Whether you anchor on annual two-wheeler flow (not total vehicles on the road), segment cleanly, convert lakh * lakh into crore without errors, and close with a commercial 'so what'.",
+      "modelAnswer": "I will size annual retail E2W revenue in India using a top-down household flow approach. Starting with ~30 crore Indian households, roughly 50% (15 crore) own or use a two-wheeler. With an average 8-year replacement cycle plus ~12 lakh new households entering each year, total annual 2W sales are ~2 crore units. Assuming ~8% EV penetration today—concentrated in urban scooters and delivery fleets—gives 16 lakh E2Ws sold annually. At an average ex-showroom price of ₹ 1.2 lakh, the market is 16 * 1.2 * 1,000 = ₹ 19,200 crore. As a sanity check, across ~20 active OEMs that is ~₹ 960 crore average revenue per player, which is plausible. So what: at nearly ₹ 20,000 crore and growing rapidly, the market is large enough for a focused entrant, provided they solve urban charging anxiety and retail financing.",
+      "followUps": [
+        {
+          "q": "What if EV penetration jumps to 20% in three years—what breaks first?",
+          "a": "At 20% penetration (40 lakh units/year), battery cell supply, charging infrastructure in Tier-2 cities, and subsidy dependence become the key bottlenecks rather than consumer demand."
+        },
+        {
+          "q": "How would you cross-check this from the supply side?",
+          "a": "Take the top 5 E2W OEMs, estimate their average monthly dispatches (say 15,000–25,000 units/month each), scale for their ~75% combined market share, and annualise by 12 months."
+        }
+      ],
+      "commonMistakes": [
+        "Applying EV penetration to the total stock of 16 crore two-wheelers on the road instead of annual new sales (~2 crore).",
+        "Misconverting 16 lakh * ₹ 1.2 lakh (dropping a zero and saying ₹ 1,920 crore)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-market-sizing-i02",
+      "category": "case",
+      "question": "How would you size the daily revenue of a single metro station's coffee kiosk in Gurugram?",
+      "whatInterviewerIsTesting": "Bottom-up supply/capacity thinking and whether you sanity-check throughput against physical operating hours.",
+      "modelAnswer": "This is a hyperlocal unit-economics question, so a bottom-up footfall approach is best. Suppose a busy Gurugram metro station sees ~20,000 commuters per day. Most rush straight to offices, so assume a 2% capture rate—400 customers per day. With an average bill of ₹ 180 (a mix of ₹ 120 filter/black coffee and ₹ 220–250 cold coffee plus snacks), daily revenue is 400 * ₹ 180 = ₹ 72,000 (about ₹ 21.6 lakh/month over 30 days). Sanity check on capacity: over a 14-hour operating day, 400 customers is ~28 orders/hour, or roughly one order every 2 minutes—which a two-barista kiosk can handle during peak morning and evening rushes. So what: at ₹ 21.6 lakh/month, unit economics will hinge on station kiosk rent and peak-hour speed of service.",
+      "followUps": [
+        {
+          "q": "What if peak-hour demand is 60% of the day's orders—can two baristas handle it?",
+          "a": "60% of 400 = 240 orders across ~4 peak hours = 60 orders/hour (1 order/minute). That requires pre-batched cold brews or a simplified rush-hour menu so queues do not cause walk-aways."
+        }
+      ],
+      "commonMistakes": [
+        "Using a 15–20% capture rate, which implies 3,000+ cups/day from a tiny kiosk—physically impossible.",
+        "Forgetting to check orders per hour against staff capacity."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-market-sizing-i03",
+      "category": "technical",
+      "question": "Your top-down estimate for India's cloud kitchen market is ₹ 25,000 crore, but your bottom-up supply estimate is ₹ 8,000 crore. What do you do?",
+      "whatInterviewerIsTesting": "Triangulation discipline—whether you diagnose the 3x gap systematically instead of averaging blindly.",
+      "modelAnswer": "I would not average them, because a 3x gap means at least one assumption is off by an order of magnitude. First, I would state the gap openly and compare the implied unit metrics. On the top-down side, I would check whether I overstated the share of food-delivery orders going to cloud-only kitchens versus dine-in restaurants, or applied metro order frequency to Tier-2/3 cities. On the bottom-up side, I would check whether I undercounted virtual brands operating out of shared kitchens or underestimated daily orders per kitchen. After adjusting the weakest assumption—usually Tier-2 order frequency or restaurant vs cloud-kitchen split—I would bring both paths within ~20–30% and state a refined range.",
+      "followUps": [
+        {
+          "q": "Which method do you trust more for a nascent, supply-constrained market like cloud kitchens?",
+          "a": "Bottom-up is usually more reliable for nascent B2B/supply-constrained markets because actual active kitchens and daily order capacity are harder to inflate than top-down survey percentages."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the midpoint (₹ 16,500 crore) without explaining why the two paths disagreed.",
+        "Getting defensive and forcing one number to match the other."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-market-sizing-i04",
+      "category": "case",
+      "question": "Size the annual retail home loan disbursement market in India, and tell me what it means for a new housing finance NBFC.",
+      "whatInterviewerIsTesting": "Whether you use households (not individuals), separate flow from stock, and translate the market size into a strategic 'so what'.",
+      "modelAnswer": "Home loans are taken at the household level, so I start with 30 crore Indian households. Formal housing finance is concentrated in urban and semi-urban India (~12 crore households). Assuming ~60% (7.2 crore) are income-eligible for formal mortgages and ~4% buy a new or resale home each year (once every 25 years), that is ~28.8 lakh home purchases annually. If ~70% are financed via a loan, that gives ~20 lakh loans/year. At an average home price of ~₹ 50 lakh and 70% LTV (₹ 35 lakh average loan), annual disbursements are 20 lakh * ₹ 35 lakh = ₹ 7,00,000 crore (₹ 7 lakh crore). Sanity check: this is ~20–25% of India's ~₹ 28–30 lakh crore outstanding retail home loan book, which matches a 4–5 year effective churn. So what: the ₹ 7 lakh crore pool is massive, but prime metro segments are dominated by low-cost banks; a new NBFC should target self-employed and affordable-housing borrowers in Tier-2/3 cities where underwriting, not just cost of funds, creates a moat.",
+      "followUps": [
+        {
+          "q": "What happens to your estimate if interest rates rise by 150 bps?",
+          "a": "Higher EMIs reduce affordability at the margin, likely trimming annual transaction volume (the 4% purchase rate) and pushing buyers toward slightly smaller ticket sizes."
+        }
+      ],
+      "commonMistakes": [
+        "Starting from 140 crore individuals instead of 30 crore households.",
+        "Confusing the ₹ 25–30 lakh crore outstanding loan book (stock) with annual disbursements (flow)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-market-sizing-i05",
+      "category": "technical",
+      "question": "What are the three most common mistakes candidates make in guesstimates, and how do you avoid them?",
+      "whatInterviewerIsTesting": "Self-awareness and structured habits under pressure.",
+      "modelAnswer": "First, mixing up the buying unit—using 140 crore individuals for household goods like broadband or ACs instead of 30 crore households; I avoid this by explicitly naming the buying unit during my 30-second clarification. Second, confusing stock with flow—reporting total smartphones in use instead of annual sales; I avoid this by writing 'Installed Base / Replacement Cycle + New Additions' before plugging in numbers. Third, failing to sanity-check and close with a 'so what'—stopping at an unverified rupee figure; I always run a quick per-capita or capacity check and end with one sentence on what the number implies for the client's decision.",
+      "followUps": [
+        {
+          "q": "What if you realise mid-calculation that you made an arithmetic error?",
+          "a": "Acknowledge it calmly, correct the step aloud, and carry the updated number forward. Catching your own error is viewed positively; hiding it or panicking is not."
+        }
+      ],
+      "commonMistakes": [
+        "Listing generic soft skills like 'being nervous' instead of concrete analytical errors (unit mismatch, stock vs flow, double-counting)."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

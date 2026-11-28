@@ -1,0 +1,291 @@
+---
+id: m5-di-caselets
+module: m5
+title: "Data Interpretation: Caselets & Mixed Sets"
+priority: P0
+estMinutes: 35
+prerequisites: ["m5-di-intro"]
+days: [6]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Turn dense paragraph caselets into structured tables in 60 seconds, cross-reference multi-chart sets cleanly, solve overlapping-group problems, and manage OA time with smart attempt-or-skip rules.
+---
+
+## TL;DR
+
+<TLDR>
+
+- A DI caselet is just a table hidden inside a paragraph. Your first 60 seconds go to building the grid: label rows, columns, totals, and unknowns (`?`) before touching any arithmetic.
+- For overlapping groups (two sets $A$ and $B$), use $|A \cup B| = |A| + |B| - |A \cap B| = \text{Total} - \text{Neither}$. Draw a 2x2 grid or Venn diagram so "only $A$" and "both" never get mixed up.
+- For multi-chart sets, write down the linking equation first (e.g., $\text{Revenue} = \text{Volume} \times \text{Price}$ or $\text{EBITDA} = \text{Revenue} \times \text{Margin}$) and check units across both charts before multiplying.
+- Never average percentages directly across unequal bases. Always compute absolute values first (or use base-weighted averages), then divide by the combined total.
+- Time rule: spend 30–45 seconds scanning a set. Attempt sets with clean totals and 3–4 direct questions; skip or defer sets with 3+ missing unknowns, messy 4-way Venns, or heavy multi-step arithmetic.
+- Return to skipped sets only after clearing all quick-win questions in the section.
+
+</TLDR>
+
+## Learning objectives
+
+- Convert a dense 5–8 line text caselet into a clean, labelled table or 2x2 grid in under 60 seconds.
+- Solve caselets combining percentages, ratios, and overlapping groups without double-counting.
+- Cross-reference two or more charts (such as a pie chart of revenue shares and a table of margins) while catching unit mismatches.
+- Apply a disciplined attempt, skip, or return triage rule under OA time pressure.
+- Work through caselets of increasing difficulty—from single-grid setups to multi-chart, multi-unknown sets.
+
+## Why this matters at PS
+
+In <L id="m5-di-intro">Data Interpretation: Tables & Bar Charts</L>, the data was already laid out in neat rows and columns. Real Business Analyst work—and tougher OA sections—rarely gives you one clean table. Instead, operating metrics arrive scattered across a client memo (a caselet) or split across two exhibits: a regional sales pie chart in one slide and a unit-economics table in the next. Building a structured grid on scratch paper in 60 seconds is the exact habit that keeps your analysis error-free when an interviewer or an OA hands you messy data.
+
+<Callout type="verify" title="Verify on the day">
+
+The exact PS OA format and sectional timing are not yet known. On exam day, check the instructions before starting: confirm whether there is negative marking, whether you can jump between questions freely (some platforms lock sectional navigation), and whether an on-screen calculator is provided. Your attempt/skip threshold depends directly on these three rules.
+
+</Callout>
+
+## L0 Intuition
+
+Think of a text caselet as a jigsaw puzzle dumped out of its box. If you try to answer questions straight from the paragraph, you will re-read the same four sentences three times and still misread "of the remaining" as "of the total".
+
+Building a table turns the paragraph into a fixed map. Once every row, column, and total is drawn, every number in the text lands in exactly one cell. Empty cells immediately show you what is missing and which clue unlocks them. The same logic applies to multi-chart sets: Chart 1 gives you the *size* of each bucket, Chart 2 gives you the *rate* (margin, price, growth) for each bucket, and your scratch-paper table multiplies them together.
+
+## L1 Mechanics
+
+### 1. The 60-second text-to-table protocol
+
+1. **Identify the two dimensions (0–15 s).** Spot the categories that form **rows** (e.g., North / South, Division A / B, Q1 / Q2) and the attributes that form **columns** (e.g., Domestic / Export, Male / Female, Revenue / Cost).
+2. **Draw the grid with Total rows and columns (15–30 s).** Always include a `Total` row at the bottom and a `Total` column on the right. Most caselet clues ("total revenue was ₹1,200 crore") sit on the margins.
+3. **Fill knowns and mark unknowns (30–45 s).** Write given numbers in their cells. Put `%` or ratios in brackets next to the cell, and mark targets with `?`.
+4. **Cascade from totals and ratios (45–60 s).** Fill the easiest row or column first. Once one cell in a 2-cell row is known, subtract from the row total to get the other.
+
+### 2. Percentages, ratios, and overlapping groups
+
+- **"Of total" vs "of remaining":** If 40% of 500 units are sold in Zone A and 50% *of the remaining* are sold in Zone B, Zone B is $50\% \times (500 - 200) = 150$, not $50\% \times 500$.
+- **Ratio splits:** If a total $T$ is split in ratio $a : b$, the parts are $\frac{a}{a+b}T$ and $\frac{b}{a+b}T$.
+- **Two-set overlap (Venn / 2x2 grid):**
+  $$|A \cup B| = |A| + |B| - |A \cap B| = \text{Total} - \text{Neither}$$
+  Use a 2x2 table (`In A` / `Not in A` vs `In B` / `Not in B`) whenever a problem gives "neither" or asks for "only A". Every individual falls into one of four mutually exclusive cells.
+
+### 3. Multi-chart cross-referencing
+
+When a set pairs two charts (e.g., Pie + Table, or Bar + Line):
+- **Write the bridge formula first.** Common bridges:
+  $$\text{Segment Value} = \text{Total} \times \text{Share \%}$$
+  $$\text{EBITDA} = \text{Revenue} \times \text{EBITDA Margin \%}$$
+  $$\text{Revenue} = \text{Units} \times \text{Average Selling Price}$$
+- **Match the keys.** Make sure "North" in Chart 1 refers to the same period and scope as "North" in Chart 2.
+- **Check units.** A classic trap pairs Units in *thousands* with Price in *₹ lakh*. Remember: $1{,}000 \times ₹1\text{ lakh} = ₹1{,}000\text{ lakh} = ₹10\text{ crore}$.
+
+### 4. Time management: Attempt, Skip, or Return
+
+Spend the first **30 seconds** triaging a DI set before committing:
+
+| Signal | Decision | Why |
+|---|---|---|
+| Clean totals, 2x2 or 3x2 grid, 3+ direct questions | **Attempt now** | High points per minute; grid unlocks all questions at once |
+| 1–2 missing links, requires cross-multiplying two charts | **Attempt if options are spread apart** | Approximation saves 50% of the calculation time |
+| 3+ interdependent unknowns, messy fractions, or 3-way Venn with no subset clue | **Skip / Mark for review** | High sunk-cost risk; 4 minutes here costs 3 easy questions elsewhere |
+| Only 1–2 questions left in a set you already gridded | **Finish or return** | Your grid is already built, so the marginal question takes under 30 s |
+
+<Callout type="hinglish" title="Caselet padhne ka rule">
+
+Paragraph ko kabhi dobara-tibara mat padho. Pehli reading mein hi rows, columns aur totals ka box bana lo—ek baar grid ban gaya toh poora set 2 minute mein solve ho jata hai.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Text-to-table: Division and export split" time="90 s" difficulty="easy">
+
+**Problem.** In FY25, Sahyadri Packaging generated total revenue of ₹900 crore across two divisions: Industrial and Consumer. Industrial revenue was 60% of total revenue. Exports accounted for 25% of Industrial revenue and 40% of Consumer revenue. Find (a) total Domestic revenue in ₹ crore, and (b) Exports as a percentage of total revenue.
+
+**Step 1. Draw the 2x2 grid with totals.**
+Rows: Industrial, Consumer, Total. Columns: Domestic, Export, Total.
+
+**Step 2. Fill the totals and ratios.**
+- Total revenue = ₹900 crore.
+- Industrial total = $60\% \times 900 = 540$. Consumer total = $900 - 540 = 360$.
+- Industrial Export = $25\% \times 540 = 135$. Industrial Domestic = $540 - 135 = 405$.
+- Consumer Export = $40\% \times 360 = 144$. Consumer Domestic = $360 - 144 = 216$.
+
+| Division | Domestic (₹ cr) | Export (₹ cr) | Total (₹ cr) |
+|---|---|---|---|
+| Industrial | 405 | 135 | 540 |
+| Consumer | 216 | 144 | 360 |
+| **Total** | **621** | **279** | **900** |
+
+**Step 3. Read the answers from the Total row.**
+- Total Domestic revenue = $405 + 216 = ₹621\text{ crore}$.
+- Export share = $\frac{279}{900} \times 100 = 31\%$.
+
+<Result expr="900*0.6*0.75 + 900*0.4*0.6" value={621} unit="₹ crore" />
+
+<Result expr="pct(900*0.6*0.25 + 900*0.4*0.4, 900)" value={31} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Overlapping groups: 2x2 grid for client services" time="90 s" difficulty="easy">
+
+**Problem.** Veda Diagnostics surveyed 400 corporate clients in Pune. 260 clients use Blood Testing, 210 use Imaging, and 50 use neither service. How many clients use BOTH services, and how many use ONLY Imaging?
+
+**Step 1. Find the union (at least one service).**
+$$\text{At least one} = 400 - 50 = 350$$
+
+**Step 2. Find the overlap (Both).**
+$$\text{Both} = 260 + 210 - 350 = 120$$
+
+**Step 3. Complete the 2x2 grid.**
+
+| | Uses Imaging | No Imaging | Total |
+|---|---|---|---|
+| **Uses Blood Testing** | 120 | 140 | 260 |
+| **No Blood Testing** | 90 | 50 | 140 |
+| **Total** | **210** | **190** | **400** |
+
+**Step 4. Read the targets.**
+- Both services = 120 clients.
+- Only Imaging = $210 - 120 = 90$ clients.
+
+<Result expr="260 + 210 - (400 - 50)" value={120} unit="clients" />
+
+<Result expr="210 - (260 + 210 - (400 - 50))" value={90} unit="clients" />
+
+</WorkedExample>
+
+<WorkedExample title="Ratios and missing unknowns across warehouses" time="2 min" difficulty="medium">
+
+**Problem.** Malabar Spices holds 1,200 tonnes of spice inventory across two warehouses: Kochi and Bengaluru, in the ratio $5:3$. In Kochi, the ratio of Pepper to Cardamom is $3:2$. Across both warehouses combined, total Pepper is 680 tonnes. Find the tonnes of Cardamom in Bengaluru.
+
+**Step 1. Set up the warehouse-by-spice grid.**
+
+**Step 2. Split the 1,200 tonnes in ratio $5:3$.**
+- Sum of ratio parts = $5 + 3 = 8$.
+- Kochi total = $\frac{5}{8} \times 1{,}200 = 750\text{ tonnes}$.
+- Bengaluru total = $\frac{3}{8} \times 1{,}200 = 450\text{ tonnes}$.
+
+**Step 3. Split Kochi in ratio $3:2$, then subtract.**
+- Kochi Pepper = $\frac{3}{5} \times 750 = 450\text{ tonnes}$.
+- Kochi Cardamom = $750 - 450 = 300\text{ tonnes}$.
+- Bengaluru Pepper = Total Pepper $-$ Kochi Pepper = $680 - 450 = 230\text{ tonnes}$.
+- Bengaluru Cardamom = Bengaluru total $-$ Bengaluru Pepper = $450 - 230 = 220\text{ tonnes}$.
+
+| Warehouse | Pepper (t) | Cardamom (t) | Total (t) |
+|---|---|---|---|
+| Kochi | 450 | 300 | 750 |
+| Bengaluru | 230 | 220 | 450 |
+| **Total** | **680** | **520** | **1,200** |
+
+**Answer: 220 tonnes.**
+
+<Result expr="1200*3/8 - (680 - 1200*5/8*3/5)" value={220} unit="tonnes" />
+
+</WorkedExample>
+
+<WorkedExample title="Multi-chart cross-reference: Revenue share and EBITDA margin" time="2 min" difficulty="medium">
+
+**Problem.** Aravalli Cement reported FY25 revenue of ₹2,000 crore across four zones. Chart 1 gives each zone's revenue share, and Chart 2 gives each zone's EBITDA margin. Find Aravalli Cement's total EBITDA (in ₹ crore) and overall EBITDA margin (%).
+
+| Zone | Revenue Share (%) | EBITDA Margin (%) |
+|---|---|---|
+| North | 35% | 18% |
+| West | 25% | 22% |
+| South | 25% | 14% |
+| East | 15% | 10% |
+
+**Step 1. Write the bridge formula.**
+$$\text{Zone Revenue} = 2{,}000 \times \text{Share \%}, \quad \text{Zone EBITDA} = \text{Zone Revenue} \times \text{Margin \%}$$
+
+**Step 2. Compute each zone's Revenue and EBITDA.**
+- North: Revenue = $35\% \times 2{,}000 = 700$; EBITDA = $18\% \times 700 = 126$.
+- West: Revenue = $25\% \times 2{,}000 = 500$; EBITDA = $22\% \times 500 = 110$.
+- South: Revenue = $25\% \times 2{,}000 = 500$; EBITDA = $14\% \times 500 = 70$.
+- East: Revenue = $15\% \times 2{,}000 = 300$; EBITDA = $10\% \times 300 = 30$.
+
+**Step 3. Sum EBITDA and divide by total revenue.**
+- Total EBITDA = $126 + 110 + 70 + 30 = ₹336\text{ crore}$.
+- Overall EBITDA margin = $\frac{336}{2{,}000} \times 100 = 16.8\%$. (Notice that the simple average of the four margins is $\frac{18+22+14+10}{4} = 16.0\%$, which is wrong because North has a larger weight than East.)
+
+<Result expr="700*0.18 + 500*0.22 + 500*0.14 + 300*0.10" value={336} unit="₹ crore" />
+
+<Result expr="pct(700*0.18 + 500*0.22 + 500*0.14 + 300*0.10, 2000)" value={16.8} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Multi-chart with unit conversion: Units sold and ASP" time="2.5 min" difficulty="hard">
+
+**Problem.** Aarav Mobility sells electric two-wheelers. A bar chart shows unit sales of 120 thousand in FY24 and 150 thousand in FY25. A companion line chart shows Average Selling Price (ASP) of ₹1.10 lakh in FY24 and ₹1.20 lakh in FY25. Find FY25 revenue in ₹ crore, and the percentage growth in revenue from FY24 to FY25.
+
+**Step 1. Convert units cleanly before multiplying.**
+$$\text{1 thousand units} \times ₹1\text{ lakh} = 1{,}000 \times ₹1{,}00{,}000 = ₹10\text{ crore}$$
+So multiplying (units in thousands) by (ASP in ₹ lakh) and then by $10$ gives revenue directly in **₹ crore**.
+
+**Step 2. Compute FY24 and FY25 revenue.**
+- FY24 Revenue = $120 \times 1.10 \times 10 = ₹1{,}320\text{ crore}$.
+- FY25 Revenue = $150 \times 1.20 \times 10 = ₹1{,}800\text{ crore}$.
+
+**Step 3. Compute percentage growth.**
+$$\text{Growth \%} = \frac{1{,}800 - 1{,}320}{1{,}320} \times 100 = \frac{480}{1{,}320} \times 100 = \frac{4}{11} \times 100 \approx 36.36\%$$
+(Quick check using successive percentages: volume grew $25\%$ and ASP grew $\frac{0.10}{1.10} \approx 9.09\%$, so $1.25 \times 1.0909 - 1 \approx 36.36\%$.)
+
+<Result expr="150*1.20*10" value={1800} unit="₹ crore" />
+
+<Result expr="round(pct_change(120*1.10*10, 150*1.20*10), 2)" value={36.36} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Conditional three-group caselet: Spotting the subset shortcut" time="3 min" difficulty="hard">
+
+**Problem.** Chola FinServ has 500 MSME borrowers. 60% have Working Capital (WC) loans, 48% have Term Loans (TL), and 20% have Equipment Finance (EF). Every borrower with Equipment Finance also has a Working Capital loan, and none of the Equipment Finance borrowers have a Term Loan. If 470 borrowers have at least one active loan (and 30 are awaiting disbursal), how many borrowers have BOTH a Working Capital loan and a Term Loan?
+
+**Step 1. Convert percentages to counts.**
+- WC = $60\% \times 500 = 300$.
+- TL = $48\% \times 500 = 240$.
+- EF = $20\% \times 500 = 100$.
+- Active union $|WC \cup TL \cup EF| = 470$.
+
+**Step 2. Apply the subset clue to collapse three sets into two.**
+Because every EF borrower is already inside WC ($EF \subset WC$), adding EF does not add any new borrowers to the union! Therefore:
+$$|WC \cup TL \cup EF| = |WC \cup TL| = 470$$
+
+**Step 3. Solve the two-set overlap.**
+$$|WC \cap TL| = |WC| + |TL| - |WC \cup TL| = 300 + 240 - 470 = 70$$
+
+**Answer: 70 borrowers.** (Notice that EF = 100 is a distractor for the union formula once you spot the subset relationship—a classic time-saver.)
+
+<Result expr="500*0.60 + 500*0.48 - 470" value={70} unit="borrowers" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Skipping the grid and reading from the paragraph.** Re-reading prose for every sub-question wastes 60–90 seconds and invites misreading. Always draw the table first.
+- **Confusing "of total" with "of the remaining".** Check whether each percentage applies to the grand total or to the leftover amount after the previous step.
+- **Averaging percentages across unequal bases.** A 20% margin on ₹100 crore and a 10% margin on ₹900 crore do not average to 15%—the true margin is 11%. Always weight by the base.
+- **Double-counting in Venn problems.** "260 use Blood Testing" includes those who use *both* services unless the text explicitly says "only Blood Testing".
+- **Unit mismatch across two charts.** Multiplying thousands by ₹ lakh without converting to ₹ crore can throw an answer off by a factor of 10 or 100.
+- **Sunk-cost fallacy on hard sets.** Spending 5 minutes on one messy 3-unknown caselet costs you 3–4 easy marks elsewhere in the OA. Set a 45-second triage limit.
+
+## Practice questions
+
+Work through these 20 questions grouped into progressive caselets and multi-chart sets—from single-grid warmups to multi-chart, multi-unknown sets.
+
+<PracticeSet lesson="m5-di-caselets" />
+
+## Mini quiz
+
+Ten mixed questions to test your speed on caselet structuring, overlapping groups, multi-chart cross-referencing, and triage decisions.
+
+<MiniQuiz lesson="m5-di-caselets" />
+
+## L3 Interview angle
+
+In a consulting or Business Analyst interview, caselets often arrive verbally: the interviewer reads four facts and asks you to size a segment or diagnose a margin drop on the spot. They are testing two things: whether you structure the numbers cleanly on paper before calculating, and whether you state your assumptions and unit checks out loud. If a number is missing, do not guess silently—say what you need and why.
+
+<InterviewAngle lesson="m5-di-caselets" />
+
+## Further reading
+
+Build caselet fluency by doing two timed 4-question sets every day: give yourself 60 seconds strictly to draw the grid before looking at the questions, then 3 minutes to solve.
+
+<FurtherReading items={[
+  { link: "cfi-resources", note: "review margin, revenue mix, and unit-economics breakdowns commonly tested in multi-chart DI sets" },
+  { link: "case-interview-vc", note: "practice structuring ambiguous business facts into clean issue trees and tables under time pressure" }
+]} />

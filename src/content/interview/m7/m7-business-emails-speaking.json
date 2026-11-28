@@ -1,0 +1,100 @@
+{
+  "lesson": "m7-business-emails-speaking",
+  "module": "m7",
+  "questions": [
+    {
+      "id": "m7-business-emails-speaking-i01",
+      "category": "hr",
+      "question": "Give me the 30-second headline: why do you want this Business Analyst role?",
+      "whatInterviewerIsTesting": "Whether you can deliver an answer-first, signposted pitch under a tight time limit without rambling.",
+      "modelAnswer": "I want this Business Analyst role because it sits at the intersection of structured data work and business decision-making, for three reasons. First, I enjoy turning messy datasets into clear models using Excel, SQL, and Python. Second, I want to learn financial and commercial due diligence directly alongside Consultants on live mandates. Third, I thrive in feedback-driven environments where clarity and speed matter. In short, it is the best place to apply my analytical toolkit to real business problems.",
+      "followUps": [
+        {
+          "q": "Which of those three reasons is most important to you?",
+          "a": "Learning structured problem-solving on live mandates—my technical skills are already strong, so working on real client decisions is where I will grow fastest."
+        },
+        {
+          "q": "Give me one example of turning messy data into a decision.",
+          "a": "In a recent multi-table sales project, I cleaned duplicate transaction rows in SQL and built a summary view that isolated which product category was driving margin dilution."
+        }
+      ],
+      "commonMistakes": [
+        "Taking 90 seconds of background before stating the three reasons.",
+        "Giving generic praise about the company instead of tying the role to your skills."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-business-emails-speaking-i02",
+      "category": "fit",
+      "question": "Tell me about a time you had to flag a delay or deliver bad news to a senior or teammate.",
+      "whatInterviewerIsTesting": "Accountability, early escalation habits, and whether you bring solutions instead of excuses or over-apologies.",
+      "modelAnswer": "When a data dependency threatened a deadline during a team project, I flagged it early with a revised timeline and a workaround. First, as soon as I spotted missing fields in the source extract, I messaged my lead four hours before the deadline rather than waiting until 5 PM. Second, I shared what was already completed and gave a concrete revised ETA of 10 AM the next morning. Third, I proposed an interim summary using the clean subset so the team could review the layout immediately. As a result, we hit the final presentation on time without last-minute panic.",
+      "followUps": [
+        {
+          "q": "What if the senior says the original deadline cannot move?",
+          "a": "I would ask which 20% of the output is critical for that deadline, deliver that core slice verified on time, and follow up with the remaining sensitivity checks."
+        }
+      ],
+      "commonMistakes": [
+        "Saying you stayed up all night silently instead of communicating early.",
+        "Blaming teammates rather than owning the revised ETA and mitigation."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-business-emails-speaking-i03",
+      "category": "fit",
+      "question": "Your Consultant reviews your deck and says the numbers on Slide 4 are unclear and the conclusion is buried. How do you respond?",
+      "whatInterviewerIsTesting": "Ego-free receptiveness to feedback, structured execution, and crisp follow-up communication.",
+      "modelAnswer": "I would acknowledge the feedback, clarify the exact takeaway needed, and turn around a clean answer-first revision quickly. First, I would confirm the one-line headline the Consultant wants on Slide 4 and check whether the issue is units, chart choice, or ordering. Second, I would rewrite the slide title as an action headline, put the key metric in a callout box, and verify every source formula. Third, I would reply with a brief bulleted email listing the exact changes made so the Consultant can sign off in under a minute.",
+      "followUps": [
+        {
+          "q": "How do you prevent buried conclusions in your first draft next time?",
+          "a": "I run a 30-second 'headline test' before sending: if a reader only reads the subject line and slide titles, do they get the full recommendation?"
+        }
+      ],
+      "commonMistakes": [
+        "Becoming defensive or explaining why you formatted it the old way.",
+        "Saying 'I will fix it' without specifying what you will change or when you will resend."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-business-emails-speaking-i04",
+      "category": "case",
+      "question": "If I ask you for a market metric you do not know—say, annual domestic air passenger volume in India—how do you handle it?",
+      "whatInterviewerIsTesting": "Poise under uncertainty, structured estimation, and intellectual honesty (never bluffing).",
+      "modelAnswer": "I would state clearly that I do not know the exact figure, then reason aloud using a structured driver tree and name how I would verify it. Specifically, I would acknowledge the gap plainly, then estimate from population, the share of urban/middle-income flyers, and average trips per flyer per year—or from airport capacity and daily flights—to arrive at a sensible order of magnitude. Finally, I would note that I would verify the exact number from DGCA's monthly traffic statistics.",
+      "followUps": [
+        {
+          "q": "Why not just give your best guess as a single number?",
+          "a": "In advisory work, stating an unverified guess as a fact destroys trust. Showing the logic lets the Consultant spot any wrong assumption immediately."
+        }
+      ],
+      "commonMistakes": [
+        "Making up a number and hoping the interviewer does not check.",
+        "Freezing and saying 'I don't know' with no structured follow-through."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-business-emails-speaking-i05",
+      "category": "technical",
+      "question": "How do you structure an email sharing a complex financial analysis with a busy Consultant?",
+      "whatInterviewerIsTesting": "Whether you apply BLUF (Bottom Line Up Front), scannable formatting, exact units, and clear asks in daily analyst work.",
+      "modelAnswer": "I use a four-part BLUF structure so the Consultant gets the answer in ten seconds. First, an action-oriented subject line with the topic and review deadline. Second, a one-to-two-sentence answer-first opening stating the core finding—for example, EBITDA margin fell 180 bps due to raw material costs. Third, two to four short bullets with bold lead-ins and exact units such as ₹ crore or basis points. Fourth, a clear ask and deadline specifying what decision or feedback I need and by when.",
+      "followUps": [
+        {
+          "q": "How long should that email be?",
+          "a": "Usually around 80 to 100 words in the body—long enough for the headline, key numbers, and ask, with detailed tables kept in the attached workbook."
+        }
+      ],
+      "commonMistakes": [
+        "Pasting a 30-row table or writing three paragraphs of methodology before stating the finding.",
+        "Ending with 'Let me know your thoughts' instead of a specific deadline."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

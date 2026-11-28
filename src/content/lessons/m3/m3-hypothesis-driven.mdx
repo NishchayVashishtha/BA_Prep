@@ -1,0 +1,272 @@
+---
+id: m3-hypothesis-driven
+module: m3
+title: Hypothesis-driven Approach
+priority: P0
+estMinutes: 35
+prerequisites: ["m3-mece-issue-trees"]
+days: [6]
+jd: "Structure ambiguous business problems and deliver client-ready recommendations"
+summary: Start with a testable best-guess answer, build a lean analysis plan to prove or kill each branch, and update your view immediately when data disagrees.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Hypothesis-driven problem solving** means starting with a tentative, testable answer on Day 1 and using data to prove or disprove it, instead of boiling the ocean with open-ended exploration.
+- A strong hypothesis has **three parts**: a specific claim, a causal reason ("because..."), and a clear link to a business decision.
+- **MECE issue trees + hypotheses**: <L id="m3-mece-issue-trees">MECE & Issue Trees</L> map every possible driver; your hypothesis ranks which branch to test first based on **impact** and **ease of testing**.
+- **Analysis plan**: For every branch, write down the exact metric, data source, and **kill criteria** (what threshold proves or kills the branch) before pulling a single spreadsheet.
+- **No ego with data**: When evidence disproves your initial hypothesis, kill it fast, state the updated hypothesis, and move to the next branch.
+- **Interview script**: *"My initial hypothesis is X because Y, and I would test it first by checking Z."*
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Explain why starting with a hypothesis beats open-ended analysis under tight client and case-interview deadlines.
+- Write a sharp, specific, testable hypothesis tied to a concrete management decision.
+- Convert an issue tree into a prioritised analysis plan with explicit prove/kill thresholds.
+- Update a hypothesis cleanly when new data disproves your initial view, without defending sunk effort.
+- Quantify the impact of competing branches using rupee and percentage-point splits so you test the biggest driver first.
+- Deliver hypothesis-led statements in case interviews using the X–Y–Z formula.
+
+## Why this matters at PS
+
+A Business Analyst at Preferred Square works on live client engagements where timelines are measured in days, not months, and data is often messy or incomplete. Whether you are diagnosing a margin drop for a portfolio company, evaluating a market-entry plan, or running commercial due diligence, you cannot afford to pull every table in the data room before forming a point of view. Senior consultants expect you to walk into a review with a clear answer-first hypothesis, a focused list of tests that can confirm or falsify it, and the intellectual honesty to pivot the moment the numbers point elsewhere.
+
+## L0 Intuition
+
+Imagine a doctor examining a patient with a high fever. The doctor does not order 200 random blood tests, an MRI, and a full-body scan on minute one. Instead, the doctor listens to two or three symptoms, forms a working diagnosis (*"This looks like dengue rather than typhoid because of the joint pain and platelet drop"*), and orders **one targeted test** to confirm or rule it out. If the test comes back negative, the doctor does not argue with the lab report—they immediately move to the next most likely diagnosis.
+
+Business consulting works the exact same way. Open-ended analysis ("let us download five years of ERP data and see what looks interesting") is called **boiling the ocean**. It wastes analyst hours, produces bloated decks, and misses deadlines. A **hypothesis-driven approach** flips the order: you state your best-informed answer first, design the fastest test that could prove it wrong, and let the data steer you.
+
+<Callout type="tip" title="Answer-first does not mean guessing blindly">
+A hypothesis is not a wild guess or an opinion you defend at all costs. It is a **falsifiable starting point** grounded in the prompt's clues, basic business logic, and early numbers. Its job is to focus your next 15 minutes of analysis—not to be right on the first try.
+</Callout>
+
+## L1 Mechanics
+
+### 1. Why hypothesis-driven beats open-ended analysis
+
+| Dimension | Open-ended ("boil the ocean") | Hypothesis-driven |
+|---|---|---|
+| Starting point | "Let us analyse all revenue and cost data." | "Profit fell due to discounting in West India." |
+| Data requests | Ask for every table in the ERP. | Ask only for regional net realisation and discount % by SKU. |
+| Speed to insight | Slow; insight appears at the very end. | Fast; high-impact branches are tested in hours. |
+| Output quality | Long descriptive summary ("what happened"). | Decision-ready recommendation ("what to do"). |
+| Reaction to wrong turn | Sunk-cost panic late in the project. | Clean pivot on Day 2 because kill criteria were set upfront. |
+
+### 2. Anatomy of a good hypothesis
+
+A weak hypothesis is vague, untestable, or disconnected from action. A strong hypothesis satisfies three rules:
+
+1. **Specific:** Names the exact segment, metric, geography, or cost line—never "sales are weak" or "costs are high."
+2. **Testable (falsifiable):** Can be proven right or wrong with real data within the project's timeframe.
+3. **Decision-linked:** Directly informs a concrete management action (e.g., reprice a SKU, fix a hub bottleneck, exit a channel).
+
+| Quality | Example statement | Why it works or fails |
+|---|---|---|
+| Weak | "Customer service is bad, so sales are falling." | Vague ("bad"), no metric, no clear decision. |
+| Better | "Long delivery times are hurting repeat orders." | Names a mechanism, but still lacks segment and threshold. |
+| Strong | "Repeat orders in Tier-2 cities fell because 3+ day delivery delays rose above 25%, and shifting to a regional hub will recover ₹4 crore/year." | Specific segment, testable metric, clear action and prize. |
+
+<Callout type="hinglish" title="Quick check: 'Haan ya Naa' test">
+Before you lock a hypothesis, ask yourself: *"Kya main isko data se haan ya naa prove kar sakta hoon?"* (Can I prove this yes or no with data?) If the answer is "maybe, it depends on how you define it", rewrite the hypothesis until it is sharp enough to fail a test.
+</Callout>
+
+### 3. Turning hypotheses into an analysis plan
+
+Once your <L id="m3-mece-issue-trees">MECE issue tree</L> lays out the possible branches, turn the top hypotheses into a structured **Analysis Plan** table before touching Excel or SQL:
+
+| Branch / Sub-hypothesis | Metric to check | Data source | Prove threshold | Kill threshold | Priority |
+|---|---|---|---|---|---|
+| H1: Scooter share fell due to 48-hr loan approval lag | Loan TAT (hours) & conversion % | Dealer DMS + NBFC logs | TAT greater than 24 hrs and conversion below 40% | TAT under 6 hrs or conversion matches peers | High (fast data, big impact) |
+| H2: Competitor undercut ex-showroom price | Net on-road price gap (₹) | Mystery shopping / OEM price list | Competitor cheaper by greater than ₹3,000 | Price within ₹1,000 of peers | Medium |
+| H3: Showroom footfall dropped in Tier-2 towns | Monthly walk-ins per showroom | Showroom CRM / gate log | Footfall down greater than 10% YoY | Footfall flat or growing YoY | High (instant CRM pull) |
+
+Notice two rules in this table:
+- **Prioritise by Impact × Ease:** Test branches that explain the largest rupee gap and have the fastest, cleanest data first.
+- **Pre-commit to kill criteria:** Decide *before* seeing the chart what number would force you to abandon the branch.
+
+### 4. Updating after new data without defending the old view
+
+In consulting and in interviews, **being wrong on your initial hypothesis is normal; defending a disproven hypothesis is fatal.** Follow a 3-step update loop:
+
+1. **State the disproof plainly:** *"The data disproves H1—showroom walk-ins actually grew 12% YoY, so footfall is not the bottleneck."*
+2. **Isolate what the data actually shows:** *"However, walk-in to booking conversion dropped from 28% to 19%."*
+3. **Pivot to the revised hypothesis:** *"Therefore, my updated hypothesis is that we are losing customers inside the showroom—most likely on financing turnaround or model availability—and I will test financing TAT next."*
+
+<Callout type="tip" title="The Pyramid Principle connection">
+Barbara Minto's Pyramid Principle pairs naturally with the hypothesis-driven method: once your final hypothesis survives testing, it becomes the **top-line recommendation** of your deck, supported by the exact 2–3 proven branches underneath it.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="1. Fictional Indian two-wheeler dealer group losing share" time="5 min" difficulty="medium">
+
+**Context:** **Narmada Motors Pvt Ltd** operates 14 two-wheeler dealerships across Madhya Pradesh and Chhattisgarh. Last year, total regional two-wheeler registrations were 40,000 units and Narmada sold 6,000 units. This year, the regional market grew 10% to 44,000 units, but Narmada's sales slipped to 5,720 units.
+
+**Initial hypothesis:** *"Narmada is losing overall market share because rising fuel prices hurt entry-level 100cc motorcycle demand across all dealers."*
+
+**Step 1: Measure the total share gap.**
+- Last year's market share = $\frac{6{,}000}{40{,}000} = 15.0\%$
+- This year's market share = $\frac{5{,}720}{44{,}000} = 13.0\%$
+- Share change = $13.0\% - 15.0\% = -2.0$ percentage points.
+
+**Step 2: Test the hypothesis with a segment split (Motorcycles vs Scooters).**
+
+| Segment | Market LY | Market TY | Narmada LY | Narmada TY | Narmada Share LY | Narmada Share TY |
+|---|---|---|---|---|---|---|
+| Motorcycles | 20,000 | 22,000 | 3,200 | 3,520 | 16.0% | 16.0% |
+| Scooters | 20,000 | 22,000 | 2,800 | 2,200 | 14.0% | 10.0% |
+| **Total** | **40,000** | **44,000** | **6,000** | **5,720** | **15.0%** | **13.0%** |
+
+**Step 3: Kill the old hypothesis and update.**
+- Motorcycle sales grew 10% (3,200 to 3,520), holding share flat at 16.0%. The "fuel price hurting 100cc motorcycles" hypothesis is **killed**.
+- Scooter sales fell from 2,800 to 2,200 while the scooter market grew 10% to 22,000, dropping Narmada's scooter share to 10.0% (a 4.0 percentage point loss).
+- **Updated hypothesis:** *"Narmada's share loss is concentrated 100% in scooters, likely due to stock-outs of top-selling 125cc scooter variants or slower NBFC loan approvals—we should test scooter inventory days and loan TAT next."*
+
+<Result expr="pct(5720, 44000) - pct(6000, 40000)" value={-2.0} unit="percentage points" />
+
+<Result expr="pct(2200, 22000)" value={10.0} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="2. Margin squeeze at a D2C packaged-snacks brand" time="4 min" difficulty="medium">
+
+**Context:** **Bikaner Crunch Foods**, a Jaipur-based snacks brand, grew quarterly revenue from ₹12 crore to ₹15 crore (+25%), but gross profit fell from ₹5.40 crore to ₹5.25 crore.
+
+**Initial hypothesis:** *"Edible oil and packaging inflation compressed gross margins across all SKUs."*
+
+**Step 1: Compute blended gross margin change.**
+- Last quarter gross margin = $\frac{5.40}{12.00} = 45.0\%$
+- This quarter gross margin = $\frac{5.25}{15.00} = 35.0\%$
+- Blended margin drop = $35.0\% - 45.0\% = -10.0$ percentage points.
+
+**Step 2: Check SKU-level gross margins this quarter.**
+- Classic Namkeen (₹9.00 crore revenue): gross margin stayed at **45.0%**, generating ₹4.05 crore gross profit.
+- New ₹10-pack Trial Pouches (₹6.00 crore revenue): gross margin is only **20.0%**, generating ₹1.20 crore gross profit.
+
+**Step 3: Update the hypothesis.**
+- Core SKU margins did not fall at all, so the inflation hypothesis is **disproven**. The 10 percentage point drop comes entirely from **product-mix shift** toward low-margin ₹10 trial pouches. The decision shifts from renegotiating oil suppliers to capping trial-pack discounts or raising distributor pack minimums.
+
+<Result expr="pct(5.25, 15)" value={35.0} unit="%" />
+
+<Result expr="pct(4.05 + 1.20, 15) - pct(5.40, 12)" value={-10.0} unit="percentage points" />
+
+</WorkedExample>
+
+<WorkedExample title="3. Analysis plan sizing for a mid-size logistics corridor" time="4 min" difficulty="easy">
+
+**Context:** **Vindhya Freight Express** saw on-time delivery (OTD) on its Pune–Chennai corridor drop from 92% to 80% across 1,500 monthly shipments. Three hypotheses are on the table: (H1) Pune hub sorting delay, (H2) Highway transit delay, (H3) Chennai last-mile delay.
+
+**Step 1: Quantify total late shipments.**
+- At 80% OTD, late shipments = $1{,}500 \times (1 - 0.80) = 300$ shipments per month.
+
+**Step 2: Attribute delays across the three branches.**
+- Operations logs show: 210 late shipments had greater than 4-hour delays at Pune hub loading, 50 were delayed in highway transit, and 40 in Chennai last-mile.
+- Share of late shipments caused by Pune hub = $\frac{210}{300} = 70.0\%$.
+
+**Step 3: Size the prize of fixing H1 first.**
+- Eliminating the Pune hub bottleneck removes 210 delays, leaving $300 - 210 = 90$ late shipments.
+- Projected OTD after fixing Pune hub = $\frac{1{,}500 - 90}{1{,}500} = 94.0\%$.
+
+<Result expr="pct(210, 300)" value={70.0} unit="%" />
+
+<Result expr="pct(1500 - 90, 1500)" value={94.0} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="4. Footfall decline at a regional diagnostics chain" time="4 min" difficulty="medium">
+
+**Context:** **Aarogya PathLabs** runs 10 diagnostic centres in Lucknow. Monthly walk-in patients fell from 18,000 to 15,300, while average bill value held steady at ₹800.
+
+**Initial hypothesis:** *"A new discount lab chain is poaching price-sensitive walk-in patients across all 10 centres."*
+
+**Step 1: Quantify the monthly revenue loss.**
+- Lost patients = $18{,}000 - 15{,}300 = 2{,}700$ patients/month.
+- Monthly revenue impact = $2{,}700 \times ₹800 = ₹21{,}60{,}000 = ₹21.6$ lakh.
+
+**Step 2: Test across centre types.**
+- 7 neighbourhood centres held steady at 12,600 walk-ins total (1,800 per centre).
+- 3 hospital-adjacent centres dropped from 5,400 to 2,700 walk-ins (-50%), explaining 100% of the 2,700-patient drop.
+
+**Step 3: Update the hypothesis.**
+- Retail price competition across Lucknow is **disproven**. The loss is isolated to 3 hospital-adjacent centres, pointing to a lost institutional/PSU empanelment or a rival lab opening inside the partner hospital.
+
+<Result expr="(18000 - 15300) * 800 / 100000" value={21.6} unit="₹ lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="5. Prioritising branches by rupee impact at a B2B SaaS firm" time="4 min" difficulty="hard">
+
+**Context:** **Sahyadri SaaS Solutions** (Bengaluru) has ₹50 crore in Annual Recurring Revenue (ARR). Annual ARR churn jumped from 8% to 14%, creating ₹3.0 crore in incremental churn. You have two segments to investigate:
+- **SMB Self-Serve** (₹10 crore ARR): churn rose from 15.0% to 21.0%.
+- **Mid-Market** (₹40 crore ARR): churn rose from 6.25% to 12.25%.
+
+**Trap to avoid:** SMB's 21% churn rate looks alarming, so an unfocused analyst starts there.
+
+**Step 1: Size the incremental rupee churn of each branch.**
+- SMB incremental churn = $10 \times (0.21 - 0.15) = ₹0.60$ crore.
+- Mid-Market incremental churn = $40 \times (0.1225 - 0.0625) = ₹2.40$ crore.
+
+**Step 2: Share of problem explained by Mid-Market.**
+- Share = $\frac{2.40}{3.00} = 80.0\%$.
+
+**Conclusion:** Test Mid-Market churn drivers first (e.g., onboarding failures or a missing enterprise feature)—it drives 80% of the rupee problem.
+
+<Result expr="40 * (0.1225 - 0.0625)" value={2.4} unit="₹ crore" />
+
+<Result expr="pct(2.4, 3.0)" value={80.0} unit="%" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Defending a disproven hypothesis">
+The single worst habit in a case interview or client review is twisting new data to "sort of" fit your original guess. If the numbers kill Branch A, say "Branch A is ruled out; let us test Branch B" in one breath.
+</Callout>
+
+- **Boiling the ocean first:** Asking for 12 data cuts before stating any point of view signals a lack of commercial judgement.
+- **Confusing a topic with a hypothesis:** *"Let us look at pricing"* is a topic. *"Our 8% price premium over local brands is causing churn in Tier-3 towns"* is a hypothesis.
+- **Testing the loudest percentage instead of the biggest rupee impact:** Always multiply rate changes by the revenue or cost base before picking which branch to test first.
+- **Skipping kill criteria:** If you do not define what number disproves your hypothesis beforehand, you will rationalise any result afterwards.
+
+## Practice questions
+
+Work through these 16 questions to build speed in writing hypotheses, setting kill criteria, and sizing branches.
+
+<PracticeSet lesson="m3-hypothesis-driven" />
+
+## Mini quiz
+
+Test your mastery under timed conditions.
+
+<MiniQuiz lesson="m3-hypothesis-driven" />
+
+## L3 Interview angle
+
+In consulting and BA interviews at firms like Preferred Square, interviewers test whether you think like a problem solver rather than a human spreadsheet. They will give you a short, ambiguous prompt—such as falling profits or rising churn—and watch whether you dive blindly into questions or anchor the conversation with a hypothesis. Use the **X–Y–Z formula**: *"My initial hypothesis is **[X: specific claim]** because **[Y: business logic or clue from prompt]**, and I would test it first by checking **[Z: exact metric/cut]**."*
+
+<Callout type="alert" title="Never sound rigid when stating X">
+Always pair your hypothesis with openness to disproof: *"I am starting with the hypothesis that X is driving the drop, and if the segment data shows otherwise, I will pivot to cost structure next."* That shows both structure and flexibility.
+</Callout>
+
+<InterviewAngle lesson="m3-hypothesis-driven" />
+
+## Further reading
+
+Use these resources to deepen your consulting structuring and answer-first communication skills.
+
+<FurtherReading items={[
+  { link: "minto-pyramid", note: "Barbara Minto's Pyramid Principle – structuring recommendations answer-first" },
+  { link: "case-interview-vc", note: "Hypothesis-driven case structuring and issue-tree prioritisation guides" },
+  { link: "preplounge", note: "Interactive case frameworks and hypothesis-testing drills" },
+  { link: "cfi-resources", note: "Business strategy and financial analysis problem-solving articles" }
+]} />
+
+Next: <L id="m3-profitability-framework">Profitability Framework</L> applies MECE trees and hypothesis-driven testing to margin and profit-drop cases.

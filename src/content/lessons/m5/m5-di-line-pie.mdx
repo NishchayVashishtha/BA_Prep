@@ -1,0 +1,261 @@
+---
+id: m5-di-line-pie
+module: m5
+title: "Data Interpretation: Line Charts & Pie Charts"
+priority: P0
+estMinutes: 40
+prerequisites: ["m5-di-intro"]
+days: [6]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Read line charts, pie charts, and multi-series combinations accurately by separating slope from growth %, converting degrees to values, handling dual axes, and applying precision-based option elimination and skip rules.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Line charts (slope vs growth):** The steepest line segment shows the largest *absolute* jump, not necessarily the highest *percentage* growth. Always divide the jump by the starting value of that interval.
+- **Dual-axis & gaps:** Check which series maps to the left axis vs the right axis before multiplying or comparing. Watch for non-zero baselines (which exaggerate visual slopes) and missing periods or irregular x-axis intervals.
+- **Pie charts:** $360^\circ = 100\%$, so $1\% = 3.6^\circ$ and $10\% = 36^\circ$. Convert degrees to percent via $\text{Percent} = \frac{\text{Degrees}}{3.6}$, then multiply by the pie's total value.
+- **Two-pie comparisons:** Never compare percentages across two pies of different sizes as if they were absolute values. True ratio = $\frac{\text{Share}_2}{\text{Share}_1} \times \frac{\text{Total}_2}{\text{Total}_1}$.
+- **Combination charts:** Multi-series charts often mix units (e.g., bars in ₹ crore and a line in % or ₹/unit). Align units first—especially lakh vs crore ($1\text{ crore} = 100\text{ lakh}$).
+- **Precision & skip rule:** Check MCQ option spread first. If options are >10% apart, 1-2 significant figures suffice. If a question needs 4+ multi-step divisions with options under 2% apart, skip it under a 60–90 second budget and return later.
+
+</TLDR>
+
+## Learning objectives
+
+- Distinguish absolute slope from percentage growth rate on single- and multi-series line charts.
+- Read dual-axis charts accurately without mixing left-axis and right-axis units, and spot visual distortions from truncated axes or uneven time gaps.
+- Convert pie chart angles (degrees) into percentages and absolute ₹ values using $1\% = 3.6^\circ$.
+- Compare segments across two pie charts with different totals without falling for the share-vs-value trap.
+- Combine metrics from bar + line combination charts with different units (e.g., volume in lakh units and price in ₹/unit).
+- Match calculation precision to MCQ option spread and apply a disciplined 60–90 second skip rule on DI sets.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts constantly review trend decks, monthly MIS dashboards, and client revenue-mix breakdowns. Those deliverables almost always arrive as line charts (monthly KPIs, margin trends), pie charts (cost or revenue mix), or combination charts (volume vs realisation). Reading a dual-axis chart backwards or mistaking a 3-percentage-point share gain for a 3% revenue gain leads to wrong client recommendations. In the PS OA and case interviews, chart-backed DI tests whether you can extract the exact signal under time pressure without getting fooled by visual tricks.
+
+## L0 Intuition
+
+Think of a **line chart** as a journey where each step has both a distance (absolute change) and a pace relative to where you started (percentage growth). Climbing from ₹100 crore to ₹140 crore (+₹40 crore, +40%) is a steeper percentage climb than going from ₹400 crore to ₹450 crore (+₹50 crore, +12.5%), even though the second line segment looks steeper on the page.
+
+Think of a **pie chart** as a pizza cut by angles. A 90-degree slice is always a quarter of that pizza—whether the pizza is a ₹400 crore firm or a ₹2,000 crore firm. When comparing two pies from different years, you are comparing slices from two different-sized pizzas: a smaller angle on a much larger pizza can still be more food than a big angle on a tiny pizza.
+
+## L1 Mechanics
+
+### 1. Line charts: slope, dual axes, and gaps
+
+| Feature | What it shows | Common trap |
+|---|---|---|
+| **Steepest upward slope** | Largest absolute change ($\text{New} - \text{Old}$) per period | Assuming steepest slope = highest % growth |
+| **Dual axes (left & right)** | Two series with different scales/units | Reading a right-axis line against the left-axis numbers |
+| **Non-zero baseline** | Y-axis starts above 0 (e.g., at 80) | Small 5% changes look like 50% jumps visually |
+| **Irregular x-axis / gaps** | Missing years or uneven intervals (e.g., 2020, 2022, 2025) | Treating a 2-year or 3-year gap as a 1-year growth rate |
+
+**Rule for line-chart growth:**
+- Absolute change = $y_2 - y_1$ (visual slope when x-intervals are equal).
+- Percentage growth = $\frac{y_2 - y_1}{y_1} \times 100$.
+- For a **dual-axis chart**, always trace the legend marker or colour to the matching axis label first. Never subtract a percentage on the right axis from a ₹ crore figure on the left axis.
+
+### 2. Pie charts: degrees to percent to value & two-pie comparisons
+
+Every full circle is $360^\circ = 100\%$:
+
+$$\text{Percent} = \frac{\text{Degrees}}{3.6}, \qquad \text{Degrees} = \text{Percent} \times 3.6$$
+
+Keep these anchor conversions in your head:
+- $90^\circ = 25\%$, $180^\circ = 50\%$, $36^\circ = 10\%$, $18^\circ = 5\%$, $72^\circ = 20\%$, $54^\circ = 15\%$, $108^\circ = 30\%$, $144^\circ = 40\%$.
+- **Absolute value:** $\text{Value} = \frac{\text{Percent}}{100} \times \text{Total} = \frac{\text{Degrees}}{360} \times \text{Total}$.
+
+**Two-pie comparisons:**
+Suppose Pie 1 has total $T_1$ with segment share $s_1\%$, and Pie 2 has total $T_2$ with segment share $s_2\%$.
+- Never compare $s_2$ and $s_1$ directly to claim absolute growth or decline.
+- **Exact ratio of segment values:**
+
+$$\frac{\text{Value}_2}{\text{Value}_1} = \frac{s_2}{s_1} \times \frac{T_2}{T_1}$$
+
+- If $T_2$ is 25% larger than $T_1$ ($\frac{T_2}{T_1} = 1.25$) and the share drops slightly from $20\%$ to $18\%$ ($\frac{s_2}{s_1} = 0.90$), the absolute value still changes by $0.90 \times 1.25 = 1.125$, i.e., **+12.5%**.
+
+### 3. Combination charts and multi-series with different units
+
+In business reports, you often see **bars** for volume or revenue and a **line** for margin %, price per unit, or headcount.
+- **Multiplicative link:** $\text{Revenue} = \text{Volume} \times \text{Price per unit}$, and $\text{EBITDA} = \text{Revenue} \times \text{EBITDA Margin}$.
+- **Unit alignment:** If Volume is in **lakh units** and Price is in **₹ per unit**, then $\text{Volume (lakh)} \times \text{Price (₹)} = \text{Revenue in ₹ lakh}$. Divide by $100$ to get **₹ crore**.
+- **Indexed series (Base = 100):** When two series have wildly different scales, charts sometimes index both to 100 in Year 1. An index value of 135 means +35% cumulative growth from the base year, *not* ₹135 crore.
+
+### 4. Estimating from charts: how much precision do you need?
+
+Before dividing messy numbers, look at the 4 MCQ options:
+
+| Option spread (gap between closest options) | Precision needed | Method |
+|---|---|---|
+| **Wide** (options >10% apart, e.g., 14%, 18%, 23%, 29%) | 1–2 significant figures | Round numerator and denominator to nearest clean number |
+| **Moderate** (options 3–10% apart, e.g., 14.2%, 15.5%, 16.8%, 18.0%) | 2–3 significant figures | Round to 2 digits and adjust for rounding direction |
+| **Tight** (options less than 3% apart, e.g., 14.4%, 14.7%, 15.0%, 15.3%) | Exact or cross-multiply | Use exact arithmetic or fraction comparison |
+
+**Direction-of-rounding check:** If you round the denominator *up* (making the fraction smaller) and still get 15.2%, the true value is slightly *above* 15.2%.
+
+### 5. Chart-backed DI sets and the skip rule
+
+A typical DI set gives 1 chart (or 2 linked charts) with 3 to 4 questions.
+- **20-second scan:** Read title, axes/legend, units, and totals before reading Q1.
+- **60–90 second budget per question:** Most sets have 2 fast questions (40–60s), 1 moderate question (60–90s), and 1 calculation-heavy trap (2+ min).
+- **The Skip Rule:** Skip (or mark for review) any single question that requires **4 or more multi-step ratios** across different series *and* has **tight MCQ options (less than 2% spread)**, unless an on-screen calculator is available. Banking 3 fast marks beats losing 3 minutes on 1 mark.
+
+<Callout type="hinglish" title="Line aur Pie ka golden rule">
+
+Pie chart mein har $1\%$ matlab $3.6^\circ$ hota hai—bas $36^\circ = 10\%$ yaad rakho, baaki sab seconds mein nikal jayega. Do pie charts compare karte waqt sirf percentage mat dekho; pehle dono ke totals check karo!
+
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+
+Check the PS OA interface instructions before starting the test: confirm whether a basic on-screen calculator is enabled, whether negative marking applies for wrong MCQs, and whether you can flag and revisit skipped questions within a section. Adjust your skip threshold accordingly—if there is no negative marking, never leave a skipped question blank at the end.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Line chart: steepest slope vs highest percentage growth" time="90 s" difficulty="easy">
+
+**Problem.** Aravalli Cement reported quarterly revenue (₹ crore) as: Q1 = 120, Q2 = 156, Q3 = 195, Q4 = 230. Which quarter-on-quarter (QoQ) transition had the steepest absolute slope, and what was the *highest* QoQ percentage growth rate?
+
+**Step 1. Absolute jumps (slope).**
+- Q1 to Q2: $156 - 120 = +36$ ₹ crore.
+- Q2 to Q3: $195 - 156 = +39$ ₹ crore (steepest visual slope).
+- Q3 to Q4: $230 - 195 = +35$ ₹ crore.
+
+**Step 2. Percentage growth rates.**
+- Q1 to Q2: $\frac{36}{120} \times 100 = 30.0\%$.
+- Q2 to Q3: $\frac{39}{156} \times 100 = \frac{1}{4} \times 100 = 25.0\%$.
+- Q3 to Q4: $\frac{35}{195} \times 100 \approx 17.9\%$.
+
+**Step 3. Conclusion.** Q2 to Q3 has the steepest absolute slope (+₹39 crore), but Q1 to Q2 has the highest percentage growth (30.0%) because its base (120) is smaller.
+
+<Result expr="pct_change(120, 156)" value={30} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Dual-axis chart: combining Revenue and EBITDA margin" time="90 s" difficulty="medium">
+
+**Problem.** A dual-axis chart for Deccan Freight plots Revenue (left axis, ₹ crore) and EBITDA Margin (right axis, %). In FY24, Revenue = ₹640 crore and EBITDA Margin = 12.5%. In FY25, Revenue = ₹750 crore and EBITDA Margin = 16.0%. By what percentage did EBITDA (in ₹ crore) grow from FY24 to FY25?
+
+**Step 1. Convert each year to ₹ crore EBITDA.**
+- FY24 EBITDA: $640 \times 12.5\% = 640 \times \frac{1}{8} = ₹80\text{ crore}$.
+- FY25 EBITDA: $750 \times 16.0\% = 750 \times 0.16 = ₹120\text{ crore}$.
+
+**Step 2. Compute percentage growth in EBITDA.**
+- Growth = $\frac{120 - 80}{80} \times 100 = \frac{40}{80} \times 100 = 50\%$.
+
+**Step 3. Sanity check.** Revenue grew by $\frac{750}{640} \approx 1.172$ (+17.2%) and margin grew by $\frac{16}{12.5} = 1.28$ (+28%). Multiplying: $1.172 \times 1.28 = 1.50$, confirming 50% growth.
+
+<Result expr="pct_change(640*0.125, 750*0.16)" value={50} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Pie chart: converting degrees to percent and ₹ value" time="60 s" difficulty="easy">
+
+**Problem.** Sahyadri Dairy's annual operating cost is ₹900 crore. In a pie chart of cost breakdown, Raw Milk occupies a $144^\circ$ slice. What is the Raw Milk cost in ₹ crore?
+
+**Step 1. Degrees to percent.**
+- $144^\circ \div 3.6 = 40\%$ (shortcut: $144^\circ = 4 \times 36^\circ = 4 \times 10\% = 40\%$).
+
+**Step 2. Percent to absolute value.**
+- $40\% \text{ of } ₹900\text{ crore} = 0.40 \times 900 = ₹360\text{ crore}$.
+
+**Direct fraction check.** $\frac{144}{360} = \frac{2}{5}$, and $\frac{2}{5} \times 900 = 360$.
+
+<Result expr="900 * (144 / 360)" value={360} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Two-pie comparison: absolute growth when totals differ" time="90 s" difficulty="medium">
+
+**Problem.** Cauvery Auto Components shows its revenue mix in two pie charts. In FY24, total revenue was ₹1,200 crore and Exports were 25%. In FY25, total revenue grew to ₹1,500 crore and Exports were 28%. By what percentage did Export revenue (in ₹ crore) grow?
+
+**Step 1. Find absolute Exports in each year.**
+- FY24 Exports = $25\% \times 1,200 = ₹300\text{ crore}$.
+- FY25 Exports = $28\% \times 1,500 = (30\% - 2\%) \times 1,500 = 450 - 30 = ₹420\text{ crore}$.
+
+**Step 2. Compute percentage growth.**
+- Growth = $\frac{420 - 300}{300} \times 100 = \frac{120}{300} \times 100 = 40\%$.
+
+**Shortcut.** $\frac{\text{Share}_2}{\text{Share}_1} \times \frac{\text{Total}_2}{\text{Total}_1} = \frac{28}{25} \times \frac{1500}{1200} = 1.12 \times 1.25 = 1.40$, so +40%. Notice that the share rose only 3 percentage points, yet absolute exports jumped 40%.
+
+<Result expr="pct_change(1200*0.25, 1500*0.28)" value={40} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Combination chart: mixing MW capacity and ₹ lakh/MW" time="90 s" difficulty="medium">
+
+**Problem.** A combination chart for Konkan Renewables shows Installed Capacity (bars, in MW) and Annual Revenue per MW (line, in ₹ lakh/MW). In FY23, capacity was 400 MW at ₹65 lakh/MW. In FY25, capacity rose to 550 MW at ₹60 lakh/MW. By how many ₹ crore did total annual revenue increase from FY23 to FY25?
+
+**Step 1. Compute total revenue in ₹ lakh.**
+- FY23 Revenue = $400 \times 65 = 26,000\text{ ₹ lakh}$.
+- FY25 Revenue = $550 \times 60 = 33,000\text{ ₹ lakh}$.
+
+**Step 2. Convert to ₹ crore ($1\text{ crore} = 100\text{ lakh}$).**
+- FY23 Revenue = ₹260 crore.
+- FY25 Revenue = ₹330 crore.
+
+**Step 3. Find the increase.**
+- Increase = $330 - 260 = ₹70\text{ crore}$.
+
+<Result expr="(550*60 - 400*65)/100" value={70} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Estimating from charts based on MCQ option spread" time="60 s" difficulty="medium">
+
+**Problem.** From a bar-and-line chart for Marwar Retail, FY25 Revenue is ₹1,960 crore and Operating Profit is ₹287 crore. MCQ options for Operating Margin are: (A) 11.2%, (B) 14.6%, (C) 17.8%, (D) 21.4%. How fast can you pick the right option?
+
+**Step 1. Check option spread.**
+- Options are ~3.2 percentage points apart (over 20% relative spread). Two significant figures are more than enough.
+
+**Step 2. Round cleanly.**
+- Round 1,960 up to 2,000 (+2%), and 287 up to 290 (+1%).
+- $\frac{290}{2,000} = \frac{14.5}{100} = 14.5\%$.
+
+**Step 3. Pick and verify.**
+- 14.5% points directly to (B) 14.6%. No long division needed. Exact check: $\frac{287}{1,960} \times 100 \approx 14.6\%$.
+
+<Result expr="round(pct(287, 1960), 1)" value={14.6} unit="%" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Confusing steepest line with highest growth %:** A jump from 400 to 460 (+60) looks steeper than 100 to 130 (+30), yet the first is 15% growth and the second is 30% growth.
+- **Mixing dual axes:** Reading a percentage line off the left ₹ crore axis, or subtracting two numbers that sit on different axes.
+- **Ignoring pie totals in two-pie sets:** Seeing a slice shrink from 30% to 25% and assuming its ₹ value fell, even when the pie total doubled.
+- **Degrees vs percent mix-up:** Treating a $72^\circ$ slice as 72% instead of $72 / 3.6 = 20\%$.
+- **Lakh vs crore slip in combination charts:** Multiplying lakh units by ₹/unit gives ₹ lakh; forgetting to divide by 100 turns ₹70 crore into ₹7,000 crore.
+- **Over-calculating on wide options:** Spending 90 seconds on long division to 2 decimal places when the options are 5 percentage points apart.
+
+## Practice questions
+
+Work through these chart-backed DI sets using the 20-second scan and option-spread estimation before checking the hints.
+
+<PracticeSet lesson="m5-di-line-pie" />
+
+## Mini quiz
+
+Time yourself (10 minutes for 10 questions) and apply the skip rule if any calculation feels too heavy.
+
+<MiniQuiz lesson="m5-di-line-pie" />
+
+## L3 Interview angle
+
+In PS case and technical interviews, you will rarely get a neat MCQ—instead, the interviewer slides a printed line or pie chart across the table and asks, "What stands out to you, and what is the risk?" They are testing two things: whether you check axes, units, and base totals before speaking, and whether you can translate a visual trend into a crisp business insight (e.g., "Revenue grew 25%, but margin fell 300 bps, so profit barely moved").
+
+<InterviewAngle lesson="m5-di-line-pie" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "khan-stats", note: "Reading and interpreting graphs, distributions, and visual data" },
+  { link: "zerodha-varsity", note: "Fundamental Analysis — reading financial charts and ratios in an Indian market context" },
+  { link: "cfi-resources", note: "Financial ratios, margin analysis, and charting best practices" },
+  { link: "mospi-home", note: "Official Indian macroeconomic time-series and statistical releases" }
+]} />

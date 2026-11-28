@@ -1,0 +1,646 @@
+{
+  "lesson": "m3-profitability-framework",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-profitability-framework-p01",
+      "module": "m3",
+      "topic": "diagnostic-order",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A client says, 'Our net profit fell 18% this year.' What is the **first** diagnostic filter you should apply before proposing any solution?",
+      "options": [
+        "Check whether the drop was driven by lower revenue or higher costs",
+        "Recommend cutting SG&A headcount by 10% immediately",
+        "Launch a new premium SKU to boost average selling price",
+        "Renegotiate raw material contracts with top three suppliers"
+      ],
+      "correctIndex": 0,
+      "hint": "Eliminate half of the profit tree before diving into sub-branches.",
+      "solutionSteps": [
+        "Profit equals Revenue minus Costs.",
+        "The first filter is always Revenue vs Cost: determine which side moved (or whether costs grew faster than revenue) before diagnosing root causes or proposing levers."
+      ],
+      "commonMistake": "Jumping straight to cost-cutting before verifying whether the issue is actually a revenue or mix problem.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["profit-tree", "diagnostic-order"]
+    },
+    {
+      "id": "m3-profitability-framework-p02",
+      "module": "m3",
+      "topic": "profit-tree",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A packaged-tea brand sells **5 lakh** packs at **₹120** per pack. Variable cost is **₹75** per pack and annual fixed costs are **₹1.40 crore**. What is the annual profit (in ₹ crore)?",
+      "answer": 0.85,
+      "check": "round(5*(120-75)/100 - 1.4, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Compute unit contribution first, multiply by 5 lakh units (remember 100 lakh = 1 crore), then subtract fixed costs.",
+      "solutionSteps": [
+        "Unit contribution = ₹120 - ₹75 = ₹45 per pack.",
+        "Total contribution = 5 lakh × ₹45 = ₹225 lakh = ₹2.25 crore.",
+        "Profit = ₹2.25 crore - ₹1.40 crore = ₹0.85 crore."
+      ],
+      "commonMistake": "Misconverting lakh to crore (dividing by 10 instead of 100).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["profit-tree", "unit-economics"]
+    },
+    {
+      "id": "m3-profitability-framework-p03",
+      "module": "m3",
+      "topic": "diagnostic-order",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A biscuit manufacturer's gross margin dropped by 300 bps this year. Benchmarking shows all three listed peers saw gross margins fall by 280–320 bps over the same period. What does this tell you?",
+      "options": [
+        "The margin drop is primarily an industry-wide shock rather than a company-specific failure",
+        "The company's factory workers are less productive than peers",
+        "The company must have lost market share to unorganised players",
+        "The company's accounting policy for depreciation changed"
+      ],
+      "correctIndex": 0,
+      "hint": "Compare the client's movement against peer movement in the same period.",
+      "solutionSteps": [
+        "When peers experience the exact same 280–320 bps gross margin compression, the driver is external/industry-wide (such as wheat or edible oil inflation).",
+        "This shifts your focus from internal factory blame to industry-level responses like selective price hikes or hedging."
+      ],
+      "commonMistake": "Blaming management execution for a sector-wide commodity cycle.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["peer-benchmarking", "diagnostic-order"]
+    },
+    {
+      "id": "m3-profitability-framework-p04",
+      "module": "m3",
+      "topic": "mix-shift",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A firm sells Product A (40% gross margin) and Product B (20% gross margin). Last year each made up 50% of sales. This year Product A fell to **30%** of sales and Product B rose to **70%**, while product-level margins stayed unchanged. What is this year's blended gross margin (%)?",
+      "answer": 26,
+      "check": "0.30*40 + 0.70*20",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Weight each product's gross margin by its new revenue share.",
+      "solutionSteps": [
+        "Blended GM = (0.30 × 40%) + (0.70 × 20%).",
+        "Blended GM = 12% + 14% = 26% (down from 30% last year purely due to mix)."
+      ],
+      "commonMistake": "Taking a simple unweighted average of 40% and 20% (which stays 30%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["mix-shift", "margins"]
+    },
+    {
+      "id": "m3-profitability-framework-p05",
+      "module": "m3",
+      "topic": "revenue-drivers",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An appliance firm has a list price of **₹500** per unit and sells **20,000** units. Half the units are sold at a **10%** trade discount and the other half at a **20%** trade discount. What is net realised revenue (in ₹ lakh)?",
+      "answer": 85,
+      "check": "(10000*500*0.9 + 10000*500*0.8)/100000",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Compute realised price for each 10,000-unit tranche, sum them, and divide by 1,00,000 for ₹ lakh.",
+      "solutionSteps": [
+        "First 10,000 units at 10% discount: 10,000 × ₹450 = ₹45,00,000 = ₹45 lakh.",
+        "Next 10,000 units at 20% discount: 10,000 × ₹400 = ₹40,00,000 = ₹40 lakh.",
+        "Total net realised revenue = ₹45 lakh + ₹40 lakh = ₹85 lakh."
+      ],
+      "commonMistake": "Multiplying gross revenue (₹100 lakh) by 30% total discount instead of the 15% average discount.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["price", "revenue-drivers"]
+    },
+    {
+      "id": "m3-profitability-framework-p06",
+      "module": "m3",
+      "topic": "channel-cut",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Based on the regional profitability table below, which region is generating a **net loss**?",
+      "data": {
+        "kind": "table",
+        "title": "Regional P&L Cut (FY25)",
+        "columns": ["Region", "Revenue (₹ cr)", "Contribution Margin (%)", "Regional Fixed Cost (₹ cr)"],
+        "rows": [
+          ["North", 60, 25, 9],
+          ["West", 50, 22, 8],
+          ["South", 40, 20, 9],
+          ["East", 30, 24, 5]
+        ],
+        "unit": "₹ cr"
+      },
+      "options": [
+        "South",
+        "East",
+        "West",
+        "North"
+      ],
+      "correctIndex": 0,
+      "hint": "For each region, compute (Revenue × Contribution Margin %) minus Regional Fixed Cost.",
+      "solutionSteps": [
+        "North: 60 × 0.25 - 9 = +₹6.0 cr.",
+        "West: 50 × 0.22 - 8 = +₹3.0 cr.",
+        "South: 40 × 0.20 - 9 = 8 - 9 = -₹1.0 cr.",
+        "East: 30 × 0.24 - 5 = 7.2 - 5 = +₹2.2 cr."
+      ],
+      "commonMistake": "Judging performance by revenue size alone (South has higher revenue than East, yet loses money).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["region-cut", "margins"]
+    },
+    {
+      "id": "m3-profitability-framework-p07",
+      "module": "m3",
+      "topic": "lever-sizing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A mid-cap food company generates **₹180 crore** in revenue at an **11.5%** EBITDA margin, while peers average **15.0%**. What is the annual EBITDA gap (in ₹ crore) against the peer benchmark?",
+      "answer": 6.3,
+      "check": "round(180*(0.15 - 0.115), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Multiply current revenue by the margin difference in decimal form.",
+      "solutionSteps": [
+        "Margin gap = 15.0% - 11.5% = 3.5 percentage points (0.035).",
+        "EBITDA gap = ₹180 crore × 0.035 = ₹6.30 crore."
+      ],
+      "commonMistake": "Dividing 11.5 by 15.0 instead of multiplying the percentage-point gap by revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["peer-benchmarking", "lever-sizing"]
+    },
+    {
+      "id": "m3-profitability-framework-p08",
+      "module": "m3",
+      "topic": "lever-sizing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has **₹250 crore** revenue and **₹25 crore** EBITDA (10.0% margin). It raises prices by **2.0%** with zero volume loss and unchanged costs. What is the new EBITDA margin (%)? Round to two decimal places.",
+      "answer": 11.76,
+      "check": "round(ebitda_margin(25 + 250*0.02, 250*1.02)*100, 2)",
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "Remember that a pure price increase adds to BOTH EBITDA and Revenue.",
+      "solutionSteps": [
+        "Price uplift = ₹250 cr × 2.0% = ₹5.0 cr.",
+        "New EBITDA = ₹25 cr + ₹5 cr = ₹30 cr; New Revenue = ₹250 cr + ₹5 cr = ₹255 cr.",
+        "New EBITDA margin = 30 / 255 = 11.76%."
+      ],
+      "commonMistake": "Adding 2.0 percentage points directly to 10.0% (getting 12.0%) and forgetting that the denominator (revenue) also increased to ₹255 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["price", "lever-sizing"]
+    },
+    {
+      "id": "m3-profitability-framework-p09",
+      "module": "m3",
+      "topic": "lever-sizing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "On **₹250 crore** of revenue, a firm's COGS is **₹160 crore** (64% of revenue). Vendor consolidation reduces COGS by **3.5%**. What is the annual EBITDA uplift (in ₹ crore)?",
+      "answer": 5.6,
+      "check": "round(160*0.035, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Apply the 3.5% saving to the COGS base (₹160 cr), not to revenue.",
+      "solutionSteps": [
+        "COGS base = ₹160 crore.",
+        "Procurement saving = ₹160 crore × 3.5% = ₹5.60 crore, which flows straight to EBITDA."
+      ],
+      "commonMistake": "Applying 3.5% to revenue (₹250 cr) instead of COGS (₹160 cr).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["procurement", "lever-sizing"]
+    },
+    {
+      "id": "m3-profitability-framework-p10",
+      "module": "m3",
+      "topic": "cost-structure",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A manufacturer has **₹60 crore** of fixed costs and a **40%** contribution margin. If revenue drops from **₹200 crore** to **₹170 crore** (with unit price and unit variable cost unchanged), by how many ₹ crore does EBITDA fall?",
+      "answer": 12,
+      "check": "round((200 - 170)*0.40, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Fixed costs do not change when revenue falls; only contribution changes.",
+      "solutionSteps": [
+        "Revenue drop = ₹200 cr - ₹170 cr = ₹30 cr.",
+        "Since contribution margin is 40% and fixed costs stay at ₹60 cr, EBITDA falls by ₹30 cr × 40% = ₹12.0 crore."
+      ],
+      "commonMistake": "Assuming EBITDA falls by the old EBITDA margin instead of the contribution margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["cost-structure", "operating-leverage"]
+    },
+    {
+      "id": "m3-profitability-framework-p11",
+      "module": "m3",
+      "topic": "diagnostic-order",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "During a profitability diagnosis, you discover that a ₹4.5 crore expense spike in Q2 came from a one-time boiler explosion and 3-week plant shutdown. How should you treat this in your analysis?",
+      "options": [
+        "Isolate it as a one-off item to compute underlying run-rate EBITDA before diagnosing structural gaps",
+        "Annualise the ₹4.5 crore loss across all four quarters to project next year's costs",
+        "Recommend exiting the business line immediately because Q2 was unprofitable",
+        "Ignore it completely and do not mention it to the CFO"
+      ],
+      "correctIndex": 0,
+      "hint": "Use the One-off vs Structural filter.",
+      "solutionSteps": [
+        "A boiler explosion is a non-recurring (one-off) event.",
+        "Separate it to see the true underlying run-rate margin, while noting safety/insurance controls as a risk mitigation."
+      ],
+      "commonMistake": "Building a permanent cost-cutting plan around a one-time expense.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["diagnostic-order"]
+    },
+    {
+      "id": "m3-profitability-framework-p12",
+      "module": "m3",
+      "topic": "channel-cut",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An apparel brand generates **₹60 crore** on E-commerce at a **35%** gross margin. Marketplace commissions are **12%** of revenue, returns and shipping are **8%** of revenue, and channel performance marketing is **₹4.5 crore**. What is the net E-commerce channel profit (in ₹ crore)?",
+      "answer": 4.5,
+      "check": "round(60*(0.35 - 0.12 - 0.08) - 4.5, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Subtract commission % and return/shipping % from gross margin % to get net contribution %, then subtract marketing.",
+      "solutionSteps": [
+        "Net contribution margin = 35% - 12% - 8% = 15%.",
+        "Net contribution = ₹60 cr × 15% = ₹9.0 cr.",
+        "Less channel marketing = ₹9.0 cr - ₹4.5 cr = ₹4.50 crore."
+      ],
+      "commonMistake": "Stopping at gross margin (35%) and ignoring channel-specific commissions, returns, and marketing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["channel-cut", "margins"]
+    },
+    {
+      "id": "m3-profitability-framework-p13",
+      "module": "m3",
+      "topic": "lever-sizing",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A ₹20 snack pack weighs **50g** and costs **₹11** in raw materials per pack. Management reduces pack weight by **10%** (to 45g), cutting raw material cost proportionally by **10%**, while keeping price at ₹20 and annual volume at **1 crore** packs. What is the annual profit gain (in ₹ lakh)?",
+      "answer": 110,
+      "check": "round(100*(11*0.10), 2)",
+      "tolerance": 0.1,
+      "unit": "₹ lakh",
+      "hint": "Compute the raw material saving per pack, then multiply by 100 lakh packs.",
+      "solutionSteps": [
+        "Raw material saving per pack = 10% × ₹11 = ₹1.10 per pack.",
+        "1 crore packs = 100 lakh packs.",
+        "Annual profit gain = 100 lakh × ₹1.10 = ₹110 lakh (₹1.10 crore)."
+      ],
+      "commonMistake": "Taking 10% of the ₹20 selling price instead of 10% of the ₹11 raw material cost.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["price", "lever-sizing"]
+    },
+    {
+      "id": "m3-profitability-framework-p14",
+      "module": "m3",
+      "topic": "margins",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a common-size P&L, revenue grew 20% YoY, COGS rose from 52% to 58% of revenue, and SG&A fell from 18% to 16% of revenue. Which statement is **true**?",
+      "options": [
+        "EBITDA margin fell by 4 percentage points, driven by COGS inflation outpacing SG&A leverage",
+        "EBITDA margin rose by 4 percentage points because revenue grew 20%",
+        "SG&A costs fell in absolute ₹ crore terms",
+        "Gross margin improved by 6 percentage points"
+      ],
+      "correctIndex": 0,
+      "hint": "Sum the percentage-point impacts on EBITDA margin: -6 pp from COGS and +2 pp from SG&A.",
+      "solutionSteps": [
+        "COGS increased by +6 percentage points of revenue (hurting margin by -6 pp).",
+        "SG&A fell by -2 percentage points of revenue (helping margin by +2 pp).",
+        "Net EBITDA margin change = -6 + 2 = -4 percentage points (400 bps compression)."
+      ],
+      "commonMistake": "Assuming SG&A falling as a % of revenue means SG&A fell in absolute ₹ terms (with +20% revenue, 16% of 1.20 = 19.2% of old revenue, so absolute SG&A actually rose).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["margins", "cost-structure"]
+    },
+    {
+      "id": "m3-profitability-framework-p15",
+      "module": "m3",
+      "topic": "cost-structure",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A factory sells a component at ₹400/unit with ₹240/unit variable cost. Management can add **₹4.8 crore** in annual fixed automation costs to cut variable cost by **₹40/unit**. At what annual volume (in lakh units) is total profit identical before and after automation?",
+      "answer": 12,
+      "check": "round(480 / 40, 2)",
+      "tolerance": 0.01,
+      "unit": "lakh units",
+      "hint": "Set incremental fixed cost (₹480 lakh) equal to variable cost saving per unit (₹40) times volume.",
+      "solutionSteps": [
+        "Extra annual fixed cost = ₹4.8 crore = ₹480 lakh.",
+        "Variable cost saving per unit = ₹40.",
+        "Indifference volume = ₹480 lakh / ₹40 = 12 lakh units."
+      ],
+      "commonMistake": "Dividing ₹4.8 crore by the new unit contribution (₹200) instead of the ₹40 per-unit saving.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["cost-structure", "productivity"]
+    },
+    {
+      "id": "m3-profitability-framework-p16",
+      "module": "m3",
+      "topic": "interview-close",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When asked to deliver a 30-second executive close in a profitability case, what should you state **first**?",
+      "options": [
+        "Your clear, answer-first recommendation with the quantified target impact",
+        "A chronological summary of every question you asked during the case",
+        "The full list of assumptions you made about depreciation and tax",
+        "A disclaimer that more data is needed before taking any view"
+      ],
+      "correctIndex": 0,
+      "hint": "Think Pyramid Principle: lead with the answer.",
+      "solutionSteps": [
+        "Executives and PS interviewers want an answer-first close.",
+        "State the recommendation in sentence 1, back it with 2–3 quantified drivers, name the top risk + mitigation, and state the immediate next step."
+      ],
+      "commonMistake": "Walking chronologically through your discovery process instead of leading with the recommendation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["interview-close"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-profitability-framework-q01",
+      "module": "m3",
+      "topic": "profit-tree",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which set of drivers forms a **MECE** breakdown of a company's total profit?",
+      "options": [
+        "Revenue (Price × Volume across mix) minus Costs (Variable + Fixed)",
+        "Gross margin minus Marketing spend minus Interest",
+        "Revenue minus Headcount minus Raw Materials",
+        "Market share times Market size minus Taxes"
+      ],
+      "correctIndex": 0,
+      "hint": "Every rupee of revenue and every rupee of cost must be captured without overlap.",
+      "solutionSteps": [
+        "Profit = Revenue - Costs.",
+        "Splitting Revenue into Price × Volume (across product/customer mix) and Costs into Variable + Fixed is mutually exclusive and collectively exhaustive."
+      ],
+      "commonMistake": "Listing only partial cost buckets (like headcount + raw materials) and missing overheads or freight.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["profit-tree"]
+    },
+    {
+      "id": "m3-profitability-framework-q02",
+      "module": "m3",
+      "topic": "profit-tree",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A beverage firm sells **20 lakh** bottles at **₹80** per bottle, with variable cost of **₹50** per bottle and fixed costs of **₹3.50 crore**. What is total profit (in ₹ crore)?",
+      "answer": 2.5,
+      "check": "round(20*(80-50)/100 - 3.5, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Total contribution = 20 lakh × (80 - 50) = 600 lakh = ₹6.00 crore.",
+      "solutionSteps": [
+        "Unit contribution = ₹80 - ₹50 = ₹30.",
+        "Total contribution = 20 lakh × ₹30 = ₹600 lakh = ₹6.00 crore.",
+        "Profit = ₹6.00 crore - ₹3.50 crore = ₹2.50 crore."
+      ],
+      "commonMistake": "Forgetting to subtract fixed costs after computing contribution.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["profit-tree"]
+    },
+    {
+      "id": "m3-profitability-framework-q03",
+      "module": "m3",
+      "topic": "mix-shift",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A retailer's high-margin category (50% GM) drops from 40% to **20%** of sales, while its low-margin category (25% GM) rises from 60% to **80%** of sales. By how many **percentage points** did the blended gross margin fall?",
+      "answer": 5,
+      "check": "round((0.4*50 + 0.6*25) - (0.2*50 + 0.8*25), 2)",
+      "tolerance": 0.01,
+      "unit": "percentage points",
+      "hint": "Compute old blended GM and new blended GM, then take the difference.",
+      "solutionSteps": [
+        "Old blended GM = 0.40 × 50% + 0.60 × 25% = 20% + 15% = 35%.",
+        "New blended GM = 0.20 × 50% + 0.80 × 25% = 10% + 20% = 30%.",
+        "Drop = 35% - 30% = 5 percentage points."
+      ],
+      "commonMistake": "Confusing a 5 percentage-point drop with a 5% relative drop.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["mix-shift"]
+    },
+    {
+      "id": "m3-profitability-framework-q04",
+      "module": "m3",
+      "topic": "diagnostic-order",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why should you test **Company vs Industry** before recommending an aggressive price hike to fix falling margins?",
+      "options": [
+        "If peers are discounting in a weak demand environment, a unilateral price hike will trigger severe volume loss",
+        "Because industry data determines your depreciation schedule",
+        "Because fixed costs depend on competitor margins",
+        "To avoid calculating unit contribution margin"
+      ],
+      "correctIndex": 0,
+      "hint": "Pricing power depends on what competitors are doing.",
+      "solutionSteps": [
+        "If the whole industry is facing input inflation and passing it on, a price hike is feasible.",
+        "If peers are cutting prices to defend share, raising prices unilaterally will cause customers to switch."
+      ],
+      "commonMistake": "Assuming price elasticity is zero without checking competitor pricing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["diagnostic-order", "peer-benchmarking"]
+    },
+    {
+      "id": "m3-profitability-framework-q05",
+      "module": "m3",
+      "topic": "case-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the P&L summary below, how many ₹ crore of FY25 EBITDA were lost due to margin compression compared with maintaining FY24's **15.0%** EBITDA margin?",
+      "data": {
+        "kind": "table",
+        "title": "Summary P&L (₹ cr)",
+        "columns": ["Metric", "FY24", "FY25"],
+        "rows": [
+          ["Revenue", 300, 350],
+          ["EBITDA", 45, 42],
+          ["EBITDA Margin (%)", 15.0, 12.0]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 10.5,
+      "check": "round(350*0.15 - 42, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Compute what FY25 EBITDA would have been at 15.0% of ₹350 crore, then subtract actual FY25 EBITDA (₹42 crore).",
+      "solutionSteps": [
+        "Target FY25 EBITDA at 15.0% margin = ₹350 cr × 0.15 = ₹52.5 crore.",
+        "Actual FY25 EBITDA = ₹42.0 crore.",
+        "EBITDA gap = ₹52.5 cr - ₹42.0 cr = ₹10.5 crore."
+      ],
+      "commonMistake": "Comparing FY24 EBITDA (₹45 cr) directly with FY25 EBITDA (₹42 cr) and reporting ₹3 crore, which ignores the extra ₹50 crore of revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["case-math", "margins"]
+    },
+    {
+      "id": "m3-profitability-framework-q06",
+      "module": "m3",
+      "topic": "lever-sizing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A food processor spends **₹210 crore** on raw materials and packaging. A dual-sourcing program cuts that spend by **4.0%**. What is the annual EBITDA uplift (in ₹ crore)?",
+      "answer": 8.4,
+      "check": "round(210*0.04, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Multiply ₹210 crore by 4.0%.",
+      "solutionSteps": [
+        "Raw material and packaging spend base = ₹210 crore.",
+        "Procurement saving = ₹210 crore × 4.0% = ₹8.40 crore, flowing directly to EBITDA."
+      ],
+      "commonMistake": "Confusing 4% of raw material spend with 4% of revenue.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["procurement", "lever-sizing"]
+    },
+    {
+      "id": "m3-profitability-framework-q07",
+      "module": "m3",
+      "topic": "lever-sizing",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A product sells for **₹100/unit** with **₹60/unit** variable cost, and current volume is **10 lakh** units (total contribution = ₹400 lakh). If a **5%** price hike reduces volume by **8%**, what is the new total contribution (in ₹ lakh)?",
+      "answer": 414,
+      "check": "round(10*0.92*(105 - 60), 2)",
+      "tolerance": 0.1,
+      "unit": "₹ lakh",
+      "hint": "Compute new price (₹105), new unit contribution (₹105 - ₹60), and new volume (9.2 lakh units).",
+      "solutionSteps": [
+        "New price = ₹100 × 1.05 = ₹105; unit variable cost stays ₹60, so new unit contribution = ₹45.",
+        "New volume = 10 lakh × (1 - 0.08) = 9.2 lakh units.",
+        "New total contribution = 9.2 lakh × ₹45 = ₹414 lakh (an increase of ₹14 lakh despite lower volume)."
+      ],
+      "commonMistake": "Assuming an 8% volume drop outweighs a 5% price hike without checking unit contribution.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["price", "volume", "lever-sizing"]
+    },
+    {
+      "id": "m3-profitability-framework-q08",
+      "module": "m3",
+      "topic": "channel-cut",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A channel cut shows Quick Commerce is currently -₹1.5 crore net profit, while General Trade is +₹8.0 crore. Before recommending an immediate exit from Quick Commerce, what should you check?",
+      "options": [
+        "Whether renegotiating slotting fees, raising pack sizes, or accounting for new-customer trial makes it viable",
+        "Whether General Trade can absorb ₹1.5 crore of Quick Commerce fixed rent",
+        "Whether Quick Commerce customers also buy from the same company's B2B fleet",
+        "Whether switching accounting from Ind AS to cash basis removes the loss"
+      ],
+      "correctIndex": 0,
+      "hint": "Exiting a fast-growing channel is a last resort; test turnaround levers and strategic value first.",
+      "solutionSteps": [
+        "Before exiting a channel, test whether higher-margin multipacks, minimum order values, or renegotiated slotting fees can turn contribution positive.",
+        "Also check if Quick Commerce drives brand discovery that lifts General Trade sales."
+      ],
+      "commonMistake": "Automatically recommending shutting down any unprofitable channel on first sight.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["channel-cut"]
+    },
+    {
+      "id": "m3-profitability-framework-q09",
+      "module": "m3",
+      "topic": "lever-sizing",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A firm's plant labour cost is **₹36 crore** per year. A shift-optimisation tool cuts labour cost by **15%**, but requires an annual software and maintenance fee of **₹1.80 crore**. What is the net annual EBITDA saving (in ₹ crore)?",
+      "answer": 3.6,
+      "check": "round(36*0.15 - 1.8, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Compute gross labour saving (15% of ₹36 crore) and subtract the ₹1.80 crore ongoing fee.",
+      "solutionSteps": [
+        "Gross labour saving = ₹36 crore × 0.15 = ₹5.40 crore.",
+        "Less annual software & maintenance fee = ₹5.40 crore - ₹1.80 crore = ₹3.60 crore net EBITDA saving."
+      ],
+      "commonMistake": "Reporting the gross saving (₹5.40 cr) without netting off the recurring implementation/tool cost.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["productivity", "lever-sizing"]
+    },
+    {
+      "id": "m3-profitability-framework-q10",
+      "module": "m3",
+      "topic": "mix-shift",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which scenario best illustrates **adverse mix shift**?",
+      "options": [
+        "Total revenue grows 15%, but blended gross margin falls because growth came from low-margin entry packs",
+        "Raw material prices rise 10% across all SKUs equally",
+        "Factory rent increases by ₹1 crore upon lease renewal",
+        "A one-time legal settlement reduces net profit in Q4"
+      ],
+      "correctIndex": 0,
+      "hint": "Mix shift happens when the share of lower-margin products, customers, or channels increases.",
+      "solutionSteps": [
+        "Blended gross margin is the revenue-weighted average of individual SKU margins.",
+        "Even if every SKU keeps its exact same unit margin, shifting revenue share toward lower-margin entry packs pulls down the company's blended margin."
+      ],
+      "commonMistake": "Confusing mix shift (a change in revenue weights) with cost inflation (a drop in per-unit margin).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["mix-shift"]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "lesson": "m3-hypothesis-driven",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-hypothesis-driven-i01",
+      "category": "case",
+      "question": "A fictional Indian two-wheeler dealer group saw its regional market share drop by 2 percentage points even though total units sold only dipped slightly. How do you start?",
+      "whatInterviewerIsTesting": "Whether you immediately anchor with a structured, falsifiable X–Y–Z hypothesis instead of asking random open-ended questions.",
+      "modelAnswer": "I would start with a MECE split across vehicle segments (motorcycles vs scooters), geographies, and dealer outlets, then lead with an initial hypothesis: 'My hypothesis is that the share loss is concentrated in a specific segment—such as 125cc commuter scooters—due to either stock-outs or slower financing turnaround, because the overall market grew 10% while our total units dipped. I will test this first by checking unit sales and market share split by motorcycles versus scooters over the last two years.'",
+      "followUps": [
+        {
+          "q": "The data shows motorcycle share is flat at 16%, and scooter share dropped from 14% to 10%. What do you say next?",
+          "a": "That confirms 100% of the share loss is in scooters. My updated hypothesis is that we are losing scooter buyers either at the top of the funnel (footfall) or inside the showroom (variant availability or NBFC loan approval speed). I would ask for showroom walk-in conversion and NBFC loan turnaround times for scooters next."
+        },
+        {
+          "q": "What if you only had 2 hours to check one thing?",
+          "a": "I would check scooter inventory stock-outs and loan turnaround time in the DMS/CRM logs first, because those are internal operational levers available immediately and directly explain lost conversions."
+        }
+      ],
+      "commonMistakes": [
+        "Asking for 10 different datasets before stating any hypothesis.",
+        "Assuming share fell across all segments without checking segment-level growth."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-hypothesis-driven-i02",
+      "category": "technical",
+      "question": "Isn't starting with a hypothesis biased? Why not look at all the data neutrally first?",
+      "whatInterviewerIsTesting": "Whether you understand the difference between confirmation bias and falsifiable hypothesis testing.",
+      "modelAnswer": "Starting with a hypothesis creates bias only if you try to prove yourself right. In consulting, a hypothesis is a falsifiable starting point—we write down the exact kill criteria before pulling data so we can disprove it fast. Under tight client deadlines, open-ended exploration wastes days on low-impact tables. Pairing a MECE issue tree with a prioritised hypothesis gives us both completeness and speed.",
+      "followUps": [
+        {
+          "q": "How do you make sure you don't miss the real root cause if your first hypothesis is wrong?",
+          "a": "Because the hypothesis sits on top of a MECE issue tree. If the data kills Branch 1, the tree already maps Branches 2 and 3, so we pivot cleanly without starting from scratch."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'we only look at data that supports our hypothesis'.",
+        "Failing to mention MECE coverage or pre-set kill criteria."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-hypothesis-driven-i03",
+      "category": "case",
+      "question": "Suppose your initial hypothesis in a case is completely wrong based on the exhibit I just handed you. How do you handle that?",
+      "whatInterviewerIsTesting": "Intellectual honesty, composure under pressure, and ability to pivot without defending sunk effort.",
+      "modelAnswer": "I would acknowledge the disproof in one clear sentence, state what the exhibit actually shows, and immediately propose the revised hypothesis. For example: 'The exhibit disproves my hypothesis that walk-in footfall fell—footfall actually grew 8%, while average bill value dropped 15%. Therefore, my updated hypothesis is that margin and revenue pressure are coming from smaller basket sizes or heavier discounting, and I would like to check SKU mix and discount % next.'",
+      "followUps": [
+        {
+          "q": "Why do many candidates struggle at this moment?",
+          "a": "They treat a disproven hypothesis as a personal mistake and try to argue with the data, instead of treating disproof as progress that narrows the tree."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'maybe the data is an outlier' without evidence.",
+        "Going silent and waiting for the interviewer to rescue the case."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-hypothesis-driven-i04",
+      "category": "case",
+      "question": "How do you decide which branch of an issue tree to test first when you have three plausible hypotheses?",
+      "whatInterviewerIsTesting": "Commercial judgement—using Impact × Ease of testing rather than guesswork.",
+      "modelAnswer": "I rank the three hypotheses on two dimensions: rupee impact and ease/speed of testing. First, I size the potential rupee impact—for instance, a 5 percentage point margin drop on a ₹100 crore segment (₹5 crore) outranks a 10 percentage point drop on a ₹10 crore segment (₹1 crore). Second, I check data availability so we test high-impact branches with fast, clean internal data before launching slow external surveys.",
+      "followUps": [
+        {
+          "q": "What if two branches have similar rupee impact?",
+          "a": "Then ease and speed of testing break the tie—test the branch whose data is already in the ERP or client MIS before commissioning primary research."
+        }
+      ],
+      "commonMistakes": [
+        "Chasing the highest percentage change without checking the rupee base.",
+        "Starting with the easiest data cut even if it explains less than 10% of the problem."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-hypothesis-driven-i05",
+      "category": "fit",
+      "question": "Tell me about a time you formed a hypothesis on a project or internship and had to change it after seeing the numbers.",
+      "whatInterviewerIsTesting": "Real-world evidence of structured thinking and ego-free iteration (STAR format).",
+      "modelAnswer": "In my college/internship project analysing delivery delays (use your real example here), my initial hypothesis was that high order volume in metro cities caused late dispatches. When I pulled the order-level timestamps, metro dispatches were 95% on time, while Tier-2 orders were delayed due to a single weekly carrier cut-off. I dropped the metro-volume hypothesis immediately, quantified the Tier-2 carrier gap, and recommended switching to a twice-weekly pickup schedule, which cut average delay by over a day.",
+      "followUps": [
+        {
+          "q": "How did you convince your team or mentor to pivot?",
+          "a": "I put the metro vs Tier-2 on-time table on one slide with the clear kill threshold we had set upfront, so the numbers spoke for themselves."
+        }
+      ],
+      "commonMistakes": [
+        "Telling a story where you were right from the start (misses the point of the question).",
+        "Giving a vague story with no concrete metric or action."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+---
+id: m3-market-sizing
+module: m3
+title: Market Sizing
+priority: P0
+estMinutes: 45
+prerequisites: ["m3-mece-issue-trees", "m5-percentages"]
+days: [6]
+jd: "Structure ambiguous business problems and deliver client-ready recommendations"
+summary: Estimate any market or revenue pool in under four minutes by combining MECE segmentation, rounded Indian demographic building blocks, and top-down versus bottom-up triangulation.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Market sizing (guesstimation)** estimates the annual volume or rupee value of a product or service using structured logic and rounded assumptions when exact data is unavailable.
+- **Two core approaches:** **Top-down** starts from a macro universe (India's population or households) and filters down; **Bottom-up** starts from a single unit (one store, one kitchen, one branch) and scales up.
+- **Triangulation:** Run a quick second method to sanity-check your first answer. If top-down and bottom-up differ by more than 2x, find which assumption is unrealistic.
+- **Core flow vs stock formula:** $\text{Annual Replacement Sales} = \frac{\text{Installed Base}}{\text{Replacement Cycle (years)}}$, plus new first-time buyers.
+- **India anchor numbers (round for speed):** ~140 crore population, ~30 crore households (~4.6 persons/household), ~35% urban / ~65% rural.
+- **Three fatal traps:** mixing households with individuals, confusing annual sales (flow) with total items in use (stock), and double-counting overlapping segments.
+- **4-minute interview rule:** Clarify scope (30s) -> State structure aloud (45s) -> Calculate with clean rounding (2m) -> Sanity-check & deliver the "so what" (45s).
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Distinguish top-down (demand-side) from bottom-up (supply-side) market sizing and choose the right starting point for any prompt.
+- Recall key Indian demographic and economic building blocks and state assumptions aloud clearly.
+- Apply clean rounding rules and at least two sanity checks (per-capita check, % of GDP check, or capacity check) to catch order-of-magnitude errors.
+- Convert an installed base (stock) into annual demand (flow) using replacement cycles, without mixing household-level and person-level denominators.
+- Size Indian consumer, financial, and B2B markets end-to-end and close with a client-ready "so what" in under 4 minutes.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts routinely evaluate market attractiveness for new product launches, commercial due diligence on investment targets, and expansion plans for portfolio companies. In real engagements, secondary data is often patchy, outdated, or too broad for a specific niche—for example, knowing the total Indian two-wheeler market does not tell you the addressable revenue for electric scooters in Tier-2 cities.
+
+In interviews, market sizing is the fastest way for a recruiter to test three skills at once: whether you think in MECE structures (<L id="m3-mece-issue-trees">MECE & Issue Trees</L>), whether you can do quick, accurate mental maths (<L id="m5-percentages">Percentages</L>), and whether you stay commercial by turning a raw number into a business decision.
+
+## L0 Intuition
+
+Suppose a friend asks: *"How many cups of chai are sold every day at roadside stalls in Bengaluru?"*
+
+Nobody has a live counter tracking every kettle in the city. Yet you can get within 20–30% of the truth in two minutes using two completely different paths:
+
+1. **The Demand Path (Top-Down):** Start with Bengaluru's population (~1.4 crore). Filter to adults who step out for work or study, estimate the share who buy roadside chai on a given day, and multiply by average cups per drinker.
+2. **The Supply Path (Bottom-Up):** Think about a typical neighbourhood block—say 2 to 3 stalls per square kilometre across the built-up city, or one stall per 500–800 residents. Estimate how many cups one stall brews per day (say, 150–250 cups), and multiply by the number of stalls.
+
+If the demand path says 35 lakh cups/day and the supply path says 30 lakh cups/day, you can be confident the true number sits around 30–35 lakh cups. If demand says 2 crore cups and supply says 15 lakh cups, one of your assumptions is broken—and catching that gap yourself is what separates a strong analyst from a guesser.
+
+## L1 Mechanics
+
+### Top-down versus bottom-up (and why you triangulate)
+
+| Dimension | Top-down (Demand-side) | Bottom-up (Supply-side / Unit-level) |
+|---|---|---|
+| **Starting point** | Macro population, households, or total industry spend | One outlet, one vehicle, one factory, or one sales rep |
+| **How it moves** | Filters down via demographics, income, penetration, frequency, price | Scales up via capacity, utilisation, active days, and unit count |
+| **Best suited for** | Mass consumer goods (smartphones, toothpaste, OTT, retail loans) | Hyperlocal, B2B, or capacity-constrained markets (cloud kitchens, ATMs, diagnostic labs, SaaS) |
+| **Main risk** | Funnel percentages compound errors; easy to overestimate niche adoption | Hard to estimate total number of outlets/units across India without a macro anchor |
+
+**Why triangulate?** A single path can hide a silent 10x error (such as forgetting to divide by 5 years of replacement life). Running a 30-second check from the opposite side—or checking per-capita spend against Indian income levels—immediately flags whether your number is plausible.
+
+### India building blocks to memorise
+
+Keep these rounded anchors ready so you never stall on basic demographics. Always round to numbers that cancel cleanly in mental maths.
+
+| Building block | Rounded interview anchor | Notes for segmentation |
+|---|---|---|
+| **Total population** | **140 crore** (1.4 billion) | Easy to divide by 7 or 10 |
+| **Households** | **30 crore** (~4.6 persons/household) | Use for cars, TVs, ACs, broadband, home loans |
+| **Urban vs Rural split** | **35% urban** (~49–50 cr) / **65% rural** (~90–91 cr) | Urban households ~11–12 cr; rural ~18–19 cr |
+| **Age distribution** | **~25% under 15**, **~65% aged 15–59**, **~10% aged 60+** | Working-age population ~90 crore |
+| **Income / Affluence tiers (urban)** | Top ~10–15% affluent, ~35–40% middle, ~50% mass/low | Useful for premium EVs, flights, credit cards |
+| **Smartphone / Internet users** | ~75–80 crore smartphone users | ~55–60% of population; higher in urban (~75%) |
+| **Metro / Tier-1 cities** | Top 8 metros hold ~10–12 crore people | Delhi NCR ~3 cr, Mumbai ~2.2 cr, Bengaluru ~1.4 cr |
+
+<Callout type="verify" title="Verify on the day">
+Demographic figures, urbanisation rates, EV penetration, and credit/UPI volumes change every year. Before your interview, check the latest headline numbers on MoSPI (<L id="mospi-home">mospi.gov.in</L> via Further reading) for population/GDP and the Reserve Bank of India (<L id="rbi-home">rbi.org.in</L>) for banking, card, and retail loan statistics. In an interview, state your anchor clearly: *"I am using ~140 crore as India's population and ~30 crore households—shall I proceed with those?"*
+</Callout>
+
+### Rounding rules, stating assumptions, and sanity checks
+
+1. **Round to two significant digits (or clean fractions):** Turn 4.6 persons/household into 4.5 or 5, and 365 days into 360 (or 30 days/month $\times$ 12). If you round one number up slightly (say 35% to 40%), round the next slightly down so errors offset rather than compound.
+2. **State the formula before the numbers:** Say *"Annual revenue = Target households $\times$ Adoption rate $\times$ Annual purchase frequency $\times$ Average ticket size"* before plugging in a single digit.
+3. **Narrate every assumption with a "why":** Never say *"I'll assume 20%."* Say *"I'll assume 20% of urban households own an AC—lower than refrigerators because ACs have high electricity and upfront cost."*
+4. **Run at least one sanity check before concluding:**
+   - **Per-capita / per-household check:** Divide your final rupee market by 140 crore people or 30 crore households. Does ₹ 5,000/household/year make sense?
+   - **% of GDP check:** India's nominal GDP is roughly ₹ 300+ lakh crore (verify current figure on MoSPI). If your niche market comes out to ₹ 30 lakh crore (10% of GDP), something is 10x too high.
+   - **Supply / capacity check:** If you estimated 10 crore restaurant meals/day in one city, check how many restaurants would be needed to cook them.
+
+<Callout type="hinglish" title="Mental maths shortcut">
+Crore aur lakh mein confuse mat hona: $1\text{ crore} = 100\text{ lakh} = 10^7$. Jab crore ko percentage se multiply karo, pehle crore ko lakh mein badal lo ya $0.1\text{ crore} = 10\text{ lakh}$ yaad rakho—calculation kabhi nahi atkegee!
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Annual smartphone market in India (units and value)" time="4 min" difficulty="easy">
+
+**Prompt:** Estimate the annual smartphone market in India in units (crore) and value (₹ crore).
+
+**Step 1 — Clarify & choose approach:** We want *annual* new smartphone sales (flow), not total phones currently in use (stock). A top-down demand approach works best.
+
+**Step 2 — Segment India's population (140 crore):**
+- Children under 15 (~25% = 35 crore): negligible personal smartphone ownership (~5% or ~1.75 crore, mostly shared/older hand-me-downs). Let's focus on the **15+ population: 75% of 140 crore = 105 crore**.
+- Split 105 crore (15+) into Urban (35% $\approx$ 37 crore) and Rural (65% $\approx$ 68 crore):
+  - **Urban 15+ (37 crore):** High adoption, say **80%** own a smartphone $\rightarrow 37 \times 0.80 = 29.6\text{ crore}$ users (round to **30 crore**).
+  - **Rural 15+ (68 crore):** Lower adoption due to feature phones and shared family devices, say **50%** own a smartphone $\rightarrow 68 \times 0.50 = 34\text{ crore}$ users.
+- **Total installed base (stock):** $30 + 34 = 64\text{ crore}$ smartphones in use.
+
+**Step 3 — Convert stock to annual sales (flow):**
+- Assume an average **replacement cycle of 3 years** in urban areas and **4 years** in rural areas, or a blended replacement cycle of **3.5 years**—let's keep each segment clean:
+  - Urban replacement: $30 / 3 = 10\text{ crore}$ units/year.
+  - Rural replacement: $34 / 4 = 8.5\text{ crore}$ units/year.
+- Add **new first-time buyers** (young adults entering 15+ and feature-phone upgraders): roughly **1.5 crore** units/year.
+- **Total annual units:** $10 + 8.5 + 1.5 = \mathbf{20\text{ crore}}$ smartphones/year (200 million).
+
+**Step 4 — Value at Average Selling Price (ASP):**
+- Assume a blended ASP of **₹ 15,000** (budget Android ₹ 10,000–12,000 makes up ~70% of volume; mid/premium ₹ 25,000+ pulls the average up).
+- **Market value:** $20\text{ crore units} \times ₹ 15,000 = 20 \times 1.5\text{ lakh crore}$? Wait—check the zeros carefully!
+  - $₹ 15,000 = ₹ 0.0015\text{ crore}$? Easier: $1\text{ crore} \times ₹ 15,000 = ₹ 15,000\text{ crore}$.
+  - So $20\text{ crore} \times ₹ 15,000 = \mathbf{₹ 3,00,000\text{ crore}}$ (₹ 3 lakh crore).
+
+**Step 5 — Sanity check:** ₹ 3 lakh crore across 30 crore households is ₹ 10,000 per household per year on phones—plausible given 1–2 phones replaced every 3.5 years at ₹ 15,000.
+
+<Result expr="(30/3 + 34/4 + 1.5) * 15000" value={300000} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: Annual electric two-wheeler (E2W) market in India" time="4 min" difficulty="medium">
+
+**Prompt:** Size the annual retail market for electric two-wheelers (E2Ws) in India in ₹ crore.
+
+**Step 1 — Anchor on annual two-wheeler (2W) sales:**
+- Instead of building from 140 crore people from scratch, use a household flow anchor: **30 crore households**.
+- Roughly **50% of Indian households** own or aspire to own a 2W (~15 crore 2W-owning households, plus young riders in urban centres).
+- With an average 2W replacement cycle of **8 years**, annual replacement is $15 / 8 \approx 1.88\text{ crore}$ units, plus ~0.12 crore new households entering the market $\rightarrow$ **~2.0 crore total 2W units sold per year**.
+
+**Step 2 — Estimate EV penetration:**
+- E2W adoption is concentrated in urban/semi-urban scooters and delivery fleets. Assume **8%** of annual 2W sales are electric (an interview-friendly mid-single-digit to low-double-digit figure; verify current VAHAN data before the interview).
+- Annual E2W units = $2.0\text{ crore} \times 8\% = 0.16\text{ crore} = \mathbf{16\text{ lakh units/year}}$.
+
+**Step 3 — Multiply by average ex-showroom price:**
+- Assume an average E2W price of **₹ 1.2 lakh** (₹ 1,20,000) across budget commuters (~₹ 90,000) and mid-tier scooters (~₹ 1.4 lakh).
+- Annual market value = $16\text{ lakh} \times ₹ 1.2\text{ lakh}$:
+  - Note: $1\text{ lakh} \times ₹ 1\text{ lakh} = 10^5 \times 10^5 = 10^{10} = ₹ 1,000\text{ crore}$.
+  - So $16 \times 1.2 \times 1,000 = \mathbf{₹ 19,200\text{ crore}}$.
+
+**Step 4 — Supply-side sanity check:** If India has ~20 major and regional E2W OEMs/brands, ₹ 19,200 crore implies an average of ~₹ 960 crore revenue per brand (with top 4–5 players doing ₹ 2,000–4,000 crore each). That aligns well with reality.
+
+<Result expr="2 * 0.08 * 100 * 1.2 * 1000" value={19200} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Annual retail home loan disbursements in India" time="4 min" difficulty="medium">
+
+**Prompt:** Estimate the annual value of new retail home loan disbursements in India (₹ crore).
+
+**Step 1 — Start with households, not individuals:**
+- Home loans are taken at the **household** level. India has **30 crore households**.
+- **Urban vs Rural:** Formal bank/HFC home loans are overwhelmingly urban (~11 crore urban households). Rural housing is mostly self-built or financed informally, so focus on urban households and add a small semi-urban buffer if needed. Let's use **12 crore urban + semi-urban formal-eligible households**.
+
+**Step 2 — Annual home purchase rate:**
+- Suppose **60%** of these 12 crore households are in the income bracket that can afford/qualify for a formal home (middle and upper-middle class = **7.2 crore** households).
+- How often does a household buy a home? Say once every **25 years** (or **4%** of eligible households buy a new or resale home in a given year).
+- Annual home purchases = $7.2\text{ crore} \times 4\% = 0.288\text{ crore} = \mathbf{28.8\text{ lakh homes/year}}$.
+
+**Step 3 — Share financed by a loan & average loan ticket size:**
+- Assume **70%** of buyers take a home loan (the remaining 30% pay all-cash or use family savings/proceeds from selling an old house).
+- Loans originated per year = $28.8\text{ lakh} \times 0.70 = \mathbf{20.16\text{ lakh loans}}$ (round to **20 lakh loans**).
+- Assume an average home price of **₹ 50 lakh** across metros (₹ 80 lakh–1.5 crore) and Tier-2/3 cities (₹ 30–40 lakh), with an average **Loan-to-Value (LTV) of 75%** $\rightarrow$ average loan ticket size = $₹ 50\text{ lakh} \times 0.75 = \mathbf{₹ 37.5\text{ lakh}}$ (let's use **₹ 35 lakh** for clean mental maths).
+- Annual disbursement = $20\text{ lakh loans} \times ₹ 35\text{ lakh/loan} = 20 \times 35 \times 1,000\text{ crore}$? Wait:
+  - $1\text{ lakh} \times ₹ 1\text{ lakh} = ₹ 1,000\text{ crore}$.
+  - Wait: $1\text{ lakh} = 10^5$. $10^5 \times 10^5 = 10^{10}$. Since $1\text{ crore} = 10^7$, $10^{10} / 10^7 = 1,000\text{ crore}$. Yes!
+  - Let's check using exact 20.16 lakh and ₹ 37.5 lakh vs rounded 20 lakh and ₹ 35 lakh. Using our rounded interview numbers (20 lakh loans $\times$ ₹ 35 lakh): $20 \times 35 \times 1,000 = \mathbf{₹ 7,00,000\text{ crore}}$ (₹ 7 lakh crore).
+
+**Step 4 — Sanity check:** Total outstanding retail home loans in India are roughly ₹ 25–30 lakh crore; with average loan tenure/repayment churn of ~4–5 years effective life, annual fresh disbursements of ₹ 7 lakh crore (~20–25% of the book) is right in the ballpark.
+
+<Result expr="20 * 35 * 1000" value={700000} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Cloud kitchen market in Bengaluru (triangulated)" time="5 min" difficulty="hard">
+
+**Prompt:** Estimate the annual cloud kitchen (delivery-only restaurant) market in Bengaluru using both top-down and bottom-up approaches.
+
+**Method A — Top-down (Demand-side):**
+1. **Bengaluru population:** ~**1.4 crore** (140 lakh).
+2. **Target cohort (urban working professionals & students aged 18–45 who order online):** Say **40%** of the city = $140\text{ lakh} \times 0.40 = \mathbf{56\text{ lakh}}$ people (round to **55 lakh**, or use **56 lakh**).
+3. **Active food-delivery users:** Say **50%** of this cohort orders food online at least occasionally = **28 lakh** active users.
+4. **Order frequency:** Average **4 orders per month** (once a week) $\rightarrow 4 \times 12 = \mathbf{48\text{ orders/year}}$.
+5. **Cloud kitchen share:** Not all food orders go to cloud kitchens—dine-in restaurants account for ~65% of delivery orders, while **cloud-only kitchens capture ~35%**.
+6. **Average Order Value (AOV):** **₹ 350** per order.
+7. **Top-down annual GMV:**
+   - Annual cloud-kitchen orders = $28\text{ lakh} \times 48 \times 0.35 = 28 \times 16.8 = 470.4\text{ lakh orders}$ ($\approx 4.7\text{ crore orders}$).
+   - Value = $4.704\text{ crore} \times ₹ 350 = \mathbf{₹ 1,646.4\text{ crore}}$ (~₹ 1,650 crore).
+
+**Method B — Bottom-up (Supply-side):**
+1. **City area / delivery zones:** Bengaluru's active urban footprint is roughly **700 sq km** (or ~50 major delivery micro-markets/wards).
+2. **Cloud kitchens per micro-market:** Assume **30 active cloud-kitchen brands/outlets per micro-market** (shared multi-brand kitchens count each virtual brand) = $50 \times 30 = \mathbf{1,500\text{ cloud kitchens}}$.
+3. **Orders per kitchen per day:** Average **80 orders/day** across lunch, snacks, and dinner.
+4. **Annual orders:** $1,500 \times 80 \times 365 = 1,20,000 \times 365 = 4,38,00,000 = \mathbf{4.38\text{ crore orders}}$.
+5. **Bottom-up annual GMV at ₹ 350 AOV:** $4.38\text{ crore} \times ₹ 350 = \mathbf{₹ 1,533\text{ crore}}$.
+
+**Triangulation:** Top-down gives **₹ 1,646 crore** and bottom-up gives **₹ 1,533 crore**—within 7% of each other! We can confidently report **~₹ 1,550–1,650 crore**.
+
+<Result expr="(28 / 100) * 48 * 0.35 * 350" value={1646.4} unit="₹ crore (top-down)" />
+
+<Result expr="(1500 * 80 * 365 / 10000000) * 350" value={1533} unit="₹ crore (bottom-up)" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 5: Corporate cab commute market in Gurugram (bottom-up)" time="4 min" difficulty="medium">
+
+**Prompt:** Estimate the annual B2B corporate employee cab commute market in Gurugram (₹ crore).
+
+**Step 1 — Anchor on white-collar workforce:**
+- Gurugram has major corporate hubs (Cyber City, Udyog Vihar, Golf Course Road, Sohna Road). Assume roughly **6 lakh** formal corporate/IT/BPO/consulting employees working in office parks.
+
+**Step 2 — Share using company-provided cabs:**
+- Late-shift BPO/IT teams, consulting/analytics firms, and large MNCs provide point-to-point cabs or shuttle passes. Assume **25%** of corporate employees use company-sponsored cab transport = $6\text{ lakh} \times 0.25 = \mathbf{1.5\text{ lakh}}$ commuters.
+
+**Step 3 — Monthly billing per commuter:**
+- Employees typically share cabs (3–4 per cab) or commute 20 working days/month (40 trips/month). Suppose the company pays an average of **₹ 6,000 per commuter per month** (e.g., ₹ 150 per shared seat-trip $\times$ 40 trips).
+- Annual spend per commuter = $₹ 6,000 \times 12 = \mathbf{₹ 72,000/year}$.
+
+**Step 4 — Total market value:**
+- $1.5\text{ lakh commuters} \times ₹ 72,000 = 1.5 \times 0.72\text{ lakh} \times 1,000$? Let's compute cleanly in crores:
+  - $₹ 72,000 = ₹ 0.72\text{ lakh}$.
+  - $1.5\text{ lakh} \times 0.72\text{ lakh} = 1.08 \times 1,000\text{ crore} = \mathbf{₹ 1,080\text{ crore}}$.
+
+**Step 5 — Supply-side sanity check:** At ~₹ 60,000/month revenue per dedicated cab (carrying ~10–12 seat-trips/day across shifts), ₹ 1,080 crore/year ($\approx ₹ 90\text{ crore/month}$) implies **15,000 active corporate cabs** in Gurugram—very realistic for a city of that corporate density.
+
+<Result expr="1.5 * 0.72 * 1000" value={1080} unit="₹ crore" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Common Mistake">
+**Mixing households and individuals.** Saying "140 crore Indians $\times$ 20% broadband penetration = 28 crore connections" overstates the market by ~4.5x because broadband, ACs, refrigerators, cars, and home loans are bought per **household** (30 crore), not per person (140 crore). Always pause to ask: *"Who is the buying unit—an individual, a household, or a business?"*
+</Callout>
+
+- **Confusing stock (installed base) with flow (annual sales):** Total smartphones *in use* in India (~64 crore) is a stock. Phones *sold this year* (~20 crore) is a flow. To go from stock to flow, divide by the replacement cycle and add net new adopters.
+- **Double-counting overlapping segments:** Splitting shoppers into "college students", "young professionals", and "women aged 18–30" is not MECE—many women aged 18–30 are already in the first two buckets. Always split by one mutually exclusive dimension at a time (e.g., age brackets or urban/rural).
+- **Unit conversion slips (lakh vs crore):** Mixing up $10^5$ and $10^7$ creates 10x or 100x errors. Memorise: $1\text{ lakh} \times ₹ 1\text{ lakh} = ₹ 1,000\text{ crore}$, and $1\text{ crore} \times ₹ 1,000 = ₹ 1,000\text{ crore}$.
+- **False precision and missing "so what":** Reporting "₹ 1,646.43 crore" sounds robotic and ignores estimation error. Round to "roughly ₹ 1,600–1,650 crore" and immediately explain what that size means for the client's entry, pricing, or investment decision.
+
+## Practice questions
+
+Work through these 20 India-specific market-sizing problems with a 4-minute timer per question before checking the step-by-step solutions.
+
+<PracticeSet lesson="m3-market-sizing" />
+
+## Mini quiz
+
+Test your speed on core concepts, unit conversions, and classic guesstimate traps.
+
+<MiniQuiz lesson="m3-market-sizing" />
+
+## L3 Interview angle
+
+In a Preferred Square or consulting interview, the interviewer rarely cares whether your final number is ₹ 18,000 crore or ₹ 22,000 crore. They are watching **how you think under ambiguity**: whether you lay out a clean MECE tree before calculating, justify every assumption with Indian context, catch your own unit errors, and pivot when they challenge a number (*"What if replacement is 5 years instead of 3?"*).
+
+<Callout type="alert" title="Interview Alert">
+Deliver **structure, numbers, and a "so what"** in under 4 minutes. Never end on just a number. Always add one commercial sentence: *"At ~₹ 19,200 crore today and growing fast, the E2W market is large enough for a focused regional player, provided they win urban distribution and financing partnerships."*
+</Callout>
+
+<InterviewAngle lesson="m3-market-sizing" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "case-interview-vc", note: "Market sizing and estimation frameworks for consulting interviews" },
+  { link: "preplounge", note: "Interactive case and market-sizing practice drills" },
+  { link: "minto-pyramid", note: "Answer-first communication for structuring your 'so what' close" },
+  { link: "mospi-home", note: "Official Indian demographic, household, and GDP statistics (verify live figures)" },
+  { link: "rbi-home", note: "Official RBI data on retail credit, UPI, ATMs, and card spends" }
+]} />
+
+Before tackling full cases, make sure your problem breakdown is airtight in <L id="m3-mece-issue-trees">MECE & Issue Trees</L> and your mental maths is sharp in <L id="m5-percentages">Percentages</L>.

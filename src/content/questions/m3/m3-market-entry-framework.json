@@ -1,0 +1,654 @@
+{
+  "lesson": "m3-market-entry-framework",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-market-entry-framework-p01",
+      "module": "m3",
+      "topic": "four-blocks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which four blocks form a MECE structure for a market entry case?",
+      "options": [
+        "Market attractiveness, competitive landscape, company capabilities, entry mode and economics",
+        "Revenue, fixed costs, variable costs, and tax rate",
+        "TAM, SAM, SOM, and CAGR",
+        "Organic, acquisition, joint venture, and licensing"
+      ],
+      "correctIndex": 0,
+      "hint": "Think of the four questions: Is the pond big? Who else is fishing? Can we catch fish? How should we enter and does the maths work?",
+      "solutionSteps": [
+        "A complete market entry tree tests external attractiveness (market + competition) and internal fit (capabilities + entry mode & economics).",
+        "Option A covers all four pillars without overlaps or gaps."
+      ],
+      "commonMistake": "Listing only entry modes or only market sizing metrics, which leaves out competition and capabilities.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["market-entry", "framework", "mece"]
+    },
+    {
+      "id": "m3-market-entry-framework-p02",
+      "module": "m3",
+      "topic": "market-sizing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A packaged-tea brand targets a tier-2 city cluster with 25 lakh urban households. 40% of households buy branded packaged tea (SAM), spending ₹ 1,200 per household per year. If the brand aims for a 5% share of SAM in Year 2, what is its Year-2 SOM revenue in ₹ crore?",
+      "answer": 6,
+      "check": "(25e5 * 0.40 * 1200) / 1e7 * 0.05",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Find SAM in rupees first (households x penetration x annual spend), convert to ₹ crore (divide by 10^7), then multiply by 5%.",
+      "solutionSteps": [
+        "Target households = 25 lakh x 40% = 10 lakh (1,000,000) households.",
+        "SAM = 1,000,000 x ₹ 1,200 = ₹ 120 crore.",
+        "Year-2 SOM = 5% x ₹ 120 crore = ₹ 6.0 crore."
+      ],
+      "commonMistake": "Miscounting zeros when converting from lakh x rupees into ₹ crore (1 lakh x ₹ 1,000 = ₹ 10 crore).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["tam-sam-som", "market-sizing"]
+    },
+    {
+      "id": "m3-market-entry-framework-p03",
+      "module": "m3",
+      "topic": "entry-modes",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which entry mode gives a global brand the fastest rollout with minimal capital outlay, at the cost of the lowest operational control?",
+      "options": [
+        "Organic (Greenfield) build",
+        "Acquisition of a local competitor",
+        "50:50 Joint Venture",
+        "Licensing"
+      ],
+      "correctIndex": 3,
+      "hint": "In this mode, a local partner handles manufacturing and sales in exchange for a royalty on IP or brand.",
+      "solutionSteps": [
+        "Organic and acquisition require heavy upfront capital.",
+        "A 50:50 JV shares capital and control.",
+        "Licensing requires virtually zero capex and scales fast, but cedes day-to-day quality and pricing control to the licensee."
+      ],
+      "commonMistake": "Confusing licensing with organic greenfield, which has the highest control and slowest speed.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["entry-modes", "licensing"]
+    },
+    {
+      "id": "m3-market-entry-framework-p04",
+      "module": "m3",
+      "topic": "break-even",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A new diagnostic centre in Indore has monthly fixed costs of ₹ 6 lakh. Each test is priced at ₹ 800 and carries a variable cost of ₹ 320. How many tests must the centre run each month to break even?",
+      "answer": 1250,
+      "check": "break_even_units(600000, 800, 320)",
+      "tolerance": 1,
+      "unit": "tests/month",
+      "hint": "Break-even units = Fixed costs / (Price - Variable cost per unit).",
+      "solutionSteps": [
+        "Contribution margin per test = ₹ 800 - ₹ 320 = ₹ 480.",
+        "Break-even tests = ₹ 600,000 / ₹ 480 = 1,250 tests per month."
+      ],
+      "commonMistake": "Dividing fixed costs by the selling price (₹ 800) instead of the contribution margin (₹ 480).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["break-even", "unit-economics"]
+    },
+    {
+      "id": "m3-market-entry-framework-p05",
+      "module": "m3",
+      "topic": "break-even",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A specialty retail chain entering Kochi expects annual fixed costs of ₹ 4.2 crore per flagship store and a contribution margin ratio of 35%. What is the annual break-even revenue?",
+      "options": [
+        "₹ 10.5 crore",
+        "₹ 12.0 crore",
+        "₹ 14.7 crore",
+        "₹ 1.47 crore"
+      ],
+      "correctIndex": 1,
+      "check": "break_even_revenue(4.2, 0.35)",
+      "hint": "Break-even revenue = Fixed costs / Contribution margin ratio.",
+      "solutionSteps": [
+        "Contribution margin ratio = 35% = 0.35.",
+        "Break-even revenue = ₹ 4.2 crore / 0.35 = ₹ 12.0 crore."
+      ],
+      "commonMistake": "Multiplying ₹ 4.2 crore by 0.35 (getting ₹ 1.47 crore) instead of dividing by 0.35.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["break-even", "contribution-margin"]
+    },
+    {
+      "id": "m3-market-entry-framework-p06",
+      "module": "m3",
+      "topic": "entry-modes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When is a Joint Venture (JV) typically preferred over 100% organic entry in India?",
+      "options": [
+        "When the foreign entrant already owns nationwide general-trade distribution",
+        "When sector regulations cap foreign ownership or local distribution and regulatory relationships are hard to build from scratch",
+        "When the product is pure B2B SaaS sold online with zero local compliance needs",
+        "When the entrant wants 100% of future upside and zero partner alignment risk"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what a local partner brings that capital alone cannot buy quickly: licences, regulatory access, and general-trade reach.",
+      "solutionSteps": [
+        "A JV trades full control and 100% profit share for local regulatory compliance, faster distribution access, and shared capex.",
+        "If the entrant already has distribution or faces no local barriers (e.g., pure online B2B SaaS), organic entry is usually cleaner."
+      ],
+      "commonMistake": "Assuming a JV eliminates all execution risk; partner misalignment is a major risk in JVs.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["joint-venture", "entry-modes", "india"]
+    },
+    {
+      "id": "m3-market-entry-framework-p07",
+      "module": "m3",
+      "topic": "city-prioritisation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the table below, calculate the Year-2 achievable contribution (in ₹ lakh) if a D2C skincare brand enters City A and captures a 12% share of City A's target buyers.",
+      "data": {
+        "kind": "table",
+        "title": "Tier-2 City Entry Screening",
+        "columns": ["City", "Target Buyers (lakh)", "Annual Spend (₹)", "Gross Margin (%)"],
+        "rows": [
+          ["City A (Surat)", 18, 1500, 40],
+          ["City B (Nagpur)", 14, 1400, 42]
+        ],
+        "unit": "mixed"
+      },
+      "answer": 1296,
+      "check": "(18e5 * 0.12 * 1500 / 1e5) * 0.40",
+      "tolerance": 1,
+      "unit": "₹ lakh",
+      "hint": "Achievable buyers = 18 lakh x 12%. Multiply by ₹ 1,500 annual spend, convert to ₹ lakh, then multiply by 40% gross margin.",
+      "solutionSteps": [
+        "Achievable buyers in City A = 18 lakh x 12% = 2.16 lakh buyers.",
+        "Revenue = 2.16 lakh x ₹ 1,500 = ₹ 3,240 lakh (₹ 32.4 crore).",
+        "Gross contribution = ₹ 3,240 lakh x 40% = ₹ 1,296 lakh."
+      ],
+      "commonMistake": "Forgetting to multiply revenue by the 40% gross margin, or misconverting rupees to ₹ lakh.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["tam-sam-som", "table-reading"]
+    },
+    {
+      "id": "m3-market-entry-framework-p08",
+      "module": "m3",
+      "topic": "payback",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An organic store rollout requires ₹ 3.6 crore upfront capex and generates annual net cash inflows of ₹ 0.9 crore in Year 1, ₹ 1.2 crore in Year 2, ₹ 1.5 crore in Year 3, and ₹ 1.8 crore in Year 4. What is the simple payback period in years?",
+      "answer": 3,
+      "check": "payback([-3.6, 0.9, 1.2, 1.5, 1.8])",
+      "tolerance": 0.01,
+      "unit": "years",
+      "hint": "Add the annual inflows year by year until the cumulative sum equals ₹ 3.6 crore.",
+      "solutionSteps": [
+        "End of Year 1 cumulative: 0.9 crore (remaining: 2.7 crore).",
+        "End of Year 2 cumulative: 0.9 + 1.2 = 2.1 crore (remaining: 1.5 crore).",
+        "End of Year 3 cumulative: 2.1 + 1.5 = 3.6 crore. Payback is exactly 3.0 years."
+      ],
+      "commonMistake": "Using average annual cash flow instead of cumulative year-by-year cash flows.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["payback", "economics"]
+    },
+    {
+      "id": "m3-market-entry-framework-p09",
+      "module": "m3",
+      "topic": "india-context",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A global packaged-beverage brand wants to launch in 15 Indian states at a single ₹ 120 bottle price. Which pair of India-specific questions should it verify first before locking the plan?",
+      "options": [
+        "Whether the CEO prefers greenfield or M&A, and what the European tax rate is",
+        "Whether state-level taxes/licences vary across the 15 states, and whether smaller ₹ 20–₹ 30 pack sizes are needed to reach tier-2 price points",
+        "Whether US GAAP allows capitalising marketing spend, and what the Nifty 50 P/E ratio is",
+        "Whether global HQ has a logo trademark in Germany"
+      ],
+      "correctIndex": 1,
+      "hint": "India varies sharply across states on taxes/licences and across city tiers on out-of-pocket price points.",
+      "solutionSteps": [
+        "State-level regulatory/tax differences (such as state licences or local levies) and price-point/pack-size adaptation directly determine feasibility and unit economics in India.",
+        "Always frame these as specific diligence questions to verify rather than assuming metro economics hold nationwide."
+      ],
+      "commonMistake": "Treating India as a single homogeneous market with one uniform price point and distribution channel.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["india-context", "pricing", "regulation"]
+    },
+    {
+      "id": "m3-market-entry-framework-p10",
+      "module": "m3",
+      "topic": "npv",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A logistics firm can enter South India by acquiring a regional fleet for ₹ 50 crore today, generating free cash flows of ₹ 12, ₹ 15, ₹ 18, ₹ 20, and ₹ 22 crore at the end of Years 1 to 5. At a 12% cost of capital, what is the NPV in ₹ crore? (2 decimals)",
+      "answer": 10.68,
+      "check": "npv(0.12, [-50, 12, 15, 18, 20, 22])",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Discount each cash flow by 1.12^t for t = 1..5, sum them, and subtract ₹ 50 crore.",
+      "solutionSteps": [
+        "PV of inflows = 12/1.12 + 15/1.12^2 + 18/1.12^3 + 20/1.12^4 + 22/1.12^5.",
+        "PV = 10.714 + 11.958 + 12.812 + 12.710 + 12.483 = ₹ 60.68 crore.",
+        "NPV = 60.68 - 50.00 = ₹ 10.68 crore (positive, so financially attractive)."
+      ],
+      "commonMistake": "Discounting the Year-0 acquisition price of ₹ 50 crore, or using simple sum of inflows minus 50.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": ["npv", "acquisition", "valuation"]
+    },
+    {
+      "id": "m3-market-entry-framework-p11",
+      "module": "m3",
+      "topic": "discounted-payback",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A greenfield manufacturing plant costs ₹ 30 crore today and generates free cash flows of ₹ 8, ₹ 12, ₹ 14, and ₹ 16 crore at the end of Years 1 to 4. At a 10% discount rate, what is the discounted payback period in years? (2 decimals)",
+      "answer": 3.21,
+      "check": "discounted_payback(0.10, [-30, 8, 12, 14, 16])",
+      "tolerance": 0.03,
+      "unit": "years",
+      "hint": "Discount each cash flow at 10% first, then track cumulative discounted inflows until they reach ₹ 30 crore.",
+      "solutionSteps": [
+        "Discounted inflows: Y1 = 8/1.1 = 7.27, Y2 = 12/1.21 = 9.92, Y3 = 14/1.331 = 10.52, Y4 = 16/1.4641 = 10.93.",
+        "Cumulative after Y3 = 7.27 + 9.92 + 10.52 = ₹ 27.71 crore (remaining = ₹ 2.29 crore).",
+        "Fraction of Year 4 needed = 2.29 / 10.93 = 0.21 years. Discounted payback = 3.21 years."
+      ],
+      "commonMistake": "Computing simple payback (2.71 years) instead of discounting the cash flows before accumulating.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": ["discounted-payback", "tvm"]
+    },
+    {
+      "id": "m3-market-entry-framework-p12",
+      "module": "m3",
+      "topic": "franchise-economics",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A QSR brand signs 20 franchise outlets in tier-2 cities. Each outlet generates ₹ 1.5 crore in annual sales, pays a 6% royalty to the brand, and costs the brand ₹ 2 lakh per outlet per year in quality audits and support. What is the brand's annual net pre-tax cash flow from these 20 outlets?",
+      "options": [
+        "₹ 120 lakh",
+        "₹ 140 lakh",
+        "₹ 180 lakh",
+        "₹ 220 lakh"
+      ],
+      "correctIndex": 1,
+      "check": "20 * (150 * 0.06 - 2)",
+      "hint": "Convert ₹ 1.5 crore to ₹ 150 lakh per outlet, compute 6% royalty minus ₹ 2 lakh support cost, then multiply by 20 outlets.",
+      "solutionSteps": [
+        "Royalty per outlet = 6% x ₹ 150 lakh = ₹ 9 lakh.",
+        "Net cash flow per outlet = ₹ 9 lakh - ₹ 2 lakh = ₹ 7 lakh.",
+        "Across 20 outlets: 20 x ₹ 7 lakh = ₹ 140 lakh."
+      ],
+      "commonMistake": "Forgetting to subtract the ₹ 2 lakh per outlet support cost (which gives ₹ 180 lakh).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["franchise", "entry-modes"]
+    },
+    {
+      "id": "m3-market-entry-framework-p13",
+      "module": "m3",
+      "topic": "break-even-share",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Entering a regional B2B software market (SAM = ₹ 240 crore/year) requires ₹ 18 crore per year in fixed sales and engineering costs. If the product earns a 30% contribution margin ratio, what percentage market share of SAM is needed just to break even?",
+      "answer": 25,
+      "check": "pct(break_even_revenue(18, 0.30), 240)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "First find break-even revenue = Fixed costs / Contribution margin ratio, then divide by SAM (₹ 240 crore).",
+      "solutionSteps": [
+        "Break-even revenue = ₹ 18 crore / 0.30 = ₹ 60 crore.",
+        "Required market share of SAM = (60 / 240) x 100 = 25%."
+      ],
+      "commonMistake": "Dividing ₹ 18 crore directly by ₹ 240 crore (getting 7.5%) and ignoring the 30% contribution margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["break-even", "market-share"]
+    },
+    {
+      "id": "m3-market-entry-framework-p14",
+      "module": "m3",
+      "topic": "common-mistakes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a case interview, a candidate sees that India's EV two-wheeler market is ₹ 12,000 crore and growing at 25% a year, and immediately recommends 'Enter organically'. What is the biggest flaw in this reasoning?",
+      "options": [
+        "25% CAGR is too slow for a market entry case",
+        "Market size and growth alone ignore competitive intensity, company capabilities (right to win), and unit economics/entry mode",
+        "Organic entry is always illegal in India",
+        "They should have used TAM instead of SAM"
+      ],
+      "correctIndex": 1,
+      "hint": "Large, fast-growing markets often attract fierce price wars and heavy capex—attractiveness is only 1 of the 4 blocks.",
+      "solutionSteps": [
+        "Market attractiveness is necessary but never sufficient for a 'Go' recommendation.",
+        "Without testing competitive barriers, internal capabilities, and unit economics/entry mode, a big market can still destroy capital."
+      ],
+      "commonMistake": "Equating a big TAM with guaranteed profitability.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["interview-prep", "common-mistakes"]
+    },
+    {
+      "id": "m3-market-entry-framework-p15",
+      "module": "m3",
+      "topic": "growth-rate",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "The chart shows projected Year-1 to Year-4 SOM revenue (₹ crore) for a new fintech product launch. What is the compound annual growth rate (CAGR) from Year 1 to Year 4, in percent? (2 decimals)",
+      "data": {
+        "kind": "bar",
+        "title": "Projected SOM Revenue (₹ crore)",
+        "columns": ["Year", "Revenue"],
+        "rows": [
+          ["Year 1", 12],
+          ["Year 2", 16],
+          ["Year 3", 21],
+          ["Year 4", 27]
+        ],
+        "unit": "₹ crore"
+      },
+      "answer": 31.04,
+      "check": "cagr(12, 27, 3) * 100",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "From Year 1 to Year 4 there are 3 compounding periods (n = 3). CAGR = (27/12)^(1/3) - 1.",
+      "solutionSteps": [
+        "Ending value = 27, Beginning value = 12, number of periods n = 4 - 1 = 3.",
+        "Ratio = 27 / 12 = 2.25.",
+        "CAGR = (2.25)^(1/3) - 1 = 1.31037 - 1 = 31.04%."
+      ],
+      "commonMistake": "Using n = 4 periods instead of n = 3 periods between Year 1 and Year 4.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["cagr", "chart-reading"]
+    },
+    {
+      "id": "m3-market-entry-framework-p16",
+      "module": "m3",
+      "topic": "go-no-go-triage",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An interviewer gives you 3 data points for a potential market entry: SAM is ₹ 400 crore, realistic Year-2 share is 10%, contribution margin is 25%, and annual fixed costs are ₹ 12 crore. What is the projected Year-2 operating profit (or loss) in ₹ crore? (Enter a negative number for a loss.)",
+      "answer": -2,
+      "check": "400 * 0.10 * 0.25 - 12",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Operating profit = (SAM x Share x Contribution Margin) - Fixed Costs.",
+      "solutionSteps": [
+        "Achievable revenue = ₹ 400 crore x 10% = ₹ 40 crore.",
+        "Contribution = ₹ 40 crore x 25% = ₹ 10 crore.",
+        "Operating profit = ₹ 10 crore - ₹ 12 crore = -₹ 2 crore (a ₹ 2 crore loss, pointing to No-Go unless fixed costs or share improve)."
+      ],
+      "commonMistake": "Forgetting to subtract fixed costs, or mistaking ₹ 10 crore contribution for operating profit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["go-no-go", "interview-prep"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-market-entry-framework-q01",
+      "module": "m3",
+      "topic": "entry-modes",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which entry mode shifts store-level capex onto local partners while preserving a repeatable retail playbook and earning an ongoing royalty?",
+      "options": [
+        "Organic (Greenfield)",
+        "Franchise",
+        "Acquisition",
+        "Pure export"
+      ],
+      "correctIndex": 1,
+      "hint": "Think of how global QSR and café chains scale rapidly across Indian tier-2 cities.",
+      "solutionSteps": [
+        "In a franchise model, local franchisees fund store capex and manage local real estate and staffing.",
+        "The brand preserves a repeatable retail playbook and earns an upfront fee plus ongoing royalty."
+      ],
+      "commonMistake": "Confusing franchising with organic company-owned expansion.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["franchise", "entry-modes"]
+    },
+    {
+      "id": "m3-market-entry-framework-q02",
+      "module": "m3",
+      "topic": "unit-economics",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A consumer brand prices its flagship SKU at ₹ 500 with a variable cost of ₹ 325 per unit. What is its contribution margin ratio in percent?",
+      "answer": 35,
+      "check": "pct(contribution_margin(500, 325), 500)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "Contribution margin ratio = (Price - Variable cost) / Price x 100.",
+      "solutionSteps": [
+        "Contribution margin per unit = ₹ 500 - ₹ 325 = ₹ 175.",
+        "Contribution margin ratio = (175 / 500) x 100 = 35%."
+      ],
+      "commonMistake": "Dividing variable cost by price (65%) instead of contribution margin by price.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["unit-economics", "contribution-margin"]
+    },
+    {
+      "id": "m3-market-entry-framework-q03",
+      "module": "m3",
+      "topic": "tam-sam-som",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "The Total Addressable Market (TAM) is ₹ 1,200 crore. The Serviceable Addressable Market (SAM) is 40% of TAM, and the entrant targets a 7.5% share of SAM by Year 2. What is the Year-2 SOM in ₹ crore?",
+      "answer": 36,
+      "check": "1200 * 0.40 * 0.075",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Compute SAM = 40% of ₹ 1,200 crore, then take 7.5% of SAM.",
+      "solutionSteps": [
+        "SAM = 1,200 x 0.40 = ₹ 480 crore.",
+        "Year-2 SOM = 480 x 0.075 = ₹ 36 crore."
+      ],
+      "commonMistake": "Taking 7.5% of TAM (₹ 90 crore) instead of 7.5% of SAM.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["tam-sam-som"]
+    },
+    {
+      "id": "m3-market-entry-framework-q04",
+      "module": "m3",
+      "topic": "break-even",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An outlet has monthly fixed costs of ₹ 7.2 lakh and earns a contribution margin of ₹ 180 per unit. How many units must it sell per month to break even?",
+      "options": [
+        "3,600 units",
+        "4,000 units",
+        "4,500 units",
+        "5,200 units"
+      ],
+      "correctIndex": 1,
+      "check": "break_even_units(720000, 180, 0)",
+      "hint": "Break-even units = Fixed costs / Contribution margin per unit.",
+      "solutionSteps": [
+        "Fixed costs = ₹ 720,000.",
+        "Break-even units = 720,000 / 180 = 4,000 units."
+      ],
+      "commonMistake": "Misplacing a zero when converting ₹ 7.2 lakh to ₹ 720,000.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["break-even"]
+    },
+    {
+      "id": "m3-market-entry-framework-q05",
+      "module": "m3",
+      "topic": "india-context",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When advising a foreign client on entering India, how should you handle FDI limits, state-level licences, and distribution reach in your initial case structure?",
+      "options": [
+        "Assume 100% FDI and uniform national taxes apply to all sectors",
+        "Ignore them unless the interviewer brings up legal fees",
+        "State them explicitly as hypotheses and diligence questions to verify against current official rules",
+        "Recommend licensing automatically so you never have to check regulations"
+      ],
+      "correctIndex": 2,
+      "hint": "Good consultants never guess time-sensitive regulations; they flag them as questions to verify.",
+      "solutionSteps": [
+        "Indian regulatory approvals, state-level variations, and general-trade reach vary by sector and change over time.",
+        "Framing them as explicit verification questions shows commercial awareness without inventing facts."
+      ],
+      "commonMistake": "Assuming metro modern-trade rules and central taxes are uniform across all states.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["india-context", "regulation"]
+    },
+    {
+      "id": "m3-market-entry-framework-q06",
+      "module": "m3",
+      "topic": "payback",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A market entry project requires ₹ 24 crore upfront and generates ₹ 6 crore/year in Years 1–2 and ₹ 8 crore/year in Years 3–5. What is the simple payback period in years?",
+      "answer": 3.5,
+      "check": "payback([-24, 6, 6, 8, 8, 8])",
+      "tolerance": 0.01,
+      "unit": "years",
+      "hint": "Track cumulative cash flows: Year 1 (6), Year 2 (12), Year 3 (20). How much of Year 4's ₹ 8 crore is needed to reach 24?",
+      "solutionSteps": [
+        "Cumulative by Year 3 = 6 + 6 + 8 = ₹ 20 crore.",
+        "Remaining ₹ 4 crore is recovered halfway through Year 4 (4 / 8 = 0.5 years).",
+        "Simple payback = 3.5 years."
+      ],
+      "commonMistake": "Dividing ₹ 24 crore by ₹ 8 crore (getting 3.0 years) and ignoring the lower inflows in Years 1–2.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["payback"]
+    },
+    {
+      "id": "m3-market-entry-framework-q07",
+      "module": "m3",
+      "topic": "npv",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An entry investment of ₹ 45 crore generates free cash flows of ₹ 12, ₹ 16, ₹ 20, and ₹ 24 crore at the end of Years 1 to 4. At a 10% discount rate, what is the NPV in ₹ crore? (2 decimals)",
+      "answer": 10.55,
+      "check": "npv(0.10, [-45, 12, 16, 20, 24])",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Discount each inflow by 1.1^t, sum them, and subtract ₹ 45 crore.",
+      "solutionSteps": [
+        "PV of inflows = 12/1.1 + 16/1.21 + 20/1.331 + 24/1.4641 = 10.909 + 13.223 + 15.026 + 16.392 = ₹ 55.55 crore.",
+        "NPV = 55.55 - 45.00 = ₹ 10.55 crore."
+      ],
+      "commonMistake": "Forgetting to discount or subtracting 45 after discounting 45 by 1.1.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 100,
+      "tags": ["npv", "valuation"]
+    },
+    {
+      "id": "m3-market-entry-framework-q08",
+      "module": "m3",
+      "topic": "entry-mode-comparison",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A global firm compares Licensing (5% royalty on ₹ 80 crore sales, ₹ 0.8 crore monitoring cost) vs a 50:50 JV (50% share of ₹ 12 crore PAT). By how much does the JV's Year-1 profit exceed Licensing's Year-1 profit?",
+      "options": [
+        "₹ 2.0 crore",
+        "₹ 2.8 crore",
+        "₹ 3.2 crore",
+        "₹ 6.0 crore"
+      ],
+      "correctIndex": 1,
+      "check": "12 * 0.5 - (80 * 0.05 - 0.8)",
+      "hint": "Compute Licensing net profit (royalty minus monitoring cost) and JV share (50% of ₹ 12 crore), then take the difference.",
+      "solutionSteps": [
+        "Licensing profit = 5% x ₹ 80 crore - ₹ 0.8 crore = 4.0 - 0.8 = ₹ 3.2 crore.",
+        "JV profit share = 50% x ₹ 12 crore = ₹ 6.0 crore.",
+        "Difference = ₹ 6.0 - ₹ 3.2 = ₹ 2.8 crore."
+      ],
+      "commonMistake": "Forgetting to subtract the ₹ 0.8 crore monitoring cost from the licensing royalty.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["entry-modes", "licensing", "joint-venture"]
+    },
+    {
+      "id": "m3-market-entry-framework-q09",
+      "module": "m3",
+      "topic": "payback-vs-npv",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why should a market entry recommendation never rely solely on simple payback?",
+      "options": [
+        "Simple payback cannot be calculated for organic investments",
+        "Simple payback ignores both the time value of money and all cash flows occurring after the payback cut-off",
+        "Simple payback always gives a larger number than discounted payback",
+        "Simple payback includes sunk costs from prior markets"
+      ],
+      "correctIndex": 1,
+      "hint": "Two things are missing from simple payback: discounting and the tail cash flows.",
+      "solutionSteps": [
+        "Simple payback treats a rupee in Year 3 the same as a rupee today and ignores huge cash inflows (or exit costs) after the cut-off year.",
+        "Always pair payback (liquidity check) with NPV (value creation check)."
+      ],
+      "commonMistake": "Thinking simple payback is longer than discounted payback; discounted payback is always equal to or longer than simple payback.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["payback", "npv"]
+    },
+    {
+      "id": "m3-market-entry-framework-q10",
+      "module": "m3",
+      "topic": "target-profit-share",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A client wants to earn ₹ 6 crore in annual operating profit in a ₹ 300 crore SAM. Annual fixed costs are ₹ 9 crore and the contribution margin ratio is 25%. What percentage share of SAM must the client capture?",
+      "answer": 20,
+      "check": "pct((9 + 6) / 0.25, 300)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "Required contribution = Fixed costs + Target profit = ₹ 15 crore. Divide by 25% to get required revenue, then divide by ₹ 300 crore SAM.",
+      "solutionSteps": [
+        "Required total contribution = ₹ 9 crore + ₹ 6 crore = ₹ 15 crore.",
+        "Required revenue = ₹ 15 crore / 0.25 = ₹ 60 crore.",
+        "Required share of SAM = (60 / 300) x 100 = 20%."
+      ],
+      "commonMistake": "Forgetting to add the ₹ 6 crore target profit to the ₹ 9 crore fixed costs (which gives break-even share of 12%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["break-even", "market-share"]
+    }
+  ]
+}

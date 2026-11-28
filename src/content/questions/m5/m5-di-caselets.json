@@ -1,0 +1,834 @@
+{
+  "lesson": "m5-di-caselets",
+  "module": "m5",
+  "practice": [
+    {
+      "id": "m5-di-caselets-p01",
+      "module": "m5",
+      "topic": "text-to-table",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Cauvery Beverages recorded total FY25 sales of ₹800 crore across two product lines: Tea and Coffee. Tea accounted for 65% of total sales. Online channels generated 20% of Tea sales and 50% of Coffee sales; the rest came from Retail stores.\n\nWhat were Cauvery Beverages' total Tea sales (in ₹ crore)?",
+      "answer": 520,
+      "check": "800*0.65",
+      "unit": "₹ crore",
+      "hint": "Draw a 2x2 grid (Tea/Coffee vs Online/Retail) with a Total column first. Tea total is 65% of ₹800 crore.",
+      "solutionSteps": [
+        "Set up rows: Tea, Coffee, Total; columns: Online, Retail, Total.",
+        "Total Tea sales = 65% of 800 = 0.65 x 800 = ₹520 crore."
+      ],
+      "commonMistake": "Taking 65% of a wrong base or computing Online Tea sales (₹104 crore) instead of total Tea sales.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["caselet", "text-to-table", "percentages"]
+    },
+    {
+      "id": "m5-di-caselets-p02",
+      "module": "m5",
+      "topic": "text-to-table",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Using the same Cauvery Beverages caselet (Total FY25 sales = ₹800 crore; Tea = 65% of total; Online = 20% of Tea sales and 50% of Coffee sales), what were total Online sales across both product lines?",
+      "options": [
+        "₹244 crore",
+        "₹280 crore (35% simple average of 20% and 50%)",
+        "₹560 crore (70% by adding 20% and 50%)",
+        "₹140 crore (Coffee online sales only)"
+      ],
+      "correctIndex": 0,
+      "check": "800*0.65*0.20 + 800*0.35*0.50",
+      "unit": "₹ crore",
+      "hint": "Fill both rows of your grid: Tea = ₹520 cr (Online 20%) and Coffee = ₹280 cr (Online 50%), then sum the Online column.",
+      "solutionSteps": [
+        "Tea sales = 520; Online Tea = 20% of 520 = ₹104 crore.",
+        "Coffee sales = 800 - 520 = 280; Online Coffee = 50% of 280 = ₹140 crore.",
+        "Total Online sales = 104 + 140 = ₹244 crore."
+      ],
+      "commonMistake": "Averaging 20% and 50% to get 35% of ₹800 crore (₹280 crore)—this ignores that Tea has a larger base than Coffee.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["caselet", "text-to-table", "weighted-average"]
+    },
+    {
+      "id": "m5-di-caselets-p03",
+      "module": "m5",
+      "topic": "text-to-table",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using the same Cauvery Beverages caselet (Total = ₹800 crore; Tea = 65%; Online = 20% of Tea and 50% of Coffee; rest from Retail), what were Retail sales of Coffee (in ₹ crore)?",
+      "answer": 140,
+      "check": "800*0.35*0.50",
+      "unit": "₹ crore",
+      "hint": "Coffee total is 35% of 800. Since 50% is Online, the remaining 50% is Retail.",
+      "solutionSteps": [
+        "Coffee total = 800 - 520 = ₹280 crore.",
+        "Retail Coffee = 280 - 140 (Online) = ₹140 crore."
+      ],
+      "commonMistake": "Taking 50% of total ₹800 crore instead of 50% of Coffee's ₹280 crore.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["caselet", "text-to-table"]
+    },
+    {
+      "id": "m5-di-caselets-p04",
+      "module": "m5",
+      "topic": "text-to-table",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Using the same Cauvery Beverages caselet, what percentage of total FY25 sales came from Retail stores?",
+      "options": [
+        "30.5% (Online share instead of Retail)",
+        "65.0% (simple average of 80% and 50%)",
+        "69.5%",
+        "72.0%"
+      ],
+      "correctIndex": 2,
+      "check": "pct(800 - (800*0.65*0.20 + 800*0.35*0.50), 800)",
+      "unit": "%",
+      "hint": "Retail = Total - Online = 800 - 244. Divide by 800.",
+      "solutionSteps": [
+        "Total Retail sales = 800 - 244 = ₹556 crore (or 416 Tea + 140 Coffee).",
+        "Retail share = 556 / 800 x 100 = 69.5%."
+      ],
+      "commonMistake": "Averaging 80% (Retail Tea) and 50% (Retail Coffee) to get 65%, forgetting unequal weights.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["caselet", "percentages", "shares"]
+    },
+    {
+      "id": "m5-di-caselets-p05",
+      "module": "m5",
+      "topic": "overlapping-groups",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Indus Agritech surveyed 600 partner farmers in Madhya Pradesh. 380 farmers use its Soil Sensor app, 290 use its Weather Alert SMS service, and 60 use neither tool.\n\nHow many farmers use BOTH tools?",
+      "answer": 130,
+      "check": "380 + 290 - (600 - 60)",
+      "unit": "farmers",
+      "hint": "First find how many use at least one tool: Total - Neither = 600 - 60 = 540. Then Both = |A| + |B| - |A U B|.",
+      "solutionSteps": [
+        "Farmers using at least one tool = 600 - 60 = 540.",
+        "Both = 380 + 290 - 540 = 670 - 540 = 130 farmers."
+      ],
+      "commonMistake": "Forgetting to subtract the 60 'neither' farmers from 600, which gives 380 + 290 - 600 = 70.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["overlapping-groups", "venn", "caselet"]
+    },
+    {
+      "id": "m5-di-caselets-p06",
+      "module": "m5",
+      "topic": "overlapping-groups",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In the same Indus Agritech survey (600 farmers; 380 use Soil Sensor, 290 use Weather Alert, 60 use neither), how many farmers use ONLY the Soil Sensor app?",
+      "answer": 250,
+      "check": "380 - (380 + 290 - (600 - 60))",
+      "unit": "farmers",
+      "hint": "Only Soil Sensor = Total Soil Sensor users minus those who use Both.",
+      "solutionSteps": [
+        "From the Venn/2x2 grid, Both = 130 farmers.",
+        "Only Soil Sensor = 380 - 130 = 250 farmers."
+      ],
+      "commonMistake": "Answering 380, which includes the 130 farmers who also use Weather Alert.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["overlapping-groups", "venn"]
+    },
+    {
+      "id": "m5-di-caselets-p07",
+      "module": "m5",
+      "topic": "overlapping-groups",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the Indus Agritech survey, what percentage of Weather Alert users ALSO use the Soil Sensor app? (Round to 1 decimal place.)",
+      "options": [
+        "21.7% (Both divided by all 600 farmers)",
+        "34.2% (Both divided by 380 Soil Sensor users)",
+        "44.8%",
+        "55.2% (Only Weather Alert share)"
+      ],
+      "correctIndex": 2,
+      "check": "round(pct(380 + 290 - (600 - 60), 290), 1)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "The base is 'Weather Alert users' (290), not all 600 farmers.",
+      "solutionSteps": [
+        "Both = 130; total Weather Alert users = 290.",
+        "Percentage = 130 / 290 x 100 = 44.83%, which rounds to 44.8%."
+      ],
+      "commonMistake": "Dividing 130 by 600 (total surveyed) or by 380 (Soil Sensor users) instead of 290 (Weather Alert users).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["overlapping-groups", "conditional-pct"]
+    },
+    {
+      "id": "m5-di-caselets-p08",
+      "module": "m5",
+      "topic": "overlapping-groups",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In the Indus Agritech survey, how many more farmers use ONLY the Soil Sensor app compared to those who use ONLY the Weather Alert SMS service?",
+      "answer": 90,
+      "check": "(380 - (380 + 290 - (600 - 60))) - (290 - (380 + 290 - (600 - 60)))",
+      "unit": "farmers",
+      "hint": "Notice that (A - Both) - (B - Both) = A - B = 380 - 290!",
+      "solutionSteps": [
+        "Only Soil Sensor = 380 - 130 = 250.",
+        "Only Weather Alert = 290 - 130 = 160.",
+        "Difference = 250 - 160 = 90 farmers (shortcut: 380 - 290 = 90 directly)."
+      ],
+      "commonMistake": "Forgetting to subtract Both from Weather Alert, computing 250 - 290 or 380 - 160.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["overlapping-groups", "shortcut"]
+    },
+    {
+      "id": "m5-di-caselets-p09",
+      "module": "m5",
+      "topic": "ratios-caselets",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Kalinga Steelworks produced 2,400 tonnes of steel in Q3 across two plants: Cuttack and Rourkela, in the ratio 7:5. In Cuttack, 40% of output was Flat Steel and the rest was Long Steel. Across both plants combined, Long Steel totalled 1,320 tonnes.\n\nHow many tonnes of steel did Rourkela produce in total?",
+      "answer": 1000,
+      "check": "2400*5/12",
+      "unit": "tonnes",
+      "hint": "Split 2,400 tonnes in the ratio 7:5 (12 total parts).",
+      "solutionSteps": [
+        "Total ratio parts = 7 + 5 = 12.",
+        "Rourkela output = (5 / 12) x 2,400 = 1,000 tonnes (Cuttack = 1,400 tonnes)."
+      ],
+      "commonMistake": "Dividing by 7 or 5 instead of 7 + 5 = 12.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["ratios", "text-to-table"]
+    },
+    {
+      "id": "m5-di-caselets-p10",
+      "module": "m5",
+      "topic": "ratios-caselets",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same Kalinga Steelworks caselet (2,400 tonnes total; Cuttack:Rourkela = 7:5; Cuttack is 40% Flat Steel), how many tonnes of Flat Steel did Cuttack produce?",
+      "answer": 560,
+      "check": "(2400*7/12)*0.40",
+      "unit": "tonnes",
+      "hint": "Cuttack total is 1,400 tonnes; take 40% of 1,400.",
+      "solutionSteps": [
+        "Cuttack total = (7 / 12) x 2,400 = 1,400 tonnes.",
+        "Cuttack Flat Steel = 40% of 1,400 = 560 tonnes."
+      ],
+      "commonMistake": "Taking 40% of 2,400 tonnes (960 tonnes) instead of Cuttack's 1,400 tonnes.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["ratios", "percentages"]
+    },
+    {
+      "id": "m5-di-caselets-p11",
+      "module": "m5",
+      "topic": "ratios-caselets",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same Kalinga Steelworks caselet (2,400 tonnes total; total Long Steel = 1,320 tonnes; Cuttack Flat Steel = 560 tonnes), how many tonnes of Flat Steel did Rourkela produce?",
+      "answer": 520,
+      "check": "(2400 - 1320) - (2400*7/12)*0.40",
+      "unit": "tonnes",
+      "hint": "Find total Flat Steel first (2,400 - 1,320), then subtract Cuttack Flat Steel.",
+      "solutionSteps": [
+        "Total Flat Steel across both plants = 2,400 - 1,320 = 1,080 tonnes.",
+        "Rourkela Flat Steel = 1,080 - 560 = 520 tonnes."
+      ],
+      "commonMistake": "Assuming Rourkela also has a 40% Flat Steel split (which would give 400 tonnes) instead of using the combined Long Steel total.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ratios", "missing-unknowns"]
+    },
+    {
+      "id": "m5-di-caselets-p12",
+      "module": "m5",
+      "topic": "ratios-caselets",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the Kalinga Steelworks caselet, what percentage of Rourkela's output was Long Steel?",
+      "options": [
+        "40.0%",
+        "48.0%",
+        "52.0% (Flat Steel share of Rourkela)",
+        "60.0% (Cuttack's Long Steel share)"
+      ],
+      "correctIndex": 1,
+      "check": "pct(1000 - ((2400 - 1320) - (2400*7/12)*0.40), 1000)",
+      "unit": "%",
+      "hint": "Rourkela Long Steel = Rourkela Total (1,000) - Rourkela Flat Steel (520).",
+      "solutionSteps": [
+        "Rourkela Long Steel = 1,000 - 520 = 480 tonnes.",
+        "Share = 480 / 1,000 x 100 = 48.0%."
+      ],
+      "commonMistake": "Reporting 52.0% (Flat Steel) or assuming Cuttack's 60% Long Steel share applies to Rourkela.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ratios", "shares"]
+    },
+    {
+      "id": "m5-di-caselets-p13",
+      "module": "m5",
+      "topic": "multi-chart",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "The table combines two internal reports for Konkan Maritime in FY25: Revenue (₹ crore) and Operating Margin (%) across four cargo segments.\n\nWhat is Konkan Maritime's total Operating Profit (in ₹ crore) across all four segments?",
+      "data": {
+        "kind": "table",
+        "title": "Konkan Maritime FY25 Segment Performance",
+        "columns": ["Segment", "Revenue (₹ cr)", "Operating Margin (%)", "YoY Volume Growth (%)"],
+        "rows": [
+          ["Container", 600, 24, 15],
+          ["Bulk Cargo", 450, 16, 8],
+          ["Liquid Tanker", 350, 20, 12],
+          ["Coastal Feeder", 200, 10, 5]
+        ],
+        "unit": "mixed"
+      },
+      "answer": 306,
+      "check": "600*0.24 + 450*0.16 + 350*0.20 + 200*0.10",
+      "unit": "₹ crore",
+      "hint": "Operating Profit = Revenue x Operating Margin for each segment, then sum all four.",
+      "solutionSteps": [
+        "Container: 600 x 24% = 144; Bulk Cargo: 450 x 16% = 72.",
+        "Liquid Tanker: 350 x 20% = 70; Coastal Feeder: 200 x 10% = 20.",
+        "Total Operating Profit = 144 + 72 + 70 + 20 = ₹306 crore."
+      ],
+      "commonMistake": "Taking the simple average of the four margins (17.5%) and multiplying by total revenue ₹1,600 crore (₹280 crore).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["multi-chart", "margins", "weighted-average"]
+    },
+    {
+      "id": "m5-di-caselets-p14",
+      "module": "m5",
+      "topic": "multi-chart",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Based on the Konkan Maritime FY25 table, what is the company's overall (weighted) Operating Margin? (Round to 1 decimal place.)",
+      "data": {
+        "kind": "table",
+        "title": "Konkan Maritime FY25 Segment Performance",
+        "columns": ["Segment", "Revenue (₹ cr)", "Operating Margin (%)", "YoY Volume Growth (%)"],
+        "rows": [
+          ["Container", 600, 24, 15],
+          ["Bulk Cargo", 450, 16, 8],
+          ["Liquid Tanker", 350, 20, 12],
+          ["Coastal Feeder", 200, 10, 5]
+        ],
+        "unit": "mixed"
+      },
+      "options": [
+        "17.5% (simple average of the 4 margins)",
+        "19.1%",
+        "20.0% (median margin)",
+        "21.3%"
+      ],
+      "correctIndex": 1,
+      "check": "round(pct(600*0.24 + 450*0.16 + 350*0.20 + 200*0.10, 600+450+350+200), 1)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "Overall Margin = Total Operating Profit / Total Revenue. Total Revenue = 1,600.",
+      "solutionSteps": [
+        "Total Operating Profit = ₹306 crore; Total Revenue = 600 + 450 + 350 + 200 = ₹1,600 crore.",
+        "Overall Operating Margin = 306 / 1,600 x 100 = 19.125%, which rounds to 19.1%."
+      ],
+      "commonMistake": "Averaging 24%, 16%, 20%, and 10% directly to get 17.5%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["multi-chart", "weighted-average"]
+    },
+    {
+      "id": "m5-di-caselets-p15",
+      "module": "m5",
+      "topic": "multi-chart",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In the Konkan Maritime FY25 table, which segment contributes the second-highest Operating Profit in ₹ crore?",
+      "data": {
+        "kind": "table",
+        "title": "Konkan Maritime FY25 Segment Performance",
+        "columns": ["Segment", "Revenue (₹ cr)", "Operating Margin (%)", "YoY Volume Growth (%)"],
+        "rows": [
+          ["Container", 600, 24, 15],
+          ["Bulk Cargo", 450, 16, 8],
+          ["Liquid Tanker", 350, 20, 12],
+          ["Coastal Feeder", 200, 10, 5]
+        ],
+        "unit": "mixed"
+      },
+      "options": [
+        "Container",
+        "Bulk Cargo",
+        "Liquid Tanker",
+        "Coastal Feeder"
+      ],
+      "correctIndex": 1,
+      "hint": "Compare Bulk Cargo (450 x 16%) vs Liquid Tanker (350 x 20%).",
+      "solutionSteps": [
+        "Container = ₹144 cr (1st); Bulk Cargo = 450 x 0.16 = ₹72 cr (2nd).",
+        "Liquid Tanker = 350 x 0.20 = ₹70 cr (3rd); Coastal Feeder = ₹20 cr (4th)."
+      ],
+      "commonMistake": "Picking Liquid Tanker because its 20% margin is higher than Bulk Cargo's 16%, without checking Revenue x Margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["multi-chart", "comparison"]
+    },
+    {
+      "id": "m5-di-caselets-p16",
+      "module": "m5",
+      "topic": "multi-chart",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In the Konkan Maritime FY25 table, if Coastal Feeder's revenue doubles next year while its Operating Margin improves by 5 percentage points (to 15%), and the other three segments stay unchanged, what will be the new total Operating Profit (in ₹ crore)?",
+      "data": {
+        "kind": "table",
+        "title": "Konkan Maritime FY25 Segment Performance",
+        "columns": ["Segment", "Revenue (₹ cr)", "Operating Margin (%)", "YoY Volume Growth (%)"],
+        "rows": [
+          ["Container", 600, 24, 15],
+          ["Bulk Cargo", 450, 16, 8],
+          ["Liquid Tanker", 350, 20, 12],
+          ["Coastal Feeder", 200, 10, 5]
+        ],
+        "unit": "mixed"
+      },
+      "answer": 346,
+      "check": "600*0.24 + 450*0.16 + 350*0.20 + (200*2)*0.15",
+      "unit": "₹ crore",
+      "hint": "New Coastal Feeder profit = ₹400 cr x 15% = ₹60 cr (up ₹40 cr from ₹20 cr). Add the ₹40 cr increase to ₹306 cr.",
+      "solutionSteps": [
+        "New Coastal Feeder revenue = 2 x 200 = ₹400 crore; new margin = 10% + 5 pp = 15%.",
+        "New Coastal Feeder profit = 400 x 0.15 = ₹60 crore (an increase of 60 - 20 = ₹40 crore).",
+        "New total Operating Profit = 306 + 40 = ₹346 crore."
+      ],
+      "commonMistake": "Doubling only the revenue (₹40 cr) and forgetting the 5 pp margin improvement, or increasing margin by 5% relative (10.5%).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 65,
+      "tags": ["multi-chart", "sensitivity"]
+    },
+    {
+      "id": "m5-di-caselets-p17",
+      "module": "m5",
+      "topic": "unit-conversion",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Deccan Logistics operates four regional hubs. The table shows FY25 Shipments (in lakh) and Revenue per Shipment (in ₹).\n\nWhat is the West hub's FY25 revenue in ₹ crore?",
+      "data": {
+        "kind": "table",
+        "title": "Deccan Logistics FY25 Hub Metrics",
+        "columns": ["Hub", "Shipments (lakh)", "Revenue / Shipment (₹)"],
+        "rows": [
+          ["West", 40, 250],
+          ["South", 35, 200],
+          ["North", 25, 240],
+          ["East", 20, 180]
+        ],
+        "unit": "mixed"
+      },
+      "answer": 100,
+      "check": "40*250/100",
+      "unit": "₹ crore",
+      "hint": "1 lakh x ₹1 = ₹1 lakh = ₹0.01 crore. So divide (Shipments in lakh x ₹ per shipment) by 100.",
+      "solutionSteps": [
+        "West revenue in ₹ lakh = 40 lakh x ₹250 = 10,000 lakh.",
+        "Since 100 lakh = 1 crore, West revenue = 10,000 / 100 = ₹100 crore."
+      ],
+      "commonMistake": "Dividing by 1,000 instead of 100, giving ₹10 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["multi-chart", "unit-conversion"]
+    },
+    {
+      "id": "m5-di-caselets-p18",
+      "module": "m5",
+      "topic": "unit-conversion",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using the Deccan Logistics FY25 Hub Metrics table, what is the company's total FY25 revenue across all four hubs (in ₹ crore)?",
+      "data": {
+        "kind": "table",
+        "title": "Deccan Logistics FY25 Hub Metrics",
+        "columns": ["Hub", "Shipments (lakh)", "Revenue / Shipment (₹)"],
+        "rows": [
+          ["West", 40, 250],
+          ["South", 35, 200],
+          ["North", 25, 240],
+          ["East", 20, 180]
+        ],
+        "unit": "mixed"
+      },
+      "answer": 266,
+      "check": "(40*250 + 35*200 + 25*240 + 20*180)/100",
+      "unit": "₹ crore",
+      "hint": "Compute each hub in ₹ crore by dividing (Shipments x Rate) by 100, then sum.",
+      "solutionSteps": [
+        "West = 40 x 250 / 100 = 100 cr; South = 35 x 200 / 100 = 70 cr.",
+        "North = 25 x 240 / 100 = 60 cr; East = 20 x 180 / 100 = 36 cr.",
+        "Total revenue = 100 + 70 + 60 + 36 = ₹266 crore."
+      ],
+      "commonMistake": "Multiplying total shipments (120 lakh) by the simple average rate (₹217.50) to get ₹261 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["multi-chart", "unit-conversion", "weighted-average"]
+    },
+    {
+      "id": "m5-di-caselets-p19",
+      "module": "m5",
+      "topic": "weighted-average",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Using the Deccan Logistics FY25 Hub Metrics table, what is the weighted average revenue per shipment (in ₹) across all 120 lakh shipments?",
+      "data": {
+        "kind": "table",
+        "title": "Deccan Logistics FY25 Hub Metrics",
+        "columns": ["Hub", "Shipments (lakh)", "Revenue / Shipment (₹)"],
+        "rows": [
+          ["West", 40, 250],
+          ["South", 35, 200],
+          ["North", 25, 240],
+          ["East", 20, 180]
+        ],
+        "unit": "mixed"
+      },
+      "options": [
+        "₹217.50 (simple average of the four hub rates)",
+        "₹220.00",
+        "₹221.67",
+        "₹225.00"
+      ],
+      "correctIndex": 2,
+      "check": "round((40*250 + 35*200 + 25*240 + 20*180)/(40+35+25+20), 2)",
+      "tolerance": 0.05,
+      "unit": "₹",
+      "hint": "Weighted average = Total Revenue (₹26,600 lakh) / Total Shipments (120 lakh).",
+      "solutionSteps": [
+        "Total Revenue = ₹266 crore = ₹26,600 lakh; Total Shipments = 120 lakh.",
+        "Weighted average = 26,600 / 120 = ₹221.67 per shipment."
+      ],
+      "commonMistake": "Taking the simple average (250 + 200 + 240 + 180) / 4 = ₹217.50.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["weighted-average", "multi-chart"]
+    },
+    {
+      "id": "m5-di-caselets-p20",
+      "module": "m5",
+      "topic": "time-management",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In an OA with 12 minutes left and 10 questions remaining across two DI sets—Set X (a 4-question table with clean ₹ crore totals) and Set Y (a 6-question 3-way Venn caselet with 4 interdependent unknowns)—what is the optimal time-management decision?",
+      "options": [
+        "Attempt Set Y first because it has 6 questions, even if setup takes 7–8 minutes",
+        "Attempt Set X first to lock in 4 high-confidence marks in 4–5 minutes, then tackle Set Y with the remaining time",
+        "Split 6 minutes on Set X and 6 minutes on Set Y regardless of progress",
+        "Skip both sets and re-check already answered questions"
+      ],
+      "correctIndex": 1,
+      "hint": "Maximise points per minute: a clean 4-question table yields fast, reliable marks without sunk-cost risk.",
+      "solutionSteps": [
+        "Set X has clean totals and low setup overhead, yielding 4 marks in ~4–5 minutes.",
+        "Locking in Set X leaves 7–8 minutes to solve as many sub-questions of Set Y as possible without panic."
+      ],
+      "commonMistake": "Chasing the larger 6-question set first and running out of time while still solving for the 4 unknowns.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["time-management", "triage"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m5-di-caselets-q01",
+      "module": "m5",
+      "topic": "ratios-caselets",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Narmada Retail has 1,500 employees across Head Office and Stores in the ratio 1:4. At Head Office, 60% are in Operations and the rest are in Finance. Across the entire company, 40% of all employees are in Finance.\n\nHow many employees work at Head Office?",
+      "answer": 300,
+      "check": "1500/5",
+      "unit": "employees",
+      "hint": "1 + 4 = 5 total ratio parts; Head Office is 1 part out of 5.",
+      "solutionSteps": [
+        "Total parts = 1 + 4 = 5.",
+        "Head Office employees = 1,500 / 5 = 300 (Stores = 1,200)."
+      ],
+      "commonMistake": "Dividing 1,500 by 4 instead of 5.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["ratios", "text-to-table"]
+    },
+    {
+      "id": "m5-di-caselets-q02",
+      "module": "m5",
+      "topic": "ratios-caselets",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In the same Narmada Retail caselet (1,500 total employees; Head Office = 300 with 60% Operations / 40% Finance; company-wide Finance = 40%), how many employees work in Finance at Stores?",
+      "answer": 480,
+      "check": "1500*0.40 - (1500/5)*0.40",
+      "unit": "employees",
+      "hint": "Find total Finance employees (40% of 1,500) and subtract Head Office Finance (40% of 300).",
+      "solutionSteps": [
+        "Total Finance = 40% of 1,500 = 600; Head Office Finance = 40% of 300 = 120.",
+        "Stores Finance = 600 - 120 = 480 employees."
+      ],
+      "commonMistake": "Computing Head Office Operations (180) instead of Head Office Finance (120).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["ratios", "text-to-table"]
+    },
+    {
+      "id": "m5-di-caselets-q03",
+      "module": "m5",
+      "topic": "ratios-caselets",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the Narmada Retail caselet, what percentage of Store employees are in Finance?",
+      "options": [
+        "32.0% (480 / 1,500)",
+        "40.0%",
+        "48.0%",
+        "60.0%"
+      ],
+      "correctIndex": 1,
+      "check": "pct(1500*0.40 - (1500/5)*0.40, 1500*4/5)",
+      "unit": "%",
+      "hint": "Since both Head Office (40%) and overall company (40%) are in Finance, Stores must also be 40%!",
+      "solutionSteps": [
+        "Stores Finance = 480; Stores Total = 1,200.",
+        "Percentage = 480 / 1,200 x 100 = 40.0%."
+      ],
+      "commonMistake": "Dividing 480 by 1,500 (total company) instead of 1,200 (Store employees).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["percentages", "shares"]
+    },
+    {
+      "id": "m5-di-caselets-q04",
+      "module": "m5",
+      "topic": "overlapping-groups",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Among 300 Chola FinServ customers surveyed, 180 hold a Travel Card, 150 hold a Cashback Card, and 45 hold neither.\n\nHow many customers hold BOTH cards?",
+      "answer": 75,
+      "check": "180 + 150 - (300 - 45)",
+      "unit": "customers",
+      "hint": "At least one card = 300 - 45 = 255. Then Both = 180 + 150 - 255.",
+      "solutionSteps": [
+        "Customers with at least one card = 300 - 45 = 255.",
+        "Both cards = 180 + 150 - 255 = 75 customers."
+      ],
+      "commonMistake": "Subtracting 300 instead of 255, giving 30.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["overlapping-groups", "venn"]
+    },
+    {
+      "id": "m5-di-caselets-q05",
+      "module": "m5",
+      "topic": "overlapping-groups",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In the same Chola FinServ survey (300 customers; 180 Travel, 150 Cashback, 45 neither), how many customers hold ONLY the Cashback Card?",
+      "answer": 75,
+      "check": "150 - (180 + 150 - (300 - 45))",
+      "unit": "customers",
+      "hint": "Only Cashback = Total Cashback (150) - Both (75).",
+      "solutionSteps": [
+        "Both = 75 customers.",
+        "Only Cashback = 150 - 75 = 75 customers."
+      ],
+      "commonMistake": "Reporting 150 (all Cashback holders) instead of subtracting the 75 who also hold a Travel Card.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["overlapping-groups", "venn"]
+    },
+    {
+      "id": "m5-di-caselets-q06",
+      "module": "m5",
+      "topic": "overlapping-groups",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In the Chola FinServ survey, if 20% of customers who hold ONLY the Travel Card upgrade to also get the Cashback Card, how many customers now hold BOTH cards?",
+      "options": [
+        "86",
+        "96",
+        "105 (Only Travel count)",
+        "111 (20% of all 180 Travel holders added)"
+      ],
+      "correctIndex": 1,
+      "check": "(180 + 150 - (300 - 45)) + 0.20*(180 - (180 + 150 - (300 - 45)))",
+      "unit": "customers",
+      "hint": "First find Only Travel = 180 - 75 = 105. Take 20% of 105 and add to the existing 75 Both.",
+      "solutionSteps": [
+        "Only Travel = 180 - 75 = 105 customers.",
+        "Upgrades = 20% of 105 = 21 customers.",
+        "New Both = 75 + 21 = 96 customers."
+      ],
+      "commonMistake": "Taking 20% of all 180 Travel Card holders (36) instead of only the 105 who did not already have Cashback.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["overlapping-groups", "percentages"]
+    },
+    {
+      "id": "m5-di-caselets-q07",
+      "module": "m5",
+      "topic": "multi-chart",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Veda Diagnostics sells diagnostic test kits. The table shows quarterly Sales Volume (lakh kits) and Price per Kit (₹) in FY25.\n\nWhat was Q2 revenue in ₹ crore?",
+      "data": {
+        "kind": "table",
+        "title": "Veda Diagnostics FY25 Quarterly Kit Sales",
+        "columns": ["Quarter", "Volume (lakh kits)", "Price per Kit (₹)"],
+        "rows": [
+          ["Q1", 12, 300],
+          ["Q2", 15, 320],
+          ["Q3", 18, 300],
+          ["Q4", 20, 350]
+        ],
+        "unit": "mixed"
+      },
+      "answer": 48,
+      "check": "15*320/100",
+      "unit": "₹ crore",
+      "hint": "Revenue (₹ crore) = (Volume in lakh x Price in ₹) / 100.",
+      "solutionSteps": [
+        "Q2 revenue in ₹ lakh = 15 x 320 = 4,800 lakh.",
+        "Convert to ₹ crore: 4,800 / 100 = ₹48 crore."
+      ],
+      "commonMistake": "Leaving the answer as 4,800 (₹ lakh) instead of converting to ₹ crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["multi-chart", "unit-conversion"]
+    },
+    {
+      "id": "m5-di-caselets-q08",
+      "module": "m5",
+      "topic": "multi-chart",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Using the Veda Diagnostics FY25 Quarterly Kit Sales table, what was the percentage growth in revenue from Q1 to Q4? (Round to 2 decimal places.)",
+      "data": {
+        "kind": "table",
+        "title": "Veda Diagnostics FY25 Quarterly Kit Sales",
+        "columns": ["Quarter", "Volume (lakh kits)", "Price per Kit (₹)"],
+        "rows": [
+          ["Q1", 12, 300],
+          ["Q2", 15, 320],
+          ["Q3", 18, 300],
+          ["Q4", 20, 350]
+        ],
+        "unit": "mixed"
+      },
+      "options": [
+        "66.67% (volume growth only)",
+        "83.33% (adding 66.67% volume + 16.67% price)",
+        "94.44%",
+        "48.57% (dividing by Q4 instead of Q1)"
+      ],
+      "correctIndex": 2,
+      "check": "round(pct_change(12*300/100, 20*350/100), 2)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Q1 revenue = ₹36 crore; Q4 revenue = ₹70 crore. Compute (70 - 36) / 36 x 100.",
+      "solutionSteps": [
+        "Q1 revenue = 12 x 300 / 100 = ₹36 crore; Q4 revenue = 20 x 350 / 100 = ₹70 crore.",
+        "Growth = (70 - 36) / 36 x 100 = 34 / 36 x 100 = 94.44%."
+      ],
+      "commonMistake": "Adding volume growth (66.67%) and price growth (16.67%) to get 83.33% instead of multiplying them.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["multi-chart", "growth"]
+    },
+    {
+      "id": "m5-di-caselets-q09",
+      "module": "m5",
+      "topic": "multi-chart",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using the Veda Diagnostics FY25 Quarterly Kit Sales table, what was the full-year (Q1–Q4) total revenue in ₹ crore?",
+      "data": {
+        "kind": "table",
+        "title": "Veda Diagnostics FY25 Quarterly Kit Sales",
+        "columns": ["Quarter", "Volume (lakh kits)", "Price per Kit (₹)"],
+        "rows": [
+          ["Q1", 12, 300],
+          ["Q2", 15, 320],
+          ["Q3", 18, 300],
+          ["Q4", 20, 350]
+        ],
+        "unit": "mixed"
+      },
+      "answer": 208,
+      "check": "(12*300 + 15*320 + 18*300 + 20*350)/100",
+      "unit": "₹ crore",
+      "hint": "Compute each quarter in ₹ crore (Q1=36, Q2=48, Q3=54, Q4=70) and sum.",
+      "solutionSteps": [
+        "Q1 = 36 cr, Q2 = 48 cr, Q3 = 54 cr, Q4 = 70 cr.",
+        "Total FY25 revenue = 36 + 48 + 54 + 70 = ₹208 crore."
+      ],
+      "commonMistake": "Multiplying total volume (65 lakh) by the simple average price (₹317.50) to get ₹206.38 crore.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["multi-chart", "unit-conversion"]
+    },
+    {
+      "id": "m5-di-caselets-q10",
+      "module": "m5",
+      "topic": "time-management",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You have 3 minutes left in a 60-minute OA with no negative marking. You have 2 unattempted questions: Question A is the 4th sub-question of a caselet whose table you already drew (needs one division), and Question B is the start of a brand-new 5-line overlapping-group caselet. What should you do?",
+      "options": [
+        "Start Question B because a fresh caselet might be easier",
+        "Answer Question A immediately using your existing table, then spend remaining time on Question B (and pick an option before the timer ends)",
+        "Spend the last 3 minutes double-checking earlier easy questions",
+        "Leave both blank to avoid rushing"
+      ],
+      "correctIndex": 1,
+      "hint": "Your grid for Question A is already built—its marginal time cost is under 30 seconds.",
+      "solutionSteps": [
+        "Question A requires zero setup cost because the table is already on your scratch sheet.",
+        "With no negative marking, always lock in Question A first, then attempt Question B and never leave an answer blank."
+      ],
+      "commonMistake": "Abandoning a set where the setup work is already done, or leaving questions blank when there is no negative marking.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["time-management", "triage"]
+    }
+  ]
+}

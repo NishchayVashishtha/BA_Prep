@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-pnc",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-pnc-f01",
+      "topic": "counting-rules",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When do you multiply (Rule of Product) vs add (Rule of Sum) in counting?",
+      "back": "Multiply when steps happen in sequence (AND). Add when outcomes are mutually exclusive cases with zero overlap (OR)."
+    },
+    {
+      "id": "m5-pnc-f02",
+      "topic": "npr-vs-ncr",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the 3-second swap test to choose between nPr and nCr?",
+      "back": "Ask: 'If I swap two chosen items, does it create a new outcome?' Yes -> Permutation (nPr, order matters). No -> Combination (nCr, order does not matter)."
+    },
+    {
+      "id": "m5-pnc-f03",
+      "topic": "npr-vs-ncr",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What are the formulas for nPr and nCr, and how are they linked?",
+      "back": "nPr = n! / (n - r)! and nCr = n! / [r!(n - r)!]. Link: nPr = nCr * r! (select r items first, then arrange them in r! ways)."
+    },
+    {
+      "id": "m5-pnc-f04",
+      "topic": "identical-items",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How many distinct linear arrangements exist for n items with p, q, and s identical copies?",
+      "back": "n! / (p! * q! * s!). You divide by the factorials of each repeated group so identical swaps are not overcounted."
+    },
+    {
+      "id": "m5-pnc-f05",
+      "topic": "together-never-together",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the difference between the String (Tie) method and the Gap method?",
+      "back": "String method ('always together'): tie restricted items into 1 super-unit, arrange all units, and multiply by internal arrangements. Gap method ('never together'): arrange the other m items first, then place k restricted items into the (m + 1) gaps."
+    },
+    {
+      "id": "m5-pnc-f06",
+      "topic": "circular-permutations",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Circular arrangement formulas for n distinct people around a table vs n distinct beads on a reversible necklace?",
+      "back": "Round table: (n - 1)! ways (fix 1 person to break rotational symmetry). Reversible necklace (n >= 3): (n - 1)! / 2 ways (clockwise = anti-clockwise)."
+    },
+    {
+      "id": "m5-pnc-f07",
+      "topic": "complementary-counting",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you avoid the 'at least one' double-counting trap in committee problems?",
+      "back": "Never pick 1 required member first and fill remaining slots from everyone else (that double-counts teams with 2+ such members). Instead use: Total unconstrained - Zero unwanted."
+    },
+    {
+      "id": "m5-pnc-f08",
+      "topic": "stars-and-bars",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Stars and bars formulas for distributing n identical items into r distinct boxes (x_i >= 0 vs x_i >= 1)?",
+      "back": "Non-negative (x_i >= 0): C(n + r - 1, r - 1). Positive (x_i >= 1): C(n - 1, r - 1) after pre-placing 1 item in each box."
+    },
+    {
+      "id": "m5-pnc-f09",
+      "topic": "factorials",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Mental benchmark: values of 4!, 5!, 6!, 7!, and 8!",
+      "back": "4! = 24; 5! = 120; 6! = 720; 7! = 5,040; 8! = 40,320."
+    },
+    {
+      "id": "m5-pnc-f10",
+      "topic": "identical-vs-distinct",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Distributing n items into r distinct boxes: when is it r^n vs C(n + r - 1, r - 1)?",
+      "back": "Distinct items -> each item independently chooses 1 of r boxes, giving r^n ways. Identical items -> only counts per box matter, giving Stars and Bars C(n + r - 1, r - 1)."
+    }
+  ]
+}

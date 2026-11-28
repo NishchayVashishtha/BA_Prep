@@ -1,0 +1,83 @@
+{
+  "lesson": "m5-di-caselets",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-di-caselets-i01",
+      "category": "case",
+      "question": "A client's two divisions—Enterprise (₹600 crore revenue, 22% EBITDA margin) and SME (₹400 crore revenue, 12% EBITDA margin)—both plan to grow 10% next year. Walk me through the combined EBITDA margin next year if SME actually grows 25% while Enterprise stays flat.",
+      "whatInterviewerIsTesting": "Ability to structure a multi-segment caselet mentally, avoid averaging margins, and spot mix-shift impact on overall profitability.",
+      "modelAnswer": "Today, Enterprise EBITDA is 22% of ₹600 cr = ₹132 cr, and SME EBITDA is 12% of ₹400 cr = ₹48 cr. Total EBITDA is ₹180 cr on ₹1,000 cr revenue, so the current blended margin is 18.0%. Under the mix-shift scenario, Enterprise stays at ₹600 cr (₹132 cr EBITDA) while SME grows 25% to ₹500 cr (12% of 500 = ₹60 cr EBITDA). Total revenue rises to ₹1,100 cr and total EBITDA rises to ₹192 cr. Dividing 192 by 1,100 gives about 17.45%. Even though both divisions kept their exact margins, the blended margin dropped by 55 basis points because the lower-margin SME segment grew faster.",
+      "followUps": [
+        {
+          "q": "Why did total EBITDA go up while the margin went down?",
+          "a": "SME is still EBITDA-positive at 12%, so adding ₹100 cr of SME revenue adds ₹12 cr of profit. However, 12% is below the existing 18% blended margin, which pulls the average down—a classic mix-shift effect."
+        },
+        {
+          "q": "What SME margin would keep the blended margin flat at 18%?",
+          "a": "Any incremental revenue would need to earn 18% margin to keep the blended average unchanged at 18%."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging 22% and 12% to get 17% instead of weighting by revenue.",
+        "Saying blended margin stays at 18% because neither division's own margin changed.",
+        "Forgetting to update the denominator from ₹1,000 cr to ₹1,100 cr."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-di-caselets-i02",
+      "category": "technical",
+      "question": "You are handed two separate exhibits: Exhibit A shows 120 thousand units sold in FY24 and 150 thousand in FY25; Exhibit B shows an average price of ₹1.10 lakh in FY24 and ₹1.20 lakh in FY25. How do you compute FY25 revenue and YoY revenue growth in your head?",
+      "whatInterviewerIsTesting": "Unit-conversion fluency (thousand x lakh = 10 crore) and clean mental multiplication under pressure.",
+      "modelAnswer": "First I lock in the unit bridge: 1 thousand units times ₹1 lakh equals ₹1,000 lakh, which is ₹10 crore. So I multiply the two numbers and then multiply by 10 to get ₹ crore. For FY24: 120 x 1.10 = 132, times 10 gives ₹1,320 crore. For FY25: 150 x 1.20 = 180, times 10 gives ₹1,800 crore. Revenue grew by ₹480 crore on a base of ₹1,320 crore. Simplifying 480 / 1,320 gives 4 / 11, which is 36.36%.",
+      "followUps": [
+        {
+          "q": "How can you sanity-check 36.36% without dividing 480 by 1,320?",
+          "a": "Volume grew 25% (120 to 150) and price grew 1/11 or 9.09% (1.10 to 1.20). Multiplying 1.25 x 1.0909 gives 1.3636, confirming 36.36%."
+        }
+      ],
+      "commonMistakes": [
+        "Misplacing a zero when converting thousand x lakh to crore (reporting ₹180 crore or ₹18,000 crore).",
+        "Adding volume growth (25%) and price growth (9.1%) to get 34.1% instead of compounding them."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-di-caselets-i03",
+      "category": "technical",
+      "question": "In a customer survey of 500 users, 320 use Feature A and 260 use Feature B. A junior analyst says '320 + 260 = 580, so 80 users must use both.' What is the flaw in that claim?",
+      "whatInterviewerIsTesting": "Whether the candidate spots missing 'neither' information before concluding an overlap count.",
+      "modelAnswer": "The analyst is assuming every single one of the 500 surveyed users uses at least one feature—meaning 'neither' is zero. If 50 users use neither feature, then only 450 use at least one, and the overlap is 320 + 260 - 450 = 130 users, not 80. Without knowing the 'neither' count, 80 is only the minimum possible overlap, not the exact number.",
+      "followUps": [
+        {
+          "q": "What is the maximum possible overlap?",
+          "a": "260 users—if every single Feature B user also uses Feature A (meaning 180 users use neither)."
+        }
+      ],
+      "commonMistakes": [
+        "Accepting 80 as exact without asking about non-users ('neither').",
+        "Confusing minimum overlap (80) with maximum overlap (260)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-di-caselets-i04",
+      "category": "fit",
+      "question": "Suppose in a timed case or assessment you realise after 90 seconds that a data set has three missing unknowns and will take five minutes to untangle. How do you handle it?",
+      "whatInterviewerIsTesting": "Commercial pragmatism, time discipline, and ability to communicate gaps clearly rather than getting stuck.",
+      "modelAnswer": "In a timed OA, I enforce a 45-second triage rule: if a set has multiple interdependent unknowns and messy ratios, I mark it for review and lock in cleaner sets first so I do not burn 5 minutes for 3 marks. In a live interview, I would pause, state the exact missing link out loud—for example, 'To solve for Bengaluru Cardamom, I either need total Pepper or Bengaluru's split'—and ask if that figure is available or if I should state a reasonable assumption to keep moving.",
+      "followUps": [
+        {
+          "q": "What if you have already spent 2 minutes on the set—shouldn't you finish it?",
+          "a": "No, that is the sunk-cost fallacy. If 3 more minutes are needed for uncertain marks, pivoting to two 60-second questions elsewhere yields a higher expected score."
+        }
+      ],
+      "commonMistakes": [
+        "Refusing to skip due to sunk cost.",
+        "In a live interview, silently guessing a missing number without flagging it."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

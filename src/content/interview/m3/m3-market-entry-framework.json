@@ -1,0 +1,99 @@
+{
+  "lesson": "m3-market-entry-framework",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-market-entry-framework-i01",
+      "category": "case",
+      "question": "I will give you only 3 data points: India's tier-2 specialty tea SAM is ₹ 500 crore, the top 2 incumbents hold 65% share, and our client needs ₹ 15 crore in annual fixed costs at a 30% contribution margin. Go or No-Go?",
+      "whatInterviewerIsTesting": "Whether you can run fast break-even triage under incomplete information and deliver a decisive, answer-first call with clear conditions.",
+      "modelAnswer": "Tentative No-Go for an organic full-scale launch, unless we can enter via an asset-light partnership or cut fixed costs. Here is why: to break even on ₹ 15 crore fixed costs at a 30% contribution margin, we need ₹ 50 crore in revenue—which is 10% of the ₹ 500 crore SAM. In a market where two incumbents already control 65%, capturing 10% organically will trigger price or marketing retaliation and take years. I would recommend No-Go on a high-fixed-cost launch, or pivot to a low-capex pilot in 2–3 cities via existing modern trade/e-commerce to test if we can achieve 10% local share.",
+      "followUps": [
+        {
+          "q": "What is the single next data point you would ask for?",
+          "a": "Customer acquisition cost and repeat rate in a pilot city, or whether an incumbent is open to a distribution partnership that lowers fixed costs from ₹ 15 crore to ₹ 4–5 crore."
+        },
+        {
+          "q": "What if the market is growing at 30% a year?",
+          "a": "High growth helps because we can win new demand without stealing share directly from incumbents, but we still need to verify whether fixed costs can be staged so we do not bleed cash in Years 1–2."
+        }
+      ],
+      "commonMistakes": [
+        "Refusing to take a stand because you want more data.",
+        "Doing no maths and just saying 'the market is ₹ 500 crore so go'."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-market-entry-framework-i02",
+      "category": "case",
+      "question": "A European athleisure brand wants to enter Indian tier-2 cities. Should it go organic (company-owned stores), franchise, or acquire a local brand?",
+      "whatInterviewerIsTesting": "Whether you can match entry mode to capital intensity, speed, control, and India tier-2 execution realities.",
+      "modelAnswer": "I would recommend a master-franchise or regional-franchise model, paired with 2–3 company-owned flagship stores in top tier-2 hubs like Chandigarh or Kochi. Organic rollout across 10+ tier-2 cities ties up heavy capex in fit-outs and local real estate, while acquisition targets in Indian tier-2 athleisure are either scarce or bring inventory and brand-fit baggage. Franchising shifts store capex to local partners who know mall/high-street landlords, while 2–3 company-owned flagships protect brand standards and unit-economics benchmarking.",
+      "followUps": [
+        {
+          "q": "What is the biggest risk of franchising?",
+          "a": "Brand dilution—inconsistent store experience, unauthorised discounting, or poor stock availability. We mitigate this with strict visual-merchandising audits, central inventory replenishment, and clear royalty/rebate clauses."
+        }
+      ],
+      "commonMistakes": [
+        "Picking an entry mode without explaining the trade-off between capex, speed, and control.",
+        "Recommending M&A without asking if a clean, fairly priced target actually exists."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-market-entry-framework-i03",
+      "category": "case",
+      "question": "What India-specific risks would you verify before recommending that a global FMCG firm launch a ₹ 150 snack pack across 12 Indian states?",
+      "whatInterviewerIsTesting": "Commercial awareness of Indian distribution, price-point sensitivity, and state-level regulatory/operational differences.",
+      "modelAnswer": "I would verify four things before committing capital. First, price points and pack sizes: ₹ 150 is a metro modern-trade price; outside metros, impulse snacks often need ₹ 10–₹ 20 LUPs (low-unit packs) to drive trial, so we must check if unit margins survive smaller packs. Second, distribution reach: general trade kiranas drive most volume, requiring multi-tier distributors and credit terms. Third, state-level variation: taste profiles, local competitors, and municipal/state compliance differ sharply across states. Fourth, regulatory approvals: FSSAI labelling, GST classification, and any FDI/sourcing norms—all of which I would verify on official portals.",
+      "followUps": [
+        {
+          "q": "How would you sequence the rollout if distribution is the bottleneck?",
+          "a": "Start with top 4–6 cities via modern trade and quick-commerce to validate repeat demand and velocity, before investing in a general-trade distributor network."
+        }
+      ],
+      "commonMistakes": [
+        "Treating India as one homogeneous metro market.",
+        "Quoting guessed tax rates or FDI limits as fixed facts instead of flagging them to verify."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-market-entry-framework-i04",
+      "category": "technical",
+      "question": "How do you quantify the financial 'prize' in a market entry case?",
+      "whatInterviewerIsTesting": "Whether you link top-down/bottom-up sizing cleanly to unit economics and capital returns.",
+      "modelAnswer": "I follow a four-step chain. First, filter TAM down to SAM (only the geography, customer segment, and price tier we can realistically serve). Second, estimate SOM—achievable revenue in Years 1–3 based on rollout capacity and competitive intensity. Third, apply unit economics (contribution margin minus fixed costs) to find break-even volume and share. Fourth, check simple payback for liquidity and NPV at our cost of capital to confirm the entry creates value after upfront capex.",
+      "followUps": [
+        {
+          "q": "When can a negative-NPV entry still make strategic sense?",
+          "a": "Only if it unlocks high-margin cross-sell elsewhere or protects a core profit pool from a competitor—and even then, we must quantify that strategic value rather than waving our hands."
+        }
+      ],
+      "commonMistakes": [
+        "Stopping at TAM or revenue without checking contribution margin, fixed costs, and capex.",
+        "Using payback alone without checking NPV."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-market-entry-framework-i05",
+      "category": "case",
+      "question": "A client wants to enter a new market by acquiring a local player for ₹ 80 crore instead of building organically for ₹ 45 crore. How do you evaluate which is better?",
+      "whatInterviewerIsTesting": "Structured comparison of Build vs Buy using NPV, speed, and execution risk.",
+      "modelAnswer": "I compare them on three dimensions: risk-adjusted NPV, speed to scale, and integration risk. Building organically saves ₹ 35 crore upfront, but if it takes 2–3 years to win licences, hire teams, and build distribution, delayed cash flows and competitive preemption can lower its NPV. Acquiring at ₹ 80 crore buys immediate revenue, licences, and customers, so it wins if the target's cash flows justify the ₹ 35 crore premium on an NPV basis and cultural/IT integration risks are manageable.",
+      "followUps": [
+        {
+          "q": "What due diligence check is most critical on the ₹ 80 crore target?",
+          "a": "Customer concentration and revenue quality—making sure key accounts will not churn once the founders exit after the deal."
+        }
+      ],
+      "commonMistakes": [
+        "Comparing only the upfront ₹ 80 crore vs ₹ 45 crore price tag without comparing the timing and certainty of future cash flows."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

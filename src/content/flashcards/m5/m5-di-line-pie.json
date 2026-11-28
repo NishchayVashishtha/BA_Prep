@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-di-line-pie",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-di-line-pie-f01",
+      "topic": "line-charts",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does the steepest upward segment on a line chart represent, and why is it NOT always the highest % growth?",
+      "back": "The steepest segment shows the largest absolute change (y2 - y1) per equal time interval. Percentage growth is (y2 - y1) / y1, so a smaller absolute jump from a much smaller starting base can yield a higher % growth rate."
+    },
+    {
+      "id": "m5-di-line-pie-f02",
+      "topic": "dual-axes",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the two biggest traps when reading a dual-axis line chart?",
+      "back": "1) Reading a right-axis series against the left-axis scale (or vice versa). 2) Visually comparing crossing lines as if they were equal—where two lines cross on a dual-axis chart means nothing unless both axes share the exact same scale and unit."
+    },
+    {
+      "id": "m5-di-line-pie-f03",
+      "topic": "line-charts",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do truncated (non-zero) y-axes and irregular x-axis gaps distort a line chart?",
+      "back": "A non-zero y-axis exaggerates small percentage changes into dramatic visual slopes. Irregular x-axis gaps (e.g., 2020, 2022, 2025) make multi-year jumps look like single-year growth rates unless you divide by the actual number of years."
+    },
+    {
+      "id": "m5-di-line-pie-f04",
+      "topic": "pie-charts",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Pie chart degrees to percent and value formulas?",
+      "back": "Percent = Degrees / 3.6 (since 360 deg = 100%, 1% = 3.6 deg). Absolute value = (Degrees / 360) x Total = (Percent / 100) x Total."
+    },
+    {
+      "id": "m5-di-line-pie-f05",
+      "topic": "pie-charts",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Key pie chart degree anchors to memorize: 18 deg, 36 deg, 54 deg, 72 deg, 90 deg, 108 deg, 144 deg?",
+      "back": "18 deg = 5%, 36 deg = 10%, 54 deg = 15%, 72 deg = 20%, 90 deg = 25%, 108 deg = 30%, 144 deg = 40%."
+    },
+    {
+      "id": "m5-di-line-pie-f06",
+      "topic": "two-pie",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Two-pie comparison: how do you find the ratio of a segment's absolute value in Pie 2 vs Pie 1?",
+      "back": "Value2 / Value1 = (Share2 / Share1) x (Total2 / Total1). Never compare shares alone when the two pies have different totals."
+    },
+    {
+      "id": "m5-di-line-pie-f07",
+      "topic": "combo-charts",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Combination chart unit rule: if Volume is in lakh units and Price is in ₹ per unit, what is Volume x Price?",
+      "back": "Volume (lakh) x Price (₹) = Revenue in ₹ lakh. Divide by 100 to convert to ₹ crore (since 1 crore = 100 lakh)."
+    },
+    {
+      "id": "m5-di-line-pie-f08",
+      "topic": "indexed-charts",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "On a multi-series line chart indexed to Base = 100 in Year 1, what does a value of 142 in Year 4 mean?",
+      "back": "It means cumulative growth of +42% relative to Year 1 (not ₹142 crore). To find growth between Year 2 (index 120) and Year 4 (index 142), compute (142 - 120) / 120 = +18.3%."
+    },
+    {
+      "id": "m5-di-line-pie-f09",
+      "topic": "estimation",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you decide calculation precision from MCQ options?",
+      "back": "Check option spread first: >10% apart -> 1-2 sig figs (round aggressively); 3-10% apart -> 2-3 sig figs + rounding-direction check; <3% apart -> exact calculation or cross-multiplication."
+    },
+    {
+      "id": "m5-di-line-pie-f10",
+      "topic": "skip-rule",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the DI Skip Rule under a 60-90 second per-question budget?",
+      "back": "Skip and flag any question requiring 4+ multi-step divisions across different series when MCQ options are less than 2% apart (without a calculator). Finish the fast 40-60s questions in the set first, then return."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "lesson": "m3-profitability-framework",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-profitability-framework-i01",
+      "category": "case",
+      "question": "An Indian packaged-food manufacturer's revenue grew 12% this year, but its EBITDA margin fell from 16% to 12%. How would you structure your investigation?",
+      "whatInterviewerIsTesting": "Whether you use a disciplined MECE profit tree and run diagnostic filters (revenue vs cost, one-off vs structural, company vs industry) before guessing solutions.",
+      "modelAnswer": "Since revenue grew 12% while EBITDA margin fell 400 bps, I would start with a common-size P&L over the last 2–3 years to isolate whether the compression came from gross margin (pricing, mix, or raw material cost) or operating expenses (plant conversion, freight, or SG&A). Second, I would test whether the driver is one-off (e.g., plant shutdown) or structural, and benchmark against listed packaged-food peers to see if it is sector-wide input inflation or company-specific. Third, I would slice margins by SKU/pack size, channel (General Trade vs Quick Commerce), and region to pinpoint where profit is leaking and size levers across pricing/grammage, procurement, and mix.",
+      "followUps": [
+        {
+          "q": "The data shows raw material cost jumped 500 bps while peers lost only 150 bps. What would you check next?",
+          "a": "I would check two things: first, product mix—did growth come from lower-margin entry packs like ₹10 SKUs? Second, procurement—did peers hedge key commodities like palm oil or wheat while we bought on spot?"
+        }
+      ],
+      "commonMistakes": [
+        "Jumping straight to 'cut SG&A and headcount' without looking at a common-size P&L",
+        "Forgetting to check product/channel mix when revenue is growing"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-profitability-framework-i02",
+      "category": "technical",
+      "question": "Can a company's overall gross margin fall even if every single product's unit price and unit cost stay exactly the same? Explain how.",
+      "whatInterviewerIsTesting": "Understanding of product, customer, and channel mix effects—a frequent trap in Indian consumer and B2B consulting cases.",
+      "modelAnswer": "Yes, through adverse mix shift. Blended gross margin is the revenue-weighted average of individual product margins. If a lower-margin product (say, 25% gross margin) grows from 50% to 75% of total revenue while a higher-margin product (say, 45% gross margin) shrinks from 50% to 25%, the blended gross margin drops from 35% to 30%—even though neither product's unit price nor unit cost changed.",
+      "followUps": [
+        {
+          "q": "How would you fix an adverse mix shift without hurting total revenue?",
+          "a": "Redirect trade promotions and sales incentives toward higher-margin SKUs, bundle high-margin items with fast-moving entry packs, and tighten discounts on low-margin lines."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'no, margin can only fall if price drops or cost rises'",
+        "Confusing unweighted average margin with revenue-weighted blended margin"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-profitability-framework-i03",
+      "category": "case",
+      "question": "You find that Quick Commerce accounts for 30% of your client's sales growth, but is currently loss-making after slotting fees and returns. Would you recommend exiting Quick Commerce?",
+      "whatInterviewerIsTesting": "Commercial judgement—distinguishing between fixing a channel's unit economics and blindly shutting down a growth channel.",
+      "modelAnswer": "Not immediately. Before exiting, I would test three things: first, whether we can turn Quick Commerce contribution-positive by shifting the assortment to higher-margin multipacks, raising minimum order values, or renegotiating slotting fees. Second, whether Quick Commerce serves as a low-cost trial and brand-discovery engine that lifts repeat purchases in General or Modern Trade. Only if unit economics remain structurally negative after renegotiation and there is no measurable halo effect would I recommend scaling back.",
+      "followUps": [
+        {
+          "q": "How would you quantify the halo effect?",
+          "a": "Compare General Trade repeat-sales growth in cities where Quick Commerce launched 6 months ago against matched control cities without Quick Commerce."
+        }
+      ],
+      "commonMistakes": [
+        "Recommending an immediate channel exit based on a single-period P&L snapshot",
+        "Ignoring channel-specific fixed costs like dark-store listing fees"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-profitability-framework-i04",
+      "category": "technical",
+      "question": "Between a 2% price increase (with zero volume loss) and a 2% reduction in COGS, which has a larger impact on EBITDA?",
+      "whatInterviewerIsTesting": "Precision with profit tree math and cost-base awareness.",
+      "modelAnswer": "A 2% price increase has a larger ₹ crore impact on EBITDA because revenue is always larger than COGS (assuming positive gross margin). For example, on ₹200 crore revenue and ₹130 crore COGS, a 2% price hike adds ₹4.0 crore directly to EBITDA, whereas a 2% COGS reduction saves ₹2.6 crore. However, in practice, a price hike carries volume-elasticity risk, whereas procurement savings do not risk customer churn.",
+      "followUps": [
+        {
+          "q": "What happens to EBITDA margin % under the 2% price hike?",
+          "a": "Both the numerator (EBITDA) and the denominator (Revenue) increase by ₹4.0 crore, so the margin % rises by slightly less than 2 percentage points."
+        }
+      ],
+      "commonMistakes": [
+        "Saying both have the same impact because both are 2%",
+        "Ignoring volume elasticity risk when comparing price vs procurement"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-profitability-framework-i05",
+      "category": "case",
+      "question": "The CFO walks into the room with 30 seconds before a board meeting. Deliver your final recommendation on Malwa Foods' 400 bps EBITDA margin drop.",
+      "whatInterviewerIsTesting": "Ability to synthesise a complex profitability diagnosis into an answer-first, executive-ready 30-second close.",
+      "modelAnswer": "Malwa Foods should restore its 16% EBITDA margin—closing a ₹10.8 crore annual gap—through three actions totalling ₹11.5 crore in impact. Our margin dropped because unhedged edible oil costs and an aggressive mix shift toward 62%-RM ₹10 packs outpaced plant operating leverage. First, trim ₹10-pack grammage by 2.5% and take a 2% price hike on flagship packs for ₹5.9 crore. Second, forward-contract 60% of oil volume and consolidate packaging vendors for ₹4.5 crore. Third, shift ₹1.2 crore of trade spend toward ₹50 family packs. The top risk is rural volume pushback on ₹10 packs, which grammage adjustment mitigates by preserving the ₹10 price point; next step is launching a 4-week pilot in two districts and locking Q1 oil forwards this week.",
+      "followUps": [
+        {
+          "q": "Why did you recommend grammage reduction instead of raising the ₹10 pack to ₹11?",
+          "a": "In Indian rural General Trade, ₹10 is a magic coin-price point; breaking it to ₹11 causes sharp volume drop, whereas a 2.5% grammage trim preserves the ₹10 price point."
+        }
+      ],
+      "commonMistakes": [
+        "Reciting the discovery journey chronologically instead of leading with the recommendation",
+        "Omitting risks or concrete next steps"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

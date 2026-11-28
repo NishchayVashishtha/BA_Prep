@@ -1,0 +1,83 @@
+{
+  "lesson": "m5-di-line-pie",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-di-line-pie-i01",
+      "category": "technical",
+      "question": "I show you a dual-axis line chart: Revenue (left axis, ₹ crore) rises steadily, while EBITDA Margin (right axis, %) slopes downward, and the two lines cross in FY24. A junior analyst says 'EBITDA fell below Revenue in FY24.' What is wrong with that statement, and how do you read the chart properly?",
+      "whatInterviewerIsTesting": "Whether you understand that dual-axis crossing points are visually meaningless artifacts of axis scaling, and whether you can combine left- and right-axis metrics correctly.",
+      "modelAnswer": "The crossing point means nothing because the two axes have different units (₹ crore vs %) and arbitrary scales. EBITDA in ₹ crore cannot be read from the intersection—it equals Revenue times EBITDA Margin. Even if margin falls, absolute EBITDA can still rise if revenue growth outpaces the margin decline. For example, if revenue grows 20% (1.20x) while margin slips from 15% to 14% (0.933x), EBITDA still grows by 1.20 x 0.933 = 1.12, or +12%.",
+      "followUps": [
+        {
+          "q": "If Revenue grows 15% and EBITDA margin drops from 20% to 16%, what happens to absolute EBITDA?",
+          "a": "EBITDA = 1.15 x (16 / 20) = 1.15 x 0.80 = 0.92, so absolute EBITDA falls by 8%."
+        },
+        {
+          "q": "How would you redraw that chart for a client deck so it does not mislead?",
+          "a": "Plot Revenue and absolute EBITDA (both in ₹ crore) on a single shared axis, or use a stacked/clustered bar for Revenue and EBITDA with margin % as data labels or a separate small panel."
+        }
+      ],
+      "commonMistakes": [
+        "Treating the visual intersection of two dual-axis lines as a breakeven or parity point.",
+        "Subtracting percentage margin directly from ₹ crore revenue.",
+        "Assuming falling margin automatically means falling rupee profit."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-di-line-pie-i02",
+      "category": "case",
+      "question": "A client presents two pie charts of its product mix: in FY23, Total Revenue was ₹800 crore and Premium Products were 30% (108 degrees); in FY25, Total Revenue was ₹1,200 crore and Premium Products were 25% (90 degrees). The client is worried Premium Products are shrinking. What is your take?",
+      "whatInterviewerIsTesting": "Ability to separate mix-share shift from absolute ₹ growth in two-pie comparisons, and to give an answer-first business interpretation.",
+      "modelAnswer": "Premium Products are actually growing—they are not shrinking in rupee terms. In FY23, Premium revenue was 30% of ₹800 crore = ₹240 crore. In FY25, it is 25% of ₹1,200 crore = ₹300 crore. That is a ₹60 crore or +25% increase over two years (about 11.8% CAGR). The slice shrank by 5 percentage points only because the rest of the portfolio grew even faster (from ₹560 crore to ₹900 crore, +60.7%). The real question for the client is whether the faster-growing mass segment is diluting overall margins.",
+      "followUps": [
+        {
+          "q": "How could you check that without calculating ₹240 crore and ₹300 crore first?",
+          "a": "Multiply the share ratio by the total ratio: (25 / 30) x (1,200 / 800) = (5/6) x (3/2) = 15/12 = 1.25, which immediately shows +25% growth."
+        }
+      ],
+      "commonMistakes": [
+        "Agreeing with the client that Premium Products shrank because the slice angle dropped from 108 degrees to 90 degrees.",
+        "Confusing a 5 percentage-point drop in share with a 5% drop in revenue."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-di-line-pie-i03",
+      "category": "technical",
+      "question": "Walk me through how you quickly estimate a percentage share from a messy chart without a calculator—say ₹342 crore out of ₹1,480 crore.",
+      "whatInterviewerIsTesting": "Number sense, mental benchmarks, and knowing how to bound an answer before committing.",
+      "modelAnswer": "I benchmark first, then refine. 10% of 1,480 is 148, so 20% is 296. Subtracting 296 from 342 leaves 46. Since 1% of 1,480 is 14.8 (about 15), 46 is just over 3% (3 x 14.8 = 44.4). So the share is 20% + 3.1% = about 23.1%. Quick sanity check: 342 / 1,480 is slightly below 350 / 1,500 = 7/30 = 23.3%, so 23.1% is spot on.",
+      "followUps": [
+        {
+          "q": "What if you only needed to know whether it is above or below 25%?",
+          "a": "25% of 1,480 is one quarter, which is 370. Since 342 is less than 370, it is clearly below 25%—no division needed."
+        }
+      ],
+      "commonMistakes": [
+        "Attempting long division 342 / 1,480 digit by digit under time pressure.",
+        "Rounding numerator up and denominator down without noticing both push the estimate upward."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-di-line-pie-i04",
+      "category": "case",
+      "question": "You have a combination chart showing a logistics client's Fleet Size (bars, in trucks) and Revenue per Truck (line, in ₹ lakh/year) over 5 years. Fleet Size doubled, while Revenue per Truck fell 20%. What happened to total revenue, and what operational risk does this signal?",
+      "whatInterviewerIsTesting": "Multiplicative combination-chart math plus consulting intuition (asset utilisation and pricing pressure).",
+      "modelAnswer": "Total revenue increased by 60%: Fleet Size is 2.0x and Revenue per Truck is 0.80x, so total revenue is 2.0 x 0.80 = 1.60x (+60%). However, the falling line signals a classic operational risk—either declining truck utilisation (more idle capacity) or pricing/discounting pressure as they expanded. Since each new truck brings fixed EMI, driver, and maintenance costs, a 20% drop in per-truck revenue will squeeze operating margins unless costs per truck also fell.",
+      "followUps": [
+        {
+          "q": "What is the first follow-up data cut you would ask for?",
+          "a": "Split Revenue per Truck into Utilisation (% of days active or km/month) and Realisation (₹ per km), so we know whether it is a demand/dispatch issue or a pricing issue."
+        }
+      ],
+      "commonMistakes": [
+        "Adding +100% and -20% to say total revenue grew +80% instead of multiplying 2.0 x 0.80 = 1.60 (+60%).",
+        "Stopping at the revenue number without flagging the margin/utilisation risk."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

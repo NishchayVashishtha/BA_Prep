@@ -1,0 +1,100 @@
+{
+  "lesson": "m3-mece-issue-trees",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-mece-issue-trees-i01",
+      "category": "case",
+      "question": "A mid-size Indian packaged-snacks company has seen its EBITDA margin fall from 16% to 11% over two quarters. Structure your approach out loud in 60 seconds.",
+      "whatInterviewerIsTesting": "Whether you can build a clean MECE profit driver tree quickly, state a hypothesis, and avoid jumping into random questions.",
+      "modelAnswer": "To diagnose the 500 bps EBITDA margin drop, I will break profitability into two MECE buckets: Revenue drivers and Cost drivers. On the Revenue side, I want to check Price, Volume, and Product/Channel Mix—specifically whether discounting increased or lower-margin SKUs grew faster. On the Cost side, I will separate Variable Costs (edible oil, packaging, freight per unit) from Fixed Overheads (plant utilisation, corporate payroll, marketing). My initial hypothesis is that input-cost inflation or promotional discounting drove the squeeze. I'd like to start by checking the P&L bridge over the last two quarters to see whether gross margin or fixed opex moved more.",
+      "followUps": [
+        {
+          "q": "What if gross margin is completely flat?",
+          "a": "Then COGS and pricing are not the main culprit. I would pivot immediately to Fixed Overheads below gross profit—specifically marketing/trade schemes, distribution overheads, or under-utilised new capacity."
+        },
+        {
+          "q": "How would you check if mix shift caused it?",
+          "a": "I would compute the revenue share and gross margin of each SKU or channel (general trade vs modern trade vs quick-commerce) across both periods."
+        }
+      ],
+      "commonMistakes": [
+        "Listing 8 unrelated factors without grouping into Revenue vs Costs.",
+        "Forgetting to state which branch to test first."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-mece-issue-trees-i02",
+      "category": "case",
+      "question": "Our client is an Indian NBFC whose overall Gross NPA rose from 2.4% to 3.8% in one year. How would you structure this problem?",
+      "whatInterviewerIsTesting": "Ability to apply a MECE issue tree to a financial-services portfolio problem and spot mix-shift vs credit deterioration.",
+      "modelAnswer": "I would examine the NPA spike across four MECE buckets. First, Portfolio Mix Shift—did the NBFC grow faster in higher-risk unsecured products compared to secured loans? Second, Origination and Underwriting—did we relax credit-score cut-offs, enter riskier geographies, or see agent fraud? Third, Collections and Recovery—did bounce-resolution rates drop due to field staffing gaps? Fourth, External Macro Shocks—did a regional disruption or rate hike hit borrower cash flows? I'd start with a segment-level NPA and AUM table because it is fast to pull and immediately separates mix shift from true credit deterioration.",
+      "followUps": [
+        {
+          "q": "Suppose every product's own NPA rate is unchanged. How can total NPA rise?",
+          "a": "Pure portfolio mix shift: the higher-NPA segment (for example, unsecured personal loans) grew to a larger share of the total loan book."
+        }
+      ],
+      "commonMistakes": [
+        "Jumping straight to 'bad borrowers' without checking portfolio mix.",
+        "Ignoring collections and recovery effectiveness."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-mece-issue-trees-i03",
+      "category": "technical",
+      "question": "What is the difference between an issue tree and a driver tree, and when do you use each?",
+      "whatInterviewerIsTesting": "Clarity on consulting fundamentals and knowing when to use qualitative structuring versus quantitative decomposition.",
+      "modelAnswer": "Both must be MECE, but they serve different purposes. An issue tree asks 'why' or 'how'—it breaks an open-ended or qualitative problem into logical hypotheses or strategic options, such as why employee attrition is rising. A driver tree decomposes a specific numerical metric into exact mathematical components that add up or multiply to the top number, such as Profit = (Price - Variable Cost) x Volume - Fixed Cost. In practice, we often use a driver tree first to pinpoint where the ₹ crore gap sits, and then an issue tree to find the root operational cause.",
+      "followUps": [
+        {
+          "q": "Can a driver tree ever have overlapping branches?",
+          "a": "No. If branches overlap in a driver tree, you double-count rupees and the bottom-up numbers will not reconcile to the top metric."
+        }
+      ],
+      "commonMistakes": [
+        "Treating the two terms as identical.",
+        "Using a qualitative brainstorm list when exact P&L numbers are available."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-mece-issue-trees-i04",
+      "category": "case",
+      "question": "A client's greenfield manufacturing plant in Gujarat is 6 months behind schedule. Walk me through your structure and how you would prioritise.",
+      "whatInterviewerIsTesting": "Process-based MECE thinking on an operations/capex problem plus Impact x Ease prioritisation.",
+      "modelAnswer": "Because a plant build is chronological, I would use a four-phase Process tree: (1) Pre-construction and Approvals (land handover, environmental/factory clearances, power and water hookups), (2) Equipment Procurement (import lead times, customs, vendor fabrication), (3) Civil and On-site Construction (contractor manpower, weather, design rework), and (4) Commissioning and Staffing (trial runs, operator hiring). To prioritise, I would map each phase on Impact on the critical path versus Ease of verification—starting by reviewing the project Gantt chart and critical-path milestones with the site head today, which takes two hours and immediately isolates the bottleneck.",
+      "followUps": [
+        {
+          "q": "Why does the critical path matter for prioritisation?",
+          "a": "Speeding up a non-critical task saves zero days on the launch date. Only delays on the critical path move the final commissioning date."
+        }
+      ],
+      "commonMistakes": [
+        "Using a profitability or 4Ps marketing framework for a construction delay.",
+        "Failing to distinguish parallel tasks from sequential critical-path tasks."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-mece-issue-trees-i05",
+      "category": "case",
+      "question": "Suppose you present a 3-bucket structure and the interviewer pushes back: 'Are you sure those buckets don't overlap?' How do you respond?",
+      "whatInterviewerIsTesting": "Composure under pressure, coachability, and ability to fix a structural flaw live.",
+      "modelAnswer": "I would pause for two seconds, test the buckets with a concrete example, and acknowledge the overlap openly if one exists. For instance, if I had listed 'Online sales' alongside 'Urban sales', I would say: 'Good catch—urban customers also buy online, so those overlap. Let me re-cut cleanly by distribution channel alone: General Trade, Modern Trade, and E-commerce.' Then I would confirm the new split is MECE and continue to the highest-impact branch.",
+      "followUps": [
+        {
+          "q": "What if you genuinely believe they don't overlap?",
+          "a": "Explain the boundary definition calmly in one sentence—for example, 'By offline retail I mean physical stores only, and by e-commerce I mean app/web orders'—and ask if they'd like to proceed with that definition."
+        }
+      ],
+      "commonMistakes": [
+        "Getting flustered or arguing defensively.",
+        "Abandoning the entire structure instead of making a clean surgical fix."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

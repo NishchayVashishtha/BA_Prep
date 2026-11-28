@@ -1,0 +1,86 @@
+{
+  "lesson": "m3-market-sizing",
+  "module": "m3",
+  "cards": [
+    {
+      "id": "m3-market-sizing-f01",
+      "topic": "top-down-vs-bottom-up",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the difference between top-down and bottom-up market sizing?",
+      "back": "Top-down starts from a macro universe (population or households) and filters down by adoption, frequency, and price. Bottom-up starts from a single operating unit (one store, kitchen, or machine) and scales up by capacity and unit count."
+    },
+    {
+      "id": "m3-market-sizing-f02",
+      "topic": "triangulation",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why should you triangulate a market size with a second method?",
+      "back": "A single path can hide a silent 10x error (such as forgetting replacement life or misplacing a zero). Checking demand-side against supply-side (or a per-capita sanity check) catches unrealistic assumptions; if they differ by more than 2x, audit the gap."
+    },
+    {
+      "id": "m3-market-sizing-f03",
+      "topic": "india-anchors",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are the core rounded India population and household anchors for interviews?",
+      "back": "Population: ~140 crore (1.4 billion). Households: ~30 crore (~4.6 persons per household). Always verify live MoSPI/Census figures before the interview and state your anchor aloud."
+    },
+    {
+      "id": "m3-market-sizing-f04",
+      "topic": "india-demographics",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are the rounded urban/rural and age-pyramid splits for India?",
+      "back": "Urban/Rural: ~35% urban (~50 cr) / ~65% rural (~90 cr). Age split: ~25% under 15, ~65% aged 15–59 (working age ~90 cr), ~10% aged 60+."
+    },
+    {
+      "id": "m3-market-sizing-f05",
+      "topic": "stock-vs-flow",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you convert an installed base (stock) into annual sales (flow)?",
+      "back": "Annual Sales = (Installed Base / Average Replacement Cycle in years) + Net New First-Time Adopters. Never multiply the entire installed base by unit price when asked for annual market size."
+    },
+    {
+      "id": "m3-market-sizing-f06",
+      "topic": "household-vs-person",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Which products must be sized by households (30 cr) instead of individuals (140 cr)?",
+      "back": "Shared household items and durables: broadband Wi-Fi, ACs, refrigerators, washing machines, TVs, cars, and home loans. Sizing these from 140 crore individuals overstates the market by ~4.6x."
+    },
+    {
+      "id": "m3-market-sizing-f07",
+      "topic": "unit-conversion",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the fast Indian unit-conversion rule for lakh * lakh and crore * rupees?",
+      "back": "1 lakh * ₹ 1 lakh = ₹ 1,000 crore (10^5 * 10^5 = 10^10). 1 crore * ₹ 1 = ₹ 1 crore. 1 crore * ₹ 1 lakh = ₹ 1 lakh crore."
+    },
+    {
+      "id": "m3-market-sizing-f08",
+      "topic": "sanity-checks",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Name three quick sanity checks to validate any market-sizing answer.",
+      "back": "1) Per-capita or per-household spend check (does ₹ X/household/year fit Indian incomes?). 2) % of GDP check (India nominal GDP is ~₹ 300+ lakh cr—verify live). 3) Supply/capacity check (how many outlets or factories would be needed?)."
+    },
+    {
+      "id": "m3-market-sizing-f09",
+      "topic": "rounding-rules",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How should you round numbers during a live market-sizing interview?",
+      "back": "Round to 2 significant digits or clean fractions (e.g., 4.6 -> 4.5 or 5; 365 days -> 360). Offset slight upward rounding in one step with slight downward rounding in the next so errors do not compound."
+    },
+    {
+      "id": "m3-market-sizing-f10",
+      "topic": "interview-pacing",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the 4-minute structure for delivering a market-sizing answer?",
+      "back": "30s clarify scope (unit, geography, annual vs stock) -> 45s state MECE structure aloud -> 2m compute with rounded numbers -> 45s sanity-check and deliver a commercial 'so what'."
+    }
+  ]
+}

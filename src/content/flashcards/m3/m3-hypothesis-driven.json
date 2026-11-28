@@ -1,0 +1,86 @@
+{
+  "lesson": "m3-hypothesis-driven",
+  "module": "m3",
+  "cards": [
+    {
+      "id": "m3-hypothesis-driven-f01",
+      "topic": "hypothesis-definition",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the hypothesis-driven approach in consulting?",
+      "back": "Starting with a tentative, testable answer on Day 1 and running targeted tests to prove or disprove it, rather than doing open-ended data exploration ('boiling the ocean')."
+    },
+    {
+      "id": "m3-hypothesis-driven-f02",
+      "topic": "boiling-the-ocean",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does 'boiling the ocean' mean and why is it risky?",
+      "back": "Analysing every available dataset without a prior hypothesis. It wastes analyst hours, delays insights, and often misses client deadlines."
+    },
+    {
+      "id": "m3-hypothesis-driven-f03",
+      "topic": "hypothesis-anatomy",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the three rules of a good business hypothesis?",
+      "back": "1) Specific (names exact segment/metric/geography), 2) Testable (can be proven or falsified with data), and 3) Decision-linked (drives a concrete management action)."
+    },
+    {
+      "id": "m3-hypothesis-driven-f04",
+      "topic": "mece-vs-hypothesis",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do a MECE issue tree and a hypothesis work together?",
+      "back": "The MECE issue tree maps all possible drivers (completeness); the hypothesis selects which branch to test first based on impact and ease of testing (speed)."
+    },
+    {
+      "id": "m3-hypothesis-driven-f05",
+      "topic": "analysis-plan",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What 5 columns belong in a consulting Analysis Plan?",
+      "back": "1) Branch / Sub-hypothesis, 2) Exact metric to check, 3) Data source, 4) Prove / Kill threshold, and 5) Priority (Impact × Ease)."
+    },
+    {
+      "id": "m3-hypothesis-driven-f06",
+      "topic": "kill-criteria",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why do consultants define 'kill criteria' before pulling data?",
+      "back": "To prevent confirmation bias—pre-committing to a numeric threshold that disproves a branch ensures you pivot immediately instead of defending a weak guess."
+    },
+    {
+      "id": "m3-hypothesis-driven-f07",
+      "topic": "updating-loop",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the 3-step loop when data disproves your hypothesis?",
+      "back": "1) State the disproof plainly, 2) Isolate what the data actually shows, 3) Pivot to the revised hypothesis and name the next test."
+    },
+    {
+      "id": "m3-hypothesis-driven-f08",
+      "topic": "branch-sizing",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you avoid testing a loud percentage on a tiny base?",
+      "back": "Always multiply the rate change by the rupee base (Impact = Base × Δ Rate) before ranking branches. A 6 pp churn jump on ₹40 cr ARR (₹2.4 cr) beats a 6 pp jump on ₹10 cr ARR (₹0.6 cr)."
+    },
+    {
+      "id": "m3-hypothesis-driven-f09",
+      "topic": "interview-xyz",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the X–Y–Z formula for stating a hypothesis in an interview?",
+      "back": "'My initial hypothesis is [X: specific claim] because [Y: clue or business logic], and I will test it first by checking [Z: exact metric/data cut].'"
+    },
+    {
+      "id": "m3-hypothesis-driven-f10",
+      "topic": "pyramid-principle",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How does the surviving hypothesis link to the Pyramid Principle?",
+      "back": "Once a hypothesis survives testing, it becomes the top-line answer-first recommendation on Slide 1, supported by the 2–3 proven branches underneath."
+    }
+  ]
+}

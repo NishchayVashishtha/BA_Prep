@@ -1,0 +1,266 @@
+---
+id: m3-profitability-framework
+module: m3
+title: Profitability Framework
+priority: P0
+estMinutes: 45
+prerequisites: ["m3-mece-issue-trees", "m1-break-even"]
+days: [6]
+jd: "Structure ambiguous business problems and deliver client-ready recommendations"
+summary: Decompose falling profits into price, volume, mix, and cost drivers, isolate the root cause with MECE cuts, and size practical levers to close the gap.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Core profit equation:** $\text{Profit} = \text{Revenue} - \text{Costs}$, where $\text{Revenue} = \sum (\text{Price}_i \times \text{Volume}_i)$ and $\text{Costs} = \text{Fixed Costs} + \sum (\text{Unit Variable Cost}_i \times \text{Volume}_i)$.
+- **Never stop at totals:** Rising revenue can still hide falling profit if product or customer **mix** shifts toward lower-margin items.
+- **Diagnostic order (3 filters before you dive):**
+  1. **Revenue vs Cost:** Which side drove the change in profit or margin?
+  2. **One-off vs Structural:** Is it a temporary shock (plant shutdown, festival spike) or an ongoing shift?
+  3. **Company vs Industry:** Are peers suffering too (macro/input inflation), or is this company-specific?
+- **Four high-yield cuts:** Customer segment, Product/SKU, Channel, and Region — always benchmarked against peers or historical baselines.
+- **Quantify the gap, then size levers:** Express the problem in ₹ crore (or percentage points of margin) and test **price, volume, mix, procurement, and productivity** levers against that gap.
+- **Close in 30 seconds:** State the recommendation first, back it with 2–3 quantified drivers, name the top risk, and give the immediate next step.
+
+</TLDR>
+
+## Learning objectives
+
+- Decompose profit into price, volume, product/customer mix, variable cost, and fixed cost drivers using a MECE profit tree.
+- Apply the three-part diagnostic filter (revenue vs cost, one-off vs structural, company vs industry) before proposing solutions.
+- Slice profitability by customer, product, channel, and region and benchmark margins against peers.
+- Quantify a profit or EBITDA margin gap in ₹ crore and size actionable levers across price, volume, mix, procurement, and productivity.
+- Deliver an answer-first 30-second executive close with quantified impact, key risks, and next steps.
+
+## Why this matters at PS
+
+Business Analysts at Preferred Square work on strategy, portfolio monitoring, and commercial due diligence where clients rarely say "our raw material cost rose 400 bps." They say "our profits are down—figure out why and what we should do." The JD explicitly asks you to structure ambiguous business problems and deliver client-ready recommendations. A crisp profitability framework turns a vague complaint into a clean numbers-backed diagnosis in minutes, both in case interviews and on live engagements.
+
+## L0 Intuition
+
+Think of a company's profit like water in a bucket. Revenue is the tap pouring water in; costs are the holes letting water out. If the water level drops, guessing blindly wastes time. First check whether the tap slowed down (revenue problem) or a hole widened (cost problem).
+
+Even when the tap runs faster, the bucket can still lose water. Suppose a dairy firm sells more litres overall, but most of the new volume comes from low-margin bulk milk pouches instead of high-margin ghee and paneer. Total revenue rises, yet blended margin falls. That is **mix** at work—one of the most common traps in Indian consumer and B2B cases.
+
+Finally, before blaming management, look outside the bucket. If every packaged-food company in India saw edible oil prices jump 25% this year, the issue is industry-wide. If peers held margins steady while your client's margin fell 400 bps, the issue is company-specific.
+
+<Callout type="hinglish" title="Mental check before you branch">
+Interview mein seedha cost-cutting mat bolo. Pehle teen sawal poocho: Revenue gira ya cost badha? Ek baar ka jhatka hai ya roz ki problem? Sirf hamari company mein hai ya poori industry mein?
+</Callout>
+
+## L1 Mechanics
+
+### 1. The MECE Profit Tree
+
+Start every profitability diagnosis with a mutually exclusive, collectively exhaustive (MECE) tree:
+
+$$\text{Profit} = \text{Revenue} - \text{Total Costs}$$
+
+Break each branch one level deeper:
+
+- **Revenue** $= \sum_{i} (\text{Price}_i \times \text{Volume}_i)$, driven by:
+  - **Price:** list price, discounts, trade schemes, rebates, credit terms.
+  - **Volume:** number of customers, purchase frequency, order size, market share.
+  - **Mix:** share of revenue from high-margin versus low-margin products, customers, channels, or regions.
+- **Total Costs** $= \text{Variable Costs} + \text{Fixed Costs}$:
+  - **Variable Costs** $= \sum_{i} (\text{Unit Variable Cost}_i \times \text{Volume}_i)$ — raw materials, packaging, freight per unit, sales commissions.
+  - **Fixed Costs** — plant overheads, salaried headcount, rent, marketing retainers, corporate SG&A.
+
+If you need a refresher on how these lines sit on the income statement and how margins are defined, review <L id="m1-ratio-analysis">Ratio Analysis & DuPont</L> and <L id="m1-three-statements">The Three Financial Statements</L>.
+
+### 2. The Three-Part Diagnostic Order
+
+Do not jump randomly into sub-branches. Follow a disciplined sequence:
+
+| Filter | Question to ask | What it rules out |
+|---|---|---|
+| **1. Revenue vs Cost** | Did revenue fall, costs rise, or did costs grow faster than revenue? | Eliminates half the tree immediately. |
+| **2. One-off vs Structural** | Is this a one-time event (plant fire, write-off, festival timing) or a recurring trend? | Prevents building a 3-year strategy for a 1-quarter blip. |
+| **3. Company vs Industry** | Are competitors seeing the same margin or volume move? | Separates macro/sector headwinds from internal execution gaps. |
+
+<Callout type="tip" title="Always check common-size P&L first">
+Express every cost line as a percentage of revenue (e.g., Raw Materials / Revenue, Freight / Revenue) across 2–3 years. A line that jumps from 50% to 55% of revenue immediately points your magnifying glass to the exact problem.
+</Callout>
+
+### 3. Four High-Yield Cuts and Peer Benchmarking
+
+Company-wide averages hide where profit is actually made or lost. Slice the P&L along four dimensions:
+
+- **Product / SKU cut:** Flagship vs entry-level packs (e.g., ₹10 impulse packs vs ₹100 family packs).
+- **Customer segment cut:** Enterprise vs SME, or high-discount key accounts vs full-price buyers.
+- **Channel cut:** General Trade (kirana), Modern Trade (supermarkets), E-commerce, Quick Commerce (high slotting fees and returns).
+- **Region / Plant cut:** North vs South freight distances, or older inefficient plants vs newer automated lines.
+
+Compare each cut against **peers** (listed competitors' EBITDA margins, gross margins, and SG&A % of sales) and **historical own-best** performance.
+
+### 4. Quantifying the Gap and Sizing Levers
+
+Clients and PS partners want numbers, not adjectives. Always translate margin drops into **₹ crore**:
+
+$$\text{Profit Gap (₹ cr)} = \text{Current Revenue} \times (\text{Target Margin} - \text{Current Margin})$$
+
+Then size five practical levers to close that gap:
+
+1. **Price:** Selective price hikes or grammage reduction (shrinkflation) on inelastic SKUs; tightening dealer discounts.
+2. **Volume:** Focusing sales incentives on capacity-constrained or under-utilised plants to spread fixed costs (operating leverage).
+3. **Mix:** Shifting marketing and trade spend from low-margin SKUs/channels to high-margin ones.
+4. **Procurement:** Vendor consolidation, forward contracts/hedging for commodities, alternate packaging specs.
+5. **Productivity:** Line automation, shift optimisation, route planning to cut freight per tonne, or automating manual SG&A tasks.
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Revenue Up, Profit Down (Price vs Volume vs Cost)" time="2 min" difficulty="easy">
+
+**Problem:** **Narmada Dairy Foods** sold 40 lakh litres of milk last year at ₹55/litre, with variable cost of ₹38/litre and fixed costs of ₹4.20 crore. This year, volume rose to 44 lakh litres, but competition forced the price down to ₹52/litre while variable cost rose to ₹39/litre and fixed costs increased to ₹4.50 crore. Calculate the change in profit (in ₹ crore) from last year to this year.
+
+**Solution:**
+
+1. **Last year profit:**
+   - Revenue $= 40 \times 55 = 2,200\text{ lakh} = ₹22.00\text{ cr}$
+   - Variable cost $= 40 \times 38 = 1,520\text{ lakh} = ₹15.20\text{ cr}$
+   - Contribution $= 22.00 - 15.20 = ₹6.80\text{ cr}$
+   - Profit $= 6.80 - 4.20 = ₹2.60\text{ cr}$
+2. **This year profit:**
+   - Revenue $= 44 \times 52 = 2,288\text{ lakh} = ₹22.88\text{ cr}$ (up 4%)
+   - Variable cost $= 44 \times 39 = 1,716\text{ lakh} = ₹17.16\text{ cr}$
+   - Contribution $= 22.88 - 17.16 = ₹5.72\text{ cr}$
+   - Profit $= 5.72 - 4.50 = ₹1.22\text{ cr}$
+3. **Change in profit:** $1.22 - 2.60 = -₹1.38\text{ cr}$. Even though revenue grew, unit contribution fell from ₹17/litre to ₹13/litre and fixed costs rose.
+
+<Result expr="round((44*(52-39)/100 - 4.5) - (40*(55-38)/100 - 4.2), 2)" value={-1.38} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: Pure Product Mix Shift" time="3 min" difficulty="medium">
+
+**Problem:** **Vindhya Snacks Ltd** sells two lines: Traditional Namkeen (28% gross margin) and Baked Chips (44% gross margin). Last year, on ₹100 crore revenue, 60% came from Namkeen and 40% from Baked Chips (blended gross margin = 34.4%). This year, revenue grew to ₹120 crore, but Namkeen became 75% of sales and Baked Chips 25%, with product-level margins unchanged. What is this year's blended gross margin (%)?
+
+**Solution:**
+
+1. Blended gross margin is the revenue-weighted average of product margins:
+   $$\text{Blended GM} = (0.75 \times 28\%) + (0.25 \times 44\%)$$
+2. Compute each term:
+   - Namkeen contribution $= 21.0\%$
+   - Baked Chips contribution $= 11.0\%$
+3. Total blended gross margin $= 21.0\% + 11.0\% = 32.0\%$, a drop of 2.4 percentage points purely from mix shift.
+
+<Result expr="0.75*28 + 0.25*44" value={32} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Channel Cut Reveals Hidden Losses" time="3 min" difficulty="medium">
+
+**Problem:** **Deccan Spice Co.** generates ₹80 crore in revenue across two channels: General Trade (₹50 crore revenue, 24% contribution margin, ₹6.0 crore channel-specific fixed cost) and Quick Commerce (₹30 crore revenue, 18% contribution margin, ₹7.0 crore channel-specific fixed cost for dark-store slotting and returns). What is the net channel profit (in ₹ crore) of Quick Commerce?
+
+**Solution:**
+
+1. **General Trade channel profit:**
+   - Contribution $= 50 \times 0.24 = ₹12.0\text{ cr}$
+   - Less channel fixed cost $= 12.0 - 6.0 = +₹6.0\text{ cr}$
+2. **Quick Commerce channel profit:**
+   - Contribution $= 30 \times 0.18 = ₹5.4\text{ cr}$
+   - Less channel fixed cost $= 5.4 - 7.0 = -₹1.6\text{ cr}$
+3. **Diagnostic insight:** Total company channel profit is ₹4.4 crore, but Quick Commerce is losing ₹1.6 crore despite contributing 37.5% of revenue. Renegotiating slotting fees or raising minimum order values on Quick Commerce is a top priority.
+
+<Result expr="round(30*0.18 - 7, 2)" value={-1.6} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Sizing Levers Against a Margin Target" time="3 min" difficulty="medium">
+
+**Problem:** **Satpura Beverages** has ₹200 crore revenue, ₹130 crore COGS, ₹46 crore fixed opex, and ₹24 crore EBITDA (12% margin). Management wants to lift EBITDA by at least ₹6 crore and tests three levers with zero volume loss: (a) a 1.5% price increase, (b) a 2.5% procurement saving on COGS, and (c) a 4.0% productivity saving on fixed opex. What is the total EBITDA uplift (in ₹ crore) from all three levers combined?
+
+**Solution:**
+
+1. **Price lever (1.5% on ₹200 cr revenue):** $200 \times 0.015 = ₹3.00\text{ cr}$ (flows 100% to EBITDA when volume is unchanged).
+2. **Procurement lever (2.5% on ₹130 cr COGS):** $130 \times 0.025 = ₹3.25\text{ cr}$.
+3. **Productivity lever (4.0% on ₹46 cr fixed opex):** $46 \times 0.040 = ₹1.84\text{ cr}$.
+4. **Total EBITDA uplift:** $3.00 + 3.25 + 1.84 = ₹8.09\text{ cr}$, exceeding the ₹6.0 crore target.
+
+<Result expr="round(200*0.015 + 130*0.025 + 46*0.04, 2)" value={8.09} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 5: Mini-Case — Packaged-Food Manufacturer with Falling EBITDA Margin" time="5 min" difficulty="hard">
+
+**Problem:** **Malwa Foods Pvt Ltd**, a mid-sized packaged-food manufacturer in Madhya Pradesh, saw revenue grow 12.5% from ₹240 crore in FY24 to ₹270 crore in FY25. However, EBITDA fell from ₹38.4 crore (16.0% margin) to ₹32.4 crore (12.0% margin)—a 400 bps drop.
+
+| P&L Line (₹ cr) | FY24 (₹ cr) | FY24 (% Rev) | FY25 (₹ cr) | FY25 (% Rev) | Change (bps) |
+|---|---|---|---|---|---|
+| Revenue | 240.0 | 100.0% | 270.0 | 100.0% | — |
+| Raw Materials (oil, flour, packaging) | 120.0 | 50.0% | 148.5 | 55.0% | +500 bps |
+| Plant & Conversion | 36.0 | 15.0% | 37.8 | 14.0% | -100 bps |
+| Freight & Distribution | 19.2 | 8.0% | 21.6 | 8.0% | 0 bps |
+| SG&A & Trade Schemes | 26.4 | 11.0% | 29.7 | 11.0% | 0 bps |
+| **EBITDA** | **38.4** | **16.0%** | **32.4** | **12.0%** | **-400 bps** |
+
+Additional facts uncovered during cuts and benchmarking:
+- Peers saw raw material costs rise only +150 bps from edible oil inflation because they hedged 60% of oil volume and took a 3% price hike.
+- Malwa Foods launched a ₹10 impulse biscuit pack for rural General Trade (now ₹95 crore of FY25 revenue, with 62% raw material cost) while flagship packs (₹175 crore) have 51.2% raw material cost.
+
+Quantify the FY25 EBITDA gap (in ₹ crore) relative to Malwa's historical 16.0% EBITDA margin.
+
+**Solution:**
+
+1. **Diagnostic filter:**
+   - *Revenue vs Cost:* Revenue grew +12.5%, so this is a **cost / gross-margin** problem, not a top-line volume problem. Specifically, Raw Materials jumped +500 bps while Plant & Conversion improved by 100 bps from operating leverage.
+   - *One-off vs Structural:* Both commodity inflation and the new ₹10-pack mix shift are ongoing unless addressed—**structural**.
+   - *Company vs Industry:* Peers lost only ~150 bps on raw materials; Malwa lost 500 bps—mainly **company-specific** (unhedged oil + aggressive low-margin ₹10-pack mix).
+2. **Quantify the EBITDA gap at FY25 revenue (₹270 cr):**
+   $$\text{Gap} = 270 \times (16.0\% - 12.0\%) = 270 \times 0.04 = ₹10.80\text{ cr}$$
+3. **Actionable levers to close ₹10.80 cr:**
+   - **Price / Grammage:** Trim pack weight by 2.5% on ₹10 impulse packs (₹95 cr $\times 2.5\% = ₹2.38\text{ cr}$) and take a 2.0% price hike on flagship packs (₹175 cr $\times 2.0\% = ₹3.50\text{ cr}$) $\rightarrow ₹5.88\text{ cr}$.
+   - **Procurement:** Forward-contract 60% of edible oil and consolidate laminate vendors to cut FY25 raw material spend by 3.0% (₹148.5 cr $\times 3.0\% = ₹4.46\text{ cr}$).
+   - **Mix:** Redirect ₹1.20 crore of trade schemes from ₹10 packs to higher-margin ₹50 family packs $\rightarrow ₹1.20\text{ cr}$.
+   - **Total sized impact:** $5.88 + 4.46 + 1.20 = ₹11.54\text{ cr}$, fully closing the ₹10.80 crore gap.
+
+<Result expr="round(270*(0.16 - 0.12), 2)" value={10.8} unit="₹ cr" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Jumping straight to cost-cutting:** Proposing headcount cuts or vendor renegotiations before checking whether revenue fell or mix shifted.
+- **Confusing revenue growth with profit health:** Assuming a +15% top line means the business is healthy, when low-margin SKUs or high-return channels may be eroding blended margins.
+- **Ignoring fixed vs variable split:** Treating all costs as variable (or forgetting operating leverage when volume drops).
+- **Skipping the industry check:** Recommending a 10% price hike when the entire sector faces a demand slump and peers are discounting.
+- **Hand-waving recommendations:** Saying "improve procurement and optimise mix" without sizing the ₹ crore impact or naming the exact segment.
+
+<Callout type="verify" title="Verify commodity and GST rates on the day">
+In live Indian consumer or manufacturing cases, input prices (such as palm oil, wheat, or crude-linked packaging) and GST slabs on packaged food items can change. Verify current commodity benchmarks and applicable GST rates before finalising live client models.
+</Callout>
+
+## Practice questions
+
+Work through these 16 practice problems to build speed on profit trees, mix math, channel cuts, and lever sizing.
+
+<PracticeSet lesson="m3-profitability-framework" />
+
+## Mini quiz
+
+Test yourself under exam timing with these 10 quiz questions.
+
+<MiniQuiz lesson="m3-profitability-framework" />
+
+## L3 Interview angle
+
+In a PS case interview, your diagnosis is only half the score—the other half is how crisply you close. Interviewers often interrupt at minute 18 and say: *"The CFO just walked in. Give me your recommendation in 30 seconds."*
+
+Use the **4-part 30-second close**:
+1. **Recommendation first (1 sentence):** "Malwa Foods should restore its 16% EBITDA margin—closing a ₹10.8 crore gap—through targeted pack-price adjustments, oil hedging, and a shift toward family packs."
+2. **Supporting drivers (2–3 bullets with numbers):** State the root cause and the sized ₹ crore levers.
+3. **Top risk + mitigation:** E.g., "Volume pushback in rural General Trade on the ₹10 pack—mitigate via grammage trim instead of breaking the ₹10 price point."
+4. **Immediate next step:** "Run a 4-week grammage pilot in two districts and lock Q1 oil forward contracts this week."
+
+<InterviewAngle lesson="m3-profitability-framework" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "case-interview-vc", note: "Profitability framework structures and case drills" },
+  { link: "preplounge", note: "Interactive profitability case practice and peer benchmarking" },
+  { link: "minto-pyramid", note: "Answer-first Pyramid Principle for 30-second executive closes" },
+  { link: "cfi-resources", note: "Common-size income statement and margin analysis guides" }
+]} />

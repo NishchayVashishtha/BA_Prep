@@ -1,0 +1,76 @@
+{
+  "lesson": "m5-probability",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-probability-i01",
+      "category": "technical",
+      "question": "Suppose our fraud model has 95% sensitivity and a 5% false-positive rate, and only 1% of transactions are fraudulent. If the model flags a transaction, why isn't the probability of fraud 95%?",
+      "whatInterviewerIsTesting": "Whether you understand Bayes' theorem, base-rate neglect, and how to communicate precision vs recall in plain business terms.",
+      "modelAnswer": "Because 95% is P(Flag | Fraud), not P(Fraud | Flag). Out of 10,000 transactions, 100 are fraudulent and 9,900 are legitimate. The model flags 95 of the 100 frauds, but it also falsely flags 5% of the 9,900 legitimate transactions, which is 495 false positives. So out of 95 + 495 = 590 flagged transactions, only 95/590 (about 16.1%) are actually fraudulent. When the base rate is low, false positives dominate.",
+      "followUps": [
+        {
+          "q": "As a Business Analyst, what would you recommend before auto-blocking every flagged transaction?",
+          "a": "Auto-blocking would block ~5 legitimate customers for every 1 fraudster, hurting conversion and trust. I would introduce a two-tier threshold: auto-block only high-score flags, and route medium-score flags to OTP or manual review."
+        }
+      ],
+      "commonMistakes": [
+        "Quoting the 95% sensitivity as the probability of fraud.",
+        "Giving a purely algebraic formula without a clear numerical example."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-probability-i02",
+      "category": "case",
+      "question": "A client can either launch Product X directly (60% chance of ₹20 crore profit, 40% chance of ₹5 crore loss) or pay ₹2 crore for a market test that predicts success accurately 100% of the time. Should they run the test?",
+      "whatInterviewerIsTesting": "Decision-tree structuring, expected value calculation, and value of information.",
+      "modelAnswer": "First, compute the expected value without the test: E[Launch directly] = 0.60 * 20 + 0.40 * (-5) = 12 - 2 = ₹10 crore. With a 100% accurate test: in the 60% good-market case, the client launches and earns ₹20 crore; in the 40% bad-market case, the client walks away and avoids the ₹5 crore loss (0 payoff). So expected gross payoff with the test is 0.60 * 20 + 0.40 * 0 = ₹12 crore. Subtracting the ₹2 crore test cost leaves ₹10 crore — exact break-even. The test is worth at most ₹2 crore (0.40 * ₹5 crore avoided loss), so if the test is truly ₹2 crore, they are indifferent; if they are risk-averse, running the test eliminates downside.",
+      "followUps": [
+        {
+          "q": "What if the market test is only 80% accurate?",
+          "a": "Then the test has false positives and false negatives, reducing its value below ₹2 crore, so launching directly gives a higher expected value."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to avoid the ₹5 crore loss when the test signals a bad market.",
+        "Not comparing EV(with test) minus test cost against EV(without test)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-probability-i03",
+      "category": "technical",
+      "question": "In a portfolio of 10 SME loans, each has a 5% annual default probability. Can we assume defaults are independent to estimate the probability of at least one default?",
+      "whatInterviewerIsTesting": "Whether you know the mathematical shortcut AND understand real-world correlation risks in finance.",
+      "modelAnswer": "Mathematically, if they were independent, P(at least one default) = 1 - (0.95)^10 ≈ 40.1%. However, in real-world credit portfolios, defaults are positively correlated due to shared macro shocks — interest rate hikes, regional downturns, or sector slowdowns. Independence underestimates tail risk (multiple simultaneous defaults). We should stress-test using correlated scenarios rather than relying solely on independent Binomial assumptions.",
+      "followUps": [
+        {
+          "q": "If defaults are positively correlated, how does that change P(all 10 default) vs P(at least one defaults)?",
+          "a": "Positive correlation increases the probability of extreme outcomes (either 0 defaults or many defaults together), so P(all 10 default) rises sharply while P(at least one defaults) actually decreases slightly compared to independence."
+        }
+      ],
+      "commonMistakes": [
+        "Blindly applying 1 - (0.95)^10 without questioning the independence assumption."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-probability-i04",
+      "category": "case",
+      "question": "You roll two fair dice. What is the probability that the product of the two numbers is even?",
+      "whatInterviewerIsTesting": "Speed, structured thinking, and using the complement rule under interview pressure.",
+      "modelAnswer": "Use the complement rule: a product of two integers is odd only when BOTH numbers are odd. On a fair die, P(odd) = 3/6 = 1/2. Since the two dice are independent, P(both odd) = (1/2) * (1/2) = 1/4 = 25%. Therefore, P(product is even) = 1 - 1/4 = 3/4 = 75%.",
+      "followUps": [
+        {
+          "q": "How would that change for three dice?",
+          "a": "P(all three odd) = (1/2)^3 = 1/8, so P(even product) = 1 - 1/8 = 7/8 = 87.5%."
+        }
+      ],
+      "commonMistakes": [
+        "Listing all 36 pairs manually instead of using the odd/even complement shortcut."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

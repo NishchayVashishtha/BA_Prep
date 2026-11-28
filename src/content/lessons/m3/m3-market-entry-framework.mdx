@@ -1,0 +1,250 @@
+---
+id: m3-market-entry-framework
+module: m3
+title: Market Entry Framework
+priority: P0
+estMinutes: 40
+prerequisites: [m3-mece-issue-trees]
+days: [6]
+jd: "Structure ambiguous business problems and deliver client-ready recommendations"
+summary: A market entry decision tests four pillars—market attractiveness, competition, capabilities, and entry mode economics—so you can size the prize, pick the right vehicle, and deliver a clear go or no-go call.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Every market entry case rests on four MECE blocks: **Market Attractiveness**, **Competitive Landscape**, **Company Capabilities**, and **Entry Mode & Economics**.
+- Five entry modes sit on a spectrum from high control and high capex to low control and asset-light: **Organic (Greenfield)**, **Acquisition**, **Joint Venture / Partnership**, **Franchise**, and **Licensing**.
+- Quantify the prize in four steps: $\text{TAM} \rightarrow \text{SAM} \rightarrow \text{SOM} \text{ (achievable revenue)} \rightarrow \text{Break-even \& Payback}$.
+- Break-even volume: $\text{BEQ} = \dfrac{\text{Fixed Costs}}{\text{Price} - \text{Variable Cost per Unit}}$.
+- India-specific entry requires verifying **regulatory approvals**, **state-level variation**, **distribution reach**, and **local price points** before committing capital.
+- Never recommend "enter" just because a market is large and growing; a go call requires attractive economics, a defensible right to win, and an entry mode matched to risk.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Structure any market entry problem using the four-pillar MECE framework without missing financial or operational risks.
+- Compare organic entry, joint venture/partnership, acquisition, licensing, and franchising across control, speed, capital intensity, and risk.
+- Size a market from TAM to SAM to achievable SOM, and calculate break-even volume, contribution margin, simple payback, and NPV.
+- Frame India-specific entry questions around regulation, state-level differences, distribution, and price sensitivity.
+- Make a crisp go or no-go recommendation even when given only three data points in a case interview.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts support consultants on growth strategy, commercial due diligence, and portfolio expansion decisions. Clients—whether global brands eyeing India or Indian mid-market firms entering a new category or tier-2 city—rarely ask "what is 15% of ₹ 400 crore?" They ask: *"Should we enter this market, and if yes, how?"* A structured market entry framework turns an ambiguous strategic question into a testable issue tree (building on <L id="m3-mece-issue-trees">MECE & Issue Trees</L>), links market sizing directly to unit economics, and lets you deliver a client-ready recommendation backed by numbers.
+
+## L0 Intuition
+
+Imagine you run a successful specialty bakery in Bengaluru and are thinking about opening in Jaipur. Before signing a lease, you naturally ask four questions:
+
+1. **Is the pond big enough and growing?** Do enough people in Jaipur buy artisan bread at ₹ 250 a loaf, and is that habit growing?
+2. **Who else is fishing there?** Are two strong local bakeries already dominating the best neighbourhoods, or is the market fragmented?
+3. **Can we actually catch fish?** Does our supply chain reach Jaipur without stale ingredients, and does our brand mean anything there?
+4. **How should we fish, and does the maths work?** Should we open our own flagship store (high cost, full control), partner with a local café chain, or franchise the brand?
+
+That is the entire Market Entry Framework. Consulting interviews dress it up with formal labels, but the logic is identical: **Opportunity + Competition + Capabilities + Economics & Mode**.
+
+<Callout type="hinglish" title="Ek line mein">
+Market bada hona kaafi nahi hai—yeh bhi dekhna hai ki competition kitna tight hai, hamari taqat kya hai, aur kis mode se ghusne par paisa wapas aayega.
+</Callout>
+
+## L1 Mechanics
+
+### 1. The Four Blocks of Market Entry
+
+To keep your structure MECE, organise every market entry case into four pillars:
+
+| Block | Core question | Key sub-drivers to test |
+|---|---|---|
+| **1. Market attractiveness** | Is the prize worth chasing? | Market size (TAM/SAM), growth rate, margin pool, customer segments, macro/demand tailwinds |
+| **2. Competitive landscape** | Can we win share profitably? | Market concentration (top-3 share), incumbent strengths, switching costs, barriers to entry, substitute threats |
+| **3. Company capabilities** | Do we have a right to win? | Brand equity, product fit, cost advantage, supply chain & distribution, local talent, capital availability |
+| **4. Entry mode & economics** | How do we enter and make money? | Mode choice (build, buy, partner, license, franchise), upfront capex, unit economics, break-even, payback, NPV |
+
+Always state your **hypothesis** early: e.g., *"Given strong tier-2 demand growth, I want to test whether the margin pool justifies organic entry or whether a franchise model is needed to cap upfront capex."*
+
+---
+
+### 2. Entry Modes Compared
+
+Choosing *how* to enter is often more important than deciding *whether* to enter. The five primary modes trade off **control**, **speed**, **capital required**, and **local risk**:
+
+| Entry mode | How it works | Speed | Capital & risk | Control | Best used when |
+|---|---|---|---|---|---|
+| **Organic (Greenfield)** | Build stores, plants, or teams from scratch | Slowest | High capex, full operational risk | Highest | Core capabilities are proprietary, long-term brand control is critical, and good acquisition targets do not exist |
+| **Acquisition (M&A)** | Buy an existing local player | Fast | High upfront cash, integration risk | High | Speed to scale matters, incumbents hold scarce licences or distribution, and a fairly priced target exists |
+| **Joint Venture / Partnership** | Co-invest or partner with a local firm | Medium | Shared capex, partner alignment risk | Shared | Local regulations cap foreign ownership, or local distribution/regulatory know-how is hard to build alone |
+| **Franchise** | Local franchisees invest capex and pay fee + royalty | Fast | Very low capex, brand-consistency risk | Low–Medium | Repeatable retail/QSR playbook where local real estate and store execution matter most |
+| **Licensing** | License IP, brand, or formula for a royalty | Fastest | Minimal capex, IP-leakage & quality risk | Lowest | Entering non-core geographies quickly where local partners handle manufacturing and sales |
+
+---
+
+### 3. Quantifying the Prize
+
+Interviewers expect you to connect qualitative pillars to hard numbers. Follow this four-step chain:
+
+1. **Market Size (TAM $\rightarrow$ SAM $\rightarrow$ SOM):**
+   - **TAM** (Total Addressable Market): total demand if 100% of the broad category were served.
+   - **SAM** (Serviceable Addressable Market): the segment that fits your product, price tier, and target geography.
+   - **SOM** (Serviceable Obtainable Market): realistic revenue in Years 1–3 given your rollout capacity and competitive response:
+     $$\text{SOM Revenue} = \text{SAM} \times \text{Achievable Market Share}$$
+
+2. **Unit Economics & Contribution Margin:**
+   $$\text{Contribution Margin per Unit} = \text{Price} - \text{Variable Cost per Unit}$$
+   $$\text{Contribution Margin Ratio} = \frac{\text{Price} - \text{Variable Cost}}{\text{Price}}$$
+
+3. **Break-Even Volume & Revenue:**
+   $$\text{Break-Even Units} = \frac{\text{Fixed Costs}}{\text{Contribution Margin per Unit}}$$
+   $$\text{Break-Even Revenue} = \frac{\text{Fixed Costs}}{\text{Contribution Margin Ratio}}$$
+
+4. **Payback & NPV:**
+   - **Simple Payback** measures how many years it takes for cumulative cash inflows to recover the initial investment (quick liquidity check, ignores time value of money).
+   - **NPV** discounts all future cash flows at the cost of capital $r$ and subtracts the initial investment $I_0$: accept if $\text{NPV} \gt 0$.
+
+---
+
+### 4. India-Specific Considerations
+
+India is not one uniform market; entering Mumbai is very different from entering Jaipur or Kochi. Rather than assuming static rules, treat India-specific factors as **sharp questions to verify** during diligence:
+
+| Dimension | Questions to verify before recommending entry |
+|---|---|
+| **Regulatory approvals** | Does the sector allow 100% FDI under the automatic route, or are there caps, local-sourcing rules, or sector licences (e.g., FSSAI, RBI, CDSCO, state excise)? |
+| **State-level variation** | Do state taxes, labour rules, municipal licences, or language/cultural preferences require adapting the product or pricing state by state? |
+| **Distribution reach** | Can existing modern trade and e-commerce reach the target cities, or do you need a multi-tier general-trade distributor network and cold-chain logistics? |
+| **Price points & pack sizes** | Does the target segment require smaller SKUs (sachets, ₹ 10–₹ 50 packs) or localised pricing to hit acceptable adoption without destroying gross margin? |
+
+<Callout type="verify" title="Verify current Indian rules on the day">
+FDI limits, GST slabs, state-level retail/excise rules, and sector licensing norms (such as FSSAI or RBI circulars) change periodically. Always verify current rules on official portals—such as DPIIT, the GST Portal, RBI, or SEBI—before finalising a client recommendation.
+</Callout>
+
+## L2 Worked examples
+
+### Worked Mini-Case: Boreal Roast Coffee Entering Indian Tier-2 Cities
+
+**Context:** *Boreal Roast*, a fictional European specialty coffee chain, is evaluating entry into 12 Indian tier-2 cities (including Jaipur, Kochi, Chandigarh, and Indore). Use the four worked examples below to size the prize, test outlet break-even, compare entry modes, and evaluate capital returns.
+
+<WorkedExample title="Mini-Case Step 1: Sizing SAM and Year-3 SOM for Boreal Roast" time="4 min" difficulty="medium">
+
+Across the 12 target tier-2 cities, the combined urban population is 2.4 crore (240 lakh). Boreal Roast estimates that 18% of this population falls into its target middle-to-upper income café-goer segment (ages 18–45). Each target customer visits a café 8 times a year on average and spends ₹ 280 per visit. Specialty coffee accounts for 35% of total café spend (the SAM). Boreal Roast aims to capture a 6% share of the SAM by Year 3. Calculate the SAM (₹ crore) and Year-3 achievable revenue (₹ crore).
+
+1. Target café-goer population = $240\text{ lakh} \times 18\% = 43.2\text{ lakh} = 4,320,000\text{ people}$.
+2. Total café TAM = $4,320,000 \times 8\text{ visits} \times ₹ 280 = ₹ 9,676,800,000 = ₹ 967.68\text{ crore}$.
+3. Serviceable Addressable Market (SAM, 35% specialty share) = $967.68 \times 0.35 = ₹ 338.69\text{ crore}$.
+4. Year-3 SOM (6% share of SAM) = $338.69 \times 0.06 = ₹ 20.32\text{ crore}$.
+
+<Result expr="(240*0.18*1e5*8*280)/1e7 * 0.35" value={338.69} unit="₹ crore" />
+
+<Result expr="(240*0.18*1e5*8*280)/1e7 * 0.35 * 0.06" value={20.32} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Mini-Case Step 2: Outlet Break-Even and Monthly Profit" time="4 min" difficulty="easy">
+
+Each Boreal Roast outlet incurs ₹ 4.5 lakh per month in fixed costs (rent, staff, utilities). The average order value is ₹ 280, and variable cost per order (coffee beans, milk, cups, packaging) is ₹ 95. Find the contribution margin per order, the monthly break-even order count, and the monthly operating profit (in ₹ lakh) if an outlet averages 110 orders per day for a 30-day month.
+
+1. Contribution margin per order = $280 - 95 = ₹ 185$.
+2. Monthly break-even orders = $\dfrac{450,000}{185} = 2,432.4\text{ orders}$ (about 81 orders per day).
+3. At 110 orders/day for 30 days, monthly volume = $3,300\text{ orders}$.
+4. Monthly profit = $(3,300 \times 185 - 450,000) / 100,000 = (610,500 - 450,000) / 100,000 = ₹ 1.605\text{ lakh}$ (₹ 1.60 lakh).
+
+<Result expr="contribution_margin(280, 95)" value={185} unit="₹" />
+
+<Result expr="break_even_units(450000, 280, 95)" value={2432.43} unit="orders/month" />
+
+<Result expr="(3300*contribution_margin(280, 95) - 450000)/1e5" value={1.61} unit="₹ lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Mini-Case Step 3: Entry Mode Economics — Organic vs Franchise" time="5 min" difficulty="medium">
+
+Boreal Roast plans to open 15 outlets in Year 1. Under **Option A (Organic, company-owned)**, each outlet requires ₹ 60 lakh capex and generates ₹ 18 lakh in annual EBITDA. Under **Option B (Franchise)**, franchisees fund the capex; Boreal Roast earns an 8% royalty on annual outlet revenue of ₹ 1.10 crore and incurs ₹ 1.5 lakh per outlet per year in ongoing support costs. Compute: (a) total Year-1 capex under Option A (₹ crore), (b) simple payback per outlet under Option A (years), and (c) annual net pre-tax cash flow per outlet under Option B (₹ lakh).
+
+1. Option A total capex = $15 \times ₹ 60\text{ lakh} = ₹ 900\text{ lakh} = ₹ 9.0\text{ crore}$.
+2. Option A simple payback per outlet = $\dfrac{60}{18} = 3.33\text{ years}$.
+3. Option B annual royalty per outlet = $8\% \times ₹ 110\text{ lakh} = ₹ 8.8\text{ lakh}$.
+4. Option B annual net cash flow per outlet = $8.8 - 1.5 = ₹ 7.3\text{ lakh}$ (with zero store capex, though less brand control).
+
+<Result expr="15 * 60 / 100" value={9.0} unit="₹ crore" />
+
+<Result expr="60 / 18" value={3.33} unit="years" />
+
+<Result expr="110 * 0.08 - 1.5" value={7.3} unit="₹ lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Acquisition vs Organic Build: Payback and NPV" time="6 min" difficulty="hard">
+
+*Helios MedTech*, a fictional global diagnostic-imaging firm, wants to enter India's tier-2 pathology market. An **organic build** costs ₹ 40 crore upfront and yields free cash flows of ₹ 6, ₹ 10, ₹ 14, ₹ 18, and ₹ 22 crore in Years 1–5. Acquiring a regional lab chain, *Deccan Diagnostics*, costs ₹ 65 crore upfront and yields ₹ 16, ₹ 18, ₹ 20, ₹ 22, and ₹ 24 crore in Years 1–5. At a 12% cost of capital, compute the NPV and simple payback for both options.
+
+1. Organic cash flows: `[-40, 6, 10, 14, 18, 22]`. Cumulative flows reach 0 in Year 4: after Year 3 cumulative is $-10$, Year 4 adds $18$, so payback = $3 + 10/18 = 3.56\text{ years}$.
+2. Organic NPV at 12%: ₹ 7.22 crore.
+3. Acquisition cash flows: `[-65, 16, 18, 20, 22, 24]`. After Year 3 cumulative is $-11$, Year 4 adds $22$, so payback = $3 + 11/22 = 3.50\text{ years}$.
+4. Acquisition NPV at 12%: ₹ 5.47 crore. Organic delivers higher NPV (₹ 7.22 crore vs ₹ 5.47 crore) for ₹ 25 crore less upfront capital, provided Helios can execute the build without severe delays.
+
+<Result expr="npv(0.12, [-40, 6, 10, 14, 18, 22])" value={7.22} unit="₹ crore" />
+
+<Result expr="payback([-40, 6, 10, 14, 18, 22])" value={3.56} unit="years" />
+
+<Result expr="npv(0.12, [-65, 16, 18, 20, 22, 24])" value={5.47} unit="₹ crore" />
+
+<Result expr="payback([-65, 16, 18, 20, 22, 24])" value={3.5} unit="years" />
+
+</WorkedExample>
+
+<WorkedExample title="Licensing vs Joint Venture: Year-3 Profit and Capital Return" time="5 min" difficulty="medium">
+
+*RheinLube*, a fictional German industrial-lubricants maker, is entering India's auto-component belt. Under **Licensing**, an Indian distributor pays a 5% royalty on Year-3 sales of ₹ 120 crore, with zero capex and ₹ 1.2 crore/year in brand-monitoring costs. Under a **50:50 Joint Venture**, RheinLube invests ₹ 25 crore upfront; local manufacturing lifts Year-3 JV sales to ₹ 150 crore with ₹ 24 crore EBITDA. Assuming a 25% effective tax rate (and ignoring depreciation for a quick case estimate), compute RheinLube's Year-3 net income under both modes and the Year-3 return on upfront capital for the JV.
+
+1. Licensing Year-3 net contribution (pre-tax) = $120 \times 5\% - 1.2 = 6.0 - 1.2 = ₹ 4.8\text{ crore}$.
+2. JV Year-3 net profit = $₹ 24\text{ crore} \times (1 - 0.25) = ₹ 18.0\text{ crore}$.
+3. RheinLube's 50% share = $18.0 \times 0.50 = ₹ 9.0\text{ crore}$.
+4. JV Year-3 return on upfront capital = $\dfrac{9.0}{25} \times 100 = 36.0\%$.
+
+<Result expr="120 * 0.05 - 1.2" value={4.8} unit="₹ crore" />
+
+<Result expr="24 * (1 - 0.25) * 0.50" value={9.0} unit="₹ crore" />
+
+<Result expr="pct(24 * (1 - 0.25) * 0.50, 25)" value={36.0} unit="%" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Confusing TAM with SAM or SOM:** Quoting the entire national category as your revenue opportunity instead of filtering for target geography, price tier, and realistic share.
+- **Recommending entry based on market size alone:** A ₹ 5,000 crore market with 2% net margins and three entrenched incumbents can still be a clear "no-go."
+- **Forgetting the entry mode:** Answering *whether* to enter without specifying *how* (organic, JV, M&A, franchise, or licensing) and why that mode fits the client's capital and risk appetite.
+- **Ignoring Indian distribution and price-point realities:** Assuming metro pricing and modern-trade penetration carry over unchanged into tier-2 and tier-3 cities.
+- **Using payback as the sole decision rule:** Payback ignores cash flows after the cut-off and ignores the time value of money; always pair it with NPV or IRR when capital is significant.
+
+## Practice questions
+
+Work through these 16 questions on paper first. Aim for 60–90 seconds on conceptual and single-step questions, and 2–3 minutes on multi-step entry economics problems.
+
+<PracticeSet lesson="m3-market-entry-framework" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m3-market-entry-framework" />
+
+## L3 Interview angle
+
+In a Preferred Square case interview, you will rarely get a neat data packet. Interviewers often strip a market entry prompt down to **three data points**—for example, market growth, incumbent share, and unit economics—and ask for a **go or no-go call** in 60 seconds. They are testing whether you can triangulate fast, state what is still unknown, and tie the decision to an entry mode and a concrete risk-mitigation step.
+
+<InterviewAngle lesson="m3-market-entry-framework" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "case-interview-vc", note: "Market entry frameworks and case-structuring drills" },
+  { link: "preplounge", note: "Practice market entry cases and peer case-interview rubrics" },
+  { link: "minto-pyramid", note: "Answer-first synthesis for delivering go/no-go recommendations" },
+  { link: "cfi-resources", note: "Guides on market sizing, break-even analysis, and capital budgeting" },
+  { link: "zerodha-varsity", note: "Indian business and sector fundamentals for context on domestic markets" },
+  { link: "rbi-home", note: "Official reference for FEMA and cross-border investment regulations in India" },
+  { link: "sebi-home", note: "Regulatory framework for Indian capital markets and M&A disclosures" }
+]} />

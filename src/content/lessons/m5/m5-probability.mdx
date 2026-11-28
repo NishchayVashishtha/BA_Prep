@@ -1,0 +1,304 @@
+---
+id: m5-probability
+module: m5
+title: Probability
+priority: P0
+estMinutes: 40
+prerequisites: ["m5-pnc"]
+days: [6]
+jd: "Solve quantitative and analytical case problems quickly and accurately"
+summary: Master classical probability, addition and multiplication rules, conditional probability with Bayes' theorem, expected value, and complementary 'at least one' shortcuts for aptitude tests and business cases.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Classical probability is $\frac{\text{favourable outcomes}}{\text{total equally likely outcomes}}$, always between $0$ and $1$.
+- **Complementary shortcut:** $P(\text{at least one}) = 1 - P(\text{none})$. Use this whenever counting "at least one" directly requires multiple cases.
+- **Addition rule:** $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. If $A$ and $B$ are mutually exclusive, $P(A \cap B) = 0$.
+- **Multiplication rule:** $P(A \cap B) = P(A) \times P(B \mid A)$. If $A$ and $B$ are independent, $P(B \mid A) = P(B)$, so $P(A \cap B) = P(A) \times P(B)$.
+- **Mutually exclusive vs independent:** Mutually exclusive events cannot happen together ($P(A \cap B) = 0$). Independent events do not affect each other's likelihood ($P(A \cap B) = P(A)P(B)$). Non-zero probability events cannot be both.
+- **Bayes' theorem:** $P(A \mid B) = \frac{P(B \mid A) \cdot P(A)}{P(B)}$, where $P(B) = P(B \mid A)P(A) + P(B \mid A^c)P(A^c)$.
+- **Expected value:** $E[X] = \sum x_i \cdot P(x_i)$ — the probability-weighted average outcome used in scenario analysis and decision trees.
+
+Key formulas:
+
+- Classical: $P(E) = \frac{n(E)}{n(S)}$
+- Binomial ($k$ successes in $n$ independent trials): $P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}$
+- Conditional: $P(A \mid B) = \frac{P(A \cap B)}{P(B)}$
+- Expected value: $E[X] = \sum_{i} x_i P(X = x_i)$
+
+</TLDR>
+
+## Learning objectives
+
+- Compute classical probabilities for coins, dice, cards, and ball-draw problems using counting methods from <L id="m5-pnc">Permutations & Combinations</L>.
+- Distinguish mutually exclusive events from independent events and apply the addition and multiplication rules accurately.
+- Solve conditional probability and Bayes' theorem problems using probability trees or 1,000-unit natural frequency tables.
+- Use the complement rule $1 - P(\text{none})$ to solve "at least one" questions in under 30 seconds.
+- Calculate expected value for simple games, credit/fraud risks, and business scenario trees.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts evaluate uncertain commercial outcomes: What is the probability-weighted revenue of a new product launch across bull, base, and bear scenarios? If a borrower's early-warning signal triggers, what is the updated probability of default? How likely is a portfolio of ten independent loans to have at least one default? Probability gives you the exact language for risk, scenario analysis, and decision-making under uncertainty, and it is a staple of both timed aptitude rounds and consulting case interviews.
+
+<Callout type="verify" title="Check assessment format on the day">
+Timed online aptitude tests vary in calculator access and negative marking. Confirm the exact rules on your test instructions before starting so you know whether to leave exact fractions, round to two decimals, or skip uncertain guesses.
+</Callout>
+
+## L0 Intuition
+
+Probability measures how likely an event is on a scale from $0$ (impossible) to $1$ (certain), or $0\%$ to $100\%$.
+
+Think of probability as **share of equally likely worlds**. If you roll a fair six-sided die, there are $6$ equally likely worlds: $\{1, 2, 3, 4, 5, 6\}$. Rolling an even number covers $3$ of those worlds ($\{2, 4, 6\}$), so its probability is $\frac{3}{6} = \frac{1}{2} = 50\%$.
+
+Two mental shifts unlock almost every probability problem:
+
+1. **Flip hard questions upside down:** Counting "at least one head in 4 coin tosses" directly means adding 1 head, 2 heads, 3 heads, and 4 heads. Flipping it to "1 minus zero heads" gives $1 - \left(\frac{1}{2}\right)^4 = \frac{15}{16}$ in five seconds.
+2. **Shrink the sample space when given new information:** Conditional probability $P(A \mid B)$ simply means "throw away every world where $B$ did not happen, and recalculate the share of $A$ inside $B$."
+
+<Callout type="hinglish" title="Quick mental check">
+"At least one" dikhe toh turant $1 - P(\text{none})$ socho. Aur "given that" dikhe toh denominator ko shrink kar do — sirf given condition wale cases hi total ban jaate hain.
+</Callout>
+
+## L1 Mechanics
+
+### 1. Classical probability and standard sample spaces
+
+When all outcomes in the sample space $S$ are equally likely:
+
+$$P(E) = \frac{\text{Number of favourable outcomes}}{\text{Total number of outcomes}} = \frac{n(E)}{n(S)}$$
+
+Memorise these four standard sample spaces so you never waste seconds recounting them:
+
+| Experiment | Total outcomes $n(S)$ | Key facts to remember |
+|---|---|---|
+| $n$ fair coins tossed | $2^n$ | $2$ coins: $4$; $3$ coins: $8$; $4$ coins: $16$ |
+| $n$ fair 6-sided dice | $6^n$ | $2$ dice: $36$ ordered pairs; sums range from $2$ to $12$ |
+| Standard deck of cards | $52$ | $4$ suits ($\spadesuit, \heartsuit, \diamondsuit, \clubsuit$) $\times$ $13$ ranks; $26$ black, $26$ red; $12$ face cards (J, Q, K) |
+| Drawing $r$ balls from $N$ | $\binom{N}{r}$ | Without replacement: use combinations $\binom{N}{r}$; with replacement: use $N^r$ |
+
+For two dice, the sum $S$ has a symmetric triangular frequency distribution out of $36$:
+
+| Sum | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Ways (out of 36) | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |
+
+### 2. Addition rule, multiplication rule, and independence
+
+**Addition rule (OR):**
+
+$$P(A \cup B) = P(A) + P(B) - P(A \cap B)$$
+
+We subtract $P(A \cap B)$ so outcomes in both $A$ and $B$ are not double-counted. If $A$ and $B$ are **mutually exclusive** (disjoint, cannot happen together), then $P(A \cap B) = 0$ and $P(A \cup B) = P(A) + P(B)$.
+
+**Multiplication rule (AND):**
+
+$$P(A \cap B) = P(A) \times P(B \mid A)$$
+
+If $A$ and $B$ are **independent** (knowing $A$ happened does not change the probability of $B$), then $P(B \mid A) = P(B)$, so:
+
+$$P(A \cap B) = P(A) \times P(B)$$
+
+<Callout type="alert" title="Mutually exclusive vs independent">
+Students often confuse these two. If $P(A) > 0$ and $P(B) > 0$:
+- **Mutually exclusive** means $P(A \cap B) = 0$ (if $A$ happens, $B$ is impossible).
+- **Independent** means $P(A \cap B) = P(A)P(B) > 0$.
+Therefore, two events with positive probability can **never** be both mutually exclusive and independent.
+</Callout>
+
+### 3. Conditional probability and Bayes' theorem
+
+The conditional probability of $A$ given that $B$ has occurred ($P(B) > 0$) is:
+
+$$P(A \mid B) = \frac{P(A \cap B)}{P(B)}$$
+
+When you know the forward probabilities $P(B \mid A)$ and $P(B \mid A^c)$ plus the base rate (prior) $P(A)$, **Bayes' theorem** reverses the conditioning:
+
+$$P(A \mid B) = \frac{P(B \mid A) \cdot P(A)}{P(B)}, \quad \text{where } P(B) = P(B \mid A)P(A) + P(B \mid A^c)P(A^c)$$
+
+**Tree diagram / 1,000-unit table method:** In timed tests, drawing a two-branch probability tree or imagining $1,000$ or $10,000$ units avoids formula mix-ups. Multiply along branches to get joint probabilities $P(A \cap B)$ and $P(A^c \cap B)$, add them to get $P(B)$, and divide the favourable branch by $P(B)$.
+
+### 4. Complementary events, "at least one", and Binomial trials
+
+For any event $E$, $P(E) + P(E^c) = 1$. Whenever a question asks for **"at least one"**:
+
+$$P(\text{at least one success}) = 1 - P(\text{zero successes})$$
+
+For $n$ independent trials, each with success probability $p$, the probability of **exact** $k$ successes is the **Binomial PMF**:
+
+$$P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}$$
+
+### 5. Expected value and scenario analysis
+
+If a random variable $X$ takes values $x_1, x_2, \dots, x_m$ with probabilities $p_1, p_2, \dots, p_m$ (where $\sum p_i = 1$), its **expected value** (mean) is:
+
+$$E[X] = \sum_{i=1}^{m} x_i \cdot p_i$$
+
+In business cases, $x_i$ can be net profit in Bull / Base / Bear scenarios, or net payoff of a project (revenue minus cost, or gain minus loss). A game or bet is **fair** if $E[\text{Net Payoff}] = 0$.
+
+### 6. 30-second set-up routines (Practice ladder)
+
+When you read a probability question, spend the first 10 seconds classifying it into one of five routines:
+
+1. **Single draw / dice / cards:** Write $\frac{n(E)}{n(S)}$ using combinations or the two-dice sum table.
+2. **"At least one" / "at most":** Immediately flip to $1 - P(\text{complement})$.
+3. **"OR" question:** Check if mutually exclusive; otherwise write $P(A) + P(B) - P(A \cap B)$.
+4. **"Given that" / false positive / test result:** Sketch a 2-branch tree or $1,000$-unit table, then apply $\frac{\text{target branch}}{\text{total matching branches}}$.
+5. **Payoff / decision / game:** List `(Outcome, Value, Probability)` rows and compute $\sum \text{Value} \times \text{Probability}$.
+
+## L2 Worked examples
+
+<WorkedExample title="Drawing balls without replacement (Classical + Combinations)" time="2 min" difficulty="easy">
+
+A quality-control box at **Narmada Bearings** contains $6$ good bearings and $4$ defective bearings. If $2$ bearings are drawn at random without replacement, what is the probability (in percent, rounded to 2 decimal places) that both are defective?
+
+**Step 1:** Find the total number of ways to choose $2$ bearings out of $10$:
+
+$$n(S) = \binom{10}{2} = \frac{10 \times 9}{2} = 45$$
+
+**Step 2:** Find the number of ways to choose $2$ defective bearings out of $4$:
+
+$$n(E) = \binom{4}{2} = \frac{4 \times 3}{2} = 6$$
+
+**Step 3:** Divide favourable by total and convert to percent:
+
+$$P(\text{both defective}) = \frac{6}{45} = \frac{2}{15} \approx 13.33\%$$
+
+*(Quick check via multiplication: $\frac{4}{10} \times \frac{3}{9} = \frac{12}{90} = \frac{2}{15}$.)*
+
+<Result expr="prob(ncr(4, 2), ncr(10, 2)) * 100" value={13.33} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Addition rule with overlapping events" time="2 min" difficulty="easy">
+
+In a cohort of analysts, $40\%$ know SQL, $30\%$ know Python, and $15\%$ know both SQL and Python. If an analyst is picked at random, what is the probability (in percent) that the analyst knows SQL **or** Python?
+
+**Step 1:** Identify the given probabilities: $P(S) = 0.40$, $P(P) = 0.30$, and $P(S \cap P) = 0.15$.
+
+**Step 2:** Apply the addition rule so the $15\%$ who know both are not counted twice:
+
+$$P(S \cup P) = P(S) + P(P) - P(S \cap P) = 0.40 + 0.30 - 0.15 = 0.55 = 55\%$$
+
+<Result expr="prob_union(0.40, 0.30, 0.15) * 100" value={55} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Complementary event: 'At least one' default" time="2 min" difficulty="medium">
+
+**Vindhya Microfinance** holds $4$ independent loans. Each loan has a $10\%$ probability of defaulting over the next year. What is the probability (in percent, rounded to 2 decimal places) that **at least one** loan defaults?
+
+**Step 1:** Recognise the "at least one" trigger. Calculating $1, 2, 3,$ or $4$ defaults directly takes four cases. Flip to the complement: zero defaults.
+
+**Step 2:** Probability that a single loan does **not** default is $1 - 0.10 = 0.90$.
+
+**Step 3:** Since the $4$ loans are independent, multiply across all $4$:
+
+$$P(\text{none default}) = 0.90^4 = 0.6561$$
+
+**Step 4:** Subtract from $1$:
+
+$$P(\text{at least one defaults}) = 1 - 0.6561 = 0.3439 = 34.39\%$$
+
+<Result expr="(1 - binom_pmf(4, 0, 0.10)) * 100" value={34.39} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Bayes' theorem: Medical / fraud screening test" time="4 min" difficulty="medium">
+
+A rapid screening test for a rare metabolic condition has the following profile:
+- Prevalence in the population: $2\%$ ($P(D) = 0.02$).
+- Sensitivity (true positive rate): $95\%$ ($P(+\mid D) = 0.95$).
+- False positive rate in healthy people: $5\%$ ($P(+\mid D^c) = 0.05$).
+
+If a randomly selected person tests positive ($+$), what is the probability (in percent, rounded to 2 decimal places) that they actually have the condition?
+
+**Step 1:** Compute total probability of testing positive $P(+)$ using the two branches:
+- Sick and positive: $P(D \cap +) = 0.02 \times 0.95 = 0.019$ (or $19$ out of $1,000$ people).
+- Healthy and positive: $P(D^c \cap +) = 0.98 \times 0.05 = 0.049$ (or $49$ out of $1,000$ people).
+- Total positive: $P(+) = 0.019 + 0.049 = 0.068$ ($68$ out of $1,000$ people).
+
+**Step 2:** Apply Bayes' theorem:
+
+$$P(D \mid +) = \frac{P(+\mid D) \cdot P(D)}{P(+)} = \frac{0.019}{0.068} \approx 0.27941 = 27.94\%$$
+
+Notice the key insight: even with a $95\%$ accurate test, a low base rate ($2\%$) means more than $72\%$ of positive results are false positives.
+
+<Result expr="bayes(0.95, 0.02, 0.95*0.02 + 0.05*0.98) * 100" value={27.94} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Binomial probability: Exact number of successes" time="3 min" difficulty="medium">
+
+A B2B sales team at **Aravalli Cloud** closes each qualified demo with an independent probability of $0.30$. If the team runs $5$ qualified demos this week, what is the probability (in percent, rounded to 2 decimal places) that they close **exactly $2$** deals?
+
+**Step 1:** Set up the Binomial parameters: $n = 5$, $k = 2$, $p = 0.30$, $1 - p = 0.70$.
+
+**Step 2:** Count the ways to choose which $2$ of the $5$ demos close:
+
+$$\binom{5}{2} = \frac{5 \times 4}{2} = 10$$
+
+**Step 3:** Multiply by the probability of $2$ successes and $3$ failures:
+
+$$P(X = 2) = 10 \times (0.30)^2 \times (0.70)^3 = 10 \times 0.09 \times 0.343 = 0.3087 = 30.87\%$$
+
+<Result expr="binom_pmf(5, 2, 0.30) * 100" value={30.87} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Expected value for a business expansion decision" time="3 min" difficulty="hard">
+
+**Deccan Foods** is evaluating a ₹$10\text{ crore}$ investment to enter a new city. Management estimates three Year-1 net profit scenarios (after deducting the investment cost where applicable, or as net payoff):
+- Bull case ($25\%$ probability): net gain of ₹$16\text{ crore}$
+- Base case ($50\%$ probability): net gain of ₹$4\text{ crore}$
+- Bear case ($25\%$ probability): net loss of ₹$8\text{ crore}$ ($-8$)
+
+What is the expected net payoff (in ₹ crore)?
+
+**Step 1:** Verify probabilities sum to $1$: $0.25 + 0.50 + 0.25 = 1.00$.
+
+**Step 2:** Multiply each payoff by its probability and sum:
+
+$$E[\text{Payoff}] = (16 \times 0.25) + (4 \times 0.50) + (-8 \times 0.25) = 4 + 2 - 2 = ₹4\text{ crore}$$
+
+Since $E[\text{Payoff}] = ₹4\text{ crore} > 0$, the project has positive expected value.
+
+<Result expr="expected_value([16, 4, -8], [0.25, 0.50, 0.25])" value={4} unit="₹ cr" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Forgetting to subtract the overlap in "OR":** Writing $P(A \cup B) = P(A) + P(B)$ when $A$ and $B$ can occur together double-counts $P(A \cap B)$. Always check whether $P(A \cap B) = 0$ first.
+- **Confusing "mutually exclusive" with "independent":** Two events that cannot happen together are strongly *dependent* — if one happens, the probability of the other drops to zero.
+- **Base-rate neglect in Bayes' theorem:** Treating $P(+\mid D) = 95\%$ as if it meant $P(D \mid +) = 95\%$. Always account for the prior $P(D)$ and false positives $P(+\mid D^c)P(D^c)$.
+- **With vs without replacement:** In card or ball draws without replacement, the denominator shrinks by $1$ on each draw (e.g., $\frac{4}{52} \times \frac{3}{51}$, not $\frac{4}{52} \times \frac{4}{52}$).
+- **Forgetting the $\binom{n}{k}$ factor in Binomial problems:** The probability of "2 heads in 4 tosses" is $\binom{4}{2}(0.5)^4 = \frac{6}{16}$, not $(0.5)^4 = \frac{1}{16}$.
+
+## Practice questions
+
+Work through these 20 practice problems using the 30-second set-up routines before checking hints or solutions.
+
+<PracticeSet lesson="m5-probability" />
+
+## Mini quiz
+
+Test your speed and accuracy on this 10-question timed quiz.
+
+<MiniQuiz lesson="m5-probability" />
+
+## L3 Interview angle
+
+In consulting and finance interviews at firms like Preferred Square, probability rarely appears as a pure coin-toss riddle. Instead, interviewers embed it inside **scenario analysis**, **credit or fraud screening**, and **decision trees** — and they push on whether your assumptions (such as independence across loans or customers) hold in the real world.
+
+<InterviewAngle lesson="m5-probability" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "khan-stats", note: "Probability, conditional probability, and Bayes' theorem units" },
+  { link: "cfa-institute", note: "Quantitative Methods — probability concepts and expected value" },
+  { link: "case-interview-vc", note: "Applying expected value and decision trees in business cases" }
+]} />

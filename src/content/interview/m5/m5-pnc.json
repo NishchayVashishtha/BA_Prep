@@ -1,0 +1,87 @@
+{
+  "lesson": "m5-pnc",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-pnc-i01",
+      "category": "technical",
+      "question": "A client wants to form a 4-person task force from 6 finance analysts and 4 data engineers, with at least 1 data engineer. A junior analyst suggests computing C(4,1) x C(9,3) = 336. Is that right, and how do you fix it?",
+      "whatInterviewerIsTesting": "Whether you spot the classic double-counting trap in 'at least one' problems and can explain complementary counting cleanly.",
+      "modelAnswer": "That 336 figure is wrong because it double-counts teams with two or more engineers. Picking one engineer first as 'special' and then picking 3 more from the remaining 9 allows a second engineer to be picked in the C(9,3) step, so the same 2-engineer team is counted twice (once for each engineer picked first). The clean fix is complementary counting: take all unconstrained 4-person teams from 10 people, C(10,4) = 210, and subtract teams with zero engineers, C(6,4) = 15, giving 195 valid teams.",
+      "followUps": [
+        {
+          "q": "How would you verify 195 by direct casework?",
+          "a": "Add the disjoint cases by exact engineer count: 1 engineer gives C(4,1)xC(6,3) = 4x20 = 80; 2 engineers gives C(4,2)xC(6,2) = 6x15 = 90; 3 engineers gives C(4,3)xC(6,1) = 4x6 = 24; 4 engineers gives C(4,4) = 1. Sum = 80 + 90 + 24 + 1 = 195."
+        },
+        {
+          "q": "What if the task force also had 4 distinct roles (Lead, Modeller, QA, Presenter)?",
+          "a": "Select first, then arrange: multiply the 195 valid team selections by 4! = 24 role assignments, giving 4,680 ways."
+        }
+      ],
+      "commonMistakes": [
+        "Agreeing with C(4,1) x C(9,3) without checking that it exceeds the unconstrained total C(10,4) = 210.",
+        "Not being able to explain why a 2-engineer team gets counted twice.",
+        "Forgetting to multiply by 4! when distinct roles are added."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-pnc-i02",
+      "category": "case",
+      "question": "An e-commerce ops team at Nanda Mart is rolling out 4-digit warehouse bin codes using digits 0 to 9, with no leading zero and no repeated digits. Roughly how many codes exist, and how many are even?",
+      "whatInterviewerIsTesting": "Slot-method discipline under overlapping restrictions (no leading zero + even last digit) and clear MECE case splitting.",
+      "modelAnswer": "First, total 4-digit codes with no leading zero and no repetition: 9 choices for the first digit (1-9), then 9, 8, 7 for the remaining slots, giving 9 x 9 x 8 x 7 = 4,536 codes. For even codes, the last digit must be in {0, 2, 4, 6, 8}, which overlaps with the 'no leading zero' rule at 0. So I split into two disjoint cases by the last digit: Case 1, last digit is 0 (1 choice) -> first digit has 9 choices (1-9), middle two have 8 x 7 = 56, giving 1 x 9 x 56 = 504. Case 2, last digit is 2, 4, 6, or 8 (4 choices) -> first digit cannot be 0 or the chosen last digit, leaving 8 choices, and middle two have 8 x 7 = 56, giving 4 x 8 x 56 = 1,792. Total even codes = 504 + 1,792 = 2,296.",
+      "followUps": [
+        {
+          "q": "Quick sanity check: why is 2,296 slightly more than half of 4,536?",
+          "a": "Because 0 is banned from the first digit, 0 is slightly more likely to be available for the last digit than an odd digit like 1. Half of 4,536 is 2,268, so 2,296 is right where intuition expects."
+        },
+        {
+          "q": "What if repetition were allowed?",
+          "a": "Then the first and last slots are independent: 9 choices for the first digit (1-9), 10 x 10 for the middle, and 5 choices for the last even digit, giving 9 x 10 x 10 x 5 = 4,500."
+        }
+      ],
+      "commonMistakes": [
+        "Multiplying 9 x 8 x 7 x 5 without splitting the last digit = 0 case from {2,4,6,8}.",
+        "Assuming exactly half of 4,536 are even when 0 is restricted in the leading position."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-pnc-i03",
+      "category": "technical",
+      "question": "Suppose we have ₹10 crore of discretionary capex to allocate in ₹1 crore tranches across 4 business units, and every unit must get at least ₹1 crore. How many allocation plans are possible, and what assumption makes Stars and Bars valid here?",
+      "whatInterviewerIsTesting": "Whether you recognise identical-item distribution (Stars and Bars) in a business context and state the underlying assumptions clearly.",
+      "modelAnswer": "Each ₹1 crore tranche is identical (fungible), while the 4 business units are distinct. Since each of the 4 units must receive at least ₹1 crore, we first allocate 1 tranche to each unit (₹4 crore used), leaving 6 identical tranches to distribute freely (0 or more) across 4 units. By Stars and Bars, that is C(6 + 4 - 1, 4 - 1) = C(9, 3) = (9 x 8 x 7) / 6 = 84 allocation plans. The key assumption is that every ₹1 crore tranche is indistinguishable and units are only distinguished by how much total capex they receive.",
+      "followUps": [
+        {
+          "q": "What if one unit is capped at ₹3 crore maximum?",
+          "a": "Use complementary counting: subtract plans where that unit gets 4 or more (pre-allocate 4 to it and 1 each to the other three, leaving 3 tranches across 4 units: C(3 + 4 - 1, 3) = C(6, 3) = 20), giving 84 - 20 = 64 plans."
+        }
+      ],
+      "commonMistakes": [
+        "Using C(10 + 4 - 1, 3) = 286 and forgetting the 'at least ₹1 crore per unit' constraint.",
+        "Using 4^6 instead of Stars and Bars (treating identical money tranches as distinct objects)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-pnc-i04",
+      "category": "fit",
+      "question": "In a case interview, you often have to estimate or count combinations quickly without a calculator. Walk me through how you sanity-check a combinatorics answer before stating it.",
+      "whatInterviewerIsTesting": "Your structured QA habit under pressure: checking order sensitivity, boundary cases, and order of magnitude.",
+      "modelAnswer": "I run three quick checks. First, the swap check: does order actually matter here, or did I accidentally use nPr when I needed nCr (or vice versa)? Second, the symmetry and boundary check: for example, C(10,8) must equal C(10,2) = 45, and any constrained count like 'at least one' must be strictly less than the unconstrained total. Third, an order-of-magnitude check: if I am splitting a 4,536-code space into even vs odd, the answer should sit near half of 4,536, not 500 or 4,000.",
+      "followUps": [
+        {
+          "q": "Give a quick example where a boundary check catches an error immediately.",
+          "a": "In circular seating of 5 people, if someone answers 5! = 120, testing n = 2 or n = 3 catches it immediately: 3 people around a round table only have (3-1)! = 2 distinct relative seatings (clockwise vs anti-clockwise), not 3! = 6."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'I re-multiply the numbers' without checking whether the model (nPr vs nCr, stars-and-bars vs distinct) was right.",
+        "Not comparing constrained answers against the unconstrained upper bound."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

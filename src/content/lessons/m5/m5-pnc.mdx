@@ -1,0 +1,248 @@
+---
+id: m5-pnc
+module: m5
+title: Permutations & Combinations
+priority: P0
+estMinutes: 40
+prerequisites: ["m5-number-system"]
+days: [6]
+jd: "Solve quantitative and analytical case problems quickly and accurately"
+summary: Master the rules of product and sum, slot method with restrictions, nPr vs nCr, identical-item and circular arrangements, complementary counting, and stars-and-bars for OA speed.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Rule of Product vs Rule of Sum:** Use **AND ($\times$)** when steps happen in sequence; use **OR ($+$)** when splitting into mutually exclusive cases.
+- **Order matters $\implies$ $nPr$; Order does not matter $\implies$ $nCr$:** Ask *"If I swap two chosen items, does it create a new outcome?"* Yes = Permutation; No = Combination.
+- **Slot method:** Fill the **most restricted slot first** (e.g., first digit $\ne 0$, last digit even). If two restrictions overlap, split into clean, non-overlapping cases.
+- **Identical items & Circular:** $n$ items with $p, q$ identical copies give $\frac{n!}{p!q!}$ linear ways. $n$ distinct items around a circle give $(n-1)!$ ways (and $\frac{(n-1)!}{2}$ for a symmetric necklace/ring).
+- **Complementary counting:** For *"at least one"* or *"never together"*, compute $\text{Total} - \text{Unwanted}$ instead of adding 4–5 separate cases.
+- **Stars and bars:** Distributing $n$ identical items into $r$ distinct groups gives $\binom{n + r - 1}{r - 1}$ non-negative ways ($x_i \ge 0$), and $\binom{n - 1}{r - 1}$ positive ways ($x_i \ge 1$).
+
+Key formulas:
+
+- Permutation: $^nP_r = \frac{n!}{(n - r)!}$
+- Combination: $^nC_r = \binom{n}{r} = \frac{n!}{r!(n - r)!}$ (with $\binom{n}{r} = \binom{n}{n-r}$)
+- Identical items: $\frac{n!}{p!\,q!\,s!}$
+- Circular: $(n - 1)!$
+- Stars and bars ($x_i \ge 0$): $\binom{n + r - 1}{r - 1}$
+
+</TLDR>
+
+## Learning objectives
+
+- Distinguish between **AND** (multiplication) and **OR** (addition) counting structures in multi-step problems.
+- Apply the **slot method** to digit, code, and seating problems with boundary or parity restrictions.
+- Use a quick decision test to choose between $^nP_r$ (arrangements) and $^nC_r$ (selections).
+- Count arrangements with **identical items**, **together / never-together** blocks, and **circular** seating.
+- Collapse *"at least one"* problems in seconds using **complementary counting**.
+- Solve identical-item distribution problems (**stars and bars**) with zero, positive, and minimum-quota constraints.
+
+## Why this matters at PS
+
+Online assessments (OAs) for Business Analyst roles routinely include 2–3 Permutations & Combinations questions—often disguised as tracking-code generation, committee staffing, or resource allocation. Beyond the OA, combinatorics trains the exact **MECE (Mutually Exclusive, Collectively Exhaustive)** case-splitting habit you need in consulting interviews: breaking a messy scenario into clean, non-overlapping buckets without double-counting or missing an edge case.
+
+## L0 Intuition
+
+Almost every counting problem boils down to two simple questions:
+
+1. **Am I building a sequence (slots) or picking a bag (group)?**
+   If you are assigning people to specific roles (*Analyst, Lead, Reviewer*), swapping two people changes the outcome—so order matters. If you are picking a 3-person *committee* with no titles, swapping them changes nothing—so order does not matter.
+2. **Can I count the opposite faster?**
+   Whenever a question says *"at least one"* or *"not all together"*, the direct path forces you to add many messy cases. Counting the entire universe and subtracting the single forbidden case is almost always faster and less error-prone.
+
+## L1 Mechanics
+
+### 1. Rule of Product, Rule of Sum, and the Slot Method
+
+- **Rule of Product (AND):** If Task A can be done in $m$ ways **and** Task B can then be done in $n$ ways, both tasks together can be done in $m \times n$ ways.
+- **Rule of Sum (OR):** If an outcome can happen via Case 1 ($m$ ways) **or** Case 2 ($n$ ways), and the two cases share **no overlap**, total ways $= m + n$.
+- **Slot Method with Restrictions:** Draw one box per position and **always fill the most restricted slot first**.
+  - *Overlap trap:* When forming even numbers greater than $3000$ without repetition, the first digit (must be $\ge 3$) and last digit (must be even) compete for the same even digits ($4, 6$). Split by whether the first digit is **odd** or **even** so the last-digit count stays fixed inside each case.
+
+### 2. $nPr$ vs $nCr$: The Quick Decision Test
+
+| Feature | Permutation ($^nP_r$) | Combination ($^nC_r$) |
+|---|---|---|
+| Meaning | **Select AND arrange** $r$ from $n$ | **Select only** $r$ from $n$ |
+| Formula | $\frac{n!}{(n - r)!}$ | $\frac{n!}{r!(n - r)!}$ |
+| Swap test | Swapping two chosen items = **new** outcome | Swapping two chosen items = **same** outcome |
+| Typical cues | Words, PINs, ranks, distinct roles, seating | Committees, teams, handshakes, subsets |
+
+**Useful identities for mental math:**
+- $\binom{n}{0} = \binom{n}{n} = 1$, $\binom{n}{1} = n$, and $\binom{n}{r} = \binom{n}{n-r}$ (so $\binom{12}{10} = \binom{12}{2} = 66$).
+- $^nP_r = \,^nC_r \times r!$ — whenever you need to select a group *and* assign distinct roles, **select first, then arrange**.
+
+### 3. Identical Items, "Together" Blocks, and Circular Permutations
+
+- **Arrangements with identical items:** If $n$ objects contain $p$ identical items of type 1, $q$ of type 2, and $s$ of type 3, total distinct linear arrangements are:
+
+$$\frac{n!}{p!\,q!\,s!}$$
+
+- **"Always together" (String / Tie method):** Tie the items that must stay together into **1 super-unit**. Arrange all units, then multiply by the internal arrangements inside the super-unit.
+- **"Never together" (Gap method):** Arrange the other $m$ items first (creating $m + 1$ gaps, including the two ends), then place the restricted items into those gaps so no two share a gap: $\binom{m+1}{k} \times k!$.
+- **Circular permutations:** Around a circle with no fixed reference point, rotating everyone by one seat does not create a new arrangement. Thus:
+  - $n$ distinct people around a round table: $(n - 1)!$ ways.
+  - $n$ distinct beads on a reversible necklace (clockwise = anti-clockwise): $\frac{(n - 1)!}{2}$ ways (for $n \ge 3$).
+
+### 4. Complementary Counting ("At Least One")
+
+Whenever a problem asks for *"at least one"*, *"at most $k$ (when $k$ is large)"*, or *"never together"* (for 2 items):
+
+$$\text{Valid ways} = \text{Total unconstrained ways} - \text{Invalid ways}$$
+
+This turns 3–5 tedious cases into a single subtraction.
+
+### 5. Distribution of Identical Items (Stars and Bars)
+
+Suppose you distribute $n$ **identical** items (vouchers, rupees, chocolates) into $r$ **distinct** buckets (teams, people, boxes):
+
+- **Non-negative integers ($x_1 + x_2 + \cdots + x_r = n,\; x_i \ge 0$):** Some buckets may get $0$. Imagine $n$ stars and $r - 1$ dividers (bars):
+
+$$\binom{n + r - 1}{r - 1}$$
+
+- **Positive integers ($x_i \ge 1$):** Every bucket gets at least $1$. Pre-place $1$ item in each of the $r$ buckets ($n - r$ left), then apply the $x_i \ge 0$ formula:
+
+$$\binom{n - 1}{r - 1}$$
+
+- **Minimum quota ($x_i \ge k_i$):** Pre-assign the minimum $k_i$ to each bucket first, then distribute the remaining $n' = n - \sum k_i$ freely using $\binom{n' + r - 1}{r - 1}$.
+
+<Callout type="hinglish" title="OA speed rule: Select first, arrange later">
+
+Jab bhi question mein selection aur arrangement dono ho (jaise "4 log chuno aur unhe 4 alag roles do"), pehle $^nC_r$ se group select karo aur phir $r!$ se arrange karo. Seedha $^nP_r$ lagane par restrictions (jaise "at least 2 seniors") mein galti ho jaati hai.
+
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+
+Check whether your OA platform allows scratch-paper calculations for factorials and whether answers are exact integers or modulo-reduced. Memorise factorials up to $8! = 40{,}320$ ($5! = 120$, $6! = 720$, $7! = 5{,}040$) so you never waste time multiplying $6 \times 5 \times 4 \times 3 \times 2$.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Slot method with overlapping restrictions" time="1 min 30 s" difficulty="easy">
+
+**Problem.** An operations team at Aarav Logistics creates 4-digit tracking codes using the digits $1, 2, 3, 4, 5, 6$ without repetition. How many codes are **even** and **greater than $3000$**?
+
+**Shortcut solution.** Greater than $3000$ requires the first digit $\in \{3, 4, 5, 6\}$. Even requires the last digit $\in \{2, 4, 6\}$. Because $4$ and $6$ appear in both sets, split into two mutually exclusive cases:
+
+1. **First digit is odd ($3$ or $5$):** $2$ choices for the first slot, $3$ choices ($\{2, 4, 6\}$) for the last slot, and $^4P_2 = 4 \times 3 = 12$ ways for the middle two slots $\implies 2 \times 3 \times 12 = 72$.
+2. **First digit is even ($4$ or $6$):** $2$ choices for the first slot, $2$ remaining even choices for the last slot, and $^4P_2 = 12$ ways for the middle two slots $\implies 2 \times 2 \times 12 = 48$.
+
+Total valid codes $= 72 + 48 = 120$.
+
+<Result expr="2*3*npr(4, 2) + 2*2*npr(4, 2)" value={120} unit="codes" />
+
+</WorkedExample>
+
+<WorkedExample title="Complementary counting for committee selection" time="1 min 30 s" difficulty="medium">
+
+**Problem.** Mehta Advisory is forming a 4-member audit committee from $6$ finance analysts and $4$ data engineers. In how many ways can the committee be formed if it must include **at least $1$ data engineer**?
+
+**Shortcut solution.** Instead of adding cases for $1, 2, 3,$ and $4$ data engineers, subtract the single unwanted case ($0$ data engineers):
+
+- Total unconstrained 4-member committees from $10$ people: $\binom{10}{4} = 210$.
+- Committees with $0$ data engineers (all $4$ from $6$ finance analysts): $\binom{6}{4} = \binom{6}{2} = 15$.
+
+Valid committees $= 210 - 15 = 195$.
+
+<Result expr="ncr(10, 4) - ncr(6, 4)" value={195} unit="committees" />
+
+</WorkedExample>
+
+<WorkedExample title="Arrangements with identical items and 'together' block" time="1 min 30 s" difficulty="medium">
+
+**Problem.** How many distinct arrangements of the letters of the word `DELIVER` keep all three vowels (`E, I, E`) together?
+
+**Shortcut solution.** Tie the three vowels into one super-unit `(EIE)`. Together with the $4$ distinct consonants (`D, L, V, R`), we have $5$ units to arrange:
+
+- Ways to arrange the $5$ units $= 5! = 120$.
+- Ways to arrange `E, I, E` inside the block (with `E` repeated twice) $= \frac{3!}{2!} = 3$.
+
+Total distinct arrangements $= 120 \times 3 = 360$.
+
+<Result expr="factorial(5) * (factorial(3) // factorial(2))" value={360} unit="arrangements" />
+
+</WorkedExample>
+
+<WorkedExample title="Circular permutation with 'never together' constraint" time="2 min" difficulty="medium">
+
+**Problem.** Six regional managers ($A, B, C, D, E, F$) are seated around a circular boardroom table. In how many ways can they be seated if $A$ and $B$ refuse to sit next to each other?
+
+**Shortcut solution.** Use complementary counting around the circle:
+
+- Total circular arrangements of $6$ managers $= (6 - 1)! = 5! = 120$.
+- Arrangements where $A$ and $B$ sit together: tie $A$ and $B$ into $1$ block, giving $5$ units around the circle $\implies (5 - 1)! = 4! = 24$, multiplied by $2! = 2$ internal swaps $= 48$.
+
+Valid arrangements $= 120 - 48 = 72$.
+
+<Result expr="factorial(5) - factorial(4) * factorial(2)" value={72} unit="ways" />
+
+</WorkedExample>
+
+<WorkedExample title="Stars and bars with minimum quotas" time="1 min 30 s" difficulty="medium">
+
+**Problem.** A product manager distributes $12$ identical cloud-credit vouchers among $4$ teams (Alpha, Beta, Gamma, Delta) such that each team receives **at least $2$ vouchers**. In how many ways can this be done?
+
+**Shortcut solution.** First give $2$ vouchers to each of the $4$ teams ($4 \times 2 = 8$ vouchers allocated). That leaves $12 - 8 = 4$ identical vouchers to distribute freely ($x_i \ge 0$) among $4$ distinct teams.
+
+Apply stars and bars with $n = 4$ and $r = 4$:
+
+$$\binom{4 + 4 - 1}{4 - 1} = \binom{7}{3} = \frac{7 \times 6 \times 5}{3 \times 2 \times 1} = 35$$
+
+<Result expr="ncr(4 + 4 - 1, 4 - 1)" value={35} unit="ways" />
+
+</WorkedExample>
+
+<WorkedExample title="Select first, arrange later with 'at least' constraint" time="2 min" difficulty="hard">
+
+**Problem.** From $5$ senior consultants and $4$ junior analysts, a project team of $4$ is to be selected and assigned to $4$ distinct client workstreams (Pricing, Supply Chain, Ops, Strategy), one person per workstream. If the team must have **at least $2$ senior consultants**, in how many ways can the workstreams be staffed?
+
+**Shortcut solution.** Separate selection from role assignment:
+
+1. **Select the 4-person team** with $\ge 2$ seniors using complementary counting:
+   - Total 4-person teams $= \binom{9}{4} = 126$.
+   - Unwanted teams ($0$ seniors or $1$ senior): $\binom{4}{4} + \binom{5}{1}\binom{4}{3} = 1 + 5 \times 4 = 21$.
+   - Valid 4-person teams $= 126 - 21 = 105$.
+2. **Assign the 4 selected people** to $4$ distinct workstreams: $4! = 24$ ways per team.
+
+Total staffing ways $= 105 \times 24 = 2{,}520$.
+
+<Result expr="(ncr(9, 4) - ncr(4, 4) - ncr(5, 1)*ncr(4, 3)) * factorial(4)" value={2520} unit="ways" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Double-counting in "at least one" selections:** Computing $\binom{4}{1} \times \binom{9}{3}$ for *"4-person team from 6 analysts and 4 engineers with at least 1 engineer"* picks one engineer as "special" and then allows other engineers in the remaining 3 slots, counting teams with 2 engineers twice. Always use complementary counting ($\binom{10}{4} - \binom{6}{4}$) or disjoint cases.
+- **Forgetting to divide by identical-item factorials:** Arranging `STATISTICS` is not $10!$; you must divide by $3!\,3!\,2!$ for the three `S`s, three `T`s, and two `I`s.
+- **Using $n!$ instead of $(n-1)!$ on a round table:** Unless seats are explicitly numbered, circular seating has $(n-1)!$ arrangements.
+- **Applying stars and bars to distinct items:** $\binom{n + r - 1}{r - 1}$ works **only when the $n$ items are identical** and the $r$ buckets are distinct. If $n$ distinct gifts go into $r$ distinct boxes, each gift has $r$ choices ($r^n$).
+- **Ignoring overlap in slot restrictions:** When the first and last digit restrictions share candidate digits, split into mutually exclusive cases before multiplying.
+
+## Practice questions
+
+Work through this 20-question ladder from quick formula checks to multi-step OA problems.
+
+<PracticeSet lesson="m5-pnc" />
+
+## Mini quiz
+
+Ten timed questions. Aim for 45 to 75 seconds per question.
+
+<MiniQuiz lesson="m5-pnc" />
+
+## L3 Interview angle
+
+In consulting and BA interviews, combinatorics rarely appears as bare $^nP_r$ drills; instead, interviewers test whether you can structure a counting problem MECE-style, spot when order matters, and use complementary counting or symmetry to avoid brute force. Always state your case split or "total minus unwanted" logic out loud before multiplying numbers.
+
+<InterviewAngle lesson="m5-pnc" />
+
+## Further reading
+
+Drill mental factorials up to $8!$ and practise spotting *"order matters vs order does not matter"* within 5 seconds of reading a prompt.
+
+<FurtherReading items={[{ link: "khan-stats", note: "counting, permutations, and combinations modules for foundational speed" }]} />

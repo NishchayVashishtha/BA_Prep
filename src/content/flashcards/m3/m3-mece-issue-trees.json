@@ -1,0 +1,86 @@
+{
+  "lesson": "m3-mece-issue-trees",
+  "module": "m3",
+  "cards": [
+    {
+      "id": "m3-mece-issue-trees-f01",
+      "topic": "mece-definition",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does MECE stand for in one line?",
+      "back": "Mutually Exclusive (no overlaps between buckets) and Collectively Exhaustive (no gaps; 100% of the problem space is covered)."
+    },
+    {
+      "id": "m3-mece-issue-trees-f02",
+      "topic": "mece-test",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the two-step quick test to check if a structure is MECE?",
+      "back": "1. Overlap test: count your buckets (aim for 3–5) and place 3 concrete examples to ensure none sits in two buckets. 2. Gap test: ask 'what is missing?' to ensure nothing falls outside."
+    },
+    {
+      "id": "m3-mece-issue-trees-f03",
+      "topic": "three-splits",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the three universal ways to split any business problem?",
+      "back": "1. Process (chronological value-chain steps). 2. Formula (algebraic components like Revenue - Cost). 3. Segments (customer, product, geography, or channel)."
+    },
+    {
+      "id": "m3-mece-issue-trees-f04",
+      "topic": "issue-vs-driver",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How does an Issue Tree differ from a Driver Tree?",
+      "back": "An Issue Tree explores qualitative causes or options ('why' or 'how'), whereas a Driver Tree decomposes a quantitative metric mathematically so branches sum or multiply to the top node."
+    },
+    {
+      "id": "m3-mece-issue-trees-f05",
+      "topic": "profit-tree",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Write the standard Level-1 and Level-2 Profit Driver Tree.",
+      "back": "Profit = Revenue - Costs. Revenue = Price x Volume (cut by SKU, region, channel). Costs = Variable Costs (COGS, freight, commissions) + Fixed Costs (rent, payroll, marketing, overheads)."
+    },
+    {
+      "id": "m3-mece-issue-trees-f06",
+      "topic": "attrition-tree",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you structure a Rising Attrition issue tree at Level 1?",
+      "back": "Split into Internal Push factors (Compensation, Career growth, Manager & Culture) versus External Pull factors (Competitor poaching, Higher studies/Relocation), then cut by tenure or team segment."
+    },
+    {
+      "id": "m3-mece-issue-trees-f07",
+      "topic": "delayed-plant",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the 4 sequential Level-1 buckets for a Delayed Manufacturing Plant tree?",
+      "back": "1. Pre-construction & Approvals (land, clearances, utilities). 2. Procurement & Vendor Delivery. 3. Civil & On-site Construction. 4. Commissioning & Staffing readiness."
+    },
+    {
+      "id": "m3-mece-issue-trees-f08",
+      "topic": "npa-tree",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the 4 Level-1 branches for a Loan Book with Rising NPAs?",
+      "back": "1. Portfolio Mix Shift (growth in riskier segments). 2. Origination & Underwriting Quality. 3. Collections & Recovery effectiveness. 4. Macro or Regional Shocks."
+    },
+    {
+      "id": "m3-mece-issue-trees-f09",
+      "topic": "pruning-prioritising",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you prune and prioritise an issue tree under a tight deadline?",
+      "back": "First prune branches ruled out by early facts or hypothesis. Then rank surviving branches on Impact vs Ease of testing—attack High Impact + High Ease (Quick Wins) first."
+    },
+    {
+      "id": "m3-mece-issue-trees-f10",
+      "topic": "common-errors",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Name the three most common issue-tree mistakes in interviews.",
+      "back": "1. Overlapping categories (e.g., Online vs Metro buyers). 2. Overly wide trees (7–10 flat Level-1 buckets). 3. Mixing levels of abstraction (putting 'Revenue' next to 'Poor sales training')."
+    }
+  ]
+}

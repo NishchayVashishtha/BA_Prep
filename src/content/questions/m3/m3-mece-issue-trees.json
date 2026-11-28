@@ -1,0 +1,599 @@
+{
+  "lesson": "m3-mece-issue-trees",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-mece-issue-trees-p01",
+      "module": "m3",
+      "topic": "mece-definition",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A retail chain splits its customers into: (1) Online buyers, (2) Metro-city buyers, and (3) First-time buyers. Which MECE rule does this split violate?",
+      "options": [
+        "Mutually Exclusive — a customer can sit in more than one bucket",
+        "Collectively Exhaustive — it only fails because there are three buckets",
+        "Neither — it is both Mutually Exclusive and Collectively Exhaustive",
+        "It violates formula decomposition rules only"
+      ],
+      "correctIndex": 0,
+      "hint": "Test with one concrete example: a first-time buyer in Delhi ordering on the app.",
+      "solutionSteps": [
+        "A first-time buyer in Mumbai ordering online belongs to all three buckets at once, so the buckets overlap (not Mutually Exclusive).",
+        "It also has a gap: repeat offline buyers in Tier-2 cities sit in none of the buckets (not Collectively Exhaustive), making option A the direct violation listed."
+      ],
+      "commonMistake": "Assuming three real-world sounding labels automatically form a MECE split.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["mece", "overlap-test"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p02",
+      "module": "m3",
+      "topic": "mece-gaps",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "An analyst splits a bank's loan book by tenure into: (1) Short-term (under 1 year) and (2) Long-term (over 5 years). What is wrong with this split?",
+      "options": [
+        "The buckets overlap",
+        "It is not Collectively Exhaustive — loans between 1 and 5 years are missing",
+        "It mixes process and formula dimensions",
+        "It has too many Level-1 buckets"
+      ],
+      "correctIndex": 1,
+      "hint": "Ask the 'what is missing?' question on the 1-to-5-year range.",
+      "solutionSteps": [
+        "Under 1 year and over 5 years do not overlap, so it is Mutually Exclusive.",
+        "However, any 2-year or 3-year loan falls outside both buckets, so there is a clear gap (not Collectively Exhaustive)."
+      ],
+      "commonMistake": "Checking only for overlaps and forgetting to ask 'what is missing?'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["mece", "gap-test"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p03",
+      "module": "m3",
+      "topic": "three-splits",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following is a Process (Value Chain) split for diagnosing why a D2C skincare brand's online orders are arriving late?",
+      "options": [
+        "Order placed -> Warehouse pick & pack -> Courier line-haul -> Last-mile delivery",
+        "North India -> South India -> East India -> West India",
+        "Revenue = Orders x Average Order Value",
+        "Face wash -> Moisturiser -> Sunscreen"
+      ],
+      "correctIndex": 0,
+      "hint": "A process split follows chronological steps from start to finish.",
+      "solutionSteps": [
+        "Order placed -> Pick & pack -> Line-haul -> Last-mile follows the chronological operational sequence.",
+        "Regions and product SKUs are segment splits; Orders x AOV is a formula split."
+      ],
+      "commonMistake": "Using a segment cut (e.g., product type) when trying to locate a chronological operational bottleneck.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["process-split", "operations"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p04",
+      "module": "m3",
+      "topic": "driver-tree",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using a Level-1 Profit driver tree, Konkan Foods saw revenue fall from ₹120 crore to ₹105 crore, while total costs fell from ₹90 crore to ₹87 crore. What is the net drop in profit (in ₹ crore)?",
+      "answer": 12,
+      "check": "(120-90)-(105-87)",
+      "unit": "₹ crore",
+      "hint": "Compute Profit before minus Profit after.",
+      "solutionSteps": [
+        "Profit before = 120 - 90 = ₹30 crore.",
+        "Profit after = 105 - 87 = ₹18 crore.",
+        "Net drop in profit = 30 - 18 = ₹12 crore (a ₹15 crore revenue drop partially offset by ₹3 crore cost savings)."
+      ],
+      "commonMistake": "Reporting the ₹15 crore revenue drop as the profit drop without netting out the ₹3 crore cost reduction.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["driver-tree", "profitability"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p05",
+      "module": "m3",
+      "topic": "issue-vs-driver",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When is a Driver Tree strictly better than a qualitative Issue Tree?",
+      "options": [
+        "When brainstorming qualitative reasons why engineers dislike a new office policy",
+        "When decomposing a ₹40 crore EBITDA decline into exact Price, Volume, Mix, and Cost variances",
+        "When listing regulatory risks for entering a new state",
+        "When choosing between a joint venture and an acquisition"
+      ],
+      "correctIndex": 1,
+      "hint": "Driver trees decompose a numerical metric so branches add up or multiply to the top node.",
+      "solutionSteps": [
+        "An EBITDA decline is a quantitative metric that can be decomposed algebraically into Price, Volume, Mix, and Cost components.",
+        "Office policy dissatisfaction, regulatory risks, and entry modes are qualitative or strategic choices suited to issue trees."
+      ],
+      "commonMistake": "Using qualitative brainstorm lists when the client has given exact P&L numbers to reconcile.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["driver-tree", "issue-tree"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p06",
+      "module": "m3",
+      "topic": "driver-tree",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a revenue driver tree for Satpura Cables, last year's sales were 50,000 units at ₹800/unit. This year's sales are 55,000 units at ₹720/unit. Using $\\Delta P \\times Q_1$, what is the Price effect in ₹ lakh? (Enter a negative number for a drop.)",
+      "answer": -44,
+      "check": "(720 - 800) * 55000 / 100000",
+      "unit": "₹ lakh",
+      "hint": "Multiply the price change (720 - 800) by the new volume (55,000), then divide by 1,00,000 to convert ₹ to ₹ lakh.",
+      "solutionSteps": [
+        "Price change $\\Delta P = 720 - 800 = -₹80$ per unit.",
+        "Price effect = $-80 \\times 55,000 = -₹44,00,000 = -₹44\\text{ lakh}$."
+      ],
+      "commonMistake": "Multiplying by last year's volume (50,000) when using the $\\Delta P \\times Q_1$ convention, or forgetting to convert ₹ to ₹ lakh.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["driver-tree", "price-volume"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p07",
+      "module": "m3",
+      "topic": "common-errors",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A candidate structures a falling-profits case at Level 1 as: (1) Revenue, (2) Raw material cost, (3) Poor salesperson motivation, (4) Rent. What is the main structural flaw?",
+      "options": [
+        "Mixing levels of abstraction — Revenue and Raw material cost sit at higher levels than salesperson motivation",
+        "It uses only four buckets",
+        "It ignores external competitors",
+        "It uses a formula split"
+      ],
+      "correctIndex": 0,
+      "hint": "Ask where 'poor salesperson motivation' and 'raw material cost' actually sit inside Profit = Revenue - Cost.",
+      "solutionSteps": [
+        "Revenue is a top-level financial line, raw material cost is a sub-branch of COGS (under Costs), rent is under Fixed Costs, and salesperson motivation is a root-cause driver of Volume (under Revenue).",
+        "Putting them all side-by-side at Level 1 mixes levels and breaks MECE."
+      ],
+      "commonMistake": "Jumping straight to granular operational symptoms at Level 1 alongside high-level P&L lines.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["mixing-levels", "common-errors"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p08",
+      "module": "m3",
+      "topic": "attrition-tree",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which Level-1 cut is cleanest for diagnosing rising employee attrition at an IT services firm?",
+      "options": [
+        "Internal Push factors (Pay, Career growth, Manager/Culture) vs External Pull factors (Competitor offers, Higher studies/Relocation)",
+        "Low salary, Bad manager, Long commute, Competitor poaching, Appraisal delay, Boring project, Night shifts",
+        "HR policies vs Marketing spend",
+        "Fixed costs vs Variable costs"
+      ],
+      "correctIndex": 0,
+      "hint": "Aim for 2–4 clean parent buckets before listing specific symptoms.",
+      "solutionSteps": [
+        "Splitting into Internal Push vs External Pull creates two mutually exclusive, collectively exhaustive parent buckets, each cleanly holding specific sub-drivers.",
+        "Listing 7 flat symptoms at Level 1 creates an overly wide, ungrouped list."
+      ],
+      "commonMistake": "Listing 7–10 specific complaints flat at Level 1 instead of grouping them under 2–4 parent buckets.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["attrition", "structuring"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p09",
+      "module": "m3",
+      "topic": "attrition-tree",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A BPO in Gurugram has 800 frontline agents with 30% annual attrition and 200 team leads with 10% annual attrition. What is the company-wide annual attrition rate (in %)?",
+      "answer": 26,
+      "check": "(800*30 + 200*10) / (800 + 200)",
+      "unit": "%",
+      "hint": "Compute total exits across both segments and divide by total headcount (1,000).",
+      "solutionSteps": [
+        "Agent exits = 800 x 30% = 240. Team lead exits = 200 x 10% = 20.",
+        "Total exits = 240 + 20 = 260 out of 1,000 employees, so company-wide attrition = 26%."
+      ],
+      "commonMistake": "Taking the simple average of 30% and 10% (= 20%) instead of weighting by headcount.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["attrition", "weighted-average"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p10",
+      "module": "m3",
+      "topic": "delayed-plant",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "To diagnose why a greenfield cement plant is 5 months behind schedule, which split is most natural at Level 1?",
+      "options": [
+        "Process / Phase cut: Approvals & Land -> Equipment Procurement -> Civil Construction -> Commissioning",
+        "Customer segment cut: Retail dealers -> Institutional builders -> Government",
+        "Revenue = Price x Volume",
+        "Fixed vs Variable marketing spend"
+      ],
+      "correctIndex": 0,
+      "hint": "A project delay happens across sequential project phases on a timeline.",
+      "solutionSteps": [
+        "A greenfield plant follows a chronological project lifecycle: approvals, procurement, civil works, and commissioning.",
+        "Customer segments and revenue formulas do not explain construction delays."
+      ],
+      "commonMistake": "Using a commercial/sales framework for an execution/capex timeline problem.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["delayed-plant", "process-split"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p11",
+      "module": "m3",
+      "topic": "delayed-plant",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A chemical plant project faces sequential delays of 1.5 months in environmental approvals, 2.5 months in imported reactor delivery, and 1.0 month in commissioning. Each month of delay costs ₹1.8 crore in overhead and lost margin. What is the total financial impact (in ₹ crore)?",
+      "answer": 9,
+      "check": "(1.5 + 2.5 + 1.0) * 1.8",
+      "unit": "₹ crore",
+      "hint": "Sum the sequential delay months and multiply by ₹1.8 crore/month.",
+      "solutionSteps": [
+        "Total sequential delay = 1.5 + 2.5 + 1.0 = 5.0 months.",
+        "Financial impact = 5.0 x 1.8 = ₹9.0 crore."
+      ],
+      "commonMistake": "Forgetting to sum all three sequential phases or miscalculating 5 x 1.8.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["delayed-plant", "driver-tree"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p12",
+      "module": "m3",
+      "topic": "npa-tree",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An NBFC's overall Gross NPA (GNPA) jumped from 2.5% to 4.0%, even though GNPA inside every individual loan product stayed flat. Which branch of the NPA tree explains this?",
+      "options": [
+        "Portfolio Mix Shift — faster growth in higher-risk, higher-NPA loan segments",
+        "Weaker underwriting standards across all products",
+        "A collapse in the collections team's efficiency",
+        "Higher RBI repo rates"
+      ],
+      "correctIndex": 0,
+      "hint": "If every segment's own default rate is unchanged, only the weights of the segments changed.",
+      "solutionSteps": [
+        "Portfolio GNPA is a weighted average of segment GNPAs.",
+        "If each segment's GNPA is flat, an increase in the total portfolio GNPA can only come from a mix shift toward riskier segments (e.g., unsecured personal loans growing faster than secured loans)."
+      ],
+      "commonMistake": "Blaming underwriting or collections before checking whether segment weights shifted.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["npa", "mix-shift"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p13",
+      "module": "m3",
+      "topic": "npa-tree",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Tapti Finance has a ₹500 crore loan book: ₹350 crore in Gold Loans (1% GNPA) and ₹150 crore in Microfinance (5% GNPA). What is the portfolio GNPA rate (in %)?",
+      "answer": 2.2,
+      "check": "(350*1 + 150*5) / 500",
+      "unit": "%",
+      "hint": "Compute total NPA amount (350 x 1% + 150 x 5%) and divide by ₹500 crore.",
+      "solutionSteps": [
+        "Gold Loan NPAs = 350 x 1% = ₹3.5 crore. Microfinance NPAs = 150 x 5% = ₹7.5 crore.",
+        "Total NPAs = 3.5 + 7.5 = ₹11.0 crore on a ₹500 crore book -> 11 / 500 = 2.2%."
+      ],
+      "commonMistake": "Taking the simple average of 1% and 5% (= 3.0%) instead of weighting by loan book size.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["npa", "driver-tree"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p14",
+      "module": "m3",
+      "topic": "pruning-prioritising",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You have 48 hours to diagnose a profit drop. Which branch should you test FIRST?",
+      "options": [
+        "High Impact on profit + High Ease of testing (data already in ERP)",
+        "High Impact + Low Ease (requires a 3-week customer survey)",
+        "Low Impact + High Ease",
+        "Low Impact + Low Ease"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the top-left 'Quick Wins' quadrant of the Impact x Ease matrix.",
+      "solutionSteps": [
+        "High Impact + High Ease gives the fastest, highest-value proof or disproof within a tight deadline.",
+        "Low-impact branches should be deprioritised regardless of how easy they are."
+      ],
+      "commonMistake": "Starting with Low Impact + High Ease tasks just because the data is convenient to pull.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["prioritisation", "impact-ease"]
+    },
+    {
+      "id": "m3-mece-issue-trees-p15",
+      "module": "m3",
+      "topic": "pruning-prioritising",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In a 2-day sprint, Branch X has an estimated ₹15 crore profit impact and takes 3 analyst-days to test. Branch Y has an estimated ₹10 crore impact and takes 1 analyst-day to test. What is Branch Y's expected impact per analyst-day (in ₹ crore/day)?",
+      "answer": 10,
+      "check": "10 / 1",
+      "unit": "₹ crore/day",
+      "hint": "Divide estimated impact by required analyst-days.",
+      "solutionSteps": [
+        "Branch X rate = 15 / 3 = ₹5 crore/day.",
+        "Branch Y rate = 10 / 1 = ₹10 crore/day, so Branch Y should be tested first."
+      ],
+      "commonMistake": "Picking Branch X purely on gross ₹15 crore impact without adjusting for the 3-day effort.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["prioritisation", "roi-of-time"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-mece-issue-trees-q01",
+      "module": "m3",
+      "topic": "mece-definition",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following splits of an Indian FMCG company's revenue is truly MECE?",
+      "options": [
+        "General Trade (kiranas) + Modern Trade (supermarkets) + E-commerce + Institutional/B2B",
+        "Urban + Rural + E-commerce",
+        "Biscuits + Snacks + North India",
+        "High-margin SKUs + New launches"
+      ],
+      "correctIndex": 0,
+      "hint": "Check for a single consistent dimension with no overlaps and no gaps.",
+      "solutionSteps": [
+        "General Trade, Modern Trade, E-commerce, and Institutional/B2B slice 100% of sales by distribution channel without overlap.",
+        "Urban + Rural + E-commerce overlaps (urban customers buy on e-commerce); Biscuits + Snacks + North India mixes product and geography; High-margin + New launches has both overlaps and gaps."
+      ],
+      "commonMistake": "Mixing channels (E-commerce) with geographies (Urban/Rural) in the same Level-1 list.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["mece", "segments"]
+    },
+    {
+      "id": "m3-mece-issue-trees-q02",
+      "module": "m3",
+      "topic": "three-splits",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Splitting 'Customer Acquisition Cost (CAC)' into Marketing Spend / New Customers Acquired is an example of which split?",
+      "options": [
+        "Formula split",
+        "Process split",
+        "Geography segment split",
+        "Dichotomy split"
+      ],
+      "correctIndex": 0,
+      "hint": "It uses an exact algebraic identity.",
+      "solutionSteps": [
+        "CAC = Marketing Spend / New Customers Acquired is an exact algebraic identity, making it a Formula split.",
+        "This lets you decompose a CAC spike mathematically into either higher spend or fewer acquired customers."
+      ],
+      "commonMistake": "Confusing a mathematical ratio with a chronological funnel.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["formula-split"]
+    },
+    {
+      "id": "m3-mece-issue-trees-q03",
+      "module": "m3",
+      "topic": "driver-tree",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A QSR chain expanded from 40 stores to 50 stores, but average annual revenue per store fell from ₹2.0 crore to ₹1.5 crore. What is the percentage change in total chain revenue? (Enter a negative number for a decline.)",
+      "answer": -6.25,
+      "check": "pct_change(40*2.0, 50*1.5)",
+      "unit": "%",
+      "hint": "Compare New Total Revenue (50 x 1.5) against Old Total Revenue (40 x 2.0).",
+      "solutionSteps": [
+        "Old total revenue = 40 x 2.0 = ₹80 crore.",
+        "New total revenue = 50 x 1.5 = ₹75 crore.",
+        "Percentage change = (75 - 80) / 80 x 100 = -6.25%."
+      ],
+      "commonMistake": "Adding +25% store growth and -25% per-store drop to get 0%, forgetting that percentages multiply: 1.25 x 0.75 = 0.9375 (-6.25%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["driver-tree", "revenue"]
+    },
+    {
+      "id": "m3-mece-issue-trees-q04",
+      "module": "m3",
+      "topic": "issue-vs-driver",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the key difference between an Issue Tree and a Driver Tree?",
+      "options": [
+        "An issue tree explores 'why' or 'how' qualitatively; a driver tree decomposes a metric mathematically",
+        "An issue tree is only for finance; a driver tree is only for HR",
+        "Driver trees do not need to be MECE",
+        "Issue trees always have exactly two branches"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about whether the branches must reconcile arithmetically.",
+      "solutionSteps": [
+        "Both trees must be MECE, but an issue tree structures qualitative causes or options ('why' / 'how').",
+        "A driver tree breaks a quantitative metric into mathematical components that add or multiply to the top number."
+      ],
+      "commonMistake": "Thinking driver trees do not need to be MECE — double-counting a cost in a driver tree breaks the arithmetic reconciliation.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["issue-vs-driver"]
+    },
+    {
+      "id": "m3-mece-issue-trees-q05",
+      "module": "m3",
+      "topic": "common-errors",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a case interview, why should you avoid having 8 or 9 buckets at Level 1 of your issue tree?",
+      "options": [
+        "It overwhelms the listener, signals poor grouping, and makes prioritisation harder",
+        "It is mathematically impossible to be MECE with more than 5 buckets",
+        "Consultants are only allowed 3 buckets by law",
+        "More buckets always mean overlapping items"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about executive communication and the Pyramid Principle.",
+      "solutionSteps": [
+        "A 3-to-5 bucket Level-1 tree is easy to remember and easy to communicate in under 60 seconds.",
+        "Limiting Level 1 to 3–5 buckets forces you to group related sub-drivers into logical themes and makes prioritisation clearer."
+      ],
+      "commonMistake": "Dumping every brainstormed idea at Level 1 instead of synthesising them into 3–5 parent themes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["common-errors", "interview"]
+    },
+    {
+      "id": "m3-mece-issue-trees-q06",
+      "module": "m3",
+      "topic": "attrition-tree",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A logistics firm recorded 180 employee exits this year, of which 126 occurred in the North zone. What percentage of total exits came from the North zone?",
+      "answer": 70,
+      "check": "pct(126, 180)",
+      "unit": "%",
+      "hint": "Divide North zone exits by total exits and multiply by 100.",
+      "solutionSteps": [
+        "North zone share = (126 / 180) x 100 = 70%.",
+        "Geographic segmentation immediately focuses the investigation on North zone operations."
+      ],
+      "commonMistake": "Dividing 180 by 126 instead of 126 by 180.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["attrition", "segmentation"]
+    },
+    {
+      "id": "m3-mece-issue-trees-q07",
+      "module": "m3",
+      "topic": "pruning-prioritising",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "While diagnosing a client's profit drop, you learn that raw material prices and factory wages were fixed under 3-year contracts. What should you do with the COGS-rate branch?",
+      "options": [
+        "Prune it as an unlikely primary driver and shift focus to Volume, Price, Mix, or Wastage/Opex",
+        "Spend half a day auditing every supplier invoice anyway",
+        "Delete the COGS branch from the original MECE tree so nobody sees it",
+        "End the case immediately"
+      ],
+      "correctIndex": 0,
+      "hint": "Keep the tree MECE on paper, but prune low-probability branches from your active workplan.",
+      "solutionSteps": [
+        "Keep the original MECE tree intact on paper so nothing is forgotten, but prune the fixed-contract COGS-rate branch from your active workplan.",
+        "Shift immediate analysis to live hypotheses: Volume, Price, Mix, Wastage, or Fixed Opex."
+      ],
+      "commonMistake": "Wasting precious case time analysing a branch that quick facts have already ruled out.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["pruning", "hypothesis"]
+    },
+    {
+      "id": "m3-mece-issue-trees-q08",
+      "module": "m3",
+      "topic": "npa-tree",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A lender holds ₹800 crore in Secured Loans (1.5% GNPA) and ₹400 crore in Unsecured Loans (6.0% GNPA). What is the weighted portfolio GNPA (in %)?",
+      "answer": 3.0,
+      "check": "(800*1.5 + 400*6.0) / 1200",
+      "unit": "%",
+      "hint": "Compute total bad loans across both books and divide by the ₹1,200 crore total book.",
+      "solutionSteps": [
+        "Secured NPAs = 800 x 1.5% = ₹12 crore. Unsecured NPAs = 400 x 6.0% = ₹24 crore.",
+        "Total NPAs = ₹36 crore on ₹1,200 crore -> 36 / 1200 = 3.0%."
+      ],
+      "commonMistake": "Averaging 1.5% and 6.0% to get 3.75% without weighting by book size.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["npa", "driver-tree"]
+    },
+    {
+      "id": "m3-mece-issue-trees-q09",
+      "module": "m3",
+      "topic": "interview-angle",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a case interview, you present a 3-bucket structure and the interviewer says: 'What if the problem isn't in any of your cost buckets—what else could drive this?' What is the best response?",
+      "options": [
+        "Stay calm, acknowledge the gap or pivot to the Revenue/External branch, and explain how you would test it",
+        "Argue that costs must be the issue because that is your main hypothesis",
+        "Ask the interviewer to give you the answer",
+        "Start over with a completely unrelated 10-point list"
+      ],
+      "correctIndex": 0,
+      "hint": "Interviewers push back to test composure and adaptability, not to trap you.",
+      "solutionSteps": [
+        "Welcome the pushback calmly and acknowledge the Revenue or External branch without getting defensive.",
+        "State how you would test that newly highlighted branch immediately (e.g., checking price/volume or competitor launches)."
+      ],
+      "commonMistake": "Getting defensive and insisting on your original hypothesis when the interviewer nudges you elsewhere.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["interview", "pushback"]
+    },
+    {
+      "id": "m3-mece-issue-trees-q10",
+      "module": "m3",
+      "topic": "delayed-plant",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a delayed-plant issue tree, 'customs clearance delay on imported German machinery' sits inside which Level-1 process bucket?",
+      "options": [
+        "Procurement & Vendor Delivery",
+        "Civil & On-site Construction",
+        "Commissioning & Trial Runs",
+        "Post-launch Sales & Marketing"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about when imported equipment is ordered, shipped, and cleared before installation.",
+      "solutionSteps": [
+        "Imported machinery lead times and customs clearance occur while sourcing and shipping equipment to the site.",
+        "Therefore, they sit inside Procurement & Vendor Delivery, before civil installation and commissioning."
+      ],
+      "commonMistake": "Placing customs clearance inside Commissioning, which happens only after equipment is delivered and installed.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 40,
+      "tags": ["delayed-plant", "process-split"]
+    }
+  ]
+}

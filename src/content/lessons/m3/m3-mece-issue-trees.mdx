@@ -1,0 +1,283 @@
+---
+id: m3-mece-issue-trees
+module: m3
+title: MECE & Issue Trees
+priority: P0
+estMinutes: 45
+prerequisites: []
+days: [6]
+jd: "Structure ambiguous business problems and deliver client-ready recommendations"
+summary: Break any ambiguous business problem into mutually exclusive, collectively exhaustive branches using process, formula, or segment splits, then prune and prioritise by impact and testability.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **MECE in one line:** Mutually Exclusive (no overlaps) and Collectively Exhaustive (no gaps).
+- **Two-second MECE test:** Count your buckets, place 3 concrete examples to check for double-counting, and ask "what is missing?" to spot gaps.
+- **Three universal ways to split anything:** by **Process** (chronological steps), by **Formula** (algebraic components), or by **Segments** (customer, product, geography, channel).
+- **Issue tree vs driver tree:** An issue tree asks *why* or *how* (qualitative diagnosis or options); a driver tree decomposes a *metric* mathematically so numbers add up or multiply.
+- **Prune and prioritise:** Drop dead branches using an early hypothesis, then rank remaining branches on **Impact** versus **Ease of testing** (High Impact + High Ease first).
+- **Avoid three classic traps:** overlapping categories, overly wide trees (7+ Level-1 buckets), and mixing levels of abstraction.
+- **Interview rule:** Take 30–45 seconds to structure, present 3–4 numbered buckets top-down in under 60 seconds, state a hypothesis, and welcome pushback.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Define MECE and run the overlap test and missing-bucket test on any list or tree.
+- Split any business problem cleanly using process, formula, or segment cuts.
+- Distinguish an issue tree from a mathematical driver tree and choose the right tool for the task.
+- Build four structured trees live from scratch: falling profits, rising attrition, a delayed plant, and a loan book with rising NPAs.
+- Prune low-impact branches by hypothesis and prioritise analysis by impact and ease of testing.
+- Deliver a crisp 60-second structure in a case interview and handle interviewer pushback calmly.
+
+## Why this matters at PS
+
+A Business Analyst at Preferred Square supports consultants on strategy engagements, investment evaluations, portfolio diagnostics, and board-ready recommendations. Clients rarely bring a neat, pre-labelled spreadsheet problem. Instead, they bring messy, open-ended questions: "Why did our EBITDA margin drop 300 bps?", "Why is our new plant running six months late?", or "Why are NPAs spiking in our unsecured book?"
+
+If you jump straight into Excel without a structure, you waste hours pulling the wrong data, double-count drivers across departments, or miss the real root cause altogether. MECE issue trees and driver trees turn an ambiguous problem into a clean, testable workplan that a partner or client can verify in 60 seconds.
+
+## L0 Intuition
+
+Imagine you are sorting a pile of ₹ 500 and ₹ 200 notes on a desk, or breaking down a cricket team's total score in a 20-over match.
+
+Suppose someone splits the team's 180 runs into:
+1. Powerplay overs (1–6)
+2. Death overs (16–20)
+3. Virat's runs
+
+Two things go wrong immediately:
+- **Overlap:** Any run Virat scored in overs 1–6 is counted in *both* bucket 1 and bucket 3. The buckets are not **Mutually Exclusive**.
+- **Gap:** Overs 7–15 (the middle overs) scored by other batters are nowhere in the list. The buckets are not **Collectively Exhaustive**.
+
+A clean MECE split of the 180 runs would be either **by phase** (Powerplay 1–6, Middle 7–15, Death 16–20) or **by batter** (each player + extras), never a mix of both.
+
+<Callout type="hinglish" title="Mental Check">
+Double counting mat karo (no overlaps), aur kuch chhootna nahi chahiye (no gaps). Every single fact or rupee must fit in exactly one bucket.
+</Callout>
+
+## L1 Mechanics
+
+### 1. MECE in one line and the two-question test
+
+**MECE** stands for **Mutually Exclusive, Collectively Exhaustive**:
+- **Mutually Exclusive (ME):** No two buckets overlap. A single item, rupee, or customer cannot sit in two buckets at once.
+- **Collectively Exhaustive (CE):** No gaps. Taken together, the buckets cover 100% of the problem space.
+
+Before you present any tree, run a **10-second check**:
+1. **Bucket count & placement test:** Count your Level-1 buckets (aim for 3 to 5). Pick three concrete examples and ask: "Could any example sit in more than one bucket?" If yes, your buckets overlap.
+2. **"What is missing?" test:** Ask: "Is there any valid cause or rupee that falls outside all buckets?" If yes, add the missing bucket or re-cut along a cleaner dimension.
+
+### 2. Three universal ways to split anything
+
+Whenever you freeze on a blank page, pick one of these three cuts—each is naturally MECE when applied consistently:
+
+| Split type | How it works | When to use | Example |
+|---|---|---|---|
+| **Process (Value Chain)** | Chronological steps from start to finish | Operational delays, funnel drops, manufacturing, customer journeys | Leads $\rightarrow$ Qualified $\rightarrow$ Demo $\rightarrow$ Closed |
+| **Formula (Algebraic)** | Exact mathematical identity | Financial metrics, unit economics, profitability, capacity | $\text{Profit} = \text{Revenue} - \text{Cost}$ |
+| **Segments** | Non-overlapping slices of the business | Diagnosing where a trend is concentrated | Geography (North, South, East, West), Channel (Online, Offline), Customer tier |
+
+A fourth quick check is a **binary dichotomy** (Internal vs External; Fixed vs Variable; Organic vs Inorganic; Supply vs Demand). Dichotomies are great for a fast Level-1 split when you need to ensure nothing is left out.
+
+### 3. Issue trees versus driver trees
+
+Consultants use both trees, often in the same project, but they answer different questions:
+
+| Feature | Issue Tree | Driver Tree |
+|---|---|---|
+| **Core question** | *Why* is this happening? or *How* should we solve it? | *How much* does each part contribute to the metric? |
+| **Nature of branches** | Qualitative hypotheses or options | Mathematical components (addition or multiplication) |
+| **Reconciliation** | Logical (must be MECE) | Exact arithmetic (branches must sum or multiply to the top node) |
+| **Best used for** | Market entry, attrition, plant delays, strategy options | Profit bridges, revenue variance, NPA % change, LTV/CAC |
+
+### 4. Building 4 trees live
+
+Below are four classic consulting problems structured live down to Level 2–3.
+
+#### Tree A: Falling profits (Formula + Segment cut)
+- **Level 1 (Formula):** $\text{Profit} = \text{Revenue} - \text{Costs}$
+  - **Revenue:** $\text{Price} \times \text{Volume}$ (further cut by Product SKU, Region, or Channel to isolate mix shifts)
+  - **Costs:**
+    - **Variable Costs (COGS):** Raw material prices, wastage/yield, freight per unit, sales commissions
+    - **Fixed Costs (Opex):** Factory rent/depreciation, corporate payroll, marketing spend, interest/one-offs
+
+#### Tree B: Rising employee attrition (Push/Pull + Lifecycle cut)
+- **Level 1:** Why are employees leaving? Split into **Internal Push factors** vs **External Pull factors** (or by **Tenure segment**: 0–1 yr, 1–3 yrs, 3+ yrs).
+  - **Internal Push:**
+    - **Compensation & Rewards:** Base pay vs market, variable bonus payout, appraisal fairness
+    - **Role & Career Growth:** Promotion velocity, skill stagnation, lack of role clarity
+    - **Manager & Workplace Culture:** Workload/burnout, manager quality, return-to-office friction
+  - **External Pull:** Competitor hiring sprees, higher sign-on packages, relocation/higher studies
+
+#### Tree C: Delayed manufacturing plant (Process / Critical-path cut)
+- **Level 1 (Chronological phases):**
+  1. **Pre-construction & Approvals:** Land acquisition, statutory/environmental clearances, utility connections (power/water)
+  2. **Procurement & Vendor Delivery:** Imported machinery lead times, customs clearance, domestic fabrication delays
+  3. **Civil & On-site Construction:** Contractor manpower shortage, monsoon/weather disruptions, design rework
+  4. **Commissioning & Readiness:** Trial runs, quality defects, operator hiring and training
+
+#### Tree D: Loan book with rising NPAs (Credit-funnel + Portfolio-mix cut)
+- **Level 1:** Why is Portfolio GNPA % rising?
+  1. **Portfolio Mix Shift:** Faster growth in riskier segments (e.g., unsecured personal loans vs secured SME loans)
+  2. **Origination & Underwriting Quality:** Relaxed credit score cut-offs, weaker income verification, fraud/agent mis-selling
+  3. **Collections & Recovery:** Lower bounce-resolution rates, understaffed field teams, legal recovery delays
+  4. **Macro / External Shocks:** Regional crop failure, sector slowdown, interest-rate spike hurting borrower cash flows
+
+<Callout type="verify" title="Verify on the Day">
+In Indian banking and NBFC engagements, always verify current RBI Master Directions on Prudential Norms for Income Recognition, Asset Classification and Provisioning (for example, the 90-day past-due NPA threshold and segment-specific restructuring rules) on the RBI website before quoting regulatory definitions.
+</Callout>
+
+### 5. Pruning by hypothesis and prioritising branches
+
+A complete tree can easily have 15–25 leaves. You never analyse all of them equally. Instead:
+1. **Prune by hypothesis:** Use quick facts to rule out branches early. If your sales team confirms prices have not changed in 12 months, prune the "Price drop" branch immediately and focus on Volume and Mix.
+2. **Prioritise on Impact × Ease of testing:** Score each surviving branch High/Low on two axes:
+
+| | **High Ease of Testing (Data ready in hours)** | **Low Ease of Testing (Takes days/surveys)** |
+|---|---|---|
+| **High Impact on Goal** | **Do First (Quick Wins):** Pull data today and test | **Plan Deep Dive:** Schedule interviews or custom cuts |
+| **Low Impact on Goal** | **Optional / Delegate:** Check only if time permits | **Drop / Deprioritise:** Ignore unless top branches fail |
+
+## L2 Worked examples
+
+<WorkedExample title="Profit driver tree: revenue vs cost contribution" time="3 min" difficulty="easy">
+
+**Problem:** Aravalli Dairy Foods (Pune) saw annual revenue fall from ₹ 200 crore to ₹ 180 crore, while total costs rose from ₹ 150 crore to ₹ 156 crore. Build the Level-1 profit driver tree, compute the total profit drop, and find what percentage of the total profit drop came from the revenue side.
+
+**Solution:**
+1. Profit before = $200 - 150 = ₹ 50\text{ crore}$.
+2. Profit after = $180 - 156 = ₹ 24\text{ crore}$.
+3. Total profit drop = $50 - 24 = ₹ 26\text{ crore}$.
+4. Revenue impact = $200 - 180 = ₹ 20\text{ crore}$ (76.92% of the drop). Cost impact = $156 - 150 = ₹ 6\text{ crore}$ (23.08% of the drop).
+5. **Action:** Prioritise the Revenue branch first, as it drives over three-quarters of the profit decline.
+
+<Result expr="pct(200 - 180, (200 - 150) - (180 - 156))" value={76.92} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Price vs volume decomposition in a driver tree" time="4 min" difficulty="medium">
+
+**Problem:** Narmada Pipes Ltd sold 10 lakh PVC pipe units last year at ₹ 400 per unit (revenue ₹ 40 crore). This year, volume rose to 11 lakh units, but average price fell to ₹ 350 per unit (revenue ₹ 38.5 crore). Using the standard bridge ($\text{Volume effect} = \Delta Q \times P_0$ and $\text{Price effect} = \Delta P \times Q_1$), find the Price effect in ₹ crore.
+
+**Solution:**
+1. Total revenue change = $38.5 - 40.0 = -₹ 1.5\text{ crore}$.
+2. Volume effect = $(11 - 10)\text{ lakh} \times ₹ 400 = +400\text{ lakh} = +₹ 4.0\text{ crore}$.
+3. Price effect = $(350 - 400) \times 11\text{ lakh} = -550\text{ lakh} = -₹ 5.5\text{ crore}$.
+4. Check reconciliation: $+4.0 + (-5.5) = -₹ 1.5\text{ crore}$. Volume grew, so the entire drop is a pricing/discounting issue.
+
+<Result expr="(350 - 400) * 11 / 100" value={-5.5} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Attrition issue tree: isolating the core segment" time="4 min" difficulty="medium">
+
+**Problem:** Deccan Tech Solutions (Bengaluru) has 2,000 engineers across three tenure segments: 1,200 Junior (0–2 yrs) with 25% annual attrition, 600 Mid-level (3–6 yrs) with 15% attrition, and 200 Senior (7+ yrs) with 5% attrition. What percentage of all annual exits come from the Junior segment?
+
+**Solution:**
+1. Junior exits = $1,200 \times 0.25 = 300$.
+2. Mid-level exits = $600 \times 0.15 = 90$.
+3. Senior exits = $200 \times 0.05 = 10$.
+4. Total exits = $300 + 90 + 10 = 400$ (20% company-wide attrition).
+5. Junior share of total exits = $300 / 400 = 75\%$. Retention efforts must focus on the 0–2 year onboarding and pay-band branch.
+
+<Result expr="pct(1200*0.25, 1200*0.25 + 600*0.15 + 200*0.05)" value={75} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Delayed plant process tree: sizing the financial impact" time="4 min" difficulty="medium">
+
+**Problem:** Vindhya Auto Components is building a new plant in Sanand across four sequential phases. Delays by phase are: Approvals (+2 months), Civil works (+0 months), Equipment import and installation (+3 months), and Commissioning (+1 month). If each month of delay costs ₹ 2.4 crore in site overheads and lost contribution, what is the total financial impact of the delay?
+
+**Solution:**
+1. Sum the sequential delays along the critical path: $2 + 0 + 3 + 1 = 6\text{ months}$.
+2. Multiply by monthly cost of delay: $6 \times 2.4 = ₹ 14.4\text{ crore}$.
+3. Notice that 5 of the 6 delay months sit in Approvals and Equipment import—those two process branches get top priority.
+
+<Result expr="(2 + 0 + 3 + 1) * 2.4" value={14.4} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Loan book NPA driver tree: mix shift vs underwriting" time="5 min" difficulty="hard">
+
+**Problem:** Sahyadri FinCorp had a ₹ 1,000 crore loan book last year: ₹ 700 crore Secured SME (2% GNPA) and ₹ 300 crore Unsecured Personal (6% GNPA), giving a 3.2% portfolio GNPA. This year, the book grew to ₹ 1,200 crore: ₹ 600 crore Secured SME (still 2% GNPA) and ₹ 600 crore Unsecured Personal (GNPA rose to 7%). Calculate the new portfolio GNPA (%).
+
+**Solution:**
+1. Secured SME bad loans = $600 \times 2\% = ₹ 12\text{ crore}$.
+2. Unsecured Personal bad loans = $600 \times 7\% = ₹ 42\text{ crore}$.
+3. Total bad loans = $12 + 42 = ₹ 54\text{ crore}$ on a ₹ 1,200 crore book.
+4. New portfolio GNPA = $(54 / 1200) \times 100 = 4.5\%$ (up 1.3 percentage points from 3.2%, driven by both mix shift toward unsecured loans and higher unsecured default rates).
+
+<Result expr="(600*2 + 600*7) / 1200" value={4.5} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Prioritisation matrix: impact per analyst-day" time="3 min" difficulty="medium">
+
+**Problem:** Your team has 2 days before a client steering committee and four surviving branches to test:
+- Branch A (Pricing): ₹ 12 crore impact, 1.0 day to test
+- Branch B (Supplier renegotiation): ₹ 18 crore impact, 2.0 days to test
+- Branch C (Warehouse layout): ₹ 3 crore impact, 3.0 days to test
+- Branch D (SKU rationalisation): ₹ 8 crore impact, 0.5 days to test
+
+Which branch yields the highest expected impact per analyst-day, and what is that rate?
+
+**Solution:**
+1. Branch A: $12 / 1.0 = ₹ 12\text{ crore/day}$.
+2. Branch B: $18 / 2.0 = ₹ 9\text{ crore/day}$.
+3. Branch C: $3 / 3.0 = ₹ 1\text{ crore/day}$ (deprioritise).
+4. Branch D: $8 / 0.5 = ₹ 16\text{ crore/day}$ (highest return on analyst time — run Branch D and Branch A first).
+
+<Result expr="8 / 0.5" value={16} unit="₹ crore/day" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Common Mistake">
+Mixing levels of abstraction in Level 1. Putting "Revenue", "Raw material cost", and "Poor sales training" side-by-side at Level 1 breaks MECE because sales training sits inside Revenue (or Payroll cost), not next to it.
+</Callout>
+
+- **Overlapping categories:** Splitting customers into "Online buyers, Metro buyers, and Repeat buyers" fails immediately because a repeat buyer in Mumbai buying online sits in all three buckets.
+- **Trees that are too wide:** Listing 8 or 9 buckets at Level 1 overwhelms the listener. Group related items into 3–5 clean parent buckets first.
+- **Forcing a memorised framework:** Using the 4Ps (Product, Price, Place, Promotion) when the problem is a factory bottleneck wastes time and misses operations drivers.
+- **Analysing every leaf equally:** Treating a ₹ 50 lakh cost line with the same rigour as a ₹ 50 crore revenue leak instead of pruning by hypothesis.
+
+## Practice questions
+
+Work through these questions to test your MECE instincts, driver-tree maths, and branch prioritisation.
+
+<PracticeSet lesson="m3-mece-issue-trees" />
+
+## Mini quiz
+
+Take this 10-question timed check before moving to the interview drills.
+
+<MiniQuiz lesson="m3-mece-issue-trees" />
+
+## L3 Interview angle
+
+In a Preferred Square case or problem-solving interview, you will often get a one-line prompt and 30–45 seconds to structure. Interviewers are testing whether you can organise ambiguity under pressure, not whether you memorised a textbook template. Present top-down in under 60 seconds: number your 3–4 Level-1 buckets, explain briefly why they are MECE, state an initial hypothesis on where to start, and pause for pushback.
+
+<Callout type="alert" title="Interview Alert">
+When the interviewer pushes back ("Suppose costs are flat—what else could it be?" or "Are you sure those two buckets don't overlap?"), never get defensive. Acknowledge the gap, re-cut cleanly on the spot, and move straight to the next branch.
+</Callout>
+
+<InterviewAngle lesson="m3-mece-issue-trees" />
+
+## Further reading
+
+Use these resources to deepen your structuring and Pyramid Principle skills. Each link points to a stable home page.
+
+<FurtherReading items={[
+  { link: "minto-pyramid", note: "Barbara Minto's Pyramid Principle – the foundation of MECE grouping and top-down communication" },
+  { link: "case-interview-vc", note: "Structuring issue trees and hypothesis-driven case walkthroughs" },
+  { link: "preplounge", note: "Case interview basics – issue trees, driver trees, and profitability structuring" },
+  { link: "cfi-resources", note: "Financial driver trees and variance analysis guides" }
+]} />
+
+<L id="m3-hypothesis-driven">Next: Hypothesis-driven Approach</L> shows how to turn your issue tree into a fast, answer-first analysis plan.

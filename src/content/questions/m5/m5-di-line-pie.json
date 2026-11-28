@@ -1,0 +1,1163 @@
+{
+  "lesson": "m5-di-line-pie",
+  "module": "m5",
+  "practice": [
+    {
+      "id": "m5-di-line-pie-p01",
+      "module": "m5",
+      "topic": "line-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "The line chart shows quarterly revenue for Aravalli Cement's North and South zones. Which quarter-on-quarter transition had the highest percentage growth for North Zone, and what was that growth?",
+      "data": {
+        "kind": "line",
+        "title": "Aravalli Cement Quarterly Revenue by Zone",
+        "columns": ["Quarter", "North Zone", "South Zone"],
+        "rows": [
+          ["Q1", 100, 160],
+          ["Q2", 130, 184],
+          ["Q3", 156, 207],
+          ["Q4", 195, 225]
+        ],
+        "unit": "₹ crore"
+      },
+      "options": [
+        "30.0% (Q1 to Q2)",
+        "25.0% (Q3 to Q4)",
+        "20.0% (Q2 to Q3)",
+        "39.0% (Q3 to Q4 absolute jump read as %)"
+      ],
+      "correctIndex": 0,
+      "check": "pct_change(100, 130)",
+      "unit": "%",
+      "hint": "Compute (New - Old) / Old for each interval in North Zone. Q3 to Q4 has the largest rupee jump (+39), but check its base (156) vs Q1's base (100).",
+      "solutionSteps": [
+        "Q1 to Q2: (130 - 100) / 100 = 30.0%.",
+        "Q2 to Q3: (156 - 130) / 130 = 26 / 130 = 20.0%.",
+        "Q3 to Q4: (195 - 156) / 156 = 39 / 156 = 25.0%. Thus Q1 to Q2 is highest at 30.0%."
+      ],
+      "commonMistake": "Picking Q3 to Q4 because +₹39 crore is the steepest visual slope, forgetting that dividing by 156 gives 25% while +30 on 100 gives 30%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["line-chart", "growth", "slope"]
+    },
+    {
+      "id": "m5-di-line-pie-p02",
+      "module": "m5",
+      "topic": "line-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using the Aravalli Cement chart, what is the cumulative percentage growth in South Zone revenue from Q1 to Q4? (Round to 2 decimal places.)",
+      "data": {
+        "kind": "line",
+        "title": "Aravalli Cement Quarterly Revenue by Zone",
+        "columns": ["Quarter", "North Zone", "South Zone"],
+        "rows": [
+          ["Q1", 100, 160],
+          ["Q2", 130, 184],
+          ["Q3", 156, 207],
+          ["Q4", 195, 225]
+        ],
+        "unit": "₹ crore"
+      },
+      "answer": 40.63,
+      "check": "round(pct_change(160, 225), 2)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "Cumulative growth from Q1 to Q4 depends only on Q1 (160) and Q4 (225): (225 - 160) / 160.",
+      "solutionSteps": [
+        "Absolute change from Q1 to Q4 = 225 - 160 = ₹65 crore.",
+        "Percentage growth = (65 / 160) x 100 = 13 / 32 x 100 = 40.625%, or 40.63%."
+      ],
+      "commonMistake": "Dividing by the ending value (65 / 225 = 28.9%) instead of the Q1 base (160).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["line-chart", "growth"]
+    },
+    {
+      "id": "m5-di-line-pie-p03",
+      "module": "m5",
+      "topic": "line-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In the Aravalli Cement chart, by how many ₹ crore did North Zone's Q3-to-Q4 jump exceed South Zone's Q3-to-Q4 jump?",
+      "data": {
+        "kind": "line",
+        "title": "Aravalli Cement Quarterly Revenue by Zone",
+        "columns": ["Quarter", "North Zone", "South Zone"],
+        "rows": [
+          ["Q1", 100, 160],
+          ["Q2", 130, 184],
+          ["Q3", 156, 207],
+          ["Q4", 195, 225]
+        ],
+        "unit": "₹ crore"
+      },
+      "answer": 21,
+      "check": "(195 - 156) - (225 - 207)",
+      "unit": "₹ crore",
+      "hint": "Find the absolute change from Q3 to Q4 for each zone, then subtract.",
+      "solutionSteps": [
+        "North Zone Q3-to-Q4 jump = 195 - 156 = ₹39 crore.",
+        "South Zone Q3-to-Q4 jump = 225 - 207 = ₹18 crore.",
+        "Difference = 39 - 18 = ₹21 crore."
+      ],
+      "commonMistake": "Comparing Q4 levels (225 - 195 = 30) instead of Q3-to-Q4 jumps.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["line-chart", "slope"]
+    },
+    {
+      "id": "m5-di-line-pie-p04",
+      "module": "m5",
+      "topic": "line-charts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the percentage growth in combined (North + South) revenue for Aravalli Cement from Q1 to Q3? (Round to 1 decimal place.)",
+      "data": {
+        "kind": "line",
+        "title": "Aravalli Cement Quarterly Revenue by Zone",
+        "columns": ["Quarter", "North Zone", "South Zone"],
+        "rows": [
+          ["Q1", 100, 160],
+          ["Q2", 130, 184],
+          ["Q3", 156, 207],
+          ["Q4", 195, 225]
+        ],
+        "unit": "₹ crore"
+      },
+      "answer": 39.6,
+      "check": "round(pct_change(100+160, 156+207), 1)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "Add North and South for Q1 (260) and Q3 (363), then compute percentage growth.",
+      "solutionSteps": [
+        "Q1 combined = 100 + 160 = ₹260 crore; Q3 combined = 156 + 207 = ₹363 crore.",
+        "Increase = 363 - 260 = ₹103 crore.",
+        "Growth % = (103 / 260) x 100 = 39.615%, which rounds to 39.6%."
+      ],
+      "commonMistake": "Averaging the North (56%) and South (29.4%) growth rates instead of weighting by their Q1 bases.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 65,
+      "tags": ["line-chart", "weighted-growth"]
+    },
+    {
+      "id": "m5-di-line-pie-p05",
+      "module": "m5",
+      "topic": "dual-axes",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "The dual-axis series for Deccan Freight shows Revenue (₹ crore) and EBITDA Margin (%). What was Deccan Freight's absolute EBITDA in ₹ crore in FY23?",
+      "data": {
+        "kind": "line",
+        "title": "Deccan Freight: Revenue (₹ cr) & EBITDA Margin (%)",
+        "columns": ["Year", "Revenue (₹ cr)", "EBITDA Margin (%)"],
+        "rows": [
+          ["FY22", 400, 12.0],
+          ["FY23", 480, 15.0],
+          ["FY24", 550, 14.0],
+          ["FY25", 650, 16.0]
+        ],
+        "unit": "₹ cr / %"
+      },
+      "answer": 72,
+      "check": "480 * 0.15",
+      "unit": "₹ crore",
+      "hint": "EBITDA = Revenue x EBITDA Margin. In FY23, Revenue is ₹480 crore and Margin is 15%.",
+      "solutionSteps": [
+        "Read FY23 Revenue = ₹480 crore and FY23 EBITDA Margin = 15.0%.",
+        "FY23 EBITDA = 480 x 0.15 = 48 + 24 = ₹72 crore."
+      ],
+      "commonMistake": "Dividing Revenue by Margin or treating 15.0 as ₹15 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["dual-axis", "margins"]
+    },
+    {
+      "id": "m5-di-line-pie-p06",
+      "module": "m5",
+      "topic": "dual-axes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "From FY23 to FY24, Deccan Freight's EBITDA Margin fell from 15.0% to 14.0%. By how much did absolute EBITDA (in ₹ crore) change from FY23 to FY24?",
+      "data": {
+        "kind": "line",
+        "title": "Deccan Freight: Revenue (₹ cr) & EBITDA Margin (%)",
+        "columns": ["Year", "Revenue (₹ cr)", "EBITDA Margin (%)"],
+        "rows": [
+          ["FY22", 400, 12.0],
+          ["FY23", 480, 15.0],
+          ["FY24", 550, 14.0],
+          ["FY25", 650, 16.0]
+        ],
+        "unit": "₹ cr / %"
+      },
+      "options": [
+        "5.0 ₹ crore increase",
+        "5.0 ₹ crore decrease",
+        "1.0 ₹ crore decrease",
+        "10.5 ₹ crore increase"
+      ],
+      "correctIndex": 0,
+      "check": "550*0.14 - 480*0.15",
+      "unit": "₹ crore",
+      "hint": "Compute FY24 EBITDA = 550 x 14% and compare it with FY23 EBITDA = 72.",
+      "solutionSteps": [
+        "FY23 EBITDA = 480 x 0.15 = ₹72 crore.",
+        "FY24 EBITDA = 550 x 0.14 = 55 + 22 = ₹77 crore.",
+        "Change = 77 - 72 = +₹5.0 crore (an increase despite the 1 pp margin drop)."
+      ],
+      "commonMistake": "Assuming that because EBITDA margin fell by 1 percentage point, absolute EBITDA also fell.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["dual-axis", "margins"]
+    },
+    {
+      "id": "m5-di-line-pie-p07",
+      "module": "m5",
+      "topic": "dual-axes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the percentage growth in Deccan Freight's absolute EBITDA from FY22 to FY25? (Round to 2 decimal places.)",
+      "data": {
+        "kind": "line",
+        "title": "Deccan Freight: Revenue (₹ cr) & EBITDA Margin (%)",
+        "columns": ["Year", "Revenue (₹ cr)", "EBITDA Margin (%)"],
+        "rows": [
+          ["FY22", 400, 12.0],
+          ["FY23", 480, 15.0],
+          ["FY24", 550, 14.0],
+          ["FY25", 650, 16.0]
+        ],
+        "unit": "₹ cr / %"
+      },
+      "answer": 116.67,
+      "check": "round(pct_change(400*0.12, 650*0.16), 2)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "Find FY22 EBITDA (400 x 12%) and FY25 EBITDA (650 x 16%), then compute percentage change.",
+      "solutionSteps": [
+        "FY22 EBITDA = 400 x 0.12 = ₹48 crore.",
+        "FY25 EBITDA = 650 x 0.16 = 65 + 39 = ₹104 crore.",
+        "Growth = (104 - 48) / 48 x 100 = 56 / 48 x 100 = 7 / 6 x 100 = 116.67%."
+      ],
+      "commonMistake": "Computing revenue growth (62.5%) or margin growth (33.3%) and adding them instead of multiplying.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["dual-axis", "growth"]
+    },
+    {
+      "id": "m5-di-line-pie-p08",
+      "module": "m5",
+      "topic": "dual-axes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the Deccan Freight chart, which financial year saw the largest absolute ₹ crore increase in EBITDA over the previous year?",
+      "data": {
+        "kind": "line",
+        "title": "Deccan Freight: Revenue (₹ cr) & EBITDA Margin (%)",
+        "columns": ["Year", "Revenue (₹ cr)", "EBITDA Margin (%)"],
+        "rows": [
+          ["FY22", 400, 12.0],
+          ["FY23", 480, 15.0],
+          ["FY24", 550, 14.0],
+          ["FY25", 650, 16.0]
+        ],
+        "unit": "₹ cr / %"
+      },
+      "options": [
+        "FY23",
+        "FY24",
+        "FY25",
+        "FY23 and FY25 tied"
+      ],
+      "correctIndex": 2,
+      "hint": "Calculate EBITDA for all four years (48, 72, 77, 104) and compare the year-on-year rupee differences.",
+      "solutionSteps": [
+        "EBITDA by year: FY22 = 48, FY23 = 72, FY24 = 77, FY25 = 104 (all in ₹ crore).",
+        "YoY jumps: FY23 = +24, FY24 = +5, FY25 = +27. Thus FY25 had the largest rupee jump (+₹27 crore)."
+      ],
+      "commonMistake": "Picking FY23 because the margin jumped +3 percentage points vs +2 percentage points in FY25, ignoring that FY25 had a larger revenue base.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 70,
+      "tags": ["dual-axis", "margins"]
+    },
+    {
+      "id": "m5-di-line-pie-p09",
+      "module": "m5",
+      "topic": "pie-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "The pie chart shows Sahyadri Dairy's FY25 operating cost breakdown (Total = ₹1,200 crore) in degrees. What is the Raw Milk cost in ₹ crore?",
+      "data": {
+        "kind": "pie",
+        "title": "Sahyadri Dairy FY25 Cost Breakdown (Total = ₹1,200 crore)",
+        "columns": ["Cost Head", "Angle"],
+        "rows": [
+          ["Raw Milk", 144],
+          ["Packaging", 54],
+          ["Logistics & Cold Chain", 72],
+          ["Processing & Power", 54],
+          ["Admin & Overheads", 36]
+        ],
+        "unit": "degrees"
+      },
+      "answer": 480,
+      "check": "1200 * 144 / 360",
+      "unit": "₹ crore",
+      "hint": "Convert 144 degrees to a fraction of 360 degrees (144 / 360 = 2/5 = 40%), then multiply by ₹1,200 crore.",
+      "solutionSteps": [
+        "Share % = 144 / 3.6 = 40% (or 144 / 360 = 2 / 5).",
+        "Raw Milk cost = 0.40 x 1,200 = ₹480 crore."
+      ],
+      "commonMistake": "Reading 144 degrees as ₹144 crore or 14.4%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["pie-chart", "degrees"]
+    },
+    {
+      "id": "m5-di-line-pie-p10",
+      "module": "m5",
+      "topic": "pie-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the Sahyadri Dairy pie chart, what percentage of total operating cost is Logistics & Cold Chain?",
+      "data": {
+        "kind": "pie",
+        "title": "Sahyadri Dairy FY25 Cost Breakdown (Total = ₹1,200 crore)",
+        "columns": ["Cost Head", "Angle"],
+        "rows": [
+          ["Raw Milk", 144],
+          ["Packaging", 54],
+          ["Logistics & Cold Chain", 72],
+          ["Processing & Power", 54],
+          ["Admin & Overheads", 36]
+        ],
+        "unit": "degrees"
+      },
+      "options": [
+        "15.0%",
+        "20.0%",
+        "25.0%",
+        "72.0%"
+      ],
+      "correctIndex": 1,
+      "check": "72 / 3.6",
+      "unit": "%",
+      "hint": "10% is 36 degrees, so 72 degrees is double 10%.",
+      "solutionSteps": [
+        "Logistics & Cold Chain angle = 72 degrees.",
+        "Percent = 72 / 3.6 = 20.0%."
+      ],
+      "commonMistake": "Confusing degrees (72) with percentage (72%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["pie-chart", "degrees"]
+    },
+    {
+      "id": "m5-di-line-pie-p11",
+      "module": "m5",
+      "topic": "pie-charts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In Sahyadri Dairy's FY25 cost pie chart (Total = ₹1,200 crore), by how many ₹ crore does Raw Milk exceed Packaging and Admin & Overheads combined?",
+      "data": {
+        "kind": "pie",
+        "title": "Sahyadri Dairy FY25 Cost Breakdown (Total = ₹1,200 crore)",
+        "columns": ["Cost Head", "Angle"],
+        "rows": [
+          ["Raw Milk", 144],
+          ["Packaging", 54],
+          ["Logistics & Cold Chain", 72],
+          ["Processing & Power", 54],
+          ["Admin & Overheads", 36]
+        ],
+        "unit": "degrees"
+      },
+      "answer": 180,
+      "check": "1200 * (144 - 54 - 36) / 360",
+      "unit": "₹ crore",
+      "hint": "Subtract the angles first (144 - 54 - 36 = 54 degrees), then convert 54 degrees to ₹ crore.",
+      "solutionSteps": [
+        "Packaging + Admin & Overheads = 54 + 36 = 90 degrees.",
+        "Difference in angle = 144 - 90 = 54 degrees (which is 54 / 3.6 = 15%).",
+        "Value = 15% of 1,200 = ₹180 crore."
+      ],
+      "commonMistake": "Converting each slice to ₹ crore separately and rounding early, or forgetting one of the two combined slices.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["pie-chart", "degrees"]
+    },
+    {
+      "id": "m5-di-line-pie-p12",
+      "module": "m5",
+      "topic": "pie-charts",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "If Sahyadri Dairy's Packaging cost increases by 20% next year while all other cost heads remain unchanged in ₹ crore, what will be Packaging's new share (%) of total cost?",
+      "data": {
+        "kind": "pie",
+        "title": "Sahyadri Dairy FY25 Cost Breakdown (Total = ₹1,200 crore)",
+        "columns": ["Cost Head", "Angle"],
+        "rows": [
+          ["Raw Milk", 144],
+          ["Packaging", 54],
+          ["Logistics & Cold Chain", 72],
+          ["Processing & Power", 54],
+          ["Admin & Overheads", 36]
+        ],
+        "unit": "degrees"
+      },
+      "options": [
+        "18.0% (just 15% x 1.20)",
+        "17.5%",
+        "16.7%",
+        "19.2%"
+      ],
+      "correctIndex": 1,
+      "check": "round(pct(1200*(54/360)*1.20, 1200 + 1200*(54/360)*0.20), 1)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "When Packaging grows by 20%, the total pie also grows by that rupee amount! Packaging was 15% of 1,200 = ₹180 crore.",
+      "solutionSteps": [
+        "FY25 Packaging = (54 / 360) x 1,200 = 15% x 1,200 = ₹180 crore.",
+        "20% increase = +₹36 crore, so new Packaging = ₹216 crore and new Total = 1,200 + 36 = ₹1,236 crore.",
+        "New share = (216 / 1,236) x 100 = 17.48%, which rounds to 17.5%."
+      ],
+      "commonMistake": "Multiplying 15% x 1.20 = 18.0%, forgetting that the denominator (total cost) also increases from ₹1,200 crore to ₹1,236 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": ["pie-chart", "reweighting"]
+    },
+    {
+      "id": "m5-di-line-pie-p13",
+      "module": "m5",
+      "topic": "two-pie",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "The table compares two pie charts for Cauvery Auto Components: FY24 (Total = ₹1,000 crore) and FY25 (Total = ₹1,400 crore). What was Exports revenue in ₹ crore in FY25?",
+      "data": {
+        "kind": "table",
+        "title": "Cauvery Auto Components Revenue Mix (FY24: ₹1,000 cr | FY25: ₹1,400 cr)",
+        "columns": ["Segment", "FY24 Share (%)", "FY25 Share (%)"],
+        "rows": [
+          ["OEM Domestic", 50, 45],
+          ["Aftermarket", 30, 25],
+          ["Exports", 20, 30]
+        ],
+        "unit": "%"
+      },
+      "answer": 420,
+      "check": "1400 * 0.30",
+      "unit": "₹ crore",
+      "hint": "Multiply FY25 Exports share (30%) by FY25 Total Revenue (₹1,400 crore).",
+      "solutionSteps": [
+        "FY25 Total Revenue = ₹1,400 crore; FY25 Exports share = 30%.",
+        "Exports revenue = 0.30 x 1,400 = ₹420 crore."
+      ],
+      "commonMistake": "Using the FY24 total (₹1,000 crore) instead of the FY25 total (₹1,400 crore).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["two-pie", "share"]
+    },
+    {
+      "id": "m5-di-line-pie-p14",
+      "module": "m5",
+      "topic": "two-pie",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "For Cauvery Auto Components (FY24 Total = ₹1,000 cr; FY25 Total = ₹1,400 cr), by what percentage did Aftermarket revenue (in ₹ crore) change from FY24 to FY25?",
+      "data": {
+        "kind": "table",
+        "title": "Cauvery Auto Components Revenue Mix (FY24: ₹1,000 cr | FY25: ₹1,400 cr)",
+        "columns": ["Segment", "FY24 Share (%)", "FY25 Share (%)"],
+        "rows": [
+          ["OEM Domestic", 50, 45],
+          ["Aftermarket", 30, 25],
+          ["Exports", 20, 30]
+        ],
+        "unit": "%"
+      },
+      "options": [
+        "16.7% increase",
+        "16.7% decrease",
+        "5.0% decrease",
+        "40.0% increase"
+      ],
+      "correctIndex": 0,
+      "check": "round(pct_change(1000*0.30, 1400*0.25), 1)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "Compute absolute Aftermarket revenue in FY24 (30% of 1,000) and FY25 (25% of 1,400).",
+      "solutionSteps": [
+        "FY24 Aftermarket = 30% x 1,000 = ₹300 crore.",
+        "FY25 Aftermarket = 25% x 1,400 = ₹350 crore.",
+        "Change = (350 - 300) / 300 x 100 = +16.67%, i.e., 16.7% increase."
+      ],
+      "commonMistake": "Seeing share drop from 30% to 25% and answering '5% decrease' or '16.7% decrease' without checking the larger FY25 pie total.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["two-pie", "growth"]
+    },
+    {
+      "id": "m5-di-line-pie-p15",
+      "module": "m5",
+      "topic": "two-pie",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "For Cauvery Auto Components (FY24 Total = ₹1,000 cr; FY25 Total = ₹1,400 cr), what is the ratio of FY25 Exports revenue to FY24 OEM Domestic revenue? (Express as a decimal.)",
+      "data": {
+        "kind": "table",
+        "title": "Cauvery Auto Components Revenue Mix (FY24: ₹1,000 cr | FY25: ₹1,400 cr)",
+        "columns": ["Segment", "FY24 Share (%)", "FY25 Share (%)"],
+        "rows": [
+          ["OEM Domestic", 50, 45],
+          ["Aftermarket", 30, 25],
+          ["Exports", 20, 30]
+        ],
+        "unit": "%"
+      },
+      "answer": 0.84,
+      "check": "(1400*0.30) / (1000*0.50)",
+      "unit": "ratio",
+      "hint": "Find FY25 Exports (₹420 cr) and FY24 OEM Domestic (₹500 cr), then divide 420 by 500.",
+      "solutionSteps": [
+        "FY25 Exports = 30% x 1,400 = ₹420 crore.",
+        "FY24 OEM Domestic = 50% x 1,000 = ₹500 crore.",
+        "Ratio = 420 / 500 = 0.84."
+      ],
+      "commonMistake": "Dividing shares directly (30 / 50 = 0.60) without multiplying by each year's total.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["two-pie", "ratio"]
+    },
+    {
+      "id": "m5-di-line-pie-p16",
+      "module": "m5",
+      "topic": "two-pie",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the Cauvery Auto Components two-pie comparison (FY24 Total = ₹1,000 cr; FY25 Total = ₹1,400 cr), which segment achieved the largest absolute ₹ crore increase from FY24 to FY25?",
+      "data": {
+        "kind": "table",
+        "title": "Cauvery Auto Components Revenue Mix (FY24: ₹1,000 cr | FY25: ₹1,400 cr)",
+        "columns": ["Segment", "FY24 Share (%)", "FY25 Share (%)"],
+        "rows": [
+          ["OEM Domestic", 50, 45],
+          ["Aftermarket", 30, 25],
+          ["Exports", 20, 30]
+        ],
+        "unit": "%"
+      },
+      "options": [
+        "OEM Domestic",
+        "Aftermarket",
+        "Exports",
+        "OEM Domestic and Exports tied"
+      ],
+      "correctIndex": 2,
+      "hint": "Exports gained 10 percentage points of share on a 40% larger pie; compute all three rupee changes to verify.",
+      "solutionSteps": [
+        "OEM Domestic: 500 -> 630 (+₹130 crore).",
+        "Aftermarket: 300 -> 350 (+₹50 crore).",
+        "Exports: 200 -> 420 (+₹220 crore). Exports had the largest absolute increase."
+      ],
+      "commonMistake": "Assuming OEM Domestic must have the largest rupee gain because it is the largest segment.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["two-pie", "comparison"]
+    },
+    {
+      "id": "m5-di-line-pie-p17",
+      "module": "m5",
+      "topic": "combo-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "The combination chart data for Konkan Renewables shows Installed Capacity (MW) and Revenue per MW (₹ lakh/MW). What was Konkan Renewables' total revenue in ₹ crore in FY24?",
+      "data": {
+        "kind": "bar",
+        "title": "Konkan Renewables: Capacity (MW) & Revenue per MW (₹ lakh/MW)",
+        "columns": ["Year", "Capacity (MW)", "Revenue per MW (₹ lakh)"],
+        "rows": [
+          ["FY22", 300, 70],
+          ["FY23", 400, 65],
+          ["FY24", 500, 62],
+          ["FY25", 600, 60]
+        ],
+        "unit": "MW / ₹ lakh"
+      },
+      "answer": 310,
+      "check": "500 * 62 / 100",
+      "unit": "₹ crore",
+      "hint": "Multiply MW by ₹ lakh/MW to get ₹ lakh, then divide by 100 to convert to ₹ crore.",
+      "solutionSteps": [
+        "FY24 Capacity = 500 MW; Revenue per MW = ₹62 lakh.",
+        "Total revenue in ₹ lakh = 500 x 62 = 31,000 ₹ lakh.",
+        "Convert to ₹ crore: 31,000 / 100 = ₹310 crore."
+      ],
+      "commonMistake": "Forgetting to divide by 100 and reporting 31,000 ₹ crore instead of ₹310 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["combo-chart", "units"]
+    },
+    {
+      "id": "m5-di-line-pie-p18",
+      "module": "m5",
+      "topic": "combo-charts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "For Konkan Renewables, by what percentage did total revenue (in ₹ crore) grow from FY22 to FY25?",
+      "data": {
+        "kind": "bar",
+        "title": "Konkan Renewables: Capacity (MW) & Revenue per MW (₹ lakh/MW)",
+        "columns": ["Year", "Capacity (MW)", "Revenue per MW (₹ lakh)"],
+        "rows": [
+          ["FY22", 300, 70],
+          ["FY23", 400, 65],
+          ["FY24", 500, 62],
+          ["FY25", 600, 60]
+        ],
+        "unit": "MW / ₹ lakh"
+      },
+      "options": [
+        "100.0% (capacity doubled)",
+        "71.4%",
+        "85.7%",
+        "41.7%"
+      ],
+      "correctIndex": 1,
+      "check": "round(pct_change(300*70, 600*60), 1)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "Capacity doubled (2.0x), while revenue per MW fell from 70 to 60 (6/7x). Multiply 2.0 x (6/7).",
+      "solutionSteps": [
+        "FY22 Revenue = 300 x 70 / 100 = ₹210 crore.",
+        "FY25 Revenue = 600 x 60 / 100 = ₹360 crore.",
+        "Growth = (360 - 210) / 210 x 100 = 150 / 210 x 100 = 5 / 7 x 100 = 71.4%."
+      ],
+      "commonMistake": "Subtracting the -14.3% drop in Revenue/MW from +100% capacity growth (+85.7%) instead of multiplying 2.0 x (60/70) = 1.714.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["combo-chart", "growth"]
+    },
+    {
+      "id": "m5-di-line-pie-p19",
+      "module": "m5",
+      "topic": "combo-charts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "For Konkan Renewables, in which year did total revenue (in ₹ crore) grow by the smallest percentage over the previous year?",
+      "data": {
+        "kind": "bar",
+        "title": "Konkan Renewables: Capacity (MW) & Revenue per MW (₹ lakh/MW)",
+        "columns": ["Year", "Capacity (MW)", "Revenue per MW (₹ lakh)"],
+        "rows": [
+          ["FY22", 300, 70],
+          ["FY23", 400, 65],
+          ["FY24", 500, 62],
+          ["FY25", 600, 60]
+        ],
+        "unit": "MW / ₹ lakh"
+      },
+      "options": [
+        "FY23",
+        "FY24",
+        "FY25",
+        "FY24 and FY25 tied"
+      ],
+      "correctIndex": 2,
+      "hint": "Total revenue is 210, 260, 310, 360 ₹ crore—notice it increases by +50 crore every year!",
+      "solutionSteps": [
+        "Total revenues (₹ crore): FY22 = 210, FY23 = 260, FY24 = 310, FY25 = 360.",
+        "Each year adds exactly +₹50 crore.",
+        "Because the base gets larger each year, +50 / 310 (16.1%) in FY25 is smaller than +50 / 260 (19.2%) in FY24 and +50 / 210 (23.8%) in FY23."
+      ],
+      "commonMistake": "Assuming equal +₹50 crore jumps mean equal percentage growth rates.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["combo-chart", "slope", "growth"]
+    },
+    {
+      "id": "m5-di-line-pie-p20",
+      "module": "m5",
+      "topic": "line-charts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Notice the irregular x-axis years in Marwar Retail's revenue chart (2019, 2021, 2024). What was the CAGR (%) of Marwar Retail's revenue from 2019 to 2021?",
+      "data": {
+        "kind": "line",
+        "title": "Marwar Retail Revenue (Irregular X-Axis Years)",
+        "columns": ["Year", "Revenue (₹ cr)"],
+        "rows": [
+          ["2019", 400],
+          ["2021", 576],
+          ["2024", 1000]
+        ],
+        "unit": "₹ crore"
+      },
+      "answer": 20.0,
+      "check": "round(cagr(400, 576, 2)*100, 1)",
+      "unit": "%",
+      "hint": "From 2019 to 2021 is 2 years (not 1!). Divide 576 / 400 = 1.44, then take the square root.",
+      "solutionSteps": [
+        "Time gap = 2021 - 2019 = 2 years.",
+        "Ratio = 576 / 400 = 1.44.",
+        "CAGR = sqrt(1.44) - 1 = 1.20 - 1 = 20.0%."
+      ],
+      "commonMistake": "Treating adjacent points on the x-axis as 1 year apart and answering 44.0% (or dividing 44% by 2 to get 22%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["line-chart", "gaps", "cagr"]
+    },
+    {
+      "id": "m5-di-line-pie-p21",
+      "module": "m5",
+      "topic": "estimation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "From the chart for Marwar Retail, FY25 Revenue is ₹1,960 crore and Operating Profit is ₹287 crore. Using option-spread estimation, what is the Operating Margin?",
+      "data": {
+        "kind": "bar",
+        "title": "Marwar Retail FY25 Operating Snapshot",
+        "columns": ["Metric", "Amount"],
+        "rows": [
+          ["Revenue", 1960],
+          ["Operating Profit", 287]
+        ],
+        "unit": "₹ crore"
+      },
+      "options": [
+        "11.2%",
+        "14.6%",
+        "17.8%",
+        "21.4%"
+      ],
+      "correctIndex": 1,
+      "check": "round(pct(287, 1960), 1)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "The options are >3 percentage points apart. Round 1,960 to 2,000 and 287 to 290.",
+      "solutionSteps": [
+        "Options are widely spaced (~3.2 pp apart), so 2 significant figures suffice.",
+        "287 / 1,960 is close to 290 / 2,000 = 14.5%.",
+        "Exact check: 287 / 1,960 x 100 = 14.64%, matching 14.6%."
+      ],
+      "commonMistake": "Wasting 60 seconds doing long division 287 / 1960 when 290 / 2000 = 14.5% already isolates option B.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["estimation", "margins"]
+    },
+    {
+      "id": "m5-di-line-pie-p22",
+      "module": "m5",
+      "topic": "skip-rule",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You are taking a timed 60-minute OA without an on-screen calculator (negative marking applies). Inside a 4-question DI set, which question should you skip on the first pass under the DI Skip Rule?",
+      "options": [
+        "A question requiring 5 cross-table ratios with MCQ options 14.1%, 14.3%, 14.5%, 14.7%",
+        "A pie-chart question asking for the ₹ value of a 90-degree slice out of ₹1,600 crore",
+        "A line-chart question asking which year had the largest absolute rupee jump",
+        "A margin question with options 11.2%, 14.6%, 17.8%, 21.4%"
+      ],
+      "correctIndex": 0,
+      "hint": "Skip questions that combine high calculation load (4+ multi-step divisions) with tight option spreads (<2% apart).",
+      "solutionSteps": [
+        "Options 14.1%, 14.3%, 14.5%, 14.7% are ~1.4% apart relative to 14.5%, so rough rounding cannot separate them.",
+        "Combined with 5 cross-table ratios and no calculator, that single question could burn 3+ minutes.",
+        "Flag and skip it first, bank the three fast questions in the set, and return only if time permits."
+      ],
+      "commonMistake": "Getting stubborn on a tight-option, multi-step trap and running out of time for easy questions later in the test.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["skip-rule", "exam-strategy"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m5-di-line-pie-q01",
+      "module": "m5",
+      "topic": "combo-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "The line chart tracks Satpura Steel's quarterly Output (in thousand tonnes) and Average Price (in ₹ per tonne). What was Satpura Steel's total revenue in Q2 in ₹ crore?",
+      "data": {
+        "kind": "line",
+        "title": "Satpura Steel: Output (000 tonnes) & Price (₹/tonne)",
+        "columns": ["Quarter", "Output (000 tonnes)", "Price (₹/tonne)"],
+        "rows": [
+          ["Q1", 80, 50000],
+          ["Q2", 90, 52000],
+          ["Q3", 100, 48000],
+          ["Q4", 110, 50000]
+        ],
+        "unit": "000 tonnes / ₹"
+      },
+      "answer": 468,
+      "check": "90 * 1000 * 52000 / 10000000",
+      "unit": "₹ crore",
+      "hint": "1 crore = 10^7. Note that 1,000 tonnes x ₹50,000/tonne = ₹5 crore.",
+      "solutionSteps": [
+        "Q2 Output = 90,000 tonnes; Q2 Price = ₹52,000 per tonne.",
+        "Revenue = 90,000 x 52,000 = ₹4,68,00,00,000 = ₹468 crore."
+      ],
+      "commonMistake": "Miscounting zeros when converting tonnes x ₹/tonne into ₹ crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["combo-chart", "units"]
+    },
+    {
+      "id": "m5-di-line-pie-q02",
+      "module": "m5",
+      "topic": "line-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the Satpura Steel chart, which quarter-on-quarter transition had the highest percentage growth in Output (000 tonnes)?",
+      "data": {
+        "kind": "line",
+        "title": "Satpura Steel: Output (000 tonnes) & Price (₹/tonne)",
+        "columns": ["Quarter", "Output (000 tonnes)", "Price (₹/tonne)"],
+        "rows": [
+          ["Q1", 80, 50000],
+          ["Q2", 90, 52000],
+          ["Q3", 100, 48000],
+          ["Q4", 110, 50000]
+        ],
+        "unit": "000 tonnes / ₹"
+      },
+      "options": [
+        "Q1 to Q2",
+        "Q2 to Q3",
+        "Q3 to Q4",
+        "All three transitions are equal"
+      ],
+      "correctIndex": 0,
+      "hint": "Output rises by +10 thousand tonnes every quarter. The smallest base gives the highest percentage growth.",
+      "solutionSteps": [
+        "Q1 to Q2: 10 / 80 = 12.5%.",
+        "Q2 to Q3: 10 / 90 = 11.1%.",
+        "Q3 to Q4: 10 / 100 = 10.0%. Highest is Q1 to Q2."
+      ],
+      "commonMistake": "Seeing a constant +10 rise (straight line) and picking 'All three transitions are equal'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["line-chart", "slope"]
+    },
+    {
+      "id": "m5-di-line-pie-q03",
+      "module": "m5",
+      "topic": "combo-charts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "For Satpura Steel, what is the percentage growth in total revenue (₹ crore) from Q1 to Q4?",
+      "data": {
+        "kind": "line",
+        "title": "Satpura Steel: Output (000 tonnes) & Price (₹/tonne)",
+        "columns": ["Quarter", "Output (000 tonnes)", "Price (₹/tonne)"],
+        "rows": [
+          ["Q1", 80, 50000],
+          ["Q2", 90, 52000],
+          ["Q3", 100, 48000],
+          ["Q4", 110, 50000]
+        ],
+        "unit": "000 tonnes / ₹"
+      },
+      "answer": 37.5,
+      "check": "pct_change(80*50000, 110*50000)",
+      "unit": "%",
+      "hint": "Price is ₹50,000/tonne in both Q1 and Q4, so revenue grows at the exact same rate as output!",
+      "solutionSteps": [
+        "Price is ₹50,000 in both Q1 and Q4, so it cancels out.",
+        "Output grew from 80 to 110: (110 - 80) / 80 x 100 = 30 / 80 x 100 = 37.5%."
+      ],
+      "commonMistake": "Computing full 9-digit rupee totals for Q1 and Q4 instead of noticing Price is identical.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["combo-chart", "shortcut"]
+    },
+    {
+      "id": "m5-di-line-pie-q04",
+      "module": "m5",
+      "topic": "pie-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "The pie chart shows Malabar Spices' FY25 Export Revenue by region (Total = ₹720 crore) in degrees. What was Middle East export revenue in ₹ crore?",
+      "data": {
+        "kind": "pie",
+        "title": "Malabar Spices FY25 Export Mix (Total = ₹720 crore)",
+        "columns": ["Region", "Angle"],
+        "rows": [
+          ["Middle East", 126],
+          ["Europe", 90],
+          ["North America", 72],
+          ["Asia-Pacific", 54],
+          ["Rest of World", 18]
+        ],
+        "unit": "degrees"
+      },
+      "answer": 252,
+      "check": "720 * 126 / 360",
+      "unit": "₹ crore",
+      "hint": "Notice 720 / 360 = 2! Every 1 degree equals ₹2 crore.",
+      "solutionSteps": [
+        "Total is ₹720 crore and full circle is 360 degrees, so 1 degree = 720 / 360 = ₹2 crore.",
+        "Middle East = 126 degrees x 2 = ₹252 crore."
+      ],
+      "commonMistake": "Converting 126 degrees to 35% and then making a multiplication slip on 0.35 x 720.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["pie-chart", "degrees"]
+    },
+    {
+      "id": "m5-di-line-pie-q05",
+      "module": "m5",
+      "topic": "pie-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In Malabar Spices' FY25 export pie chart, what percentage of total exports came from Europe and Asia-Pacific combined?",
+      "data": {
+        "kind": "pie",
+        "title": "Malabar Spices FY25 Export Mix (Total = ₹720 crore)",
+        "columns": ["Region", "Angle"],
+        "rows": [
+          ["Middle East", 126],
+          ["Europe", 90],
+          ["North America", 72],
+          ["Asia-Pacific", 54],
+          ["Rest of World", 18]
+        ],
+        "unit": "degrees"
+      },
+      "options": [
+        "35.0%",
+        "40.0%",
+        "45.0%",
+        "50.0%"
+      ],
+      "correctIndex": 1,
+      "check": "(90 + 54) / 3.6",
+      "unit": "%",
+      "hint": "Add the angles (90 + 54 = 144 degrees) and divide by 3.6.",
+      "solutionSteps": [
+        "Combined angle = 90 + 54 = 144 degrees.",
+        "Percent = 144 / 3.6 = 40.0%."
+      ],
+      "commonMistake": "Dividing by 360 and forgetting to multiply by 100 (0.40).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["pie-chart", "degrees"]
+    },
+    {
+      "id": "m5-di-line-pie-q06",
+      "module": "m5",
+      "topic": "pie-charts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In Malabar Spices' FY25 export pie chart (Total = ₹720 crore), by how many ₹ crore does North America exceed Rest of World?",
+      "data": {
+        "kind": "pie",
+        "title": "Malabar Spices FY25 Export Mix (Total = ₹720 crore)",
+        "columns": ["Region", "Angle"],
+        "rows": [
+          ["Middle East", 126],
+          ["Europe", 90],
+          ["North America", 72],
+          ["Asia-Pacific", 54],
+          ["Rest of World", 18]
+        ],
+        "unit": "degrees"
+      },
+      "answer": 108,
+      "check": "720 * (72 - 18) / 360",
+      "unit": "₹ crore",
+      "hint": "Angle difference = 72 - 18 = 54 degrees. Since 1 degree = ₹2 crore, multiply 54 x 2.",
+      "solutionSteps": [
+        "Angle difference = 72 - 18 = 54 degrees.",
+        "Value = 54 x (720 / 360) = 54 x 2 = ₹108 crore."
+      ],
+      "commonMistake": "Computing the ratio (72 / 18 = 4) instead of the rupee difference.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["pie-chart", "degrees"]
+    },
+    {
+      "id": "m5-di-line-pie-q07",
+      "module": "m5",
+      "topic": "two-pie",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "The table compares two cost pie charts for Vindhya Logistics: FY24 (Total = ₹600 crore) and FY25 (Total = ₹800 crore). How did Fuel cost (in ₹ crore) change from FY24 to FY25?",
+      "data": {
+        "kind": "table",
+        "title": "Vindhya Logistics Cost Mix (FY24: ₹600 cr | FY25: ₹800 cr)",
+        "columns": ["Cost Head", "FY24 Share (%)", "FY25 Share (%)"],
+        "rows": [
+          ["Fuel", 45, 40],
+          ["Driver Wages", 30, 35],
+          ["Maintenance & Tolls", 25, 25]
+        ],
+        "unit": "%"
+      },
+      "options": [
+        "18.5% increase",
+        "11.1% decrease",
+        "5.0% decrease",
+        "33.3% increase"
+      ],
+      "correctIndex": 0,
+      "check": "round(pct_change(600*0.45, 800*0.40), 1)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "FY24 Fuel = 45% of 600 = 270; FY25 Fuel = 40% of 800 = 320.",
+      "solutionSteps": [
+        "FY24 Fuel = 0.45 x 600 = ₹270 crore.",
+        "FY25 Fuel = 0.40 x 800 = ₹320 crore.",
+        "Change = (320 - 270) / 270 x 100 = 50 / 270 x 100 = +18.5% increase."
+      ],
+      "commonMistake": "Seeing Fuel share drop from 45% to 40% and assuming Fuel cost fell.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["two-pie", "growth"]
+    },
+    {
+      "id": "m5-di-line-pie-q08",
+      "module": "m5",
+      "topic": "two-pie",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "For Vindhya Logistics (FY24 Total = ₹600 cr; FY25 Total = ₹800 cr), what is the absolute increase in Driver Wages (in ₹ crore) from FY24 to FY25?",
+      "data": {
+        "kind": "table",
+        "title": "Vindhya Logistics Cost Mix (FY24: ₹600 cr | FY25: ₹800 cr)",
+        "columns": ["Cost Head", "FY24 Share (%)", "FY25 Share (%)"],
+        "rows": [
+          ["Fuel", 45, 40],
+          ["Driver Wages", 30, 35],
+          ["Maintenance & Tolls", 25, 25]
+        ],
+        "unit": "%"
+      },
+      "answer": 100,
+      "check": "800*0.35 - 600*0.30",
+      "unit": "₹ crore",
+      "hint": "FY25 Driver Wages = 35% of 800; FY24 Driver Wages = 30% of 600.",
+      "solutionSteps": [
+        "FY24 Driver Wages = 0.30 x 600 = ₹180 crore.",
+        "FY25 Driver Wages = 0.35 x 800 = ₹280 crore.",
+        "Increase = 280 - 180 = ₹100 crore."
+      ],
+      "commonMistake": "Taking 5% of 800 (₹40 crore) instead of computing each year's value separately.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["two-pie", "difference"]
+    },
+    {
+      "id": "m5-di-line-pie-q09",
+      "module": "m5",
+      "topic": "combo-charts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "The multi-series line chart tracks a SaaS firm's Active Users (in lakh) and Annual ARPU (in ₹ per user/year). What was total revenue in ₹ crore in FY25?",
+      "data": {
+        "kind": "line",
+        "title": "Active Users (lakh) & Annual ARPU (₹/user/year)",
+        "columns": ["Year", "Users (lakh)", "ARPU (₹/user/year)"],
+        "rows": [
+          ["FY23", 40, 250],
+          ["FY24", 50, 260],
+          ["FY25", 60, 275]
+        ],
+        "unit": "lakh / ₹"
+      },
+      "options": [
+        "₹165 crore",
+        "₹1,650 crore",
+        "₹16.5 crore",
+        "₹150 crore"
+      ],
+      "correctIndex": 0,
+      "check": "60 * 275 / 100",
+      "unit": "₹ crore",
+      "hint": "Users (lakh) x ARPU (₹) = Revenue in ₹ lakh. Divide by 100 to get ₹ crore.",
+      "solutionSteps": [
+        "FY25 Users = 60 lakh; FY25 ARPU = ₹275.",
+        "Revenue in ₹ lakh = 60 x 275 = 16,500 ₹ lakh.",
+        "Convert to ₹ crore: 16,500 / 100 = ₹165 crore."
+      ],
+      "commonMistake": "Forgetting to divide by 100 (₹1,650 crore or ₹16,500 crore).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["combo-chart", "units"]
+    },
+    {
+      "id": "m5-di-line-pie-q10",
+      "module": "m5",
+      "topic": "estimation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A bar chart reports Gross Revenue of ₹1,485 crore and Net Profit of ₹192 crore. Using option-spread estimation, what is the Net Profit Margin?",
+      "data": {
+        "kind": "bar",
+        "title": "FY25 Profitability Snapshot",
+        "columns": ["Metric", "Value"],
+        "rows": [
+          ["Gross Revenue", 1485],
+          ["Net Profit", 192]
+        ],
+        "unit": "₹ crore"
+      },
+      "options": [
+        "9.4%",
+        "12.9%",
+        "16.5%",
+        "20.1%"
+      ],
+      "correctIndex": 1,
+      "check": "round(pct(192, 1485), 1)",
+      "tolerance": 0.1,
+      "unit": "%",
+      "hint": "Round 1,485 to 1,500 (+1%) and 192 to 195 (+1.5%). 195 / 1,500 = 13 / 100 = 13.0%.",
+      "solutionSteps": [
+        "Options are ~3.5 percentage points apart, so 2-sig-fig estimation is plenty.",
+        "192 / 1,485 is very close to 195 / 1,500 = 13.0%.",
+        "Exact check: 192 / 1,485 x 100 = 12.93%, matching 12.9%."
+      ],
+      "commonMistake": "Attempting exact long division 192 / 1,485 instead of rounding to 1,500.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["estimation", "margins"]
+    }
+  ]
+}
