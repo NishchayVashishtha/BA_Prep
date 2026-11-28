@@ -103,9 +103,9 @@ Topics not given a day in the master 13-day plan, and where they were placed (al
 - Base plan: 13 days; D1-D12 each about 8 h of study (480 min +/- 30), D13 is checklist and interview day.
 - Total lesson time in the outline: 73 h across 109 lessons; scheduled in the plan: about 63.4 h; reserve about 9.6 h.
 
-## Pilot + Batch 1 status (2026-11-28) — validator PASS
+## Pilot + Batch 1 & 2 status (2026-11-28) — validator PASS
 
-Ready: 28 of 109 lessons + diagnostic mock (32 Qs). Columns: status, lesson, priority, WE, practice, quiz, flashcards, interview (have/target).
+Ready: 37 of 109 lessons + diagnostic mock (32 Qs) + 3 Excel workbook pairs (`core`, `finance`, `dcf-build`). Columns: status, lesson, priority, WE, practice, quiz, flashcards (have/target).
 
 | status | lesson | P | WE | practice | quiz | flashcards |
 |---|---|---|---|---|---|---|
@@ -120,10 +120,17 @@ Ready: 28 of 109 lessons + diagnostic mock (32 Qs). Columns: status, lesson, pri
 | OK | m2-capm-wacc | P0 | 7/5 | 20/15 | 10/10 | 10/10 |
 | OK | m2-cash-flow-types | P0 | 8/5 | 16/15 | 10/10 | 10/10 |
 | OK | m2-dcf-step-by-step | P0 | 6/5 | 15/15 | 10/10 | 10/10 |
+| OK | m2-ev-equity-bridge | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
+| OK | m2-lbo-basics | P1 | 4/3 | 12/10 | 8/8 | 8/8 |
+| OK | m2-precedent-transactions | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
+| OK | m2-sotp | P1 | 4/3 | 12/10 | 8/8 | 8/8 |
 | OK | m2-terminal-value | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
+| OK | m2-trading-comps | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
 | OK | m2-tvm | P0 | 9/5 | 20/15 | 10/10 | 10/10 |
+| OK | m2-valuation-multiples | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
 | OK | m4-excel-core-functions | P0 | 7/5 | 18/15 | 10/10 | 10/10 |
 | OK | m4-excel-finance-functions | P0 | 7/5 | 24/15 | 10/10 | 10/10 |
+| OK | m4-excel-guided-dcf-build | P0 | 5/5 | 15/15 | 10/10 | 10/10 |
 | OK | m5-averages | P0 | 7/5 | 22/20 | 10/10 | 10/10 |
 | OK | m5-di-intro | P0 | 6/5 | 22/20 | 10/10 | 10/10 |
 | OK | m5-mixtures-alligation | P0 | 6/5 | 20/20 | 10/10 | 10/10 |
@@ -136,9 +143,11 @@ Ready: 28 of 109 lessons + diagnostic mock (32 Qs). Columns: status, lesson, pri
 | OK | m5-tsd | P0 | 7/5 | 20/20 | 10/10 | 10/10 |
 | OK | m6-blood-relations-direction | P0 | 7/5 | 20/20 | 10/10 | 10/10 |
 | OK | m6-series-coding | P0 | 7/5 | 20/20 | 10/10 | 10/10 |
+| OK | m7-grammar-sentence-correction | P0 | 6/5 | 30/15 | 10/10 | 10/10 |
 | OK | m7-para-jumbles-vocabulary | P0 | 6/5 | 15/15 | 10/10 | 10/10 |
+| OK | m7-reading-comprehension | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
 
-Every pilot lesson had an independent Haiku review pass, and every Batch 1 lesson had an independent review pass (re-solving worked examples and questions); errors found were fixed.
+Every pilot lesson had an independent Haiku review pass, and every Batch 1 & Batch 2 lesson had an independent review pass (re-solving worked examples and questions); errors found were fixed.
 
 ## Needs human check
 

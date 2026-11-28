@@ -1,0 +1,283 @@
+---
+id: m2-trading-comps
+module: m2
+title: Trading Comparables
+priority: P0
+estMinutes: 55
+prerequisites: [m2-ev-equity-bridge]
+days: [5]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Learn how to value a company using listed peers—from peer selection, LTM and NTM calendarisation, and outlier handling to applying multiples and bridging back to equity value.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Trading comparables (trading comps)** is a relative valuation method: similar listed companies should trade at similar valuation multiples after adjusting for growth, risk, and margins.
+- **Peer selection** comes first: filter by sector, geography, scale, business model, growth, and profitability, and document why each candidate is included or excluded.
+- **Consistency is non-negotiable**: Enterprise Value (EV) multiples (`EV/EBITDA`, `EV/EBIT`, `EV/Revenue`) match EV in the numerator with pre-debt operating metrics in the denominator; equity multiples (`P/E`, `P/B`) match market cap with post-debt equity metrics.
+- **LTM and NTM**: Last Twelve Months (LTM) uses reported historicals ($\text{FY}_{\text{last}} + \text{YTD}_{\text{current}} - \text{YTD}_{\text{prior}}$); Next Twelve Months (NTM) uses broker consensus forward estimates. When peers have different fiscal year-ends (e.g., March vs December), **calendarise** so every peer covers the same 12 months.
+- **Statistics and outliers**: Report min, Q1, median, mean, Q3, and max. Prefer the **median** (or trimmed mean) over the simple mean when one or two outliers skew the set.
+- **Valuation bridge**: $\text{Implied EV} = \text{Target Metric} \times \text{Peer Multiple}$, then $\text{Implied Equity Value} = \text{Implied EV} - \text{Debt} + \text{Cash} - \text{Minorities} - \text{Preferred}$, divided by diluted shares.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Explain the economic logic of relative valuation and why growth, risk, and margins drive differences in multiples.
+- Screen a universe of listed companies to build a defensible peer group, documenting inclusion and exclusion criteria.
+- Compute Market Cap, Enterprise Value, LTM metrics, and calendarised NTM/FY metrics for Indian and global peers.
+- Summarise a peer set using mean, median, and quartiles, and handle outliers without cherry-picking.
+- Apply peer multiples to a target company and bridge from implied EV to implied equity value and share price.
+- Benchmark a target company even when only two listed peers exist.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts build valuation models for M&A advisory, fundraising, and portfolio benchmarking. Clients rarely accept a standalone DCF in isolation—they always ask, *"What are listed peers trading at?"* Trading comps give an immediate market reality check against a DCF, anchor football-field valuation charts, and quickly expose whether a target's margin or growth profile justifies a premium or discount. In interviews, PS tests whether you can move beyond mechanically dividing two numbers and actually explain *why* one peer trades at 22x EV/EBITDA while another trades at 12x.
+
+## L0 Intuition
+
+Imagine you want to price a 3-BHK flat in Gurugram. You could build a 10-year rental DCF—or you could look at what three similar 3-BHK flats in the same society sold for this month, compute the average price per square foot, and multiply by your flat's area.
+
+That second approach is **trading comparables**. In corporate finance, instead of "price per square foot," we use **valuation multiples** such as $\text{EV/EBITDA}$, $\text{EV/Revenue}$, or $\text{P/E}$.
+
+Why do multiples differ across companies in the same sector? Just like two flats in the same neighbourhood can trade at different prices per square foot if one has a park view and newer fittings, two companies in the same sector trade at different multiples because of three fundamentals:
+
+1. **Growth**: faster-growing companies earn higher multiples because future cash flows are larger.
+2. **Margins & capital efficiency**: higher EBITDA margins or higher ROIC mean more cash flow per rupee of sales or capital.
+3. **Risk**: lower leverage, steadier demand, and stronger governance reduce the discount rate and raise the multiple.
+
+<Callout type="hinglish" title="Ek line mein">
+Trading comps = "padosi ke ghar ka rate per sq ft dekh kar apne ghar ki keemat lagana"—bas yahan sq ft ki jagah EBITDA ya Revenue hota hai.
+</Callout>
+
+## L1 Mechanics
+
+### 1. The 5-step trading comps workflow
+
+1. **Select the peer universe**: Screen listed companies by industry, geography, business model, and size.
+2. **Gather market & financial data**: Share price, diluted shares, debt, cash, minority interest, revenue, EBITDA, EBIT, and net income.
+3. **Standardise the numbers**: Adjust for non-recurring items, compute LTM or NTM figures, and calendarise mismatched fiscal year-ends.
+4. **Compute multiples & summary stats**: Calculate multiples for each peer, inspect min/Q1/median/mean/Q3/max, and address outliers.
+5. **Apply to the target & bridge to equity**: Multiply the target's metric by the chosen peer multiple range, then bridge from EV to equity value (see <L id="m2-ev-equity-bridge">EV to Equity Bridge</L>).
+
+### 2. Peer selection filters and documentation
+
+A sloppy peer set ruins the valuation. Always apply structured filters and keep an **inclusion/exclusion log**:
+
+| Filter | What to check | Example exclusion reason |
+|---|---|---|
+| **Sector & business model** | Core revenue driver, B2B vs B2C, asset-heavy vs asset-light | Exclude a dairy processor when valuing a high-margin personal-care brand |
+| **Geography** | Primary revenue and cost base (e.g., India domestic vs export) | Exclude US-only peers if Indian demand, regulation, and cost of capital differ sharply |
+| **Scale** | Revenue and market cap (often within 0.25x to 4x of target) | Exclude a ₹1,00,000 crore conglomerate when valuing a ₹1,500 crore niche player |
+| **Growth & margin profile** | Revenue CAGR, EBITDA margin, ROIC | Keep in the broader table if relevant, but note why a 10% margin peer trades lower than a 22% margin peer |
+| **Liquidity & trading status** | Free float, daily volume, distressed/delisting status | Exclude thinly traded micro-caps or companies under insolvency proceedings |
+
+### 3. Market Cap, EV, LTM, NTM, and Calendarisation
+
+Recall from <L id="m2-ev-equity-bridge">EV to Equity Bridge</L>:
+
+$$\text{Market Cap} = \text{Share Price} \times \text{Diluted Shares}$$
+
+$$\text{EV} = \text{Market Cap} + \text{Total Debt} + \text{Minority Interest} + \text{Preferred Stock} - \text{Cash \& Equivalents}$$
+
+To compare peers on the **same time window**, analysts use:
+
+- **LTM (Last Twelve Months)**: Captures the most recent four quarters of actual performance. In India, listed companies report quarterly results for a **March 31** fiscal year (Q1: Apr–Jun, Q2: Jul–Sep, Q3: Oct–Dec, Q4: Jan–Mar). If Q3 FY26 (9M ended Dec 2025) is the latest filing:
+
+$$\text{LTM} = \text{FY25 (Full Year)} + \text{9M FY26} - \text{9M FY25}$$
+
+- **NTM (Next Twelve Months)**: Forward-looking 12-month consensus estimate. Markets price future cash flows, so NTM multiples are often more informative than LTM multiples when growth rates differ.
+
+- **Calendarisation (March vs December year-ends)**: Most Indian companies close books on **March 31**, while some Indian subsidiaries of global MNCs or foreign peers close on **December 31**. To align a December year-end peer to an Indian March year-end (say FY26: Apr 2025 – Mar 2026):
+
+$$\text{FY26}_{\text{aligned}} = \frac{9}{12} \times \text{CY25} + \frac{3}{12} \times \text{CY26E}$$
+
+Similarly, to blend two fiscal years into an NTM estimate as of a given date, take the time-weighted average of the current fiscal year estimate and the next fiscal year estimate (e.g., 3 months into FY26, NTM = $\frac{9}{12}\text{FY26E} + \frac{3}{12}\text{FY27E}$).
+
+### 4. Sample FMCG peer set (`comps.json`)
+
+Below is our fictional Indian consumer & FMCG peer universe (all figures in ₹ crore except share price in ₹ and multiples in `x`):
+
+| Ticker | Company | Sector | MCap | EV | Revenue | EBITDA | EBITDA % | EV/Rev | EV/EBITDA | P/E |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| BAGF | Bharatiya Agro Foods | Packaged foods | 10,146.1 | 9,907.0 | 4,079.9 | 707.6 | 17.34% | 2.43x | 14.00x | 25.49x |
+| SFML | Sundaram Freshmart | Packaged foods | 4,639.6 | 5,066.1 | 2,911.1 | 424.1 | 14.57% | 1.74x | 11.95x | 23.23x |
+| OSTL | Oriental Spice Traders | Packaged foods | 5,923.3 | 5,997.5 | 1,825.2 | 272.8 | 14.95% | 3.29x | 21.98x | 39.81x |
+| MSNK | Malabar Snacks | Packaged foods | 3,144.5 | 3,153.9 | 1,493.2 | 237.9 | 15.93% | 2.11x | 13.26x | 26.56x |
+| KCFL | Konkan Coastal Foods | Packaged foods | 9,124.4 | 9,092.9 | 3,138.3 | 438.0 | 13.96% | 2.90x | 20.76x | 39.74x |
+| KHCL | Kalyani Hearth Consumer | Home & personal care | 22,492.4 | 22,534.6 | 5,945.7 | 1,206.4 | 20.29% | 3.79x | 18.68x | 31.35x |
+| HNAT | Himalaya Naturals | Home & personal care | 9,255.1 | 9,766.7 | 2,335.4 | 436.0 | 18.67% | 4.18x | 22.40x | 38.01x |
+| VCBL | Vindhya Consumer Brands | Home & personal care | 25,640.5 | 26,411.7 | 7,162.6 | 1,507.8 | 21.05% | 3.69x | 17.52x | 29.47x |
+| GVBL | Ganga Valley Beverages | Beverages | 17,172.8 | 18,019.4 | 3,571.8 | 857.3 | 24.00% | 5.04x | 21.02x | 39.31x |
+| DDPL | Deccan Dairy Products | Dairy | 10,335.2 | 10,619.9 | 5,535.5 | 583.7 | 10.54% | 1.92x | 18.19x | 36.66x |
+
+Across all 10 peers, the summary statistics are:
+
+| Multiple | Min | Q1 | Median | Mean | Q3 | Max |
+|---|---:|---:|---:|---:|---:|---:|
+| **EV / Revenue** | 1.74x | 2.06x | 3.09x | 3.11x | 3.89x | 5.04x |
+| **EV / EBITDA** | 11.95x | 13.81x | 18.44x | 17.98x | 21.26x | 22.40x |
+| **EV / EBIT** | 15.31x | 18.24x | 23.57x | 22.47x | 26.28x | 27.45x |
+| **P / E** | 23.23x | 26.29x | 34.00x | 32.96x | 39.42x | 39.81x |
+| **P / B** | 3.21x | 4.02x | 5.86x | 5.67x | 7.13x | 7.99x |
+
+### 5. Statistics, quartiles, and handling outliers
+
+- **Mean vs Median**: The arithmetic mean is pulled up or down by extreme values (for instance, a company with temporarily depressed EBITDA trading at 45x EV/EBITDA). The **median** ignores extreme tails and is the standard central tendency benchmark in comps.
+- **Quartiles (Q1 to Q3)**: The interquartile range (25th to 75th percentile) gives a clean valuation band for a football-field chart without relying on the single highest or lowest peer.
+- **Handling outliers**: Never silently delete a peer just to hit a desired valuation. Either (a) exclude it with a documented fundamental reason (e.g., "EBITDA depressed due to one-off plant shutdown"), (b) use the median rather than the mean, or (c) switch to a more stable metric (e.g., `EV/Revenue` or `NTM EV/EBITDA` when LTM EBITDA is temporarily distorted).
+
+<Callout type="verify" title="Verify on the day">
+When building live comps in India, always verify the latest closing share price on NSE/BSE, diluted share count (including ESOPs and convertibles from the latest shareholding pattern), and recent quarterly filings on BSE/NSE or Screener/Capitaline before locking your LTM and NTM numbers.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="WE 1: Computing EV and EV/EBITDA for Himalaya Naturals (HNAT)" time="3 min" difficulty="easy">
+
+From the peer table, **Himalaya Naturals (HNAT)** has a share price of ₹256.80, 36.04 crore diluted shares, total debt of ₹561.8 crore, cash of ₹119.8 crore, and minority interest of ₹69.6 crore. Its LTM EBITDA is ₹436.0 crore. Calculate its Market Cap, Enterprise Value, and EV/EBITDA multiple.
+
+**Step 1 — Market Cap:**
+
+$$\text{Market Cap} = 256.8 \times 36.04 = ₹9,255.07\text{ crore (reported as }₹9,255.1\text{ crore)}$$
+
+**Step 2 — Enterprise Value:**
+
+$$\text{EV} = 9,255.07 + 561.8 + 69.6 - 119.8 = ₹9,766.67\text{ crore (reported as }₹9,766.7\text{ crore)}$$
+
+**Step 3 — EV/EBITDA Multiple:**
+
+$$\text{EV/EBITDA} = \frac{9,766.67}{436.0} = 22.40\text{x}$$
+
+<Result expr="round(multiple(ev_from_equity(256.8*36.04, 561.8, 119.8, 69.6), 436.0), 2)" value={22.4} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="WE 2: Calendarising a December year-end peer to Indian March year-end" time="3 min" difficulty="medium">
+
+You are valuing an Indian consumer company with a **March 31 (FY26)** fiscal year-end. One key peer is an MNC subsidiary that reports on a **December 31** calendar year-end, with CY25 EBITDA of ₹800 crore and CY26E EBITDA of ₹920 crore. Calendarise the peer's EBITDA to match Indian FY26 (April 2025 – March 2026).
+
+**Step 1 — Identify the month weights:**
+Indian FY26 covers April 2025 to December 2025 (**9 months** of CY25, weight $9/12 = 0.75$) and January 2026 to March 2026 (**3 months** of CY26E, weight $3/12 = 0.25$).
+
+**Step 2 — Compute calendarised EBITDA:**
+
+$$\text{FY26 Calendarised EBITDA} = 0.75 \times 800 + 0.25 \times 920 = 600 + 230 = ₹830\text{ crore}$$
+
+<Result expr="0.75*800 + 0.25*920" value={830} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="WE 3: Computing LTM EBITDA from annual and 9-month filings" time="3 min" difficulty="medium">
+
+An Indian packaged-foods peer reported full-year FY25 (ended March 2025) EBITDA of ₹520 crore. For the nine months ended December 2025 (9M FY26), EBITDA was ₹435 crore, compared with ₹380 crore in 9M FY25. Calculate LTM EBITDA as of December 2025.
+
+**Step 1 — Apply the LTM bridge:**
+
+$$\text{LTM EBITDA} = \text{FY25} + \text{9M FY26} - \text{9M FY25}$$
+
+$$\text{LTM EBITDA} = 520 + 435 - 380 = ₹575\text{ crore}$$
+
+Notice why we subtract 9M FY25: FY25 already includes Apr–Dec 2024, so adding 9M FY26 without subtracting 9M FY25 would double-count three quarters.
+
+<Result expr="520 + 435 - 380" value={575} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="WE 4: Sub-sector statistics — Mean vs Median for Packaged Foods" time="4 min" difficulty="medium">
+
+Suppose you narrow the peer set to the **5 Packaged Foods peers** only: BAGF (14.00x), SFML (11.95x), OSTL (21.98x), MSNK (13.26x), and KCFL (20.76x). Compute the mean and median EV/EBITDA of this sub-sector, and explain the difference.
+
+**Step 1 — Sort the multiples:**
+$$11.95\text{x}, \quad 13.26\text{x}, \quad 14.00\text{x}, \quad 20.76\text{x}, \quad 21.98\text{x}$$
+
+**Step 2 — Compute mean and median:**
+- $\text{Mean} = \frac{11.95 + 13.26 + 14.00 + 20.76 + 21.98}{5} = \frac{81.95}{5} = 16.39\text{x}$
+- $\text{Median} = \text{3rd value} = 14.00\text{x}$
+
+Because OSTL (21.98x) and KCFL (20.76x) trade at a steep premium, the mean (16.39x) is 2.39x higher than the median (14.00x).
+
+<Result expr="round(mean([14.00, 11.95, 21.98, 13.26, 20.76]), 2)" value={16.39} unit="x" />
+<Result expr="round(median([14.00, 11.95, 21.98, 13.26, 20.76]), 2)" value={14.0} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="WE 5: Applying the peer multiple to a target and bridging to share price" time="4 min" difficulty="medium">
+
+**Narmada Bites Ltd** is an unlisted packaged-foods company with LTM EBITDA of ₹320 crore, total debt of ₹450 crore, cash of ₹120 crore, zero minority interest, and 25 crore diluted shares. Using the Packaged Foods peer median EV/EBITDA of **14.00x**, find Narmada Bites' implied Equity Value and implied share price.
+
+**Step 1 — Implied Enterprise Value:**
+
+$$\text{Implied EV} = 320 \times 14.00 = ₹4,480\text{ crore}$$
+
+**Step 2 — Bridge to Implied Equity Value:**
+
+$$\text{Implied Equity Value} = \text{EV} - \text{Debt} + \text{Cash} = 4,480 - 450 + 120 = ₹4,150\text{ crore}$$
+
+**Step 3 — Implied Share Price:**
+
+$$\text{Implied Share Price} = \frac{4,150}{25} = ₹166.00\text{ per share}$$
+
+<Result expr="equity_from_ev(14.0*320, 450, 120)" value={4150} unit="₹ cr" />
+<Result expr="implied_price(14.0*320, 450, 120, 25)" value={166} unit="₹/sh" />
+
+</WorkedExample>
+
+<WorkedExample title="WE 6: Growth-adjusted multiple check (P/E vs PEG)" time="4 min" difficulty="hard">
+
+In the Home & Personal Care sub-sector, **HNAT** trades at a P/E of 38.01x while **VCBL** trades at a P/E of 29.47x. Suppose consensus expects HNAT's EPS to grow at 25% p.a. and VCBL's EPS to grow at 15% p.a. over the next three years. Compute the PEG ratio for both companies and decide which looks cheaper on a growth-adjusted basis.
+
+**Step 1 — Compute PEG ratios ($\text{PEG} = \text{P/E} \div \text{Expected EPS Growth \%}$):**
+
+$$\text{PEG}_{\text{HNAT}} = \frac{38.01}{25} = 1.52\text{x}$$
+
+$$\text{PEG}_{\text{VCBL}} = \frac{29.47}{15} = 1.96\text{x}$$
+
+Even though HNAT looks more expensive on headline P/E (38.01x vs 29.47x), its faster earnings growth makes its PEG (1.52x) lower than VCBL's (1.96x).
+
+<Result expr="round(peg(38.01, 25), 2)" value={1.52} unit="x" />
+<Result expr="round(peg(29.47, 15), 2)" value={1.96} unit="x" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Watch out for these 5 comps traps">
+
+1. **Numerator–denominator mismatch**: Dividing EV by Net Income (`EV/NI`) or Market Cap by EBITDA (`MCap/EBITDA`). EV belongs to all capital providers (so pair with Revenue, EBIT, or EBITDA); Market Cap belongs to equity holders only (so pair with Net Income, EPS, or Book Value of Equity).
+2. **Mixing fiscal years**: Comparing a March year-end Indian peer's FY25 numbers with a December year-end peer's CY25 numbers without calendarising.
+3. **Forgetting the EV-to-Equity bridge at the end**: Multiplying target EBITDA by peer EV/EBITDA gives **Enterprise Value**, not Equity Value. Always subtract debt, preferred stock, and minority interest, and add cash before dividing by diluted shares.
+4. **Using basic shares instead of diluted shares**: Ignoring in-the-money ESOPs or convertible instruments understates Market Cap and overstates implied share price.
+5. **Cherry-picking peers or using the mean blindly**: Dropping low-multiple peers without a documented business reason, or using the mean when one outlier skews the average.
+
+</Callout>
+
+## Practice questions
+
+Test your understanding with these 16 practice problems before moving to the timed quiz.
+
+<PracticeSet lesson="m2-trading-comps" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-trading-comps" />
+
+## L3 Interview angle
+
+In PS interviews, technical questions on trading comps quickly pivot from formulas to **judgement calls**: *"What if you only have two listed peers?"*, *"Why does Peer A trade at 22x while Peer B trades at 12x?"*, or *"When would you prefer EV/EBIT over EV/EBITDA?"* Interviewers are testing whether you think like a consultant and valuation analyst—someone who triangulates with adjacent benchmarks, adjusts for margins, growth, and capital intensity, and states limitations clearly.
+
+<InterviewAngle lesson="m2-trading-comps" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "damodaran-online", note: "Relative valuation lectures and sector multiple datasets" },
+  { link: "wall-street-prep", note: "Comparable company analysis (trading comps) step-by-step guide" },
+  { link: "cfi-resources", note: "Valuation multiples, LTM/NTM calendarisation, and peer selection" },
+  { link: "zerodha-varsity", note: "Fundamental Analysis module on financial ratios and relative valuation" },
+  { link: "cfa-institute", note: "Equity valuation curriculum on market-based valuation" }
+]} />

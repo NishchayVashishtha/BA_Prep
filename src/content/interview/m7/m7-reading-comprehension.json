@@ -1,0 +1,82 @@
+{
+  "lesson": "m7-reading-comprehension",
+  "module": "m7",
+  "questions": [
+    {
+      "id": "m7-reading-comprehension-i01",
+      "category": "case",
+      "question": "If I hand you a 25-page industry report or target memo and give you 10 minutes before a client call, how do you read and summarise it for a Consultant?",
+      "whatInterviewerIsTesting": "Whether you read for structure and decision-relevance rather than getting bogged down in every paragraph, and whether you communicate answer-first.",
+      "modelAnswer": "I use a structure-first pass rather than reading linearly from page 1. First, I read the executive summary, section headings, and table/chart titles to build a mental map of the thesis and where the supporting data sits. Second, I isolate three things: the headline takeaway, the three strongest pieces of evidence behind it, and the key risks or unverified assumptions. When briefing the Consultant, I lead with the one-sentence conclusion first, followed by three structured bullets and any data gaps we need to verify.",
+      "followUps": [
+        {
+          "q": "What if the executive summary is missing or poorly written?",
+          "a": "I read the first and last sentences of each major section and scan the exhibit titles. That usually reveals the author's argument structure in under three minutes, after which I pull only the numbers needed for our mandate."
+        },
+        {
+          "q": "How do you avoid missing a critical caveat buried in a footnote?",
+          "a": "Whenever a headline metric looks unusually strong—such as rapid margin expansion or low corporate debt—I deliberately check the notes on accounting policies, related-party items, or off-balance-sheet pledges before repeating the number."
+        }
+      ],
+      "commonMistakes": [
+        "Saying you would read every page carefully from start to finish (impossible in 10 minutes).",
+        "Summarising chronologically ('Page 1 says..., Page 5 says...') instead of answer-first."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-reading-comprehension-i02",
+      "category": "technical",
+      "question": "When reading a company pitch deck or management commentary, how do you separate a verifiable fact from an unsupported inference?",
+      "whatInterviewerIsTesting": "Critical reading discipline—essential for commercial and financial due diligence at an advisory firm.",
+      "modelAnswer": "I test every claim against two questions: 'What data is explicitly shown here?' and 'Does the conclusion logically follow without extra assumptions?' For example, if management says revenue doubled and attributes higher losses to temporary fuel spikes, I check the unit-level utilisation and fixed-cost structure. A fact is an observed figure or cited event; an inference is only valid if the numbers force it. Anything else is an assumption that goes onto our diligence verification list.",
+      "followUps": [
+        {
+          "q": "Give a quick example of a reversed cause-and-effect claim you would challenge.",
+          "a": "A startup might claim 'higher average order value will automatically make dark stores profitable.' If that higher AOV comes from slow-moving non-grocery items that tie up working capital and leave afternoon riders idle, higher AOV alone does not prove store-level profitability."
+        }
+      ],
+      "commonMistakes": [
+        "Accepting management's narrative explanation at face value without checking the operational drivers.",
+        "Confusing industry-wide truisms with evidence about the specific company."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-reading-comprehension-i03",
+      "category": "fit",
+      "question": "Summarise a recent business or RBI/market theme you read about, and tell me the single biggest risk in that story.",
+      "whatInterviewerIsTesting": "Whether you can synthesise complex economic reading into crisp, balanced spoken English without exaggerating or inventing unverified numbers.",
+      "modelAnswer": "One recurring theme I follow is how Indian equity market resilience during foreign institutional selling has been supported by steady domestic retail SIP flows. The core takeaway is that domestic liquidity has cushioned index drawdowns. However, the single biggest risk is concentration: when a large share of incremental flows chases mid-cap and small-cap funds, valuation multiples can stretch well above historical medians. If corporate earnings disappoint or deposit rates look more attractive, those flows could reverse just as quickly as foreign capital. (Note: I would verify the latest monthly AMFI SIP and valuation figures before quoting specific numbers in a client memo.)",
+      "followUps": [
+        {
+          "q": "What evidence would make you less worried about that risk?",
+          "a": "Broad-based earnings growth matching or exceeding the valuation expansion, or a shift in incremental flows toward large-cap, more liquid benchmarks."
+        }
+      ],
+      "commonMistakes": [
+        "Quoting stale or guessed macro numbers without flagging that they need verification.",
+        "Giving a one-sided bullish or alarmist summary instead of weighing drivers and risks."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-reading-comprehension-i04",
+      "category": "hr",
+      "question": "How do you ensure your written findings are clear to a senior Consultant who only has 60 seconds to read your message?",
+      "whatInterviewerIsTesting": "Awareness of the JD requirement to 'communicate structured findings clearly in writing and speech'—connecting reading synthesis to executive writing.",
+      "modelAnswer": "I mirror the same structure I look for when reading well-written memos: answer first, then grouped evidence, then risks. I put the main conclusion in the subject line or first sentence, limit supporting points to three short bullets with exact units, and bold the key number or decision needed. That way, if the Consultant only reads the first 15 seconds, they still get the answer; if they have 60 seconds, they get the logic.",
+      "followUps": [
+        {
+          "q": "What do you do if the data is inconclusive?",
+          "a": "I state upfront that the evidence is mixed, lay out the two competing interpretations side by side, and specify the exact next check needed to resolve the ambiguity."
+        }
+      ],
+      "commonMistakes": [
+        "Writing long narrative paragraphs without a clear headline takeaway.",
+        "Hiding caveats or uncertainty instead of flagging them upfront."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

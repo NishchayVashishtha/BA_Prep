@@ -1,0 +1,242 @@
+---
+id: m2-ev-equity-bridge
+module: m2
+title: EV to Equity Bridge
+priority: P0
+estMinutes: 40
+prerequisites: [m2-dcf-step-by-step]
+days: [5]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Bridge Enterprise Value to Equity Value and diluted per-share price by accounting for debt, leases, cash, minority interest, preferred stock, associates, pensions, and dilutive securities.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Core distinction**: **Enterprise Value (EV)** is the market value of core operating assets available to all capital providers; **Equity Value** is the residual value belonging to common shareholders after all prior claims.
+- **Two-way bridge**:
+  $$\text{EV} = \text{Market Cap} + \text{Total Debt} + \text{Minority Interest} + \text{Preferred Stock} - \text{Cash \& Equivalents} - \text{Associates}$$
+  $$\text{Equity Value} = \text{EV} - \text{Total Debt} - \text{Minority Interest} - \text{Preferred Stock} + \text{Cash \& Equivalents} + \text{Associates}$$
+- **Lease consistency**: under Ind AS 116 / IFRS 16, EBITDA excludes lease rent, so lease liabilities **must be included in Total Debt** (both EV and EBITDA stay consistent).
+- **Diluted share price**: divide Equity Value by **diluted shares** using the **Treasury Stock Method (TSM)** for in-the-money options and the **if-converted method** for in-the-money convertibles.
+- **Cash vs Debt nuance**: ₹800 crore cash against ₹1,000 crore debt gives ₹200 crore net debt, but gross debt still carries refinancing and covenant risk, and trapped/restricted cash cannot freely pay down debt.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Explain the economic difference between Enterprise Value (value of core operations) and Equity Value (residual claim of common shareholders).
+- Build the full two-way bridge between EV and Equity Value, including debt, leases, cash and marketable securities, minority interest, preferred stock, investments in associates, and unfunded pension obligations.
+- Maintain numerator-denominator consistency when treating operating/finance leases under Ind AS 116 in EV/EBITDA multiples.
+- Compute diluted share count using the Treasury Stock Method (TSM) for options and the if-converted method for convertible bonds.
+- Spot and fix classic bridge errors: subtracting gross debt without adding back cash, forgetting minority interest, and mixing book and market values.
+- Answer the interview question: *"A company has ₹800 crore cash against ₹1,000 crore debt — how does that change the multiple you would apply?"*
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts routinely move between DCF models, trading comps, and M&A deal models. A DCF outputs **Enterprise Value**, whereas stock prices and P/E ratios live in **Equity Value** territory. Conversely, trading comps start from a peer's **Market Capitalisation** and bridge upward to **EV** so you can compute EV/EBITDA or EV/Revenue on a capital-structure-neutral basis. A single sign flip, a missed minority interest line, or an inconsistent lease adjustment can skew an implied share price by 15% to 30%—and in a live case interview, interviewers test this bridge relentlessly.
+
+## L0 Intuition
+
+Think of buying a house that is currently rented out as a homestay business:
+
+- The **house plus the homestay business** is worth ₹1.00 crore on the open market. That is **Enterprise Value (EV)**—the value of the underlying operating asset, regardless of how the current owner financed it.
+- Suppose the owner has an unpaid **home loan of ₹35 lakh** (Debt), owes **₹5 lakh to a silent co-investor** who owns 10% of a side cottage (Minority Interest), and has **₹10 lakh sitting in the homestay's bank account** (Cash) that comes with the keys.
+- If you buy the whole business for ₹1.00 crore, you pay off the ₹35 lakh bank loan, pay off the ₹5 lakh co-investor, and pocket the ₹10 lakh cash. How much does the **owner's equity** walk away with?
+  $$100 - 35 - 5 + 10 = ₹70\text{ lakh}$$
+
+Now flip the direction. Suppose you only know the owner's equity is trading for ₹70 lakh, and you want to know what the **operating business itself** is worth (EV) so you can compare it to a debt-free homestay next door:
+
+$$\text{EV} = 70 + 35 + 5 - 10 = ₹100\text{ lakh}$$
+
+You add back Debt and Minority Interest (because a buyer must assume or pay off those claims) and subtract Cash (because cash reduces the net price of acquiring the operations).
+
+<Callout type="hinglish" title="Ek line mein">
+EV poora dhandha hai; Equity sirf common shareholders ka hissa hai. EV se Equity jaane ke liye Debt/MI ghatao aur Cash jodo; Equity se EV jaane ke liye ulta karo.
+</Callout>
+
+## L1 Mechanics
+
+### 1. Enterprise Value vs Equity Value
+
+- **Enterprise Value (EV)** measures the value of the firm's **core operating assets** available to all providers of capital (debt holders, preferred shareholders, minority investors, and common shareholders). Metrics paired with EV—such as Revenue, EBITDA, and EBIT—are **pre-debt** (unlevered) operating metrics.
+- **Equity Value (Market Capitalisation)** measures the value of **common shareholders' residual claim** after all senior and non-common claims are satisfied. Metrics paired with Equity Value—such as Net Income, EPS, and FCFE—are **post-debt** (levered) metrics.
+
+### 2. Every item in the EV-to-Equity bridge
+
+The full bridge connects Equity Value and Enterprise Value in both directions:
+
+$$\text{EV} = \text{Market Cap} + \text{Debt} + \text{Minority Interest} + \text{Preferred Stock} - \text{Cash} - \text{Associates}$$
+
+$$\text{Equity Value} = \text{EV} - \text{Debt} - \text{Minority Interest} - \text{Preferred Stock} + \text{Cash} + \text{Associates}$$
+
+Here is the exact treatment and economic rationale for each bridge item:
+
+| Bridge Item | EV $\rightarrow$ Equity | Equity $\rightarrow$ EV | Economic Rationale & Practical Rule |
+|---|---|---|---|
+| **Total Debt** (short-term + long-term + current portion) | Subtract | Add | Debt holders have a senior claim on operating value. Use **market value** of debt if traded; otherwise book value is an acceptable proxy when credit quality is stable. |
+| **Lease Liabilities** | Subtract (if EV from post-Ind AS 116 EBITDA) | Add (if EBITDA excludes rent) | Under **Ind AS 116 / IFRS 16**, lease rent is replaced by depreciation + interest, lifting EBITDA. To keep numerator and denominator consistent, include lease liabilities in Debt. |
+| **Cash & Cash Equivalents** (plus marketable securities) | Add | Subtract | Cash is a non-operating asset (its interest income sits below EBIT/EBITDA). Subtracting cash gives **Net Debt** ($\text{Debt} - \text{Cash}$). Exclude **restricted cash** (escrow, trapped overseas cash) that cannot be freely used to pay down debt. |
+| **Minority Interest** (Non-Controlling Interest) | Subtract | Add | Consolidated financials include **100% of a subsidiary's EBITDA** even if the parent owns only 60% or 75%. When bridging from Market Cap (parent's share only) to EV, you must **add** Minority Interest so EV matches 100% of consolidated EBITDA. |
+| **Preferred Stock** | Subtract | Add | Preferred shareholders sit ahead of common equity in liquidation and dividend priority, behaving like a fixed claim. |
+| **Investments in Associates / JVs** | Add | Subtract | Under equity-method accounting, the parent's share of associate profit sits below EBIT/EBITDA. Thus, EV from a DCF or EV/EBITDA excludes associate value; add back the **market value** (or fair value) of associates when bridging to Equity Value. |
+| **Unfunded Pension Obligations** | Subtract (after-tax) | Add (after-tax) | An underfunded defined-benefit pension plan is a debt-like liability owed to employees. Because pension contributions are typically tax-deductible, deduct the **after-tax** unfunded deficit: $\text{Deficit} \times (1 - t)$. |
+
+<Callout type="alert" title="The golden rule of valuation consistency">
+Every item in the numerator (EV) must match the scope of the denominator (EBITDA, EBIT, or FCFF). If a line item's income is **inside** EBITDA, its capital value belongs **inside** EV. If its income sits **below** EBITDA (like interest income on cash, or share of profit from associates), its capital value is **outside** EV and must be bridged separately.
+</Callout>
+
+### 3. Per-share value using diluted shares
+
+Once you have Equity Value, dividing by **basic shares** overstates per-share value whenever employees or bondholders hold in-the-money options, warrants, RSUs, or convertible bonds. Always use **diluted shares**:
+
+1. **Employee Stock Options / Warrants — Treasury Stock Method (TSM)**:
+   - Check if the option is **in-the-money (ITM)**, meaning $\text{Strike Price} \lt \text{Current (or Implied) Share Price}$.
+   - **Out-of-the-money (OTM)** options ($\text{Strike} \ge \text{Price}$) are **excluded** because rational holders will not exercise them.
+   - For ITM options, assume holders exercise all $N_{\text{opt}}$ options, paying $N_{\text{opt}} \times K$ in cash to the company, and the company uses that cash to buy back shares on the open market at price $P$:
+     $$\text{Net New Shares} = N_{\text{opt}} - \frac{N_{\text{opt}} \times K}{P} = N_{\text{opt}} \times \left(1 - \frac{K}{P}\right)$$
+   - **Restricted Stock Units (RSUs)** have an effective strike price of zero ($K = 0$), so 100% of unvested RSUs add directly to diluted shares.
+
+2. **Convertible Bonds — If-Converted Method**:
+   - Compute the **conversion price** $P_{\text{conv}} = \text{Face Value per Bond} / \text{Conversion Ratio}$ (or total face value divided by total conversion shares).
+   - Compare $P_{\text{conv}}$ to the share price $P$:
+     - If $P \gt P_{\text{conv}}$ (**in-the-money**): treat the bond as **equity**, not debt! Remove the convertible bond from Total Debt in the bridge and add the new conversion shares ($\text{Face Value} / P_{\text{conv}}$) to diluted shares.
+     - If $P \le P_{\text{conv}}$ (**out-of-the-money**): keep the convertible bond in Total Debt (at market value) and add **zero** shares.
+
+<Callout type="tip" title="Circularity in DCF implied share price with TSM">
+In a DCF, the implied share price $P$ depends on diluted shares, which under TSM depends on $P$! In Excel, either use the current market share price as a first-pass proxy or enable iterative calculation to solve $P$ and TSM shares simultaneously. In interviews, clarify whether you are using current share price or solving iteratively.
+</Callout>
+
+### 4. Two-way bridge: Comps vs DCF
+
+Notice how analysts use the bridge in opposite directions depending on the valuation method:
+
+- **Trading Comps (Market Cap $\rightarrow$ EV)**: you start with observed $\text{Market Cap} = \text{Share Price} \times \text{Diluted Shares}$, add Debt, Leases, Minority Interest, and Preferred Stock, and subtract Cash and Associates to arrive at **EV**, then divide by EBITDA or Revenue to get peer multiples.
+- **DCF Valuation (EV $\rightarrow$ Equity Value)**: you discount FCFFs and Terminal Value at WACC (see <L id="m2-dcf-step-by-step">DCF Step by Step</L>) to arrive at **EV**, then subtract Debt, Leases, Minority Interest, Preferred Stock, and after-tax unfunded pensions, and add Cash and Associates to arrive at **Equity Value**, then divide by diluted shares to get **Implied Share Price**.
+
+## L2 Worked examples
+
+<WorkedExample title="Market Cap to Enterprise Value (with associates)" time="3 min" difficulty="easy">
+
+**Problem.** Aravalli Logistics Ltd (fictional) has a Market Capitalisation of ₹3,200 crore, Total Debt of ₹950 crore, Cash & Cash Equivalents of ₹320 crore, Minority Interest of ₹180 crore, Preferred Stock of ₹100 crore, and a 25% stake in an associate company with a fair market value of ₹150 crore. Calculate Aravalli's Enterprise Value.
+
+**Solution.**
+1. Start with Market Cap: ₹3,200 crore.
+2. Add claims senior to or outside parent common equity: $+950\text{ (Debt)} + 180\text{ (Minority Interest)} + 100\text{ (Preferred)} = +₹1,230\text{ crore}$.
+3. Subtract non-operating assets excluded from EBITDA: $-320\text{ (Cash)} - 150\text{ (Associates)} = -₹470\text{ crore}$.
+4. $\text{EV} = 3,200 + 950 - 320 + 180 + 100 - 150 = ₹3,960\text{ crore}$.
+
+<Result expr="ev_from_equity(3200, 950, 320, 180, 100) - 150" value={3960} unit="₹ crore" />
+</WorkedExample>
+
+<WorkedExample title="DCF Enterprise Value to Equity Value and Implied Share Price" time="3 min" difficulty="easy">
+
+**Problem.** Your DCF model for Sahyadri Auto Components Ltd (fictional) produces an Enterprise Value of ₹4,500 crore. The balance sheet shows Total Debt of ₹1,100 crore, Cash of ₹400 crore, Minority Interest of ₹220 crore, and Preferred Stock of ₹80 crore. The company has 50 crore diluted shares outstanding. Calculate (a) Equity Value and (b) Implied Share Price.
+
+**Solution.**
+1. $\text{Equity Value} = \text{EV} - \text{Debt} + \text{Cash} - \text{Minority Interest} - \text{Preferred Stock}$.
+2. $\text{Equity Value} = 4,500 - 1,100 + 400 - 220 - 80 = ₹3,500\text{ crore}$.
+3. $\text{Implied Share Price} = ₹3,500\text{ crore} / 50\text{ crore shares} = ₹70.00\text{ per share}$.
+
+<Result expr="equity_from_ev(4500, 1100, 400, 220, 80)" value={3500} unit="₹ crore" />
+<Result expr="implied_price(4500, 1100, 400, 50, 220, 80)" value={70} unit="₹" />
+</WorkedExample>
+
+<WorkedExample title="Lease consistency in EV/EBITDA (Ind AS 116)" time="4 min" difficulty="medium">
+
+**Problem.** Deccan Retail Chains Ltd (fictional) has a Market Cap of ₹2,400 crore, Bank Debt of ₹600 crore, Lease Liabilities of ₹300 crore, and Cash of ₹250 crore. Under Ind AS 116, its reported EBITDA (excluding ₹50 crore of annual lease rent) is ₹350 crore. Compute EV/EBITDA under (a) the post-Ind AS 116 basis (including lease liabilities in Debt) and (b) the pre-Ind AS 116 basis (excluding lease liabilities from Debt and deducting ₹50 crore rent from EBITDA).
+
+**Solution.**
+1. **Post-Ind AS 116 basis**: Lease rent is excluded from EBITDA (₹350 crore), so lease liabilities (₹300 crore) must be included in Debt:
+   $$\text{EV}_{\text{post}} = 2,400 + (600 + 300) - 250 = ₹3,050\text{ crore}$$
+   $$\text{EV/EBITDA}_{\text{post}} = \frac{3,050}{350} = 8.71\text{x}$$
+2. **Pre-Ind AS 116 basis**: Lease rent (₹50 crore) is deducted as an operating expense, giving Pre-Ind AS EBITDA $= 350 - 50 = ₹300\text{ crore}$, and lease liabilities are excluded from Debt:
+   $$\text{EV}_{\text{pre}} = 2,400 + 600 - 250 = ₹2,750\text{ crore}$$
+   $$\text{EV/EBITDA}_{\text{pre}} = \frac{2,750}{300} = 9.17\text{x}$$
+3. Notice that mixing post-Ind AS EBITDA (₹350 crore) with pre-Ind AS EV (₹2,750 crore) would artificially depress the multiple to $7.86\text{x}$—a classic comps mistake!
+
+<Result expr="multiple(ev_from_equity(2400, 600 + 300, 250), 350)" value={8.71} unit="x" />
+<Result expr="multiple(ev_from_equity(2400, 600, 250), 300)" value={9.17} unit="x" />
+</WorkedExample>
+
+<WorkedExample title="Diluted shares using the Treasury Stock Method (TSM)" time="4 min" difficulty="medium">
+
+**Problem.** Kalinga Pharma Ltd (fictional) has 40 crore basic shares trading at ₹200 per share. It has two ESOP tranches: Tranche A has 3 crore options at an exercise price of ₹120, and Tranche B has 2 crore options at an exercise price of ₹260. Calculate the net new shares created and the total diluted share count.
+
+**Solution.**
+1. **Tranche A** (₹120 strike $\lt$ ₹200 market price): **in-the-money**, so include it.
+   - Exercise proceeds $= 3\text{ crore} \times ₹120 = ₹360\text{ crore}$.
+   - Shares repurchased at ₹200 $= 360 / 200 = 1.80\text{ crore}$.
+   - Net new shares $= 3.00 - 1.80 = 1.20\text{ crore}$.
+2. **Tranche B** (₹260 strike $\gt$ ₹200 market price): **out-of-the-money**, so **exclude** it (0 net new shares).
+3. **Total Diluted Shares** $= 40.00 + 1.20 = 41.20\text{ crore shares}$.
+
+<Result expr="3 * (1 - 120 / 200)" value={1.2} unit="crore" />
+<Result expr="40 + 3 * (1 - 120 / 200)" value={41.2} unit="crore" />
+</WorkedExample>
+
+<WorkedExample title="Convertible bonds in the EV-to-Equity bridge" time="4 min" difficulty="medium">
+
+**Problem.** Godavari Precision Engineering Ltd (fictional) has an Enterprise Value of ₹5,200 crore, Straight Debt of ₹800 crore, Cash of ₹300 crore, and 40 crore basic shares. It also has ₹400 crore face value of convertible bonds outstanding, convertible at ₹80 per share (5 crore shares). Should the convertible bonds be treated as debt or equity, and what is the implied share price?
+
+**Solution.**
+1. First test whether the bonds are in-the-money. If treated as **equity** (if-converted):
+   - $\text{Equity Value} = 5,200 - 800 + 300 = ₹4,700\text{ crore}$ (convertible bond is excluded from Debt).
+   - $\text{Diluted Shares} = 40 + (400 / 80) = 45\text{ crore shares}$.
+   - $\text{Implied Share Price} = 4,700 / 45 = ₹104.44\text{ per share}$.
+2. Compare implied price (₹104.44) to conversion price (₹80): since $104.44 \gt 80$, bondholders will rationally convert into equity. (If instead we treated the bond as debt, Equity Value would be $4,700 - 400 = ₹4,300\text{ crore}$ across 40 crore shares $= ₹107.50$, which is also above ₹80, confirming conversion.)
+3. Therefore, treat the convertible bond as **equity**: Equity Value is ₹4,700 crore and Implied Share Price is ₹104.44.
+
+<Result expr="equity_from_ev(5200, 800, 300)" value={4700} unit="₹ crore" />
+<Result expr="equity_from_ev(5200, 800, 300) / (40 + 400 / 80)" value={104.44} unit="₹" />
+</WorkedExample>
+
+<WorkedExample title="Full end-to-end bridge with pensions, associates, and TSM" time="5 min" difficulty="hard">
+
+**Problem.** Malabar Foods Ltd (fictional) has a DCF Enterprise Value of ₹6,000 crore. Its balance sheet and footnotes show: Bank Debt ₹1,200 crore, Lease Liabilities ₹200 crore, Unfunded Pension Deficit (pre-tax) ₹200 crore (tax rate 25%), Cash & Marketable Securities ₹450 crore, Minority Interest ₹250 crore, Preferred Stock ₹100 crore, and an equity-method Associate valued at ₹300 crore. Basic shares are 50 crore, and there are 4 crore ITM options at a ₹75 strike (reference share price ₹100). Compute Equity Value and Implied Share Price.
+
+**Solution.**
+1. **After-tax unfunded pension**: $200 \times (1 - 0.25) = ₹150\text{ crore}$.
+2. **Total debt-like claims**: $1,200 + 200 + 150 = ₹1,550\text{ crore}$.
+3. **Equity Value**:
+   $$\text{Equity Value} = 6,000 - 1,550 + 450 - 250 - 100 + 300 = ₹4,850\text{ crore}$$
+4. **Diluted Shares (TSM)**: $50 + 4 \times (1 - 75/100) = 50 + 1 = 51\text{ crore shares}$.
+5. **Implied Share Price**: $4,850 / 51 = ₹95.10\text{ per share}$.
+
+<Result expr="equity_from_ev(6000, 1200 + 200 + 200 * (1 - 0.25), 450, 250, 100) + 300" value={4850} unit="₹ crore" />
+<Result expr="(equity_from_ev(6000, 1200 + 200 + 200 * (1 - 0.25), 450, 250, 100) + 300) / (50 + 4 * (1 - 75 / 100))" value={95.1} unit="₹" />
+</WorkedExample>
+
+## Common mistakes
+
+- **Subtracting gross debt instead of net debt (or forgetting cash)**: when bridging from EV to Equity Value, you must **add** unrestricted cash (or equivalently subtract Net Debt $= \text{Debt} - \text{Cash}$). Subtracting gross debt without adding cash undervalues equity.
+- **Forgetting Minority Interest**: consolidated EBITDA includes 100% of a subsidiary's earnings. Leaving Minority Interest out of EV understates EV/EBITDA; leaving it out of the EV-to-Equity bridge overstates parent shareholders' equity.
+- **Mixing book value of equity with market value of debt (or vice versa)**: Market Cap (share price $\times$ diluted shares) is always a **market** value, never book value of equity from the balance sheet. Similarly, use **market/fair value** for associates and traded debt whenever available.
+- **Mismatched lease treatment**: adding lease liabilities to EV while using pre-Ind AS 116 EBITDA (which already deducted rent) double-counts the lease burden. Always match numerator and denominator.
+- **Using basic shares or including OTM options**: dividing Equity Value by basic shares ignores dilution from ITM ESOPs and convertibles; conversely, including out-of-the-money options artificially inflates the share count.
+
+## Practice questions
+
+<PracticeSet lesson="m2-ev-equity-bridge" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-ev-equity-bridge" />
+
+## L3 Interview angle
+
+In PS interviews, the EV-to-Equity bridge is rarely tested as a static memorised formula—interviewers test **economic judgement** on edge cases. A classic follow-up is: *"A company has ₹800 crore cash against ₹1,000 crore debt — how does that change the multiple you would apply?"*
+
+A weak answer stops at "Net debt is ₹200 crore, so nothing changes." A strong answer separates **mechanical arithmetic** from **risk and capital-allocation reality**:
+1. **Mechanically**, EV/EBITDA already nets cash against debt ($\text{Net Debt} = ₹200\text{ crore}$), so the **observed** EV/EBITDA reflects net leverage.
+2. **Economically**, ₹1,000 crore of gross debt still carries **refinancing risk, interest obligations, and debt covenants**—especially if the ₹800 crore cash is **restricted, trapped in subsidiaries, or needed as minimum operating cash**.
+3. **Multiple impact**: if cash is freely available to prepay debt, the company's true credit risk is low (200 crore net debt) and it may deserve a **higher** multiple than a peer with ₹1,000 crore debt and zero cash. If the cash is trapped or management has a history of value-destructive acquisitions, you **exclude restricted cash** from the bridge (raising EV) and apply a **discount** to the peer multiple.
+
+<InterviewAngle lesson="m2-ev-equity-bridge" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "damodaran-online", note: "Valuation course notes on Enterprise Value, Equity Value, and cash/debt adjustments" }, { link: "wall-street-prep", note: "Enterprise Value to Equity Value bridge and Treasury Stock Method guides" }, { link: "cfi-resources", note: "EV/EBITDA, Minority Interest, and Lease Liability treatment references" }, { link: "zerodha-varsity", note: "Fundamental Analysis module on valuation multiples in Indian markets" }]} />

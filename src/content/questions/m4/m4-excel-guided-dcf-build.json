@@ -1,0 +1,597 @@
+{
+  "lesson": "m4-excel-guided-dcf-build",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-excel-guided-dcf-build-p01",
+      "module": "m4",
+      "topic": "model architecture",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In a clean 4-tab DCF workbook (`Assumptions`, `Forecast`, `DCF`, `Output_Sensitivity`), what font colour should hard-coded inputs on `Assumptions` use, and what colour should cross-sheet links on `DCF` use?",
+      "options": [
+        "Blue for hard-coded inputs; green for cross-sheet links",
+        "Black for hard-coded inputs; blue for cross-sheet links",
+        "Green for hard-coded inputs; black for cross-sheet links",
+        "Red for hard-coded inputs; yellow for cross-sheet links"
+      ],
+      "correctIndex": 0,
+      "hint": "Recall the standard Wall Street / Macabacus colour convention used in the `Instructions` tab.",
+      "solutionSteps": [
+        "Blue font marks hard-coded inputs (assumptions and historicals) so reviewers know what can be changed.",
+        "Black font marks same-sheet formulas, and green font marks links pulled from another tab."
+      ],
+      "commonMistake": "Hard-coding numbers in black font inside `Forecast` or `DCF` formulas, making them invisible during an audit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["excel-conventions", "model-structure"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p02",
+      "module": "m4",
+      "topic": "forecast schedule",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In the Satpura Precision DCF (`Assumptions` tab), FY26A base revenue is ₹1,200 crore, FY27E growth is 14.0%, and FY28E growth is 12.0%. What is FY28E revenue (in ₹ crore)?",
+      "answer": 1532.16,
+      "check": "1200 * 1.14 * 1.12",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Compound FY26A revenue by 14.0% for FY27E, then by 12.0% for FY28E.",
+      "solutionSteps": [
+        "FY27E Revenue = 1,200 * 1.14 = ₹1,368.00 crore.",
+        "FY28E Revenue = 1,368.00 * 1.12 = ₹1,532.16 crore."
+      ],
+      "commonMistake": "Adding the growth rates (14% + 12% = 26%) instead of compounding them.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["forecast", "revenue"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p03",
+      "module": "m4",
+      "topic": "working capital",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Satpura Precision holds NWC at 15.0% of revenue. If FY27E revenue is ₹1,368.00 crore and FY28E revenue is ₹1,532.16 crore, what is FY28E $\\Delta\\text{NWC}$ (in ₹ crore)?",
+      "answer": 24.624,
+      "check": "(1532.16 - 1368.00) * 0.15",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Compute NWC in both years (15% of revenue) and take FY28E minus FY27E.",
+      "solutionSteps": [
+        "FY27E NWC = 1,368.00 * 0.15 = ₹205.20 crore; FY28E NWC = 1,532.16 * 0.15 = ₹229.824 crore.",
+        "Delta NWC = 229.824 - 205.20 = ₹24.624 crore."
+      ],
+      "commonMistake": "Using total NWC (₹229.82 crore) in FCFF instead of the change in NWC (₹24.62 crore).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["nwc", "fcff"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p04",
+      "module": "m4",
+      "topic": "fcff",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "For FY29E, Satpura Precision's revenue is ₹1,685.376 crore, EBITDA margin is 22.0%, D&A is 4.5% of revenue, Capex is 5.5% of revenue, tax rate is 25.0%, and $\\Delta\\text{NWC}$ is ₹22.9824 crore. Compute FY29E FCFF (in ₹ crore).",
+      "answer": 181.37,
+      "check": "fcff(1685.376*(0.22-0.045), 0.25, 1685.376*0.045, 1685.376*0.055, 22.9824)",
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "First compute EBIT = EBITDA - D&A, then NOPAT = EBIT*(1 - tax), then FCFF = NOPAT + D&A - Capex - Delta NWC.",
+      "solutionSteps": [
+        "EBIT margin = 22.0% - 4.5% = 17.5%, so EBIT = 1,685.376 * 0.175 = ₹294.9408 crore.",
+        "NOPAT = 294.9408 * 0.75 = ₹221.2056 crore.",
+        "D&A = 75.8419, Capex = 92.6957, Delta NWC = 22.9824.",
+        "FCFF = 221.2056 + 75.8419 - 92.6957 - 22.9824 = ₹181.37 crore."
+      ],
+      "commonMistake": "Taxing EBITDA instead of EBIT, forgetting that D&A is tax-deductible.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["fcff", "nopat"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p05",
+      "module": "m4",
+      "topic": "mid-year convention",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "If FY29E ($t=3$) FCFF is ₹181.3694 crore and WACC is 11.5%, what is the PV of FY29E FCFF when the mid-year toggle is ON (`1`)? (Answer in ₹ crore.)",
+      "answer": 138.16,
+      "check": "181.3694 / (1.115 ** 2.5)",
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "With mid-year toggle = 1, period t=3 is discounted by 3 - 0.5 = 2.5 years.",
+      "solutionSteps": [
+        "Discount period = 3 - 0.5 * 1 = 2.5 years.",
+        "Discount factor = 1 / (1.115^2.5) = 0.761751.",
+        "PV = 181.3694 * 0.761751 = ₹138.16 crore."
+      ],
+      "commonMistake": "Discounting by 3.0 years (year-end) or 3.5 years instead of 2.5 years.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["mid-year", "discounting"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p06",
+      "module": "m4",
+      "topic": "mid-year convention",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In our DCF workbook, when the mid-year toggle (`Assumptions!B17`) is set to `1`, how are the two Terminal Values discounted?",
+      "options": [
+        "Gordon Growth TV is discounted by 4.5 years; Exit Multiple TV is discounted by 5.0 years",
+        "Both Gordon Growth TV and Exit Multiple TV are discounted by 4.5 years",
+        "Both Gordon Growth TV and Exit Multiple TV are discounted by 5.0 years",
+        "Gordon Growth TV is discounted by 5.0 years; Exit Multiple TV is discounted by 4.5 years"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about when cash flows arrive in a perpetuity vs when an exit sale occurs.",
+      "solutionSteps": [
+        "Gordon Growth models a perpetuity whose cash flows arrive evenly through each future year, so mid-year discounting shifts TV to 4.5 years.",
+        "An Exit Multiple values the business at the end of Year 5 (a point-in-time year-end transaction), so it remains discounted at 5.0 years."
+      ],
+      "commonMistake": "Discounting Exit Multiple TV by 4.5 years, which mixes a year-end valuation snapshot with mid-year cash flow timing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["mid-year", "terminal-value"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p07",
+      "module": "m4",
+      "topic": "terminal value",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Satpura Precision's FY31E FCFF is ₹231.7381 crore, WACC is 11.5%, and terminal growth $g$ is 5.0%. What is the undiscounted Gordon Growth Terminal Value (in ₹ crore)?",
+      "answer": 3743.46,
+      "check": "tv_gordon(231.7381, 0.115, 0.05)",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Apply TV = FCFF_5 * (1 + g) / (WACC - g).",
+      "solutionSteps": [
+        "Numerator = 231.7381 * (1 + 0.05) = ₹243.3250 crore.",
+        "Denominator = 0.115 - 0.05 = 0.065.",
+        "TV = 243.3250 / 0.065 = ₹3,743.46 crore."
+      ],
+      "commonMistake": "Forgetting to grow FY31E FCFF by (1 + g) in the numerator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["terminal-value", "gordon-growth"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p08",
+      "module": "m4",
+      "topic": "terminal value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Satpura Precision's FY31E EBITDA is ₹430.4602 crore and the peer Exit EV/EBITDA multiple is 9.5x. What is the PV of the Exit Multiple Terminal Value at WACC = 11.5% (discounted 5.0 years, in ₹ crore)?",
+      "answer": 2372.92,
+      "check": "tv_exit(430.4602, 9.5) / (1.115 ** 5)",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Multiply FY31E EBITDA by 9.5, then divide by (1.115^5).",
+      "solutionSteps": [
+        "Exit Multiple TV = 430.4602 * 9.5 = ₹4,089.37 crore.",
+        "PV of Exit TV = 4,089.37 / (1.115^5) = ₹2,372.92 crore."
+      ],
+      "commonMistake": "Multiplying the Exit Multiple by FY31E FCFF instead of FY31E EBITDA.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["terminal-value", "exit-multiple"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p09",
+      "module": "m4",
+      "topic": "sanity checks",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "If Satpura's undiscounted Gordon Growth TV is ₹3,743.4613 crore and FY31E EBITDA is ₹430.4602 crore, what is the implied exit EV/EBITDA multiple (in x)?",
+      "answer": 8.70,
+      "check": "3743.4613 / 430.4602",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Divide the undiscounted Gordon Terminal Value by FY31E EBITDA.",
+      "solutionSteps": [
+        "Implied Exit EV/EBITDA = Gordon TV / FY31E EBITDA = 3,743.4613 / 430.4602.",
+        "This equals 8.70x, which is slightly more conservative than the 9.50x peer multiple."
+      ],
+      "commonMistake": "Dividing the discounted PV of TV by FY31E EBITDA instead of the undiscounted Year 5 TV.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sanity-checks", "exit-multiple"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p10",
+      "module": "m4",
+      "topic": "ev to equity bridge",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Satpura's Gordon Growth Enterprise Value is ₹2,952.9242 crore. Given Total Debt = ₹320.00 crore, Cash = ₹110.00 crore, Minority Interest = ₹15.00 crore, and Diluted Shares = 8.00 crore, what is the implied share price (in ₹)?",
+      "answer": 340.99,
+      "check": "implied_price(2952.9242, 320, 110, 8.0, 15)",
+      "tolerance": 0.02,
+      "unit": "₹",
+      "hint": "Equity Value = EV - Debt + Cash - Minority Interest, then divide by Diluted Shares.",
+      "solutionSteps": [
+        "Equity Value = 2,952.9242 - 320 + 110 - 15 = ₹2,727.9242 crore.",
+        "Implied Share Price = 2,727.9242 / 8.00 = ₹340.99 per share."
+      ],
+      "commonMistake": "Adding Minority Interest or forgetting to subtract Total Debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["ev-equity-bridge", "share-price"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p11",
+      "module": "m4",
+      "topic": "excel formula",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does `Output_Sensitivity` in our workbook use direct formula equivalents for the two 5x5 grids instead of Excel's `TABLE()` Data Table?",
+      "options": [
+        "Python (`openpyxl`) cannot write Excel `TABLE()` array formulas, and direct formulas calculate reliably without slowing down or breaking across tabs",
+        "Excel Data Tables cannot handle WACC and growth rate at the same time",
+        "Direct formulas automatically run Goal Seek in the background",
+        "Excel removed the Data Table feature in Microsoft 365"
+      ],
+      "correctIndex": 0,
+      "hint": "Remember how `gen_excel.py` builds workbooks and why Data Tables can be fragile.",
+      "solutionSteps": [
+        "`openpyxl` cannot generate native `TABLE()` array structures, so direct formulas let the solved workbook carry live, verifiable numbers.",
+        "Direct formulas also avoid cross-sheet Data Table recalculation glitches and tie out identically to a native Data Table."
+      ],
+      "commonMistake": "Assuming a Data Table is the only way to build a two-way sensitivity grid in Excel.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["sensitivity", "excel-mechanics"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p12",
+      "module": "m4",
+      "topic": "sensitivity analysis",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In Table 1 (`WACC vs g`, mid-year toggle = `1`) on `Output_Sensitivity`, what is the implied share price (in ₹) at the bullish corner `WACC = 9.5%, g = 7.0%`? Use explicit FCFFs `[116.73, 147.744, 181.3694, 209.3764, 231.7381]`, Debt = 320, Cash = 110, Minorities = 15, Shares = 8.0.",
+      "answer": 882.43,
+      "check": "implied_price(pv_series(0.095,[116.73,147.744,181.3694,209.3764,231.7381])*(1.095**0.5) + tv_gordon(231.7381,0.095,0.07)/(1.095**4.5), 320, 110, 8.0, 15)",
+      "tolerance": 0.1,
+      "unit": "₹",
+      "hint": "Recompute both PV of explicit FCFFs (at t - 0.5) and Gordon TV (at 4.5 years) using WACC = 9.5% and g = 7.0%.",
+      "solutionSteps": [
+        "At WACC = 9.5%, mid-year PV of explicit FCFFs = ₹699.49 crore.",
+        "Gordon TV = 231.7381 * 1.07 / (0.095 - 0.07) = ₹9,918.39 crore; PV at 4.5 years = ₹6,584.93 crore.",
+        "EV = 7,284.40 crore; Equity Value = 7,284.40 - 320 + 110 - 15 = ₹7,059.40 crore.",
+        "Implied Share Price = 7,059.40 / 8.0 = ₹882.43."
+      ],
+      "commonMistake": "Only changing WACC in the TV formula while leaving explicit FCFFs discounted at the base 11.5% WACC.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 110,
+      "tags": ["sensitivity", "gordon-growth"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p13",
+      "module": "m4",
+      "topic": "tie-out checks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In `Output_Sensitivity!B8`, the tie-out check formula is `=ABS(B5-D14)+ABS(B6-D23)`. What should this cell equal when the model is built correctly, and what does a non-zero value indicate?",
+      "options": [
+        "0.00; a non-zero value means the sensitivity grid formulas do not match the base DCF valuation",
+        "1.00; a non-zero value means the mid-year toggle is switched off",
+        "345.94; it displays the blended average share price",
+        "0.05; it checks that WACC is greater than g"
+      ],
+      "correctIndex": 0,
+      "hint": "D14 is the center of the WACC vs g grid (11.5%, 5.0%), and D23 is the center of the WACC vs Exit Multiple grid (11.5%, 9.5x).",
+      "solutionSteps": [
+        "Cell B5 is the base Gordon price and D14 is the sensitivity cell at the exact base WACC (11.5%) and g (5.0%).",
+        "Cell B6 is the base Exit Multiple price and D23 is the sensitivity cell at base WACC (11.5%) and Exit Multiple (9.5x).",
+        "Their absolute difference must be 0.00; any non-zero value flags a broken formula in the sensitivity grid."
+      ],
+      "commonMistake": "Never checking whether the sensitivity center cell matches the base DCF tab.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["checks", "sensitivity"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p14",
+      "module": "m4",
+      "topic": "error notebook",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "After filling the starter workbook, your `Checks` tab shows `PASS` on all Forecast rows, but `FAIL` on `PV of Explicit FCFFs` and `PV of Gordon TV` because your values are ~5.6% lower than expected. What is the most likely root cause to log in your Error Notebook?",
+      "options": [
+        "You discounted at year-end (t) instead of applying the mid-year convention toggle (t - 0.5)",
+        "You forgot to subtract Minority Interest in the EV-to-Equity bridge",
+        "You multiplied EBITDA by the tax rate instead of EBIT",
+        "You used 80 crore shares instead of 8 crore shares"
+      ],
+      "correctIndex": 0,
+      "hint": "Notice that $(1.115)^{0.5} - 1 = 5.59\\%$, and both explicit FCFFs and Gordon TV are affected.",
+      "solutionSteps": [
+        "All Forecast rows pass, so FCFFs themselves are correct.",
+        "Year-end discounting lowers PVs by a factor of $1 / (1.115)^{0.5}$, which is roughly 5.3%–5.6% lower than mid-year discounting.",
+        "Fix `DCF!B11:F11` to `=B5-0.5*Assumptions!$B$17` and `DCF!B19` to `=IF(Assumptions!$B$17=1,4.5,5)`."
+      ],
+      "commonMistake": "Leaving `Assumptions!B17` unused and hard-coding year-end exponents 1 to 5.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["error-notebook", "mid-year"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-p15",
+      "module": "m4",
+      "topic": "sanity checks",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In Satpura Precision's Gordon Growth DCF, PV of Terminal Value is ₹2,293.6991 crore and Enterprise Value is ₹2,952.9242 crore. What is Terminal Value as a percentage of Enterprise Value (in %)?",
+      "answer": 77.68,
+      "check": "pct(2293.6991, 2952.9242)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Divide PV of Terminal Value by Enterprise Value and multiply by 100.",
+      "solutionSteps": [
+        "TV % of EV = 2,293.6991 / 2,952.9242 * 100 = 77.68%.",
+        "77.68% sits within the typical 60%–80% range for a 5-year DCF."
+      ],
+      "commonMistake": "Dividing undiscounted Terminal Value (₹3,743.46 crore) by Enterprise Value (₹2,952.92 crore), which gives over 100%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sanity-checks", "terminal-value"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-excel-guided-dcf-build-q01",
+      "module": "m4",
+      "topic": "forecast schedule",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Satpura Precision's FY26A revenue is ₹1,200 crore and NWC is 15.0% of revenue. In FY27E, revenue grows 14.0% to ₹1,368 crore (NWC remains 15.0%). What is FY27E $\\Delta\\text{NWC}$ (in ₹ crore)?",
+      "answer": 25.20,
+      "check": "(1368 - 1200) * 0.15",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Subtract FY26A NWC (180 crore) from FY27E NWC (205.20 crore).",
+      "solutionSteps": [
+        "FY26A NWC = 1,200 * 0.15 = ₹180.00 crore.",
+        "FY27E NWC = 1,368 * 0.15 = ₹205.20 crore.",
+        "Delta NWC = 205.20 - 180.00 = ₹25.20 crore."
+      ],
+      "commonMistake": "Using 0 as FY26A NWC and subtracting ₹205.20 crore in FY27E FCFF.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["nwc", "forecast"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-q02",
+      "module": "m4",
+      "topic": "fcff",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "For FY31E, Satpura's Revenue is ₹1,956.6373 crore, EBITDA margin is 22.0%, D&A is 4.5%, Capex is 4.8%, tax rate is 25.0%, and $\\Delta\\text{NWC}$ is ₹19.2006 crore. What is FY31E FCFF (in ₹ crore)?",
+      "answer": 231.74,
+      "check": "fcff(1956.6373*(0.22-0.045), 0.25, 1956.6373*0.045, 1956.6373*0.048, 19.2006)",
+      "tolerance": 0.03,
+      "unit": "₹ crore",
+      "hint": "Compute EBIT = Rev*(22% - 4.5%), NOPAT = EBIT*75%, then add D&A and subtract Capex and Delta NWC.",
+      "solutionSteps": [
+        "EBIT = 1,956.6373 * 0.175 = ₹342.4115 crore; NOPAT = 342.4115 * 0.75 = ₹256.8086 crore.",
+        "D&A = 88.0487 crore; Capex = 93.9186 crore; Delta NWC = 19.2006 crore.",
+        "FCFF = 256.8086 + 88.0487 - 93.9186 - 19.2006 = ₹231.74 crore."
+      ],
+      "commonMistake": "Forgetting to add back D&A after subtracting it to compute EBIT and taxes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": ["fcff"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-q03",
+      "module": "m4",
+      "topic": "excel formula",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which Excel formula in `DCF!B11` correctly implements the mid-year discount period when `DCF!B5` holds `1` and `Assumptions!$B$17` holds the toggle (`1` = mid-year, `0` = year-end)?",
+      "options": [
+        "`=B5-0.5*Assumptions!$B$17`",
+        "`=B5+0.5*Assumptions!$B$17`",
+        "`=B5*Assumptions!$B$17`",
+        "`=IF(Assumptions!$B$17=1,B5,B5-0.5)`"
+      ],
+      "correctIndex": 0,
+      "hint": "When toggle = 1, Year 1 should discount at 0.5 years; when toggle = 0, Year 1 should discount at 1.0 year.",
+      "solutionSteps": [
+        "If B17 = 1, `B5 - 0.5 * 1` gives 0.5, 1.5, 2.5, 3.5, 4.5.",
+        "If B17 = 0, `B5 - 0.5 * 0` gives 1, 2, 3, 4, 5."
+      ],
+      "commonMistake": "Adding `0.5` instead of subtracting `0.5`, which pushes cash flows further into the future.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["mid-year", "excel-mechanics"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-q04",
+      "module": "m4",
+      "topic": "terminal value",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "With Gordon Growth TV = ₹3,743.4613 crore, WACC = 11.5%, and mid-year toggle = `1` (so TV discount period = 4.5 years), what is the PV of Gordon TV (in ₹ crore)?",
+      "answer": 2293.70,
+      "check": "3743.4613 / (1.115 ** 4.5)",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Divide 3,743.4613 by (1.115^4.5).",
+      "solutionSteps": [
+        "Discount factor at 4.5 years = 1 / (1.115^4.5) = 0.612721.",
+        "PV of Gordon TV = 3,743.4613 * 0.612721 = ₹2,293.70 crore."
+      ],
+      "commonMistake": "Discounting Gordon TV by 5.0 years even when mid-year convention is active.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["terminal-value", "mid-year"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-q05",
+      "module": "m4",
+      "topic": "ev to equity bridge",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If Satpura Precision's Exit Multiple Enterprise Value is ₹3,032.1405 crore, Debt = ₹320 crore, Cash = ₹110 crore, Minority Interest = ₹15 crore, and Diluted Shares = 8.0 crore, what is the Exit Multiple Implied Share Price (in ₹)?",
+      "answer": 350.89,
+      "check": "implied_price(3032.1405, 320, 110, 8.0, 15)",
+      "tolerance": 0.02,
+      "unit": "₹",
+      "hint": "Subtract Debt and Minority Interest, add Cash, and divide by 8.0 crore shares.",
+      "solutionSteps": [
+        "Equity Value = 3,032.1405 - 320 + 110 - 15 = ₹2,807.1405 crore.",
+        "Implied Share Price = 2,807.1405 / 8.0 = ₹350.89."
+      ],
+      "commonMistake": "Using Net Debt twice (subtracting Debt AND subtracting Net Debt).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ev-equity-bridge"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-q06",
+      "module": "m4",
+      "topic": "blended valuation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Satpura's Gordon Growth share price is ₹340.99 and Exit Multiple share price is ₹350.89. What is the 50/50 blended share price (in ₹)?",
+      "answer": 345.94,
+      "check": "(340.99 + 350.89) / 2",
+      "tolerance": 0.02,
+      "unit": "₹",
+      "hint": "Take the simple average of the two implied share prices.",
+      "solutionSteps": [
+        "Take the equal-weighted average of the two implied share prices: (340.99 + 350.89) / 2.",
+        "Blended Share Price = ₹345.94 per share, matching `Output_Sensitivity!B7`."
+      ],
+      "commonMistake": "Averaging the two Terminal Values without noticing their different discount periods (4.5 vs 5.0 years).",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 30,
+      "tags": ["valuation-output"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-q07",
+      "module": "m4",
+      "topic": "sensitivity analysis",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In Table 2 (`WACC vs Exit Multiple`) on `Output_Sensitivity`, what is the implied share price (in ₹) at `WACC = 13.5%, Exit Multiple = 7.5x` (mid-year toggle = `1` for explicit FCFFs)?",
+      "answer": 264.80,
+      "check": "implied_price(pv_series(0.135,[116.73,147.744,181.3694,209.3764,231.7381])*(1.135**0.5) + tv_exit(430.4602,7.5)/(1.135**5), 320, 110, 8.0, 15)",
+      "tolerance": 0.1,
+      "unit": "₹",
+      "hint": "Discount explicit FCFFs at 13.5% (mid-year), add PV of (430.4602 * 7.5) discounted 5.0 years at 13.5%, then bridge to share price.",
+      "solutionSteps": [
+        "Mid-year PV of explicit FCFFs at 13.5% = ₹626.83 crore.",
+        "Exit TV = 430.4602 * 7.5 = ₹3,228.45 crore; PV at 5.0 years = ₹1,716.58 crore.",
+        "EV = 2,343.41 crore; Equity Value = 2,343.41 - 320 + 110 - 15 = ₹2,118.41 crore.",
+        "Implied Share Price = 2,118.41 / 8.0 = ₹264.80."
+      ],
+      "commonMistake": "Discounting the Exit Multiple TV at 4.5 years instead of 5.0 years.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 100,
+      "tags": ["sensitivity", "exit-multiple"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-q08",
+      "module": "m4",
+      "topic": "capex vs da",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does Satpura Precision's Capex (% of revenue) taper from 6.5% in FY27E down to 4.8% in FY31E while D&A stays at 4.5% of revenue?",
+      "options": [
+        "Early growth requires higher expansion Capex; as growth slows toward steady state, Capex converges toward maintenance level (slightly above D&A)",
+        "Companies stop buying machinery after Year 3",
+        "D&A must always exceed Capex in a growing business",
+        "Lower Capex automatically reduces the WACC"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about the relationship between growth, asset base expansion, and depreciation.",
+      "solutionSteps": [
+        "During 12%–14% growth years, the firm invests above D&A to add capacity.",
+        "By FY31E (7% growth), Capex tapers to 4.8%—still slightly above 4.5% D&A to support terminal growth without starving the asset base."
+      ],
+      "commonMistake": "Setting terminal Capex far below D&A while assuming 5% perpetual growth, which shrinks the asset base.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["capex", "sanity-checks"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-q09",
+      "module": "m4",
+      "topic": "circularity",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does our DCF workbook keep WACC as a clean blue input on `Assumptions` instead of linking debt weights dynamically to the DCF's own Enterprise Value?",
+      "options": [
+        "Linking WACC weights to the DCF's own EV creates a circular reference (`EV -> WACC -> EV`) that can break sensitivity grids",
+        "Debt weights never affect WACC",
+        "Excel cannot calculate weighted averages",
+        "Enterprise Value does not depend on WACC"
+      ],
+      "correctIndex": 0,
+      "hint": "What happens in Excel when EV depends on WACC and WACC depends on EV?",
+      "solutionSteps": [
+        "If WACC uses market weights derived from the DCF's own output EV, Excel enters a circular loop.",
+        "Using target capital structure weights (or an exogenous WACC input) keeps the model non-circular and safe for sensitivity tables."
+      ],
+      "commonMistake": "Introducing circularity between EV and WACC and then wondering why sensitivity cells show `#REF!` or freeze.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["wacc", "circularity"]
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-q10",
+      "module": "m4",
+      "topic": "interview narration",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When narrating your DCF model in 3 minutes during an interview, what is the strongest opening structure?",
+      "options": [
+        "Answer-first: state the headline valuation range (₹341–₹351/share), then walk top-down from operating drivers -> FCFF -> WACC/TV -> EV-to-Equity bridge -> sanity checks & sensitivity",
+        "Read every single cell coordinate from `Assumptions!B4` to `Output_Sensitivity!F25` in order",
+        "Start by explaining how you formatted the font colours and borders",
+        "Skip the operating forecast and talk only about the EV-to-Equity bridge"
+      ],
+      "correctIndex": 0,
+      "hint": "Use the Pyramid Principle: headline conclusion first, then structured drivers and checks.",
+      "solutionSteps": [
+        "Give the answer first (headline Enterprise Value and implied share price range) so the interviewer has context.",
+        "Walk through revenue/margin drivers, FCFF, WACC and dual TV methods, the bridge, and finish with sanity checks and sensitivity."
+      ],
+      "commonMistake": "Spending 2.5 minutes reading individual year-by-year numbers and running out of time before reaching Terminal Value or the bridge.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["interview-narration", "communication"]
+    }
+  ]
+}

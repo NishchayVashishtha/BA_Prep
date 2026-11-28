@@ -1,0 +1,70 @@
+{
+  "lesson": "m2-sotp",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-sotp-f01",
+      "topic": "SOTP definition",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "When should you use Sum-of-the-Parts (SOTP) valuation?",
+      "back": "When a company has unrelated operating divisions with different peer multiples, holds stakes in listed subsidiaries/associates (holding companies), or is evaluating a demerger/carve-out."
+    },
+    {
+      "id": "m2-sotp-f02",
+      "topic": "SOTP equity formula",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "Write the full SOTP Equity Value bridge.",
+      "back": "SOTP Equity Value = Sum(Segment EVs) - PV(Corporate Costs) + Sum(Listed Stake % x Market Cap x (1 - Holding Discount)) - Net Debt - Minority Interest (if 100% of a sub was consolidated)."
+    },
+    {
+      "id": "m2-sotp-f03",
+      "topic": "corporate overheads",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How do you treat unallocated corporate head-office costs in SOTP?",
+      "back": "Either capitalise them as a negative value (annual corporate cost x blended EV/EBITDA or DCF) and subtract from total EV, or allocate them across segments before applying segment multiples."
+    },
+    {
+      "id": "m2-sotp-f04",
+      "topic": "holding company discount",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How is a stake in a listed subsidiary or associate valued in SOTP?",
+      "back": "Attributed Value = Ownership % x Subsidiary Market Cap x (1 - Holding Discount). Typical holding discounts are 15% to 30% (sometimes higher) to reflect tax leakage, lack of direct cash control, and governance risk."
+    },
+    {
+      "id": "m2-sotp-f05",
+      "topic": "double counting",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How do you avoid double-counting a listed subsidiary in SOTP?",
+      "back": "Pick one method only: (1) include 100% of the subsidiary's EV in segment EVs and deduct Minority Interest at the end, OR (2) exclude its EBITDA/debt and add Parent % x Market Cap x (1 - Holding Discount)."
+    },
+    {
+      "id": "m2-sotp-f06",
+      "topic": "financial services segment",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why must an NBFC or banking arm inside a conglomerate be valued on P/B or P/E instead of EV/EBITDA?",
+      "back": "For lenders, debt is raw material rather than financing, so EBITDA and Enterprise Value are meaningless. P/B and P/E yield Equity Value directly, so do not subtract the NBFC's debt again."
+    },
+    {
+      "id": "m2-sotp-f07",
+      "topic": "conglomerate discount",
+      "deck": "numbers",
+      "priority": "P1",
+      "front": "How do you calculate the implied conglomerate discount?",
+      "back": "Implied Conglomerate Discount (%) = (Undiscounted SOTP per Share - Current Share Price) / Undiscounted SOTP per Share x 100."
+    },
+    {
+      "id": "m2-sotp-f08",
+      "topic": "why discount persists",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why can a conglomerate trade below its SOTP value for years?",
+      "back": "Because of capital-allocation risk (subsidising weak divisions), capital gains tax friction on exits, lower transparency, and lack of a clear catalyst such as a demerger or stake monetisation."
+    }
+  ]
+}

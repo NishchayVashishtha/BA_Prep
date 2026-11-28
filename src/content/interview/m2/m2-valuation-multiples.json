@@ -1,0 +1,97 @@
+{
+  "lesson": "m2-valuation-multiples",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-valuation-multiples-i01",
+      "category": "technical",
+      "question": "Two manufacturing companies in the same sector both trade at 10.0x EV/EBITDA. How do you decide which one is cheaper?",
+      "whatInterviewerIsTesting": "Whether you understand that EV/EBITDA is a shorthand DCF and know what sits between EBITDA and Free Cash Flow.",
+      "modelAnswer": "On the surface both look identically priced, so I look under the hood at three drivers from the justified EV/EBITDA formula (FCFF/EBITDA) / (WACC - g): First, FCF conversion—if Company A has much lower maintenance capex, lower working capital intensity, or a lower effective tax rate, its EV/FCFF is much lower, making it genuinely cheaper. Second, growth and capital efficiency—if Company A earns a higher ROIC above WACC and can sustain higher growth, it deserves a higher multiple, so 10x is a discount. Third, accounting & risk—I check Ind AS 116 lease treatment, one-off EBITDA adjustments, and cyclicality.",
+      "followUps": [
+        {
+          "q": "What if Company A has higher D&A than Company B at the same EBITDA?",
+          "a": "Higher D&A lowers EBIT and therefore lowers cash taxes (tax shield), which slightly boosts FCFF—unless higher D&A also signals higher recurring maintenance capex to replace aging assets."
+        },
+        {
+          "q": "Which single ratio would you compute next to verify?",
+          "a": "EV / (EBITDA minus maintenance Capex), or directly EV / FCFF."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'both are equally valued because the multiple is 10x'.",
+        "Talking about debt/interest expense when comparing EV/EBITDA (EV/EBITDA already strips out capital structure)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-valuation-multiples-i02",
+      "category": "technical",
+      "question": "Why can't you use EV/EBITDA to value an Indian bank or NBFC? What do you use instead?",
+      "whatInterviewerIsTesting": "Understanding of business-model-specific accounting and why Enterprise Value breaks down for financials.",
+      "modelAnswer": "EV/EBITDA fails for banks and NBFCs for three reasons. First, debt—customer deposits, RBI repo lines, and NCDs—is raw material, not just financing; interest expense is a core operating cost of earning Net Interest Income. Second, cash held under CRR/SLR norms is regulatory working capital, so subtracting cash in EV makes no sense. Third, banks have negligible capex and D&A. Instead, we use Price-to-Book (P/B) anchored to ROE (and cross-check with P/E), because loan and investment books are carried close to fair value and Justified P/B = (ROE - g)/(Re - g) tells us whether the lender earns above its cost of equity.",
+      "followUps": [
+        {
+          "q": "When would a bank trade below 1.0x P/B?",
+          "a": "Whenever its sustainable ROE is below its cost of equity (Re), or when the market expects unrecognised NPA write-downs to erode stated book value."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'banks don't have EBITDA' without explaining why debt and cash cannot be separated from operations.",
+        "Forgetting to mention ROE alongside P/B."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-valuation-multiples-i03",
+      "category": "technical",
+      "question": "Is EV/PAT or Market Cap/EBITDA ever valid? Explain the rule behind your answer.",
+      "whatInterviewerIsTesting": "Mastery of the numerator-denominator consistency rule.",
+      "modelAnswer": "Neither is valid. Enterprise Value represents the total claim of all capital providers (debt and equity), so it must be paired only with pre-financing metrics like Sales, EBITDA, EBIT, or FCFF. PAT is post-interest, so EV/PAT mixes an all-investor numerator with an equity-only denominator. Conversely, Market Cap is equity-only, so Market Cap/EBITDA pairs an equity numerator with a pre-interest denominator, making leveraged firms look artificially cheap.",
+      "followUps": [
+        {
+          "q": "How would a leveraged firm look on Market Cap/EBITDA vs an unleveraged peer?",
+          "a": "Artificially cheap—because debt lowers Market Cap for a given EV, while EBITDA ignores the debt claim."
+        }
+      ],
+      "commonMistakes": [
+        "Saying Market Cap/EBITDA is fine if debt is small, instead of stating the principle clearly first."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-valuation-multiples-i04",
+      "category": "case",
+      "question": "You are valuing an early-stage Indian B2B SaaS company growing 45% YoY with -15% EBITDA margin. Which multiple do you pick, and how do you defend it in 30 seconds?",
+      "whatInterviewerIsTesting": "Ability to select a sector-appropriate multiple, defend it concisely, and state its key caveat.",
+      "modelAnswer": "Since EBITDA and PAT are negative due to upfront customer acquisition and R&D spend, earnings multiples don't work. I would use EV/Sales (or EV/ARR for subscription revenue) to capture top-line scale. However, EV/Sales alone ignores profitability, so I would pair it with gross margin, net dollar retention, and unit economics (LTV/CAC) to verify that the company can reach a healthy steady-state FCF margin.",
+      "followUps": [
+        {
+          "q": "Two SaaS peers both trade at 6x EV/Sales—one has 80% gross margin and the other has 45% gross margin. Which is cheaper?",
+          "a": "The 80% gross margin peer, because each rupee of sales has far higher steady-state profit potential—on EV/Gross Profit it trades at 7.5x vs 13.3x."
+        }
+      ],
+      "commonMistakes": [
+        "Picking EV/Sales without mentioning gross margin or path to profitability."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-valuation-multiples-i05",
+      "category": "technical",
+      "question": "How does higher leverage affect a company's P/E ratio versus its EV/EBITDA ratio?",
+      "whatInterviewerIsTesting": "Understanding how capital structure impacts equity multiples vs enterprise multiples.",
+      "modelAnswer": "EV/EBITDA is largely unaffected by capital structure (ignoring minor tax-shield effects on WACC) because both EV and EBITDA are pre-leverage. P/E, however, is sensitive to leverage: if a company replaces equity with debt at an after-tax interest cost lower than its earnings yield (E/P), EPS rises and P/E can actually fall initially—or if interest cost is higher, EPS falls and P/E rises. Also, higher leverage raises the cost of equity (Re), which compresses justified P/E.",
+      "followUps": [
+        {
+          "q": "Does a share buyback funded by debt always increase EPS?",
+          "a": "Only if the after-tax cost of debt is lower than the stock's earnings yield (1 / P/E); even then, it does not create intrinsic value on its own."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming higher debt always lowers P/E or always raises P/E without checking earnings yield vs after-tax cost of debt."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

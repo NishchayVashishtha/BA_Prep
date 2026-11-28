@@ -1,0 +1,489 @@
+{
+  "lesson": "m2-lbo-basics",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-lbo-basics-p01",
+      "module": "m2",
+      "topic": "moic",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A PE sponsor invests ₹ 220 crore of equity to acquire **Konkan Maritime Services Ltd**. Five years later, the sponsor sells the business and receives ₹ 660 crore in exit equity proceeds (with no interim dividends). What is the sponsor's MOIC (in x)?",
+      "answer": 3.0,
+      "check": "660 / 220",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "MOIC equals total equity proceeds received divided by initial sponsor equity invested.",
+      "solutionSteps": [
+        "Entry sponsor equity = ₹ 220 crore.",
+        "Exit equity proceeds = ₹ 660 crore.",
+        "MOIC = 660 / 220 = 3.00x."
+      ],
+      "commonMistake": "Dividing by Enterprise Value instead of Sponsor Equity Invested.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["lbo", "moic"]
+    },
+    {
+      "id": "m2-lbo-basics-p02",
+      "module": "m2",
+      "topic": "sources-and-uses",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In the buyout of **Narmada Packaging Ltd**, Purchase of Equity is ₹ 900 crore, Refinance of Existing Debt is ₹ 150 crore, and Advisory & Financing Fees are ₹ 30 crore. On the Sources side, ₹ 50 crore of Existing Cash is used, alongside a ₹ 420 crore Senior Term Loan and ₹ 160 crore of Mezzanine NCDs. Compute the required Sponsor Equity Cheque (in ₹ crore).",
+      "answer": 450,
+      "check": "900 + 150 + 30 - 50 - 420 - 160",
+      "tolerance": 0.1,
+      "unit": "₹ crore",
+      "hint": "Total Uses must equal Total Sources; Sponsor Equity is the plug.",
+      "solutionSteps": [
+        "Total Uses = 900 + 150 + 30 = ₹ 1,080 crore.",
+        "Non-equity Sources = 50 (Existing Cash) + 420 (Senior) + 160 (Mezzanine) = ₹ 630 crore.",
+        "Sponsor Equity Plug = 1,080 - 630 = ₹ 450 crore."
+      ],
+      "commonMistake": "Forgetting to include the ₹ 30 crore fees in Uses, or subtracting Existing Cash from Uses instead of treating it as a Source.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["lbo", "sources-and-uses"]
+    },
+    {
+      "id": "m2-lbo-basics-p03",
+      "module": "m2",
+      "topic": "irr",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A PE fund invests ₹ 300 crore of equity in **Vindhya Precision Tools Ltd** at Year 0. At Year 5, the company is sold for an Exit EV of ₹ 1,200 crore, with ₹ 180 crore of net debt remaining on the balance sheet. Assuming no interim dividends, what is the sponsor's IRR in percent (2 decimals)?",
+      "answer": 27.73,
+      "check": "cagr(300, 1200 - 180, 5)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "First subtract ending net debt from Exit EV to get Exit Equity, then compute the 5-year CAGR.",
+      "solutionSteps": [
+        "Exit Equity = Exit EV - Ending Net Debt = 1,200 - 180 = ₹ 1,020 crore.",
+        "MOIC = 1,020 / 300 = 3.40x.",
+        "IRR = (3.40)^(1/5) - 1 = 27.73%."
+      ],
+      "commonMistake": "Using Exit EV (₹ 1,200 crore) as the exit equity value without subtracting the ₹ 180 crore net debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["lbo", "irr", "moic"]
+    },
+    {
+      "id": "m2-lbo-basics-p04",
+      "module": "m2",
+      "topic": "lbo-candidate",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following businesses is the **weakest** LBO candidate?",
+      "options": [
+        "A B2B industrial testing lab with 85% recurring revenue and low maintenance capex",
+        "A capital-intensive steelmaker with volatile commodity margins and heavy cyclical capex",
+        "A regional diagnostics chain with strong brand loyalty and negative working capital",
+        "An established enterprise software vendor with high switching costs and 30% EBITDA margins"
+      ],
+      "correctIndex": 1,
+      "hint": "An LBO needs steady, predictable cash flows to service mandatory debt interest and principal.",
+      "solutionSteps": [
+        "LBOs rely on high debt; mandatory interest and principal payments leave little room for cash-flow volatility.",
+        "A capital-intensive steelmaker has cyclical margins and heavy ongoing capex, leaving little free cash flow for debt service in a downturn.",
+        "The other three options have recurring revenue, high margins, and low capex intensity."
+      ],
+      "commonMistake": "Choosing a high-growth or asset-heavy business without checking whether free cash flow is stable enough to service debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["lbo", "qualitative"]
+    },
+    {
+      "id": "m2-lbo-basics-p05",
+      "module": "m2",
+      "topic": "value-creation-bridge",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Godavari Cold Chain Ltd** is acquired with ₹ 450 crore of net debt and ₹ 350 crore of sponsor equity. Over 5 years, cash flows reduce net debt to ₹ 190 crore at exit. In the LBO Value-Creation Bridge, how much equity value (in ₹ crore) was created specifically by **deleveraging**?",
+      "answer": 260,
+      "check": "450 - 190",
+      "tolerance": 0.1,
+      "unit": "₹ crore",
+      "hint": "Deleveraging equals Entry Net Debt minus Exit Net Debt.",
+      "solutionSteps": [
+        "Entry Net Debt = ₹ 450 crore.",
+        "Exit Net Debt = ₹ 190 crore.",
+        "Deleveraging contribution = 450 - 190 = ₹ 260 crore."
+      ],
+      "commonMistake": "Confusing ending net debt (₹ 190 crore) with the amount of debt paid down (₹ 260 crore).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["lbo", "value-creation"]
+    },
+    {
+      "id": "m2-lbo-basics-p06",
+      "module": "m2",
+      "topic": "value-creation-bridge",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Satpura Consumer Care Ltd** is bought at 8.0x LTM EBITDA of ₹ 90 crore (Entry EV = ₹ 720 crore) with ₹ 400 crore of net debt and ₹ 320 crore of equity. At Year 5 exit, EBITDA is ₹ 140 crore, exit multiple is 9.0x, and ending net debt is ₹ 150 crore. Using the standard bridge where EBITDA Growth = $\\Delta \\text{EBITDA} \\times M_{\\text{entry}}$, what **percentage** of the total rupee equity gain came from EBITDA growth (2 decimals)?",
+      "answer": 50.63,
+      "check": "((140 - 90)*8.0) / ((140*9.0 - 150) - (90*8.0 - 400)) * 100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Compute EBITDA growth gain = (140 - 90) * 8.0, then divide by Total Equity Gain = Exit Equity - Entry Equity.",
+      "solutionSteps": [
+        "Entry Equity = 720 - 400 = ₹ 320 crore.",
+        "Exit EV = 140 * 9.0 = ₹ 1,260 crore; Exit Equity = 1,260 - 150 = ₹ 1,110 crore.",
+        "Total Equity Gain = 1,110 - 320 = ₹ 790 crore.",
+        "EBITDA Growth Gain = (140 - 90) * 8.0 = ₹ 400 crore.",
+        "Share from EBITDA growth = 400 / 790 = 50.63%."
+      ],
+      "commonMistake": "Valuing EBITDA growth at the exit multiple (9.0x) instead of the entry multiple (8.0x), which double-counts multiple expansion.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": ["lbo", "value-creation"]
+    },
+    {
+      "id": "m2-lbo-basics-p07",
+      "module": "m2",
+      "topic": "paper-lbo",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In a paper LBO of **Cauvery Auto Ancillaries Ltd**, Year 0 Debt is ₹ 250 crore at 10% p.a. interest (computed on beginning debt). In Year 1, EBITDA is ₹ 65 crore, D&A is ₹ 10 crore, Capex is ₹ 12 crore, and $\\Delta \\text{NWC}$ is a ₹ 3 crore cash outflow. Corporate tax rate is 25%. Compute Year 1 **Levered FCF** available for debt paydown (in ₹ crore).",
+      "answer": 17.5,
+      "check": "(65 - 10 - 250*0.10)*(1 - 0.25) + 10 - 12 - 3",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Compute EBIT = EBITDA - D&A, subtract interest to get EBT, apply 25% tax to get Net Income, then add back D&A and subtract Capex and ΔNWC.",
+      "solutionSteps": [
+        "EBIT = 65 - 10 = ₹ 55 crore.",
+        "Interest = 10% of 250 = ₹ 25 crore.",
+        "EBT = 55 - 25 = ₹ 30 crore; Tax (25%) = ₹ 7.5 crore; Net Income = ₹ 22.5 crore.",
+        "Levered FCF = 22.5 + 10 (D&A) - 12 (Capex) - 3 (ΔNWC) = ₹ 17.5 crore."
+      ],
+      "commonMistake": "Forgetting to add back D&A after tax, or forgetting to subtract Capex and ΔNWC.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 100,
+      "tags": ["lbo", "paper-lbo", "fcf"]
+    },
+    {
+      "id": "m2-lbo-basics-p08",
+      "module": "m2",
+      "topic": "paper-lbo",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Continuing the 3-year paper LBO of **Cauvery Auto Ancillaries Ltd** (Entry Debt = ₹ 250 crore at 10% interest on beginning debt; D&A = ₹ 10 crore, Capex = ₹ 12 crore, $\\Delta \\text{NWC}$ = ₹ 3 crore outflow each year; Tax = 25%; 100% cash sweep): EBITDA is ₹ 65 crore in Year 1, ₹ 75 crore in Year 2, and ₹ 85 crore in Year 3. If the company is sold at Year 3 for 8.0x Year 3 EBITDA, what is the **Exit Equity Value** (in ₹ crore, 2 decimals)?",
+      "answer": 509.6,
+      "check": "85*8 - (250 - ((65-10-25)*0.75 + 10 - 12 - 3) - ((75-10-232.5*0.10)*0.75 + 10 - 12 - 3) - ((85-10-206.1875*0.10)*0.75 + 10 - 12 - 3))",
+      "tolerance": 0.1,
+      "unit": "₹ crore",
+      "hint": "Track Beginning Debt, Interest, Levered FCF, and Ending Debt year by year for Years 1, 2, and 3, then subtract Year 3 Ending Debt from Exit EV (85 × 8).",
+      "solutionSteps": [
+        "Year 1: FCF = ₹ 17.50 crore; Ending Debt = 250 - 17.50 = ₹ 232.50 crore.",
+        "Year 2: EBIT = 65, Interest = 23.25, EBT = 41.75, NI = 31.3125, FCF = 31.3125 + 10 - 12 - 3 = ₹ 26.3125 crore; Ending Debt = 232.50 - 26.3125 = ₹ 206.1875 crore.",
+        "Year 3: EBIT = 75, Interest = 20.6188, EBT = 54.3813, NI = 40.7859, FCF = 40.7859 + 10 - 12 - 3 = ₹ 35.7859 crore; Ending Debt = 206.1875 - 35.7859 = ₹ 170.4016 crore.",
+        "Exit EV = 85 * 8.0 = ₹ 680.00 crore; Exit Equity = 680.00 - 170.40 = ₹ 509.60 crore."
+      ],
+      "commonMistake": "Keeping interest fixed at ₹ 25 crore per year instead of reducing interest as debt is paid down.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": ["lbo", "paper-lbo"]
+    },
+    {
+      "id": "m2-lbo-basics-p09",
+      "module": "m2",
+      "topic": "irr-benchmarks",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A PE fund doubles its equity investment (2.0x MOIC) in **3 years** with no interim dividends. What is the approximate IRR?",
+      "options": [
+        "14.9%",
+        "20.1%",
+        "26.0%",
+        "33.3%"
+      ],
+      "correctIndex": 2,
+      "check": "cagr(1, 2, 3)*100",
+      "tolerance": 0.2,
+      "hint": "IRR = 2^(1/3) - 1. Remember the 3-year 2.0x benchmark (or Rule of 72: 72 / 3 ≈ 24%, slightly higher for discrete compounding).",
+      "solutionSteps": [
+        "IRR = (2.0)^(1/3) - 1.",
+        "2^(1/3) ≈ 1.2599, so IRR ≈ 26.0%."
+      ],
+      "commonMistake": "Confusing the 5-year 2.0x IRR (14.9%) with the 3-year 2.0x IRR (26.0%), or dividing 100% by 3 years (33.3%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["lbo", "irr", "mental-math"]
+    },
+    {
+      "id": "m2-lbo-basics-p10",
+      "module": "m2",
+      "topic": "sources-and-uses",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In an LBO Sources & Uses table where total debt financing is capped at 4.0x EBITDA, how do ₹ 25 crore of advisory and debt-arrangement fees affect the **Sponsor Equity Cheque**?",
+      "options": [
+        "They appear in Sources and reduce the Sponsor Equity Cheque by ₹ 25 crore",
+        "They appear in Uses and increase the Sponsor Equity Cheque by ₹ 25 crore",
+        "They are expensed over 5 years and do not affect Year 0 Sources & Uses",
+        "They are deducted from Purchase of Equity, leaving Sponsor Equity unchanged"
+      ],
+      "correctIndex": 1,
+      "hint": "Fees must be paid in cash at deal closing, so they are a Use of funds.",
+      "solutionSteps": [
+        "Advisory and financing fees are cash outflows at closing, so they sit in the Uses column.",
+        "Since debt is capped at 4.0x EBITDA, the extra ₹ 25 crore of Uses must be funded rupee-for-rupee by the Sponsor Equity plug."
+      ],
+      "commonMistake": "Treating financing fees as an income-statement expense only and forgetting that they require upfront cash at closing.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["lbo", "sources-and-uses"]
+    },
+    {
+      "id": "m2-lbo-basics-p11",
+      "module": "m2",
+      "topic": "leverage-capacity",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Indus Pharma Packaging Ltd** is being acquired on a cash-free, debt-free basis at 10.0x LTM EBITDA of ₹ 100 crore (Purchase EV = ₹ 1,000 crore), plus ₹ 25 crore of transaction fees. Lenders cap total debt at 4.5x LTM EBITDA (3.0x Senior + 1.5x Subordinated). What **percentage** of Total Uses must be funded by Sponsor Equity (2 decimals)?",
+      "answer": 56.1,
+      "check": "(1000 + 25 - 450) / (1000 + 25) * 100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Total Uses = Purchase EV + Fees. Total Debt = 4.5 × EBITDA. Sponsor Equity = Total Uses - Total Debt.",
+      "solutionSteps": [
+        "Total Uses = 1,000 + 25 = ₹ 1,025 crore.",
+        "Total Debt = 4.5 × 100 = ₹ 450 crore.",
+        "Sponsor Equity = 1,025 - 450 = ₹ 575 crore.",
+        "Sponsor Equity % of Total Uses = 575 / 1,025 = 56.10%."
+      ],
+      "commonMistake": "Dividing Sponsor Equity by Purchase EV (1,000) instead of Total Uses (1,025).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["lbo", "sources-and-uses", "leverage"]
+    },
+    {
+      "id": "m2-lbo-basics-p12",
+      "module": "m2",
+      "topic": "irr-vs-moic",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Suppose an LBO achieves ₹ 600 crore of Exit Equity on a ₹ 200 crore Sponsor Equity investment. If the exit is delayed from **Year 4 to Year 6** with the exact same ₹ 600 crore Exit Equity, what happens to MOIC and IRR?",
+      "options": [
+        "Both MOIC and IRR decrease",
+        "MOIC stays at 3.0x, while IRR decreases",
+        "MOIC increases to reflect the longer hold, while IRR stays constant",
+        "Both MOIC and IRR remain unchanged"
+      ],
+      "correctIndex": 1,
+      "hint": "Check whether MOIC depends on time $n$, and whether IRR depends on time $n$.",
+      "solutionSteps": [
+        "MOIC = Exit Equity / Entry Equity = 600 / 200 = 3.0x, which does not depend on the holding period.",
+        "IRR = (3.0)^(1/n) - 1. Over 4 years, IRR = 31.6%; over 6 years, IRR drops to 20.1%."
+      ],
+      "commonMistake": "Thinking that a longer holding period reduces MOIC even when exit equity is unchanged.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["lbo", "irr", "moic"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-lbo-basics-q01",
+      "module": "m2",
+      "topic": "moic",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A PE sponsor acquires **Tapi Industrial Gases Ltd** at an Entry EV of ₹ 650 crore using ₹ 400 crore of debt and ₹ 250 crore of equity. At exit, EV is ₹ 950 crore and remaining net debt is ₹ 150 crore. What is the sponsor's MOIC (in x, 2 decimals)?",
+      "answer": 3.2,
+      "check": "(950 - 150) / (650 - 400)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Exit Equity = Exit EV - Ending Net Debt; divide by Entry Equity.",
+      "solutionSteps": [
+        "Entry Equity = 650 - 400 = ₹ 250 crore.",
+        "Exit Equity = 950 - 150 = ₹ 800 crore.",
+        "MOIC = 800 / 250 = 3.20x."
+      ],
+      "commonMistake": "Dividing Exit EV (950) by Entry EV (650) instead of Exit Equity by Entry Equity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["lbo", "moic"]
+    },
+    {
+      "id": "m2-lbo-basics-q02",
+      "module": "m2",
+      "topic": "irr",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A PE fund invests ₹ 240 crore of equity in **Chambal Agro Inputs Ltd** and exits 4 years later with ₹ 580 crore of equity proceeds (no interim dividends). Compute the sponsor's IRR in percent (2 decimals).",
+      "answer": 24.68,
+      "check": "cagr(240, 580, 4)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Use IRR = (Exit Equity / Entry Equity)^(1/4) - 1.",
+      "solutionSteps": [
+        "MOIC = 580 / 240 = 2.4167x.",
+        "IRR = (2.4167)^(1/4) - 1 = 24.68%."
+      ],
+      "commonMistake": "Using 5 years instead of 4 years in the exponent, or dividing total gain by 4.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["lbo", "irr"]
+    },
+    {
+      "id": "m2-lbo-basics-q03",
+      "module": "m2",
+      "topic": "value-creation-bridge",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following is **NOT** one of the three primary levers in a standard LBO Value-Creation Bridge?",
+      "options": [
+        "EBITDA growth",
+        "Multiple expansion",
+        "Deleveraging (net debt paydown)",
+        "Increasing the company's WACC"
+      ],
+      "correctIndex": 3,
+      "hint": "Think about what drives Exit Equity = (EBITDA × Multiple) - Net Debt.",
+      "solutionSteps": [
+        "The three LBO value-creation levers are EBITDA growth, multiple expansion, and deleveraging.",
+        "Increasing WACC would lower valuation, not create equity value, and is not part of the bridge."
+      ],
+      "commonMistake": "Confusing DCF valuation inputs (WACC) with LBO value-creation bridge components.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": ["lbo", "value-creation"]
+    },
+    {
+      "id": "m2-lbo-basics-q04",
+      "module": "m2",
+      "topic": "sources-and-uses",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A buyout of **Tungabhadra MedTech Ltd** has a cash-free, debt-free Purchase EV of ₹ 800 crore and transaction fees of ₹ 24 crore. Debt financing covers 55% of the Purchase EV (₹ 440 crore). What is the required **Sponsor Equity Cheque** (in ₹ crore)?",
+      "answer": 384,
+      "check": "(800 + 24) - 800*0.55",
+      "tolerance": 0.1,
+      "unit": "₹ crore",
+      "hint": "Total Uses = Purchase EV + Fees. Subtract total debt from Total Uses.",
+      "solutionSteps": [
+        "Total Uses = 800 + 24 = ₹ 824 crore.",
+        "Total Debt = 55% × 800 = ₹ 440 crore.",
+        "Sponsor Equity Cheque = 824 - 440 = ₹ 384 crore."
+      ],
+      "commonMistake": "Calculating 55% debt on 824 instead of 800, or forgetting to add the ₹ 24 crore fees to Uses.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["lbo", "sources-and-uses"]
+    },
+    {
+      "id": "m2-lbo-basics-q05",
+      "module": "m2",
+      "topic": "value-creation-bridge",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "**Mahanadi Logistics Ltd** is acquired at 8.0x EBITDA of ₹ 100 crore and exited 5 years later at 9.5x EBITDA of ₹ 140 crore. Using the standard PE bridge convention $(M_{\\text{exit}} - M_{\\text{entry}}) \\times \\text{EBITDA}_{\\text{exit}}$, how much equity value (in ₹ crore) is attributed to **Multiple Expansion**?",
+      "answer": 210,
+      "check": "(9.5 - 8.0) * 140",
+      "tolerance": 0.1,
+      "unit": "₹ crore",
+      "hint": "Multiply the change in EV/EBITDA multiple by the Exit EBITDA.",
+      "solutionSteps": [
+        "Multiple change = 9.5x - 8.0x = 1.5x.",
+        "Exit EBITDA = ₹ 140 crore.",
+        "Multiple Expansion contribution = 1.5 × 140 = ₹ 210 crore."
+      ],
+      "commonMistake": "Multiplying the 1.5x multiple expansion by Entry EBITDA (₹ 100 crore) without accounting for the ₹ 60 crore interaction term.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["lbo", "value-creation"]
+    },
+    {
+      "id": "m2-lbo-basics-q06",
+      "module": "m2",
+      "topic": "paper-lbo",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why do 5-minute paper LBOs calculate annual interest expense on **beginning debt** rather than average debt?",
+      "options": [
+        "Because Indian tax law prohibits interest deductions on ending debt",
+        "To avoid circularity, since interest reduces FCF which determines ending debt",
+        "Because lenders only charge interest on the original Year 0 loan balance",
+        "To artificially inflate the sponsor's IRR"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what happens in an Excel model when you link interest to average debt.",
+      "solutionSteps": [
+        "If interest depends on ending debt, and ending debt depends on FCF, which depends on interest, you get a circular reference.",
+        "Using beginning debt breaks the circularity so each year can be solved in one clean pass on paper."
+      ],
+      "commonMistake": "Thinking beginning debt is used because debt never amortises during the year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["lbo", "paper-lbo"]
+    },
+    {
+      "id": "m2-lbo-basics-q07",
+      "module": "m2",
+      "topic": "india-context",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why do Indian PE buyouts typically use lower leverage (2.5x–4.0x EBITDA) and rely on HoldCo NCDs or NBFCs rather than domestic commercial bank term loans?",
+      "options": [
+        "Indian companies are not allowed to deduct interest expense for corporate tax",
+        "RBI regulations restrict Indian scheduled commercial banks from funding domestic equity share acquisitions",
+        "SEBI bans private equity funds from owning more than 25% of an Indian company",
+        "NCDs always carry a lower interest rate than senior bank term loans"
+      ],
+      "correctIndex": 1,
+      "hint": "Recall the regulatory restriction on Indian commercial banks lending for share purchases.",
+      "solutionSteps": [
+        "RBI rules restrict Indian scheduled commercial banks from lending to finance domestic equity acquisitions.",
+        "Consequently, PE sponsors use HoldCo/offshore structures, NBFCs, or NCDs from credit funds/FPIs, resulting in lower overall leverage than US/European LBOs."
+      ],
+      "commonMistake": "Assuming lower Indian LBO leverage is due to a ban on interest tax shields or a 25% SEBI ownership cap.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["lbo", "india"]
+    },
+    {
+      "id": "m2-lbo-basics-q08",
+      "module": "m2",
+      "topic": "returns-sensitivity",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A PE fund buys **Brahmaputra Foods Ltd** at 10.0x EBITDA of ₹ 50 crore (Entry EV = ₹ 500 crore) with ₹ 300 crore of debt and ₹ 200 crore of equity. After 5 years, EBITDA reaches ₹ 75 crore and net debt is paid down to ₹ 120 crore. What minimum **Exit EV/EBITDA multiple** (in x, 2 decimals) is required to achieve a **2.5x MOIC**?",
+      "answer": 8.27,
+      "check": "(2.5*200 + 120) / 75",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Work backwards: Target Exit Equity = 2.5 × 200; add Ending Net Debt to get required Exit EV; divide by Exit EBITDA.",
+      "solutionSteps": [
+        "Required Exit Equity = 2.5 × ₹ 200 crore = ₹ 500 crore.",
+        "Required Exit EV = Exit Equity + Ending Net Debt = 500 + 120 = ₹ 620 crore.",
+        "Required Exit Multiple = 620 / 75 = 8.27x."
+      ],
+      "commonMistake": "Forgetting to add back the ₹ 120 crore ending net debt before dividing by Year 5 EBITDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["lbo", "moic", "sensitivity"]
+    }
+  ]
+}

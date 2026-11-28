@@ -1,0 +1,102 @@
+{
+  "lesson": "m2-ev-equity-bridge",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-ev-equity-bridge-i01",
+      "category": "technical",
+      "question": "A company has ₹800 crore cash against ₹1,000 crore debt. How does that change the multiple you would apply?",
+      "whatInterviewerIsTesting": "Whether you understand the difference between mechanical Net Debt arithmetic and real-world credit risk, cash trapping, and capital allocation.",
+      "modelAnswer": "Mechanically, EV already nets cash against debt, so Net Debt is ₹200 crore and the observed EV/EBITDA multiple reflects that net balance. However, when deciding what target multiple to apply, I would not treat this company as identical to a peer with ₹200 crore gross debt and zero cash. First, ₹1,000 crore of gross debt still carries refinancing risk, interest burden, and debt covenants. Second, I would check the footnotes to see how much of the ₹800 crore cash is restricted, trapped in overseas subsidiaries, or needed as minimum operating cash—any trapped cash should be excluded from the bridge, raising EV. Third, I would check capital allocation: if management has a track record of holding idle low-yield cash or making poor acquisitions, the market applies a conglomerate or cash discount; if the cash is unrestricted and being used to prepay debt or fund buybacks, it supports a higher multiple.",
+      "followUps": [
+        {
+          "q": "If ₹300 crore of that ₹800 crore cash is trapped in an escrow account, what happens to EV?",
+          "a": "You only subtract ₹500 crore of unrestricted cash instead of ₹800 crore, so Net Debt rises from ₹200 crore to ₹500 crore and EV increases by ₹300 crore."
+        },
+        {
+          "q": "Why does idle cash on a balance sheet sometimes hurt P/E even if EV/EBITDA is unchanged?",
+          "a": "Cash earns low after-tax interest (say 4%–5%), which translates to a 20x–25x P/E on the cash itself, pulling up the blended P/E ratio relative to core operations."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'nothing changes because Net Debt is ₹200 crore'",
+        "Forgetting to check for restricted or minimum operating cash",
+        "Confusing gross debt refinancing risk with net debt"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-ev-equity-bridge-i02",
+      "category": "technical",
+      "question": "Walk me through the bridge from Enterprise Value to Equity Value, and explain why Minority Interest and Associates have opposite signs.",
+      "whatInterviewerIsTesting": "Mastery of the full bridge and the numerator-denominator consistency principle.",
+      "modelAnswer": "Starting from DCF Enterprise Value, I subtract Total Debt (including lease liabilities if FCFF/EBITDA is post-Ind AS 116), Minority Interest, Preferred Stock, and after-tax Unfunded Pension Obligations, and I add Unrestricted Cash and Investments in Associates to arrive at Equity Value. Minority Interest and Associates have opposite signs because of consolidation accounting. When a parent owns more than 50% of a subsidiary, 100% of the subsidiary's cash flows are consolidated into EV, so we must subtract the minority shareholders' slice to get the parent's Equity Value. Conversely, for an associate (20%–50% stake), its revenues and EBITDA are excluded from consolidated EV, so we must add the fair value of that associate stake back to reach Equity Value.",
+      "followUps": [
+        {
+          "q": "When going in reverse—from Market Cap to EV—what happens to the signs?",
+          "a": "Every sign flips: EV = Market Cap + Debt + Minority Interest + Preferred Stock + After-Tax Unfunded Pensions - Unrestricted Cash - Associates."
+        }
+      ],
+      "commonMistakes": [
+        "Giving Minority Interest and Associates the same sign",
+        "Forgetting to tax-adjust unfunded pension obligations",
+        "Using book value of equity instead of Market Cap when computing EV"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-ev-equity-bridge-i03",
+      "category": "technical",
+      "question": "How do you treat operating leases under Ind AS 116 in an EV/EBITDA valuation?",
+      "whatInterviewerIsTesting": "Awareness of Indian accounting standards (Ind AS 116) and strict consistency between EV and EBITDA.",
+      "modelAnswer": "Under Ind AS 116, operating leases are capitalised on the balance sheet as a Right-of-Use asset and a Lease Liability, while lease rent on the income statement is replaced by depreciation and interest. That means reported EBITDA excludes lease rent and is higher than pre-Ind AS 116 EBITDA. To keep numerator and denominator consistent, I include Lease Liabilities in Total Debt inside Enterprise Value whenever I divide by reported post-Ind AS 116 EBITDA. Alternatively, if a peer reports on a pre-Ind AS basis (deducting rent inside EBITDA), I exclude Lease Liabilities from EV for that peer. Mixing pre-Ind AS EV with post-Ind AS EBITDA artificially understates the multiple.",
+      "followUps": [
+        {
+          "q": "What happens in a DCF under Ind AS 116?",
+          "a": "Since Ind AS 116 D&A is higher and lease payments are excluded from operating expenses, FCFF is higher—so you must deduct Lease Liabilities in the EV-to-Equity bridge to avoid double-counting."
+        }
+      ],
+      "commonMistakes": [
+        "Excluding lease liabilities from EV while using post-Ind AS 116 EBITDA",
+        "Forgetting that Ind AS 116 affects retail, airlines, and telecoms heavily"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-ev-equity-bridge-i04",
+      "category": "technical",
+      "question": "How do you calculate diluted shares using the Treasury Stock Method, and how do you handle convertible bonds?",
+      "whatInterviewerIsTesting": "Precision on share dilution mechanics and avoiding double-counting.",
+      "modelAnswer": "Under the Treasury Stock Method, I first check which options or warrants are in-the-money—meaning their strike price is below the share price. Out-of-the-money options are ignored. For in-the-money options, I assume holders exercise them, paying cash proceeds equal to Options x Strike Price to the company, and the company uses those proceeds to repurchase shares at the current share price. The net new shares added equal Options x (1 - Strike / Share Price). RSUs have a zero strike price, so 100% are added. For convertible bonds, I compare the share price to the conversion price: if in-the-money, I apply the if-converted method—removing the bond from Debt in the EV bridge and adding the conversion shares to diluted shares. If out-of-the-money, I keep the bond in Debt and add zero shares.",
+      "followUps": [
+        {
+          "q": "Why is there a circularity when using TSM inside a DCF?",
+          "a": "TSM diluted shares depend on the share price, which in a DCF equals Equity Value divided by diluted shares. In practice, we either use current market price as a proxy or enable iterative calculation."
+        }
+      ],
+      "commonMistakes": [
+        "Including out-of-the-money options in TSM",
+        "Double-counting a convertible bond as both Debt and diluted shares"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-ev-equity-bridge-i05",
+      "category": "case",
+      "question": "A teammate sends you a comps table where Company A trades at 6.5x EV/EBITDA while peers trade at 10.0x. What bridge errors would you check before concluding Company A is cheap?",
+      "whatInterviewerIsTesting": "Practical financial modelling scepticism and ability to audit a peer comps sheet.",
+      "modelAnswer": "Before calling Company A cheap, I would audit four bridge items. First, check Debt and Cash: did the teammate use Net Debt or accidentally subtract cash twice or ignore Debt? Second, check Lease Liabilities: if Company A is lease-heavy and the teammate excluded Lease Liabilities from EV while using post-Ind AS 116 EBITDA, EV is understated. Third, check Minority Interest and Preferred Stock: if Company A has a large partially owned subsidiary, omitting Minority Interest understates EV relative to consolidated EBITDA. Fourth, check diluted shares and Associates: using basic shares or failing to subtract a large non-operating Associate stake can also distort EV. Only after standardising the bridge across all peers would I investigate fundamental reasons for the discount.",
+      "followUps": [
+        {
+          "q": "What if after auditing the bridge, Company A still trades at 7.0x vs 10.0x peers?",
+          "a": "Then I look at fundamentals: lower growth, lower ROIC, margin compression, higher customer concentration, or governance risk."
+        }
+      ],
+      "commonMistakes": [
+        "Jumping straight to qualitative explanations before auditing the EV/EBITDA math",
+        "Ignoring lease and minority interest differences across peers"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-trading-comps",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-trading-comps-f01",
+      "topic": "relative valuation",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the core economic logic behind trading comparables?",
+      "back": "Similar assets should trade at similar prices (multiples) once you adjust for differences in expected growth, profitability/margins (ROIC), and risk."
+    },
+    {
+      "id": "m2-trading-comps-f02",
+      "topic": "peer selection",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What five filters do you apply when screening listed peers?",
+      "back": "1) Sector & business model, 2) Geography, 3) Scale (revenue/market cap), 4) Growth & margin profile, and 5) Trading liquidity/status—always logging why each peer is in or out."
+    },
+    {
+      "id": "m2-trading-comps-f03",
+      "topic": "multiple consistency",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why is EV/Net Income an invalid multiple?",
+      "back": "Numerator–denominator mismatch: Enterprise Value belongs to both debt and equity holders (pre-debt), whereas Net Income belongs only to equity holders (post-interest). Pair EV with Revenue, EBITDA, or EBIT; pair Market Cap with Net Income or Book Value."
+    },
+    {
+      "id": "m2-trading-comps-f04",
+      "topic": "LTM formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you compute LTM (Last Twelve Months) EBITDA for an Indian company after Q3 results?",
+      "back": "LTM EBITDA = Full-Year FY_last + 9M FY_current - 9M FY_prior. Subtracting prior-year 9M prevents double-counting the first three quarters."
+    },
+    {
+      "id": "m2-trading-comps-f05",
+      "topic": "calendarisation",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you calendarise a December year-end peer to an Indian March 31 fiscal year (e.g., FY26)?",
+      "back": "FY26_aligned = (9/12) x CY25 + (3/12) x CY26E, because Indian FY26 runs from April 2025 to March 2026 (9 months in CY25, 3 months in CY26)."
+    },
+    {
+      "id": "m2-trading-comps-f06",
+      "topic": "mean vs median",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why do analysts usually prefer the median over the mean in trading comps?",
+      "back": "The simple mean is easily skewed by one or two extreme outliers (e.g., a peer with temporarily depressed EBITDA). The median is robust to extreme tails, and Q1–Q3 quartiles give a clean valuation band."
+    },
+    {
+      "id": "m2-trading-comps-f07",
+      "topic": "EV to equity bridge",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "After multiplying target EBITDA by the peer EV/EBITDA multiple, how do you get to implied share price?",
+      "back": "Implied Equity Value = Implied EV - Total Debt - Minority Interest - Preferred Stock + Cash & Equivalents. Then divide by diluted shares."
+    },
+    {
+      "id": "m2-trading-comps-f08",
+      "topic": "PEG ratio",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the PEG ratio and when is it useful in comps?",
+      "back": "PEG = (P/E) / Expected EPS Growth Rate (in %). It adjusts P/E for growth differences so a fast-growing company with a high headline P/E can be compared fairly with a slower-growing peer."
+    },
+    {
+      "id": "m2-trading-comps-f09",
+      "topic": "trading vs transaction comps",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why are trading comps usually lower than precedent M&A transaction comps?",
+      "back": "Trading comps reflect minority share prices on a stock exchange (no control), whereas M&A deals include a control premium and expected buyer synergies."
+    },
+    {
+      "id": "m2-trading-comps-f10",
+      "topic": "small peer set",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "In our fictional Indian FMCG set (comps.json), what is the 10-peer median EV/EBITDA and P/E?",
+      "back": "Median EV/EBITDA = 18.44x (Q1: 13.81x, Q3: 21.26x); Median P/E = 34.00x (Q1: 26.29x, Q3: 39.42x)."
+    }
+  ]
+}

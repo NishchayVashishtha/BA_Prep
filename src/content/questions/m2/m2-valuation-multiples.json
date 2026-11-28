@@ -1,0 +1,648 @@
+{
+  "lesson": "m2-valuation-multiples",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-valuation-multiples-p01",
+      "module": "m2",
+      "topic": "consistency-rule",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following valuation multiples violates the numerator-denominator consistency rule?",
+      "options": [
+        "EV / EBITDA",
+        "Market Capitalisation / PAT",
+        "EV / PAT",
+        "EV / FCFF"
+      ],
+      "correctIndex": 2,
+      "hint": "Check whether the numerator belongs to all capital providers (debt + equity) or only equity shareholders, and whether the denominator is pre-interest or post-interest.",
+      "solutionSteps": [
+        "Enterprise Value (EV) is a claim of both debt and equity holders, so its denominator must be a pre-financing metric (Sales, EBITDA, EBIT, or FCFF).",
+        "PAT (Net Income) is a post-interest, post-tax metric available only to equity shareholders, so pairing EV with PAT creates a numerator-denominator mismatch."
+      ],
+      "commonMistake": "Confusing EV/PAT with P/E (Market Cap/PAT). Always check whether interest has already been deducted from the denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["multiples", "consistency-rule"]
+    },
+    {
+      "id": "m2-valuation-multiples-p02",
+      "module": "m2",
+      "topic": "ev-ebitda",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "**Narmada Packaging Ltd** trades at ₹250 per share with 8 crore diluted shares. It has ₹500 crore of total debt, ₹100 crore of cash, and LTM EBITDA of ₹300 crore. Calculate Narmada's EV/EBITDA multiple.",
+      "answer": 8.0,
+      "check": "round(multiple(ev_from_equity(250*8, 500, 100), 300), 2)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "First find Market Cap = Price × Shares, then EV = Market Cap + Debt - Cash, and finally divide by EBITDA.",
+      "solutionSteps": [
+        "Market Capitalisation = 250 × 8 = ₹2,000 crore.",
+        "Enterprise Value = 2,000 + 500 - 100 = ₹2,400 crore.",
+        "EV/EBITDA = 2,400 / 300 = 8.0x."
+      ],
+      "commonMistake": "Adding cash instead of subtracting it, or dividing Market Cap (₹2,000 crore) by EBITDA instead of Enterprise Value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ev-ebitda", "enterprise-value"]
+    },
+    {
+      "id": "m2-valuation-multiples-p03",
+      "module": "m2",
+      "topic": "pe-ratio",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "**Sagarika Retail Ltd** trades at ₹360 per share. It reported LTM PAT of ₹180 crore and has 12 crore diluted shares. What is its trailing P/E multiple?",
+      "answer": 24.0,
+      "check": "pe_ratio(360, eps(180, 12))",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Compute diluted EPS = PAT / Diluted Shares, then divide Share Price by EPS.",
+      "solutionSteps": [
+        "Diluted EPS = 180 / 12 = ₹15 per share.",
+        "Trailing P/E = 360 / 15 = 24.0x."
+      ],
+      "commonMistake": "Using EBITDA instead of PAT, or forgetting to divide PAT by the share count before dividing into share price.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["pe-ratio", "eps"]
+    },
+    {
+      "id": "m2-valuation-multiples-p04",
+      "module": "m2",
+      "topic": "implied-price",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Comparable peers trade at a median EV/EBITDA of 9.5x. Target **Aravalli Forgings Ltd** generates ₹400 crore of EBITDA, carries ₹700 crore of debt, ₹150 crore of cash, ₹50 crore of minority interest, and has 10 crore diluted shares. What is the implied share price (in ₹)?",
+      "answer": 320.0,
+      "check": "implied_price(tv_exit(400, 9.5), 700, 150, 10, minorities=50)",
+      "tolerance": 0.5,
+      "unit": "₹",
+      "hint": "Compute Implied EV = EBITDA × 9.5, then bridge from EV to Equity Value by subtracting Debt and Minority Interest and adding Cash.",
+      "solutionSteps": [
+        "Implied EV = 400 × 9.5 = ₹3,800 crore.",
+        "Implied Equity Value = EV - Debt + Cash - Minority Interest = 3,800 - 700 + 150 - 50 = ₹3,200 crore.",
+        "Implied Share Price = 3,200 / 10 = ₹320."
+      ],
+      "commonMistake": "Adding Minority Interest when bridging from EV to Equity Value (it must be subtracted), or forgetting to add back cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["ev-ebitda", "ev-to-equity-bridge"]
+    },
+    {
+      "id": "m2-valuation-multiples-p05",
+      "module": "m2",
+      "topic": "banks-nbfcs",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why are Indian private-sector banks and NBFCs valued using P/B (anchored to ROE) rather than EV/EBITDA?",
+      "options": [
+        "Because Indian banks do not pay corporate income tax",
+        "Because debt (deposits/borrowings) is raw material, cash is a regulatory working asset, and book equity anchors fair-value loan books",
+        "Because SEBI prohibits analysts from publishing EV/EBITDA for financial stocks",
+        "Because banks have higher depreciation than manufacturing firms"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about whether interest expense is a financing choice or an operating cost of raw material for a lender.",
+      "solutionSteps": [
+        "For a bank or NBFC, deposits and borrowings are raw materials used to generate Net Interest Income, so operating vs financing cash flows cannot be separated.",
+        "Cash held under RBI CRR/SLR rules is operational, not excess cash, and loan/investment books sit close to fair value, making Book Equity and ROE the natural valuation anchor."
+      ],
+      "commonMistake": "Trying to compute Enterprise Value for a bank by treating customer deposits as corporate debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["pb-ratio", "banks-nbfcs"]
+    },
+    {
+      "id": "m2-valuation-multiples-p06",
+      "module": "m2",
+      "topic": "justified-pe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A stable FMCG firm has a dividend payout ratio of 45%, a cost of equity ($R_e$) of 14%, and a perpetual growth rate ($g$) of 8%. Calculate its justified **forward** P/E multiple.",
+      "answer": 7.5,
+      "check": "round(0.45 / (0.14 - 0.08), 2)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Justified Forward P/E = Payout / (R_e - g).",
+      "solutionSteps": [
+        "Use the Gordon Growth justified forward P/E formula: Forward P/E = Payout / (R_e - g).",
+        "Forward P/E = 0.45 / (0.14 - 0.08) = 0.45 / 0.06 = 7.5x."
+      ],
+      "commonMistake": "Multiplying the numerator by (1 + g), which gives the justified *trailing* P/E instead of the *forward* P/E.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["justified-multiples", "pe-ratio"]
+    },
+    {
+      "id": "m2-valuation-multiples-p07",
+      "module": "m2",
+      "topic": "justified-pe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Vanaura Naturals Ltd** earns a sustainable ROE of 20% and pays out 40% of earnings as dividends. Its cost of equity ($R_e$) is 15%. Compute its justified **trailing** P/E multiple.",
+      "answer": 14.93,
+      "check": "round(0.40 * (1 + retention_growth(0.20, 0.40)) / (0.15 - retention_growth(0.20, 0.40)), 2)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "First compute sustainable growth g = ROE × (1 - Payout), then use Trailing P/E = Payout × (1 + g) / (R_e - g).",
+      "solutionSteps": [
+        "Retention ratio = 1 - 0.40 = 0.60, so sustainable growth g = 0.20 × 0.60 = 0.12 (12%).",
+        "Justified Trailing P/E = 0.40 × (1 + 0.12) / (0.15 - 0.12) = 0.448 / 0.03 = 14.93x."
+      ],
+      "commonMistake": "Using g = ROE × Payout (which gives 8% instead of 12%) or forgetting the (1 + g) factor for trailing P/E.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["justified-multiples", "pe-ratio", "roe"]
+    },
+    {
+      "id": "m2-valuation-multiples-p08",
+      "module": "m2",
+      "topic": "justified-pb",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the summary fundamentals for **Triveni NBFC Ltd** below, compute its justified P/B multiple.",
+      "data": {
+        "kind": "table",
+        "title": "Triveni NBFC Ltd — Valuation Inputs",
+        "columns": ["Metric", "Value"],
+        "rows": [
+          ["Sustainable ROE", "16.0%"],
+          ["Long-term growth (g)", "6.0%"],
+          ["Cost of Equity (Re)", "12.0%"]
+        ]
+      },
+      "answer": 1.67,
+      "check": "round((0.16 - 0.06) / (0.12 - 0.06), 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Justified P/B = (ROE - g) / (R_e - g).",
+      "solutionSteps": [
+        "Apply the justified P/B formula: (ROE - g) / (R_e - g).",
+        "Justified P/B = (0.16 - 0.06) / (0.12 - 0.06) = 0.10 / 0.06 = 1.67x."
+      ],
+      "commonMistake": "Computing ROE / R_e (16% / 12% = 1.33x) and ignoring growth g in both numerator and denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["justified-multiples", "pb-ratio", "banks-nbfcs"]
+    },
+    {
+      "id": "m2-valuation-multiples-p09",
+      "module": "m2",
+      "topic": "justified-pb",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**SuryaFin Housing Finance Ltd** has ₹2,400 crore of book equity across 12 crore shares. It expects a sustainable ROE of 15%, long-term growth of 5%, and has a cost of equity of 13%. What is the implied fair share price (in ₹)?",
+      "answer": 250.0,
+      "check": "round((2400/12) * ((0.15 - 0.05) / (0.13 - 0.05)), 2)",
+      "tolerance": 0.5,
+      "unit": "₹",
+      "hint": "Find BVPS = Book Equity / Shares, compute Justified P/B = (ROE - g) / (R_e - g), and multiply BVPS × Justified P/B.",
+      "solutionSteps": [
+        "Book Value per Share (BVPS) = 2,400 / 12 = ₹200.",
+        "Justified P/B = (0.15 - 0.05) / (0.13 - 0.05) = 0.10 / 0.08 = 1.25x.",
+        "Implied Fair Share Price = 200 × 1.25 = ₹250."
+      ],
+      "commonMistake": "Multiplying total book equity by P/B and forgetting to divide by the 12 crore share count.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["pb-ratio", "implied-price"]
+    },
+    {
+      "id": "m2-valuation-multiples-p10",
+      "module": "m2",
+      "topic": "justified-ev-ebitda",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Based on **SuryaGrid Logistics Ltd**'s Year 1 projections below, compute its justified EV/EBITDA multiple (assuming a 25% corporate tax rate, WACC = 12%, and perpetual growth $g$ = 5%).",
+      "data": {
+        "kind": "table",
+        "title": "SuryaGrid Logistics Ltd — Year 1 Projections",
+        "columns": ["Line Item", "Amount (₹ cr)"],
+        "rows": [
+          ["EBITDA", 500],
+          ["Depreciation & Amortisation", 120],
+          ["EBIT", 380],
+          ["Capex", 140],
+          ["Increase in NWC", 25]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 6.86,
+      "check": "round((fcff(380, 0.25, 120, 140, 25) / 500) / (0.12 - 0.05), 2)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Assuming a 25% corporate tax rate, compute Year 1 FCFF = EBIT(1 - t) + D&A - Capex - ΔNWC, divide by EBITDA for FCF conversion, then divide by (WACC - g).",
+      "solutionSteps": [
+        "Year 1 FCFF (at 25% tax) = 380 × (1 - 0.25) + 120 - 140 - 25 = 285 + 120 - 165 = ₹240 crore.",
+        "FCF conversion (FCFF / EBITDA) = 240 / 500 = 48.0%.",
+        "Justified EV/EBITDA = 0.48 / (0.12 - 0.05) = 0.48 / 0.07 = 6.86x."
+      ],
+      "commonMistake": "Forgetting to subtract Capex and ΔNWC when moving from EBITDA to FCFF, or dividing by WACC alone instead of (WACC - g).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["justified-multiples", "ev-ebitda", "fcff"]
+    },
+    {
+      "id": "m2-valuation-multiples-p11",
+      "module": "m2",
+      "topic": "ev-ebitda-comparison",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "**Peer A** and **Peer B** both trade at 10.0x EV/EBITDA on ₹200 crore of Year 1 EBITDA (EV = ₹2,000 crore each) with a 25% tax rate. Peer A has D&A = ₹30 crore, Capex = ₹35 crore, and ΔNWC = ₹5 crore. Peer B has D&A = ₹70 crore, Capex = ₹95 crore, and ΔNWC = ₹15 crore. Compute **Peer A's EV/FCFF** multiple.",
+      "answer": 17.02,
+      "check": "round(2000 / fcff(170, 0.25, 30, 35, 5), 2)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Compute Peer A's EBIT = EBITDA - D&A, then FCFF = EBIT(1 - t) + D&A - Capex - ΔNWC, and divide EV (₹2,000 crore) by FCFF.",
+      "solutionSteps": [
+        "Peer A EBIT = 200 - 30 = ₹170 crore.",
+        "Peer A FCFF = 170 × 0.75 + 30 - 35 - 5 = 127.5 + 30 - 40 = ₹117.5 crore.",
+        "Peer A EV/FCFF = 2,000 / 117.5 = 17.02x (compared to much higher EV/FCFF for capex-heavy Peer B)."
+      ],
+      "commonMistake": "Taxing EBITDA directly instead of EBIT, or forgetting to add back D&A after taxing EBIT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 110,
+      "tags": ["ev-ebitda", "fcf-conversion"]
+    },
+    {
+      "id": "m2-valuation-multiples-p12",
+      "module": "m2",
+      "topic": "peg-ratio",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A specialty chemical stock trades at ₹540 per share with trailing EPS of ₹18. Consensus expects annual EPS growth of 15% over the next 3 years. What is the stock's PEG ratio?",
+      "answer": 2.0,
+      "check": "round(peg(pe_ratio(540, 18), 15), 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Compute P/E = Price / EPS, then divide P/E by the growth rate in percentage points (15, not 0.15).",
+      "solutionSteps": [
+        "Trailing P/E = 540 / 18 = 30.0x.",
+        "PEG = 30.0 / 15 = 2.0x."
+      ],
+      "commonMistake": "Dividing P/E by 0.15 instead of 15, which inflates PEG by 100x.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["peg-ratio", "pe-ratio"]
+    },
+    {
+      "id": "m2-valuation-multiples-p13",
+      "module": "m2",
+      "topic": "ev-sales",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**MeghCloud Software Pvt Ltd** is a B2B SaaS firm growing revenue at 40% annually with a 78% gross margin, but its EBITDA margin is -12% due to heavy sales and R&D hiring. Which primary multiple is most suitable for valuing MeghCloud against SaaS peers?",
+      "options": [
+        "Trailing P/E",
+        "EV / EBITDA",
+        "EV / Sales (paired with gross margin and unit economics)",
+        "Price / Book"
+      ],
+      "correctIndex": 2,
+      "hint": "When EBITDA and PAT are negative, earnings-based multiples break down.",
+      "solutionSteps": [
+        "Negative EBITDA and PAT make EV/EBITDA and P/E meaningless.",
+        "EV/Sales (or EV/ARR) captures top-line scale for high-growth SaaS firms, provided you control for gross margin and path to profitability."
+      ],
+      "commonMistake": "Using P/B for a SaaS company whose software code and customer relationships are expensed rather than capitalised.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ev-sales", "saas", "multiple-selection"]
+    },
+    {
+      "id": "m2-valuation-multiples-p14",
+      "module": "m2",
+      "topic": "justified-ev-sales",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A mature industrial company generates a steady 20% EBITDA margin and converts 55% of its EBITDA into FCFF. Its WACC is 11% and perpetual growth $g$ is 4%. What is its justified EV/Sales multiple?",
+      "answer": 1.57,
+      "check": "round((0.20 * 0.55) / (0.11 - 0.04), 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Justified EV/Sales = (EBITDA Margin × FCF Conversion) / (WACC - g).",
+      "solutionSteps": [
+        "FCFF Margin = 20% × 55% = 11.0% of sales.",
+        "Justified EV/Sales = 0.11 / (0.11 - 0.04) = 0.11 / 0.07 = 1.57x."
+      ],
+      "commonMistake": "Using EBITDA Margin (20%) in the numerator instead of FCFF Margin (11%).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["justified-multiples", "ev-sales"]
+    },
+    {
+      "id": "m2-valuation-multiples-p15",
+      "module": "m2",
+      "topic": "ev-ebitda-comparison",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Three telecom infra peers trade at similar EV/EBITDA multiples. Based on the table below, which company has the **lowest** EV / (EBITDA − Capex) multiple?",
+      "data": {
+        "kind": "table",
+        "title": "Telecom Infra Peer Comparison",
+        "columns": ["Company", "EV (₹ cr)", "EBITDA (₹ cr)", "Capex (₹ cr)"],
+        "rows": [
+          ["Alpha Towers", 3000, 300, 100],
+          ["Beta Fibre", 3200, 320, 64],
+          ["Gamma Infra", 2700, 300, 120]
+        ]
+      },
+      "options": [
+        "Alpha Towers (15.0x)",
+        "Beta Fibre (12.5x)",
+        "Gamma Infra (15.0x)",
+        "Alpha Towers and Gamma Infra are tied for lowest"
+      ],
+      "correctIndex": 1,
+      "check": "3200 / (320 - 64)",
+      "hint": "Compute (EBITDA - Capex) for each company and divide EV by that cash-proxy figure.",
+      "solutionSteps": [
+        "Alpha Towers: EV / (300 - 100) = 3,000 / 200 = 15.0x.",
+        "Beta Fibre: EV / (320 - 64) = 3,200 / 256 = 12.5x.",
+        "Gamma Infra: EV / (300 - 120) = 2,700 / 180 = 15.0x. Beta Fibre is cheapest on cash proxy even though its headline EV/EBITDA (10.0x) is higher than Gamma's (9.0x)."
+      ],
+      "commonMistake": "Picking Gamma Infra simply because its headline EV/EBITDA (9.0x) is lower than Beta Fibre's (10.0x).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["ev-ebitda", "capex", "comps"]
+    },
+    {
+      "id": "m2-valuation-multiples-p16",
+      "module": "m2",
+      "topic": "ev-ebit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When comparing two capital-intensive airlines where one owns its fleet (high depreciation) and the other leases aircraft, why is **EV/EBIT** (or EV/EBITDAR) often preferred over raw EV/EBITDA?",
+      "options": [
+        "Because EBIT includes interest expense, which makes leveraged peers look cheaper",
+        "Because D&A represents real economic asset consumption, and raw EBITDA ignores capital intensity differences between owning and leasing",
+        "Because EBIT is always larger than EBITDA",
+        "Because EV/EBIT does not require Enterprise Value in the numerator"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about whether depreciation is a real economic cost of replacing aging aircraft.",
+      "solutionSteps": [
+        "EBITDA adds back depreciation, which implicitly treats capital equipment wear-and-tear as free.",
+        "EV/EBIT reflects depreciation expense (and EV/EBITDAR standardises lease rent), putting asset-heavy owners and asset-light lessees on a fairer footing."
+      ],
+      "commonMistake": "Assuming EBITDA is always superior to EBIT without checking whether D&A reflects recurring maintenance capex.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["ev-ebit", "ev-ebitda", "multiple-selection"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-valuation-multiples-q01",
+      "module": "m2",
+      "topic": "consistency-rule",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is **Market Cap / EBITDA** an invalid valuation multiple?",
+      "options": [
+        "EBITDA is a post-tax metric while Market Cap is pre-tax",
+        "Market Cap reflects only equity value, whereas EBITDA is a pre-interest metric available to both debt and equity holders",
+        "Market Cap fluctuates daily while EBITDA is fixed",
+        "EBITDA already includes cash balances"
+      ],
+      "correctIndex": 1,
+      "hint": "Match the capital providers in the numerator with the cash flow recipients in the denominator.",
+      "solutionSteps": [
+        "Market Cap is the value of equity alone, after debt claims.",
+        "EBITDA is generated before paying interest to debt holders, so it must be paired with Enterprise Value, not Market Cap."
+      ],
+      "commonMistake": "Thinking any profit metric can be divided into Market Cap.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["consistency-rule"]
+    },
+    {
+      "id": "m2-valuation-multiples-q02",
+      "module": "m2",
+      "topic": "ev-ebitda",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A manufacturing firm has a Market Capitalisation of ₹1,500 crore, Total Debt of ₹400 crore, Cash of ₹100 crore, and EBITDA of ₹225 crore. What is its EV/EBITDA multiple?",
+      "answer": 8.0,
+      "check": "round(multiple(ev_from_equity(1500, 400, 100), 225), 2)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "EV = Market Cap + Debt - Cash.",
+      "solutionSteps": [
+        "EV = 1,500 + 400 - 100 = ₹1,800 crore.",
+        "EV/EBITDA = 1,800 / 225 = 8.0x."
+      ],
+      "commonMistake": "Subtracting debt instead of adding it, or adding cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ev-ebitda"]
+    },
+    {
+      "id": "m2-valuation-multiples-q03",
+      "module": "m2",
+      "topic": "justified-pe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "If a company has a 60% payout ratio, 14% cost of equity, and 6% perpetual growth rate, what is its justified **forward** P/E?",
+      "answer": 7.5,
+      "check": "round(0.60 / (0.14 - 0.06), 2)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Forward P/E = Payout / (R_e - g).",
+      "solutionSteps": [
+        "Use the Gordon Growth justified forward P/E formula: Forward P/E = Payout / (R_e - g).",
+        "Justified Forward P/E = 0.60 / (0.14 - 0.06) = 0.60 / 0.08 = 7.5x."
+      ],
+      "commonMistake": "Using retention ratio (0.40) instead of payout ratio (0.60) in the numerator.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["justified-multiples", "pe-ratio"]
+    },
+    {
+      "id": "m2-valuation-multiples-q04",
+      "module": "m2",
+      "topic": "justified-pb",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An Indian private bank expects a sustainable ROE of 19%, long-term growth of 7%, and has a cost of equity of 13%. What is its justified P/B multiple?",
+      "answer": 2.0,
+      "check": "round((0.19 - 0.07) / (0.13 - 0.07), 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Justified P/B = (ROE - g) / (R_e - g).",
+      "solutionSteps": [
+        "Apply the justified P/B formula: (ROE - g) / (R_e - g).",
+        "Justified P/B = (0.19 - 0.07) / (0.13 - 0.07) = 0.12 / 0.06 = 2.0x."
+      ],
+      "commonMistake": "Forgetting to subtract growth g from both ROE and R_e.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["justified-multiples", "pb-ratio"]
+    },
+    {
+      "id": "m2-valuation-multiples-q05",
+      "module": "m2",
+      "topic": "justified-pb",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under the justified P/B formula $\\frac{\\text{ROE} - g}{R_e - g}$ (with $R_e > g$), when will a bank trade **below** 1.0x Book Value?",
+      "options": [
+        "Whenever its dividend payout ratio is below 50%",
+        "Whenever its sustainable ROE is less than its cost of equity ($R_e$)",
+        "Whenever its growth rate g is positive",
+        "Whenever its net NPA ratio is zero"
+      ],
+      "correctIndex": 1,
+      "hint": "Check when the numerator (ROE - g) becomes smaller than the denominator (R_e - g).",
+      "solutionSteps": [
+        "In (ROE - g) / (R_e - g), the ratio is less than 1.0 whenever ROE is less than R_e.",
+        "Economically, if a bank earns less than its shareholders' required return, it destroys value and deserves a discount to book value."
+      ],
+      "commonMistake": "Thinking a bank trades below 1.0x only when ROE is negative; in fact, any ROE below R_e (e.g., 9% ROE vs 13% R_e) justifies P/B below 1.0x.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["pb-ratio", "banks-nbfcs"]
+    },
+    {
+      "id": "m2-valuation-multiples-q06",
+      "module": "m2",
+      "topic": "justified-ev-ebitda",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A logistics company converts 50% of its EBITDA into FCFF, has a WACC of 11.5%, and grows at 4.5% in perpetuity. What is its justified EV/EBITDA multiple?",
+      "answer": 7.14,
+      "check": "round(0.50 / (0.115 - 0.045), 2)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Justified EV/EBITDA = (FCFF / EBITDA) / (WACC - g).",
+      "solutionSteps": [
+        "Apply the justified EV/EBITDA formula: (FCFF / EBITDA) / (WACC - g).",
+        "Justified EV/EBITDA = 0.50 / (0.115 - 0.045) = 0.50 / 0.07 = 7.14x."
+      ],
+      "commonMistake": "Dividing 1.0 by (WACC - g) and ignoring the 50% FCF conversion.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["justified-multiples", "ev-ebitda"]
+    },
+    {
+      "id": "m2-valuation-multiples-q07",
+      "module": "m2",
+      "topic": "banks-nbfcs",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which statement best explains why Enterprise Value is NOT used for Indian NBFCs?",
+      "options": [
+        "NBFCs do not report Market Capitalisation",
+        "Interest-bearing borrowings are raw material for lending, and regulatory cash cannot be treated as excess cash",
+        "NBFCs have zero equity on their balance sheet",
+        "NBFCs always trade at the exact same P/E multiple"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider the role of debt and cash in a lending business vs a manufacturing business.",
+      "solutionSteps": [
+        "For an NBFC, borrowings (NCDs, bank lines) fund the loan book—the core operating asset—so interest expense is an operating cost, not a financing choice.",
+        "Similarly, cash and liquid investments serve liquidity/regulatory buffers rather than excess cash."
+      ],
+      "commonMistake": "Attempting to compute EV for an NBFC by adding all borrowings to Market Cap.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["banks-nbfcs", "consistency-rule"]
+    },
+    {
+      "id": "m2-valuation-multiples-q08",
+      "module": "m2",
+      "topic": "peg-ratio",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A consumer tech stock trades at a P/E of 28.0x and has an expected annual EPS growth rate of 17.5%. Calculate its PEG ratio.",
+      "answer": 1.6,
+      "check": "round(peg(28, 17.5), 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "PEG = (P/E) / (Growth rate in %).",
+      "solutionSteps": [
+        "Use the PEG formula: PEG = (P/E) / (Expected EPS Growth in %).",
+        "PEG = 28.0 / 17.5 = 1.60x."
+      ],
+      "commonMistake": "Dividing 28.0 by 0.175 instead of 17.5.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["peg-ratio"]
+    },
+    {
+      "id": "m2-valuation-multiples-q09",
+      "module": "m2",
+      "topic": "implied-price",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "**KaryaFlow Cloud Pvt Ltd** generates ₹600 crore of revenue and is valued at a peer median EV/Sales of 3.5x. It has ₹300 crore of debt, ₹100 crore of cash, and 20 crore diluted shares. What is its implied share price (in ₹)?",
+      "answer": 95.0,
+      "check": "implied_price(tv_exit(600, 3.5), 300, 100, 20)",
+      "tolerance": 0.5,
+      "unit": "₹",
+      "hint": "Implied EV = Revenue × 3.5; Equity Value = EV - Debt + Cash; divide by 20 crore shares.",
+      "solutionSteps": [
+        "Implied EV = 600 × 3.5 = ₹2,100 crore.",
+        "Implied Equity Value = 2,100 - 300 + 100 = ₹1,900 crore.",
+        "Implied Share Price = 1,900 / 20 = ₹95."
+      ],
+      "commonMistake": "Adding debt instead of subtracting it when bridging from EV to Equity Value.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["ev-sales", "ev-to-equity-bridge"]
+    },
+    {
+      "id": "m2-valuation-multiples-q10",
+      "module": "m2",
+      "topic": "ev-ebitda-comparison",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Company X and Company Y are in the same sector and both trade at 12.0x EV/EBITDA. Which combination makes **Company X** genuinely cheaper on fundamentals?",
+      "options": [
+        "Company X has higher maintenance capex and lower ROIC",
+        "Company X has higher FCF conversion (FCFF/EBITDA), higher ROIC above WACC, and higher sustainable growth",
+        "Company X has higher debt and a higher effective tax rate",
+        "Company X has lower EBITDA margins and higher working capital intensity"
+      ],
+      "correctIndex": 1,
+      "hint": "Recall the justified EV/EBITDA formula: (FCFF / EBITDA) / (WACC - g).",
+      "solutionSteps": [
+        "From Justified EV/EBITDA = (FCFF / EBITDA) / (WACC - g), a company that converts more EBITDA into FCFF and grows faster with high ROIC deserves a higher multiple.",
+        "Since Company X trades at the same 12.0x as Company Y despite superior cash conversion and growth, Company X is effectively cheaper (lower EV/FCFF)."
+      ],
+      "commonMistake": "Assuming two companies at the same EV/EBITDA are equally valued without checking capex, working capital, taxes, and growth.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ev-ebitda", "interview-angle"]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+---
+id: m2-precedent-transactions
+module: m2
+title: Precedent Transactions
+priority: P0
+estMinutes: 45
+prerequisites: [m2-trading-comps]
+days: [5]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Value a business using historical M&A deal multiples, control premiums, and synergy adjustments, with a practical walkthrough on Indian deal disclosures and the sample precedent set.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **What precedents measure**: Precedent Transactions (Deal Comps) value a target using multiples paid in actual historical acquisitions of comparable companies — reflecting **control value**, not minority trading value.
+- **Why deal multiples exceed trading multiples**: Buyers pay a **control premium** (to gain board and cash-flow control) plus a share of expected **synergies**, and competitive bidding pushes prices higher.
+- **Core formula**: Gross up partial-stake consideration to 100% Equity Value ($\text{Consideration} / \text{Stake \%}$), add Net Debt to get Deal EV, then divide by LTM Revenue or LTM EBITDA at the announcement date.
+- **India data reality**: Listed-company acquisitions are well documented via exchange filings and SEBI Takeover Code disclosures, whereas private M&A deals often lack disclosed EBITDA or debt — state data limits explicitly and never invent numbers.
+- **Deal selection & adjustment**: Filter by sector, business model, size, stake type (control vs minority), and deal date; drop outliers (like SaaS multiples applied to industrials) and adjust stale multiples for market re-rating.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Explain what precedent transaction multiples capture that <L id="m2-trading-comps">Trading Comps</L> do not (control premium and buyer synergies).
+- Compute implied 100% Equity Value, Deal Enterprise Value, and transaction multiples from both 100% buyouts and partial controlling-stake acquisitions.
+- Calculate 1-day and 30-day VWAP control premiums and explain why unaffected share prices are used.
+- Identify reliable Indian M&A data sources and explain the disclosure limitations for private-company deals in India.
+- Filter, adjust, and apply a real precedent deal set (`precedents.json`) to derive a defensible valuation range for a target company.
+- Answer the classic interview question: why do precedent multiples usually exceed trading multiples, and when might they be lower?
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts support valuation work across M&A advisory, growth-equity investments, and portfolio company benchmarking. Whenever a client asks *"What would a strategic buyer actually pay for this business?"*, a DCF gives intrinsic value and Trading Comps give public minority value, but **Precedent Transactions** anchor the answer in real-world deal clearing prices. Interviewers test whether you can separate standalone value from control premiums and synergies, handle partial-stake math cleanly, and spot when an unadjusted mean or a stale deal is distorting your valuation football field.
+
+## L0 Intuition
+
+Suppose you want to know what a 3-bedroom flat in a Gurugram society is worth. You have two ways to check:
+
+1. **Trading Comps**: Look at the price per square foot of listed REIT units or similar flats currently quoted on a portal for single-room/fractional ownership. That tells you what a passive investor pays for a small slice today.
+2. **Precedent Transactions**: Look at the actual registered sale deeds of three whole flats in the same society that changed hands over the last 12 months.
+
+If a buyer wanted to buy an entire building to redevelop it (taking **control**), they would likely pay *more* per square foot than a passive investor buying one unit, because full control lets them renovate, cut shared costs, and capture redevelopment upside (**synergies**).
+
+That is the exact difference between Trading Comps and Precedent Transactions. Trading multiples show what minority shareholders pay for a single share with no control over strategy or cash flows. Precedent multiples show what an acquirer actually paid to take the steering wheel.
+
+<Callout type="hinglish" title="Ek line mein">
+Trading Comps minority share ka bhav dikhata hai; Precedent Transactions woh keemat hai jo buyer ne poori company ka control aur synergies lene ke liye chukayi.
+</Callout>
+
+## L1 Mechanics
+
+### 1. What precedents show: control, synergies, and the valuation hierarchy
+
+In the standard valuation "football field," Precedent Transactions almost always sit above Trading Comps:
+
+$$\text{Transaction Value} = \text{Unaffected Standalone Value} + \text{Control Premium} + \text{Shared Synergies}$$
+
+- **Control premium**: The extra percentage above the target's unaffected market price required to persuade existing shareholders to tender a controlling stake (typically 51% or more, granting board control, capital allocation authority, and strategic direction).
+- **Synergies**: Cost savings (procurement, headcount overlap, branch consolidation) or revenue uplift (cross-selling, distribution reach) that the combined entity can achieve. Acquirers rarely keep 100% of synergy value — competitive bidding forces them to pay away part of expected synergies to the seller.
+- **LTM vs Forward**: Unlike Trading Comps (which heavily use NTM / forward consensus estimates), Precedent Transactions primarily use **LTM (Last Twelve Months)** metrics at the announcement date because private targets and older deals rarely have reliable consensus forward estimates.
+
+### 2. Deal math: from consideration to implied multiples
+
+When an acquirer buys 100% of a target's equity, the Equity Value paid equals the total equity consideration. When an acquirer buys a **controlling partial stake** (say 51% or 74%), you must **gross up** the consideration to a 100% Equity Value basis before adding Net Debt — because Enterprise Value represents 100% of the operating business, and Debt and Cash sit at the 100% entity level:
+
+$$\text{Implied 100\% Equity Value} = \frac{\text{Consideration Paid for Stake}}{\text{Stake Acquired (\%)}}$$
+
+$$\text{Implied Deal EV} = \text{Implied 100\% Equity Value} + \text{Target Debt} - \text{Target Cash} + \text{Minority Interest} + \text{Preferred Stock}$$
+
+$$\text{Deal EV/EBITDA} = \frac{\text{Implied Deal EV}}{\text{Target LTM EBITDA}}, \qquad \text{Deal EV/Revenue} = \frac{\text{Implied Deal EV}}{\text{Target LTM Revenue}}$$
+
+Watch out for **earnout / contingent consideration** and **assumed debt**: if a deal announcement says "₹500 crore upfront plus ₹100 crore earnout," analysts either include the probability-weighted fair value of the earnout or show the multiple both excluding and including earnouts.
+
+### 3. Premium analysis and how it differs from trading value
+
+For **listed targets**, you can measure the **Control Premium** directly against the target's **unaffected share price** — the price *before* merger rumours or leaks moved the stock:
+
+$$\text{Control Premium (\%)} = \left(\frac{\text{Offer Price per Share}}{\text{Unaffected Share Price}} - 1\right) \times 100$$
+
+Analysts typically check multiple unaffected benchmarks:
+- **1-day prior** to announcement (cleanest if there were no leaks).
+- **30-day VWAP** (Volume-Weighted Average Price) or **60-day average** prior to announcement (smooths out pre-announcement rumour spikes or temporary market dips).
+
+For **private targets**, there is no observable trading share price, so you cannot compute a direct market control premium. Instead, you infer the control premium indirectly by comparing the deal's EV/EBITDA multiple to the median EV/EBITDA multiple of listed trading peers at that time.
+
+### 4. Sourcing data in India and private-deal limitations
+
+Finding clean precedent data in India depends heavily on whether the target is listed or private:
+
+| Source type | What you get in India | Key limitation |
+|---|---|---|
+| **Exchange filings (BSE / NSE)** | Deal announcement press releases, board approvals, Scheme of Arrangement filings | Press releases often highlight Equity Consideration and Revenue, but may omit Net Debt or LTM EBITDA |
+| **SEBI (SAST) Open Offer documents** | Offer price, stake %, target financials, and pricing justification (including VWAP benchmarks) | Applies only to listed targets when takeover thresholds are crossed |
+| **Annual reports & MCA (ROC) filings** | Historical audited P&L and Balance Sheet of Indian private companies (via Form AOC-4 / MGT-7) | Filings lag by 6–12 months; deal valuation itself is often omitted unless disclosed by a listed buyer |
+| **Financial databases** | Screened M&A tables (Deal Value, EV/EBITDA, sector tags) | Private-deal fields are frequently marked "NA" or rely on media estimates |
+
+<Callout type="verify" title="Verify on the day: SEBI Takeover Code thresholds">
+Under the SEBI (Substantial Acquisition of Shares and Takeovers) Regulations, crossing the open-offer trigger threshold (historically 25% voting rights, with creeping acquisition rules for existing promoters) mandates a public announcement and minimum pricing formula. Before citing exact regulatory percentages or lookback weeks in an interview, verify the latest rules on **sebi.gov.in**.
+</Callout>
+
+<Callout type="alert" title="Never invent private deal numbers">
+In Indian private M&A, headline deal values in news articles often mix primary capital infusion (money going *into* the company) with secondary share purchase (money going *to* sellers), or omit debt completely. If EBITDA or Net Debt is undisclosed, state the limitation explicitly and exclude the deal from your multiple calculation rather than guessing.
+</Callout>
+
+### 5. Selecting and adjusting deals (date, size, and market conditions)
+
+A raw list of M&A deals is useless until you curate it. Filter and adjust along five dimensions:
+
+1. **Sector & business model**: Never mix asset-light software deals with asset-heavy manufacturing or dairy businesses — their margin profiles, capex needs, and multiples are structurally different.
+2. **Deal date & market cycle**: Deals older than 3–5 years may reflect a completely different interest-rate or liquidity regime. If you must use an older deal because sector M&A is sparse, adjust it for how listed sector multiples have re-rated since the deal date.
+3. **Size & scale**: A ₹5,000 crore market leader typically commands a higher multiple than a ₹100 crore regional player due to diversification and lower risk.
+4. **Stake & buyer type**: Exclude pure minority financial investments (e.g., a 10% PE growth cheque) because they do not carry a control premium. Distinguish **strategic buyers** (who can pay for cost/revenue synergies) from **financial/PE buyers** (who are capped by LBO/IRR math).
+5. **Median over mean**: Always anchor on the **median** and **interquartile range (Q1–Q3)** rather than the simple mean, so a single high-multiple outlier does not skew your entire valuation.
+
+## L2 Worked examples
+
+<WorkedExample title="1. Implied EV and Multiple from a Partial Controlling Stake" time="3 min" difficulty="easy">
+
+A strategic buyer acquires a **60% controlling stake** in **Deccan Spices Pvt Ltd** for **₹720 crore** in cash. On the deal date, Deccan Spices has Total Debt of **₹250 crore**, Cash of **₹50 crore**, LTM Revenue of **₹800 crore**, and LTM EBITDA of **₹160 crore**. Compute the implied 100% Equity Value, Deal Enterprise Value, and Deal EV/EBITDA multiple.
+
+**Step 1 — Gross up consideration to 100% Equity Value:**
+$$\text{Implied 100\% Equity Value} = \frac{720}{0.60} = ₹1,200.0\text{ crore}$$
+
+**Step 2 — Bridge to Implied Deal EV:**
+$$\text{Implied Deal EV} = 1,200.0 + 250.0 - 50.0 = ₹1,400.0\text{ crore}$$
+
+**Step 3 — Compute Deal EV/EBITDA:**
+$$\text{Deal EV/EBITDA} = \frac{1,400.0}{160.0} = 8.75\text{x}$$
+
+<Result expr="ev_from_equity(720/0.60, 250, 50) / 160" value={8.75} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="2. Control Premium: 1-Day Unaffected Price vs 30-Day VWAP" time="3 min" difficulty="easy">
+
+**Narmada Bearings Ltd** (listed on NSE) closed at **₹400** per share one trading day before an acquisition announcement, while its **30-day VWAP** prior to announcement was **₹360** per share. The acquirer announces an open offer at **₹480** per share. Compute both the 1-day control premium and the 30-day VWAP control premium.
+
+**Step 1 — 1-day control premium:**
+$$\text{1-Day Premium} = \left(\frac{480}{400} - 1\right) \times 100 = 20.0\%$$
+
+**Step 2 — 30-day VWAP control premium:**
+$$\text{30-Day VWAP Premium} = \left(\frac{480}{360} - 1\right) \times 100 = 33.33\%$$
+
+Notice the gap: the stock had already drifted up from ₹360 to ₹400 in the month before the announcement (possibly due to sector rally or rumour leakage). Reporting both benchmarks prevents understating the true premium paid.
+
+<Result expr="pct_change(400, 480)" value={20} unit="%" />
+<Result expr="round(pct_change(360, 480), 2)" value={33.33} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="3. Decomposing a Precedent Multiple into Control Premium and Synergies" time="4 min" difficulty="medium">
+
+**Vindhya Foods Ltd** trades standalone at an unaffected **8.0x EV/EBITDA** on LTM EBITDA of **₹200 crore** (unaffected EV = ₹1,600 crore). It has Total Debt of **₹300 crore** and Cash of **₹100 crore** (unaffected Equity Value = ₹1,400 crore). A strategic acquirer offers a **25% control premium** on Equity Value plus **50% of the capitalised value of ₹40 crore annual run-rate cost synergies**, which the buyer values at **6.0x**. What is the resulting precedent EV/EBITDA multiple?
+
+**Step 1 — Value of shared synergies:**
+$$\text{Total Synergy Value} = 40 \times 6.0 = ₹240\text{ crore}$$
+$$\text{Synergies Shared with Seller} = 50\% \times 240 = ₹120\text{ crore}$$
+
+**Step 2 — Offer Equity Value and Offer EV:**
+$$\text{Offer Equity Value} = 1,400 \times 1.25 + 120 = 1,750 + 120 = ₹1,870\text{ crore}$$
+$$\text{Offer EV} = 1,870 + 300 - 100 = ₹2,070\text{ crore}$$
+
+**Step 3 — Precedent EV/EBITDA multiple:**
+$$\text{Precedent EV/EBITDA} = \frac{2,070}{200} = 10.35\text{x}$$
+
+Compared to the 8.00x standalone trading multiple, the precedent multiple is **2.35x higher** (about 29.4% higher) due to the control premium and shared synergies.
+
+<Result expr="(1400*1.25 + 0.5*40*6 + 300 - 100) / 200" value={10.35} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="4. Verifying Deal Math in the Fictional Precedent Set (Lotus Health Diagnostics)" time="3 min" difficulty="medium">
+
+In our curated deal set (`src/data/companies/precedents.json`), **Meridian Care Partners** acquired a **51% stake** in **Lotus Health Diagnostics** in FY24 for a stake consideration of **₹1,255.6 crore**. Target Debt was **₹673.9 crore**, Target Cash was **₹53.6 crore**, and LTM EBITDA was **₹423.8 crore**. Verify the implied 100% Equity Value, Enterprise Value, and EV/EBITDA multiple.
+
+**Step 1 — Implied 100% Equity Value:**
+$$\text{Implied Equity Value} = \frac{1,255.6}{0.51} \approx ₹2,461.96\text{ crore}$$
+*(Reported as ₹2,461.9 crore in `precedents.json` due to rounding of consideration.)*
+
+**Step 2 — Implied Enterprise Value:**
+$$\text{Implied EV} = 2,461.96 + 673.9 - 53.6 = ₹3,082.26\text{ crore}$$
+
+**Step 3 — Implied EV/EBITDA:**
+$$\text{EV/EBITDA} = \frac{3,082.26}{423.8} = 7.27\text{x}$$
+
+<Result expr="round(ev_from_equity(1255.6/0.51, 673.9, 53.6) / 423.8, 2)" value={7.27} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="5. Valuing a Target Using `precedents.json` (Range & Rationale)" time="5 min" difficulty="medium">
+
+Below is the complete fictional Indian M&A deal set from `src/data/companies/precedents.json` (all values in ₹ crore):
+
+| Target | Acquirer | FY | Sector | Stake | EV | Revenue | EBITDA | EV/Rev | EV/EBITDA | Control Prem. |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Aarav Packaging Ltd | Zenith Industrial Holdings | FY23 | Packaging | 100% | 1,496.4 | 1,496.4 | 269.4 | 1.0x | 5.55x | 14.5% |
+| Pushkar Dairy Co-op Brands | Bharatiya Agro Foods | FY23 | Dairy | 74% | 2,152.1 | 2,391.2 | 263.0 | 0.9x | 8.18x | 17.3% |
+| Lotus Health Diagnostics | Meridian Care Partners | FY24 | Healthcare services | 51% | 3,082.2 | 1,926.4 | 423.8 | 1.6x | 7.27x | 27.2% |
+| Trident Logistics Parks | Orion Infra Capital | FY24 | Logistics | 100% | 2,685.4 | 839.2 | 335.7 | 3.2x | 8.00x | 21.6% |
+| Sahyadri Beverages | Ganga Valley Beverages | FY25 | Beverages | 60% | 1,333.0 | 952.1 | 190.4 | 1.4x | 7.00x | 22.1% |
+| Kiran Cloud Systems | Nimbus Cloudworks Pvt Ltd | FY26 | Software | 100% | 936.7 | 208.2 | 39.6 | 4.5x | 23.65x | 15.1% |
+
+Across all 6 deals, the summary statistics are: **EV/EBITDA** min 5.55x, Q1 6.64x, median 7.63x, **mean 9.94x**, Q3 12.05x, max 23.65x; **Control Premium** median 19.45%, mean 19.63%.
+
+Now value **Malabar Consumer Products**, a fictional mid-market Indian FMCG/beverage company with **LTM Revenue of ₹1,100 crore**, **LTM EBITDA of ₹210 crore**, **Total Debt of ₹320 crore**, and **Cash of ₹60 crore**.
+
+**Step 1 — Curate the peer set (rationale):**
+- **Exclude Kiran Cloud Systems (Software, 23.65x EV/EBITDA)**: Software has recurring SaaS economics and low physical capex; applying its multiple (or the skewed 9.94x all-deal mean) to a consumer products business would overvalue Malabar by over 35%.
+- **Retain the 5 non-software deals** (Packaging, Dairy, Healthcare services, Logistics, Beverages), which are all physical/consumer/services businesses. Their sorted EV/EBITDA multiples are: **5.55x, 7.00x, 7.27x, 8.00x, 8.18x**.
+- Within this 5-deal set, **Sahyadri Beverages (7.00x)** and **Pushkar Dairy (8.18x)** are closest in consumer-brand profile, while **7.00x to 8.00x** spans the middle three deals (Q1-to-Q3 band of the 5-deal set) with a median of **7.27x**.
+
+**Step 2 — Compute Enterprise Value and Equity Value range:**
+- **Low (7.00x EV/EBITDA)**: $\text{EV} = 210 \times 7.00 = ₹1,470.0\text{ crore}$; $\text{Equity Value} = 1,470.0 - 320 + 60 = ₹1,210.0\text{ crore}$.
+- **Midpoint / Median (7.27x EV/EBITDA)**: $\text{EV} = 210 \times 7.27 = ₹1,526.7\text{ crore}$; $\text{Equity Value} = 1,526.7 - 320 + 60 = ₹1,266.7\text{ crore}$.
+- **High (8.00x EV/EBITDA)**: $\text{EV} = 210 \times 8.00 = ₹1,680.0\text{ crore}$; $\text{Equity Value} = 1,680.0 - 320 + 60 = ₹1,420.0\text{ crore}$.
+
+**Cross-check on EV/Revenue**: Applying the 5-deal median EV/Revenue of **1.4x** (Sahyadri Beverages) to ₹1,100 crore Revenue gives ₹1,540 crore EV, tightly consistent with the ₹1,526.7 crore EV from EV/EBITDA.
+
+<Result expr="equity_from_ev(210 * 7.27, 320, 60)" value={1266.7} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="6. Adjusting a Stale Deal Multiple for Market Conditions" time="3 min" difficulty="hard">
+
+Suppose a diagnostics precedent deal closed 3 years ago at **10.0x EV/EBITDA** when listed Indian healthcare diagnostics peers traded at an average of **8.0x EV/EBITDA**. Today, the same listed peer group trades at **9.6x EV/EBITDA**. Using the **proportional re-rating method**, what is the market-adjusted precedent multiple today?
+
+**Step 1 — Compute the market re-rating factor:**
+$$\text{Re-rating Factor} = \frac{\text{Current Sector Trading Multiple}}{\text{Deal-Date Sector Trading Multiple}} = \frac{9.6}{8.0} = 1.20$$
+
+**Step 2 — Apply to the historical precedent multiple:**
+$$\text{Adjusted Precedent Multiple} = 10.0\text{x} \times 1.20 = 12.0\text{x}$$
+
+*(Note: Under the alternative additive spread method, the historical spread of $10.0 - 8.0 = 2.0\text{x}$ is added to $9.6\text{x}$ to give $11.6\text{x}$. Proportional scaling is standard when premiums scale with valuation levels.)*
+
+<Result expr="10.0 * (9.6 / 8.0)" value={12} unit="x" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Forgetting to gross up partial stakes**: Dividing total EV by 60% consideration without scaling Equity Value to 100% first mixes a 60% equity slice with 100% of target Debt and Cash.
+- **Using the unadjusted mean with sector outliers**: As seen in `precedents.json`, including one 23.65x software deal pulls the mean EV/EBITDA to 9.94x even though five of the six deals sit between 5.55x and 8.18x.
+- **Confusing primary infusion with buyout consideration**: In Indian startup and growth-equity headlines, "Company X raised ₹400 crore at a ₹2,000 crore valuation" is a minority primary round, not a 100% control precedent.
+- **Mixing deal-date and current balance sheets**: Always pair Deal EV with the target's Debt, Cash, and LTM EBITDA **at the transaction announcement date**, not today's numbers.
+- **Ignoring deal rationale and buyer type**: A distressed fire-sale or a minority stake sale will show depressed multiples, while a bidding war between two strategic buyers with massive synergies will show inflated multiples.
+
+## Practice questions
+
+Practice applying deal math, control premiums, Indian disclosure rules, and `precedents.json` curation below.
+
+<PracticeSet lesson="m2-precedent-transactions" />
+
+## Mini quiz
+
+Test your recall and speed on Precedent Transactions in 10 timed questions.
+
+<MiniQuiz lesson="m2-precedent-transactions" />
+
+## L3 Interview angle
+
+In a Preferred Square interview, Precedent Transactions questions rarely stop at the formula. Interviewers push on **why** deal multiples differ from trading multiples, **how** you handle messy or incomplete Indian private-deal data, and **when** a precedent multiple can actually be *lower* than a trading multiple (for instance, in distressed M&A, regulatory forced sales, or when a sector has de-rated sharply since the deal closed). Keep your answers structured: state the conclusion first, then give 2–3 crisp economic drivers.
+
+<InterviewAngle lesson="m2-precedent-transactions" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "wall-street-prep", note: "Precedent transactions methodology, deal adjustments, and valuation football field" },
+  { link: "cfi-resources", note: "Transaction multiples, control premiums, and synergy valuation guides" },
+  { link: "sebi-home", note: "SEBI (SAST) Takeover Regulations and listed-company open offer disclosures in India" },
+  { link: "damodaran-online", note: "Valuation of control, synergy pricing, and acquisition premium research" }
+]} />

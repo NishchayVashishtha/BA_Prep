@@ -1,8 +1,9 @@
 """Generate the guided-exercise workbooks for M4 (fictional data, live formulas in the solved files).
 
 Run: .venv/bin/python scripts/gen_excel.py
-Writes public/downloads/m4-excel-core-functions-{starter,solved}.xlsx and
-        public/downloads/m4-excel-finance-functions-{starter,solved}.xlsx
+Writes public/downloads/m4-excel-core-functions-{starter,solved}.xlsx,
+        public/downloads/m4-excel-finance-functions-{starter,solved}.xlsx, and
+        public/downloads/m4-excel-guided-dcf-build-{starter,solved}.xlsx
 
 Convention in every workbook: blue font = hard-coded input, black font = formula, green font = link from another
 sheet, yellow fill = answer cell the learner fills (starter) / the formula that fills it (solved).
@@ -642,6 +643,284 @@ def build_fin(solved):
 
 
 # ======================================================================================================
+# GUIDED DCF BUILD WORKBOOK
+# ======================================================================================================
+def build_dcf(solved):
+    b = Book("m4-excel-guided-dcf-build", "M4 Guided Excel Build - DCF with Sensitivity", solved)
+
+    # Company: Satpura Precision Ltd. (fictional Indian industrial precision-components firm, figures in Rs crore)
+    yrs = ["FY26A", "FY27E", "FY28E", "FY29E", "FY30E", "FY31E"]
+    base_rev = 1200.0
+    g_rev = [0.14, 0.12, 0.10, 0.085, 0.07]
+    ebitda_m = [0.21, 0.215, 0.22, 0.22, 0.22]
+    da_pct = [0.045, 0.045, 0.045, 0.045, 0.045]
+    capex_pct = [0.065, 0.060, 0.055, 0.050, 0.048]
+    nwc_pct = [0.15, 0.15, 0.15, 0.15, 0.15, 0.15]
+    tax_r = [0.25, 0.25, 0.25, 0.25, 0.25]
+
+    wacc_val = 0.115
+    g_term = 0.05
+    exit_mult = 9.5
+    mid_year = 1
+    debt_val = 320.0
+    cash_val = 110.0
+    min_int = 15.0
+    shares_cr = 8.0
+
+    # ---- Python reference math
+    revs = [base_rev]
+    for g in g_rev:
+        revs.append(revs[-1] * (1 + g))
+    ebitdas = [revs[i + 1] * ebitda_m[i] for i in range(5)]
+    das = [revs[i + 1] * da_pct[i] for i in range(5)]
+    ebits = [ebitdas[i] - das[i] for i in range(5)]
+    taxes = [ebits[i] * tax_r[i] for i in range(5)]
+    nopats = [ebits[i] - taxes[i] for i in range(5)]
+    capexs = [revs[i + 1] * capex_pct[i] for i in range(5)]
+    nwcs = [revs[i] * nwc_pct[i] for i in range(6)]
+    dnwcs = [nwcs[i + 1] - nwcs[i] for i in range(5)]
+    fcffs = [nopats[i] + das[i] - capexs[i] - dnwcs[i] for i in range(5)]
+
+    def dcf_calc(w, g_v, mult_v, my=mid_year):
+        disc_p = [(i + 1) - 0.5 * my for i in range(5)]
+        pv_fcffs = sum(fcffs[i] / (1 + w) ** disc_p[i] for i in range(5))
+        tv_g = fcffs[-1] * (1 + g_v) / (w - g_v)
+        tv_g_p = 4.5 if my == 1 else 5.0
+        pv_tv_g = tv_g / (1 + w) ** tv_g_p
+        ev_g = pv_fcffs + pv_tv_g
+        eq_g = equity_from_ev(ev_g, debt_val, cash_val, min_int)
+        px_g = eq_g / shares_cr
+
+        tv_m = ebitdas[-1] * mult_v
+        pv_tv_m = tv_m / (1 + w) ** 5.0
+        ev_m = pv_fcffs + pv_tv_m
+        eq_m = equity_from_ev(ev_m, debt_val, cash_val, min_int)
+        px_m = eq_m / shares_cr
+        return pv_fcffs, tv_g, pv_tv_g, ev_g, eq_g, px_g, tv_m, pv_tv_m, ev_m, eq_m, px_m
+
+    pv_fcff_base, tv_g_b, pv_tv_g_b, ev_g_b, eq_g_b, px_g_b, tv_m_b, pv_tv_m_b, ev_m_b, eq_m_b, px_m_b = dcf_calc(
+        wacc_val, g_term, exit_mult, mid_year
+    )
+
+    # ---- Sheet 1: Assumptions
+    ws = b.sheet("Assumptions", "Assumptions - Satpura Precision Ltd. (Rs crore)",
+                 "All hard-coded operating, valuation, and capital structure inputs sit here in blue font. "
+                 "Do not edit blue inputs unless testing scenarios; link Forecast and DCF formulas back to this tab.",
+                 "Operating drivers, WACC, terminal value inputs, mid-year toggle, and EV-to-Equity bridge items")
+    b.hdr(ws, 3, 1, ["Driver / Assumption"] + yrs)
+    b.label(ws, "A4", "Base Revenue (Rs cr)", True)
+    b.inp(ws, "B4", base_rev, "#,##0.00")
+    b.label(ws, "A5", "Revenue growth %")
+    b.label(ws, "A6", "EBITDA margin %")
+    b.label(ws, "A7", "D&A (% of revenue)")
+    b.label(ws, "A8", "Capex (% of revenue)")
+    b.label(ws, "A9", "NWC (% of revenue)")
+    b.label(ws, "A10", "Effective tax rate")
+    b.inp(ws, "B9", nwc_pct[0], "0.0%")
+    for i in range(5):
+        col = L(3 + i)
+        b.inp(ws, f"{col}5", g_rev[i], "0.0%")
+        b.inp(ws, f"{col}6", ebitda_m[i], "0.0%")
+        b.inp(ws, f"{col}7", da_pct[i], "0.0%")
+        b.inp(ws, f"{col}8", capex_pct[i], "0.0%")
+        b.inp(ws, f"{col}9", nwc_pct[i + 1], "0.0%")
+        b.inp(ws, f"{col}10", tax_r[i], "0.0%")
+
+    b.hdr(ws, 13, 1, ["Valuation & Bridge Inputs", "Value"])
+    val_rows = [
+        ("WACC", wacc_val, "0.0%"),
+        ("Terminal growth rate (g)", g_term, "0.0%"),
+        ("Exit EV/EBITDA multiple (x)", exit_mult, "0.0"),
+        ("Mid-year convention (1=Yes, 0=No)", mid_year, "0"),
+        ("Total Debt (Rs cr)", debt_val, "#,##0.00"),
+        ("Cash & Equivalents (Rs cr)", cash_val, "#,##0.00"),
+        ("Minority Interest (Rs cr)", min_int, "#,##0.00"),
+        ("Diluted Shares (crore)", shares_cr, "0.00"),
+    ]
+    for idx, (lab, val, fmt) in enumerate(val_rows):
+        r = 14 + idx
+        b.label(ws, f"A{r}", lab, idx in (0, 1, 2, 3))
+        b.inp(ws, f"B{r}", val, fmt)
+
+    # ---- Sheet 2: Forecast
+    ws = b.sheet("Forecast", "Operating Forecast (FY26A - FY31E, Rs crore)",
+                 "Build driver-based formulas linking to Assumptions. Yellow cells are checked against Python reference values. "
+                 "Revenue in B5 links to Assumptions!B4; NWC in B13 sets the FY26A base for Year 1 Delta NWC.",
+                 "5-year Revenue, EBITDA, D&A, EBIT, NOPAT, Capex, NWC, and Change in NWC schedules")
+    b.hdr(ws, 4, 1, ["Line Item (Rs cr)"] + yrs)
+    for r, lab, is_b in [(5, "Revenue", True), (6, "EBITDA", True), (7, "Less: D&A", False),
+                         (8, "EBIT", True), (9, "Less: Taxes on EBIT", False), (10, "NOPAT", True),
+                         (12, "Capex", False), (13, "Net Working Capital (NWC)", False), (14, "Change in NWC (Delta NWC)", True)]:
+        b.label(ws, f"A{r}", lab, is_b)
+    b.ans(ws, "B5", "=Assumptions!B4", revs[0], "FY26A Revenue", 1e-4, "#,##0.00", link=True)
+    b.ans(ws, "B13", "=B5*Assumptions!B9", nwcs[0], "FY26A NWC", 1e-4, "#,##0.00")
+    for i in range(5):
+        col = L(3 + i)
+        prev = L(2 + i)
+        yr_lbl = yrs[i + 1]
+        b.ans(ws, f"{col}5", f"={prev}5*(1+Assumptions!{col}5)", revs[i + 1], f"{yr_lbl} Revenue", 1e-4, "#,##0.00")
+        b.ans(ws, f"{col}6", f"={col}5*Assumptions!{col}6", ebitdas[i], f"{yr_lbl} EBITDA", 1e-4, "#,##0.00")
+        b.ans(ws, f"{col}7", f"={col}5*Assumptions!{col}7", das[i], f"{yr_lbl} D&A", 1e-4, "#,##0.00")
+        b.ans(ws, f"{col}8", f"={col}6-{col}7", ebits[i], f"{yr_lbl} EBIT", 1e-4, "#,##0.00")
+        b.ans(ws, f"{col}9", f"={col}8*Assumptions!{col}10", taxes[i], f"{yr_lbl} Taxes", 1e-4, "#,##0.00")
+        b.ans(ws, f"{col}10", f"={col}8-{col}9", nopats[i], f"{yr_lbl} NOPAT", 1e-4, "#,##0.00")
+        b.ans(ws, f"{col}12", f"={col}5*Assumptions!{col}8", capexs[i], f"{yr_lbl} Capex", 1e-4, "#,##0.00")
+        b.ans(ws, f"{col}13", f"={col}5*Assumptions!{col}9", nwcs[i + 1], f"{yr_lbl} NWC", 1e-4, "#,##0.00")
+        b.ans(ws, f"{col}14", f"={col}13-{prev}13", dnwcs[i], f"{yr_lbl} Delta NWC", 1e-4, "#,##0.00")
+
+    # ---- Sheet 3: DCF
+    ws = b.sheet("DCF", "DCF Valuation & EV-to-Equity Bridge (Rs crore)",
+                 "Pull NOPAT, D&A, Capex, and Delta NWC from Forecast, compute FCFF, apply the mid-year discount toggle, "
+                 "calculate Terminal Value via both Gordon Growth and Exit Multiple, and bridge EV to Implied Share Price.",
+                 "FCFF schedule, mid-year discount factors, Gordon & Exit Multiple TV, EV-to-Equity bridge")
+    b.hdr(ws, 4, 1, ["DCF Component (Rs cr)", "FY27E (t=1)", "FY28E (t=2)", "FY29E (t=3)", "FY30E (t=4)", "FY31E (t=5)"])
+    for r, lab, is_b in [(5, "Period (t)", False), (6, "NOPAT", False), (7, "(+) D&A", False),
+                         (8, "(-) Capex", False), (9, "(-) Change in NWC", False), (10, "Unlevered FCF (FCFF)", True),
+                         (11, "Discount Period (years)", False), (12, "Discount Factor", False), (13, "PV of FCFF", True)]:
+        b.label(ws, f"A{r}", lab, is_b)
+    for i in range(5):
+        col = L(2 + i)
+        fcol = L(3 + i)
+        yr_lbl = yrs[i + 1]
+        b.inp(ws, f"{col}5", i + 1, "0")
+        b.ans(ws, f"{col}6", f"=Forecast!{fcol}10", nopats[i], None, 1e-4, "#,##0.00", link=True)
+        b.ans(ws, f"{col}7", f"=Forecast!{fcol}7", das[i], None, 1e-4, "#,##0.00", link=True)
+        b.ans(ws, f"{col}8", f"=Forecast!{fcol}12", capexs[i], None, 1e-4, "#,##0.00", link=True)
+        b.ans(ws, f"{col}9", f"=Forecast!{fcol}14", dnwcs[i], None, 1e-4, "#,##0.00", link=True)
+        b.ans(ws, f"{col}10", f"={col}6+{col}7-{col}8-{col}9", fcffs[i], f"{yr_lbl} FCFF", 1e-4, "#,##0.00")
+        dp = (i + 1) - 0.5 * mid_year
+        df = 1.0 / (1 + wacc_val) ** dp
+        b.ans(ws, f"{col}11", f"={col}5-0.5*Assumptions!$B$17", dp, None, 1e-6, "0.0")
+        b.ans(ws, f"{col}12", f"=1/(1+Assumptions!$B$14)^{col}11", df, None, 1e-6, "0.0000")
+        b.ans(ws, f"{col}13", f"={col}10*{col}12", fcffs[i] * df, f"{yr_lbl} PV of FCFF", 1e-4, "#,##0.00")
+
+    b.hdr(ws, 16, 1, ["Valuation Summary (Rs cr)", "Gordon Growth", "Exit Multiple"])
+    sum_labels = [
+        (17, "PV of Explicit FCFFs (FY27E-FY31E)", True),
+        (18, "Terminal Value (at Year 5)", False),
+        (19, "TV Discount Period (years)", False),
+        (20, "PV of Terminal Value", False),
+        (21, "Enterprise Value (EV)", True),
+        (22, "TV as % of EV", False),
+        (23, "Implied Exit EV/EBITDA (x)", False),
+        (24, "Less: Total Debt", False),
+        (25, "Plus: Cash & Equivalents", False),
+        (26, "Less: Minority Interest", False),
+        (27, "Implied Equity Value", True),
+        (28, "Diluted Shares (crore)", False),
+        (29, "Implied Share Price (Rs)", True),
+        (31, "Sanity check: WACC > g (1=OK)", True),
+    ]
+    for r, lab, is_b in sum_labels:
+        b.label(ws, f"A{r}", lab, is_b)
+
+    b.ans(ws, "B17", "=SUM(B13:F13)", pv_fcff_base, "PV of Explicit FCFFs", 1e-3, "#,##0.00")
+    b.ans(ws, "C17", "=B17", pv_fcff_base, None, 1e-3, "#,##0.00")
+    b.ans(ws, "B18", "=F10*(1+Assumptions!$B$15)/(Assumptions!$B$14-Assumptions!$B$15)", tv_g_b, "Gordon Terminal Value", 1e-2, "#,##0.00")
+    b.ans(ws, "C18", "=Forecast!G6*Assumptions!$B$16", tv_m_b, "Exit Multiple Terminal Value", 1e-2, "#,##0.00")
+    b.ans(ws, "B19", "=IF(Assumptions!$B$17=1,4.5,5)", 4.5, None, 1e-6, "0.0")
+    b.ans(ws, "C19", "=5", 5.0, None, 1e-6, "0.0")
+    b.ans(ws, "B20", "=B18/(1+Assumptions!$B$14)^B19", pv_tv_g_b, "PV of Gordon TV", 1e-2, "#,##0.00")
+    b.ans(ws, "C20", "=C18/(1+Assumptions!$B$14)^C19", pv_tv_m_b, "PV of Exit Multiple TV", 1e-2, "#,##0.00")
+    b.ans(ws, "B21", "=B17+B20", ev_g_b, "Enterprise Value (Gordon)", 1e-2, "#,##0.00")
+    b.ans(ws, "C21", "=C17+C20", ev_m_b, "Enterprise Value (Exit)", 1e-2, "#,##0.00")
+    b.ans(ws, "B22", "=B20/B21", pv_tv_g_b / ev_g_b, "TV % of EV (Gordon)", 1e-4, "0.0%")
+    b.ans(ws, "C22", "=C20/C21", pv_tv_m_b / ev_m_b, "TV % of EV (Exit)", 1e-4, "0.0%")
+    b.ans(ws, "B23", "=B18/Forecast!G6", tv_g_b / ebitdas[-1], "Implied Exit EV/EBITDA (Gordon)", 1e-3, "0.00")
+    b.ans(ws, "C23", "=C18/Forecast!G6", tv_m_b / ebitdas[-1], None, 1e-3, "0.00")
+    b.ans(ws, "B24", "=Assumptions!$B$18", debt_val, None, 1e-4, "#,##0.00", link=True)
+    b.ans(ws, "C24", "=B24", debt_val, None, 1e-4, "#,##0.00")
+    b.ans(ws, "B25", "=Assumptions!$B$19", cash_val, None, 1e-4, "#,##0.00", link=True)
+    b.ans(ws, "C25", "=B25", cash_val, None, 1e-4, "#,##0.00")
+    b.ans(ws, "B26", "=Assumptions!$B$20", min_int, None, 1e-4, "#,##0.00", link=True)
+    b.ans(ws, "C26", "=B26", min_int, None, 1e-4, "#,##0.00")
+    b.ans(ws, "B27", "=B21-B24+B25-B26", eq_g_b, "Equity Value (Gordon)", 1e-2, "#,##0.00")
+    b.ans(ws, "C27", "=C21-C24+C25-C26", eq_m_b, "Equity Value (Exit)", 1e-2, "#,##0.00")
+    b.ans(ws, "B28", "=Assumptions!$B$21", shares_cr, None, 1e-4, "0.00", link=True)
+    b.ans(ws, "C28", "=B28", shares_cr, None, 1e-4, "0.00")
+    b.ans(ws, "B29", "=B27/B28", px_g_b, "Implied Share Price (Gordon)", 1e-2, "#,##0.00")
+    b.ans(ws, "C29", "=C27/C28", px_m_b, "Implied Share Price (Exit)", 1e-2, "#,##0.00")
+    b.ans(ws, "B31", "=IF(Assumptions!$B$14>Assumptions!$B$15,1,0)", 1, "Sanity WACC > g", 1e-6, "0")
+
+    # ---- Sheet 4: Output_Sensitivity
+    ws = b.sheet("Output_Sensitivity", "Output Summary & Two-Way Sensitivity (Rs per share)",
+                 "Summary share price outputs and two-way sensitivity grids for Implied Share Price (Rs). "
+                 "Note: openpyxl cannot write Excel TABLE() arrays, so the grids use direct formula equivalents that match Excel Data Tables.",
+                 "Blended share price output, WACC vs g grid, WACC vs Exit Multiple grid, and tie-out check")
+    b.hdr(ws, 4, 1, ["Valuation Summary", "Implied Share Price (Rs)"])
+    b.label(ws, "A5", "Gordon Growth (Perpetuity)", True)
+    b.ans(ws, "B5", "=DCF!B29", px_g_b, "Output Gordon Price", 1e-2, "#,##0.00", link=True)
+    b.label(ws, "A6", "Exit EV/EBITDA Multiple", True)
+    b.ans(ws, "B6", "=DCF!C29", px_m_b, "Output Exit Price", 1e-2, "#,##0.00", link=True)
+    b.label(ws, "A7", "Blended Average (50/50)", True)
+    b.ans(ws, "B7", "=AVERAGE(B5,B6)", (px_g_b + px_m_b) / 2, "Blended Share Price", 1e-2, "#,##0.00")
+    b.label(ws, "A8", "Tie-out check vs grid centers (0 = OK)", True)
+    b.ans(ws, "B8", "=ABS(B5-D14)+ABS(B6-D23)", 0.0, "Sensitivity Tie-out", 1e-4, "0.0000")
+
+    waccs = [0.095, 0.105, 0.115, 0.125, 0.135]
+    gs = [0.03, 0.04, 0.05, 0.06, 0.07]
+    mults = [7.5, 8.5, 9.5, 10.5, 11.5]
+
+    b.label(ws, "A10", "Table 1: Implied Share Price (Rs) - WACC (rows) vs Terminal Growth g (cols)", True)
+    b.hdr(ws, 11, 1, ["WACC \\ g"] + [f"{g:.1%}" for g in gs])
+    for j, g_v in enumerate(gs):
+        b.inp(ws, f"{L(2 + j)}11", g_v, "0.0%")
+    for i, w_v in enumerate(waccs):
+        r = 12 + i
+        b.inp(ws, f"A{r}", w_v, "0.0%")
+        for j, g_v in enumerate(gs):
+            col = L(2 + j)
+            w_ref = f"$A{r}"
+            g_ref = f"{col}$11"
+            t_ref = "Assumptions!$B$17"
+            pv_expr = (
+                f"(DCF!$B$10/(1+{w_ref})^(1-0.5*{t_ref})"
+                f"+DCF!$C$10/(1+{w_ref})^(2-0.5*{t_ref})"
+                f"+DCF!$D$10/(1+{w_ref})^(3-0.5*{t_ref})"
+                f"+DCF!$E$10/(1+{w_ref})^(4-0.5*{t_ref})"
+                f"+DCF!$F$10/(1+{w_ref})^(5-0.5*{t_ref})"
+                f"+(DCF!$F$10*(1+{g_ref})/({w_ref}-{g_ref}))/(1+{w_ref})^IF({t_ref}=1,4.5,5)"
+                f"-DCF!$B$24+DCF!$B$25-DCF!$B$26)/DCF!$B$28"
+            )
+            _, _, _, _, _, px_ij, _, _, _, _, _ = dcf_calc(w_v, g_v, exit_mult, mid_year)
+            lbl = f"Sens Gordon WACC={w_v:.1%} g={g_v:.1%}" if (i, j) in ((0, 0), (2, 2), (4, 4)) else None
+            b.ans(ws, f"{col}{r}", f"={pv_expr}", px_ij, lbl, 1e-2, "#,##0.00")
+
+    b.label(ws, "A19", "Table 2: Implied Share Price (Rs) - WACC (rows) vs Exit EV/EBITDA Multiple (cols)", True)
+    b.hdr(ws, 20, 1, ["WACC \\ Exit x"] + [f"{m:.1f}x" for m in mults])
+    for j, m_v in enumerate(mults):
+        b.inp(ws, f"{L(2 + j)}20", m_v, "0.0")
+    for i, w_v in enumerate(waccs):
+        r = 21 + i
+        b.inp(ws, f"A{r}", w_v, "0.0%")
+        for j, m_v in enumerate(mults):
+            col = L(2 + j)
+            w_ref = f"$A{r}"
+            m_ref = f"{col}$20"
+            t_ref = "Assumptions!$B$17"
+            pv_expr = (
+                f"(DCF!$B$10/(1+{w_ref})^(1-0.5*{t_ref})"
+                f"+DCF!$C$10/(1+{w_ref})^(2-0.5*{t_ref})"
+                f"+DCF!$D$10/(1+{w_ref})^(3-0.5*{t_ref})"
+                f"+DCF!$E$10/(1+{w_ref})^(4-0.5*{t_ref})"
+                f"+DCF!$F$10/(1+{w_ref})^(5-0.5*{t_ref})"
+                f"+(Forecast!$G$6*{m_ref})/(1+{w_ref})^5"
+                f"-DCF!$B$24+DCF!$B$25-DCF!$B$26)/DCF!$B$28"
+            )
+            _, _, _, _, _, _, _, _, _, _, px_ij = dcf_calc(w_v, g_term, m_v, mid_year)
+            lbl = f"Sens Exit WACC={w_v:.1%} mult={m_v:.1f}x" if (i, j) in ((0, 0), (2, 2), (4, 4)) else None
+            b.ans(ws, f"{col}{r}", f"={pv_expr}", px_ij, lbl, 1e-2, "#,##0.00")
+
+    return b, [
+        ("Purpose", "Guided 5-year unlevered DCF build for Satpura Precision Ltd. (fictional, Rs crore) with mid-year toggle, dual Terminal Value methods, and two-way sensitivity."),
+        ("How to use", "Starter: fill every yellow cell using formulas referencing Assumptions and Forecast. Open the Checks tab to verify PASS against independent Python values."),
+        ("Mid-year convention", "Toggle = 1 discounts explicit FCFFs at t - 0.5 and Gordon TV at 4.5 years (since perpetuity flows arrive mid-year); Exit Multiple TV stays at 5.0 years."),
+        ("Sensitivity note", "Excel Data Tables use TABLE() arrays that openpyxl cannot write. Output_Sensitivity uses direct formula equivalents that match Excel Data Tables cell-for-cell."),
+        ("Units", "All rupee figures in Rs crore except Implied Share Price (Rs per share). Diluted shares in crore."),
+    ]
+
+
+# ======================================================================================================
 def recalc_and_verify(path):
     """Round-trip through LibreOffice to recalculate, then require every Checks row to read PASS."""
     if not shutil.which("soffice"):
@@ -665,7 +944,7 @@ def recalc_and_verify(path):
 
 
 def main():
-    for builder in (build_core, build_fin):
+    for builder in (build_core, build_fin, build_dcf):
         for solved in (False, True):
             b, instr = builder(solved)
             b.finish(instr)

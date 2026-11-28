@@ -1,0 +1,606 @@
+{
+  "lesson": "m2-ev-equity-bridge",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-ev-equity-bridge-p01",
+      "module": "m2",
+      "topic": "EV vs Equity Value concept",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which statement best distinguishes Enterprise Value (EV) from Equity Value?",
+      "options": [
+        "EV is the value of core operating assets available to all capital providers; Equity Value is the residual value belonging to common shareholders after prior claims.",
+        "EV is always equal to Market Capitalisation plus Cash; Equity Value is always lower than Book Value of Equity.",
+        "EV measures only the value of fixed assets; Equity Value measures only current assets minus current liabilities.",
+        "EV is used to compute P/E ratios, while Equity Value is used to compute EV/EBITDA multiples."
+      ],
+      "correctIndex": 0,
+      "hint": "Think about who has claims on the firm's operating cash flows before common shareholders.",
+      "solutionSteps": [
+        "Enterprise Value represents the market value of the entire operating business available to debt holders, preferred holders, minority investors, and common shareholders.",
+        "Equity Value (Market Cap) is what remains for common shareholders after subtracting debt, minority interest, and preferred stock and adding non-operating cash and associates."
+      ],
+      "commonMistake": "Confusing Enterprise Value with total balance-sheet assets or assuming EV is always greater than Equity Value (net-cash firms can have EV < Equity Value).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ev-equity", "concepts"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p02",
+      "module": "m2",
+      "topic": "Market Cap to EV",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A listed Indian IT services firm has a Market Capitalisation of ₹1,800 crore, Total Debt of ₹600 crore, and unrestricted Cash & Cash Equivalents of ₹250 crore. What is its Enterprise Value (in ₹ crore)?",
+      "answer": 2150,
+      "check": "ev_from_equity(1800, 600, 250)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "EV = Market Cap + Total Debt - Cash.",
+      "solutionSteps": [
+        "Compute Net Debt: 600 - 250 = ₹350 crore.",
+        "Add Net Debt to Market Cap: 1,800 + 350 = ₹2,150 crore."
+      ],
+      "commonMistake": "Adding cash instead of subtracting it when bridging from Market Cap to EV.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ev-bridge", "net-debt"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p03",
+      "module": "m2",
+      "topic": "EV to Equity Value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A DCF model gives an Enterprise Value of ₹3,400 crore. The company has Total Debt of ₹900 crore, Cash of ₹200 crore, Minority Interest of ₹150 crore, and Preferred Stock of ₹50 crore. What is the Equity Value (in ₹ crore)?",
+      "answer": 2500,
+      "check": "equity_from_ev(3400, 900, 200, 150, 50)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Equity Value = EV - Debt + Cash - Minority Interest - Preferred Stock.",
+      "solutionSteps": [
+        "Subtract senior and non-common claims from EV: 3,400 - 900 - 150 - 50 = ₹2,300 crore.",
+        "Add unrestricted cash: 2,300 + 200 = ₹2,500 crore."
+      ],
+      "commonMistake": "Adding Minority Interest or Preferred Stock instead of subtracting them when going from EV to Equity Value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ev-bridge", "dcf"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p04",
+      "module": "m2",
+      "topic": "Implied share price",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An unlevered DCF yields an Enterprise Value of ₹5,000 crore. Debt is ₹1,200 crore, Cash is ₹300 crore, Minority Interest is ₹100 crore, and diluted shares stand at 41 crore. Calculate the implied share price (in ₹, rounded to 2 decimal places).",
+      "answer": 97.56,
+      "check": "implied_price(5000, 1200, 300, 41, 100, 0)",
+      "tolerance": 0.02,
+      "unit": "₹",
+      "hint": "First bridge EV to Equity Value, then divide by 41 crore diluted shares.",
+      "solutionSteps": [
+        "Equity Value = 5,000 - 1,200 + 300 - 100 = ₹4,000 crore.",
+        "Implied Share Price = 4,000 / 41 = ₹97.56 per share."
+      ],
+      "commonMistake": "Dividing Enterprise Value (₹5,000 crore) directly by shares without bridging to Equity Value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["implied-price", "dcf"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p05",
+      "module": "m2",
+      "topic": "Lease consistency",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A retail chain has Market Cap of ₹2,200 crore, Bank Debt of ₹500 crore, Lease Liabilities of ₹200 crore, and Cash of ₹150 crore. Under Ind AS 116, its reported EBITDA (excluding lease rent) is ₹300 crore. Compute the consistent EV/EBITDA multiple (rounded to 2 decimal places).",
+      "answer": 9.17,
+      "check": "multiple(ev_from_equity(2200, 500 + 200, 150), 300)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Because Ind AS 116 EBITDA excludes lease rent, include Lease Liabilities in Debt when computing EV.",
+      "solutionSteps": [
+        "Total Debt including Lease Liabilities = 500 + 200 = ₹700 crore.",
+        "EV = 2,200 + 700 - 150 = ₹2,750 crore; EV/EBITDA = 2,750 / 300 = 9.17x."
+      ],
+      "commonMistake": "Leaving Lease Liabilities out of EV while dividing by post-Ind AS 116 EBITDA (which excludes rent), artificially lowering the multiple to 8.50x.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["leases", "ind-as-116", "multiples"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p06",
+      "module": "m2",
+      "topic": "Minority Interest logic",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is Minority Interest added when calculating Enterprise Value from Market Capitalisation?",
+      "options": [
+        "Because consolidated EBITDA includes 100% of a subsidiary's EBITDA, while Market Cap only reflects the parent's ownership share.",
+        "Because Minority Interest is a cash-like asset owned by the parent company.",
+        "Because Minority Interest reduces the parent's tax bill in consolidated financial statements.",
+        "Because accounting standards require Minority Interest to be subtracted from consolidated Revenue."
+      ],
+      "correctIndex": 0,
+      "hint": "Think about numerator-denominator consistency between EV and consolidated EBITDA.",
+      "solutionSteps": [
+        "Under consolidation rules, if a parent owns >50% of a subsidiary, 100% of the subsidiary's revenue and EBITDA are included in the parent's income statement.",
+        "Adding Minority Interest to Market Cap ensures EV represents 100% of the consolidated operating business, matching 100% of consolidated EBITDA."
+      ],
+      "commonMistake": "Thinking Minority Interest is only a balance sheet footnote that does not affect EV/EBITDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["minority-interest", "consistency"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p07",
+      "module": "m2",
+      "topic": "Treasury Stock Method",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has 50 crore basic shares trading at ₹100 per share, and 5 crore employee stock options with an exercise price of ₹60. Using the Treasury Stock Method, what is the diluted share count (in crore)?",
+      "answer": 52,
+      "check": "50 + 5 * (1 - 60 / 100)",
+      "tolerance": 0.01,
+      "unit": "crore",
+      "hint": "Net new shares = Options x (1 - Strike / Share Price).",
+      "solutionSteps": [
+        "Exercise proceeds = 5 crore x ₹60 = ₹300 crore; shares repurchased at ₹100 = 300 / 100 = 3 crore.",
+        "Net new shares = 5 - 3 = 2 crore; Diluted Shares = 50 + 2 = 52 crore."
+      ],
+      "commonMistake": "Adding all 5 crore options without subtracting the shares repurchased with exercise proceeds.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["tsm", "diluted-shares"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p08",
+      "module": "m2",
+      "topic": "TSM with OTM options",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A firm has 30 crore basic shares at ₹125 per share. It has 4 crore options at ₹80 strike and 3 crore options at ₹150 strike. Using TSM, what is the diluted share count (in crore)?",
+      "answer": 31.44,
+      "check": "30 + 4 * (1 - 80 / 125)",
+      "tolerance": 0.01,
+      "unit": "crore",
+      "hint": "Out-of-the-money options (strike >= share price) are never exercised and are excluded.",
+      "solutionSteps": [
+        "Only the ₹80 strike options are in-the-money (80 < 125); the ₹150 strike options are out-of-the-money and ignored.",
+        "Net new shares = 4 x (1 - 80 / 125) = 4 x 0.36 = 1.44 crore; Diluted Shares = 30 + 1.44 = 31.44 crore."
+      ],
+      "commonMistake": "Applying the TSM formula to out-of-the-money options, which would produce negative net shares.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["tsm", "options"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p09",
+      "module": "m2",
+      "topic": "Convertible bonds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A company has EV of ₹4,200 crore, Straight Debt of ₹800 crore, Cash of ₹250 crore, and 35 crore basic shares. It also has ₹300 crore of convertible bonds convertible at ₹75 per share. Assuming the bonds are in-the-money and convert, calculate the implied share price (in ₹, rounded to 2 decimal places).",
+      "answer": 93.59,
+      "check": "equity_from_ev(4200, 800, 250) / (35 + 300 / 75)",
+      "tolerance": 0.02,
+      "unit": "₹",
+      "hint": "Under the if-converted method, exclude the convertible bond from Debt and add the conversion shares to basic shares.",
+      "solutionSteps": [
+        "Since the bond converts, exclude ₹300 crore from Debt: Equity Value = 4,200 - 800 + 250 = ₹3,650 crore.",
+        "Conversion shares = 300 / 75 = 4 crore; Diluted Shares = 35 + 4 = 39 crore; Implied Price = 3,650 / 39 = ₹93.59 (which exceeds ₹75, confirming conversion)."
+      ],
+      "commonMistake": "Double-counting the convertible bond by subtracting ₹300 crore as Debt AND adding 4 crore conversion shares.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["convertibles", "dilution"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p10",
+      "module": "m2",
+      "topic": "Associates in EV bridge",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A conglomerate has Market Cap of ₹2,800 crore, Debt of ₹700 crore, Cash of ₹300 crore, Minority Interest of ₹120 crore, Preferred Stock of ₹80 crore, and an equity-method Associate stake worth ₹200 crore. Calculate its Enterprise Value (in ₹ crore).",
+      "answer": 3200,
+      "check": "ev_from_equity(2800, 700, 300, 120, 80) - 200",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Associate earnings sit below EBITDA, so subtract the fair value of associates when bridging from Market Cap to EV.",
+      "solutionSteps": [
+        "EV before associates = 2,800 + 700 - 300 + 120 + 80 = ₹3,400 crore.",
+        "Subtract associate investment (non-operating relative to consolidated EBITDA): 3,400 - 200 = ₹3,200 crore."
+      ],
+      "commonMistake": "Adding Investments in Associates instead of subtracting them when going from Market Cap to EV.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["associates", "ev-bridge"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p11",
+      "module": "m2",
+      "topic": "Unfunded pension & associates",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A manufacturing firm's DCF Enterprise Value is ₹3,600 crore. It has Bank Debt of ₹750 crore, Cash of ₹270 crore, Minority Interest of ₹100 crore, an Associate investment valued at ₹180 crore, and a pre-tax Unfunded Pension Deficit of ₹160 crore (tax rate 25%). What is its Equity Value (in ₹ crore)?",
+      "answer": 3080,
+      "check": "equity_from_ev(3600, 750 + 160 * (1 - 0.25), 270, 100, 0) + 180",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Deduct the after-tax unfunded pension deficit as a debt-like item, and add the associate value.",
+      "solutionSteps": [
+        "After-tax unfunded pension deficit = 160 x (1 - 0.25) = ₹120 crore.",
+        "Equity Value = 3,600 - 750 - 120 + 270 - 100 + 180 = ₹3,080 crore."
+      ],
+      "commonMistake": "Subtracting the pre-tax pension deficit (₹160 crore) instead of the after-tax deficit (₹120 crore).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["pensions", "associates", "ev-bridge"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p12",
+      "module": "m2",
+      "topic": "Restricted cash",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A company reports ₹500 crore of Cash on its balance sheet, of which ₹150 crore is held in an escrow account as collateral for a performance guarantee. How much cash should you subtract when computing Enterprise Value?",
+      "options": [
+        "₹350 crore (only unrestricted cash)",
+        "₹500 crore (total balance sheet cash)",
+        "₹150 crore (only restricted cash)",
+        "₹0 crore (cash is never subtracted in EV)"
+      ],
+      "correctIndex": 0,
+      "hint": "Only cash that can be freely used to pay down debt or distributed to shareholders reduces Net Debt.",
+      "solutionSteps": [
+        "Restricted cash in escrow cannot be used to retire debt or returned to an acquirer.",
+        "Subtract only unrestricted cash: 500 - 150 = ₹350 crore."
+      ],
+      "commonMistake": "Mechanically subtracting total balance sheet cash without checking footnote disclosures for restricted or trapped cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["cash", "restricted-cash"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p13",
+      "module": "m2",
+      "topic": "Gross debt vs Net debt",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A company has Market Cap of ₹1,500 crore, Gross Debt of ₹1,000 crore, and unrestricted Cash of ₹800 crore. What is its Enterprise Value (in ₹ crore)?",
+      "answer": 1700,
+      "check": "ev_from_equity(1500, 1000, 800)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Net Debt = 1,000 - 800 = ₹200 crore.",
+      "solutionSteps": [
+        "Net Debt = 1,000 - 800 = ₹200 crore.",
+        "EV = Market Cap + Net Debt = 1,500 + 200 = ₹1,700 crore."
+      ],
+      "commonMistake": "Adding Gross Debt (₹1,000 crore) without subtracting Cash (₹800 crore), which overstates EV at ₹2,500 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["net-debt", "ev-bridge"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p14",
+      "module": "m2",
+      "topic": "Common bridge errors",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An analyst computes Equity Value from a DCF EV of ₹2,800 crore. Debt is ₹600 crore, Cash is ₹200 crore, Minority Interest is ₹150 crore, Preferred Stock is ₹50 crore, and Diluted Shares are 25 crore. What is the correct implied share price?",
+      "options": [
+        "₹88.00",
+        "₹96.00",
+        "₹80.00",
+        "₹112.00"
+      ],
+      "correctIndex": 0,
+      "check": "implied_price(2800, 600, 200, 25, 150, 50)",
+      "tolerance": 0.01,
+      "hint": "Subtract Debt, Minority Interest, and Preferred Stock, and add Cash before dividing by 25 crore shares.",
+      "solutionSteps": [
+        "Equity Value = 2,800 - 600 + 200 - 150 - 50 = ₹2,200 crore.",
+        "Implied Share Price = 2,200 / 25 = ₹88.00."
+      ],
+      "commonMistake": "Forgetting Minority Interest and Preferred Stock (yielding ₹96.00) or forgetting to add Cash (yielding ₹80.00).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["implied-price", "ev-bridge"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p15",
+      "module": "m2",
+      "topic": "Book vs Market values",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When building Enterprise Value for trading comps, which pair of values should you use for Equity and Debt?",
+      "options": [
+        "Market Capitalisation for Equity, and Market Value (or Book Value proxy if untraded) for Debt.",
+        "Book Value of Equity from the balance sheet, and Market Value for Debt.",
+        "Market Capitalisation for Equity, and always Historical Issuance Value for Associates.",
+        "Book Value of Equity plus Retained Earnings, and Book Value for Debt."
+      ],
+      "correctIndex": 0,
+      "hint": "Enterprise Value is a market-value concept, not an accounting book-value concept.",
+      "solutionSteps": [
+        "Equity Value in the EV bridge is always Market Capitalisation (Share Price x Diluted Shares), never Book Value of Equity.",
+        "Debt, Preferred Stock, and Associates should also reflect market/fair values where observable, with book debt used as a practical proxy when bonds are not actively traded."
+      ],
+      "commonMistake": "Pulling Shareholders' Equity from the balance sheet instead of computing Market Cap.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["market-value", "comps"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-p16",
+      "module": "m2",
+      "topic": "EV/EBITDA calculation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A company has Market Cap of ₹1,600 crore, Total Debt of ₹400 crore, Cash of ₹100 crore, and EBITDA of ₹250 crore. What is its EV/EBITDA multiple?",
+      "answer": 7.6,
+      "check": "multiple(ev_from_equity(1600, 400, 100), 250)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Compute EV first, then divide by EBITDA.",
+      "solutionSteps": [
+        "EV = 1,600 + 400 - 100 = ₹1,900 crore.",
+        "EV/EBITDA = 1,900 / 250 = 7.60x."
+      ],
+      "commonMistake": "Dividing Market Cap (₹1,600 crore) by EBITDA (6.40x) instead of EV by EBITDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ev-ebitda", "multiples"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-ev-equity-bridge-q01",
+      "module": "m2",
+      "topic": "EV vs Equity",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Can a company's Enterprise Value ever be lower than its Market Capitalisation?",
+      "options": [
+        "Yes, when unrestricted Cash & Marketable Securities exceed Total Debt (plus Minority Interest and Preferred Stock).",
+        "No, Enterprise Value is mathematically always greater than Market Capitalisation.",
+        "Yes, whenever the company reports a Net Loss for the year.",
+        "No, because Debt cannot be negative."
+      ],
+      "correctIndex": 0,
+      "hint": "Look at EV = Market Cap + Debt - Cash when Cash > Debt.",
+      "solutionSteps": [
+        "If a firm has zero debt and ₹500 crore of cash, EV = Market Cap - ₹500 crore, which is less than Market Cap.",
+        "Cash-rich Indian IT and consumer companies frequently have EV below Market Cap."
+      ],
+      "commonMistake": "Assuming EV is always larger than Market Cap.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["net-cash", "ev-equity"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-q02",
+      "module": "m2",
+      "topic": "Market Cap to EV",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Given Market Cap ₹4,000 crore, Debt ₹1,100 crore, Cash ₹350 crore, Minority Interest ₹200 crore, and Preferred Stock ₹50 crore, compute Enterprise Value (in ₹ crore).",
+      "answer": 5000,
+      "check": "ev_from_equity(4000, 1100, 350, 200, 50)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "EV = Market Cap + Debt - Cash + Minority Interest + Preferred Stock.",
+      "solutionSteps": [
+        "Add senior/non-common claims: 4,000 + 1,100 + 200 + 50 = ₹5,350 crore.",
+        "Subtract Cash: 5,350 - 350 = ₹5,000 crore."
+      ],
+      "commonMistake": "Subtracting Minority Interest instead of adding it when going from Market Cap to EV.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ev-bridge"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-q03",
+      "module": "m2",
+      "topic": "DCF EV to share price",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A DCF outputs EV of ₹6,200 crore. Debt is ₹1,400 crore, Cash is ₹500 crore, Minority Interest is ₹200 crore, Preferred Stock is ₹100 crore, and diluted shares are 50 crore. What is the implied share price (in ₹)?",
+      "answer": 100,
+      "check": "implied_price(6200, 1400, 500, 50, 200, 100)",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Bridge EV to Equity Value first, then divide by 50 crore shares.",
+      "solutionSteps": [
+        "Equity Value = 6,200 - 1,400 + 500 - 200 - 100 = ₹5,000 crore.",
+        "Implied Share Price = 5,000 / 50 = ₹100.00."
+      ],
+      "commonMistake": "Forgetting Preferred Stock or Minority Interest in the bridge.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["implied-price"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-q04",
+      "module": "m2",
+      "topic": "Treasury Stock Method",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A firm has 20 crore basic shares at ₹150 per share and 2 crore options at a ₹90 strike price. Compute the diluted share count (in crore) using TSM.",
+      "answer": 20.8,
+      "check": "20 + 2 * (1 - 90 / 150)",
+      "tolerance": 0.01,
+      "unit": "crore",
+      "hint": "Net new shares = 2 x (1 - 90/150).",
+      "solutionSteps": [
+        "Proceeds = 2 x 90 = ₹180 crore; shares bought back = 180 / 150 = 1.2 crore.",
+        "Net new shares = 2 - 1.2 = 0.8 crore; Diluted Shares = 20 + 0.8 = 20.8 crore."
+      ],
+      "commonMistake": "Adding all 2 crore options instead of netting out repurchased shares.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["tsm"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-q05",
+      "module": "m2",
+      "topic": "Lease consistency",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Market Cap is ₹3,000 crore, Bank Debt is ₹800 crore, Lease Liabilities are ₹400 crore, Cash is ₹200 crore, and post-Ind AS 116 EBITDA is ₹500 crore. Compute the consistent EV/EBITDA multiple.",
+      "answer": 8,
+      "check": "multiple(ev_from_equity(3000, 800 + 400, 200), 500)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Include Lease Liabilities in Debt to stay consistent with post-Ind AS 116 EBITDA.",
+      "solutionSteps": [
+        "EV = 3,000 + 800 + 400 - 200 = ₹4,000 crore.",
+        "EV/EBITDA = 4,000 / 500 = 8.00x."
+      ],
+      "commonMistake": "Excluding Lease Liabilities from EV while using post-Ind AS 116 EBITDA (yielding 7.20x).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["leases", "ind-as-116"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-q06",
+      "module": "m2",
+      "topic": "Associates treatment",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why are Investments in Associates added when bridging from DCF Enterprise Value to Equity Value?",
+      "options": [
+        "Because associate profits sit below EBITDA and are excluded from FCFF, yet shareholders still own that stake.",
+        "Because associates are treated as short-term bank debt.",
+        "Because associates increase consolidated EBITDA by 100%.",
+        "Because Indian accounting rules prohibit valuing associates separately."
+      ],
+      "correctIndex": 0,
+      "hint": "Check whether associate income is included in operating cash flow (FCFF) or EBITDA.",
+      "solutionSteps": [
+        "Under equity-method accounting, only the parent's share of net profit from associates appears below EBIT/EBITDA.",
+        "Since DCF EV captures only consolidated core operations, the fair value of associates must be added to reach Equity Value."
+      ],
+      "commonMistake": "Subtracting associates when going from EV to Equity Value.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["associates"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-q07",
+      "module": "m2",
+      "topic": "Full bridge with pension",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "DCF EV is ₹3,800 crore. Debt is ₹650 crore, Cash is ₹180 crore, Minority Interest is ₹120 crore, Associates are ₹240 crore, and pre-tax Unfunded Pension Deficit is ₹100 crore (tax rate 30%). Compute Equity Value (in ₹ crore).",
+      "answer": 3380,
+      "check": "equity_from_ev(3800, 650 + 100 * (1 - 0.3), 180, 120, 0) + 240",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "After-tax pension deficit = 100 x (1 - 0.30) = ₹70 crore.",
+      "solutionSteps": [
+        "After-tax unfunded pension deficit = 100 x 0.70 = ₹70 crore.",
+        "Equity Value = 3,800 - 650 - 70 + 180 - 120 + 240 = ₹3,380 crore."
+      ],
+      "commonMistake": "Forgetting to tax-effect the pension deficit or subtracting Associates instead of adding them.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["pensions", "associates"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-q08",
+      "module": "m2",
+      "topic": "Convertible bonds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A firm has EV of ₹2,900 crore, Straight Debt of ₹500 crore, Cash of ₹200 crore, and 25 crore basic shares. It has ₹250 crore of convertible bonds convertible at ₹50 per share (in-the-money). What is the implied share price (in ₹, rounded to 2 decimal places)?",
+      "answer": 86.67,
+      "check": "equity_from_ev(2900, 500, 200) / (25 + 250 / 50)",
+      "tolerance": 0.02,
+      "unit": "₹",
+      "hint": "Exclude the convertible bond from Debt and add 250/50 = 5 crore shares.",
+      "solutionSteps": [
+        "Equity Value = 2,900 - 500 + 200 = ₹2,600 crore.",
+        "Diluted Shares = 25 + 5 = 30 crore; Implied Price = 2,600 / 30 = ₹86.67."
+      ],
+      "commonMistake": "Subtracting ₹250 crore from EV as debt while also adding 5 crore shares.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["convertibles"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-q09",
+      "module": "m2",
+      "topic": "Cash vs Debt interview angle",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A company has ₹800 crore cash against ₹1,000 crore debt. Why might an analyst still apply a lower EV/EBITDA multiple than an otherwise similar peer with ₹200 crore debt and zero cash?",
+      "options": [
+        "Gross debt of ₹1,000 crore still creates refinancing and covenant risk, especially if the ₹800 crore cash is restricted or trapped.",
+        "Because EV/EBITDA ignores cash completely and only adds gross debt.",
+        "Because cash always earns a higher return than WACC.",
+        "Because Indian accounting rules forbid netting cash against debt in any ratio."
+      ],
+      "correctIndex": 0,
+      "hint": "Think about whether ₹800 crore of cash is freely available and whether gross debt still carries refinancing risk.",
+      "solutionSteps": [
+        "Although Net Debt is ₹200 crore in both cases, ₹1,000 crore of gross debt exposes the firm to refinancing, interest rate, and covenant risks.",
+        "If any portion of the ₹800 crore cash is trapped in subsidiaries or required as minimum operating cash, true net leverage is higher than ₹200 crore."
+      ],
+      "commonMistake": "Claiming that ₹800 crore cash and ₹1,000 crore debt is always economically identical to ₹0 cash and ₹200 crore debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["interview-angle", "net-debt"]
+    },
+    {
+      "id": "m2-ev-equity-bridge-q10",
+      "module": "m2",
+      "topic": "Two-way bridge",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has Market Cap of ₹2,000 crore, Gross Debt of ₹900 crore, Cash of ₹600 crore, and an Associate investment worth ₹100 crore. Compute its Enterprise Value (in ₹ crore).",
+      "answer": 2200,
+      "check": "ev_from_equity(2000, 900, 600) - 100",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Add Debt, subtract Cash, and subtract Associates.",
+      "solutionSteps": [
+        "Net Debt = 900 - 600 = ₹300 crore.",
+        "EV = 2,000 + 300 - 100 = ₹2,200 crore."
+      ],
+      "commonMistake": "Adding the ₹100 crore associate stake to EV instead of subtracting it.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["ev-bridge", "associates"]
+    }
+  ]
+}

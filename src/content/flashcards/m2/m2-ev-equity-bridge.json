@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-ev-equity-bridge",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-ev-equity-bridge-f01",
+      "topic": "EV vs Equity Value",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the fundamental difference between Enterprise Value and Equity Value?",
+      "back": "Enterprise Value is the market value of core operating assets available to all capital providers (debt, preferred, minority, common). Equity Value (Market Cap) is the residual claim belonging only to common shareholders."
+    },
+    {
+      "id": "m2-ev-equity-bridge-f02",
+      "topic": "Market Cap to EV formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you bridge from Market Capitalisation to Enterprise Value?",
+      "back": "EV = Market Cap + Total Debt + Minority Interest + Preferred Stock - Unrestricted Cash - Investments in Associates."
+    },
+    {
+      "id": "m2-ev-equity-bridge-f03",
+      "topic": "EV to Equity formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you bridge from DCF Enterprise Value to Equity Value?",
+      "back": "Equity Value = EV - Total Debt - Minority Interest - Preferred Stock - After-Tax Unfunded Pensions + Unrestricted Cash + Investments in Associates."
+    },
+    {
+      "id": "m2-ev-equity-bridge-f04",
+      "topic": "Lease consistency",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How should Lease Liabilities be treated under Ind AS 116 when computing EV/EBITDA?",
+      "back": "Include Lease Liabilities in Total Debt (so in EV) whenever using post-Ind AS 116 EBITDA (which excludes lease rent). Never mix pre-Ind AS EV with post-Ind AS EBITDA."
+    },
+    {
+      "id": "m2-ev-equity-bridge-f05",
+      "topic": "Minority Interest",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why is Minority Interest added to Market Cap when computing EV?",
+      "back": "Consolidated EBITDA includes 100% of a subsidiary's earnings, whereas Market Cap reflects only the parent's stake. Adding Minority Interest aligns EV with 100% of consolidated EBITDA."
+    },
+    {
+      "id": "m2-ev-equity-bridge-f06",
+      "topic": "Associates treatment",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why are Investments in Associates subtracted when bridging from Market Cap to EV (and added from EV to Equity)?",
+      "back": "Equity-method associate income sits below EBITDA and is excluded from FCFF. To match EV with core operating EBITDA, subtract associates from Market Cap; add them back when bridging DCF EV to Equity Value."
+    },
+    {
+      "id": "m2-ev-equity-bridge-f07",
+      "topic": "Treasury Stock Method",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the Treasury Stock Method (TSM) formula for net new diluted shares from ITM options?",
+      "back": "Net New Shares = N_opt x (1 - Strike Price / Share Price). Out-of-the-money options (Strike >= Share Price) contribute zero shares."
+    },
+    {
+      "id": "m2-ev-equity-bridge-f08",
+      "topic": "Convertible bonds",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How are convertible bonds treated in the EV-to-Equity bridge?",
+      "back": "If in-the-money (Share Price > Conversion Price), use the if-converted method: exclude from Debt and add conversion shares to diluted shares. If out-of-the-money, keep in Debt and add zero shares."
+    },
+    {
+      "id": "m2-ev-equity-bridge-f09",
+      "topic": "Restricted cash",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Should restricted cash (e.g. escrow or trapped cash) be subtracted when computing Net Debt and EV?",
+      "back": "No. Only unrestricted cash and marketable securities that can freely pay down debt or be distributed should be subtracted."
+    },
+    {
+      "id": "m2-ev-equity-bridge-f10",
+      "topic": "Cash vs Debt interview angle",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "A company has ₹800 crore cash against ₹1,000 crore debt. Is it identical to a company with ₹0 cash and ₹200 crore debt?",
+      "back": "Mechanically Net Debt is ₹200 crore in both, but economically ₹1,000 crore gross debt carries refinancing and covenant risk, and trapped/operating cash may not be freely available—potentially warranting a lower multiple."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "lesson": "m2-lbo-basics",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-lbo-basics-i01",
+      "category": "technical",
+      "question": "Walk me through a 5-minute paper LBO from entry to IRR.",
+      "whatInterviewerIsTesting": "Can you structure the 5 steps cleanly without getting lost in accounting details or creating circularity?",
+      "modelAnswer": "I follow five steps. First, Entry Capital Structure: multiply LTM EBITDA by the entry EV/EBITDA multiple to get Entry EV, split it into Entry Debt (say 4x–5x EBITDA) and Sponsor Equity (the remainder). Second, Project Operating Cash Flows over 5 years: project EBITDA, subtract D&A to get EBIT, subtract interest calculated on Beginning Debt to avoid circularity, apply the corporate tax rate to get Net Income, then add back D&A and subtract Capex and ΔNWC to get Levered FCF. Third, Debt Sweep: use 100% of annual Levered FCF to pay down Beginning Debt each year until Year 5 Ending Debt. Fourth, Exit Valuation: multiply Year 5 EBITDA by a conservative Exit Multiple (usually flat to entry) to get Exit EV, then subtract Year 5 Ending Net Debt to get Exit Equity. Fifth, Returns: divide Exit Equity by Entry Sponsor Equity for MOIC, and convert MOIC over 5 years into IRR using mental benchmarks (e.g., 2.5x in 5 years is ~20% IRR, 3.0x is ~25%).",
+      "followUps": [
+        {
+          "q": "Why do you use beginning debt instead of average debt for interest on paper?",
+          "a": "Average debt creates a circular reference because interest reduces FCF, which changes ending debt, which changes average debt. Beginning debt keeps each year a clean one-pass calculation."
+        },
+        {
+          "q": "What if transaction fees are 3% of EV?",
+          "a": "Fees sit in Uses at Year 0 and increase the Sponsor Equity Cheque rupee-for-rupee if debt capacity is fixed, which lowers both MOIC and IRR."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to subtract Year 5 Ending Net Debt from Exit EV before dividing by Entry Equity.",
+        "Confusing Unlevered FCF (FCFF) with Levered FCF (after interest and tax shields) when sweeping cash to repay debt."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m2-lbo-basics-i02",
+      "category": "technical",
+      "question": "What makes a business a good LBO candidate, and what can break the returns?",
+      "whatInterviewerIsTesting": "Do you connect qualitative business traits directly to debt-service capacity and downside protection?",
+      "modelAnswer": "A great LBO candidate is a cash-generative, predictable business that can service heavy debt safely. Six traits stand out: (1) stable, recurring revenue (e.g., B2B testing, diagnostics, enterprise SaaS), (2) low maintenance capex and low working-capital needs so EBITDA converts cleanly into FCF, (3) strong market position or pricing power to protect margins, (4) low existing leverage so the sponsor can add debt, (5) clear operational levers like cost rationalisation or bolt-on M&A, and (6) multiple viable exit paths. Returns break when any of three things happen: an operational shock or margin compression hits EBITDA (which hurts both cash sweep and exit EV—double whammy), rising interest rates or refinancing walls squeeze FCF, or entry multiples are too high and the exit multiple compresses.",
+      "followUps": [
+        {
+          "q": "If EBITDA drops by 20% in an LBO, why does Equity drop by much more than 20%?",
+          "a": "Because debt is a fixed rupee claim. Leverage magnifies downside just as it magnifies upside—if a company is 60% debt-funded, a 20% drop in Enterprise Value wipes out 50% of the Equity."
+        }
+      ],
+      "commonMistakes": [
+        "Listing 'high revenue growth' as the #1 trait without checking whether growth requires heavy capex and working capital that starve debt service.",
+        "Ignoring entry valuation discipline—even a great company makes a poor LBO if bought at an unsustainable peak multiple."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m2-lbo-basics-i03",
+      "category": "technical",
+      "question": "How do you decompose LBO equity returns into value-creation drivers, and which driver matters most?",
+      "whatInterviewerIsTesting": "Can you write down the Value-Creation Bridge and distinguish sustainable operational alpha from financial engineering?",
+      "modelAnswer": "Total rupee equity gain (Exit Equity minus Entry Equity) splits into three exact pieces: (1) EBITDA Growth = (Exit EBITDA - Entry EBITDA) × Entry Multiple; (2) Multiple Expansion = (Exit Multiple - Entry Multiple) × Exit EBITDA; and (3) Deleveraging = Entry Net Debt - Exit Net Debt. Historically, cheap debt and multiple expansion drove large shares of PE returns. Today, with higher interest rates and competitive auctions, PE firms cannot count on multiple expansion—disciplined funds underwrite flat or slightly lower exit multiples and rely primarily on EBITDA growth (revenue expansion and margin improvement) plus steady cash-flow deleveraging.",
+      "followUps": [
+        {
+          "q": "Can a company have positive deleveraging even if it does not repay any debt principal?",
+          "a": "Yes! If the company accumulates excess cash on its balance sheet, Net Debt (= Total Debt - Cash) falls, which increases Exit Equity rupee-for-rupee just like debt repayment."
+        }
+      ],
+      "commonMistakes": [
+        "Using Exit Multiple for EBITDA Growth and Entry Multiple for Multiple Expansion without accounting for the interaction term, causing the three bars not to sum to Total Equity Gain."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m2-lbo-basics-i04",
+      "category": "case",
+      "question": "An Indian PE fund wants to buy a controlling 75% stake in a profitable ₹ 120 crore EBITDA mid-market manufacturer in Pune. How would they finance it compared to a US LBO?",
+      "whatInterviewerIsTesting": "Do you understand India-specific acquisition finance rules and practical PE deal structures rather than blindly quoting 6x US bank debt?",
+      "modelAnswer": "In the US or Europe, a sponsor might put 5x–6x EBITDA of senior bank term loans and high-yield debt onto the target. In India, RBI regulations restrict scheduled commercial banks from lending to finance domestic equity share acquisitions. As a result, the Indian PE fund would typically use lower overall leverage—around 2.5x–4.0x EBITDA—and structure it differently: (1) set up a domestic HoldCo or offshore SPV that issues Non-Convertible Debentures (NCDs) to private credit funds, mutual funds, or FPIs, or borrows from NBFCs; (2) ask the Pune promoter to roll over 20%–25% of equity to reduce the upfront cash cheque and align transition; and (3) verify current RBI Master Directions on acquisition finance and SEBI rules (if any listed entity or open offer is involved) before locking the capital structure.",
+      "followUps": [
+        {
+          "q": "Why does lower leverage in India mean PE funds focus even more on EBITDA growth?",
+          "a": "With only 2.5x–3.5x debt instead of 6x, financial engineering (deleveraging) contributes less to IRR, so hitting a 20%+ rupee IRR requires strong operational EBITDA growth."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming Indian PSU or private banks can freely lend 5x EBITDA to buy shares of a domestic company.",
+        "Forgetting to mention promoter rollover, which is very common in Indian mid-market buyouts."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

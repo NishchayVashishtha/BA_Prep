@@ -1,0 +1,249 @@
+---
+id: m2-sotp
+module: m2
+title: Sum-of-the-Parts Valuation
+priority: P1
+estMinutes: 40
+prerequisites: ["m2-trading-comps"]
+days: [5]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Value multi-segment conglomerates and holding companies by pricing each business with its own peer multiple or DCF, deducting corporate costs and net debt, and applying a holding or conglomerate discount.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Sum-of-the-Parts (SOTP)** values a multi-business group by valuing each division separately and adding them up, instead of applying one blended multiple to the whole company.
+- **When it fits:** conglomerates with unrelated divisions, holding companies with stakes in listed subsidiaries or associates, and groups planning a demerger or spin-off.
+- **Segment multiples:** match each division to its own peer group and metric (for example, EV/EBITDA for manufacturing, EV/Revenue for high-growth tech, P/B for financial services).
+- **Corporate costs:** unallocated head-office expenses must be valued as a negative item (typically capitalised at a blended multiple or DCF) or allocated across segments so you do not overstate total value.
+- **Holding company bridge:** add unlisted operating EV, plus market value of listed subsidiaries and associates (after a holding discount of 15–30% or more), minus holding company net debt and minority interest.
+- **Conglomerate discount:** markets often value a diversified group below its SOTP because of capital-allocation risk, tax leakage on exits, and lower transparency.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Identify when SOTP is a better valuation tool than a single-company DCF or trading multiple.
+- Select appropriate valuation metrics and peer multiples for different segments inside a diversified group.
+- Handle unallocated corporate overheads, inter-segment eliminations, and holding-company net debt without double-counting.
+- Value stakes in listed subsidiaries and associates using market value less an appropriate holding discount.
+- Build a complete SOTP valuation for an Indian conglomerate with a conglomerate-discount sensitivity table.
+- Explain in an interview why a company trades below its SOTP value and what catalysts or structural reasons keep the discount in place.
+
+## Why this matters at PS
+
+Indian business groups—from large industrial houses to mid-cap listed holding companies—frequently operate across unrelated sectors such as chemicals, retail, financial services, and infrastructure. When you build a valuation model at PS for a multi-segment client, a single-multiple <L id="m2-trading-comps">trading comps</L> sheet fails because a cement peer trades at 10x EV/EBITDA while a consumer-tech peer trades on EV/Revenue or 25x EBITDA. SOTP is also the standard tool for evaluating demergers, spin-offs, and holding-company investments, and interviewers love testing whether you remember to deduct corporate overheads and net debt cleanly.
+
+## L0 Intuition
+
+Imagine a friend owns a small plaza with three completely different shops: a profitable pharmacy, a fast-growing cloud kitchen, and a steady stationery store. If you tried to value the whole plaza by taking total rent or total profit and multiplying by one "average retail multiple," you would get the wrong answer. The pharmacy and the cloud kitchen have different growth rates, different margins, and different risk profiles.
+
+Instead, you value the pharmacy like other pharmacies, the cloud kitchen like other food-tech businesses, and the stationery store like other local shops. Then you subtract the shared security and maintenance bill for the plaza, and subtract the loan taken against the building. What is left is the true equity value of the owner's stake.
+
+That is **Sum-of-the-Parts (SOTP)** valuation. You break a complex group into clean, comparable pieces, value each piece using the method that fits it best, and then adjust for the shared glue—head-office costs, holding-company debt, and minority or associate stakes—to arrive at the equity value per share.
+
+<Callout type="hinglish" title="Ek line mein">
+Har division ko uske apne sector ke hisaab se value karo, corporate kharcha aur net debt ghatao—yahi SOTP hai.
+</Callout>
+
+## L1 Mechanics
+
+### 1. When SOTP is the right tool
+
+A single DCF or single peer multiple works well when a company operates in one industry with uniform margins and growth. SOTP becomes essential in three situations:
+
+1. **Multi-segment conglomerates:** a group operates divisions with very different economics (for example, capital-intensive infrastructure alongside asset-light IT services).
+2. **Holding companies (HoldCos):** a listed parent owns controlling stakes in listed subsidiaries, minority stakes in listed associates, and perhaps one or two unlisted operating businesses.
+3. **Corporate restructuring:** a company plans to demerge, carve out, or sell a division, and analysts want to estimate the "break-up value" unlocked for shareholders.
+
+### 2. Step-by-step SOTP framework
+
+To build a clean SOTP model, follow a strict five-step sequence so nothing is double-counted or omitted:
+
+$$\text{SOTP Equity Value} = \sum_{i=1}^{n} \text{EV}_i - \text{PV(Corporate Costs)} + \sum_{j=1}^{m} \text{Stake}_j \times (1 - d_j) - \text{Net Debt}_{\text{HoldCo}} - \text{Minority Interest}$$
+
+where:
+- $\text{EV}_i$ is the Enterprise Value of wholly owned or consolidated operating segment $i$.
+- $\text{PV(Corporate Costs)}$ is the capitalised value of unallocated head-office expenses.
+- $\text{Stake}_j$ is the market value of a listed associate or subsidiary stake valued via market cap, and $d_j$ is the holding discount applied to that stake.
+- $\text{Net Debt}_{\text{HoldCo}}$ is total debt minus cash at the parent/consolidated level (matching the scope of the segments included).
+- $\text{Minority Interest}$ is deducted if any consolidated subsidiary's 100% EV was included in $\sum \text{EV}_i$.
+
+<Callout type="alert" title="Never mix consolidated EV and market-cap stakes for the same subsidiary">
+If you include 100% of a listed subsidiary's EBITDA in Step 1, you must deduct Minority Interest at the end (and **do not** also add the parent's equity stake separately). Conversely, if you value a listed subsidiary using `Parent % × Market Cap` in Step 3, exclude that subsidiary's EBITDA and debt from the consolidated operating segments.
+</Callout>
+
+### 3. Choosing the right multiple and handling shared costs
+
+Each segment should be matched to the valuation method standard in its industry:
+- **Manufacturing, cement, chemicals, logistics:** EV/EBITDA or EV/EBIT (capital-intensive, steady cash flows).
+- **High-growth consumer tech, SaaS, early-stage digital:** EV/Revenue or DCF (EBITDA may be thin or negative due to reinvestment).
+- **Banks, NBFCs, insurance:** P/B (Price-to-Book) or P/E, because debt is raw material for lenders—never use EV/EBITDA for a financial services subsidiary. Note that P/B and P/E give **Equity Value** directly, not Enterprise Value.
+
+**Handling unallocated corporate costs:**
+Most conglomerates report an "Unallocated / Corporate" line in their segment footnote (CEO office, group legal, brand marketing, shared IT). Two standard ways exist to handle it:
+1. **Capitalise separately:** multiply the annual corporate expense by a blended EV/EBITDA multiple (or run a simple DCF) and subtract it as a negative value.
+2. **Allocate to segments:** split corporate costs across divisions (by revenue or EBITDA share) *before* multiplying each division's EBITDA by its peer multiple.
+
+Both methods are valid, though allocating costs before multiplying changes Total EV slightly when segment multiples differ. Always state which method you used.
+
+### 4. Valuing listed subsidiaries, associates, and holding discounts
+
+When a parent holds a stake in a **listed subsidiary** (typically above 50% ownership) or a **listed associate** (typically 20% to 50% ownership), analysts often value that stake at current market capitalisation multiplied by the parent's ownership percentage, and then apply a **holding company discount** (commonly 15% to 30%, and sometimes higher in India):
+
+$$\text{Attributed Stake Value} = \text{Ownership \%} \times \text{Subsidiary Market Cap} \times (1 - \text{Holding Discount})$$
+
+Why apply a holding discount?
+- **Tax leakage:** if the parent sells shares in the subsidiary, it owes capital gains tax.
+- **No direct control over cash:** parent shareholders cannot directly access the subsidiary's cash flows unless paid out as dividends (which can also face tax or reinvestment friction).
+- **Governance and capital-allocation risk:** investors worry the parent may use subsidiary cash to prop up weaker unlisted divisions.
+
+<Callout type="verify" title="Holding discounts and capital gains tax rules">
+Typical holding-company discounts of 15%–30% are market rules of thumb and vary widely by governance quality and liquidity. Similarly, Indian capital gains tax rates and dividend taxation rules change in Union Budgets—check current Income Tax Act rates and live market prices on NSE/BSE (`nse-home`, `bse-home`) before finalising a live model.
+</Callout>
+
+### 5. Netting holding-company debt and computing per-share value
+
+Once you have the sum of segment EVs, minus capitalised corporate costs, plus discounted market values of listed stakes, you bridge to **Parent Equity Value**:
+- Subtract **Net Debt** (Total Debt minus Cash & Marketable Securities) of the parent and any wholly owned unlisted segments whose EV you included.
+- If a segment was valued on **P/E or P/B** (like an NBFC subsidiary), that piece is already an Equity Value—do not subtract that subsidiary's debt again!
+- Divide the resulting SOTP Equity Value by diluted parent shares outstanding to get the **Implied Value per Share**.
+
+## L2 Worked examples
+
+<WorkedExample title="Example 1: Multi-segment group with different multiples and corporate costs" time="4 min" difficulty="easy">
+
+**Sahyadri Diversified Ltd** has three wholly owned operating divisions and unallocated corporate overheads:
+- **Specialty Chemicals:** EBITDA of ₹180 crore, peer median EV/EBITDA = 9.5x.
+- **Retail Logistics:** EBITDA of ₹110 crore, peer median EV/EBITDA = 11.0x.
+- **Digital Services:** Revenue of ₹450 crore, peer median EV/Revenue = 3.2x.
+- **Unallocated Corporate Costs:** ₹35 crore per year, capitalised at a 10.0x multiple.
+
+The company has total debt of ₹420 crore, cash of ₹120 crore, and 15 crore diluted shares. Compute the Total Enterprise Value, SOTP Equity Value, and Implied Value per Share.
+
+**Solution:**
+1. Specialty Chemicals EV = $180 \times 9.5 = \text{₹}1,710\text{ crore}$.
+2. Retail Logistics EV = $110 \times 11.0 = \text{₹}1,210\text{ crore}$.
+3. Digital Services EV = $450 \times 3.2 = \text{₹}1,440\text{ crore}$.
+4. Less Corporate Overheads = $-35 \times 10.0 = -\text{₹}350\text{ crore}$.
+5. Total Enterprise Value = $1,710 + 1,210 + 1,440 - 350 = \text{₹}4,010\text{ crore}$.
+6. Net Debt = $420 - 120 = \text{₹}300\text{ crore}$.
+7. SOTP Equity Value = $4,010 - 300 = \text{₹}3,710\text{ crore}$.
+8. Implied Value per Share = $3,710 / 15 = \text{₹}247.33$.
+
+<Result expr="implied_price(180*9.5 + 110*11.0 + 450*3.2 - 35*10.0, 420, 120, 15)" value={247.33} unit="₹/share" />
+
+</WorkedExample>
+
+<WorkedExample title="Example 2: Holding company with listed subsidiary and associate stakes" time="5 min" difficulty="medium">
+
+**Narmada Infra & Finvest Ltd** is a listed holding company with 10 crore shares outstanding. Its assets and liabilities are:
+- **Unlisted Industrial Packaging (100% owned):** EBITDA = ₹120 crore, valued at 9.0x EV/EBITDA.
+- **Narmada Logistics Ltd (60% listed subsidiary):** Total market cap = ₹2,500 crore; apply a 20% holding discount.
+- **Deccan Motors Ltd (25% listed associate):** Total market cap = ₹1,600 crore; apply a 25% holding discount.
+- **HoldCo standalone debt:** ₹350 crore; **HoldCo cash:** ₹70 crore.
+
+What is Narmada Infra & Finvest's SOTP Equity Value and Implied Value per Share?
+
+**Solution:**
+1. Unlisted Packaging EV = $120 \times 9.0 = \text{₹}1,080\text{ crore}$.
+2. Listed Subsidiary (60% stake after 20% discount) = $0.60 \times 2,500 \times (1 - 0.20) = 1,500 \times 0.80 = \text{₹}1,200\text{ crore}$.
+3. Listed Associate (25% stake after 25% discount) = $0.25 \times 1,600 \times (1 - 0.25) = 400 \times 0.75 = \text{₹}300\text{ crore}$.
+4. HoldCo Net Debt = $350 - 70 = \text{₹}280\text{ crore}$.
+5. SOTP Equity Value = $1,080 + 1,200 + 300 - 280 = \text{₹}2,300\text{ crore}$.
+6. Implied Value per Share = $2,300 / 10 = \text{₹}230.00$.
+
+<Result expr="(120*9.0 + 0.60*2500*(1-0.20) + 0.25*1600*(1-0.25) - (350-70)) / 10" value={230} unit="₹/share" />
+
+</WorkedExample>
+
+<WorkedExample title="Example 3: Full SOTP for an Indian group with conglomerate discount sensitivity" time="6 min" difficulty="hard">
+
+**Vindhya Conglomerate Ltd** has 20 crore shares trading at **₹340 per share**. You are asked to build an SOTP valuation and test sensitivity to a group-level conglomerate discount:
+
+| Component | Metric / Basis | Multiple / Discount | Value (₹ crore) |
+|---|---|---|---|
+| Cement Division | EBITDA ₹320 cr | 10.5x EV/EBITDA | 3,360 |
+| Consumer Appliances | Revenue ₹1,400 cr | 2.2x EV/Revenue | 3,080 |
+| Renewables & Power | EBITDA ₹250 cr | 12.0x EV/EBITDA | 3,000 |
+| Unallocated Corporate | Cost ₹40 cr/yr | 10.0x EV/EBITDA | -400 |
+| Listed Associate (30% stake) | Market Cap ₹2,000 cr | 20% holding discount | 480 |
+| **Gross SOTP Value** | | | **9,520** |
+| Less: Net Debt | Debt ₹1,800 cr − Cash ₹380 cr | | -1,420 |
+| **Base SOTP Equity Value (0% group discount)** | | | **8,100** |
+
+1. Find the **Base SOTP Value per Share** (0% conglomerate discount) and the implied upside vs ₹340.
+2. Find the **Adjusted SOTP Value per Share** if investors apply a **15% conglomerate discount** to the group equity value, and the resulting upside vs ₹340.
+
+**Solution:**
+1. Base SOTP Equity Value = $3,360 + 3,080 + 3,000 - 400 + 480 - 1,420 = \text{₹}8,100\text{ crore}$.
+2. Base Value per Share = $8,100 / 20 = \text{₹}405.00$.
+3. Implied upside at 0% discount = $(405 - 340) / 340 = +19.12\%$.
+4. Conglomerate discount sensitivity table:
+   - 0% discount: ₹8,100 cr → ₹405.00/share (+19.1%)
+   - 10% discount: ₹7,290 cr → ₹364.50/share (+7.2%)
+   - 15% discount: ₹6,885 cr → ₹344.25/share (+1.3%)
+   - 20% discount: ₹6,480 cr → ₹324.00/share (−4.7%)
+
+At a 15% conglomerate discount, the implied value of ₹344.25 is nearly identical to the ₹340 market price—showing that the market is already pricing in roughly a 15%–16% conglomerate discount.
+
+<Result expr="(320*10.5 + 1400*2.2 + 250*12.0 - 40*10.0 + 0.30*2000*(1-0.20) - (1800-380)) * (1 - 0.15) / 20" value={344.25} unit="₹/share" />
+
+</WorkedExample>
+
+<WorkedExample title="Example 4: Capitalising corporate costs separately vs allocating to segments" time="3 min" difficulty="medium">
+
+A two-division group has:
+- **Division X (Industrial):** EBITDA ₹200 crore, peer multiple 8.0x EV/EBITDA.
+- **Division Y (Software):** EBITDA ₹100 crore, peer multiple 14.0x EV/EBITDA.
+- **Corporate Overhead:** ₹60 crore per year.
+
+Compare Total EV under two methods:
+- **Method A (Capitalise separately):** Deduct corporate overhead at a 10.0x multiple.
+- **Method B (Allocate to segments):** Allocate ₹36 crore to Division X and ₹24 crore to Division Y before applying segment multiples.
+
+**Solution:**
+- **Method A:** $(200 \times 8.0) + (100 \times 14.0) - (60 \times 10.0) = 1,600 + 1,400 - 600 = \text{₹}2,400\text{ crore}$.
+- **Method B:** $(200 - 36) \times 8.0 + (100 - 24) \times 14.0 = 164 \times 8.0 + 76 \times 14.0 = 1,312 + 1,064 = \text{₹}2,376\text{ crore}$.
+- **Difference:** Method B gives ₹24 crore less EV because 40% of the corporate cost was multiplied by the higher 14.0x software multiple instead of 10.0x.
+
+<Result expr="((200 - 36)*8.0 + (100 - 24)*14.0) - ((200*8.0 + 100*14.0) - 60*10.0)" value={-24} unit="₹ crore" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Forgetting unallocated corporate costs:** Segment footnotes show positive EBITDA for each business, and corporate expenses sit below the segment total. Ignoring them overstates Enterprise Value.
+- **Double-counting a listed subsidiary:** Either consolidate 100% of the subsidiary's EV and subtract Minority Interest, OR value the parent's stake as `% Ownership × Market Cap × (1 - Holding Discount)` and exclude the subsidiary's EBITDA and debt. Never do both.
+- **Applying the wrong net debt scope:** If you value a subsidiary using its equity market cap, do not subtract that subsidiary's debt again in the HoldCo net debt bridge.
+- **Using EV/EBITDA for a financial services arm:** Banks and NBFCs inside a conglomerate must be valued on P/B or P/E (Equity Value), not EV/EBITDA.
+- **Treating SOTP upside as guaranteed:** Just because SOTP is 25% above the market price does not mean the stock is mispriced—unless there is a clear catalyst (such as a demerger or stake sale) to narrow the conglomerate discount.
+
+## Practice questions
+
+Test your SOTP mechanics across segment multiples, corporate cost allocation, holding discounts, and net-debt bridges.
+
+<PracticeSet lesson="m2-sotp" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-sotp" />
+
+## L3 Interview angle
+
+In a valuation or case interview, SOTP questions rarely stop at the arithmetic. Interviewers push on **why** a conglomerate trades at a discount to its SOTP, whether that discount is justified, and what corporate actions (demergers, spin-offs, buybacks, or cleaner capital allocation) would actually unlock value. Always give an answer-first structure: state the mechanical gap first, then list 3–4 economic reasons why the gap may persist.
+
+<InterviewAngle lesson="m2-sotp" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "damodaran-online", note: "Lectures and notes on relative valuation and valuing multi-business firms" },
+  { link: "wall-street-prep", note: "Knowledge base articles on Sum-of-the-Parts (SOTP) valuation and conglomerate discounts" },
+  { link: "cfi-resources", note: "Guides on SOTP modelling and Enterprise-to-Equity Value bridges" },
+  { link: "zerodha-varsity", note: "Fundamental analysis modules on reading segment disclosures in Indian annual reports" }
+]} />

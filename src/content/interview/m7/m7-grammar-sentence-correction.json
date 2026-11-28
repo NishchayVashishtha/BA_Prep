@@ -1,0 +1,78 @@
+{
+  "lesson": "m7-grammar-sentence-correction",
+  "module": "m7",
+  "questions": [
+    {
+      "id": "m7-grammar-sentence-correction-i01",
+      "category": "technical",
+      "question": "Suppose an AI tool or junior teammate drafts this bullet for a client slide: 'Growing at 22% YoY, the consultant recommended acquiring Satpura Foods, which has higher margins than its peers.' What are the three communication errors here, and how would you rewrite it?",
+      "whatInterviewerIsTesting": "Attention to detail, ability to spot ambiguity/grammar errors in executive deliverables, and crisp rewriting under pressure.",
+      "modelAnswer": "There are three issues. First, 'Growing at 22% YoY' is a dangling modifier—it sits next to 'the consultant' rather than Satpura Foods. Second, 'which' sits next to Satpura Foods but is vague; more importantly, 'higher margins than its peers' is an illogical comparison (comparing margins to peer companies rather than to peers' margins). Third, a client slide should be active and direct. I would rewrite it as: 'We recommend acquiring Satpura Foods, which is growing at 22% YoY and earns higher margins than those of its peers.'",
+      "followUps": [
+        {
+          "q": "Why does a small grammar slip like a dangling modifier matter on a slide if the numbers are right?",
+          "a": "Because senior stakeholders scan slides quickly. Ambiguous phrasing forces them to pause and ask 'Wait, what grew 22%?'—which undermines confidence in the underlying analysis."
+        }
+      ],
+      "commonMistakes": [
+        "Only fixing one of the three errors (missing the illogical comparison 'margins than its peers').",
+        "Giving a longer, passive rewrite instead of a crisp active-voice recommendation."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-grammar-sentence-correction-i02",
+      "category": "case",
+      "question": "You have 30 seconds to summarise a 20-page due-diligence finding for a Consultant: working capital worsened because receivables stretched from 38 to 54 days, even though revenue grew 15%. How do you structure and phrase that cleanly?",
+      "whatInterviewerIsTesting": "Answer-first structure, active voice, parallel phrasing, and zero filler words.",
+      "modelAnswer": "I would lead with the headline risk, then state the cause and the contrast: 'Although revenue grew 15%, working capital deteriorated because receivable days stretched from 38 to 54. We should inspect the ageing schedule next to see whether slower collections or year-end billing drove the spike.'",
+      "followUps": [
+        {
+          "q": "What filler phrases do you consciously avoid when speaking to a Consultant?",
+          "a": "I avoid throat-clearing openers like 'Basically, what we observed was that...' or 'Due to the fact that...', and I replace passive constructions with active verbs so the actor and cause are clear."
+        }
+      ],
+      "commonMistakes": [
+        "Burying the punchline at the end after narrating the process.",
+        "Using vague connectors ('and also') instead of contrast markers ('although')."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-grammar-sentence-correction-i03",
+      "category": "fit",
+      "question": "The JD asks for 'excellent written and verbal communication.' Beyond listing presentations on your CV, how do you actually edit your own writing for clarity before sending it?",
+      "whatInterviewerIsTesting": "Whether you have a repeatable editing habit rather than relying on intuition.",
+      "modelAnswer": "I run a quick three-pass check on any memo or email. First, structure: is the main takeaway in the first sentence? Second, grammar and logic: do subjects match verbs, are comparisons apples-to-apples, and are bullet lists parallel? Third, trim: I cut passive voice and wordy phrases like 'in order to' or 'due to the fact that' so every sentence earns its space.",
+      "followUps": [
+        {
+          "q": "How do you handle feedback if a Consultant edits your draft heavily?",
+          "a": "I compare their edits against my draft to spot patterns—such as whether I buried the conclusion or used passive verbs—and update my personal checklist so I do not repeat the same issue."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'I just read it once and run spellcheck' without mentioning structure, parallelism, or conciseness.",
+        "Sounding defensive about heavy edits."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-grammar-sentence-correction-i04",
+      "category": "technical",
+      "question": "In a written case or email, when is passive voice actually better than active voice?",
+      "whatInterviewerIsTesting": "Nuanced understanding of business English style rather than blind adherence to a rule.",
+      "modelAnswer": "Active voice is the default because it is shorter and names who is accountable. Passive voice is better in two situations: when the actor is unknown or irrelevant—for example, 'The acquisition was announced on 4 March'—or when you want to keep the focus on the metric or deliverable rather than the person, such as 'Adjusted for one-off costs, EBITDA rose 14%.'",
+      "followUps": [
+        {
+          "q": "Give an example where passive voice hurts a status email.",
+          "a": "Writing 'The data discrepancy is being investigated' hides who owns the fix. Writing 'I am investigating the data discrepancy and will share an update by 4 PM' assigns clear ownership."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming passive voice is always wrong.",
+        "Failing to connect active voice to ownership and accountability in consulting."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

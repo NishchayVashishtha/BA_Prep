@@ -1,0 +1,101 @@
+{
+  "lesson": "m2-trading-comps",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-trading-comps-i01",
+      "category": "technical",
+      "question": "Walk me through how you build a trading comparables analysis from scratch for an unlisted Indian company.",
+      "whatInterviewerIsTesting": "Whether you follow a structured end-to-end workflow and understand standardisation, statistics, and the EV-to-equity bridge.",
+      "modelAnswer": "I follow five steps. First, I screen listed peers by sector, business model, geography, scale, and margin/growth profile, documenting why each candidate is in or out. Second, I pull market cap using diluted shares, plus debt, cash, and minority interest to compute Enterprise Value. Third, I standardise operating metrics—adjusting for one-offs, computing LTM from annual plus YTD filings, and calendarising any December year-end peers to March 31. Fourth, I compute multiples like EV/EBITDA and P/E, inspect min, Q1, median, mean, and Q3, and handle outliers transparently. Finally, I apply the peer median or interquartile range to the target's metric to get Implied EV, then bridge back to Implied Equity Value by subtracting debt and minorities and adding cash.",
+      "followUps": [
+        {
+          "q": "Why use diluted shares instead of basic shares for Market Cap?",
+          "a": "In-the-money ESOPs and convertible instruments represent real claims on equity; ignoring them understates Market Cap and peer multiples."
+        },
+        {
+          "q": "Which multiple would you pick if one peer leases all its factories while another owns them?",
+          "a": "Under Ind AS 116, lease liabilities sit in debt and depreciation of right-of-use assets sits below EBITDA, which can still create comparability nuances—so I would also cross-check EV/EBITDAR or EV/EBIT."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to mention calendarisation or LTM adjustments",
+        "Stopping at Implied EV without bridging to Equity Value"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-trading-comps-i02",
+      "category": "case",
+      "question": "Your peer set has just two listed companies. How do you still benchmark the target credibly?",
+      "whatInterviewerIsTesting": "Practical consulting judgement when textbook large-sample comps are unavailable—common in niche Indian sectors.",
+      "modelAnswer": "I never pad the core table with unrelated companies just to inflate the count. Instead, I keep the two pure-play peers as Tier 1 benchmarks and triangulate across three layers: first, Tier 2 adjacent domestic peers that share similar customers or margin economics (explaining the structural differences); second, international listed peers in the same niche, adjusting qualitatively or via regression for differences in growth, margins, and country risk/WACC; and third, the two pure-play peers' own 3-to-5-year historical trading multiples to see where they trade across cycles. I then cross-check the resulting range against a DCF and any available precedent M&A deals.",
+      "followUps": [
+        {
+          "q": "If the two peers trade at 12x and 22x EV/EBITDA, how do you decide where your target sits?",
+          "a": "I compare the target's revenue growth, EBITDA margin, ROIC, and scale against both peers. If the target has the 12x peer's lower margin and slower growth, it belongs near 12x, not at the 17x midpoint."
+        }
+      ],
+      "commonMistakes": [
+        "Giving up on comps completely",
+        "Adding 10 unrelated large-caps to fake a big sample",
+        "Blindly averaging the two peers without comparing their margins and growth"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-trading-comps-i03",
+      "category": "technical",
+      "question": "Why does Peer A trade at 22x EV/EBITDA while Peer B in the same sector trades at 12x?",
+      "whatInterviewerIsTesting": "Whether you connect multiples back to fundamental value drivers rather than treating multiples as magic numbers.",
+      "modelAnswer": "A multiple is simply a shorthand for a DCF, so three fundamentals explain the gap: higher expected growth, higher margins or return on invested capital (ROIC), and lower risk (lower leverage, steadier cash flows, or stronger governance). In addition, temporary accounting distortions—such as depressed LTM EBITDA at Peer A due to a one-off cost—can make its trailing multiple look artificially high, which is why I always check NTM EV/EBITDA and EBITDA margins side by side.",
+      "followUps": [
+        {
+          "q": "How do you check if a 22x P/E peer is actually cheaper than a 15x P/E peer?",
+          "a": "Look at the PEG ratio (P/E divided by expected EPS growth). If the 22x peer grows at 25% (PEG 0.88x) and the 15x peer grows at 10% (PEG 1.50x), the faster grower is cheaper per unit of growth."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'because Peer A's share price is higher'",
+        "Ignoring capital efficiency (ROIC) and risk differences"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-trading-comps-i04",
+      "category": "technical",
+      "question": "When would you prefer EV/EBIT over EV/EBITDA, and when would you use EV/Revenue?",
+      "whatInterviewerIsTesting": "Nuanced understanding of capital intensity, depreciation, and early-stage/loss-making companies.",
+      "modelAnswer": "I prefer EV/EBITDA in most general sectors because it strips out differences in depreciation policies and leverage. However, I switch to EV/EBIT in capital-intensive industries (like telecom, airlines, or heavy manufacturing) where depreciation is a real economic proxy for ongoing maintenance capex. I use EV/Revenue only when companies are loss-making or have temporarily negative/depressed EBITDA—such as early-stage tech or cyclical troughs—while pairing it carefully with gross or target steady-state margins so I do not apply a high-margin multiple to a low-margin business.",
+      "followUps": [
+        {
+          "q": "What is the biggest danger of EV/Revenue?",
+          "a": "It ignores profitability. Two companies with ₹1,000 crore revenue—one with a 25% EBITDA margin and one with a 5% margin—cannot deserve the same EV/Revenue multiple."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming EV/EBITDA is always superior in every industry",
+        "Using EV/Revenue without checking margin comparability"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-trading-comps-i05",
+      "category": "technical",
+      "question": "How do you calendarise financials when comparing an Indian March year-end company with a December year-end MNC peer?",
+      "whatInterviewerIsTesting": "Practical spreadsheet mechanics in Indian corporate finance.",
+      "modelAnswer": "Indian fiscal year FY26 runs from April 1, 2025 to March 31, 2026. A December year-end peer's CY25 covers January to December 2025, and CY26E covers January to December 2026. To align the peer to Indian FY26, I take 9/12 (75%) of CY25 plus 3/12 (25%) of CY26E. If quarterly actuals are available for the peer, I can even sum the exact four matching quarters directly; otherwise, time-weighted blending is the standard convention.",
+      "followUps": [
+        {
+          "q": "Does calendarisation matter more for seasonal businesses?",
+          "a": "Yes—if Q4 (Jan–Mar) is a peak season, a simple 9/12 and 3/12 split can slightly misstate revenue, so summing actual reported quarters is always better when available."
+        }
+      ],
+      "commonMistakes": [
+        "Mixing up the 9/12 and 3/12 weights",
+        "Comparing FY25 directly with CY25 without adjusting"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

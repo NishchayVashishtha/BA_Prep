@@ -1,0 +1,613 @@
+{
+  "lesson": "m2-trading-comps",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-trading-comps-p01",
+      "module": "m2",
+      "topic": "relative valuation logic",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which three fundamental drivers primarily explain why two companies in the same sector trade at different EV/EBITDA multiples?",
+      "options": [
+        "Share price, number of diluted shares, and dividend payout ratio",
+        "Expected growth, profitability/margins (and ROIC), and risk",
+        "Historical book value, depreciation method, and headquarters city",
+        "Auditors' opinion, promoter holding percentage, and stock split history"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what drives intrinsic value in a DCF—higher cash flow growth, higher margins/ROIC, and lower risk.",
+      "solutionSteps": [
+        "Relative valuation rests on the law of one price: similar assets should trade at similar prices once adjusted for fundamentals.",
+        "Higher expected growth, higher margins/ROIC, and lower risk justify a higher valuation multiple."
+      ],
+      "commonMistake": "Thinking a higher absolute share price (e.g., ₹2,000 vs ₹200) means a company is more expensive on a multiple basis.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["relative-valuation", "multiple-drivers"]
+    },
+    {
+      "id": "m2-trading-comps-p02",
+      "module": "m2",
+      "topic": "multiple consistency",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following valuation multiples is internally INCONSISTENT?",
+      "options": [
+        "EV / EBITDA",
+        "EV / EBIT",
+        "Market Cap / Net Income (P/E)",
+        "EV / Net Income"
+      ],
+      "correctIndex": 3,
+      "hint": "Check whether both the numerator and denominator belong to the same set of capital providers (all investors vs equity holders only).",
+      "solutionSteps": [
+        "Enterprise Value (EV) represents the value available to both debt and equity holders, so it must be paired with pre-debt operating metrics (Revenue, EBITDA, EBIT).",
+        "Net Income is a post-interest, post-tax metric belonging strictly to equity holders—pairing EV with Net Income creates a numerator–denominator mismatch."
+      ],
+      "commonMistake": "Mixing EV with post-interest metrics like Net Income or EPS, or mixing Market Cap with pre-debt metrics like EBITDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["multiple-consistency", "ev-vs-equity"]
+    },
+    {
+      "id": "m2-trading-comps-p03",
+      "module": "m2",
+      "topic": "computing EV",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "From `comps.json`, **Bharatiya Agro Foods (BAGF)** trades at ₹139.60 per share with 72.68 crore diluted shares. It has ₹379.1 crore of debt, ₹686.1 crore of cash, and ₹67.9 crore of minority interest. Compute BAGF's Enterprise Value (in ₹ crore, rounded to 1 decimal place).",
+      "answer": 9907.0,
+      "check": "round(ev_from_equity(139.6*72.68, 379.1, 686.1, 67.9), 1)",
+      "tolerance": 0.5,
+      "unit": "₹ cr",
+      "hint": "First compute Market Cap = Share Price x Diluted Shares, then EV = Market Cap + Debt + Minorities - Cash.",
+      "solutionSteps": [
+        "Market Cap = 139.60 x 72.68 = ₹10,146.13 crore.",
+        "EV = 10,146.13 + 379.1 + 67.9 - 686.1 = ₹9,907.03 crore (₹9,907.0 crore)."
+      ],
+      "commonMistake": "Subtracting minority interest instead of adding it, or adding cash instead of subtracting cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["enterprise-value", "comps-table"]
+    },
+    {
+      "id": "m2-trading-comps-p04",
+      "module": "m2",
+      "topic": "computing EV/EBITDA",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "**Sundaram Freshmart (SFML)** has a Market Cap of ₹4,639.6 crore, Debt of ₹717.9 crore, Cash of ₹291.4 crore, zero minority interest, and LTM EBITDA of ₹424.1 crore. What is SFML's EV/EBITDA multiple (in `x`, rounded to 2 decimal places)?",
+      "answer": 11.95,
+      "check": "round(multiple(ev_from_equity(4639.6, 717.9, 291.4), 424.1), 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Compute EV first, then divide by LTM EBITDA.",
+      "solutionSteps": [
+        "EV = 4,639.6 + 717.9 - 291.4 = ₹5,066.1 crore.",
+        "EV/EBITDA = 5,066.1 / 424.1 = 11.9455x, which rounds to 11.95x."
+      ],
+      "commonMistake": "Dividing Market Cap (4,639.6) directly by EBITDA instead of using Enterprise Value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ev-ebitda", "comps-table"]
+    },
+    {
+      "id": "m2-trading-comps-p05",
+      "module": "m2",
+      "topic": "LTM calculation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An Indian listed snacks company reported FY25 (year ended March 2025) revenue of ₹1,840 crore, 9M FY26 (ended December 2025) revenue of ₹1,510 crore, and 9M FY25 (ended December 2024) revenue of ₹1,360 crore. Compute its LTM revenue as of December 2025 (in ₹ crore).",
+      "answer": 1990,
+      "check": "1840 + 1510 - 1360",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "LTM = Last Full FY + Current YTD - Prior-Year YTD.",
+      "solutionSteps": [
+        "Start with full-year FY25 revenue: ₹1,840 crore.",
+        "Add 9M FY26 (₹1,510 crore) and subtract 9M FY25 (₹1,360 crore) to avoid double-counting Apr–Dec 2024: 1,840 + 1,510 - 1,360 = ₹1,990 crore."
+      ],
+      "commonMistake": "Adding 9M FY26 without subtracting 9M FY25, which gives 21 months of revenue instead of 12.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ltm", "indian-filings"]
+    },
+    {
+      "id": "m2-trading-comps-p06",
+      "module": "m2",
+      "topic": "calendarisation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "You are valuing an Indian beverage company with a March 31 (FY26) year-end. An MNC peer reports on a December 31 year-end, with CY25 EBITDA of ₹1,200 crore and CY26E EBITDA of ₹1,400 crore. Calendarise the peer's EBITDA to Indian FY26 (April 2025 – March 2026) in ₹ crore.",
+      "answer": 1250,
+      "check": "0.75*1200 + 0.25*1400",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Indian FY26 includes 9 months of CY25 (Apr–Dec 2025) and 3 months of CY26 (Jan–Mar 2026).",
+      "solutionSteps": [
+        "Weight for CY25 = 9/12 = 0.75; weight for CY26E = 3/12 = 0.25.",
+        "Calendarised FY26 EBITDA = 0.75 x 1,200 + 0.25 x 1,400 = 900 + 350 = ₹1,250 crore."
+      ],
+      "commonMistake": "Reversing the weights (0.25 x CY25 + 0.75 x CY26E) or taking a simple 50/50 average.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["calendarisation", "march-year-end"]
+    },
+    {
+      "id": "m2-trading-comps-p07",
+      "module": "m2",
+      "topic": "NTM calculation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Today is October 1, 2025 (halfway through Indian FY26, which ends March 31, 2026). Consensus estimates for **Vindhya Consumer Brands (VCBL)** are FY26E EBITDA of ₹1,600 crore and FY27E EBITDA of ₹1,840 crore. Compute VCBL's Next Twelve Months (NTM) EBITDA as of October 1, 2025 (in ₹ crore).",
+      "answer": 1720,
+      "check": "0.5*1600 + 0.5*1840",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "From Oct 1, 2025 to Sep 30, 2026 spans 6 months of FY26 (Oct 2025–Mar 2026) and 6 months of FY27 (Apr–Sep 2026).",
+      "solutionSteps": [
+        "6 months remain in FY26 (weight 6/12 = 0.50) and 6 months fall in FY27 (weight 6/12 = 0.50).",
+        "NTM EBITDA = 0.50 x 1,600 + 0.50 x 1,840 = 800 + 920 = ₹1,720 crore."
+      ],
+      "commonMistake": "Using FY26E alone as NTM, which only covers the next 6 months.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["ntm", "forward-multiples"]
+    },
+    {
+      "id": "m2-trading-comps-p08",
+      "module": "m2",
+      "topic": "peer selection",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You are valuing an unlisted Indian regional packaged-snacks brand with ₹1,600 crore revenue and 15% EBITDA margin. Looking at `comps.json`, which peer is the WEAKEST fit on business model and margin profile?",
+      "options": [
+        "Malabar Snacks (MSNK) — Packaged foods, ₹1,493.2 cr revenue, 15.93% EBITDA margin",
+        "Sundaram Freshmart (SFML) — Packaged foods, ₹2,911.1 cr revenue, 14.57% EBITDA margin",
+        "Ganga Valley Beverages (GVBL) — Beverages, ₹3,571.8 cr revenue, 24.00% EBITDA margin",
+        "Konkan Coastal Foods (KCFL) — Packaged foods, ₹3,138.3 cr revenue, 13.96% EBITDA margin"
+      ],
+      "correctIndex": 2,
+      "hint": "Compare both the product sub-sector and the EBITDA margin against the target.",
+      "solutionSteps": [
+        "MSNK, SFML, and KCFL are all in Packaged Foods with 14%–16% EBITDA margins, closely matching the target.",
+        "GVBL operates in Beverages with a 24.00% EBITDA margin (9 percentage points higher), making it a weaker primary comparable."
+      ],
+      "commonMistake": "Including all FMCG companies blindly without checking sub-sector economics and margin profiles.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["peer-selection", "comps-table"]
+    },
+    {
+      "id": "m2-trading-comps-p09",
+      "module": "m2",
+      "topic": "peer statistics",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Look at the 3 Home & Personal Care peers in `comps.json`: KHCL (EV/EBITDA 18.68x), HNAT (22.40x), and VCBL (17.52x). What is the **mean** EV/EBITDA of this 3-company sub-sector (rounded to 2 decimal places)?",
+      "answer": 19.53,
+      "check": "round(mean([18.68, 22.40, 17.52]), 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Sum the three multiples and divide by 3.",
+      "solutionSteps": [
+        "Sum = 18.68 + 22.40 + 17.52 = 58.60.",
+        "Mean = 58.60 / 3 = 19.5333x, which rounds to 19.53x."
+      ],
+      "commonMistake": "Confusing the mean (19.53x) with the median (18.68x).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["statistics", "mean-vs-median"]
+    },
+    {
+      "id": "m2-trading-comps-p10",
+      "module": "m2",
+      "topic": "EV to equity bridge",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "You apply the 10-peer median EV/EBITDA of **18.44x** (from `comps.json`) to an unlisted FMCG target with LTM EBITDA of ₹400 crore. The target has ₹620 crore of debt, ₹180 crore of cash, and ₹40 crore of minority interest. Compute the target's implied Equity Value (in ₹ crore).",
+      "answer": 6896,
+      "check": "round(equity_from_ev(18.44*400, 620, 180, 40), 1)",
+      "tolerance": 1,
+      "unit": "₹ cr",
+      "hint": "Implied EV = 18.44 x 400. Then Equity Value = EV - Debt + Cash - Minorities.",
+      "solutionSteps": [
+        "Implied EV = 18.44 x 400 = ₹7,376 crore.",
+        "Implied Equity Value = 7,376 - 620 + 180 - 40 = ₹6,896 crore."
+      ],
+      "commonMistake": "Stopping at Implied EV (₹7,376 crore) or adding minority interest instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["ev-equity-bridge", "implied-valuation"]
+    },
+    {
+      "id": "m2-trading-comps-p11",
+      "module": "m2",
+      "topic": "implied share price",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A listed target has LTM EBIT of ₹250 crore, debt of ₹300 crore, cash of ₹90 crore, zero minorities, and 40 crore diluted shares. Using the `comps.json` all-peer median EV/EBIT of **23.57x**, what is the implied share price (in ₹, rounded to 2 decimal places)?",
+      "answer": 142.06,
+      "check": "round(implied_price(23.57*250, 300, 90, 40), 2)",
+      "tolerance": 0.1,
+      "unit": "₹",
+      "hint": "Compute Implied EV = 23.57 x 250, bridge to Equity Value, then divide by 40 crore shares.",
+      "solutionSteps": [
+        "Implied EV = 23.57 x 250 = ₹5,892.50 crore.",
+        "Implied Equity Value = 5,892.50 - 300 + 90 = ₹5,682.50 crore.",
+        "Implied Share Price = 5,682.50 / 40 = ₹142.06 per share."
+      ],
+      "commonMistake": "Dividing Implied EV by diluted shares without subtracting net debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["implied-price", "ev-ebit"]
+    },
+    {
+      "id": "m2-trading-comps-p12",
+      "module": "m2",
+      "topic": "outlier handling",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Five peers trade at EV/EBITDA multiples of 12.0x, 13.5x, 14.0x, 15.5x, and 45.0x. The 45.0x peer had a temporary factory shutdown that halved its LTM EBITDA. What is the BEST practice?",
+      "options": [
+        "Use the simple mean of 20.0x because all five companies are in the same sector",
+        "Silently delete the 45.0x peer from the table without mentioning it",
+        "Keep a note on the 45.0x peer (or exclude it with a documented reason / use NTM EBITDA) and benchmark using the median",
+        "Replace the 45.0x multiple with the target's own multiple"
+      ],
+      "correctIndex": 2,
+      "hint": "Good comps work is transparent: never hide data silently, and avoid letting one distorted LTM denominator skew the average.",
+      "solutionSteps": [
+        "The simple mean (20.0x) is heavily skewed upward by the 45.0x outlier.",
+        "Best practice is to document why the peer's LTM EBITDA is distorted, rely on the median (14.0x) or NTM EV/EBITDA, and never silently drop data."
+      ],
+      "commonMistake": "Blindly using the arithmetic mean when one peer has depressed earnings, or deleting outliers without an audit trail.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["outliers", "median"]
+    },
+    {
+      "id": "m2-trading-comps-p13",
+      "module": "m2",
+      "topic": "P/E valuation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A target company has LTM Net Income of ₹180 crore and 30 crore diluted shares. Using the `comps.json` all-peer median P/E of **34.00x**, what is the implied share price (in ₹)?",
+      "answer": 204.0,
+      "check": "round(34.00 * eps(180, 30), 2)",
+      "tolerance": 0.05,
+      "unit": "₹",
+      "hint": "EPS = Net Income / Diluted Shares. Implied Share Price = EPS x Peer Median P/E.",
+      "solutionSteps": [
+        "Target EPS = 180 / 30 = ₹6.00 per share.",
+        "Implied Share Price = 6.00 x 34.00 = ₹204.00 per share. (Note: P/E already values equity directly, so no EV-to-Equity bridge is needed.)"
+      ],
+      "commonMistake": "Subtracting debt after multiplying Net Income by P/E—Net Income is already after interest, so P/E gives Equity Value directly.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["pe-ratio", "equity-multiples"]
+    },
+    {
+      "id": "m2-trading-comps-p14",
+      "module": "m2",
+      "topic": "EV/Revenue vs EV/EBITDA",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Look at **Deccan Dairy Products (DDPL)** in `comps.json`: EV/Revenue is 1.92x, EV/EBITDA is 18.19x, and EBITDA margin is 10.54%. Compare it with **Ganga Valley Beverages (GVBL)**: EV/Revenue is 5.04x, EV/EBITDA is 21.02x, and EBITDA margin is 24.00%. If a dairy target has ₹5,000 crore revenue and a 10.54% EBITDA margin (EBITDA = ₹527 crore), what is the difference (in ₹ crore) between valuing it at DDPL's EV/EBITDA (18.19x) vs GVBL's EV/Revenue (5.04x)?",
+      "answer": 15613.87,
+      "check": "round(abs(5.04*5000 - 18.19*527), 2)",
+      "tolerance": 2,
+      "unit": "₹ cr",
+      "hint": "Compute EV under both multiples: GVBL EV/Rev x 5,000 and DDPL EV/EBITDA x 527, then take the absolute difference.",
+      "solutionSteps": [
+        "EV using GVBL's EV/Revenue (5.04x) = 5.04 x 5,000 = ₹25,200.00 crore.",
+        "EV using DDPL's EV/EBITDA (18.19x) = 18.19 x 527 = ₹9,586.13 crore.",
+        "Difference = 25,200.00 - 9,586.13 = ₹15,613.87 crore. Applying a high-margin beverage company's EV/Revenue to a low-margin dairy business massively overvalues it."
+      ],
+      "commonMistake": "Applying EV/Revenue multiples across companies with vastly different EBITDA margins without adjusting for profitability.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["ev-revenue", "margin-adjustment"]
+    },
+    {
+      "id": "m2-trading-comps-p15",
+      "module": "m2",
+      "topic": "football field range",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the `comps.json` interquartile range (Q1 to Q3) for EV/EBITDA—**13.81x to 21.26x**—what is the width of the implied Equity Value range (Q3 Equity Value minus Q1 Equity Value, in ₹ crore) for a target with ₹500 crore EBITDA, ₹400 crore debt, and ₹100 crore cash?",
+      "answer": 3725.0,
+      "check": "round(equity_from_ev(21.26*500, 400, 100) - equity_from_ev(13.81*500, 400, 100), 2)",
+      "tolerance": 1,
+      "unit": "₹ cr",
+      "hint": "Note that Net Debt is constant across Q1 and Q3, so the width is simply (Q3 - Q1) x EBITDA.",
+      "solutionSteps": [
+        "Q1 Equity Value = (13.81 x 500) - 400 + 100 = 6,905 - 300 = ₹6,605 crore.",
+        "Q3 Equity Value = (21.26 x 500) - 400 + 100 = 10,630 - 300 = ₹10,330 crore.",
+        "Range width = 10,330 - 6,605 = ₹3,725 crore."
+      ],
+      "commonMistake": "Forgetting that Net Debt cancels out in the difference, or computing (Q3 - Q1) on Market Cap instead of EV.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["quartiles", "football-field"]
+    },
+    {
+      "id": "m2-trading-comps-p16",
+      "module": "m2",
+      "topic": "capital structure and P/E vs EV/EBITDA",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Two peers have identical operations, growth, and EV/EBITDA, but Peer A has zero debt while Peer B is 50% debt-financed (at an after-tax borrowing cost lower than its earnings yield). Which statement is MOST accurate?",
+      "options": [
+        "EV/EBITDA is unaffected by leverage, whereas P/E will differ because interest expense and tax shields change Net Income",
+        "Both EV/EBITDA and P/E will be identical because operations are identical",
+        "EV/EBITDA will be much lower for Peer B because debt is subtracted from EV",
+        "P/E is completely capital-structure neutral"
+      ],
+      "correctIndex": 0,
+      "hint": "EBITDA is pre-interest, whereas Net Income is post-interest.",
+      "solutionSteps": [
+        "EV includes both debt and equity, and EBITDA is before interest expense, making EV/EBITDA largely neutral to capital structure.",
+        "P/E uses Market Cap and Net Income (which reflects interest expense and leverage risk), so P/E varies with capital structure."
+      ],
+      "commonMistake": "Thinking P/E is capital-structure neutral or that EV subtracts debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["capital-structure", "ev-ebitda-vs-pe"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-trading-comps-q01",
+      "module": "m2",
+      "topic": "relative valuation logic",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which multiple is generally MOST appropriate for comparing two Indian manufacturing companies with very different debt levels?",
+      "options": [
+        "P/E (Price / Earnings)",
+        "P/B (Price / Book)",
+        "EV / EBITDA",
+        "Dividend Yield"
+      ],
+      "correctIndex": 2,
+      "hint": "Pick a multiple whose numerator and denominator are both pre-debt.",
+      "solutionSteps": [
+        "EV/EBITDA compares total firm value (debt + equity) to pre-interest operating cash flow (EBITDA).",
+        "P/E, P/B, and Dividend Yield are equity-level metrics affected by leverage."
+      ],
+      "commonMistake": "Using P/E when peers have sharply different debt-to-equity ratios.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["multiple-selection", "leverage"]
+    },
+    {
+      "id": "m2-trading-comps-q02",
+      "module": "m2",
+      "topic": "computing EV",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "From `comps.json`, **Malabar Snacks (MSNK)** has Market Cap ₹3,144.5 crore, Debt ₹142.0 crore, Cash ₹174.5 crore, and Minority Interest ₹41.9 crore. Compute MSNK's Enterprise Value (in ₹ crore, rounded to 1 decimal place).",
+      "answer": 3153.9,
+      "check": "round(ev_from_equity(3144.5, 142.0, 174.5, 41.9), 1)",
+      "tolerance": 0.2,
+      "unit": "₹ cr",
+      "hint": "EV = Market Cap + Debt + Minorities - Cash.",
+      "solutionSteps": [
+        "EV = 3,144.5 + 142.0 + 41.9 - 174.5.",
+        "EV = ₹3,153.9 crore."
+      ],
+      "commonMistake": "Forgetting to add minority interest or adding cash instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["enterprise-value", "comps-table"]
+    },
+    {
+      "id": "m2-trading-comps-q03",
+      "module": "m2",
+      "topic": "LTM calculation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A listed peer reported FY25 (ended Mar 2025) EBITDA of ₹680 crore, 9M FY26 (ended Dec 2025) EBITDA of ₹560 crore, and 9M FY25 EBITDA of ₹490 crore. Compute its LTM EBITDA as of December 2025 (in ₹ crore).",
+      "answer": 750,
+      "check": "680 + 560 - 490",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "LTM = FY25 + 9M FY26 - 9M FY25.",
+      "solutionSteps": [
+        "LTM EBITDA = 680 + 560 - 490.",
+        "LTM EBITDA = ₹750 crore."
+      ],
+      "commonMistake": "Forgetting to subtract the prior-year 9M figure.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ltm"]
+    },
+    {
+      "id": "m2-trading-comps-q04",
+      "module": "m2",
+      "topic": "calendarisation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An MNC peer has a December 31 year-end with CY25 Revenue of ₹2,400 crore and CY26E Revenue of ₹2,800 crore. Calendarise its revenue to match an Indian March 31 (FY26) year-end (in ₹ crore).",
+      "answer": 2500,
+      "check": "0.75*2400 + 0.25*2800",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Indian FY26 = 9 months of CY25 + 3 months of CY26.",
+      "solutionSteps": [
+        "Weights: 9/12 = 0.75 for CY25 and 3/12 = 0.25 for CY26E.",
+        "Calendarised FY26 Revenue = 0.75 x 2,400 + 0.25 x 2,800 = 1,800 + 700 = ₹2,500 crore."
+      ],
+      "commonMistake": "Using 0.25 x CY25 + 0.75 x CY26E.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["calendarisation"]
+    },
+    {
+      "id": "m2-trading-comps-q05",
+      "module": "m2",
+      "topic": "peer statistics",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In `comps.json`, the 5 Packaged Foods peers have EV/EBITDA multiples of 14.00x, 11.95x, 21.98x, 13.26x, and 20.76x. What is the **median** EV/EBITDA?",
+      "options": [
+        "13.26x",
+        "14.00x",
+        "16.39x",
+        "20.76x"
+      ],
+      "correctIndex": 1,
+      "check": "median([14.00, 11.95, 21.98, 13.26, 20.76])",
+      "tolerance": 0.01,
+      "hint": "Sort the five numbers from lowest to highest and pick the middle (3rd) value.",
+      "solutionSteps": [
+        "Sorted multiples: 11.95x, 13.26x, 14.00x, 20.76x, 21.98x.",
+        "The middle (3rd) value is 14.00x."
+      ],
+      "commonMistake": "Picking the 3rd value in the unsorted list or computing the mean (16.39x) instead of the median.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["median", "statistics"]
+    },
+    {
+      "id": "m2-trading-comps-q06",
+      "module": "m2",
+      "topic": "implied share price",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A target company has LTM EBITDA of ₹600 crore, debt of ₹800 crore, cash of ₹200 crore, zero minorities, and 50 crore diluted shares. Applying the `comps.json` all-peer median EV/EBITDA of **18.44x**, what is the implied share price (in ₹, rounded to 2 decimal places)?",
+      "answer": 209.28,
+      "check": "round(implied_price(18.44*600, 800, 200, 50), 2)",
+      "tolerance": 0.1,
+      "unit": "₹",
+      "hint": "Implied EV = 18.44 x 600. Equity Value = EV - Debt + Cash. Divide by 50 crore shares.",
+      "solutionSteps": [
+        "Implied EV = 18.44 x 600 = ₹11,064 crore.",
+        "Implied Equity Value = 11,064 - 800 + 200 = ₹10,464 crore.",
+        "Implied Share Price = 10,464 / 50 = ₹209.28."
+      ],
+      "commonMistake": "Dividing Implied EV (₹11,064 crore) by 50 crore shares without subtracting net debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["implied-price", "ev-equity-bridge"]
+    },
+    {
+      "id": "m2-trading-comps-q07",
+      "module": "m2",
+      "topic": "small peer set",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Suppose your target operates in a niche Indian segment with only **two** pure-play listed peers. What is the BEST way to strengthen your trading comps analysis?",
+      "options": [
+        "Abandon trading comps completely and use only book value",
+        "Add 15 unrelated Nifty 50 companies to make the sample size look large",
+        "Present the two pure-play peers separately, then triangulate with adjacent sub-sector peers, international peers (adjusted for country risk/growth), and historical trading multiples",
+        "Take the higher of the two multiples and add a 30% arbitrary premium"
+      ],
+      "correctIndex": 2,
+      "hint": "Consultants and analysts triangulate across adjacent benchmarks rather than polluting the core set or giving up.",
+      "solutionSteps": [
+        "With only two pure-play peers, keep them as Tier 1 comparables.",
+        "Supplement with Tier 2 adjacent domestic peers, global peers (noting growth/margin/cost-of-capital differences), and the two peers' own 3–5 year historical multiple bands."
+      ],
+      "commonMistake": "Adding unrelated large-caps just to inflate the peer count, which destroys comparability.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["small-peer-set", "interview-angle"]
+    },
+    {
+      "id": "m2-trading-comps-q08",
+      "module": "m2",
+      "topic": "PEG ratio",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "From `comps.json`, **Oriental Spice Traders (OSTL)** trades at a P/E of 39.81x. If consensus expects OSTL's EPS to grow at 22% per year, what is OSTL's PEG ratio (rounded to 2 decimal places)?",
+      "answer": 1.81,
+      "check": "round(peg(39.81, 22), 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "PEG = P/E divided by expected annual EPS growth rate (in percentage points, i.e., 22, not 0.22).",
+      "solutionSteps": [
+        "PEG = 39.81 / 22 = 1.8095x.",
+        "Rounded to 2 decimal places, PEG = 1.81x."
+      ],
+      "commonMistake": "Dividing by 0.22 instead of 22.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["peg", "growth-adjusted"]
+    },
+    {
+      "id": "m2-trading-comps-q09",
+      "module": "m2",
+      "topic": "multiple selection",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does a trading comps analysis typically yield a LOWER valuation than a precedent transactions (M&A comps) analysis for the same target?",
+      "options": [
+        "Trading comps use historical EBITDA while M&A comps always use 10-year forward EBITDA",
+        "Trading comps reflect minority, non-controlling share prices on the stock exchange, whereas M&A transactions include a control premium and expected synergies",
+        "Trading comps ignore cash on the balance sheet",
+        "Listed companies always have lower margins than private companies"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what a buyer pays to acquire 100% control of a company versus buying 100 shares on NSE/BSE.",
+      "solutionSteps": [
+        "Public market share prices reflect minority stakes with no control rights.",
+        "Acquirers in M&A deals pay a control premium (and price in synergies), pushing transaction multiples above trading multiples."
+      ],
+      "commonMistake": "Confusing control premiums with liquidity discounts.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["trading-vs-transaction-comps", "control-premium"]
+    },
+    {
+      "id": "m2-trading-comps-q10",
+      "module": "m2",
+      "topic": "EV to equity bridge",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using `comps.json`, **Kalyani Hearth Consumer (KHCL)** has EV/EBITDA of 18.68x and EBITDA of ₹1,206.4 crore (so EV ≈ ₹22,534.6 crore). Suppose a target has the exact same EV of ₹22,534.6 crore, Debt of ₹1,800 crore, Cash of ₹500 crore, Minority Interest of ₹120 crore, and 80 crore diluted shares. What is the target's implied share price (in ₹, rounded to 2 decimal places)?",
+      "answer": 263.93,
+      "check": "round(implied_price(22534.6, 1800, 500, 80, 120), 2)",
+      "tolerance": 0.1,
+      "unit": "₹",
+      "hint": "Equity Value = EV - Debt + Cash - Minorities; then divide by diluted shares.",
+      "solutionSteps": [
+        "Implied Equity Value = 22,534.6 - 1,800 + 500 - 120 = ₹21,114.6 crore.",
+        "Implied Share Price = 21,114.6 / 80 = ₹263.93 per share."
+      ],
+      "commonMistake": "Adding minority interest instead of subtracting it when bridging from EV to Equity Value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["ev-equity-bridge", "implied-price"]
+    }
+  ]
+}

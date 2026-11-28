@@ -1,0 +1,70 @@
+{
+  "lesson": "m2-lbo-basics",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-lbo-basics-f01",
+      "topic": "LBO Core Mechanics",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How does a leveraged buyout (LBO) generate amplified returns for a PE sponsor?",
+      "back": "The sponsor buys a company using mostly borrowed money (debt) and a smaller equity cheque. The target's own free cash flows pay down debt over 4–7 years. Because debt is fixed, operational growth and debt paydown accrue 100% to the equity holder at exit."
+    },
+    {
+      "id": "m2-lbo-basics-f02",
+      "topic": "MOIC and IRR Formulas",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What are the formulas for MOIC and IRR in a standard LBO with no interim dividends?",
+      "back": "MOIC = Exit Equity / Entry Sponsor Equity. IRR = (MOIC)^(1/n) - 1, where n is the holding period in years."
+    },
+    {
+      "id": "m2-lbo-basics-f03",
+      "topic": "Mental IRR Benchmarks",
+      "deck": "numbers",
+      "priority": "P1",
+      "front": "What are the mental IRR benchmarks for 2.0x, 2.5x, and 3.0x MOIC over a 5-year hold (and 2.0x over 3 years)?",
+      "back": "5-year hold: 2.0x ≈ 14.9% (15%), 2.5x ≈ 20.1% (20%), 3.0x ≈ 24.6% (25%). 3-year hold: 2.0x ≈ 26.0%."
+    },
+    {
+      "id": "m2-lbo-basics-f04",
+      "topic": "Sources and Uses",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What goes into the Uses and Sources columns of an LBO Sources & Uses table, and what is the plug?",
+      "back": "Uses: Purchase of Equity, Refinance Existing Debt, Advisory & Financing Fees. Sources: Existing Cash (if used), Senior & Subordinated Debt tranches, and Sponsor Equity (the plug = Total Uses minus all other Sources)."
+    },
+    {
+      "id": "m2-lbo-basics-f05",
+      "topic": "Value-Creation Bridge",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What are the three components of the LBO Value-Creation Bridge?",
+      "back": "1) EBITDA Growth = (EBITDA_exit - EBITDA_entry) × M_entry; 2) Multiple Expansion = (M_exit - M_entry) × EBITDA_exit; 3) Deleveraging = Net Debt_entry - Net Debt_exit. Their sum equals Exit Equity - Entry Equity."
+    },
+    {
+      "id": "m2-lbo-basics-f06",
+      "topic": "Ideal LBO Candidate",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What six traits make a business an ideal LBO candidate?",
+      "back": "1) Steady, predictable cash flows; 2) Low maintenance capex and low working-capital intensity; 3) Strong market position / pricing power; 4) Low existing debt (headroom to add leverage); 5) Clear operational/margin upside; 6) Viable exit path."
+    },
+    {
+      "id": "m2-lbo-basics-f07",
+      "topic": "Paper LBO Cash Sweep",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do you compute Levered FCF for debt paydown in a 5-minute paper LBO without circularity?",
+      "back": "Compute Interest on Beginning Debt (not average debt). Then: EBIT = EBITDA - D&A; EBT = EBIT - Interest; Net Income = EBT × (1 - t); Levered FCF = Net Income + D&A - Capex - ΔNWC."
+    },
+    {
+      "id": "m2-lbo-basics-f08",
+      "topic": "India PE Acquisition Finance",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why do Indian PE buyouts typically use lower leverage (2.5x–4.0x) than US/European LBOs?",
+      "back": "RBI rules restrict Indian scheduled commercial banks from lending to finance domestic equity share acquisitions. PE sponsors instead use HoldCo/offshore structures, NBFCs, or NCDs from credit funds/FPIs, alongside promoter rollovers."
+    }
+  ]
+}

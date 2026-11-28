@@ -1,0 +1,100 @@
+{
+  "lesson": "m2-precedent-transactions",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-precedent-transactions-i01",
+      "category": "technical",
+      "question": "Why do Precedent Transaction multiples usually exceed Trading Comps multiples?",
+      "whatInterviewerIsTesting": "Whether you understand the economic difference between minority public value and M&A control value, plus exceptions to the rule.",
+      "modelAnswer": "Precedent multiples usually sit above Trading Comps for three reasons. First, the acquirer pays a control premium to gain board and cash-flow authority. Second, strategic buyers share part of expected cost or revenue synergies with target shareholders, especially in competitive auctions. Third, Precedents typically use LTM metrics whereas Trading Comps often use forward NTM metrics (which are higher for growing firms, making NTM multiples look lower). However, Precedents can be lower in distressed fire-sales or when deals closed at a market trough.",
+      "followUps": [
+        {
+          "q": "If a PE buyer wins an auction without any platform synergies, why might the multiple still exceed Trading Comps?",
+          "a": "The PE buyer still has to pay a control premium to take the company private or buy out existing owners, and may use leverage and operational improvements to meet its IRR hurdle."
+        },
+        {
+          "q": "In a valuation football field, how do you present Precedents alongside Trading Comps and DCF?",
+          "a": "Plot each methodology's interquartile/target range as a horizontal bar: Trading Comps usually forms the lower market-based anchor, Precedents sits higher as the M&A control anchor, and DCF shows intrinsic value across WACC and terminal growth sensitivities."
+        }
+      ],
+      "commonMistakes": [
+        "Giving only 'control premium' without mentioning synergies or LTM vs NTM timing.",
+        "Claiming precedent multiples are always higher without noting distressed or cyclical-trough exceptions."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-precedent-transactions-i02",
+      "category": "technical",
+      "question": "Walk me through how you calculate Deal EV/EBITDA if a buyer acquires a 60% stake in a company.",
+      "whatInterviewerIsTesting": "Precision in Enterprise Value vs Equity Value consistency when handling partial-stake deals.",
+      "modelAnswer": "I gross up the equity consideration to a 100% Equity Value basis first by dividing the cash/stock paid for the 60% stake by 0.60. Next, I bridge to Implied 100% Deal EV by adding Total Debt, Minority Interest, and Preferred Stock, and subtracting Cash at the deal date. Finally, I divide that Implied Deal EV by the target's 100% LTM EBITDA. Grossing up first is critical because Debt, Cash, and EBITDA belong to 100% of the business.",
+      "followUps": [
+        {
+          "q": "What if the deal includes a ₹100 crore performance earnout?",
+          "a": "I include the probability-weighted fair value of the earnout in the Equity Consideration (or show the multiple both excluding and including the earnout) so the buyer's full expected payout is captured."
+        }
+      ],
+      "commonMistakes": [
+        "Adding 100% of Net Debt to a 60% equity consideration without grossing up to 100%.",
+        "Using current balance sheet debt instead of deal-date debt and cash."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-precedent-transactions-i03",
+      "category": "case",
+      "question": "You are valuing an Indian mid-market consumer brand using 6 historical M&A deals: five sit between 5.5x and 8.2x EV/EBITDA, and one software deal sits at 23.6x. Your teammate suggests using the 9.9x average. What do you do?",
+      "whatInterviewerIsTesting": "Data hygiene, sector comparability judgment, and statistical discipline (median vs mean).",
+      "modelAnswer": "I would push back on using the 9.9x simple average. A software deal has recurring revenue, high gross margins, and low physical capex, so its 23.6x multiple is not comparable to a consumer brand. I would exclude the software outlier, verify that the remaining five deals are controlling stakes in comparable physical/consumer/services businesses, and anchor on the 5-deal median (~7.3x) and interquartile range (7.0x–8.0x). Using 9.9x would overvalue the target's Enterprise Value by over 35%.",
+      "followUps": [
+        {
+          "q": "What if only two deals are in the exact sub-sector and both are 4 years old?",
+          "a": "I would keep the two exact-sector deals, adjust their multiples for how listed sector trading multiples have re-rated over the last 4 years, and supplement with adjacent consumer-product deals while flagging the broader peer group as a limitation."
+        }
+      ],
+      "commonMistakes": [
+        "Blindly averaging all rows in a database output without checking sector or business model fit.",
+        "Dropping deals purely because they are 51%–74% stakes instead of 100%."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-precedent-transactions-i04",
+      "category": "technical",
+      "question": "Where do you source precedent transaction data in India, and what breaks down when the target is a private company?",
+      "whatInterviewerIsTesting": "Practical Indian market awareness — knowing exchange/SEBI/MCA disclosures and avoiding fabricated numbers.",
+      "modelAnswer": "For listed Indian targets, we pull clean data from BSE/NSE corporate announcements, Scheme of Arrangement filings, and SEBI (SAST) Open Offer documents, which disclose offer price, stake percentage, VWAP benchmarks, and target financials. For private targets, we check the listed acquirer's disclosures (if the buyer is public) and MCA/ROC filings (Form AOC-4) for historical financials. The main breakdown for private deals is that press releases often quote only equity consideration or headline valuation, while Net Debt at closing and LTM EBITDA are undisclosed—and headline figures sometimes mix primary capital infusion with secondary buyouts. Where EBITDA or Net Debt is missing, we state the limitation and exclude the deal rather than guessing.",
+      "followUps": [
+        {
+          "q": "If a private target's EBITDA is missing, can you still use EV/Revenue?",
+          "a": "Only if both Enterprise Value (or Debt-free/Cash-free headline value) and LTM Revenue are reliably disclosed, and even then you must check whether margin profiles match your target."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming private Indian companies have no statutory filings (they file with MCA, though with a lag).",
+        "Treating venture capital primary funding headlines as controlling M&A precedents."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-precedent-transactions-i05",
+      "category": "technical",
+      "question": "How do you measure a Control Premium, and why do bankers check 30-day VWAP instead of only the 1-day prior closing price?",
+      "whatInterviewerIsTesting": "Understanding of unaffected share price, rumour leakage, and takeover pricing mechanics.",
+      "modelAnswer": "Control Premium is (Offer Price / Unaffected Share Price - 1) × 100. Bankers check the 30-day (or 60-day) VWAP alongside the 1-day prior price because M&A rumours or leaks often push the target's share price up in the weeks before the formal announcement. If you only compare the offer price to the 1-day prior price, you understate the true premium paid over the genuinely unaffected trading level.",
+      "followUps": [
+        {
+          "q": "Can you calculate a market control premium directly for a private company?",
+          "a": "No, because there is no observable public share price. Instead, you infer the implied premium by comparing the private deal's EV/EBITDA multiple against listed peer trading multiples at that time."
+        }
+      ],
+      "commonMistakes": [
+        "Dividing the rupee premium by the offer price instead of the unaffected price.",
+        "Using the post-announcement trading price (which already jumps toward the offer price) as the benchmark."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

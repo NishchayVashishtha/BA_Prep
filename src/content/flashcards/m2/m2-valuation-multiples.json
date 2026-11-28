@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-valuation-multiples",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-valuation-multiples-f01",
+      "topic": "consistency-rule",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the numerator-denominator consistency rule in valuation multiples?",
+      "back": "Enterprise Value (claim of debt + equity) must pair only with pre-financing metrics (Sales, EBITDA, EBIT, FCFF). Equity Value / Price (claim of shareholders only) must pair only with post-financing metrics (PAT, EPS, Book Equity, FCFE). Never use EV/PAT or MCap/EBITDA."
+    },
+    {
+      "id": "m2-valuation-multiples-f02",
+      "topic": "ev-ebitda",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When is EV/EBITDA preferred over P/E, and what is its biggest blind spot?",
+      "back": "EV/EBITDA is preferred for capital-intensive firms with differing leverage or asset ages (industrials, telecom, hospitals) because it strips out interest, taxes, and D&A. Its biggest blind spot is ignoring Capex and working capital needs—use EV/EBIT or EV/(EBITDA - Capex) when maintenance capex varies sharply."
+    },
+    {
+      "id": "m2-valuation-multiples-f03",
+      "topic": "justified-pe",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "State the formulas for Justified Forward P/E and Justified Trailing P/E.",
+      "back": "Justified Forward P/E = Payout / (R_e - g). Justified Trailing P/E = Payout × (1 + g) / (R_e - g), where g = ROE × (1 - Payout)."
+    },
+    {
+      "id": "m2-valuation-multiples-f04",
+      "topic": "justified-pb",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "State the Justified P/B formula and when a bank deserves P/B > 1.0x.",
+      "back": "Justified P/B = (ROE - g) / (R_e - g). A bank or NBFC deserves P/B > 1.0x when sustainable ROE exceeds its cost of equity (R_e), and trades below 1.0x when ROE < R_e."
+    },
+    {
+      "id": "m2-valuation-multiples-f05",
+      "topic": "justified-ev-ebitda",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How does Justified EV/EBITDA link to FCF conversion?",
+      "back": "Justified EV/EBITDA = (FCFF / EBITDA) / (WACC - g). Higher FCF conversion (lower tax, lower capex, lower ΔNWC), higher growth g, and lower WACC all raise the justified multiple."
+    },
+    {
+      "id": "m2-valuation-multiples-f06",
+      "topic": "banks-nbfcs",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why are Indian banks and NBFCs valued on P/B and ROE rather than EV/EBITDA?",
+      "back": "1) Debt (deposits/borrowings) is raw material, so interest cannot be separated from operations; 2) Cash (CRR/SLR) is regulatory working capital, not excess cash; 3) Loan books are carried near fair value, making Book Equity + ROE the cleanest value anchor."
+    },
+    {
+      "id": "m2-valuation-multiples-f07",
+      "topic": "ev-sales",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When do you use EV/Sales, and what must you pair it with?",
+      "back": "Use EV/Sales (or EV/ARR) for high-growth, EBITDA-negative SaaS/tech firms or cyclical firms in an earnings trough. Always pair it with gross/EBITDA margin, because Justified EV/Sales = (FCFF Margin) / (WACC - g)."
+    },
+    {
+      "id": "m2-valuation-multiples-f08",
+      "topic": "peg-ratio",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the PEG ratio formula and its common unit trap?",
+      "back": "PEG = (P/E) / (Expected Annual EPS Growth in %). Trap: enter growth as a whole number (e.g., 15 for 15%, not 0.15). PEG < 1.0x often signals growth at a reasonable price, holding risk and ROE constant."
+    },
+    {
+      "id": "m2-valuation-multiples-f09",
+      "topic": "ev-ebitda-comparison",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Two peers both trade at 10x EV/EBITDA. Which one is actually cheaper?",
+      "back": "The one with higher FCF conversion (lower maintenance capex, lower ΔNWC, lower cash tax), higher ROIC above WACC, and higher sustainable growth—because it trades at a lower EV/FCFF and deserves a higher justified EV/EBITDA."
+    },
+    {
+      "id": "m2-valuation-multiples-f10",
+      "topic": "numbers-drill",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Quick mental math: Payout = 50%, R_e = 13%, g = 9%. What is Justified Forward P/E and Trailing P/E?",
+      "back": "Forward P/E = 0.50 / (0.13 - 0.09) = 0.50 / 0.04 = 12.5x. Trailing P/E = 12.5 × 1.09 = 13.625x (approx. 13.6x)."
+    }
+  ]
+}

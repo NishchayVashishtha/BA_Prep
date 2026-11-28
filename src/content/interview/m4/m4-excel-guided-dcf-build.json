@@ -1,0 +1,99 @@
+{
+  "lesson": "m4-excel-guided-dcf-build",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-excel-guided-dcf-build-i01",
+      "category": "technical",
+      "question": "Walk me through your DCF model in 3 minutes, from the assumptions tab to the final output.",
+      "whatInterviewerIsTesting": "Whether you can communicate a multi-tab valuation model top-down (answer-first), connect operating drivers to cash flows, and highlight key checks.",
+      "modelAnswer": "Headline first: for Satpura Precision, our 5-year unlevered DCF values the business at an Enterprise Value of roughly ₹2,953 to ₹3,032 crore, or ₹341 to ₹351 per share (blended ₹346/share). Structure-wise, the workbook has four tabs: Assumptions, Forecast, DCF, and Output_Sensitivity. On Assumptions, all blue inputs sit in one place—revenue growth fading from 14% to 7%, EBITDA margin expanding from 21% to 22%, D&A steady at 4.5%, Capex tapering from 6.5% to 4.8% toward maintenance, NWC at 15% of revenue, a 25% tax rate, and an 11.5% WACC. On Forecast, those drivers flow into EBIT, NOPAT, Capex, and Delta NWC. On DCF, we compute FCFF (NOPAT plus D&A minus Capex minus Delta NWC), growing from ₹117 crore in FY27E to ₹232 crore in FY31E, and discount them using a dynamic mid-year toggle to get ₹659 crore of explicit PV. We estimate Terminal Value two ways: Gordon Growth at 5% gives ₹3,743 crore (₹2,294 crore PV at 4.5 years), and a 9.5x Exit EBITDA multiple gives ₹4,089 crore (₹2,373 crore PV at 5.0 years). Finally, we bridge EV to Equity Value by subtracting ₹320 crore debt, adding ₹110 crore cash, and subtracting ₹15 crore minority interest, then divide by 8 crore shares. Sanity checks confirm TV is 78% of EV, Gordon's implied exit multiple is 8.7x versus 9.5x peers, and our 5x5 sensitivity grids tie to zero difference at the center.",
+      "followUps": [
+        {
+          "q": "Which assumption moves the share price the most?",
+          "a": "WACC and terminal growth g, because Terminal Value accounts for ~78% of Enterprise Value and depends on 1 / (WACC - g)."
+        },
+        {
+          "q": "Why did Capex taper from 6.5% to 4.8% while D&A stayed at 4.5%?",
+          "a": "Expansion Capex is front-loaded during 12%–14% growth years and converges toward maintenance Capex (slightly above D&A) as growth normalises to 7%."
+        }
+      ],
+      "commonMistakes": [
+        "Reading cell-by-cell numbers without stating the headline valuation range first",
+        "Forgetting to mention the EV-to-Equity bridge items or sanity checks"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-i02",
+      "category": "technical",
+      "question": "How do you implement a mid-year discounting toggle in Excel, and how does it treat Terminal Value?",
+      "whatInterviewerIsTesting": "Precision on discounting mechanics and the difference between Gordon Growth perpetuity timing and Exit Multiple timing.",
+      "modelAnswer": "I put a 1/0 toggle on the Assumptions tab. For each explicit year t from 1 to 5, the discount period formula is `=t - 0.5 * Toggle`, so turning the toggle on shifts discount periods from 1..5 to 0.5..4.5 and raises explicit PV by roughly `(1 + WACC)^0.5`, or about 5.6% at 11.5% WACC. For Terminal Value, Gordon Growth assumes perpetuity cash flows arrive mid-year, so its discount period uses `=IF(Toggle=1, 4.5, 5)`. By contrast, an Exit Multiple values the company at a Year 5 year-end transaction, so it stays discounted at 5.0 years regardless of the toggle.",
+      "followUps": [
+        {
+          "q": "Could you just use `=NPV(WACC, FCFF_range) * (1+WACC)^0.5`?",
+          "a": "Yes, for explicit FCFFs that gives the exact same PV, though an explicit discount-period row is easier to audit and toggle cleanly."
+        }
+      ],
+      "commonMistakes": [
+        "Discounting Exit Multiple TV by 4.5 years when mid-year is on",
+        "Forgetting to anchor the toggle cell with `$B$17`"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-i03",
+      "category": "technical",
+      "question": "How do you build a two-way sensitivity table in Excel without breaking your DCF or introducing circularity?",
+      "whatInterviewerIsTesting": "Practical Excel modelling skill: Data Table pitfalls, circularity avoidance, and tie-out checks.",
+      "modelAnswer": "First, keep WACC as an exogenous input on Assumptions rather than linking its debt/equity weights to the DCF's own EV, which avoids circularity. Second, you can either use Data > What-If Analysis > Data Table (with row and column input cells on the same sheet, or linked carefully) or write direct formula equivalents that discount the explicit FCFFs and Terminal Value using each row's WACC and column's growth or multiple. Direct formulas calculate reliably across tabs and never freeze. Third, always add a tie-out check cell comparing the center of the grid (base WACC and base g/multiple) to the main DCF share price—the difference must be zero.",
+      "followUps": [
+        {
+          "q": "What happens if Excel calculation is set to 'Automatic Except for Data Tables'?",
+          "a": "A native Data Table will show stale numbers until you press F9, whereas direct formula grids always stay live."
+        }
+      ],
+      "commonMistakes": [
+        "Changing WACC only in Terminal Value and forgetting to re-discount explicit FCFFs in the sensitivity formula",
+        "Not verifying that the center cell ties to the base DCF output"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-i04",
+      "category": "case",
+      "question": "Suppose your Gordon Growth DCF gives ₹341 per share, but Satpura Precision currently trades at ₹240 per share on the NSE. What do you check before concluding the stock is undervalued?",
+      "whatInterviewerIsTesting": "Commercial judgement and ability to stress-test model assumptions against market expectations.",
+      "modelAnswer": "I would check four things before calling it a buy. First, verify mechanical accuracy: check the EV-to-Equity bridge (debt, cash, minorities, diluted share count including ESOPs) and mid-year discounting. Second, check Terminal Value sensitivity: TV is ~78% of EV, so if market participants price in a 13.0% WACC or 3.5% terminal growth instead of 11.5% and 5.0%, our sensitivity table shows the price drops toward ₹250–₹260. Third, check operating assumptions: are our 22% EBITDA margins and 7%–14% revenue growth above peer consensus or ignoring cyclicality? Fourth, check for off-balance-sheet liabilities, customer concentration, or governance discounts that a mechanical DCF misses.",
+      "followUps": [
+        {
+          "q": "How would you use the sensitivity table in this discussion?",
+          "a": "I would locate ₹240 on the WACC vs g grid to see what WACC and growth combination the market is currently pricing in."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'the market is wrong' without checking WACC, margin sustainability, or share dilution",
+        "Blaming only the Terminal Value formula without examining operating drivers"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-guided-dcf-build-i05",
+      "category": "technical",
+      "question": "If you audit someone else's DCF workbook and find the implied share price is 20% higher than your solved file, what are the top 5 places you check first?",
+      "whatInterviewerIsTesting": "Systematic model-auditing workflow—a core day-to-day BA skill.",
+      "modelAnswer": "I audit in five quick steps from bottom to top: (1) EV-to-Equity bridge—did they add cash and subtract debt and minority interest, and use diluted shares? (2) Terminal Value—did they accidentally use `WACC - g` with a wrong `g`, omit `(1 + g)` in the numerator, or discount TV at 4.5 vs 5.0 years? (3) Working capital—did they subtract `Delta NWC` (not add it) and include the Year 0 base NWC? (4) NOPAT and Capex—did they tax EBIT (not EBITDA) and subtract Capex? (5) Hard-coded overrides—I press Ctrl+` or check formula consistency to ensure no blue input was typed into a black formula cell.",
+      "followUps": [
+        {
+          "q": "How does a `Checks` tab help in a team setting?",
+          "a": "Putting explicit PASS/FAIL checks (WACC > g, TV % of EV, sensitivity center tie-out) catches silent breaks immediately when someone updates an assumption."
+        }
+      ],
+      "commonMistakes": [
+        "Checking cell-by-cell randomly instead of auditing top-down from bridge -> TV -> FCFF -> drivers"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-precedent-transactions",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-precedent-transactions-f01",
+      "topic": "concept",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does a Precedent Transactions analysis measure that Trading Comps does not?",
+      "back": "Control value — the actual clearing price paid in M&A deals, which includes a control premium and a share of expected buyer synergies (unlike minority public share prices)."
+    },
+    {
+      "id": "m2-precedent-transactions-f02",
+      "topic": "formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you compute Implied 100% Equity Value from a partial controlling-stake acquisition?",
+      "back": "Implied 100% Equity Value = Consideration Paid for Stake / Stake Acquired (%). Always gross up to 100% before adding Debt and subtracting Cash to get Deal EV."
+    },
+    {
+      "id": "m2-precedent-transactions-f03",
+      "topic": "formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Control Premium (%) formula (and why use 30-day VWAP alongside 1-day prior)?",
+      "back": "Control Premium (%) = (Offer Price / Unaffected Share Price - 1) × 100. Reporting 30-day VWAP alongside 1-day prior avoids understating the premium if pre-announcement rumours pushed the stock up."
+    },
+    {
+      "id": "m2-precedent-transactions-f04",
+      "topic": "concept",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why do Precedent Transactions primarily use LTM metrics instead of NTM forward estimates?",
+      "back": "Private targets and historical deals rarely have reliable, verifiable NTM consensus analyst estimates at the announcement date; LTM financials are audited/reported and consistent."
+    },
+    {
+      "id": "m2-precedent-transactions-f05",
+      "topic": "concept",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the main Indian data sources for Precedent Transactions, and the key private-deal limitation?",
+      "back": "Sources: BSE/NSE exchange filings, SEBI (SAST) Open Offer documents, MCA (ROC) filings, and M&A databases. Limitation: private M&A announcements often omit Net Debt and LTM EBITDA — state the gap and never invent numbers."
+    },
+    {
+      "id": "m2-precedent-transactions-f06",
+      "topic": "concept",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why can a strategic acquirer usually outbid a financial (PE) buyer in an M&A auction?",
+      "back": "A strategic buyer can realise cost and revenue synergies by combining operations with the target, whereas a standalone PE buyer is capped by standalone cash flows and LBO IRR hurdles."
+    },
+    {
+      "id": "m2-precedent-transactions-f07",
+      "topic": "numbers",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "In `precedents.json`, why is the all-deal mean EV/EBITDA (9.94x) much higher than the median (7.63x)?",
+      "back": "Five traditional/consumer/services deals sit between 5.55x and 8.18x, while one Software deal (Kiran Cloud Systems at 23.65x) pulls the arithmetic mean up. Always filter out sector outliers and anchor on the median."
+    },
+    {
+      "id": "m2-precedent-transactions-f08",
+      "topic": "formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you adjust a stale precedent multiple for changes in market conditions?",
+      "back": "Proportional re-rating: Adjusted Multiple = Historical Deal Multiple × (Current Sector Trading Multiple / Deal-Date Sector Trading Multiple)."
+    },
+    {
+      "id": "m2-precedent-transactions-f09",
+      "topic": "concept",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When can a Precedent Transaction multiple actually be LOWER than current Trading Comps?",
+      "back": "During distressed/fire-sale M&A, regulatory forced divestitures, or when the deal closed at a market trough before listed peers re-rated upward."
+    },
+    {
+      "id": "m2-precedent-transactions-f10",
+      "topic": "concept",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Should a 15% primary PE growth round in a private company be included in a controlling M&A precedent set?",
+      "back": "No. A 15% primary infusion is a minority growth investment (no control premium) and mixes primary capital into the company with secondary buyout valuation."
+    }
+  ]
+}

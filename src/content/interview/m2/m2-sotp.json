@@ -1,0 +1,84 @@
+{
+  "lesson": "m2-sotp",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-sotp-i01",
+      "category": "technical",
+      "question": "When is the sum of the parts higher than the market value of a conglomerate, and why might it stay that way?",
+      "whatInterviewerIsTesting": "Whether you understand the economic reality behind the conglomerate discount and distinguish between a mechanical valuation gap and an actionable catalyst.",
+      "modelAnswer": "A conglomerate's SOTP value is frequently 15% to 30% higher than its market capitalisation when it owns high-multiple growth businesses alongside mature cyclical divisions or listed subsidiaries. However, that discount can persist for years for four structural reasons. First, capital-allocation risk: investors worry management will use cash from strong divisions to subsidise weaker ones rather than returning it to shareholders. Second, tax leakage and friction: selling or distributing stakes triggers capital gains tax or dividend tax. Third, lack of pure-play investor appeal: institutional investors who want exposure to one sector prefer buying a focused peer rather than getting bundled exposure. Fourth, governance and transparency: complex inter-company transactions make consolidated earnings harder to underwrite. The gap usually narrows only when management announces a concrete catalyst such as a demerger, spin-off, or stake sale.",
+      "followUps": [
+        {
+          "q": "What catalysts actually close a conglomerate discount in India?",
+          "a": "A formal demerger into separate listed entities, an IPO or stake sale of a high-growth subsidiary, or a clear capital-return policy (buybacks or special dividends) that stops cross-subsidisation."
+        },
+        {
+          "q": "Could an SOTP ever be lower than the market value?",
+          "a": "Yes, if the market assigns a synergy or scarcity premium—for example, when cross-selling, shared distribution, or lower cost of capital makes the combined group worth more than the standalone pieces, or when peer multiples are temporarily depressed."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming the market is simply wrong and the stock will automatically converge to SOTP",
+        "Forgetting tax leakage and capital-allocation risk",
+        "Not mentioning the role of a demerger or monetisation catalyst"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m2-sotp-i02",
+      "category": "technical",
+      "question": "Walk me through how you would build an SOTP valuation for an Indian conglomerate that has an industrial arm, an NBFC arm, and corporate overheads.",
+      "whatInterviewerIsTesting": "Whether you can keep Enterprise Value vs Equity Value bridges clean across different business models and remember corporate overheads.",
+      "modelAnswer": "I would build it in five steps. First, value the industrial operating arm using EV/EBITDA (or a segment DCF) based on pure-play industrial peers, which gives Industrial EV. Second, value the NBFC arm on P/B or P/E using NBFC peers, because debt is raw material for lenders; this gives NBFC Equity Value directly, so I do not subtract NBFC debt. Third, value unallocated corporate head-office costs as a negative item—either capitalising the annual cost at a blended multiple or running a simple PV—so I do not overstate value. Fourth, subtract the industrial and holding-company net debt (debt minus cash) from Industrial EV minus corporate costs to get Industrial Equity Value. Fifth, add NBFC Equity Value, check if any conglomerate discount sensitivity is needed, and divide by diluted shares outstanding.",
+      "followUps": [
+        {
+          "q": "What if the conglomerate also owns 60% of a listed IT subsidiary?",
+          "a": "I would either exclude the IT subsidiary from consolidated EBITDA/debt and add 60% of its market cap less a holding discount, OR include 100% of its EV and subtract consolidated net debt plus Minority Interest—never both."
+        }
+      ],
+      "commonMistakes": [
+        "Using EV/EBITDA for the NBFC arm",
+        "Omitting unallocated corporate overheads",
+        "Subtracting NBFC debt after valuing the NBFC on P/B"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m2-sotp-i03",
+      "category": "technical",
+      "question": "Why do holding companies trade at a discount to their underlying listed stakes, and how do you model that discount?",
+      "whatInterviewerIsTesting": "Practical familiarity with Indian HoldCo structures and how analysts sensitise holding discounts rather than guessing a single magic number.",
+      "modelAnswer": "A holding company trades below the sum of its listed stakes because a HoldCo shareholder does not own those underlying shares directly. There is tax friction if the HoldCo ever liquidates the stake, dividend leakage or reinvestment risk if cash stays trapped at the HoldCo, lower trading liquidity, and governance risk that the promoter uses HoldCo cash to fund unrelated projects. In an SOTP model, I take Ownership % times Subsidiary Market Cap and apply a holding discount—typically 15% to 30% as an illustrative range—and then present a sensitivity table across 10%, 20%, and 30% discounts alongside historical HoldCo discount averages.",
+      "followUps": [
+        {
+          "q": "When should the holding discount be smaller versus larger?",
+          "a": "Smaller when the HoldCo has a strong governance record, passes dividends straight through, or has a clear restructuring timeline; larger when cash is trapped, liquidity is thin, or capital allocation has been poor."
+        }
+      ],
+      "commonMistakes": [
+        "Quoting a single fixed discount without showing sensitivity",
+        "Applying the discount to the ownership percentage rather than to the rupee stake value"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m2-sotp-i04",
+      "category": "case",
+      "question": "A client conglomerate is considering spinning off its high-growth digital business. How would you test whether the demerger creates value?",
+      "whatInterviewerIsTesting": "Consulting-style structuring: separating true value creation from pure multiple re-rating, and accounting for dis-synergies.",
+      "modelAnswer": "I would structure the analysis around three buckets. First, standalone valuation: build an SOTP comparing the current bundled multiple against the pure-play peer multiple the digital business could command as a listed standalone company. Second, standalone costs and dis-synergies: check whether the digital arm will need extra corporate overhead (its own CFO, board, IT, compliance) or lose shared distribution and procurement scale—those incremental costs reduce value. Third, execution and tax friction: verify stamp duty, demerger costs, and any loss of debt capacity or tax shields. If the multiple re-rating and sharper capital allocation outweigh the extra standalone costs and transaction friction, the demerger creates net shareholder value.",
+      "followUps": [
+        {
+          "q": "How do you model the extra corporate cost in Excel?",
+          "a": "Deduct the incremental annual standalone overhead from the digital arm's projected EBITDA before applying the pure-play peer multiple, or subtract its capitalised PV directly in the post-demerger valuation."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming a spin-off automatically creates value without checking standalone corporate costs and lost synergies",
+        "Ignoring transaction and regulatory costs"
+      ],
+      "priority": "P1"
+    }
+  ]
+}

@@ -1,0 +1,618 @@
+{
+  "lesson": "m2-precedent-transactions",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-precedent-transactions-p01",
+      "module": "m2",
+      "topic": "deal-multiples",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An acquirer buys 100% of **Satpura Textiles Pvt Ltd** for an Equity Value of **₹1,100 crore**. The target has Total Debt of **₹350 crore**, Cash of **₹50 crore**, and LTM EBITDA of **₹175 crore**. What is the implied Deal EV/EBITDA multiple?",
+      "answer": 8.0,
+      "check": "ev_from_equity(1100, 350, 50) / 175",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "First compute Implied Deal EV = Equity Value + Debt - Cash, then divide by LTM EBITDA.",
+      "solutionSteps": [
+        "Implied Deal EV = 1,100 + 350 - 50 = ₹1,400 crore.",
+        "Deal EV/EBITDA = 1,400 / 175 = 8.0x."
+      ],
+      "commonMistake": "Subtracting Debt or adding Cash incorrectly, or dividing Equity Value directly by EBITDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ev-ebitda", "deal-math"]
+    },
+    {
+      "id": "m2-precedent-transactions-p02",
+      "module": "m2",
+      "topic": "partial-stake",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A strategic buyer acquires an **80% controlling stake** in **Kaveri Agro Exports** for **₹640 crore** cash. Target Debt is **₹200 crore**, Cash is **₹40 crore**, and LTM Revenue is **₹800 crore**. What is the implied Deal EV/Revenue multiple?",
+      "answer": 1.2,
+      "check": "ev_from_equity(640 / 0.80, 200, 40) / 800",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Gross up the ₹640 crore consideration to 100% Equity Value before adding Net Debt.",
+      "solutionSteps": [
+        "Implied 100% Equity Value = 640 / 0.80 = ₹800 crore.",
+        "Implied Deal EV = 800 + 200 - 40 = ₹960 crore.",
+        "Deal EV/Revenue = 960 / 800 = 1.20x."
+      ],
+      "commonMistake": "Using ₹640 crore directly as 100% Equity Value without dividing by 0.80.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["partial-stake", "ev-revenue"]
+    },
+    {
+      "id": "m2-precedent-transactions-p03",
+      "module": "m2",
+      "topic": "control-premium",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Listed target **Godavari Motors Ltd** had an unaffected share price of **₹520** one day prior to deal announcement. The acquirer makes an offer at **₹650** per share. What is the 1-day control premium (in %)?",
+      "answer": 25.0,
+      "check": "pct_change(520, 650)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Control Premium (%) = (Offer Price / Unaffected Price - 1) × 100.",
+      "solutionSteps": [
+        "Premium per share = 650 - 520 = ₹130.",
+        "Control Premium = (130 / 520) × 100 = 25.0%."
+      ],
+      "commonMistake": "Dividing the ₹130 premium by the offer price (₹650) instead of the unaffected price (₹520).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["control-premium"]
+    },
+    {
+      "id": "m2-precedent-transactions-p04",
+      "module": "m2",
+      "topic": "control-premium",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Chambal Chemicals Ltd** closed at **₹450** one day before its acquisition announcement, while its 30-day unaffected VWAP was **₹400**. If the acquirer offers **₹540** per share, how many percentage points higher is the 30-day VWAP control premium compared to the 1-day control premium?",
+      "answer": 15.0,
+      "check": "pct_change(400, 540) - pct_change(450, 540)",
+      "tolerance": 0.01,
+      "unit": "percentage points",
+      "hint": "Compute both premiums separately using (Offer / Benchmark - 1) × 100, then take the difference.",
+      "solutionSteps": [
+        "1-day control premium = (540 / 450 - 1) × 100 = 20.0%.",
+        "30-day VWAP control premium = (540 / 400 - 1) × 100 = 35.0%.",
+        "Difference = 35.0 - 20.0 = 15.0 percentage points."
+      ],
+      "commonMistake": "Computing the percentage change between ₹400 and ₹450 (12.5%) instead of comparing the two premiums.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["control-premium", "vwap"]
+    },
+    {
+      "id": "m2-precedent-transactions-p05",
+      "module": "m2",
+      "topic": "precedents-dataset",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In `precedents.json`, **Pushkar Dairy Co-op Brands** was acquired for a 74% stake at a consideration of **₹1,325.0 crore**, with Target Debt of **₹444.3 crore** and Cash of **₹82.7 crore**. Target LTM EBITDA was **₹263.0 crore**. Recompute the implied Deal EV/EBITDA multiple (rounded to 2 decimal places).",
+      "answer": 8.18,
+      "check": "round(ev_from_equity(1325.0 / 0.74, 444.3, 82.7) / 263.0, 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Gross up ₹1,325.0 crore by dividing by 0.74, add Debt, subtract Cash, then divide by ₹263.0 crore.",
+      "solutionSteps": [
+        "Implied 100% Equity Value = 1,325.0 / 0.74 = ₹1,790.54 crore.",
+        "Implied Deal EV = 1,790.54 + 444.3 - 82.7 = ₹2,152.14 crore.",
+        "Deal EV/EBITDA = 2,152.14 / 263.0 = 8.18x."
+      ],
+      "commonMistake": "Adding Net Debt to ₹1,325.0 crore without grossing up the 74% stake to 100%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["precedents-json", "partial-stake"]
+    },
+    {
+      "id": "m2-precedent-transactions-p06",
+      "module": "m2",
+      "topic": "precedents-dataset",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using `precedents.json`, look at the 5 non-software deals (EV/EBITDA multiples: **5.55x, 8.18x, 7.27x, 8.00x, 7.00x**). If you value **Konkan Foods Ltd** (LTM EBITDA **₹180 crore**, Debt **₹220 crore**, Cash **₹40 crore**) at the **median** EV/EBITDA of these 5 deals, what is Konkan Foods' implied Equity Value?",
+      "answer": 1128.6,
+      "check": "equity_from_ev(180 * median([5.55, 8.18, 7.27, 8.00, 7.00]), 220, 40)",
+      "tolerance": 0.1,
+      "unit": "₹ cr",
+      "hint": "Sort the 5 multiples to find the median (7.27x), multiply by EBITDA to get EV, then subtract Net Debt.",
+      "solutionSteps": [
+        "Sorted 5 non-software multiples: 5.55x, 7.00x, 7.27x, 8.00x, 8.18x. Median = 7.27x.",
+        "Implied EV = 180 × 7.27 = ₹1,308.6 crore.",
+        "Implied Equity Value = 1,308.6 - 220 + 40 = ₹1,128.6 crore."
+      ],
+      "commonMistake": "Using the all-deal mean (9.94x) which includes the 23.65x Software outlier, or adding Debt instead of subtracting Debt when bridging from EV to Equity Value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["precedents-json", "valuation-range"]
+    },
+    {
+      "id": "m2-precedent-transactions-p07",
+      "module": "m2",
+      "topic": "precedents-dataset",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In `precedents.json`, the mean EV/EBITDA across all 6 deals is **9.94x**, whereas the median is **7.63x**. Why is the mean 2.31x higher than the median?",
+      "options": [
+        "Because partial-stake deals (51% and 60%) inflate the average multiple",
+        "Because Kiran Cloud Systems (Software, 23.65x EV/EBITDA) is a high-multiple sector outlier",
+        "Because control premiums are added to the mean but excluded from the median",
+        "Because older FY23 deals had much higher multiples than FY26 deals"
+      ],
+      "correctIndex": 1,
+      "hint": "Compare the 5 traditional/consumer/services deals (5.55x to 8.18x) against the single Software deal.",
+      "solutionSteps": [
+        "Five of the six deals in precedents.json trade between 5.55x and 8.18x EV/EBITDA.",
+        "Kiran Cloud Systems (Software, FY26) is at 23.65x EV/EBITDA, pulling the simple arithmetic mean up to 9.94x while leaving the median at 7.63x."
+      ],
+      "commonMistake": "Assuming partial-stake deals inflate EV/EBITDA — grossing up to 100% puts all deals on an apples-to-apples EV basis.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["precedents-json", "outliers"]
+    },
+    {
+      "id": "m2-precedent-transactions-p08",
+      "module": "m2",
+      "topic": "synergies",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "**Indus Pharma Packaging** trades standalone at **9.0x EV/EBITDA** on LTM EBITDA of **₹150 crore** (Debt **₹250 crore**, Cash **₹50 crore**). A strategic buyer offers a **20% control premium** on unaffected Equity Value plus **40% of the capitalised value of ₹30 crore annual cost synergies** (capitalised at **7.0x**). What is the resulting precedent EV/EBITDA multiple?",
+      "answer": 11.09,
+      "check": "round((ev_from_equity((150*9.0 - 250 + 50)*1.20 + 0.40*30*7.0, 250, 50)) / 150, 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Find unaffected Equity Value first, apply the 20% control premium, add 40% of ₹210 crore synergies, then bridge back to Offer EV and divide by ₹150 crore.",
+      "solutionSteps": [
+        "Unaffected EV = 150 × 9.0 = ₹1,350 crore. Unaffected Equity Value = 1,350 - 250 + 50 = ₹1,150 crore.",
+        "Control premium on Equity = 1,150 × 1.20 = ₹1,380 crore. Shared synergies = 0.40 × (30 × 7.0) = ₹84 crore.",
+        "Offer Equity Value = 1,380 + 84 = ₹1,464 crore. Offer EV = 1,464 + 250 - 50 = ₹1,664 crore.",
+        "Precedent EV/EBITDA = 1,664 / 150 = 11.09x."
+      ],
+      "commonMistake": "Applying the 20% control premium to Enterprise Value instead of Equity Value, or forgetting to include only the 40% shared portion of synergies.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": ["synergies", "control-premium"]
+    },
+    {
+      "id": "m2-precedent-transactions-p09",
+      "module": "m2",
+      "topic": "market-adjustment",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A precedent deal in Indian logistics closed 3 years ago at **11.0x EV/EBITDA**, when listed logistics peers traded at **8.8x EV/EBITDA**. Today, listed logistics peers trade at **10.4x EV/EBITDA**. Using the proportional re-rating method, what is the market-adjusted precedent multiple today?",
+      "answer": 13.0,
+      "check": "11.0 * (10.4 / 8.8)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Multiply the historical deal multiple by (Current Trading Multiple / Historical Trading Multiple).",
+      "solutionSteps": [
+        "Market re-rating factor = 10.4 / 8.8 = 1.1818.",
+        "Adjusted precedent multiple = 11.0 × (10.4 / 8.8) = 13.0x."
+      ],
+      "commonMistake": "Subtracting the historical multiple from the current multiple without scaling, or inverting the ratio (8.8 / 10.4).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["market-adjustment"]
+    },
+    {
+      "id": "m2-precedent-transactions-p10",
+      "module": "m2",
+      "topic": "deal-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An acquirer buys 100% of **Surya Auto Components** for **₹900 crore** upfront cash plus an earnout with a fair value of **₹120 crore**. Target Debt is **₹180 crore**, Cash is **₹30 crore**, and LTM EBITDA is **₹130 crore**. Including the earnout, what is the Deal EV/EBITDA multiple (rounded to 2 decimal places)?",
+      "answer": 9.0,
+      "check": "round(ev_from_equity(900 + 120, 180, 30) / 130, 2)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Include the ₹120 crore earnout in Equity Value before adding Net Debt.",
+      "solutionSteps": [
+        "Total Equity Consideration (incl. earnout) = 900 + 120 = ₹1,020 crore.",
+        "Implied Deal EV = 1,020 + 180 - 30 = ₹1,170 crore.",
+        "Deal EV/EBITDA = 1,170 / 130 = 9.00x."
+      ],
+      "commonMistake": "Ignoring contingent earnout consideration when it is material and probability-weighted.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["earnout", "deal-math"]
+    },
+    {
+      "id": "m2-precedent-transactions-p11",
+      "module": "m2",
+      "topic": "india-sourcing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following is the most reliable primary limitation when sourcing precedent transaction multiples for **private** Indian companies?",
+      "options": [
+        "Private companies are prohibited from selling controlling stakes in India",
+        "Press releases often disclose equity consideration or revenue, while target Net Debt and LTM EBITDA are frequently undisclosed",
+        "Private companies do not file annual financial statements with the Ministry of Corporate Affairs (MCA)",
+        "Private deals always occur at lower multiples than listed deals"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what is disclosed in Indian M&A news/press releases versus what is needed to compute EV/EBITDA.",
+      "solutionSteps": [
+        "Indian private companies do file annual financials with the MCA (ROC), though with a lag.",
+        "However, M&A announcements for private targets rarely disclose exact Net Debt at closing or LTM EBITDA, making EV/EBITDA impossible to verify without assumptions."
+      ],
+      "commonMistake": "Assuming private companies have no public filings at all, or guessing missing EBITDA/Debt figures.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["india-sourcing", "private-deals"]
+    },
+    {
+      "id": "m2-precedent-transactions-p12",
+      "module": "m2",
+      "topic": "india-sourcing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A news headline states: *'PE Fund X invests ₹350 crore in startup BetaCart for a 20% stake.'* Should you include this transaction in a controlling M&A precedent table?",
+      "options": [
+        "Yes, gross up ₹350 crore by 20% to get ₹1,750 crore Equity Value and compute EV/EBITDA",
+        "Yes, because PE funds always pay a control premium",
+        "No, because it is a minority primary growth investment, not a controlling acquisition",
+        "Yes, if you subtract ₹350 crore from Debt"
+      ],
+      "correctIndex": 2,
+      "hint": "Check two things: stake size (20% minority) and capital type (primary infusion into the company).",
+      "solutionSteps": [
+        "A 20% primary growth investment does not transfer board control and therefore does not reflect a control premium.",
+        "Mixing minority primary rounds with 51%–100% buyouts distorts a controlling precedent transaction analysis."
+      ],
+      "commonMistake": "Grossing up minority venture/growth rounds as if they were controlling buyouts.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["deal-selection", "minority-vs-control"]
+    },
+    {
+      "id": "m2-precedent-transactions-p13",
+      "module": "m2",
+      "topic": "precedents-dataset",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In `precedents.json`, **Sahyadri Beverages** (60% stake) had an implied Equity Value of **₹1,105.8 crore** and a reported control premium of **22.1%**. Approximately what was Sahyadri Beverages' unaffected 100% Equity Value prior to the deal (in ₹ crore, rounded to 1 decimal place)?",
+      "answer": 905.7,
+      "check": "round(1105.8 / 1.221, 1)",
+      "tolerance": 0.2,
+      "unit": "₹ cr",
+      "hint": "If Implied Equity Value includes a 22.1% premium, divide by (1 + 0.221).",
+      "solutionSteps": [
+        "Implied 100% Equity Value = Unaffected Equity Value × (1 + Control Premium).",
+        "Unaffected Equity Value = 1,105.8 / 1.221 = ₹905.65 crore ≈ ₹905.7 crore."
+      ],
+      "commonMistake": "Multiplying 1,105.8 by (1 - 0.221) = 861.4 instead of dividing by 1.221.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["precedents-json", "control-premium"]
+    },
+    {
+      "id": "m2-precedent-transactions-p14",
+      "module": "m2",
+      "topic": "deal-selection",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why do Precedent Transactions primarily use **LTM (Last Twelve Months)** financial metrics rather than **NTM (Next Twelve Months)** forward consensus estimates?",
+      "options": [
+        "Because accounting standards prohibit using forward estimates in M&A",
+        "Because private targets and older historical deals rarely have reliable, verifiable NTM consensus estimates at the announcement date",
+        "Because LTM EBITDA is always higher than NTM EBITDA",
+        "Because forward multiples cannot be used to compute Enterprise Value"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about data availability for private targets and deals from 2–4 years ago.",
+      "solutionSteps": [
+        "Unlike listed companies covered by equity research analysts, private targets and older deals lack standardised NTM consensus forecasts.",
+        "Using LTM financials at the announcement date keeps the precedent dataset consistent and verifiable."
+      ],
+      "commonMistake": "Thinking LTM is used because it gives higher multiples; in growing firms, LTM is actually lower than NTM, which makes LTM multiples look higher.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["ltm-vs-ntm"]
+    },
+    {
+      "id": "m2-precedent-transactions-p15",
+      "module": "m2",
+      "topic": "valuation-hierarchy",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Under which of the following scenarios would a Precedent Transaction EV/EBITDA multiple most likely be **lower** than current Trading Comps EV/EBITDA?",
+      "options": [
+        "Two strategic buyers enter a competitive bidding war for a high-margin target",
+        "The precedent deal was a distressed asset sale or occurred at the trough of a down-cycle before listed peers re-rated upward",
+        "The acquirer expects large procurement synergies and shares half with the seller",
+        "The acquirer buys 100% of the target instead of 51%"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about buyer urgency/distress and market-cycle timing.",
+      "solutionSteps": [
+        "Normally, precedent multiples exceed trading comps because buyers pay a control premium and share expected synergies.",
+        "However, a distressed/fire-sale transaction or a deal struck during a market trough (before listed peers re-rated upward) can clear at a discount to current listed trading multiples."
+      ],
+      "commonMistake": "Assuming precedent multiples are *always* higher than trading multiples without exception.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["interview-angle", "valuation-hierarchy"]
+    },
+    {
+      "id": "m2-precedent-transactions-p16",
+      "module": "m2",
+      "topic": "precedents-dataset",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using `precedents.json`, compare the **implied Enterprise Value** of **Malabar Consumer Products** (LTM EBITDA ₹210 crore) at the **5-deal non-software median EV/EBITDA (7.27x)** versus the **all-6-deal mean EV/EBITDA (9.94x)**. By how many ₹ crore would using the unadjusted 6-deal mean overvalue Malabar's EV?",
+      "answer": 560.7,
+      "check": "round(210 * 9.94 - 210 * 7.27, 1)",
+      "tolerance": 0.2,
+      "unit": "₹ cr",
+      "hint": "Compute 210 × (9.94 - 7.27).",
+      "solutionSteps": [
+        "EV at unadjusted 6-deal mean = 210 × 9.94 = ₹2,087.4 crore.",
+        "EV at curated 5-deal median = 210 × 7.27 = ₹1,526.7 crore.",
+        "Overvaluation = 2,087.4 - 1,526.7 = ₹560.7 crore."
+      ],
+      "commonMistake": "Forgetting to remove the Software outlier (23.65x) before computing the benchmark multiple.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["precedents-json", "outliers"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-precedent-transactions-q01",
+      "module": "m2",
+      "topic": "deal-math",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An acquirer buys 100% of **Meghalaya Tea Estates** for an Equity Value of **₹620 crore**. Target Debt is **₹140 crore**, Cash is **₹60 crore**, and LTM EBITDA is **₹100 crore**. What is the Deal EV/EBITDA multiple?",
+      "answer": 7.0,
+      "check": "ev_from_equity(620, 140, 60) / 100",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "EV = Equity Value + Debt - Cash.",
+      "solutionSteps": [
+        "Implied Deal EV = 620 + 140 - 60 = ₹700 crore.",
+        "Deal EV/EBITDA = 700 / 100 = 7.0x."
+      ],
+      "commonMistake": "Adding Cash instead of subtracting Cash when computing EV.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ev-ebitda"]
+    },
+    {
+      "id": "m2-precedent-transactions-q02",
+      "module": "m2",
+      "topic": "partial-stake",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A buyer pays **₹450 crore** for a **75% stake** in **Aravalli Ceramics**. Target Debt is **₹120 crore**, Cash is **₹20 crore**, and LTM EBITDA is **₹100 crore**. What is the implied Deal EV/EBITDA multiple?",
+      "answer": 7.0,
+      "check": "ev_from_equity(450 / 0.75, 120, 20) / 100",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Gross up ₹450 crore to 100% Equity Value (450 / 0.75) first.",
+      "solutionSteps": [
+        "Implied 100% Equity Value = 450 / 0.75 = ₹600 crore.",
+        "Implied Deal EV = 600 + 120 - 20 = ₹700 crore.",
+        "Deal EV/EBITDA = 700 / 100 = 7.0x."
+      ],
+      "commonMistake": "Using ₹450 crore without grossing up to 100%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["partial-stake"]
+    },
+    {
+      "id": "m2-precedent-transactions-q03",
+      "module": "m2",
+      "topic": "control-premium",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A listed target's unaffected 30-day VWAP was **₹250** per share and the acquirer offers **₹300** per share. What is the control premium (in %)?",
+      "answer": 20.0,
+      "check": "pct_change(250, 300)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Control Premium (%) = (Offer / Unaffected - 1) × 100.",
+      "solutionSteps": [
+        "Premium per share = 300 - 250 = ₹50.",
+        "Control Premium = (50 / 250) × 100 = 20.0%."
+      ],
+      "commonMistake": "Dividing 50 by 300 (16.67%) instead of by the unaffected price 250.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["control-premium"]
+    },
+    {
+      "id": "m2-precedent-transactions-q04",
+      "module": "m2",
+      "topic": "valuation-hierarchy",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why do Precedent Transaction multiples usually exceed Trading Comps multiples?",
+      "options": [
+        "Trading Comps use Enterprise Value while Precedents use Equity Value",
+        "Precedent deals include a control premium and a share of expected buyer synergies",
+        "Trading Comps always exclude Debt from Enterprise Value",
+        "Precedent deals always use forward NTM EBITDA which is smaller than LTM EBITDA"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what a buyer gets in an acquisition that a minority public shareholder does not.",
+      "solutionSteps": [
+        "Trading Comps reflect minority share prices with no control over strategy or cash flows.",
+        "A controlling acquirer pays a control premium plus a share of expected synergies, pushing transaction multiples above trading multiples."
+      ],
+      "commonMistake": "Confusing LTM vs NTM direction or EV definitions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["interview-angle"]
+    },
+    {
+      "id": "m2-precedent-transactions-q05",
+      "module": "m2",
+      "topic": "india-sourcing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In India, which document provides the cleanest, legally mandated pricing benchmarks (including VWAP) and financial disclosures for a listed-company takeover?",
+      "options": [
+        "A startup's LinkedIn announcement",
+        "SEBI (SAST) Open Offer Letter of Offer / Public Announcement",
+        "An analyst's internal DCF model",
+        "Quarterly GST return summaries"
+      ],
+      "correctIndex": 1,
+      "hint": "Listed-company control acquisitions trigger a specific SEBI takeover filing.",
+      "solutionSteps": [
+        "Listed-company control acquisitions in India are governed by the SEBI (SAST) Takeover Regulations.",
+        "The acquirer must file a Public Announcement and Letter of Offer detailing offer price, VWAP pricing benchmarks, and target financials."
+      ],
+      "commonMistake": "Relying solely on secondary media reports instead of exchange and SEBI filings.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["india-sourcing", "sebi"]
+    },
+    {
+      "id": "m2-precedent-transactions-q06",
+      "module": "m2",
+      "topic": "precedents-dataset",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In `precedents.json`, which deal is the **least** appropriate comparable when valuing a mid-market Indian consumer/industrial manufacturer, and why?",
+      "options": [
+        "Aarav Packaging Ltd (5.55x EV/EBITDA) because it is 100% acquired",
+        "Kiran Cloud Systems (23.65x EV/EBITDA) because it is a Software business with fundamentally different economics",
+        "Pushkar Dairy Co-op Brands (8.18x EV/EBITDA) because it was a 74% stake",
+        "Sahyadri Beverages (7.00x EV/EBITDA) because it closed in FY25"
+      ],
+      "correctIndex": 1,
+      "hint": "Look for the business model outlier in the 6-deal table.",
+      "solutionSteps": [
+        "Kiran Cloud Systems is a high-multiple Software deal (23.65x EV/EBITDA, 4.5x EV/Revenue).",
+        "Applying a SaaS multiple to a physical consumer/industrial manufacturer would severely overstate value."
+      ],
+      "commonMistake": "Dropping a deal just because it was a 74% controlling stake rather than 100%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["precedents-json", "deal-selection"]
+    },
+    {
+      "id": "m2-precedent-transactions-q07",
+      "module": "m2",
+      "topic": "market-adjustment",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A precedent deal closed 2 years ago at **8.0x EV/EBITDA** when listed sector peers traded at **6.4x EV/EBITDA**. Today, listed peers trade at **7.6x EV/EBITDA**. Using proportional re-rating, what is the adjusted precedent multiple today?",
+      "answer": 9.5,
+      "check": "8.0 * (7.6 / 6.4)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Scale 8.0x by the ratio (7.6 / 6.4).",
+      "solutionSteps": [
+        "Re-rating factor = 7.6 / 6.4 = 1.1875.",
+        "Adjusted precedent multiple = 8.0 × 1.1875 = 9.50x."
+      ],
+      "commonMistake": "Adding 7.6 - 6.4 = 1.2x directly without scaling (which gives 9.2x under additive spread, whereas proportional re-rating gives 9.5x).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["market-adjustment"]
+    },
+    {
+      "id": "m2-precedent-transactions-q08",
+      "module": "m2",
+      "topic": "synergies",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A listed target trades standalone at **10.0x EV/EBITDA** on **₹100 crore** EBITDA (Debt ₹150 crore, Cash ₹50 crore). A strategic buyer offers a **20% control premium** on unaffected Equity Value, plus **₹90 crore** for its share of synergies. What is the precedent EV/EBITDA multiple?",
+      "answer": 12.7,
+      "check": "ev_from_equity((100*10.0 - 150 + 50)*1.20 + 90, 150, 50) / 100",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Unaffected EV = ₹1,000 crore, so Unaffected Equity Value = ₹900 crore. Apply 20% premium, add ₹90 crore, then bridge back to EV.",
+      "solutionSteps": [
+        "Unaffected EV = 100 × 10.0 = ₹1,000 crore; Unaffected Equity Value = 1,000 - 150 + 50 = ₹900 crore.",
+        "Offer Equity Value = 900 × 1.20 + 90 = 1,080 + 90 = ₹1,170 crore.",
+        "Offer EV = 1,170 + 150 - 50 = ₹1,270 crore.",
+        "Precedent EV/EBITDA = 1,270 / 100 = 12.70x."
+      ],
+      "commonMistake": "Applying the 20% control premium to EV (₹1,000 crore) instead of Equity Value (₹900 crore).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["synergies", "control-premium"]
+    },
+    {
+      "id": "m2-precedent-transactions-q09",
+      "module": "m2",
+      "topic": "deal-selection",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Between a **strategic acquirer** (competitor in the same industry) and a **financial buyer** (PE fund), who can typically justify paying a higher precedent multiple, and why?",
+      "options": [
+        "Financial buyer, because PE funds never use debt",
+        "Strategic buyer, because they can realise operating and revenue synergies that a standalone PE buyer cannot",
+        "Financial buyer, because they ignore EBITDA and value only on Revenue",
+        "Both always pay the exact same multiple"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about who has existing operations to combine with the target.",
+      "solutionSteps": [
+        "Strategic buyers can eliminate duplicate costs and cross-sell products, creating synergies that raise their maximum willingness to pay.",
+        "Financial buyers (PE funds) are constrained by standalone cash flows and target LBO IRR hurdles unless they already own a platform company."
+      ],
+      "commonMistake": "Thinking PE funds always outbid strategics; unless a PE fund has a bolt-on platform, strategics usually have the synergy advantage.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["strategic-vs-pe"]
+    },
+    {
+      "id": "m2-precedent-transactions-q10",
+      "module": "m2",
+      "topic": "precedents-dataset",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In `precedents.json`, **Trident Logistics Parks** (100% stake) had an EV of **₹2,685.4 crore**, Debt of **₹364.1 crore**, Cash of **₹84.9 crore**, and LTM Revenue of **₹839.2 crore**. Verify its EV/Revenue multiple (rounded to 1 decimal place).",
+      "answer": 3.2,
+      "check": "round(2685.4 / 839.2, 1)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "EV/Revenue = Enterprise Value / LTM Revenue.",
+      "solutionSteps": [
+        "Use Enterprise Value (₹2,685.4 crore) rather than Equity Value (₹2,406.2 crore) in the numerator.",
+        "EV/Revenue = 2,685.4 / 839.2 = 3.20x."
+      ],
+      "commonMistake": "Dividing Implied Equity Value (₹2,406.2 crore) by Revenue instead of Enterprise Value.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 45,
+      "tags": ["precedents-json", "ev-revenue"]
+    }
+  ]
+}

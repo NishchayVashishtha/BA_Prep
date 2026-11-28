@@ -1,0 +1,338 @@
+---
+id: m2-valuation-multiples
+module: m2
+title: "Valuation Multiples: EV/EBITDA, P/E, P/B, EV/Sales"
+priority: P0
+estMinutes: 50
+days: [5]
+prerequisites: ["m2-trading-comps"]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Learn how to match Enterprise Value and Equity multiples to the right financial metrics, derive multiples from DCF fundamentals, and select and defend the best multiple for any Indian sector.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **The golden consistency rule**: Enterprise Value (EV) belongs to both debt and equity holders, so pair EV only with **pre-financing** metrics (Sales, EBITDA, EBIT, FCFF). Equity Value (Market Cap) belongs only to shareholders, so pair it only with **post-financing** metrics (PAT, EPS, Book Value of Equity, FCFE).
+- **Four core multiples**:
+  - **EV/EBITDA** = EV / EBITDA — standard for capital-intensive, profitable industrials, telecom, and manufacturing; strips out capital structure, tax, and D&A differences.
+  - **P/E** = Share Price / EPS = Market Cap / PAT — standard for profitable, asset-light, stable-leverage businesses (IT services, FMCG, consumer brands).
+  - **P/B** = Share Price / BVPS = Market Cap / Book Equity — standard for Indian banks, NBFCs, and insurers where debt is raw material and book equity anchors earning power.
+  - **EV/Sales** = EV / Revenue — used for high-growth or EBITDA-negative SaaS, internet, and early-stage companies, or low-margin cyclical businesses with temporarily depressed earnings.
+- **Multiples are compressed DCFs**:
+  - Justified Forward P/E: $\text{P/E}_1 = \frac{\text{Payout}}{R_e - g}$, where $g = \text{ROE} \times (1 - \text{Payout})$.
+  - Justified P/B: $\text{P/B} = \frac{\text{ROE} - g}{R_e - g}$.
+  - Justified EV/EBITDA: $\text{EV/EBITDA} = \frac{\text{FCFF/EBITDA}}{\text{WACC} - g}$.
+- **Same multiple does not mean same value**: Two companies at 10x EV/EBITDA can have very different cash conversion, capex intensity, ROIC, and growth — the one converting more EBITDA into Free Cash Flow is effectively cheaper.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Apply the numerator-denominator consistency rule to avoid mixing EV and equity-level metrics.
+- Explain what growth, margin, risk, and capital intensity are embedded inside EV/EBITDA, P/E, P/B, EV/Sales, and PEG.
+- Derive justified P/E, P/B, and EV/EBITDA from fundamental drivers (payout, ROE, FCF conversion, cost of capital, and growth).
+- Explain why Indian banks and NBFCs are valued on P/B and ROE rather than EV/EBITDA or EV/Sales.
+- Select and defend the best valuation multiple for any sector in a 30-second interview pitch.
+- Diagnose which of two companies trading at the exact same EV/EBITDA is actually cheaper.
+
+## Why this matters at PS
+
+In <L id="m2-trading-comps">Trading Comps</L>, you saw how analysts build a peer table and take a median multiple. At Preferred Square, a Business Analyst does not stop at copying a median from a screen — you have to pick **which** multiple actually captures the economics of the target company, adjust for outliers, and defend your choice to a partner or client. If you value an Indian NBFC on EV/EBITDA, or compare two manufacturing peers on P/E when one has heavy debt and the other is debt-free, your valuation is fundamentally broken. Interviewers test multiples heavily because they reveal whether you truly understand how accounting, capital structure, and cash flows connect to price.
+
+## L0 Intuition
+
+Think of a valuation multiple as a **price tag per unit of financial output** — just like comparing flats in Gurugram by "price per square foot" rather than total ticket price. A ₹4 crore flat is not necessarily more expensive than a ₹2.5 crore flat if the first is 3,200 sq ft and the second is 1,500 sq ft.
+
+But "price per square foot" only works if you compare **like with like**:
+
+- If you quote the **total price of the building including its land loan** (Enterprise Value), you must divide by the **total earning power of the whole building before paying the bank's interest** (Sales, EBITDA, EBIT, or FCFF).
+- If you quote only the **owner's equity cheque** (Market Cap), you must divide by what is **left over for the owner after the bank has been paid** (Net Profit / PAT, EPS, Book Equity, or FCFE).
+
+Even better: every multiple is just a **shorthand DCF**. Instead of projecting 10 years of cash flows, a multiple packs three questions into one ratio: *How fast will it grow? How much cash does each rupee of profit actually generate? And how risky are those cash flows?*
+
+<Callout type="hinglish" title="Ek line mein">
+Multiple = ek short-cut DCF hai. EV ke neeche hamesha pre-interest metric aayega, aur Market Cap ke neeche hamesha post-interest metric.
+</Callout>
+
+## L1 Mechanics
+
+### 1. The Numerator–Denominator Consistency Rule
+
+Enterprise Value represents the value of the core business operations available to **all capital providers** (debt holders, preference shareholders, minority investors, and equity shareholders). Equity Value (Market Cap) represents only the residual claim of **common equity shareholders**.
+
+| Multiple | Numerator (Claim) | Denominator (Metric) | Consistent? | Why |
+|---|---|---|---|---|
+| **EV / Sales** | All investors | Pre-interest, pre-cost | Yes | Revenue belongs to the whole firm |
+| **EV / EBITDA** | All investors | Pre-interest, pre-tax, pre-D&A | Yes | EBITDA is available to debt + equity |
+| **EV / EBIT** | All investors | Pre-interest, pre-tax | Yes | EBIT is operating profit before interest |
+| **EV / FCFF** | All investors | Pre-interest cash flow | Yes | FCFF pays both debt and equity |
+| **P / E (MCap / PAT)** | Equity holders | Post-interest, post-tax | Yes | PAT belongs only to shareholders |
+| **P / B (MCap / Book Equity)** | Equity holders | Net assets of shareholders | Yes | Book equity is equity claim |
+| **EV / PAT** | All investors | Post-interest | **No** | Mismatch: excludes debt in denominator |
+| **MCap / EBITDA** | Equity holders | Pre-interest | **No** | Mismatch: ignores debt claim on EBITDA |
+
+<Callout type="alert" title="Never break consistency">
+If Company A has zero debt and Company B has ₹1,000 crore of debt, Company B's PAT is depressed by interest expense. Comparing them on P/E mixes operating performance with financing choices; comparing them on EV/EBITDA puts both on an apples-to-apples operating footing.
+</Callout>
+
+---
+
+### 2. The Four Core Multiples (+ EV/EBIT and PEG)
+
+#### A. EV / EBITDA
+$$\text{EV/EBITDA} = \frac{\text{Market Cap} + \text{Total Debt} + \text{Minority Interest} + \text{Preferred} - \text{Cash}}{\text{EBITDA}}$$
+
+- **What it embeds**: Operating growth, tax rate, D&A intensity, working capital & capex reinvestment (via FCF conversion), and WACC.
+- **When it fits**: Capital-intensive industries (cement, steel, autos, telecom, hospitals, logistics, manufacturing) where D&A is large and peers have different leverage or asset ages.
+- **Limitation**: Ignores capex! Two companies with identical EBITDA can require completely different maintenance capex. Also under Ind AS 116, lease liabilities sit in Debt while lease depreciation and interest sit below EBITDA — you must keep EV and EBITDA on the same lease basis across peers.
+- **EV / EBIT alternative**: Use **EV/EBIT** when D&A represents real economic wear-and-tear that differs across peers (for instance, one airline owns its aircraft and records heavy depreciation, while a peer leases them or uses different useful lives).
+
+#### B. Price / Earnings (P/E)
+$$\text{P/E} = \frac{\text{Share Price}}{\text{Diluted EPS}} = \frac{\text{Market Capitalisation}}{\text{PAT (Net Income)}}$$
+
+- **Trailing vs Forward**: Trailing P/E uses the last 12 months (LTM) EPS; Forward P/E uses next 12 months (NTM) consensus EPS. Analysts prefer Forward P/E because stock prices reflect future earnings, not past one-off items.
+- **What it embeds**: Expected EPS growth, payout ratio (and ROE), and cost of equity ($R_e$).
+- **When it fits**: Profitable, asset-light, stable-leverage businesses (Indian IT services, FMCG, consumer durables, pharmaceuticals) where depreciation is small and debt is minimal.
+- **Limitation**: Useless when PAT is negative or near zero; distorted by leverage, one-time gains/losses, and differing effective tax rates.
+
+**PEG Ratio (Growth-Adjusted P/E):**
+$$\text{PEG} = \frac{\text{P/E}}{\text{Expected Annual EPS Growth (\%)}}$$
+A PEG below 1.0x often signals a stock is cheap relative to its growth, though high-risk or low-ROE companies naturally deserve lower PEGs. Note: growth in the denominator is entered as a whole number (e.g., `15` for 15% growth, not `0.15`).
+
+#### C. Price / Book (P/B)
+$$\text{P/B} = \frac{\text{Share Price}}{\text{Book Value per Share (BVPS)}} = \frac{\text{Market Capitalisation}}{\text{Shareholders' Equity}}$$
+
+- **What it embeds**: Return on Equity ($\text{ROE}$), sustainable growth ($g$), and cost of equity ($R_e$). A company earns P/B above 1.0x only when $\text{ROE}$ exceeds $R_e$.
+- **When it fits**: Banks, NBFCs, insurance companies, and asset-heavy holding companies where balance sheet assets are marked close to fair value.
+- **Limitation**: Unhelpful for asset-light tech, SaaS, or FMCG firms whose real assets (brand, code, distribution network) are expensed rather than capitalised on the balance sheet.
+
+#### D. EV / Sales (EV / Revenue)
+$$\text{EV/Sales} = \frac{\text{Enterprise Value}}{\text{Revenue}}$$
+
+- **What it embeds**: Expected revenue growth, **long-run steady-state operating margin**, FCF conversion, and WACC.
+- **When it fits**: High-growth, EBITDA-negative SaaS, fintech, or D2C brands; also useful as a sanity check for cyclical firms (metals, sugar, shipping) during a temporary earnings trough.
+- **Limitation**: Treats ₹100 of 5%-margin revenue the same as ₹100 of 30%-margin revenue unless you adjust for margin differences! Never compare EV/Sales across companies with vastly different gross or operating margins without plotting EV/Sales against EBITDA margin.
+
+---
+
+### 3. Linking Multiples to Fundamentals (The Gordon Growth Bridge)
+
+Every multiple can be derived directly from the Gordon Growth DCF model you learnt in <L id="m2-capm-wacc">CAPM and WACC</L> and <L id="m2-cash-flow-types">CFO, FCFF and FCFE</L>.
+
+#### Justified P/E
+Start from the Dividend Discount Model: $P_0 = \frac{D_1}{R_e - g}$, where $D_1 = \text{EPS}_1 \times \text{Payout}$ and $\text{EPS}_1 = \text{EPS}_0 (1 + g)$.
+
+$$\text{Justified Forward P/E} = \frac{P_0}{\text{EPS}_1} = \frac{\text{Payout}}{R_e - g}$$
+
+$$\text{Justified Trailing P/E} = \frac{P_0}{\text{EPS}_0} = \frac{\text{Payout} \times (1 + g)}{R_e - g}$$
+
+And remember from <L id="m1-ratio-analysis">Ratio Analysis & DuPont</L> that sustainable growth links to ROE and retention:
+$$g = \text{ROE} \times (1 - \text{Payout})$$
+
+Higher **Payout** (for a given $g$), higher **ROE** (which allows more growth per rupee retained), lower **risk ($R_e$)**, and higher **growth ($g$)** all push justified P/E up.
+
+#### Justified P/B
+Substitute $D_1 = \text{BVPS}_0 \times \text{ROE} \times \text{Payout}$ and $\text{Payout} = 1 - \frac{g}{\text{ROE}}$ into $P_0 = \frac{D_1}{R_e - g}$:
+
+$$\text{Justified P/B} = \frac{P_0}{\text{BVPS}_0} = \frac{\text{ROE} - g}{R_e - g}$$
+
+This clean equation explains banking valuation in one glance:
+- If $\text{ROE} > R_e$, then $\text{P/B} > 1.0\text{x}$ (the bank creates value above its cost of equity).
+- If $\text{ROE} = R_e$, then $\text{P/B} = 1.0\text{x}$.
+- If $\text{ROE} < R_e$, then $\text{P/B} < 1.0\text{x}$ (value destruction — the market discounts book equity).
+
+#### Justified EV/EBITDA and EV/Sales
+Start from Enterprise Value as a growing perpetuity of Year 1 Free Cash Flow to Firm ($\text{FCFF}_1$):
+
+$$\text{EV}_0 = \frac{\text{FCFF}_1}{\text{WACC} - g}$$
+
+Divide both sides by $\text{EBITDA}_1$:
+
+$$\text{Justified EV/EBITDA} = \frac{\text{FCFF}_1 / \text{EBITDA}_1}{\text{WACC} - g}$$
+
+Notice that $\text{FCFF}_1 / \text{EBITDA}_1$ is the company's **FCF conversion ratio** — how much of every ₹100 of EBITDA survives taxes, capex, and working capital needs! Expanding $\text{FCFF} = \text{EBIT}(1-t) + \text{D\&A} - \text{Capex} - \Delta\text{NWC}$, we see immediately why higher tax rates, higher capex, or rising working capital compress a company's justified EV/EBITDA.
+
+Similarly, dividing $\text{EV}_0$ by $\text{Sales}_1$:
+
+$$\text{Justified EV/Sales} = \frac{\text{EBITDA Margin} \times (\text{FCFF}_1 / \text{EBITDA}_1)}{\text{WACC} - g} = \frac{\text{FCFF Margin}}{\text{WACC} - g}$$
+
+---
+
+### 4. Why Indian Banks and NBFCs Use P/B and ROE Instead of EV Multiples
+
+If an interviewer asks you to value **HDFC-style private banks or Indian NBFCs** (say, a fictional **DhanRekha FinServe Ltd**), never reach for EV/EBITDA. Here are the four reasons why EV breaks down for financial institutions:
+
+1. **Debt is raw material, not financing**: For a manufacturer, debt funds factories. For a bank or NBFC, deposits, RBI repo lines, and non-convertible debentures (NCDs) are the inventory it buys at ~6–8% and lends out at ~10–16%. You cannot separate "operating" profit from "interest" because **Net Interest Income (NII)** *is* the core revenue.
+2. **Cash is not "excess cash"**: Banks must hold Cash Reserve Ratio (CRR) and Statutory Liquidity Ratio (SLR) balances with the RBI as regulatory working capital. Subtracting cash in the EV formula makes no economic sense.
+3. **Capex and D&A are negligible**: Banks do not run heavy factories; EBITDA adds little insight over PAT.
+4. **Balance sheets reflect fair value**: Loans (net of NPA provisions) and investment books are carried close to economic value, so **Book Value of Equity** is a reliable anchor, and **ROE vs Cost of Equity** directly sets the justified **P/B** multiple.
+
+<Callout type="verify" title="VERIFY ON THE DAY">
+Before an interview, check current RBI repo rate, CRR/SLR norms on the RBI website, and prevailing P/B vs ROE bands for Indian private banks, PSU banks, and large NBFCs on NSE/Screener so your examples reflect current market conditions.
+</Callout>
+
+---
+
+### 5. Choosing and Defending a Multiple Across Five Fictional Sectors (30-Second Pitches)
+
+| Fictional Company | Sector & Profile | Best Multiple | 30-Second Defence |
+|---|---|---|---|
+| **SuryaGrid Logistics Ltd** | Heavy warehousing & fleet, 35% debt/EV, differing depreciation | **EV/EBITDA** (cross-check **EV/EBIT**) | "SuryaGrid is capital-intensive with meaningful debt and heavy D&A. EV/EBITDA strips out leverage and tax differences across peers; I'll cross-check EV/EBIT if peers lease vs own fleets." |
+| **DhanRekha Microfinance Ltd** | Regulated Indian NBFC, 19% ROE, high leverage | **P/B** (anchored to **ROE**) | "For an NBFC, debt is raw material and cash is working capital, so EV is meaningless. Because loan books are carried near fair value, P/B anchored against ROE vs cost of equity is the cleanest gauge." |
+| **KaryaFlow Cloud Pvt Ltd** | B2B SaaS, 45% revenue growth, EBITDA-negative | **EV/Sales** (or **EV/ARR**) | "KaryaFlow is reinvesting heavily in sales & R&D to capture market share, making EBITDA and PAT negative. EV/Sales captures top-line scale; I'll pair it with gross margin and unit economics to check path to profit." |
+| **Vanaura Naturals Ltd** | Asset-light D2C/FMCG, debt-free, 22% PAT margin | **P/E** (or **EV/EBITDA**) | "Vanaura is profitable, asset-light, and virtually debt-free, so interest and D&A distortions are minimal. Forward P/E directly values earnings power per share and links cleanly to payout and ROE." |
+| **AakashTel Fibre Infra Ltd** | Telecom tower/fibre operator, huge capex, varying asset lives | **EV/EBIT** (plus **EV/EBITDA-Capex**) | "Depreciation here reflects real economic wear-and-tear on fibre and towers, and peers use different useful-life assumptions. EV/EBIT—or EV/(EBITDA minus maintenance capex)—avoids overvaluing capex-heavy peers." |
+
+---
+
+## L2 Worked examples
+
+<WorkedExample title="WE1 — Consistency in Action: Computing EV/EBITDA and P/E" time="2 min" difficulty="easy">
+
+**Problem:** **Meghdoot Auto Components Ltd** trades at ₹480 per share with 5 crore diluted shares. It has ₹620 crore of total debt, ₹140 crore of cash, and ₹20 crore of minority interest. Last twelve months' EBITDA is ₹450 crore and PAT is ₹200 crore. Compute (a) EV/EBITDA and (b) P/E.
+
+**Solution:**
+1. Compute Market Capitalisation (Equity Value):
+   $$\text{Market Cap} = 480 \times 5 = ₹2,400\text{ crore}$$
+2. Compute Enterprise Value (using `ev_from_equity`):
+   $$\text{EV} = 2,400 + 620 + 20 - 140 = ₹2,900\text{ crore}$$
+3. Pair EV with pre-financing EBITDA:
+   $$\text{EV/EBITDA} = \frac{2,900}{450} = 6.44\text{x}$$
+4. Pair Share Price with post-financing EPS ($\text{EPS} = 200 / 5 = ₹40$):
+   $$\text{P/E} = \frac{480}{40} = 12.00\text{x}$$
+
+<Result expr="round(multiple(ev_from_equity(2400, 620, 140, minorities=20), 450), 2)" value={6.44} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="WE2 — Justified P/E and PEG from ROE, Payout, and Cost of Equity" time="3 min" difficulty="medium">
+
+**Problem:** **Navrang Consumer Products Ltd** earns a stable ROE of 18%, pays out 50% of its earnings as dividends, and has a cost of equity ($R_e$) of 13%. If the stock currently trades at 18.0x trailing P/E, compute its (a) sustainable growth rate, (b) justified trailing P/E, and (c) current PEG ratio.
+
+**Solution:**
+1. Sustainable growth rate $g$:
+   $$g = \text{ROE} \times (1 - \text{Payout}) = 0.18 \times (1 - 0.50) = 0.09 = 9.0\%$$
+2. Justified Forward P/E:
+   $$\text{Forward P/E} = \frac{\text{Payout}}{R_e - g} = \frac{0.50}{0.13 - 0.09} = 12.50\text{x}$$
+3. Justified Trailing P/E:
+   $$\text{Trailing P/E} = 12.50 \times (1 + 0.09) = 13.625\text{x} \approx 13.62\text{x}$$
+4. Current PEG at 18.0x trailing P/E and 9% growth:
+   $$\text{PEG} = \frac{18.0}{9.0} = 2.00\text{x}$$
+   Navrang trades at a premium to its justified P/E (18.0x vs 13.62x).
+
+<Result expr="round(0.50 * (1 + retention_growth(0.18, 0.50)) / (0.13 - retention_growth(0.18, 0.50)), 2)" value={13.62} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="WE3 — Justified EV/EBITDA from FCF Conversion" time="4 min" difficulty="medium">
+
+**Problem:** **Vindhya Cement & Infra Ltd** projects Year 1 Revenue of ₹1,000 crore, EBITDA of ₹250 crore, D&A of ₹60 crore, Capex of ₹80 crore, and an increase in NWC of ₹15 crore. The corporate tax rate is 25%, WACC is 11%, and perpetual growth $g$ is 5%. What is Vindhya's justified EV/EBITDA multiple?
+
+**Solution:**
+1. Compute Year 1 EBIT:
+   $$\text{EBIT} = \text{EBITDA} - \text{D\&A} = 250 - 60 = ₹190\text{ crore}$$
+2. Compute Year 1 FCFF:
+   $$\text{FCFF} = \text{EBIT}(1 - t) + \text{D\&A} - \text{Capex} - \Delta\text{NWC} = 190(0.75) + 60 - 80 - 15 = 142.5 + 60 - 95 = ₹107.5\text{ crore}$$
+3. Compute FCF conversion:
+   $$\text{FCFF / EBITDA} = \frac{107.5}{250} = 43.0\%$$
+4. Compute Justified EV/EBITDA:
+   $$\text{Justified EV/EBITDA} = \frac{0.43}{0.11 - 0.05} = \frac{0.43}{0.06} = 7.17\text{x}$$
+
+<Result expr="round((fcff(190, 0.25, 60, 80, 15) / 250) / (0.11 - 0.05), 2)" value={7.17} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="WE4 — Valuing an Indian NBFC with Justified P/B" time="3 min" difficulty="medium">
+
+**Problem:** **DhanRekha FinServe Ltd** has ₹1,600 crore of book equity across 10 crore shares (BVPS = ₹160). It expects to sustain an ROE of 18% and long-term growth of 7.5%, with a cost of equity of 13.5%. What is DhanRekha's justified P/B multiple and implied share price?
+
+**Solution:**
+1. Compute Justified P/B:
+   $$\text{Justified P/B} = \frac{\text{ROE} - g}{R_e - g} = \frac{0.18 - 0.075}{0.135 - 0.075} = \frac{0.105}{0.060} = 1.75\text{x}$$
+2. Multiply by Book Value per Share (₹160):
+   $$\text{Implied Share Price} = 160 \times 1.75 = ₹280$$
+
+<Result expr="(1600 / 10) * ((0.18 - 0.075) / (0.135 - 0.075))" value={280} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="WE5 — Two Peers at 10x EV/EBITDA: Which Is Actually Cheaper?" time="4 min" difficulty="hard">
+
+**Problem:** Both **Pragati Industrial Ltd** and **Shakti Heavy Engg Ltd** trade at **10.0x EV/EBITDA**, with ₹300 crore of Year 1 EBITDA each (so EV = ₹3,000 crore each) and a 25% tax rate.
+- **Pragati**: D&A = ₹50 crore, Capex = ₹55 crore, $\Delta$NWC = ₹10 crore.
+- **Shakti**: D&A = ₹90 crore, Capex = ₹120 crore, $\Delta$NWC = ₹20 crore.
+Compare their EV/FCFF multiples to determine which company is cheaper on cash flow.
+
+**Solution:**
+1. **Pragati FCFF**:
+   - $\text{EBIT} = 300 - 50 = ₹250\text{ crore}$
+   - $\text{FCFF} = 250(0.75) + 50 - 55 - 10 = 187.5 + 50 - 65 = ₹172.5\text{ crore}$ (57.5% FCF conversion)
+   - $\text{EV/FCFF} = 3,000 / 172.5 = 17.39\text{x}$
+2. **Shakti FCFF**:
+   - $\text{EBIT} = 300 - 90 = ₹210\text{ crore}$
+   - $\text{FCFF} = 210(0.75) + 90 - 120 - 20 = 157.5 + 90 - 140 = ₹107.5\text{ crore}$ (35.8% FCF conversion)
+   - $\text{EV/FCFF} = 3,000 / 107.5 = 27.91\text{x}$
+
+Even though both trade at 10.0x EV/EBITDA, **Pragati is significantly cheaper** (17.39x EV/FCFF vs 27.91x) because it converts much more EBITDA into free cash flow.
+
+<Result expr="round(3000 / fcff(250, 0.25, 50, 55, 10), 2)" value={17.39} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="WE6 — Sanity-Checking EV/Sales for a High-Growth SaaS Firm" time="3 min" difficulty="medium">
+
+**Problem:** **KaryaFlow Cloud Pvt Ltd** generates ₹120 crore of current revenue and is EBITDA-negative. It expects revenue to grow at 30% CAGR for 5 years. At Year 5 maturity, it targets a 25% EBITDA margin and 70% FCFF-to-EBITDA conversion, with WACC = 13% and terminal growth $g$ = 5%. What is the present value (today) EV/Sales multiple implied by these fundamentals?
+
+**Solution:**
+1. Year 5 Revenue:
+   $$\text{Revenue}_5 = 120 \times (1.30)^5 = ₹445.55\text{ crore}$$
+2. Mature Justified EV/Sales at Year 5:
+   $$\text{EV/Sales}_5 = \frac{0.25 \times 0.70}{0.13 - 0.05} = \frac{0.175}{0.08} = 2.1875\text{x}$$
+3. Year 5 Terminal EV and Present Value today (discounted at 13% WACC):
+   $$\text{EV}_5 = 445.55 \times 2.1875 = ₹974.64\text{ crore}$$
+   $$\text{EV}_0 = \frac{974.64}{(1.13)^5} = ₹529.00\text{ crore}$$
+4. Implied EV/Sales today:
+   $$\text{Implied EV/Sales}_0 = \frac{529.00}{120} = 4.41\text{x}$$
+
+<Result expr="round(((120 * (1.30**5) * (0.25 * 0.70 / (0.13 - 0.05))) / (1.13**5)) / 120, 2)" value={4.41} unit="x" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Watch out for these 5 traps">
+
+1. **Mixing EV and Equity metrics**: Writing EV/PAT or Market Cap/EBITDA. Always check whether the denominator is pre-interest (pairs with EV) or post-interest (pairs with Market Cap / Price).
+2. **Ignoring capex in EV/EBITDA**: Assuming two firms at 8x EV/EBITDA are equally valued when one spends 5% of sales on maintenance capex and the other spends 20%.
+3. **Using EV/EBITDA for Indian banks/NBFCs**: Treating customer deposits or RBI borrowings like corporate debt and subtracting CRR/SLR cash. Always switch to **P/B vs ROE** (and P/E) for financials.
+4. **Comparing EV/Sales without checking margins**: A 4x EV/Sales SaaS business with 80% gross margin is not comparable to a 4x EV/Sales e-commerce marketplace with 15% gross margin.
+5. **Forgetting Ind AS 116 lease consistency**: Under Ind AS 116, operating leases sit in Debt (raising EV) and lease cost sits in D&A + Interest (raising EBITDA). Make sure all peers in a comp table follow the same accounting treatment.
+
+</Callout>
+
+## Practice questions
+
+<PracticeSet lesson="m2-valuation-multiples" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-valuation-multiples" />
+
+## L3 Interview angle
+
+In PS interviews, multiple questions rarely stop at definitions. Expect the interviewer to give you **two numbers that look identical on the surface**—like two peers at 10x EV/EBITDA or two banks at 2.0x P/B—and ask: *"Which one would you buy, and what else do you need to check?"* Always answer in a structured 3-step order: (1) **cash conversion & capex** (FCFF/EBITDA), (2) **growth & capital efficiency** (ROIC vs WACC, or ROE vs $R_e$), and (3) **accounting & risk** (one-offs, lease treatment, leverage, and cyclicality).
+
+<InterviewAngle lesson="m2-valuation-multiples" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "damodaran-online", note: "Relative valuation lectures and sector multiple datasets" },
+  { link: "zerodha-varsity", note: "Fundamental analysis modules on financial ratios and equity valuation" },
+  { link: "wall-street-prep", note: "Guides on EV/EBITDA, P/E, P/B, and trading comps multiples" },
+  { link: "cfi-resources", note: "Valuation multiples overview and Gordon growth derivations" }
+]} />

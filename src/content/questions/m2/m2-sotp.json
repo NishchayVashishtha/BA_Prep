@@ -1,0 +1,494 @@
+{
+  "lesson": "m2-sotp",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-sotp-p01",
+      "module": "m2",
+      "topic": "segment valuation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A two-division Indian group has a Pharma division (EBITDA ₹150 crore, peer multiple 12.0x EV/EBITDA) and an Auto Components division (EBITDA ₹200 crore, peer multiple 7.5x EV/EBITDA). Ignoring corporate costs, what is the combined Enterprise Value in ₹ crore?",
+      "answer": 3300,
+      "check": "150*12.0 + 200*7.5",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Value each segment separately using its own peer EV/EBITDA multiple, then add the two EVs.",
+      "solutionSteps": [
+        "Pharma EV = 150 × 12.0 = ₹1,800 crore.",
+        "Auto Components EV = 200 × 7.5 = ₹1,500 crore.",
+        "Combined EV = 1,800 + 1,500 = ₹3,300 crore."
+      ],
+      "commonMistake": "Averaging the two multiples (9.75x) and applying that to total EBITDA (350 × 9.75 = ₹3,412.5 crore), which overweights the larger, lower-multiple division.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["sotp", "segment-multiples"]
+    },
+    {
+      "id": "m2-sotp-p02",
+      "module": "m2",
+      "topic": "corporate overheads",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A group's Chemicals division has EBITDA of ₹240 crore (valued at 9.0x EV/EBITDA) and its Engineering division has EBITDA of ₹100 crore (valued at 13.0x EV/EBITDA). Unallocated corporate costs are ₹40 crore per year, capitalised at 10.0x. What is the Total Enterprise Value in ₹ crore?",
+      "answer": 3060,
+      "check": "240*9.0 + 100*13.0 - 40*10.0",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Add the two segment EVs and subtract the capitalised corporate overhead.",
+      "solutionSteps": [
+        "Chemicals EV = 240 × 9.0 = ₹2,160 crore.",
+        "Engineering EV = 100 × 13.0 = ₹1,300 crore.",
+        "Capitalised Corporate Costs = 40 × 10.0 = ₹400 crore.",
+        "Total EV = 2,160 + 1,300 − 400 = ₹3,060 crore."
+      ],
+      "commonMistake": "Forgetting to subtract unallocated corporate costs or adding them instead of deducting them.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["sotp", "corporate-costs"]
+    },
+    {
+      "id": "m2-sotp-p03",
+      "module": "m2",
+      "topic": "holding company discount",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A listed holding company owns a 55% stake in a listed subsidiary whose total market capitalisation is ₹3,200 crore. If you apply a 20% holding-company discount, what is the attributed value of this stake in ₹ crore?",
+      "answer": 1408,
+      "check": "0.55*3200*(1 - 0.20)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Multiply the parent's ownership percentage by the subsidiary's market cap, then multiply by (1 − discount).",
+      "solutionSteps": [
+        "Gross stake value = 55% × ₹3,200 crore = ₹1,760 crore.",
+        "Apply 20% holding discount: 1,760 × (1 − 0.20) = ₹1,408 crore."
+      ],
+      "commonMistake": "Applying the 20% discount to the 55% ownership percentage (35%) instead of multiplying by (1 − 0.20).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["sotp", "holding-discount"]
+    },
+    {
+      "id": "m2-sotp-p04",
+      "module": "m2",
+      "topic": "when SOTP fits",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "For which of the following companies is a Sum-of-the-Parts (SOTP) valuation LEAST necessary?",
+      "options": [
+        "A listed holding company owning stakes in three listed subsidiaries across banking, steel, and power",
+        "A pure-play regional cement manufacturer operating five identical plants in southern India",
+        "A conglomerate planning to demerge its high-growth software arm from its mature textiles division",
+        "A diversified group with an industrial business and an NBFC lending subsidiary"
+      ],
+      "correctIndex": 1,
+      "hint": "SOTP adds value when divisions have different economics, multiples, or ownership structures.",
+      "solutionSteps": [
+        "A pure-play regional cement company has one business model, one set of peers, and uniform capital intensity.",
+        "A single DCF or EV/EBITDA peer multiple works cleanly without needing SOTP."
+      ],
+      "commonMistake": "Thinking every company with multiple factories or regions requires SOTP—multiple plants in the same industry still share one peer multiple.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["sotp", "intuition"]
+    },
+    {
+      "id": "m2-sotp-p05",
+      "module": "m2",
+      "topic": "full SOTP equity bridge",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A group has: (1) Wholly owned Packaging division with EBITDA ₹160 crore at 10.0x EV/EBITDA; (2) Wholly owned Cloud division with Revenue ₹500 crore at 2.5x EV/Revenue; (3) Unallocated corporate cost ₹25 crore/year at 10.0x; (4) A 25% stake in a listed associate (market cap ₹1,200 crore) valued at a 20% holding discount; (5) Total debt ₹500 crore and cash ₹110 crore. What is the SOTP Equity Value in ₹ crore?",
+      "answer": 2450,
+      "check": "160*10.0 + 500*2.5 - 25*10.0 + 0.25*1200*(1 - 0.20) - (500 - 110)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Sum segment EVs, subtract capitalised corporate cost, add discounted associate stake, and subtract net debt.",
+      "solutionSteps": [
+        "Packaging EV = 160 × 10.0 = ₹1,600 crore; Cloud EV = 500 × 2.5 = ₹1,250 crore.",
+        "Less Corporate Cost = −25 × 10.0 = −₹250 crore.",
+        "Add Associate Stake = 0.25 × 1,200 × 0.80 = ₹240 crore.",
+        "Gross SOTP = 1,600 + 1,250 − 250 + 240 = ₹2,840 crore.",
+        "Less Net Debt (500 − 110 = ₹390 crore) → SOTP Equity Value = 2,840 − 390 = ₹2,450 crore."
+      ],
+      "commonMistake": "Adding cash instead of subtracting net debt, or forgetting the 20% holding discount on the associate stake.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["sotp", "net-debt-bridge"]
+    },
+    {
+      "id": "m2-sotp-p06",
+      "module": "m2",
+      "topic": "financial services subsidiary",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An Indian group has 12 crore shares and two wholly owned businesses: (1) Manufacturing with EBITDA ₹220 crore (valued at 8.5x EV/EBITDA) and Manufacturing net debt of ₹370 crore; (2) An NBFC subsidiary with Book Value of ₹600 crore, valued at 2.4x P/B (which already represents Equity Value). What is the implied SOTP value per share in ₹?",
+      "answer": 245,
+      "check": "(220*8.5 - 370 + 600*2.4) / 12",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Convert Manufacturing EV to Equity Value by subtracting Manufacturing net debt, then add NBFC Equity Value directly, and divide by shares.",
+      "solutionSteps": [
+        "Manufacturing EV = 220 × 8.5 = ₹1,870 crore; Manufacturing Equity = 1,870 − 370 = ₹1,500 crore.",
+        "NBFC Equity Value = 600 × 2.4 = ₹1,440 crore (P/B gives Equity Value directly).",
+        "Total Equity Value = 1,500 + 1,440 = ₹2,940 crore.",
+        "Implied Value per Share = 2,940 / 12 = ₹245.00."
+      ],
+      "commonMistake": "Treating the NBFC's P/B value as Enterprise Value or subtracting the NBFC's borrowings from Manufacturing EV.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 105,
+      "tags": ["sotp", "nbfc", "p-b"]
+    },
+    {
+      "id": "m2-sotp-p07",
+      "module": "m2",
+      "topic": "double-counting trap",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A parent owns 70% of a listed subsidiary. An analyst includes 100% of the subsidiary's EBITDA in the consolidated segment EV table, subtracts consolidated net debt, and ALSO adds 70% of the subsidiary's market cap as an equity investment. What error did the analyst make?",
+      "options": [
+        "Understated parent equity value by omitting minority interest",
+        "Double-counted the subsidiary—once in consolidated EV and again via its market cap",
+        "Applied too high a holding discount to the subsidiary",
+        "Used P/B instead of EV/EBITDA for the subsidiary"
+      ],
+      "correctIndex": 1,
+      "hint": "If a subsidiary is already inside the consolidated EV, its value is already counted.",
+      "solutionSteps": [
+        "Including 100% of the subsidiary's EBITDA and net debt already captures 100% of the subsidiary's equity value (requiring only a Minority Interest deduction for the 30% not owned).",
+        "Adding 70% of the subsidiary's market cap on top counts the parent's share twice."
+      ],
+      "commonMistake": "Mixing the consolidated-EV approach and the market-cap-stake approach for the same listed subsidiary.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["sotp", "double-counting"]
+    },
+    {
+      "id": "m2-sotp-p08",
+      "module": "m2",
+      "topic": "minority interest adjustment",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A parent consolidates a 75%-owned subsidiary. Combined segment EV (including 100% of both parent and subsidiary) is 300 × 10.0x + 100 × 12.0x = ₹4,200 crore. Consolidated net debt is ₹600 crore, and the balance sheet / market value of Minority Interest (the 25% outside stake) is ₹360 crore. What is the Parent SOTP Equity Value in ₹ crore?",
+      "answer": 3240,
+      "check": "300*10 + 100*12 - 600 - 360",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Parent Equity Value = Consolidated EV − Consolidated Net Debt − Minority Interest.",
+      "solutionSteps": [
+        "Consolidated EV = 3,000 + 1,200 = ₹4,200 crore.",
+        "Subtract Consolidated Net Debt (₹600 crore) → Total Consolidated Equity = ₹3,600 crore.",
+        "Subtract Minority Interest (₹360 crore) → Parent SOTP Equity Value = ₹3,240 crore."
+      ],
+      "commonMistake": "Forgetting to subtract Minority Interest after including 100% of a partially owned subsidiary's EBITDA.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["sotp", "minority-interest"]
+    },
+    {
+      "id": "m2-sotp-p09",
+      "module": "m2",
+      "topic": "implied conglomerate discount",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Your SOTP model yields an undiscounted Equity Value of ₹500 per share for a diversified Indian group, while the stock trades at ₹385 per share on the NSE. What implied conglomerate discount (in %) is the market applying?",
+      "answer": 23,
+      "check": "(500 - 385) / 500 * 100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Discount % = (SOTP Value − Market Price) / SOTP Value × 100.",
+      "solutionSteps": [
+        "Rupee discount = 500 − 385 = ₹115 per share.",
+        "Implied conglomerate discount = 115 / 500 × 100 = 23.0%."
+      ],
+      "commonMistake": "Dividing by the market price (115 / 385 = 29.9%, which is the upside to SOTP) instead of dividing by the SOTP value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["sotp", "conglomerate-discount"]
+    },
+    {
+      "id": "m2-sotp-p10",
+      "module": "m2",
+      "topic": "corporate cost allocation",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A group has Division A (EBITDA ₹300 crore, 8.0x EV/EBITDA), Division B (EBITDA ₹150 crore, 15.0x EV/EBITDA), and ₹45 crore of corporate overhead. Method 1 capitalises corporate overhead separately at 10.0x. Method 2 allocates ₹30 crore to Division A and ₹15 crore to Division B before applying segment multiples. By how many ₹ crore is Method 1's Total EV higher than Method 2's Total EV?",
+      "answer": 15,
+      "check": "(300*8 + 150*15 - 45*10) - ((300-30)*8 + (150-15)*15)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Compute Total EV under both methods and take Method 1 minus Method 2.",
+      "solutionSteps": [
+        "Method 1 EV = (300 × 8) + (150 × 15) − (45 × 10) = 2,400 + 2,250 − 450 = ₹4,200 crore.",
+        "Method 2 EV = (270 × 8) + (135 × 15) = 2,160 + 2,025 = ₹4,185 crore.",
+        "Difference = 4,200 − 4,185 = ₹15 crore."
+      ],
+      "commonMistake": "Assuming the two methods always give the exact same Total EV—they only match if the weighted average multiple applied to allocated costs equals the standalone corporate multiple.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": ["sotp", "corporate-costs"]
+    },
+    {
+      "id": "m2-sotp-p11",
+      "module": "m2",
+      "topic": "holding discount rationale",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following is NOT a valid economic reason why a holding company trades at a discount to the market value of its listed subsidiary stakes?",
+      "options": [
+        "Capital gains tax leakage if the holding company sells shares in the subsidiary",
+        "Parent shareholders lack direct control over the subsidiary's cash flows and dividend policy",
+        "Risk that the parent allocates subsidiary cash into lower-return unlisted ventures",
+        "Accounting rules require holding companies to record listed associate stakes at zero on the balance sheet"
+      ],
+      "correctIndex": 3,
+      "hint": "Think about tax, cash access, governance, and capital allocation versus accounting rules.",
+      "solutionSteps": [
+        "Tax leakage, lack of direct cash control, and capital-allocation/governance risk are all real economic drivers of a holding discount.",
+        "Accounting rules do not force listed associate stakes to be recorded at zero."
+      ],
+      "commonMistake": "Confusing book-value accounting treatment with the economic drivers of a market holding discount.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["sotp", "holding-discount"]
+    },
+    {
+      "id": "m2-sotp-p12",
+      "module": "m2",
+      "topic": "conglomerate discount sensitivity",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using the table below for a group with Net Debt of ₹910 crore and 20 crore shares, compute the SOTP Value per Share (in ₹) after applying a 15% conglomerate discount to the Base SOTP Equity Value.",
+      "data": {
+        "kind": "table",
+        "title": "Group Segment & Stake Summary",
+        "columns": ["Component", "Basis", "Multiple / Discount"],
+        "rows": [
+          ["Steel Division", "EBITDA ₹400 cr", "6.5x EV/EBITDA"],
+          ["IT Services Division", "EBITDA ₹120 cr", "18.0x EV/EBITDA"],
+          ["Corporate Overhead", "Cost ₹30 cr/yr", "10.0x multiple"],
+          ["Listed Associate (40% stake)", "Market Cap ₹1,500 cr", "25% holding discount"]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 170,
+      "check": "(400*6.5 + 120*18.0 - 30*10.0 + 0.40*1500*(1-0.25) - 910) * (1 - 0.15) / 20",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Calculate Gross SOTP, subtract Net Debt to get Base Equity Value, apply the 15% discount, then divide by 20 crore shares.",
+      "solutionSteps": [
+        "Steel EV = 400 × 6.5 = ₹2,600 crore; IT Services EV = 120 × 18.0 = ₹2,160 crore.",
+        "Less Corporate Overhead = −30 × 10.0 = −₹300 crore.",
+        "Listed Associate = 0.40 × 1,500 × (1 − 0.25) = ₹450 crore.",
+        "Base SOTP Equity Value = (2,600 + 2,160 − 300 + 450) − 910 = 4,910 − 910 = ₹4,000 crore.",
+        "After 15% conglomerate discount: 4,000 × 0.85 = ₹3,400 crore → ₹3,400 / 20 = ₹170.00 per share."
+      ],
+      "commonMistake": "Applying the 15% conglomerate discount to Gross EV before subtracting Net Debt, which shrinks debt as well.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": ["sotp", "sensitivity"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-sotp-q01",
+      "module": "m2",
+      "topic": "SOTP purpose",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is Sum-of-the-Parts (SOTP) preferred over a single blended EV/EBITDA multiple for a conglomerate?",
+      "options": [
+        "SOTP eliminates the need to subtract net debt when computing equity value",
+        "Each division has different growth, margin, and risk, so each warrants its own peer multiple",
+        "SOTP always produces a higher valuation than a consolidated DCF",
+        "SOTP ignores corporate headquarters expenses"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about why a cement business and a software business should not share the same multiple.",
+      "solutionSteps": [
+        "Different industries trade at different multiples because of differences in growth, capital intensity, and margins.",
+        "SOTP matches each division to its proper peer group."
+      ],
+      "commonMistake": "Believing SOTP is used simply to inflate a target company's valuation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sotp", "intuition"]
+    },
+    {
+      "id": "m2-sotp-q02",
+      "module": "m2",
+      "topic": "per-share SOTP",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A group has Division 1 (EBITDA ₹140 crore at 11.0x EV/EBITDA) and Division 2 (EBITDA ₹80 crore at 8.0x EV/EBITDA). Total debt is ₹300 crore, cash is ₹80 crore, and there are 10 crore shares. Assuming zero corporate overhead, what is the SOTP value per share in ₹?",
+      "answer": 196,
+      "check": "implied_price(140*11 + 80*8, 300, 80, 10)",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Sum the two segment EVs, subtract Net Debt (300 − 80), and divide by 10 crore shares.",
+      "solutionSteps": [
+        "Total EV = (140 × 11) + (80 × 8) = 1,540 + 640 = ₹2,180 crore.",
+        "Net Debt = 300 − 80 = ₹220 crore → Equity Value = 2,180 − 220 = ₹1,960 crore.",
+        "Value per Share = 1,960 / 10 = ₹196.00."
+      ],
+      "commonMistake": "Subtracting gross debt (₹300 crore) without netting off cash (₹80 crore).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["sotp", "net-debt-bridge"]
+    },
+    {
+      "id": "m2-sotp-q03",
+      "module": "m2",
+      "topic": "associate stake valuation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A conglomerate holds a 30% stake in a listed associate whose market capitalisation is ₹4,000 crore. Applying a 25% holding discount, what value (in ₹ crore) should be added to the conglomerate's SOTP?",
+      "answer": 900,
+      "check": "0.30*4000*(1 - 0.25)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Stake Value = Ownership % × Market Cap × (1 − Holding Discount).",
+      "solutionSteps": [
+        "Gross stake value = 30% × ₹4,000 crore = ₹1,200 crore.",
+        "Less 25% holding discount: 1,200 × 0.75 = ₹900 crore."
+      ],
+      "commonMistake": "Adding the full ₹1,200 crore without applying the holding discount.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sotp", "holding-discount"]
+    },
+    {
+      "id": "m2-sotp-q04",
+      "module": "m2",
+      "topic": "segment metric selection",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A diversified Indian group has a Cement arm, a mature Logistics arm, and a wholly owned NBFC lending arm. Which set of multiples is most appropriate across the three segments?",
+      "options": [
+        "EV/EBITDA for Cement, EV/EBITDA for Logistics, and P/B or P/E for the NBFC",
+        "EV/EBITDA for all three segments for consistency",
+        "P/B for Cement, EV/Revenue for Logistics, and EV/EBITDA for the NBFC",
+        "EV/Revenue for all three segments"
+      ],
+      "correctIndex": 0,
+      "hint": "For banks and NBFCs, debt is raw material rather than capital structure, so EV/EBITDA does not work.",
+      "solutionSteps": [
+        "Cement and Logistics are operating businesses where EV/EBITDA is standard.",
+        "NBFCs are valued on Equity Value multiples such as P/B or P/E."
+      ],
+      "commonMistake": "Using EV/EBITDA for an NBFC or bank subsidiary.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sotp", "nbfc"]
+    },
+    {
+      "id": "m2-sotp-q05",
+      "module": "m2",
+      "topic": "corporate overhead impact",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An analyst builds an SOTP model for a group with ₹50 crore of annual unallocated corporate head-office expenses, but forgets to include them. If the appropriate capitalisation multiple for corporate overheads is 9.5x, by how many ₹ crore did the analyst overstate Equity Value?",
+      "answer": 475,
+      "check": "50*9.5",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Capitalised corporate cost = Annual Corporate Cost × Multiple.",
+      "solutionSteps": [
+        "PV of corporate costs = 50 × 9.5 = ₹475 crore.",
+        "Omitting this negative line item overstates both Enterprise Value and Equity Value by ₹475 crore."
+      ],
+      "commonMistake": "Thinking ₹50 crore of overhead only reduces Equity Value by ₹50 crore (one year's expense) rather than its capitalised multi-year value.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["sotp", "corporate-costs"]
+    },
+    {
+      "id": "m2-sotp-q06",
+      "module": "m2",
+      "topic": "combining EV and Equity segments",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A group owns 100% of a Logistics business (EBITDA ₹180 crore, 10.0x EV/EBITDA, Logistics net debt ₹200 crore) and 100% of an NBFC (Book Value ₹500 crore, 2.0x P/B). What is the total SOTP Equity Value in ₹ crore?",
+      "answer": 2600,
+      "check": "(180*10 - 200) + 500*2.0",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Compute Logistics Equity Value (EV − Net Debt), then add NBFC Equity Value directly.",
+      "solutionSteps": [
+        "Logistics EV = 180 × 10.0 = ₹1,800 crore → Logistics Equity = 1,800 − 200 = ₹1,600 crore.",
+        "NBFC Equity = 500 × 2.0 = ₹1,000 crore.",
+        "Total SOTP Equity Value = 1,600 + 1,000 = ₹2,600 crore."
+      ],
+      "commonMistake": "Adding ₹1,800 crore + ₹1,000 crore without subtracting the ₹200 crore Logistics net debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["sotp", "net-debt-bridge"]
+    },
+    {
+      "id": "m2-sotp-q07",
+      "module": "m2",
+      "topic": "persistent SOTP discount",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A conglomerate's SOTP value is 30% above its current share price, yet the stock has traded at that discount for five years. Which factor best explains why the gap can persist?",
+      "options": [
+        "Investors fear poor capital allocation, tax friction on divestments, and lack of a demerger catalyst",
+        "The stock exchange caps conglomerate share prices at 70% of book value",
+        "SOTP valuations always double-count depreciation",
+        "Listed conglomerates are prohibited from paying dividends"
+      ],
+      "correctIndex": 0,
+      "hint": "Market discounts persist when there is no catalyst to unlock value and structural frictions remain.",
+      "solutionSteps": [
+        "Without a catalyst like a demerger, spin-off, or asset sale, investors continue pricing in capital-allocation risk, tax leakage, and governance concerns.",
+        "Hence, a conglomerate discount can persist for years."
+      ],
+      "commonMistake": "Assuming any discount to SOTP is an automatic short-term arbitrage.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["sotp", "conglomerate-discount"]
+    },
+    {
+      "id": "m2-sotp-q08",
+      "module": "m2",
+      "topic": "conglomerate discount sensitivity",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A conglomerate has an undiscounted Base SOTP Equity Value of ₹6,000 crore and 25 crore shares. The stock currently trades at ₹160 per share. If you apply a 20% conglomerate discount to the Base SOTP Equity Value, what is the implied % upside from the current ₹160 share price?",
+      "answer": 20,
+      "check": "pct_change(160, (6000*(1 - 0.20))/25)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "First find the discounted SOTP value per share, then compute the percentage change from ₹160.",
+      "solutionSteps": [
+        "Discounted SOTP Equity Value = 6,000 × (1 − 0.20) = ₹4,800 crore.",
+        "Discounted Value per Share = 4,800 / 25 = ₹192.00.",
+        "Implied upside vs ₹160 = (192 − 160) / 160 × 100 = 20.0%."
+      ],
+      "commonMistake": "Comparing the undiscounted ₹240/share (+50%) or dividing by ₹192 instead of ₹160.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["sotp", "sensitivity"]
+    }
+  ]
+}

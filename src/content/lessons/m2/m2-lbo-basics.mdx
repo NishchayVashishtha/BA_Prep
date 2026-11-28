@@ -1,0 +1,297 @@
+---
+id: m2-lbo-basics
+module: m2
+title: LBO Basics
+priority: P1
+estMinutes: 55
+prerequisites: ["m2-capital-budgeting", "m2-ev-equity-bridge"]
+days: [5]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Understand how leveraged buyouts use debt, cash-flow sweep, and operational growth to amplify sponsor equity returns, and how to build a 5-minute paper LBO.
+---
+
+## TL;DR
+
+<TLDR>
+
+- A **leveraged buyout (LBO)** is the acquisition of a company using a small portion of private equity (**sponsor equity**) and a large portion of **borrowed money (debt)**, where the target's own cash flows pay down the debt over a 4–7 year holding period.
+- **Sources & Uses** must balance: $\text{Total Uses} = \text{Purchase of Equity} + \text{Refinance Existing Debt} + \text{Fees}$, funded by $\text{Total Sources} = \text{Existing Cash} + \text{New Debt Tranches} + \text{Sponsor Equity (plug)}$.
+- **Returns** are measured by **MOIC** ($\frac{\text{Exit Equity}}{\text{Entry Equity}}$) and **IRR** ($\text{MOIC}^{1/n} - 1$ when there are no interim dividends).
+- **Value-creation bridge** decomposes total equity gain into three levers: **EBITDA growth** ($\Delta \text{EBITDA} \times M_{\text{entry}}$), **multiple expansion** ($\Delta M \times \text{EBITDA}_{\text{exit}}$), and **deleveraging** ($\text{Net Debt}_{\text{entry}} - \text{Net Debt}_{\text{exit}}$).
+- **Ideal LBO target**: steady, predictable cash flows, low capex, strong market position, low initial leverage, and clear operational or margin upside.
+- In India, RBI rules restrict domestic commercial banks from funding equity acquisitions, so PE funds rely on HoldCo structures, NBFCs, or Non-Convertible Debentures (NCDs).
+
+</TLDR>
+
+## Learning objectives
+
+- Explain the core mechanics of a leveraged buyout from entry to exit using a simple balance-sheet intuition.
+- Construct a balanced **Sources and Uses** table including debt tranches, existing debt refinancing, transaction fees, and the sponsor equity plug.
+- Compute **MOIC** and **IRR** from entry price, debt paydown, and exit multiple, and use mental IRR benchmarks for 3-year and 5-year holds.
+- Decompose sponsor equity gains into **EBITDA growth**, **multiple expansion**, and **deleveraging**.
+- Build a **5-minute paper LBO** on paper without Excel, and explain how Indian PE acquisition finance differs from US/European LBOs.
+- Identify what makes a business a strong LBO candidate and what operational or financial shocks can break returns.
+
+## Why this matters at PS
+
+At an advisory firm like Preferred Square, Business Analysts support M&A, private equity due diligence, and valuation engagements. When a PE fund evaluates a mid-market Indian company, they do not just ask "What is the DCF value?" (see <L id="m2-dcf-step-by-step">DCF step by step</L>)—they ask "What is the maximum price we can pay today and still earn a 20%+ IRR?" That question is an LBO model. Even if you are not building a full 3-statement LBO in Excel, interviewers routinely test LBO intuition, Sources & Uses, value-creation bridges, and 5-minute paper LBOs to check whether you understand how debt, cash flow, and enterprise value interact.
+
+## L0 Intuition
+
+Think of buying a ₹ 1 crore apartment as an investment:
+1. You put in ₹ 30 lakh of your own money (**sponsor equity**) and borrow ₹ 70 lakh from a bank (**debt**).
+2. You rent out the apartment. After paying maintenance and interest, the net rental cash flow pays down the bank loan every year (**cash-flow sweep**).
+3. Five years later, you sell the apartment for ₹ 1.30 crore. Suppose the remaining bank loan is now ₹ 45 lakh.
+4. After repaying the ₹ 45 lakh loan, you walk away with ₹ 85 lakh on your ₹ 30 lakh initial cheque—almost **2.83x** your money, even though the property price itself only rose by 30%!
+
+An LBO works the exact same way, except the "apartment" is an operating company, the "rent" is the company's **Levered Free Cash Flow**, and the "buyer" is a private equity (PE) sponsor. Because the debt claim is fixed in rupees, every rupee of operational growth and every rupee of debt repaid flows directly to the equity holder.
+
+<Callout type="hinglish" title="Ek line mein">
+LBO matlab udhaar ke paise se company kharidna, company ke hi cash flow se loan chukana, aur 5 saal baad badhi hui equity value par exit lena. Leverage returns ko multiply karta hai—upar bhi, aur neeche bhi.
+</Callout>
+
+## L1 Mechanics
+
+### 1. How an LBO works: Entry, Hold, Exit
+
+Every LBO has three phases:
+- **Entry (Year 0)**: The PE sponsor acquires the target at an agreed Enterprise Value ($\text{EV}_{\text{entry}} = \text{EBITDA}_0 \times M_{\text{entry}}$). The purchase is funded with a mix of debt (typically 40%–65% of capital in global deals; often lower in India) and sponsor equity.
+- **Holding Period (Years 1 to $n$)**: The company operates normally, but its **Levered Free Cash Flow** (cash flow after interest, taxes, capex, and working capital) is swept to pay down debt principal.
+- **Exit (Year $n$)**: The sponsor sells the company at an exit multiple ($\text{EV}_{\text{exit}} = \text{EBITDA}_n \times M_{\text{exit}}$), repays any remaining net debt, and keeps the residual **Exit Equity**:
+
+$$\text{Exit Equity} = \text{EV}_{\text{exit}} - \text{Net Debt}_{\text{exit}}$$
+
+This is simply the <L id="m2-ev-equity-bridge">EV to Equity Bridge</L> applied at exit.
+
+### 2. Sources and Uses Table
+
+Before any cash-flow projection begins, an LBO model starts with a **Sources and Uses** table at Year 0. Total Sources must equal Total Uses to the last rupee.
+
+| Uses of Funds | Meaning | Sources of Funds | Meaning |
+|---|---|---|---|
+| **Purchase of Equity** | $\text{EV}_{\text{entry}} - \text{Existing Debt} + \text{Existing Cash}$ | **Existing Balance-Sheet Cash** | Target's cash used to help fund the buyout (if not cash-free) |
+| **Refinance Existing Debt** | Paying off target's pre-deal loans | **Senior Debt (Term Loan A/B)** | Lowest-cost, amortising or bullet secured debt |
+| **Advisory & Financing Fees** | Investment banking, legal, DD, and debt arrangement fees | **Subordinated Debt / Mezzanine / NCDs** | Higher-interest junior debt |
+| | | **Sponsor Equity (Plug)** | $\text{Total Uses} - \text{Other Sources}$ |
+
+**Key rules to remember:**
+- If a deal is stated on a **cash-free, debt-free** basis, Purchase of Equity + Refinance Debt - Existing Cash simplifies directly to $\text{EV}_{\text{entry}}$.
+- **Fees** (usually 2%–4% of EV) are a real cash outflow at closing: they sit in **Uses** and increase the required **Sponsor Equity** rupee-for-rupee if debt capacity is capped.
+- **Debt capacity** is usually quoted as a multiple of LTM EBITDA (e.g., 3.5x Senior + 1.5x Mezzanine = 5.0x Total Debt).
+
+### 3. Returns Maths: MOIC and IRR
+
+Private equity funds evaluate deals on two primary metrics (see <L id="m2-capital-budgeting">NPV, IRR & Payback</L> for IRR foundations):
+
+1. **Multiple on Invested Capital (MOIC)** (also called Cash-on-Cash return):
+
+$$\text{MOIC} = \frac{\text{Exit Equity} + \text{Interim Dividends}}{\text{Sponsor Equity Invested}}$$
+
+2. **Internal Rate of Return (IRR)**: When there are no interim cash flows between Year 0 and Year $n$, IRR is simply the compound annual growth rate (CAGR) of the sponsor's equity:
+
+$$\text{IRR} = \left(\text{MOIC}\right)^{1/n} - 1$$
+
+In interviews, you are expected to know these mental **IRR benchmarks** cold:
+
+| MOIC | 3-Year Hold IRR | 5-Year Hold IRR |
+|---|---|---|
+| **2.0x** | ~26.0% | ~14.9% |
+| **2.5x** | ~35.7% | ~20.1% |
+| **3.0x** | ~44.2% | ~24.6% |
+
+Notice why holding period matters: **2.0x in 3 years** (~26% IRR) beats **2.5x in 5 years** (~20% IRR). If an exit slips from Year 4 to Year 6 with the same exit equity, MOIC stays flat while IRR drops sharply.
+
+### 4. The Value-Creation Bridge
+
+Once you compute the total rupee equity gain ($\Delta \text{Equity} = \text{Exit Equity} - \text{Entry Equity}$), interviewers ask *where* that gain came from. The standard **Value-Creation Bridge** splits $\Delta \text{Equity}$ into three exact components:
+
+1. **EBITDA Growth** (operational improvement):
+
+$$\text{EBITDA Growth} = (\text{EBITDA}_{\text{exit}} - \text{EBITDA}_{\text{entry}}) \times M_{\text{entry}}$$
+
+2. **Multiple Expansion** (buying low, selling high):
+
+$$\text{Multiple Expansion} = (M_{\text{exit}} - M_{\text{entry}}) \times \text{EBITDA}_{\text{exit}}$$
+
+3. **Deleveraging** (cash generation paying down net debt):
+
+$$\text{Deleveraging} = \text{Net Debt}_{\text{entry}} - \text{Net Debt}_{\text{exit}}$$
+
+Check that all three sum exactly to $\text{Exit Equity} - \text{Entry Equity}$:
+
+$$(\text{EBITDA}_{\text{exit}} \cdot M_{\text{exit}} - \text{Net Debt}_{\text{exit}}) - (\text{EBITDA}_{\text{entry}} \cdot M_{\text{entry}} - \text{Net Debt}_{\text{entry}})$$
+
+*(Note: Some analysts split multiple expansion into $\Delta M \times \text{EBITDA}_{\text{entry}}$ plus an interaction term $\Delta M \times \Delta \text{EBITDA}$; in standard PE reporting, attributing the interaction to multiple expansion keeps the bridge to three clean bars.)*
+
+### 5. India Context: PE Buyout Structures & Acquisition Finance
+
+Classic US/European LBOs often use 5x–6x EBITDA of bank debt. In India, buyouts look different because of domestic banking regulations:
+- Indian scheduled commercial banks have historically faced strict restrictions on lending to fund **equity share acquisitions** (buying shares of an Indian company).
+- As a result, PE sponsors in India typically use **lower leverage** (2.5x–4.0x EBITDA) and rely on alternative structures:
+  - **HoldCo / OpCo structures**: A holding company (or offshore SPV) raises Non-Convertible Debentures (NCDs) from credit funds, mutual funds, or FPIs, or borrows from NBFCs, rather than taking domestic commercial bank term loans.
+  - **Promoter rollover**: Existing Indian founders often roll over 20%–35% of their equity alongside the PE fund to align incentives and reduce the upfront cash cheque.
+  - **Listed vs unlisted targets**: Acquiring a listed Indian company triggers mandatory open-offer rules and delisting thresholds.
+
+<Callout type="verify" title="Verify on the day: RBI & SEBI acquisition finance rules">
+Regulatory limits on acquisition financing and PE buyouts in India evolve periodically. Before your interview, check current **RBI Master Directions** on bank lending for share acquisitions / capital market exposures at `rbi-home` and current **SEBI (Substantial Acquisition of Shares and Takeovers) Regulations**, **AIF Regulations**, and **Delisting Regulations** at `sebi-home`.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Building a Sources & Uses Table" time="4 min" difficulty="medium">
+
+**Problem:** A PE fund is acquiring **Deccan Precision Engineering Ltd** (Pune) at an Enterprise Value of ₹ 800 crore (8.0x LTM EBITDA of ₹ 100 crore). Deccan has ₹ 120 crore of existing debt and ₹ 40 crore of cash on its balance sheet. Advisory and financing fees are ₹ 24 crore. The sponsor arranges a ₹ 360 crore Senior Term Loan (3.6x EBITDA) and ₹ 140 crore of Mezzanine NCDs (1.4x EBITDA). Existing cash is used toward the deal, and existing debt is refinanced. Compute the required **Sponsor Equity Cheque**.
+
+**Solution:**
+
+1. **Compute Purchase of Equity** using the EV-to-Equity bridge:
+   $$\text{Purchase of Equity} = \text{EV} - \text{Existing Debt} + \text{Existing Cash} = 800 - 120 + 40 = ₹ 720\text{ crore}$$
+
+2. **Sum Total Uses:**
+   - Purchase of Equity: ₹ 720 crore
+   - Refinance Existing Debt: ₹ 120 crore
+   - Advisory & Financing Fees: ₹ 24 crore
+   - **Total Uses** = $720 + 120 + 24 = ₹ 864\text{ crore}$
+
+3. **Sum Non-Equity Sources and solve for the Sponsor Equity Plug:**
+   - Existing Cash: ₹ 40 crore
+   - Senior Term Loan: ₹ 360 crore
+   - Mezzanine NCDs: ₹ 140 crore
+   - **Sponsor Equity Cheque** = $864 - 40 - 360 - 140 = ₹ 324\text{ crore}$
+
+Notice that Total Debt is ₹ 500 crore (5.0x EBITDA) and Sponsor Equity funds $324 / 864 = 37.5\%$ of Total Uses.
+
+<Result expr="720 + 120 + 24 - 40 - 360 - 140" value={324} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: Computing MOIC and IRR" time="3 min" difficulty="easy">
+
+**Problem:** A PE sponsor invests ₹ 250 crore of equity (alongside ₹ 350 crore of debt) to buy **Malabar Logistics Ltd** at an Entry EV of ₹ 600 crore. Over a 5-year holding period, Malabar's free cash flows repay ₹ 180 crore of debt, leaving ₹ 170 crore of net debt at exit. In Year 5, EBITDA reaches ₹ 130 crore and the company is sold at 7.0x EV/EBITDA. Calculate the sponsor's **MOIC** and **IRR**.
+
+**Solution:**
+
+1. **Exit Enterprise Value:**
+   $$\text{EV}_{\text{exit}} = 130 \times 7.0 = ₹ 910\text{ crore}$$
+
+2. **Exit Equity Value:**
+   $$\text{Exit Equity} = 910 - 170 = ₹ 740\text{ crore}$$
+
+3. **MOIC:**
+   $$\text{MOIC} = \frac{740}{250} = 2.96\text{x}$$
+
+4. **IRR (5-year hold):**
+   $$\text{IRR} = (2.96)^{1/5} - 1 \approx 24.24\%$$
+
+<Result expr="740 / 250" value={2.96} unit="x" />
+<Result expr="cagr(250, 740, 5)*100" value={24.24} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: The Value-Creation Bridge" time="5 min" difficulty="medium">
+
+**Problem:** **Aravalli Specialty Chemicals Ltd** was acquired at 8.0x LTM EBITDA of ₹ 100 crore (Entry EV = ₹ 800 crore), funded with ₹ 480 crore of net debt and ₹ 320 crore of sponsor equity. Five years later, EBITDA has grown to ₹ 150 crore, the business is sold at 9.0x EV/EBITDA (Exit EV = ₹ 1,350 crore), and ending net debt is ₹ 200 crore (Exit Equity = ₹ 1,150 crore). Decompose the ₹ 830 crore total equity gain into EBITDA growth, multiple expansion, and deleveraging.
+
+**Solution:**
+
+1. **Total Equity Gain:**
+   $$\Delta \text{Equity} = 1,150 - 320 = ₹ 830\text{ crore}$$
+
+2. **EBITDA Growth** (valued at entry multiple):
+   $$(150 - 100) \times 8.0 = ₹ 400\text{ crore} \quad (48.2\% \text{ of gain})$$
+
+3. **Multiple Expansion** (applied to exit EBITDA):
+   $$(9.0 - 8.0) \times 150 = ₹ 150\text{ crore} \quad (18.1\% \text{ of gain})$$
+
+4. **Deleveraging** (reduction in net debt):
+   $$480 - 200 = ₹ 280\text{ crore} \quad (33.7\% \text{ of gain})$$
+
+5. **Verify sum:** $400 + 150 + 280 = ₹ 830\text{ crore}$. Almost half the value came from operational EBITDA growth, one-third from cash-flow debt paydown, and less than one-fifth from multiple expansion.
+
+<Result expr="(150 - 100)*8.0 + (9.0 - 8.0)*150 + (480 - 200)" value={830} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: 5-Minute Paper LBO (Full Walk-Through)" time="6 min" difficulty="hard">
+
+**Problem:** Build a 5-minute paper LBO for **Sahyadri Diagnostics Ltd**:
+- **Entry:** LTM EBITDA = ₹ 80 crore, Entry Multiple = 10.0x EV/EBITDA (ignore transaction fees).
+- **Financing:** Debt = 5.0x EBITDA at 10% p.a. interest; remaining amount is Sponsor Equity.
+- **Operations (Years 1–5):** EBITDA grows by ₹ 10 crore each year (Y1 = 90, Y2 = 100, Y3 = 110, Y4 = 120, Y5 = 130 crore). D&A = ₹ 15 crore/year, Capex = ₹ 15 crore/year, and $\Delta \text{NWC}$ = ₹ 5 crore/year (cash outflow). Corporate tax rate = 25%.
+- **Debt Sweep:** 100% of Levered FCF pays down debt at each year-end. Calculate interest on **beginning debt** each year to avoid circularity.
+- **Exit (Year 5):** Exit Multiple = 10.0x EV/EBITDA (no multiple expansion).
+
+Find Year 1 Levered FCF, Year 5 Ending Debt, **MOIC**, and **IRR**.
+
+**Solution:**
+
+1. **Entry Capital Structure:**
+   - $\text{Entry EV} = 80 \times 10.0 = ₹ 800\text{ crore}$
+   - $\text{Entry Debt} = 80 \times 5.0 = ₹ 400\text{ crore}$
+   - $\text{Entry Sponsor Equity} = 800 - 400 = ₹ 400\text{ crore}$
+
+2. **Year 1 Levered FCF formula** (repeat for Years 1–5):
+   - $\text{EBIT} = \text{EBITDA} - \text{D\&A} = 90 - 15 = ₹ 75\text{ crore}$
+   - $\text{Interest} = 10\% \times 400 = ₹ 40\text{ crore}$
+   - $\text{EBT} = 75 - 40 = ₹ 35\text{ crore}$; $\text{Tax (25\%)} = ₹ 8.75\text{ crore}$; $\text{Net Income} = ₹ 26.25\text{ crore}$
+   - $\text{Levered FCF} = \text{Net Income} + \text{D\&A} - \text{Capex} - \Delta \text{NWC} = 26.25 + 15 - 15 - 5 = ₹ 21.25\text{ crore}$
+   - $\text{Ending Debt Y1} = 400 - 21.25 = ₹ 378.75\text{ crore}$
+
+3. **5-Year Cash-Flow & Debt Schedule (₹ crore):**
+
+| Metric | Year 1 | Year 2 | Year 3 | Year 4 | Year 5 |
+|---|---|---|---|---|---|
+| Beginning Debt | 400.00 | 378.75 | 348.41 | 308.29 | 257.66 |
+| EBITDA | 90.00 | 100.00 | 110.00 | 120.00 | 130.00 |
+| EBIT (EBITDA - 15) | 75.00 | 85.00 | 95.00 | 105.00 | 115.00 |
+| Interest (10% Beg. Debt) | 40.00 | 37.88 | 34.84 | 30.83 | 25.77 |
+| EBT | 35.00 | 47.13 | 60.16 | 74.17 | 89.23 |
+| Tax (25%) | 8.75 | 11.78 | 15.04 | 18.54 | 22.31 |
+| Net Income | 26.25 | 35.34 | 45.12 | 55.63 | 66.93 |
+| Levered FCF (NI - 5) | **21.25** | **30.34** | **40.12** | **50.63** | **61.93** |
+| **Ending Debt** | **378.75** | **348.41** | **308.29** | **257.66** | **195.73** |
+
+4. **Exit Valuation & Returns (Year 5):**
+   - $\text{Exit EV} = 130 \times 10.0 = ₹ 1,300\text{ crore}$
+   - $\text{Exit Equity} = 1,300 - 195.73 = ₹ 1,104.27\text{ crore}$
+   - $\text{MOIC} = \frac{1,104.27}{400} = 2.76\text{x}$
+   - $\text{IRR} = (2.7607)^{1/5} - 1 = 22.52\%$
+
+<Result expr="(90 - 15 - 400*0.10)*(1 - 0.25) + 15 - 15 - 5" value={21.25} unit="₹ crore" />
+<Result expr="(1300 - 195.7326) / 400" value={2.76} unit="x" />
+<Result expr="cagr(400, 1300 - 195.7326, 5)*100" value={22.52} unit="%" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Forgetting to subtract ending net debt at exit:** Exit EV is not Exit Equity. Always subtract remaining net debt (or add back net cash) before dividing by Entry Sponsor Equity.
+- **Creating circularity in a paper LBO:** Calculating interest on average debt in a paper LBO forces you to iterate. Always use **beginning debt** in mental/paper LBOs.
+- **Omitting transaction and financing fees from Sources & Uses:** Ignoring 2%–4% of fees understates the sponsor equity cheque and overstates IRR.
+- **Relying on multiple expansion:** Assuming you can buy at 8.0x and sell at 11.0x is dangerous; disciplined PE models assume flat or slightly conservative exit multiples.
+- **Confusing MOIC with IRR:** A 2.5x MOIC sounds great, but over 8 years it is only a 12.1% IRR—below typical PE hurdle rates of 20%+.
+
+## Practice questions
+
+Work through these 12 questions before checking the mini quiz; use beginning debt for any paper LBO interest calculations.
+
+<PracticeSet lesson="m2-lbo-basics" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-lbo-basics" />
+
+## L3 Interview angle
+
+In PS and finance interviews, LBO questions rarely test obscure Excel shortcuts—they test whether you understand **risk, cash conversion, and return drivers**. Expect interviewers to push on three fronts: (1) *"What makes a business a good or terrible LBO candidate?"* (focus on cash-flow stability, low capex, and pricing power), (2) *"Walk me through a 5-minute paper LBO"* (speak cleanly from Entry EV to Debt Sweep to Exit Equity), and (3) *"How does an Indian buyout differ from a US LBO?"* (mention RBI restrictions on domestic bank acquisition finance and lower leverage).
+
+<InterviewAngle lesson="m2-lbo-basics" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "wall-street-prep", note: "LBO modelling guides, Sources & Uses, and paper LBO walkthroughs" },
+  { link: "cfi-resources", note: "Leveraged buyout mechanics, debt tranches, and returns analysis" },
+  { link: "rbi-home", note: "RBI Master Directions on bank lending and acquisition finance restrictions" },
+  { link: "sebi-home", note: "SEBI Takeover Code (SAST), AIF Regulations, and delisting guidelines" }
+]} />
