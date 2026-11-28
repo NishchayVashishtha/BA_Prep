@@ -1,0 +1,758 @@
+{
+  "lesson": "m5-time-work",
+  "module": "m5",
+  "practice": [
+    {
+      "id": "m5-time-work-p01",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Manav can paint a warehouse bay at Vindhya Infra in 10 days, and Nisha can paint it in 15 days. Working together, how many days will they take?",
+      "options": [
+        "6 days",
+        "12.5 days (averaged 10 and 15)",
+        "25 days (added 10 and 15)",
+        "5 days"
+      ],
+      "correctIndex": 0,
+      "answer": 6,
+      "check": "combined_days(10, 15)",
+      "tolerance": 0.01,
+      "hint": "Take Total Work = LCM(10, 15) = 30 units, find each person's daily rate, and divide 30 by the sum of their rates.",
+      "solutionSteps": [
+        "Total Work = LCM(10, 15) = 30 units. Manav = 3 units/day, Nisha = 2 units/day.",
+        "Combined rate = 3 + 2 = 5 units/day, so time together = 30 / 5 = 6 days."
+      ],
+      "commonMistake": "Averaging 10 and 15 to get 12.5 days instead of adding daily rates.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["lcm-method", "combined-work"]
+    },
+    {
+      "id": "m5-time-work-p02",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Three analysts—Omkar, Priya, and Qasim—can audit a ledger in 12, 20, and 30 days respectively. Working together, how many days will they take to finish the audit?",
+      "answer": 6,
+      "check": "combined_days(12, 20, 30)",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Set Total Work = LCM(12, 20, 30) = 60 units and add the three daily rates.",
+      "solutionSteps": [
+        "Total Work = LCM(12, 20, 30) = 60 units. Rates: Omkar = 5, Priya = 3, Qasim = 2.",
+        "Combined rate = 5 + 3 + 2 = 10 units/day, so time = 60 / 10 = 6 days."
+      ],
+      "commonMistake": "Dividing 60 by 3 workers instead of by the sum of their rates (10).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["lcm-method", "three-workers"]
+    },
+    {
+      "id": "m5-time-work-p03",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Tap A fills a cistern in 8 hours and Tap B fills it in 24 hours. If both taps are opened together, in how many hours will the empty cistern be full?",
+      "options": [
+        "16 hours",
+        "6 hours",
+        "12 hours",
+        "4 hours"
+      ],
+      "correctIndex": 1,
+      "answer": 6,
+      "check": "pipes_time(8, 24)",
+      "tolerance": 0.01,
+      "hint": "Use Capacity = LCM(8, 24) = 24 units and sum the two hourly inflow rates.",
+      "solutionSteps": [
+        "Capacity = 24 units. Tap A = +3 units/h, Tap B = +1 unit/h.",
+        "Net fill rate = 4 units/h, so time = 24 / 4 = 6 hours."
+      ],
+      "commonMistake": "Subtracting 24 - 8 = 16 hours instead of adding inflow rates.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["pipes-cisterns", "inlets"]
+    },
+    {
+      "id": "m5-time-work-p04",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "At Tapti Textiles, 15 workers can assemble 300 crates in 6 days. How many days will 10 workers take to assemble 400 crates at the same pace?",
+      "answer": 12,
+      "check": "(15 * 6 / 300) * 400 / 10",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Use (M1 x D1) / W1 = (M2 x D2) / W2 with W1 = 300 and W2 = 400.",
+      "solutionSteps": [
+        "(15 x 6) / 300 = (10 x D2) / 400.",
+        "0.3 = 10 x D2 / 400, so D2 = 120 / 10 = 12 days."
+      ],
+      "commonMistake": "Putting crates (work) in the numerator instead of the denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["man-days", "proportionality"]
+    },
+    {
+      "id": "m5-time-work-p05",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Ritu can complete a task in 12 days and Sameer in 18 days. They work together from start to finish and earn ₹15,000. What is Ritu's share?",
+      "options": [
+        "₹6,000",
+        "₹7,500",
+        "₹9,000",
+        "₹10,000"
+      ],
+      "correctIndex": 2,
+      "answer": 9000,
+      "check": "15000 * (36/12) / (36/12 + 36/18)",
+      "tolerance": 1,
+      "hint": "Since both work the same number of days, wages split in the ratio of their daily rates (inverse of 12 : 18).",
+      "solutionSteps": [
+        "Total Work = 36 units. Ritu's rate = 3 units/day, Sameer's rate = 2 units/day.",
+        "Wage ratio = 3 : 2 (5 parts). Ritu's share = ₹15,000 x (3 / 5) = ₹9,000."
+      ],
+      "commonMistake": "Splitting wages directly in the time ratio 12 : 18 (giving the slower worker more money).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["wages", "efficiency-ratio"]
+    },
+    {
+      "id": "m5-time-work-p06",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Tanvi is 50% more efficient than Aarav. If Aarav takes 24 days to finish a report alone, how many days will Tanvi take alone?",
+      "answer": 16,
+      "check": "24 / 1.5",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Efficiency ratio Tanvi : Aarav = 150 : 100 = 3 : 2, so Time ratio is 2 : 3.",
+      "solutionSteps": [
+        "If Aarav's rate is 2 units/day, Total Work = 2 x 24 = 48 units.",
+        "Tanvi's rate is 3 units/day, so Tanvi takes 48 / 3 = 16 days."
+      ],
+      "commonMistake": "Taking 50% of 24 = 12 days instead of dividing 24 by 1.5.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["efficiency"]
+    },
+    {
+      "id": "m5-time-work-p07",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Bhavna can finish a project in 18 days and Chirag in 27 days. They work together for 6 days, and then Bhavna leaves. How many more days will Chirag take to finish the remaining work?",
+      "options": [
+        "10 days",
+        "12 days",
+        "15 days",
+        "18 days"
+      ],
+      "correctIndex": 1,
+      "answer": 12,
+      "check": "(54 - 6 * (54/18 + 54/27)) / (54/27)",
+      "tolerance": 0.01,
+      "hint": "Set Total Work = LCM(18, 27) = 54 units, subtract 6 days of combined work, and divide by Chirag's daily rate.",
+      "solutionSteps": [
+        "Total Work = 54 units. Bhavna = 3 units/day, Chirag = 2 units/day.",
+        "In 6 days together they do 6 x (3 + 2) = 30 units. Remaining = 24 units, which Chirag finishes in 24 / 2 = 12 more days."
+      ],
+      "commonMistake": "Answering total days (18) instead of the additional days Chirag takes after Bhavna leaves.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["leaving-midway", "lcm-method"]
+    },
+    {
+      "id": "m5-time-work-p08",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Divya can do a job in 12 days and Eshan in 18 days. They start together, but Divya leaves 3 days before the job is completed. How many total days did the job take?",
+      "answer": 9,
+      "check": "3 + (36 - 3 * (36/18)) / (36/12 + 36/18)",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Work backward: in the last 3 days only Eshan works. Subtract Eshan's 3-day output from LCM(12, 18) = 36.",
+      "solutionSteps": [
+        "Total Work = 36 units. Divya = 3 units/day, Eshan = 2 units/day.",
+        "Last 3 days (Eshan alone) = 3 x 2 = 6 units. Remaining 30 units were done together at 5 units/day in 6 days. Total = 6 + 3 = 9 days."
+      ],
+      "commonMistake": "Treating '3 days before completion' as 'Divya worked for 3 days'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["leaving-midway", "backward-method"]
+    },
+    {
+      "id": "m5-time-work-p09",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An inlet pipe fills a tank at Nilgiri Tea Estates in 12 hours, while an outlet pipe empties a full tank in 18 hours. If both are opened simultaneously, in how many hours will the empty tank be filled?",
+      "options": [
+        "30 hours",
+        "36 hours",
+        "24 hours",
+        "7.2 hours"
+      ],
+      "correctIndex": 1,
+      "answer": 36,
+      "check": "pipes_time(12, -18)",
+      "tolerance": 0.01,
+      "hint": "Assign +3 units/h to the inlet and -2 units/h to the outlet (Capacity = 36 units).",
+      "solutionSteps": [
+        "Capacity = LCM(12, 18) = 36 units. Inlet = +3, Outlet = -2.",
+        "Net fill rate = 3 - 2 = +1 unit/h, so the tank fills in 36 / 1 = 36 hours."
+      ],
+      "commonMistake": "Adding both rates (+3 + 2 = 5) instead of subtracting the outlet rate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["pipes-cisterns", "outlet"]
+    },
+    {
+      "id": "m5-time-work-p10",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A pump fills a tank in 8 hours, but due to a leak at the bottom it takes 10 hours to fill. If the tank is full and the pump is off, in how many hours will the leak alone empty it?",
+      "answer": 40,
+      "check": "abs(pipes_time(10, -8))",
+      "tolerance": 0.01,
+      "unit": "hours",
+      "hint": "Capacity = LCM(8, 10) = 40 units. Find the difference between the gross fill rate and the net fill rate.",
+      "solutionSteps": [
+        "Capacity = 40 units. Pump alone = +5 units/h; Pump + leak = +4 units/h.",
+        "Leak rate = 5 - 4 = 1 unit/h, so the leak empties a full tank in 40 / 1 = 40 hours."
+      ],
+      "commonMistake": "Subtracting 10 - 8 = 2 hours or computing (8 x 10)/(8 + 10).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["pipes-cisterns", "leak"]
+    },
+    {
+      "id": "m5-time-work-p11",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Farah and Gaurav can finish a task in 10 days and 15 days respectively. They work on alternate days, starting with Farah on Day 1. In how many days will the task be completed?",
+      "options": [
+        "6 days",
+        "12 days",
+        "12.5 days",
+        "13 days"
+      ],
+      "correctIndex": 1,
+      "answer": 12,
+      "check": "2 * (30 // (30/10 + 30/15))",
+      "tolerance": 0.01,
+      "hint": "One 2-day cycle completes 3 + 2 = 5 units out of LCM(10, 15) = 30 units.",
+      "solutionSteps": [
+        "Total Work = 30 units. Farah = 3/day, Gaurav = 2/day, so 1 two-day cycle = 5 units.",
+        "30 / 5 = 6 full cycles, which takes 6 x 2 = 12 days."
+      ],
+      "commonMistake": "Forgetting to multiply the 6 cycles by 2 days per cycle.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["alternate-days"]
+    },
+    {
+      "id": "m5-time-work-p12",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Hina can finish a job in 12 days and Ishaan in 15 days. Working on alternate days starting with Hina on Day 1, in how many days is the job finished? (Enter a decimal.)",
+      "answer": 13.25,
+      "check": "12 + 1 + (60 - 6*(5+4) - 5) / 4",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Total Work = 60 units. Six 2-day cycles (12 days) finish 54 units. Assign the remaining 6 units day by day starting with Hina.",
+      "solutionSteps": [
+        "Total Work = 60 units. Hina = 5/day, Ishaan = 4/day. 2-day cycle = 9 units.",
+        "6 cycles = 12 days = 54 units. Day 13 (Hina) adds 5 units (59 total). Day 14 (Ishaan) needs 1/4 = 0.25 day. Total = 13.25 days."
+      ],
+      "commonMistake": "Dividing the remaining 6 units by the cycle average (4.5) instead of assigning them in turn order.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["alternate-days", "remainder"]
+    },
+    {
+      "id": "m5-time-work-p13",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Jaya is twice as efficient as Kabir, and together they complete a job in 14 days. How many days would Kabir take to complete it alone?",
+      "options": [
+        "21 days",
+        "28 days",
+        "42 days",
+        "56 days"
+      ],
+      "correctIndex": 2,
+      "answer": 42,
+      "check": "((2 + 1) * 14) / 1",
+      "tolerance": 0.01,
+      "hint": "Let Kabir's rate = 1 unit/day and Jaya's rate = 2 units/day. Compute Total Work = combined rate x 14.",
+      "solutionSteps": [
+        "Combined rate = 2 + 1 = 3 units/day, so Total Work = 3 x 14 = 42 units.",
+        "Kabir alone at 1 unit/day takes 42 / 1 = 42 days."
+      ],
+      "commonMistake": "Computing 14 x 2 = 28 days (mixing up Jaya's solo time of 21 days with Kabir's).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["efficiency"]
+    },
+    {
+      "id": "m5-time-work-p14",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "16 technicians working 7 hours a day finish a server migration in 15 days. How many technicians working 8 hours a day are needed to finish the same migration in 14 days?",
+      "answer": 15,
+      "check": "(16 * 7 * 15) / (8 * 14)",
+      "tolerance": 0.01,
+      "unit": "technicians",
+      "hint": "Total technician-hours M1 x D1 x H1 equals M2 x D2 x H2 since the work is identical.",
+      "solutionSteps": [
+        "16 x 7 x 15 = M2 x 8 x 14.",
+        "M2 = (16 x 7 x 15) / (8 x 14) = 2 x 15 / 2 = 15 technicians."
+      ],
+      "commonMistake": "Flipping hours or days into the numerator on the wrong side.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["man-days"]
+    },
+    {
+      "id": "m5-time-work-p15",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Pipes A, B, and C can fill a tank in 10, 12, and 15 hours respectively. All three are opened at 6:00 AM. Pipe A is closed at 8:00 AM, and Pipe B is closed at 9:00 AM. How many total hours from 6:00 AM does it take to fill the tank?",
+      "options": [
+        "7.5 hours",
+        "8.25 hours",
+        "9.0 hours",
+        "9.5 hours"
+      ],
+      "correctIndex": 1,
+      "answer": 8.25,
+      "check": "3 + (60 - 2*(6+5+4) - 1*(5+4)) / 4",
+      "tolerance": 0.01,
+      "hint": "Track phases on a 60-unit tank: 6–8 AM (all 3), 8–9 AM (B + C), after 9 AM (C alone).",
+      "solutionSteps": [
+        "Capacity = LCM(10, 12, 15) = 60 units. Rates: A = 6, B = 5, C = 4.",
+        "6–8 AM (2 h): 2 x 15 = 30 units. 8–9 AM (1 h): 1 x 9 = 9 units. Remaining = 21 units. C alone takes 21 / 4 = 5.25 hours, so total = 3 + 5.25 = 8.25 hours (2:15 PM)."
+      ],
+      "commonMistake": "Forgetting that Pipe B stays open from 8:00 AM to 9:00 AM alongside C.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 85,
+      "tags": ["pipes-cisterns", "multi-stage"]
+    },
+    {
+      "id": "m5-time-work-p16",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Lata can finish a job in 20 days and Manav in 30 days. Both start together, but after some days Lata leaves and Manav finishes the remaining work alone in 10 days. After how many days did Lata leave?",
+      "answer": 8,
+      "check": "(60 - 10 * (60/30)) / (60/20 + 60/30)",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Subtract Manav's solo work in the last 10 days from Total Work = 60, then divide by their combined rate.",
+      "solutionSteps": [
+        "Total Work = 60 units. Lata = 3/day, Manav = 2/day.",
+        "Manav's last 10 days = 10 x 2 = 20 units. Remaining 40 units were done together at 5/day in 40 / 5 = 8 days."
+      ],
+      "commonMistake": "Answering total days (18) instead of the days Lata worked before leaving (8).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 70,
+      "tags": ["leaving-midway"]
+    },
+    {
+      "id": "m5-time-work-p17",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Nisha can complete a job in 12 days and Omkar in 15 days. They work together for 4 days, and then Priya joins them so all three finish the remaining work in 1 day. If the total contract fee is ₹24,000, what is Priya's share?",
+      "options": [
+        "₹4,000",
+        "₹5,000",
+        "₹6,000",
+        "₹8,000"
+      ],
+      "correctIndex": 2,
+      "answer": 6000,
+      "check": "24000 * (60 - 5*(60/12 + 60/15)) / 60",
+      "tolerance": 1,
+      "hint": "Nisha and Omkar each work all 5 days. Whatever part of the 60-unit job they did not do was done by Priya on Day 5.",
+      "solutionSteps": [
+        "Total Work = 60 units. Nisha = 5/day, Omkar = 4/day.",
+        "In 5 days, Nisha + Omkar do 5 x 9 = 45 units. Priya did the remaining 15 units (1/4 of the job), earning ₹24,000 x (15 / 60) = ₹6,000."
+      ],
+      "commonMistake": "Dividing ₹24,000 equally by 3 or forgetting Nisha and Omkar also worked on Day 5.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["wages", "joining-midway"]
+    },
+    {
+      "id": "m5-time-work-p18",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A contractor at Sahyadri Builders hires 20 workers to finish a road in 30 days. After 10 days, only 1/4 of the road is complete. How many additional workers must be hired to finish the remaining road on time?",
+      "answer": 10,
+      "check": "(20 * 10 * 3) / 20 - 20",
+      "tolerance": 0.01,
+      "unit": "workers",
+      "hint": "200 worker-days completed 1/4 of the road, so the remaining 3/4 needs 600 worker-days in 20 days.",
+      "solutionSteps": [
+        "1/4 of the road took 20 x 10 = 200 worker-days, so the remaining 3/4 needs 3 x 200 = 600 worker-days.",
+        "With 20 days left, total workers needed = 600 / 20 = 30, which is 30 - 20 = 10 additional workers."
+      ],
+      "commonMistake": "Entering total workers needed (30) instead of additional workers (10).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["man-days", "team-scaling"]
+    },
+    {
+      "id": "m5-time-work-p19",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A, B, and C can finish a job in 12, 16, and 24 days respectively. They work in a repeating 3-day cycle: Day 1 = A, Day 2 = B, Day 3 = C. In how many days will the job be finished?",
+      "options": [
+        "15.5 days",
+        "15.75 days",
+        "16 days",
+        "16.25 days"
+      ],
+      "correctIndex": 1,
+      "answer": 15.75,
+      "check": "15 + (48 - 5 * (48/12 + 48/16 + 48/24)) / (48/12)",
+      "tolerance": 0.01,
+      "hint": "Total Work = LCM(12, 16, 24) = 48 units. Five 3-day cycles complete 45 units.",
+      "solutionSteps": [
+        "Total Work = 48 units. Rates: A = 4, B = 3, C = 2; 3-day cycle = 9 units.",
+        "5 cycles = 15 days = 45 units. Remaining 3 units are done by A on Day 16 in 3 / 4 = 0.75 day. Total = 15.75 days."
+      ],
+      "commonMistake": "Dividing 48 by 3 (average daily rate 3) to get 16 days without checking the exact turn on Day 16.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 80,
+      "tags": ["alternate-days", "three-workers"]
+    },
+    {
+      "id": "m5-time-work-p20",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Two inlet pipes A and B can fill a tank in 15 minutes and 20 minutes respectively, and an outlet pipe C can empty 12 litres per minute. When all three are opened together, the empty tank fills in 12 minutes. What is the capacity of the tank in litres?",
+      "answer": 360,
+      "check": "12 / (1/15 + 1/20 - 1/12)",
+      "tolerance": 0.5,
+      "unit": "litres",
+      "hint": "First find how many minutes C alone takes to empty the tank using 1/15 + 1/20 - 1/C = 1/12, then multiply by 12 litres/min.",
+      "solutionSteps": [
+        "1/C = 1/15 + 1/20 - 1/12 = (4 + 3 - 5) / 60 = 2 / 60 = 1 / 30, so C empties the tank in 30 minutes.",
+        "At 12 litres/minute, tank capacity = 30 x 12 = 360 litres."
+      ],
+      "commonMistake": "Multiplying 12 minutes x 12 litres/min = 144 litres instead of finding C's solo empty time first.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 85,
+      "tags": ["pipes-cisterns", "capacity"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m5-time-work-q01",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A can complete a work in 15 days and B in 10 days. Working together, how many days will they take?",
+      "options": [
+        "5 days",
+        "6 days",
+        "12.5 days",
+        "25 days"
+      ],
+      "correctIndex": 1,
+      "answer": 6,
+      "check": "combined_days(15, 10)",
+      "tolerance": 0.01,
+      "hint": "Use (15 x 10) / (15 + 10) or Total Work = 30 units.",
+      "solutionSteps": [
+        "Total Work = LCM(15, 10) = 30 units. A = 2/day, B = 3/day.",
+        "Combined rate = 5/day, so 30 / 5 = 6 days."
+      ],
+      "commonMistake": "Averaging 15 and 10 to get 12.5.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["combined-work"]
+    },
+    {
+      "id": "m5-time-work-q02",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "12 workers can dig a trench in 8 days. How many days will 16 workers take to dig the same trench?",
+      "answer": 6,
+      "check": "(12 * 8) / 16",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Total worker-days M1 x D1 = M2 x D2.",
+      "solutionSteps": [
+        "Total work = 12 x 8 = 96 worker-days.",
+        "With 16 workers, days = 96 / 16 = 6 days."
+      ],
+      "commonMistake": "Using direct proportion (16/12 x 8) instead of inverse proportion.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["man-days"]
+    },
+    {
+      "id": "m5-time-work-q03",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A tap fills a tank in 9 hours, and a leak empties a full tank in 18 hours. If both are open, in how many hours will the empty tank fill?",
+      "options": [
+        "6 hours",
+        "13.5 hours",
+        "18 hours",
+        "27 hours"
+      ],
+      "correctIndex": 2,
+      "answer": 18,
+      "check": "pipes_time(9, -18)",
+      "tolerance": 0.01,
+      "hint": "Capacity = 18 units. Tap = +2/h, Leak = -1/h.",
+      "solutionSteps": [
+        "Net fill rate = 2 - 1 = +1 unit/h.",
+        "Time to fill = 18 / 1 = 18 hours."
+      ],
+      "commonMistake": "Adding +2 and +1 to get 6 hours.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["pipes-cisterns"]
+    },
+    {
+      "id": "m5-time-work-q04",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A and B can do a job in 20 days and 30 days respectively. They start together, and A leaves after 5 days. How many more days does B take to finish the remaining work?",
+      "answer": 17.5,
+      "check": "(60 - 5 * (60/20 + 60/30)) / (60/30)",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Total Work = 60 units. Subtract 5 days of combined work, then divide by B's rate.",
+      "solutionSteps": [
+        "Total Work = 60 units. A = 3/day, B = 2/day. 5 days together = 25 units.",
+        "Remaining = 35 units. B finishes in 35 / 2 = 17.5 more days."
+      ],
+      "commonMistake": "Reporting total days (22.5) instead of additional days (17.5).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["leaving-midway"]
+    },
+    {
+      "id": "m5-time-work-q05",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A is 25% more efficient than B. If A alone finishes a task in 20 days, how many days will B alone take?",
+      "options": [
+        "15 days",
+        "16 days",
+        "24 days",
+        "25 days"
+      ],
+      "correctIndex": 3,
+      "answer": 25,
+      "check": "20 * 1.25",
+      "tolerance": 0.01,
+      "hint": "Efficiency ratio A : B = 5 : 4, so Time ratio A : B = 4 : 5.",
+      "solutionSteps": [
+        "Since A is faster, B takes more time: 20 x (5 / 4) = 25 days.",
+        "Check: if B's rate is 4 and A's is 5, Total Work = 5 x 20 = 100 units; B takes 100 / 4 = 25 days."
+      ],
+      "commonMistake": "Multiplying 20 by 0.75 or 0.80, which makes the slower worker finish faster.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["efficiency"]
+    },
+    {
+      "id": "m5-time-work-q06",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A and B undertake a contract for ₹12,000. A alone can do it in 12 days and B alone in 15 days. With C's help, all three finish in 5 days. What is C's share in ₹?",
+      "answer": 3000,
+      "check": "12000 * (5 * (60/5 - 60/12 - 60/15)) / 60",
+      "tolerance": 1,
+      "unit": "₹",
+      "hint": "Total Work = 60 units. Find C's daily rate from (A + B + C) - A - B.",
+      "solutionSteps": [
+        "Rates: A = 5, B = 4, A + B + C = 12, so C = 3 units/day.",
+        "In 5 days C does 15 / 60 = 1/4 of the job, earning ₹12,000 / 4 = ₹3,000."
+      ],
+      "commonMistake": "Splitting ₹12,000 equally into ₹4,000 each.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["wages"]
+    },
+    {
+      "id": "m5-time-work-q07",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A can finish a job in 10 days and B in 20 days. They work on alternate days, starting with B on Day 1. In how many days is the job completed?",
+      "options": [
+        "13 days",
+        "13.33 days",
+        "13.5 days",
+        "14 days"
+      ],
+      "correctIndex": 2,
+      "answer": 13.5,
+      "check": "12 + 1 + (20 - 6*(20/10 + 20/20) - 20/20) / (20/10)",
+      "tolerance": 0.01,
+      "hint": "Total Work = 20 units. Six 2-day cycles finish 18 units. Day 13 is B's turn, Day 14 is A's turn.",
+      "solutionSteps": [
+        "Total Work = 20 units. A = 2/day, B = 1/day; 2-day cycle = 3 units.",
+        "6 cycles = 12 days = 18 units. Day 13 (B) adds 1 unit (19 total). Day 14 (A) finishes the last 1 unit in 1/2 = 0.5 day. Total = 13.5 days."
+      ],
+      "commonMistake": "Assuming A starts on Day 1 (which would finish in 13 days exact).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["alternate-days"]
+    },
+    {
+      "id": "m5-time-work-q08",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "10 women or 15 men can complete a job in 18 days. In how many days will 5 women and 6 men complete the same job?",
+      "answer": 20,
+      "check": "1 / (5 / (10 * 18) + 6 / (15 * 18))",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Convert 5 women and 6 men into fractions of the original 10-woman or 15-man team.",
+      "solutionSteps": [
+        "5 women = 1/2 of a full team (rate = 1/36 per day). 6 men = 6/15 = 2/5 of a full team (rate = 2/90 = 1/45 per day).",
+        "Combined rate = 1/36 + 1/45 = (5 + 4)/180 = 9/180 = 1/20 per day, so 20 days."
+      ],
+      "commonMistake": "Treating '10 women or 15 men' as '10 women and 15 men'.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 70,
+      "tags": ["man-days", "combined-work"]
+    },
+    {
+      "id": "m5-time-work-q09",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Two pipes P and Q can fill a cistern in 20 minutes and 30 minutes respectively. Both are opened together, but after 6 minutes P is turned off. How many total minutes does it take to fill the cistern?",
+      "options": [
+        "15 minutes",
+        "18 minutes",
+        "21 minutes",
+        "24 minutes"
+      ],
+      "correctIndex": 2,
+      "answer": 21,
+      "check": "6 + (60 - 6*(60/20 + 60/30)) / (60/30)",
+      "tolerance": 0.01,
+      "hint": "Capacity = 60 units. Find how much is filled in the first 6 minutes, then divide the rest by Q's rate.",
+      "solutionSteps": [
+        "Capacity = 60 units. P = 3/min, Q = 2/min. First 6 minutes = 6 x 5 = 30 units.",
+        "Remaining 30 units are filled by Q alone in 30 / 2 = 15 minutes. Total = 6 + 15 = 21 minutes."
+      ],
+      "commonMistake": "Reporting 15 minutes (Q's solo time) instead of total time (21 minutes).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["pipes-cisterns", "leaving-midway"]
+    },
+    {
+      "id": "m5-time-work-q10",
+      "module": "m5",
+      "topic": "time-work",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Pipe A fills a tank in 12 hours, Pipe B fills it in 15 hours, and Pipe C empties it in 10 hours. If A and B are opened for 3 hours and then C is also opened, in how many more hours will the tank be full?",
+      "answer": 11,
+      "check": "(60 - 3*(60/12 + 60/15)) / (60/12 + 60/15 - 60/10)",
+      "tolerance": 0.01,
+      "unit": "hours",
+      "hint": "Capacity = 60 units. Compute the fill in the first 3 hours (A + B), then divide the remaining capacity by (A + B - C).",
+      "solutionSteps": [
+        "Capacity = 60 units. A = +5/h, B = +4/h, C = -6/h. First 3 hours (A + B) = 3 x 9 = 27 units.",
+        "Remaining = 33 units. Net rate with C open = 5 + 4 - 6 = +3 units/h, so it takes 33 / 3 = 11 more hours."
+      ],
+      "commonMistake": "Adding C's rate instead of subtracting it, or answering total hours (14) instead of more hours (11).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["pipes-cisterns", "multi-stage"]
+    }
+  ]
+}

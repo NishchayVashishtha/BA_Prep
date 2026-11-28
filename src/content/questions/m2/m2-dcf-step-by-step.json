@@ -1,0 +1,659 @@
+{
+  "lesson": "m2-dcf-step-by-step",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-dcf-step-by-step-p01",
+      "module": "m2",
+      "topic": "7-step DCF sequence",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In a standard unlevered DCF, which sequence correctly orders the core steps from start to finish?",
+      "options": [
+        "Forecast drivers -> Build FCFF -> Choose WACC -> Compute Terminal Value -> Discount to EV -> Bridge EV to Equity -> Sanity checks",
+        "Choose WACC -> Bridge EV to Equity -> Forecast drivers -> Build FCFF -> Compute Terminal Value -> Sanity checks",
+        "Build FCFE -> Compute Terminal Value -> Discount at Cost of Equity -> Add Debt and subtract Cash -> Sanity checks",
+        "Forecast Net Income -> Compute Exit P/E -> Discount at WACC -> Subtract Cash and add Debt -> Implied Share Price"
+      ],
+      "correctIndex": 0,
+      "hint": "You must project operating cash flows before discounting them, and you only bridge from EV to Equity after discounting.",
+      "solutionSteps": [
+        "An unlevered DCF starts with operating drivers (revenue, margins, capex, NWC) to build FCFF.",
+        "Next, estimate WACC, compute Terminal Value, discount FCFFs and TV to Enterprise Value, bridge EV to Equity Value, and finish with sanity checks."
+      ],
+      "commonMistake": "Trying to bridge to Equity Value before discounting, or discounting FCFF at Cost of Equity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "dcf",
+        "workflow"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p02",
+      "module": "m2",
+      "topic": "FCFF build",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A company reports EBIT of ₹200 crore, tax rate of 25%, D&A of ₹30 crore, Capex of ₹50 crore, and an increase in Net Working Capital (ΔNWC) of ₹10 crore. What is its FCFF (in ₹ crore)?",
+      "answer": 120,
+      "check": "fcff(200, 0.25, 30, 50, 10)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "FCFF = EBIT x (1 - t) + D&A - Capex - ΔNWC.",
+      "solutionSteps": [
+        "Compute NOPAT: 200 x (1 - 0.25) = ₹150 crore.",
+        "Add back non-cash D&A and subtract reinvestments: 150 + 30 - 50 - 10 = ₹120 crore."
+      ],
+      "commonMistake": "Forgetting to subtract ΔNWC or adding Capex instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "fcff",
+        "cash-flow"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p03",
+      "module": "m2",
+      "topic": "Gordon growth terminal value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A firm's Year 5 FCFF is ₹120 crore. Assuming WACC = 12% and perpetual terminal growth g = 4%, what is the Terminal Value at Year 5 using the Gordon Growth method (in ₹ crore)?",
+      "answer": 1560,
+      "check": "tv_gordon(120, 0.12, 0.04)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "TV = FCFF_5 x (1 + g) / (WACC - g).",
+      "solutionSteps": [
+        "Compute Year 6 FCFF: 120 x (1 + 0.04) = ₹124.8 crore.",
+        "Divide by (WACC - g) = 0.12 - 0.04 = 0.08: 124.8 / 0.08 = ₹1,560 crore."
+      ],
+      "commonMistake": "Forgetting to grow Year 5 FCFF by (1 + g) in the numerator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "terminal-value",
+        "gordon-growth"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p04",
+      "module": "m2",
+      "topic": "exit multiple terminal value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A packaging company is projected to generate Year 5 EBITDA of ₹250 crore. Comparable listed peers trade at an EV/EBITDA multiple of 8.0x. What is the Terminal Value at Year 5 under the exit multiple method (in ₹ crore)?",
+      "answer": 2000,
+      "check": "tv_exit(250, 8.0)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Exit Multiple TV = Year 5 EBITDA x Exit EV/EBITDA multiple.",
+      "solutionSteps": [
+        "Multiply Year 5 EBITDA by the exit multiple: 250 x 8.0 = ₹2,000 crore.",
+        "Remember that this ₹2,000 crore sits at Year 5 and must still be discounted back to t = 0."
+      ],
+      "commonMistake": "Using Year 5 EBIT or Net Income with an EV/EBITDA multiple.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "terminal-value",
+        "exit-multiple"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p05",
+      "module": "m2",
+      "topic": "discounting explicit FCFFs",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A 3-year explicit forecast projects FCFFs of ₹80 crore (Year 1), ₹90 crore (Year 2), and ₹100 crore (Year 3). Using year-end discounting at WACC = 10%, what is the present value of these explicit FCFFs (in ₹ crore, rounded to 2 decimals)?",
+      "answer": 222.24,
+      "check": "pv_series(0.10, [80, 90, 100])",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Discount Year 1 by 1.10, Year 2 by 1.10^2, and Year 3 by 1.10^3, then sum.",
+      "solutionSteps": [
+        "PV(Y1) = 80 / 1.10 = 72.73; PV(Y2) = 90 / 1.21 = 74.38; PV(Y3) = 100 / 1.331 = 75.13.",
+        "Sum = 72.73 + 74.38 + 75.13 = ₹222.24 crore."
+      ],
+      "commonMistake": "Discounting Year 1 at t = 0 (undiscounted) instead of t = 1.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "discounting",
+        "pv"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p06",
+      "module": "m2",
+      "topic": "DCF enterprise value",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same 3-year forecast (FCFFs of ₹80 crore, ₹90 crore, and ₹100 crore at WACC = 10%), add a Gordon Growth Terminal Value at Year 3 with g = 4%. What is the Enterprise Value (in ₹ crore, rounded to 2 decimals)?",
+      "answer": 1524.52,
+      "check": "dcf_ev(0.10, [80, 90, 100], tv_gordon(100, 0.10, 0.04))",
+      "tolerance": 0.1,
+      "unit": "₹ crore",
+      "hint": "Compute TV_3 = 100 x 1.04 / (0.10 - 0.04), discount TV_3 by 1.10^3, and add to PV of explicit FCFFs (222.24).",
+      "solutionSteps": [
+        "TV_3 = 100 x 1.04 / (0.10 - 0.04) = 104 / 0.06 = ₹1,733.33 crore.",
+        "PV(TV_3) = 1,733.33 / 1.10^3 = 1,733.33 / 1.331 = ₹1,302.28 crore.",
+        "EV = 222.24 + 1,302.28 = ₹1,524.52 crore."
+      ],
+      "commonMistake": "Adding undiscounted TV_3 directly to PV of FCFFs without dividing by (1 + WACC)^3.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "dcf",
+        "enterprise-value"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p07",
+      "module": "m2",
+      "topic": "EV to equity bridge",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A DCF yields an Enterprise Value of ₹2,400 crore. The company has Total Debt of ₹450 crore, Cash of ₹120 crore, Minority Interest of ₹30 crore, and 10 crore diluted shares. What is the implied share price (in ₹)?",
+      "answer": 204,
+      "check": "implied_price(2400, 450, 120, 10, 30)",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Equity Value = EV - Debt + Cash - Minority Interest. Then divide by diluted shares.",
+      "solutionSteps": [
+        "Equity Value = 2,400 - 450 + 120 - 30 = ₹2,040 crore.",
+        "Implied Share Price = 2,040 / 10 = ₹204.00 per share."
+      ],
+      "commonMistake": "Adding Debt or subtracting Cash, or forgetting to subtract Minority Interest.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ev-bridge",
+        "equity-value"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p08",
+      "module": "m2",
+      "topic": "mid-year discounting",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under year-end discounting at WACC = 10%, the present value of explicit FCFFs is ₹500 crore. What is the present value of those explicit FCFFs under the mid-year convention?",
+      "options": [
+        "₹476.73 crore",
+        "₹500.00 crore",
+        "₹524.40 crore",
+        "₹550.00 crore"
+      ],
+      "correctIndex": 2,
+      "check": "500 * (1.10**0.5)",
+      "hint": "Mid-year discounting shifts every cash flow 0.5 years closer to today, multiplying PV by (1 + WACC)^0.5.",
+      "solutionSteps": [
+        "Mid-year adjustment factor = (1 + 0.10)^0.5 = 1.048809.",
+        "Mid-year PV = 500 x 1.048809 = ₹524.40 crore."
+      ],
+      "commonMistake": "Dividing by (1 + WACC)^0.5 instead of multiplying, which lowers PV instead of raising it.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "mid-year",
+        "discounting"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p09",
+      "module": "m2",
+      "topic": "explicit forecast horizon",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why do analysts typically use a 5- to 10-year explicit forecast period rather than a 2-year explicit forecast before applying Terminal Value?",
+      "options": [
+        "Because WACC is only defined for horizons of 5 years or more",
+        "Because a 2-year horizon is usually too short for high growth, margins, and capex to fade to a sustainable steady state",
+        "Because Indian accounting standards prohibit 2-year financial projections",
+        "Because Terminal Value is zero when the explicit period is less than 5 years"
+      ],
+      "correctIndex": 1,
+      "hint": "Gordon Growth assumes the firm is already in steady state from the terminal year onward.",
+      "solutionSteps": [
+        "Gordon Growth assumes constant perpetual growth and stable reinvestment from the terminal year onward.",
+        "If a firm is still growing rapidly in Year 2, ending the explicit period there would overstate or distort Terminal Value; 5–10 years allows growth and margins to fade."
+      ],
+      "commonMistake": "Thinking 5 years is a fixed legal rule rather than a horizon chosen so the business reaches steady state.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "forecast-design",
+        "steady-state"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p10",
+      "module": "m2",
+      "topic": "TV share of EV sanity check",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a 5-year DCF at WACC = 11%, the PV of explicit FCFFs is ₹420 crore and the undiscounted Terminal Value at Year 5 is ₹1,800 crore. What percentage of total Enterprise Value comes from Terminal Value (round to 2 decimals)?",
+      "answer": 71.78,
+      "check": "pct(1800/(1.11**5), 420 + 1800/(1.11**5))",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "First discount ₹1,800 crore back 5 years at 11%, then divide PV(TV) by (420 + PV(TV)) x 100.",
+      "solutionSteps": [
+        "PV(TV) = 1,800 / 1.11^5 = 1,800 / 1.685058 = ₹1,068.21 crore.",
+        "EV = 420 + 1,068.21 = ₹1,488.21 crore.",
+        "TV % of EV = (1,068.21 / 1,488.21) x 100 = 71.78%."
+      ],
+      "commonMistake": "Dividing undiscounted TV (1,800) by (420 + 1,800), which mixes Year 5 and Year 0 rupees.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "sanity-check",
+        "terminal-value"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p11",
+      "module": "m2",
+      "topic": "implied exit multiple",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A Gordon Growth calculation produces a Year 5 Terminal Value of ₹2,100 crore. In Year 5, the company's EBIT is ₹220 crore and D&A is ₹60 crore. What is the implied exit EV/EBITDA multiple (in x)?",
+      "answer": 7.5,
+      "check": "multiple(2100, 220 + 60)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Year 5 EBITDA = EBIT + D&A. Divide Terminal Value by Year 5 EBITDA.",
+      "solutionSteps": [
+        "Year 5 EBITDA = 220 + 60 = ₹280 crore.",
+        "Implied Exit EV/EBITDA = 2,100 / 280 = 7.50x."
+      ],
+      "commonMistake": "Dividing Terminal Value by EBIT instead of EBITDA, or discounting TV before dividing by Year 5 EBITDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "sanity-check",
+        "exit-multiple"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p12",
+      "module": "m2",
+      "topic": "reinvestment rate sanity check",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A mature company expects Year 5 NOPAT of ₹400 crore, a steady-state ROIC of 16%, and perpetual terminal growth g = 4%. Using g = Reinvestment Rate x ROIC, what should its terminal-year FCFF be (in ₹ crore)?",
+      "answer": 300,
+      "check": "400 * (1 - 0.04/0.16)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Reinvestment Rate = g / ROIC. Then FCFF = NOPAT x (1 - Reinvestment Rate).",
+      "solutionSteps": [
+        "Required Reinvestment Rate = 4% / 16% = 25% of NOPAT.",
+        "Net reinvestment = 25% x 400 = ₹100 crore.",
+        "Terminal FCFF = 400 - 100 = ₹300 crore."
+      ],
+      "commonMistake": "Assuming FCFF equals NOPAT when g > 0, which ignores the capex and NWC needed to fund growth.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "sanity-check",
+        "roic",
+        "reinvestment"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p13",
+      "module": "m2",
+      "topic": "WACC sensitivity",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Year 5 FCFF is ₹100 crore and terminal growth g = 5%. By what percentage is the Gordon Growth Terminal Value higher at WACC = 11% compared to WACC = 12% (round to 2 decimals)?",
+      "answer": 16.67,
+      "check": "pct_change(tv_gordon(100, 0.12, 0.05), tv_gordon(100, 0.11, 0.05))",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Compute TV at 12% and TV at 11%, then find the percentage increase from the 12% value to the 11% value.",
+      "solutionSteps": [
+        "At WACC = 12%: TV = 105 / (0.12 - 0.05) = 105 / 0.07 = ₹1,500 crore.",
+        "At WACC = 11%: TV = 105 / (0.11 - 0.05) = 105 / 0.06 = ₹1,750 crore.",
+        "Percentage increase = (1,750 - 1,500) / 1,500 x 100 = 16.67%."
+      ],
+      "commonMistake": "Using 1,750 as the denominator instead of the base value 1,500.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "sensitivity",
+        "wacc"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p14",
+      "module": "m2",
+      "topic": "terminal capex vs D&A",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a DCF terminal year, an analyst sets Capex = ₹40 crore, D&A = ₹70 crore, and perpetual growth g = 5%. Why is this a red flag?",
+      "options": [
+        "Because D&A is always tax-exempt in India",
+        "Because Capex below D&A in perpetuity shrinks the fixed asset base, which cannot support 5% perpetual growth",
+        "Because Capex must always equal zero in the terminal year",
+        "Because higher D&A lowers FCFF"
+      ],
+      "correctIndex": 1,
+      "hint": "If you replace less equipment than wears out every year forever, can the business keep growing at 5%?",
+      "solutionSteps": [
+        "Depreciation measures the wearing out of existing assets; if Capex is below D&A forever, net PP&E shrinks toward zero.",
+        "Positive perpetual growth requires Net Capex (Capex - D&A) to be positive or at least zero in steady state."
+      ],
+      "commonMistake": "Thinking Capex < D&A is fine in the terminal year because it boosts terminal FCFF.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "common-mistakes",
+        "capex"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-p15",
+      "module": "m2",
+      "topic": "forecast driver FCFF",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A firm had Year 0 revenue of ₹800 crore. For Year 1, revenue grows 12%, EBIT margin is 15%, tax rate is 25%, D&A is 5% of revenue, Capex is 8% of revenue, and ΔNWC is 15% of incremental revenue. What is Year 1 FCFF (in ₹ crore, rounded to 2 decimals)?",
+      "answer": 59.52,
+      "check": "fcff(800*1.12*0.15, 0.25, 800*1.12*0.05, 800*1.12*0.08, (800*1.12-800)*0.15)",
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "First find Year 1 Revenue = 800 x 1.12 = 896, then compute EBIT, NOPAT, D&A, Capex, and ΔNWC = 15% x (896 - 800).",
+      "solutionSteps": [
+        "Year 1 Revenue = 800 x 1.12 = ₹896.00 crore; incremental revenue = ₹96.00 crore.",
+        "EBIT = 896 x 15% = ₹134.40 crore; NOPAT = 134.40 x 0.75 = ₹100.80 crore.",
+        "D&A = 896 x 5% = ₹44.80 crore; Capex = 896 x 8% = ₹71.68 crore; ΔNWC = 96 x 15% = ₹14.40 crore.",
+        "FCFF = 100.80 + 44.80 - 71.68 - 14.40 = ₹59.52 crore."
+      ],
+      "commonMistake": "Applying the 15% NWC ratio to total Year 1 revenue (896) instead of incremental revenue (96).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "forecast-design",
+        "fcff"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-dcf-step-by-step-q01",
+      "module": "m2",
+      "topic": "FCFF calculation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Given EBIT = ₹150 crore, tax rate = 25%, D&A = ₹25 crore, Capex = ₹40 crore, and ΔNWC = ₹15 crore, what is FCFF (in ₹ crore)?",
+      "answer": 82.5,
+      "check": "fcff(150, 0.25, 25, 40, 15)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "NOPAT = EBIT x (1 - t), then add D&A and subtract Capex and ΔNWC.",
+      "solutionSteps": [
+        "NOPAT = 150 x 0.75 = ₹112.50 crore.",
+        "FCFF = 112.50 + 25 - 40 - 15 = ₹82.50 crore."
+      ],
+      "commonMistake": "Adding ΔNWC instead of subtracting it when working capital increases.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "fcff"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-q02",
+      "module": "m2",
+      "topic": "Gordon growth TV",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Year 5 FCFF is ₹90 crore, WACC is 11%, and perpetual growth g is 5%. What is the Gordon Growth Terminal Value at Year 5 (in ₹ crore)?",
+      "answer": 1575,
+      "check": "tv_gordon(90, 0.11, 0.05)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "TV = 90 x 1.05 / (0.11 - 0.05).",
+      "solutionSteps": [
+        "Numerator: 90 x 1.05 = ₹94.50 crore.",
+        "Denominator: 0.11 - 0.05 = 0.06. TV = 94.50 / 0.06 = ₹1,575 crore."
+      ],
+      "commonMistake": "Forgetting to multiply Year 5 FCFF by (1 + g).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "terminal-value"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-q03",
+      "module": "m2",
+      "topic": "cash flow and discount rate match",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A levered company has Cost of Equity Ke = 15% and WACC = 11%. If an analyst mistakenly discounts FCFF at Ke instead of WACC, what happens to the estimated Enterprise Value?",
+      "options": [
+        "Enterprise Value is overstated because Ke is higher than WACC",
+        "Enterprise Value is understated because FCFF is discounted at too high a rate",
+        "Enterprise Value is unchanged because FCFF is independent of leverage",
+        "It directly produces Equity Value instead of Enterprise Value"
+      ],
+      "correctIndex": 1,
+      "hint": "A higher discount rate lowers present value, and FCFF belongs to both debt and equity holders.",
+      "solutionSteps": [
+        "FCFF is cash flow to all capital providers (debt + equity), so it must be discounted at WACC (11%).",
+        "Discounting at Ke (15%) applies too high a rate, understating Enterprise Value."
+      ],
+      "commonMistake": "Thinking discounting FCFF at Ke gives Equity Value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "common-mistakes",
+        "wacc"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-q04",
+      "module": "m2",
+      "topic": "DCF enterprise value",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A 3-year DCF has FCFFs of ₹60 crore, ₹75 crore, and ₹90 crore. WACC is 12% and Gordon Terminal Value at Year 3 uses g = 4%. What is the Enterprise Value (in ₹ crore, rounded to 2 decimals)?",
+      "answer": 1010.2,
+      "check": "dcf_ev(0.12, [60, 75, 90], tv_gordon(90, 0.12, 0.04))",
+      "tolerance": 0.1,
+      "unit": "₹ crore",
+      "hint": "Compute PV of [60, 75, 90] at 12%, compute TV_3 = 90 x 1.04 / 0.08, discount TV_3 by 1.12^3, and sum.",
+      "solutionSteps": [
+        "PV(FCFFs) = 60/1.12 + 75/1.12^2 + 90/1.12^3 = 53.57 + 59.79 + 64.06 = ₹177.42 crore.",
+        "TV_3 = 90 x 1.04 / (0.12 - 0.04) = ₹1,170.00 crore; PV(TV_3) = 1,170 / 1.12^3 = ₹832.78 crore.",
+        "EV = 177.42 + 832.78 = ₹1,010.20 crore."
+      ],
+      "commonMistake": "Discounting TV_3 by 1.12^4 instead of 1.12^3.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "dcf",
+        "enterprise-value"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-q05",
+      "module": "m2",
+      "topic": "EV to equity bridge",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Enterprise Value is ₹1,500 crore. Total Debt is ₹300 crore, Cash is ₹80 crore, Preferred Stock is ₹20 crore, and Diluted Shares are 4.0 crore. What is the implied share price (in ₹)?",
+      "answer": 315,
+      "check": "implied_price(1500, 300, 80, 4.0, preferred=20)",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Equity Value = EV - Debt + Cash - Preferred Stock, then divide by 4.0 crore shares.",
+      "solutionSteps": [
+        "Equity Value = 1,500 - 300 + 80 - 20 = ₹1,260 crore.",
+        "Implied Share Price = 1,260 / 4.0 = ₹315.00 per share."
+      ],
+      "commonMistake": "Forgetting to subtract Preferred Stock in the EV-to-Equity bridge.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ev-bridge"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-q06",
+      "module": "m2",
+      "topic": "mid-year discounting",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "At WACC = 12%, the PV of explicit FCFFs under year-end discounting is ₹640 crore. What is the PV of explicit FCFFs under the mid-year convention (in ₹ crore, rounded to 2 decimals)?",
+      "answer": 677.31,
+      "check": "640 * (1.12**0.5)",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Multiply year-end PV by (1 + WACC)^0.5.",
+      "solutionSteps": [
+        "Mid-year multiplier = 1.12^0.5 = 1.058301.",
+        "Mid-year PV = 640 x 1.058301 = ₹677.31 crore."
+      ],
+      "commonMistake": "Multiplying by (1 + 0.12/2) = 1.06 instead of (1.12)^0.5.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "mid-year"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-q07",
+      "module": "m2",
+      "topic": "reinvestment sanity check",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A DCF model assumes perpetual terminal growth g = 5%, while in the terminal year Capex equals D&A and ΔNWC = 0. Which sanity check immediately flags this model as inconsistent?",
+      "options": [
+        "The EV-to-Equity bridge check",
+        "The reinvestment rate vs growth check (g = Reinvestment Rate x ROIC)",
+        "The mid-year vs year-end check",
+        "The currency-matching check"
+      ],
+      "correctIndex": 1,
+      "hint": "If Net Capex = 0 and ΔNWC = 0, then Reinvestment Rate = 0%, which implies g = 0% unless ROIC is infinite.",
+      "solutionSteps": [
+        "Reinvestment Rate = (Capex - D&A + ΔNWC) / NOPAT = 0%.",
+        "By g = Reinvestment Rate x ROIC, 0% reinvestment cannot generate 5% perpetual growth."
+      ],
+      "commonMistake": "Thinking Capex = D&A is the right steady-state assumption even when g > 0.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "sanity-check",
+        "reinvestment"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-q08",
+      "module": "m2",
+      "topic": "implied ROIC",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In the terminal year, NOPAT is ₹250 crore, Net Capex (Capex - D&A) is ₹45 crore, ΔNWC is ₹15 crore, and perpetual growth g is 4.5%. What is the implied ROIC on new capital (in %, rounded to 2 decimals)?",
+      "answer": 18.75,
+      "check": "(0.045 / ((45 + 15) / 250)) * 100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Reinvestment Rate = (Net Capex + ΔNWC) / NOPAT. Then ROIC = g / Reinvestment Rate.",
+      "solutionSteps": [
+        "Net reinvestment = 45 + 15 = ₹60 crore; Reinvestment Rate = 60 / 250 = 24%.",
+        "Implied ROIC = g / Reinvestment Rate = 4.5% / 24% = 18.75%."
+      ],
+      "commonMistake": "Dividing Reinvestment Rate by g instead of g by Reinvestment Rate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "sanity-check",
+        "roic"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-q09",
+      "module": "m2",
+      "topic": "TV implied from EV",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A 5-year DCF at WACC = 10% produces an Enterprise Value of ₹2,000 crore, of which ₹520 crore is the PV of explicit FCFFs. What is the undiscounted Terminal Value at Year 5 (in ₹ crore, rounded to 2 decimals)?",
+      "answer": 2383.55,
+      "check": "(2000 - 520) * (1.10**5)",
+      "tolerance": 0.1,
+      "unit": "₹ crore",
+      "hint": "PV(TV) = EV - PV(FCFFs). Multiply PV(TV) by (1 + WACC)^5 to get undiscounted TV_5.",
+      "solutionSteps": [
+        "PV(TV) = 2,000 - 520 = ₹1,480 crore.",
+        "Undiscounted TV_5 = 1,480 x 1.10^5 = 1,480 x 1.61051 = ₹2,383.55 crore."
+      ],
+      "commonMistake": "Dividing by 1.10^5 instead of multiplying when going from PV back to Year 5.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "terminal-value",
+        "discounting"
+      ]
+    },
+    {
+      "id": "m2-dcf-step-by-step-q10",
+      "module": "m2",
+      "topic": "DCF vs market price interview",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Your DCF values a stock at ₹900 per share, while the market price is ₹600 per share. In an interview, what is the best first response?",
+      "options": [
+        "Immediately recommend a Strong Buy because the stock is 50% undervalued",
+        "Raise WACC until the DCF outputs ₹600 so it matches the market",
+        "Audit your key assumptions (WACC, g, margins, reinvestment), run a reverse DCF to see what ₹600 implies, and check peer comps and catalysts",
+        "Switch from FCFF to FCFE because FCFE always matches the market price"
+      ],
+      "correctIndex": 2,
+      "hint": "Never blindly trust your model or blindly force it to match the market; diagnose the gap.",
+      "solutionSteps": [
+        "A 50% gap demands an audit of your own assumptions (especially WACC, terminal g, and terminal margins/capex).",
+        "Running a reverse DCF reveals what the market is pricing in, and peer comps plus qualitative catalysts tell you whether the market is missing something or your model is too optimistic."
+      ],
+      "commonMistake": "Assuming the DCF is automatically right (blind Buy) or forcing WACC to match the stock price.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "interview-angle",
+        "reverse-dcf"
+      ]
+    }
+  ]
+}

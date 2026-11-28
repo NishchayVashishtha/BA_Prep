@@ -1,0 +1,773 @@
+{
+  "lesson": "m5-tsd",
+  "module": "m5",
+  "practice": [
+    {
+      "id": "m5-tsd-p01",
+      "module": "m5",
+      "topic": "unit-conversion",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "An Aravalli Express parcel van cruises at $90\\text{ km/h}$. What is its speed in $\\text{m/s}$?",
+      "options": [
+        "25 m/s",
+        "20 m/s",
+        "30 m/s",
+        "324 m/s"
+      ],
+      "correctIndex": 0,
+      "answer": 25,
+      "check": "kmph_to_mps(90)",
+      "tolerance": 0.01,
+      "hint": "Multiply km/h by 5/18 (or recall that 18 km/h = 5 m/s).",
+      "solutionSteps": [
+        "18 km/h = 5 m/s, and 90 = 5 x 18.",
+        "Speed = 90 x (5/18) = 25 m/s."
+      ],
+      "commonMistake": "Multiplying by 18/5 instead of 5/18, which gives 324 m/s.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["unit-conversion", "speed-maths"]
+    },
+    {
+      "id": "m5-tsd-p02",
+      "module": "m5",
+      "topic": "unit-conversion",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A cyclist covers $15\\text{ m}$ every second. Express this speed in $\\text{km/h}$.",
+      "answer": 54,
+      "check": "mps_to_kmph(15)",
+      "tolerance": 0.01,
+      "unit": "km/h",
+      "hint": "Multiply m/s by 18/5 to convert to km/h.",
+      "solutionSteps": [
+        "1 m/s = 18/5 km/h.",
+        "15 x (18/5) = 3 x 18 = 54 km/h."
+      ],
+      "commonMistake": "Multiplying by 5/18 instead of 18/5, giving 4.17 km/h.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["unit-conversion", "speed-maths"]
+    },
+    {
+      "id": "m5-tsd-p03",
+      "module": "m5",
+      "topic": "basic-tsd",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A Vindhya Freight truck covers $210\\text{ km}$ in $3.5\\text{ hours}$. What is its average speed?",
+      "options": [
+        "55 km/h",
+        "60 km/h",
+        "65 km/h",
+        "70 km/h"
+      ],
+      "correctIndex": 1,
+      "answer": 60,
+      "check": "tsd_speed(210, 3.5)",
+      "tolerance": 0.01,
+      "hint": "Double both 210 and 3.5 mentally: 420 / 7.",
+      "solutionSteps": [
+        "Speed = Distance / Time = 210 / 3.5.",
+        "Doubling numerator and denominator: 420 / 7 = 60 km/h."
+      ],
+      "commonMistake": "Dividing 210 by 3 (70) or misreading 3.5 hours as 3 hours 50 minutes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["basic-tsd"]
+    },
+    {
+      "id": "m5-tsd-p04",
+      "module": "m5",
+      "topic": "basic-tsd",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A delivery scooter moves at $48\\text{ km/h}$ for $45\\text{ minutes}$. How many kilometres does it cover?",
+      "answer": 36,
+      "check": "tsd_distance(48, 45/60)",
+      "tolerance": 0.01,
+      "unit": "km",
+      "hint": "Convert 45 minutes into hours first: 45/60 = 3/4 hour.",
+      "solutionSteps": [
+        "45 minutes = 45/60 = 0.75 hours (3/4 hour).",
+        "Distance = 48 x 3/4 = 36 km."
+      ],
+      "commonMistake": "Treating 45 minutes as 0.45 hours (48 x 0.45 = 21.6 km).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["basic-tsd", "unit-conversion"]
+    },
+    {
+      "id": "m5-tsd-p05",
+      "module": "m5",
+      "topic": "average-speed",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Meera drives from Gurugram to Faridabad at $30\\text{ km/h}$ and returns along the same route at $60\\text{ km/h}$. What is her average speed for the round trip?",
+      "options": [
+        "45 km/h",
+        "40 km/h",
+        "48 km/h",
+        "50 km/h"
+      ],
+      "correctIndex": 1,
+      "answer": 40,
+      "check": "avg_speed([1, 1], [30, 60])",
+      "tolerance": 0.01,
+      "hint": "For equal distances, use the harmonic mean 2ab / (a + b), not (a + b) / 2.",
+      "solutionSteps": [
+        "Average speed = (2 x 30 x 60) / (30 + 60) = 3600 / 90 = 40 km/h.",
+        "Check with 60 km each way: 2 h out + 1 h back = 3 h for 120 km -> 40 km/h."
+      ],
+      "commonMistake": "Taking the arithmetic mean (30 + 60) / 2 = 45 km/h.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["average-speed"]
+    },
+    {
+      "id": "m5-tsd-p06",
+      "module": "m5",
+      "topic": "trains",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A $180\\text{ m}$ long train travels at $72\\text{ km/h}$. How many seconds does it take to pass a stationary signal pole?",
+      "answer": 9,
+      "check": "train_cross_time(180, kmph_to_mps(72))",
+      "tolerance": 0.01,
+      "unit": "seconds",
+      "hint": "Convert 72 km/h to m/s first, then divide train length by speed.",
+      "solutionSteps": [
+        "72 km/h = 72 x 5/18 = 20 m/s.",
+        "Time to pass a pole = 180 / 20 = 9 seconds."
+      ],
+      "commonMistake": "Dividing 180 by 72 directly (2.5 s) without converting km/h to m/s.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["trains", "unit-conversion"]
+    },
+    {
+      "id": "m5-tsd-p07",
+      "module": "m5",
+      "topic": "trains",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A $250\\text{ m}$ Satpura Rail train runs at $54\\text{ km/h}$. How many seconds will it take to completely cross a $350\\text{ m}$ platform?",
+      "options": [
+        "30 seconds",
+        "40 seconds",
+        "45 seconds",
+        "50 seconds"
+      ],
+      "correctIndex": 1,
+      "answer": 40,
+      "check": "train_cross_time(250, kmph_to_mps(54), 350, 0)",
+      "tolerance": 0.01,
+      "hint": "Total distance is train length plus platform length.",
+      "solutionSteps": [
+        "Total distance = 250 + 350 = 600 m.",
+        "Speed = 54 x 5/18 = 15 m/s.",
+        "Time = 600 / 15 = 40 seconds."
+      ],
+      "commonMistake": "Using only the platform length (350 m) or only the train length (250 m).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["trains"]
+    },
+    {
+      "id": "m5-tsd-p08",
+      "module": "m5",
+      "topic": "trains",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A $160\\text{ m}$ long train moving at $72\\text{ km/h}$ crosses a river bridge in $24\\text{ seconds}$. What is the length of the bridge in metres?",
+      "answer": 320,
+      "check": "tsd_distance(kmph_to_mps(72), 24) - 160",
+      "tolerance": 0.01,
+      "unit": "m",
+      "hint": "Find total distance covered in 24 seconds, then subtract the train's own length.",
+      "solutionSteps": [
+        "Speed = 72 x 5/18 = 20 m/s.",
+        "Total distance covered in 24 s = 20 x 24 = 480 m.",
+        "Bridge length = 480 - 160 = 320 m."
+      ],
+      "commonMistake": "Reporting 480 m as the bridge length without subtracting the 160 m train.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["trains"]
+    },
+    {
+      "id": "m5-tsd-p09",
+      "module": "m5",
+      "topic": "relative-speed",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Two Narmada Logistics vans start $360\\text{ km}$ apart and drive towards each other at $55\\text{ km/h}$ and $65\\text{ km/h}$. After how many hours do they meet?",
+      "options": [
+        "2.5 hours",
+        "3 hours",
+        "3.5 hours",
+        "4 hours"
+      ],
+      "correctIndex": 1,
+      "answer": 3,
+      "check": "tsd_time(360, relative_speed(55, 65, False))",
+      "tolerance": 0.01,
+      "hint": "Moving towards each other means opposite directions: add the two speeds.",
+      "solutionSteps": [
+        "Relative speed = 55 + 65 = 120 km/h.",
+        "Time to meet = 360 / 120 = 3 hours."
+      ],
+      "commonMistake": "Subtracting the speeds (10 km/h), which gives 36 hours.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["relative-speed"]
+    },
+    {
+      "id": "m5-tsd-p10",
+      "module": "m5",
+      "topic": "relative-speed",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A cargo truck leaves a depot at $40\\text{ km/h}$. Two hours later, a dispatch car leaves the same depot along the same highway at $60\\text{ km/h}$. How many hours after the car starts will it overtake the truck?",
+      "answer": 4,
+      "check": "tsd_time(tsd_distance(40, 2), relative_speed(60, 40, True))",
+      "tolerance": 0.01,
+      "unit": "hours",
+      "hint": "Find the truck's 2-hour head start in km, then divide by the relative speed (60 - 40).",
+      "solutionSteps": [
+        "In 2 hours, the truck builds a 40 x 2 = 80 km lead.",
+        "Relative speed (same direction) = 60 - 40 = 20 km/h.",
+        "Catch-up time = 80 / 20 = 4 hours."
+      ],
+      "commonMistake": "Adding the speeds (100 km/h) or forgetting to multiply 40 km/h by 2 hours for the lead.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["relative-speed"]
+    },
+    {
+      "id": "m5-tsd-p11",
+      "module": "m5",
+      "topic": "trains",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Two trains of lengths $140\\text{ m}$ and $160\\text{ m}$ run on parallel tracks towards each other at $54\\text{ km/h}$ and $36\\text{ km/h}$. How many seconds do they take to cross each other?",
+      "options": [
+        "10 seconds",
+        "12 seconds",
+        "15 seconds",
+        "60 seconds"
+      ],
+      "correctIndex": 1,
+      "answer": 12,
+      "check": "train_cross_time(140, kmph_to_mps(54), 160, kmph_to_mps(36), False)",
+      "tolerance": 0.01,
+      "hint": "Add both lengths (300 m) and add both speeds (90 km/h -> 25 m/s).",
+      "solutionSteps": [
+        "Total length = 140 + 160 = 300 m.",
+        "Relative speed (opposite) = 54 + 36 = 90 km/h = 25 m/s.",
+        "Crossing time = 300 / 25 = 12 seconds."
+      ],
+      "commonMistake": "Subtracting the speeds (18 km/h = 5 m/s), which gives 60 seconds.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["trains", "relative-speed"]
+    },
+    {
+      "id": "m5-tsd-p12",
+      "module": "m5",
+      "topic": "trains",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A $180\\text{ m}$ train running at $72\\text{ km/h}$ overtakes a $120\\text{ m}$ goods train moving in the same direction at $54\\text{ km/h}$. How many seconds does the overtaking take?",
+      "answer": 60,
+      "check": "train_cross_time(180, kmph_to_mps(72), 120, kmph_to_mps(54), True)",
+      "tolerance": 0.01,
+      "unit": "seconds",
+      "hint": "Same direction: subtract speeds (72 - 54 = 18 km/h = 5 m/s). Total length is still 180 + 120.",
+      "solutionSteps": [
+        "Total distance to clear = 180 + 120 = 300 m.",
+        "Relative speed (same direction) = 72 - 54 = 18 km/h = 5 m/s.",
+        "Time = 300 / 5 = 60 seconds."
+      ],
+      "commonMistake": "Subtracting the train lengths (180 - 120 = 60 m) instead of adding them.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["trains", "relative-speed"]
+    },
+    {
+      "id": "m5-tsd-p13",
+      "module": "m5",
+      "topic": "boats-streams",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A Saraswati Ferries boat has a still-water speed of $15\\text{ km/h}$ and the river flows at $3\\text{ km/h}$. How many hours will it take to travel $72\\text{ km}$ upstream?",
+      "options": [
+        "4 hours",
+        "4.8 hours",
+        "5 hours",
+        "6 hours"
+      ],
+      "correctIndex": 3,
+      "answer": 6,
+      "check": "tsd_time(72, 15 - 3)",
+      "tolerance": 0.01,
+      "hint": "Upstream speed = still-water speed minus stream speed.",
+      "solutionSteps": [
+        "Upstream speed = 15 - 3 = 12 km/h.",
+        "Time = 72 / 12 = 6 hours."
+      ],
+      "commonMistake": "Adding 15 + 3 = 18 km/h (which is downstream speed, giving 4 hours).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["boats-streams"]
+    },
+    {
+      "id": "m5-tsd-p14",
+      "module": "m5",
+      "topic": "boats-streams",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A boat travels $42\\text{ km}$ downstream in $3\\text{ hours}$ and $20\\text{ km}$ upstream in $2\\text{ hours}$. Find the speed of the stream in $\\text{km/h}$.",
+      "answer": 2,
+      "check": "boat_speeds(42/3, 20/2)[1]",
+      "tolerance": 0.01,
+      "unit": "km/h",
+      "hint": "Find downstream speed D and upstream speed U first, then use W = (D - U) / 2.",
+      "solutionSteps": [
+        "Downstream speed D = 42 / 3 = 14 km/h.",
+        "Upstream speed U = 20 / 2 = 10 km/h.",
+        "Stream speed W = (14 - 10) / 2 = 2 km/h."
+      ],
+      "commonMistake": "Forgetting to divide (D - U) by 2 and answering 4 km/h.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["boats-streams"]
+    },
+    {
+      "id": "m5-tsd-p15",
+      "module": "m5",
+      "topic": "ratio-method",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Walking at $3/4$ of her usual speed, Priya reaches her Gurugram office $15\\text{ minutes}$ late. What is her usual travel time in minutes?",
+      "options": [
+        "30 minutes",
+        "45 minutes",
+        "60 minutes",
+        "75 minutes"
+      ],
+      "correctIndex": 1,
+      "answer": 45,
+      "check": "15 * 3",
+      "tolerance": 0.01,
+      "hint": "Speed ratio 3 : 4 means time ratio 4 : 3. The 1-part difference equals 15 minutes.",
+      "solutionSteps": [
+        "Distance is constant, so time is inversely proportional to speed: T_new : T_usual = 4 : 3.",
+        "Difference of 1 part = 15 minutes.",
+        "Usual time = 3 parts = 3 x 15 = 45 minutes."
+      ],
+      "commonMistake": "Multiplying 15 by 4 to get 60 minutes (which is the late travel time, not the usual time).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["ratio-method"]
+    },
+    {
+      "id": "m5-tsd-p16",
+      "module": "m5",
+      "topic": "average-speed",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A Deccan Couriers van covers $120\\text{ km}$ at $40\\text{ km/h}$, the next $180\\text{ km}$ at $60\\text{ km/h}$, and the final $100\\text{ km}$ at $50\\text{ km/h}$. What is its overall average speed in $\\text{km/h}$?",
+      "answer": 50,
+      "check": "avg_speed([120, 180, 100], [40, 60, 50])",
+      "tolerance": 0.01,
+      "unit": "km/h",
+      "hint": "Total distance divided by total time. Compute the time for each leg separately.",
+      "solutionSteps": [
+        "Total distance = 120 + 180 + 100 = 400 km.",
+        "Leg times: 120/40 = 3 h, 180/60 = 3 h, 100/50 = 2 h -> Total time = 8 hours.",
+        "Average speed = 400 / 8 = 50 km/h."
+      ],
+      "commonMistake": "Using 3abc/(ab+bc+ca), which only works when all three distances are equal.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["average-speed"]
+    },
+    {
+      "id": "m5-tsd-p17",
+      "module": "m5",
+      "topic": "races",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In a $1,000\\text{ m}$ race, Arjun beats Vikram by $100\\text{ m}$, and Vikram beats Rohan by $100\\text{ m}$. By how many metres does Arjun beat Rohan (assuming constant speeds)?",
+      "options": [
+        "180 m",
+        "190 m",
+        "200 m",
+        "210 m"
+      ],
+      "correctIndex": 1,
+      "answer": 190,
+      "check": "1000 - (1000 * (900/1000) * (900/1000))",
+      "tolerance": 0.01,
+      "hint": "Multiply the speed ratios: S_V / S_A = 0.9 and S_R / S_V = 0.9.",
+      "solutionSteps": [
+        "When Arjun runs 1,000 m, Vikram runs 900 m (ratio 9/10).",
+        "When Vikram runs 1,000 m, Rohan runs 900 m (ratio 9/10).",
+        "When Arjun runs 1,000 m, Rohan runs 1,000 x 0.9 x 0.9 = 810 m. So Arjun beats Rohan by 1,000 - 810 = 190 m."
+      ],
+      "commonMistake": "Simply adding 100 + 100 = 200 m.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["races", "ratio-method"]
+    },
+    {
+      "id": "m5-tsd-p18",
+      "module": "m5",
+      "topic": "circular-tracks",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Two runners start together from the same point on a $1,200\\text{ m}$ circular track and run in the same direction at $8\\text{ m/s}$ and $5\\text{ m/s}$. After how many seconds do they meet for the first time?",
+      "answer": 400,
+      "check": "tsd_time(1200, relative_speed(8, 5, True))",
+      "tolerance": 0.01,
+      "unit": "seconds",
+      "hint": "First meeting anywhere on the track = Track length / Relative speed.",
+      "solutionSteps": [
+        "Relative speed (same direction) = 8 - 5 = 3 m/s.",
+        "Time for faster runner to lap slower runner = 1,200 / 3 = 400 seconds."
+      ],
+      "commonMistake": "Adding speeds (13 m/s) or taking the LCM of lap times (which gives meeting at the start, 1,200 s).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["circular-tracks", "relative-speed"]
+    },
+    {
+      "id": "m5-tsd-p19",
+      "module": "m5",
+      "topic": "circular-tracks",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Ananya and Kabir run around a $400\\text{ m}$ circular track at $5\\text{ m/s}$ and $4\\text{ m/s}$ starting together from the same point. After how many seconds will they meet at the starting point for the first time?",
+      "options": [
+        "80 seconds",
+        "100 seconds",
+        "200 seconds",
+        "400 seconds"
+      ],
+      "correctIndex": 3,
+      "answer": 400,
+      "check": "lcm(400 // 5, 400 // 4)",
+      "tolerance": 0.01,
+      "hint": "Find each runner's lap time first, then take the LCM of those two lap times.",
+      "solutionSteps": [
+        "Ananya's lap time = 400 / 5 = 80 seconds.",
+        "Kabir's lap time = 400 / 4 = 100 seconds.",
+        "First meeting at the start = LCM(80, 100) = 400 seconds."
+      ],
+      "commonMistake": "Dividing 400 by (5 + 4) = 44.4 s, which is for first meeting anywhere in opposite directions, not at the start.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["circular-tracks"]
+    },
+    {
+      "id": "m5-tsd-p20",
+      "module": "m5",
+      "topic": "boats-streams",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A Godavari Shipping vessel has a still-water speed of $10\\text{ km/h}$ in a river flowing at $2\\text{ km/h}$. How many total hours does it take to travel $48\\text{ km}$ downstream and return $48\\text{ km}$ upstream?",
+      "answer": 10,
+      "check": "tsd_time(48, 10 + 2) + tsd_time(48, 10 - 2)",
+      "tolerance": 0.01,
+      "unit": "hours",
+      "hint": "Compute downstream time (at 12 km/h) and upstream time (at 8 km/h) separately, then add.",
+      "solutionSteps": [
+        "Downstream speed = 10 + 2 = 12 km/h -> time = 48 / 12 = 4 hours.",
+        "Upstream speed = 10 - 2 = 8 km/h -> time = 48 / 8 = 6 hours.",
+        "Total round-trip time = 4 + 6 = 10 hours."
+      ],
+      "commonMistake": "Using still-water speed 10 km/h for the whole 96 km trip (9.6 hours).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["boats-streams"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m5-tsd-q01",
+      "module": "m5",
+      "topic": "unit-conversion",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Convert $54\\text{ km/h}$ into $\\text{m/s}$.",
+      "options": [
+        "12 m/s",
+        "15 m/s",
+        "18 m/s",
+        "20 m/s"
+      ],
+      "correctIndex": 1,
+      "answer": 15,
+      "check": "kmph_to_mps(54)",
+      "tolerance": 0.01,
+      "hint": "Multiply by 5/18 (54 = 3 x 18).",
+      "solutionSteps": [
+        "Multiply km/h by 5/18 to convert to m/s (18 km/h = 5 m/s).",
+        "54 x 5/18 = 3 x 5 = 15 m/s."
+      ],
+      "commonMistake": "Confusing 54 km/h (15 m/s) with 72 km/h (20 m/s).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": ["unit-conversion"]
+    },
+    {
+      "id": "m5-tsd-q02",
+      "module": "m5",
+      "topic": "basic-tsd",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "How many kilometres does a car moving at $60\\text{ km/h}$ cover in $25\\text{ minutes}$?",
+      "answer": 25,
+      "check": "tsd_distance(60, 25/60)",
+      "tolerance": 0.01,
+      "unit": "km",
+      "hint": "60 km/h is exactly 1 km per minute.",
+      "solutionSteps": [
+        "60 km/h = 60 km / 60 min = 1 km/min.",
+        "In 25 minutes, distance = 25 km."
+      ],
+      "commonMistake": "Converting 25 minutes as 0.25 hours (15 km).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": ["basic-tsd"]
+    },
+    {
+      "id": "m5-tsd-q03",
+      "module": "m5",
+      "topic": "average-speed",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A courier rides from Hub A to Hub B at $20\\text{ km/h}$ and returns at $30\\text{ km/h}$. What is the average speed for the round trip?",
+      "options": [
+        "24 km/h",
+        "25 km/h",
+        "26 km/h",
+        "22.5 km/h"
+      ],
+      "correctIndex": 0,
+      "answer": 24,
+      "check": "avg_speed([1, 1], [20, 30])",
+      "tolerance": 0.01,
+      "hint": "Use 2ab / (a + b) for equal distances.",
+      "solutionSteps": [
+        "For equal distances at speeds a and b, average speed = 2ab / (a + b).",
+        "Average speed = (2 x 20 x 30) / (20 + 30) = 1200 / 50 = 24 km/h."
+      ],
+      "commonMistake": "Answering 25 km/h by taking the simple average.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["average-speed"]
+    },
+    {
+      "id": "m5-tsd-q04",
+      "module": "m5",
+      "topic": "trains",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A $200\\text{ m}$ train running at $90\\text{ km/h}$ crosses a telegraph post in how many seconds?",
+      "answer": 8,
+      "check": "train_cross_time(200, kmph_to_mps(90))",
+      "tolerance": 0.01,
+      "unit": "seconds",
+      "hint": "90 km/h = 25 m/s.",
+      "solutionSteps": [
+        "90 km/h = 90 x 5/18 = 25 m/s.",
+        "Time = 200 / 25 = 8 seconds."
+      ],
+      "commonMistake": "Using 20 m/s instead of 25 m/s for 90 km/h.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["trains"]
+    },
+    {
+      "id": "m5-tsd-q05",
+      "module": "m5",
+      "topic": "trains",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A $150\\text{ m}$ train at $54\\text{ km/h}$ crosses a $300\\text{ m}$ bridge. How many seconds does it take?",
+      "options": [
+        "20 seconds",
+        "25 seconds",
+        "30 seconds",
+        "35 seconds"
+      ],
+      "correctIndex": 2,
+      "answer": 30,
+      "check": "train_cross_time(150, kmph_to_mps(54), 300, 0)",
+      "tolerance": 0.01,
+      "hint": "Total distance = 150 + 300 = 450 m; speed = 15 m/s.",
+      "solutionSteps": [
+        "Total distance = 150 + 300 = 450 m.",
+        "Speed = 54 x 5/18 = 15 m/s.",
+        "Time = 450 / 15 = 30 seconds."
+      ],
+      "commonMistake": "Dividing 300 by 15 to get 20 seconds (forgetting the train's own length).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["trains"]
+    },
+    {
+      "id": "m5-tsd-q06",
+      "module": "m5",
+      "topic": "boats-streams",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A boat's downstream speed is $28\\text{ km/h}$ and its upstream speed is $18\\text{ km/h}$. Find its speed in still water (in $\\text{km/h}$).",
+      "answer": 23,
+      "check": "boat_speeds(28, 18)[0]",
+      "tolerance": 0.01,
+      "unit": "km/h",
+      "hint": "Still-water speed = (D + U) / 2.",
+      "solutionSteps": [
+        "Still-water speed B = (Downstream + Upstream) / 2.",
+        "B = (28 + 18) / 2 = 46 / 2 = 23 km/h."
+      ],
+      "commonMistake": "Computing (28 - 18) / 2 = 5 km/h, which is the stream speed instead.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["boats-streams"]
+    },
+    {
+      "id": "m5-tsd-q07",
+      "module": "m5",
+      "topic": "trains",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Two trains of lengths $120\\text{ m}$ and $180\\text{ m}$ travel towards each other on parallel tracks, each at $45\\text{ km/h}$. How many seconds do they take to cross each other?",
+      "options": [
+        "10 seconds",
+        "12 seconds",
+        "15 seconds",
+        "24 seconds"
+      ],
+      "correctIndex": 1,
+      "answer": 12,
+      "check": "train_cross_time(120, kmph_to_mps(45), 180, kmph_to_mps(45), False)",
+      "tolerance": 0.01,
+      "hint": "Relative speed = 45 + 45 = 90 km/h = 25 m/s. Total length = 300 m.",
+      "solutionSteps": [
+        "Total distance = 120 + 180 = 300 m.",
+        "Relative speed = 45 + 45 = 90 km/h = 25 m/s.",
+        "Time = 300 / 25 = 12 seconds."
+      ],
+      "commonMistake": "Using 45 km/h (12.5 m/s) instead of adding both speeds, giving 24 seconds.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["trains", "relative-speed"]
+    },
+    {
+      "id": "m5-tsd-q08",
+      "module": "m5",
+      "topic": "ratio-method",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "By increasing his driving speed by $25\\%$, Vikram reaches his client site $10\\text{ minutes}$ early. What is his usual travel time in minutes?",
+      "answer": 50,
+      "check": "10 * 5",
+      "tolerance": 0.01,
+      "unit": "minutes",
+      "hint": "Speed rises by 1/4 (ratio 4 : 5), so time falls by 1/5 (ratio 5 : 4).",
+      "solutionSteps": [
+        "Speed ratio = 4 : 5 -> Time ratio = 5 : 4.",
+        "1 part saving = 10 minutes.",
+        "Usual time = 5 parts = 50 minutes."
+      ],
+      "commonMistake": "Multiplying 10 by 4 (40 minutes, which is the new faster time).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["ratio-method"]
+    },
+    {
+      "id": "m5-tsd-q09",
+      "module": "m5",
+      "topic": "circular-tracks",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Two cyclists start together on a $900\\text{ m}$ circular track and ride in opposite directions at $6\\text{ m/s}$ and $9\\text{ m/s}$. After how many seconds do they first meet?",
+      "options": [
+        "45 seconds",
+        "60 seconds",
+        "100 seconds",
+        "300 seconds"
+      ],
+      "correctIndex": 1,
+      "answer": 60,
+      "check": "tsd_time(900, relative_speed(6, 9, False))",
+      "tolerance": 0.01,
+      "hint": "Opposite directions on a circular track: divide track length by sum of speeds.",
+      "solutionSteps": [
+        "Relative speed (opposite) = 6 + 9 = 15 m/s.",
+        "First meeting time = 900 / 15 = 60 seconds."
+      ],
+      "commonMistake": "Subtracting speeds (3 m/s), which gives 300 seconds.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["circular-tracks", "relative-speed"]
+    },
+    {
+      "id": "m5-tsd-q10",
+      "module": "m5",
+      "topic": "races",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In an $800\\text{ m}$ race, Runner A gives Runner B a $40\\text{ m}$ head start and still beats B by $40\\text{ m}$. If A runs at $10\\text{ m/s}$, what is B's speed in $\\text{m/s}$?",
+      "answer": 9,
+      "check": "(800 - 40 - 40) / (800 / 10)",
+      "tolerance": 0.01,
+      "unit": "m/s",
+      "hint": "Find how long A takes to run 800 m, and how many metres B actually runs in that time.",
+      "solutionSteps": [
+        "A's race time = 800 / 10 = 80 seconds.",
+        "B started 40 m ahead and finished 40 m behind, so B ran 800 - 40 - 40 = 720 m in 80 seconds.",
+        "B's speed = 720 / 80 = 9 m/s."
+      ],
+      "commonMistake": "Subtracting 40 m only once (760 / 80 = 9.5 m/s).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["races"]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-dcf-step-by-step",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-dcf-step-by-step-f01",
+      "topic": "7-step DCF",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the 7 steps of an unlevered DCF?",
+      "back": "1. Forecast operating drivers. 2. Build FCFF. 3. Choose WACC. 4. Compute Terminal Value. 5. Discount FCFFs and TV to Enterprise Value. 6. Bridge EV to Equity Value and share price. 7. Run sanity checks and sensitivity analysis."
+    },
+    {
+      "id": "m2-dcf-step-by-step-f02",
+      "topic": "FCFF formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for Unlevered Free Cash Flow (FCFF)?",
+      "back": "FCFF = EBIT x (1 - t) + D&A - Capex - ΔNWC. It is the cash flow available to all capital providers (debt and equity) before financing."
+    },
+    {
+      "id": "m2-dcf-step-by-step-f03",
+      "topic": "forecast design",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why should revenue growth and margins fade over the explicit forecast period?",
+      "back": "High growth and excess margins attract competition. Fading them smoothly over 5 to 10 years ensures the firm reaches a realistic steady state before Terminal Value is applied."
+    },
+    {
+      "id": "m2-dcf-step-by-step-f04",
+      "topic": "Gordon growth TV",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the Gordon Growth Terminal Value formula and its two key constraints?",
+      "back": "TV_n = FCFF_n x (1 + g) / (WACC - g). Constraints: g must be strictly less than WACC, and g cannot exceed long-run nominal GDP growth forever."
+    },
+    {
+      "id": "m2-dcf-step-by-step-f05",
+      "topic": "exit multiple TV",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you compute Terminal Value using the Exit Multiple method?",
+      "back": "TV_n = Year n EBITDA x Exit EV/EBITDA Multiple (based on mature peers). Even when using Gordon Growth, always divide TV_n by Year n EBITDA to check the implied exit multiple."
+    },
+    {
+      "id": "m2-dcf-step-by-step-f06",
+      "topic": "mid-year discounting",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How does mid-year discounting adjust the PV of explicit FCFFs?",
+      "back": "Instead of discounting Year t by (1 + WACC)^t, cash flows are assumed to arrive at t - 0.5, which multiplies the year-end PV of explicit FCFFs by (1 + WACC)^0.5."
+    },
+    {
+      "id": "m2-dcf-step-by-step-f07",
+      "topic": "EV-to-Equity bridge",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you bridge from Enterprise Value to Implied Share Price?",
+      "back": "Equity Value = EV - Total Debt + Cash - Minority Interest - Preferred Stock. Implied Share Price = Equity Value / Diluted Shares."
+    },
+    {
+      "id": "m2-dcf-step-by-step-f08",
+      "topic": "TV share of EV",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "In a 5-year DCF, what is the typical sanity-check range for PV of Terminal Value as a share of EV?",
+      "back": "Typically 60% to 80% of Enterprise Value. Above 85% signals that the explicit period may be too short or the terminal growth rate g is too aggressive."
+    },
+    {
+      "id": "m2-dcf-step-by-step-f09",
+      "topic": "reinvestment and ROIC",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How are perpetual growth g, Reinvestment Rate, and ROIC linked in steady state?",
+      "back": "g = Reinvestment Rate x ROIC, where Reinvestment Rate = (Capex - D&A + ΔNWC) / NOPAT. Positive perpetual growth requires positive net reinvestment."
+    },
+    {
+      "id": "m2-dcf-step-by-step-f10",
+      "topic": "terminal capex mistake",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why is setting terminal Capex below D&A while assuming g > 0 a classic DCF error?",
+      "back": "If Capex is below D&A forever, the firm is not replacing its depreciating assets and its asset base shrinks, making positive perpetual growth impossible."
+    }
+  ]
+}

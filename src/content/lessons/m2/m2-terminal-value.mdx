@@ -1,0 +1,305 @@
+---
+id: m2-terminal-value
+module: m2
+title: "Terminal Value: Gordon Growth & Exit Multiple"
+priority: P0
+estMinutes: 45
+days: [4]
+prerequisites: ["m2-dcf-step-by-step"]
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: "Compute, normalise, discount, and cross-check Terminal Value using both the Gordon Growth Model and the Exit Multiple method."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Terminal Value (TV)** captures all free cash flows beyond the explicit forecast period (typically Years 1–5 or 1–10) and usually accounts for **60% to 80%** of a DCF's Enterprise Value.
+- **Gordon Growth Model (Perpetuity Growth):** $TV_n = \frac{FCF_n \times (1 + g)}{r - g} = \frac{FCF_{n+1}}{r - g}$, where $r$ is WACC (for FCFF) and $g$ is the perpetual growth rate (must be strictly less than $r$ and capped near long-run nominal GDP growth).
+- **Normalise $FCF_n$ first:** Year $n$ must reflect steady-state reinvestment (Capex closer to D&A, sustainable NWC, normalised margins) before feeding it into Gordon Growth.
+- **Exit Multiple Method:** $TV_n = \text{Metric}_n \times \text{Exit Multiple}$ (most commonly Year $n$ EBITDA $\times$ peer EV/EBITDA).
+- **Cross-check both methods:** Convert an exit multiple to an implied perpetual growth rate using $g = \frac{TV_n \cdot r - FCF_n}{TV_n + FCF_n}$, and convert Gordon Growth TV to an implied exit multiple $\frac{TV_n}{\text{EBITDA}_n}$.
+- **Discount from Year $n$, not Year $n+1$:** Both formulas produce $TV_n$ as of the **end of Year $n$**, so discount by $(1 + r)^n$. Under mid-year convention, Gordon Growth TV shifts by $(1+r)^{0.5}$, whereas a year-end exit sale stays at $(1+r)^n$.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Explain why Terminal Value represents 60% to 80% of most DCFs and why it is the single biggest judgement call in valuation.
+- Compute Terminal Value using the Gordon Growth Model, select a defensible perpetual growth rate $g$, and normalise the final-year cash flow.
+- Compute Terminal Value using the Exit Multiple method and avoid circularity or peak-cycle multiple traps.
+- Convert an Exit Multiple into an implied perpetual growth rate $g$ and a Gordon Growth TV into an implied EV/EBITDA multiple.
+- Discount Terminal Value properly at Year $n$ (not $n+1$) and apply mid-year convention adjustments accurately.
+- Reconcile and interpret a valuation gap between Gordon Growth and Exit Multiple in a live DCF model.
+- Defend a 4% terminal growth rate for an Indian consumer company in a Business Analyst interview.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts build DCF models and valuation memos for Indian mid-market businesses, growth-stage investees, and M&A targets. In almost every DCF you build, the 5-year explicit forecast accounts for only 20% to 40% of Enterprise Value; the remaining **60% to 80%** sits inside a single cell called Terminal Value. A 1 percentage point nudge in $g$ or a 1x turn in the exit multiple can swing a company's implied valuation by 15% to 25%—often larger than the entire explicit cash flow period. Interviewers know this, which is why they rarely ask you to recite the WACC formula alone; instead, they test whether you understand what goes into Terminal Value, how to cross-check it, and how to defend your assumptions under pushback.
+
+## L0 Intuition
+
+Imagine buying a profitable spice and condiments brand in Pune. You sit down and forecast its sales, margins, taxes, and factory Capex year by year for the next 5 years. At the end of Year 5, does the business vanish into thin air? Of course not—the brand, distribution network, and factories will keep generating cash for decades.
+
+You cannot forecast Year 17 or Year 28 line by line with any accuracy. Instead, you bundle every rupee of cash flow from Year 6 to infinity into a single lump-sum value sitting at the end of Year 5. That lump sum is **Terminal Value**.
+
+There are two ways to price that lump sum at the end of Year 5:
+
+1. **Hold-forever view (Gordon Growth):** Suppose you hold the business forever and it settles into a steady, mature growth rate $g$ (say 4% a year). Using the growing perpetuity formula from <L id="m2-tvm">Time Value of Money</L>, you value all future cash flows from Year 6 onward as a single number at Year 5.
+2. **Sell-at-Year-5 view (Exit Multiple):** Suppose you sell the entire business at the end of Year 5 to another buyer at a market multiple—for example, 11x Year 5 EBITDA, based on what comparable listed companies trade at today.
+
+Both methods are trying to measure the exact same thing: what the business is worth at the end of Year 5. If they give wildly different answers, at least one of your assumptions is out of line.
+
+<Callout type="hinglish" title="Ek line mein">
+Terminal Value matlab Year 5 ke baad ki poori zindagi ka cash flow ek single number mein—ya toh perpetuity formula se (hold forever), ya exit multiple se (Year 5 mein bech do).
+</Callout>
+
+## L1 Mechanics
+
+### 1. Why Terminal Value is 60% to 80% of a DCF
+
+In a standard 5-year DCF for a growing Indian company:
+- Years 1–5 are often an **investment phase** where the company spends heavily on Capex and working capital to grow, keeping near-term Free Cash Flow (FCF) modest.
+- From Year 6 onward, the business runs for **decades** (mathematically, to infinity). Even after discounting back 5 years, an infinite stream of cash flows outweighs 5 individual years of cash flows.
+- Because so much value sits in TV, small changes in $r$, $g$, or the exit multiple dominate the output. This makes TV the biggest judgement call in any valuation.
+
+### 2. The Gordon Growth Model (Perpetuity Growth Method)
+
+From the growing perpetuity identity in <L id="m2-tvm">Time Value of Money</L>, the value at the end of Year $n$ of a cash flow stream growing at a constant rate $g$ forever is:
+
+$$TV_n = \frac{FCF_{n+1}}{r - g} = \frac{FCF_n \times (1 + g)}{r - g}$$
+
+Where:
+- $FCF_n$ is the **normalised** Free Cash Flow in the final explicit forecast year (FCFF when discounting at WACC to get Enterprise Value; FCFE when discounting at Cost of Equity $K_e$ to get Equity Value—see <L id="m2-cash-flow-types">CFO, FCFF and FCFE</L> and <L id="m2-capm-wacc">CAPM and WACC</L>).
+- $r$ is the discount rate (WACC for FCFF).
+- $g$ is the perpetual nominal growth rate.
+
+**Rules for choosing $g$:**
+1. **Strict mathematical bound:** $g$ must be strictly less than $r$ ($g$ below $r$). If $g \ge r$, the denominator becomes zero or negative and the formula breaks.
+2. **Economic bound:** No company can outgrow the economy forever—otherwise it would eventually become larger than the entire economy. Therefore, $g$ is capped at or below long-run **nominal GDP growth** (long-run inflation + real GDP growth), or often closer to long-run inflation (2%–5% depending on the market and currency).
+3. **Currency consistency:** If your cash flows and WACC are in **INR (nominal)**, your $g$ must also be a **nominal INR** growth rate (not a US dollar 2% rate if Indian inflation is higher, and not a real rate).
+
+<Callout type="verify" title="VERIFY ON THE DAY: India macro benchmarks for g">
+Before quoting current Indian inflation, 10-year G-Sec yields, or long-term nominal GDP growth in an interview or live model, check the latest **RBI Monetary Policy Report** (`rbi-home`) for the inflation target band and **MoSPI** (`mospi-home`) for nominal GDP growth estimates. Historically, analysts in India often use 4%–5% for conservative INR terminal growth, depending on the sector and WACC.
+</Callout>
+
+**Normalising the final-year cash flow ($FCF_n$):**
+Never blindly plug Year $n$'s raw FCFF into Gordon Growth. If Year 5 happens to include a ₹80 crore one-off factory expansion or an unusual working capital spike, multiplying that distorted number into perpetuity will permanently understate (or overstate) the company's value. In steady state:
+- **Margins** should reflect sustainable long-run competition, not a temporary boom or bust.
+- **Capex** should settle near maintenance Capex plus modest growth Capex (typically slightly above or close to D&A, depending on inflation and asset life).
+- **Change in NWC** should match steady-state revenue growth $g$, not an inventory build-up.
+- **ROIC consistency:** In theory, steady-state reinvestment rate equals $g / \text{ROIC}$. If you assume 4% growth with zero net reinvestment forever, you are implicitly assuming infinite ROIC on incremental capital!
+
+### 3. The Exit Multiple Method
+
+The Exit Multiple method estimates Terminal Value by assuming the business is valued at a market multiple at the end of Year $n$:
+
+$$TV_n = \text{EBITDA}_n \times \text{Exit EV/EBITDA}$$
+
+(Other metrics such as EBIT, Revenue for early-stage tech, or P/E on Net Income for Equity-only models can also be used, as long as numerator and denominator match.)
+
+- **Source of the multiple:** Median or mean **trading EV/EBITDA** of comparable listed peers (or precedent M&A transaction multiples, adjusted for control/liquidity).
+- **Timing:** Applying the multiple to Year $n$'s EBITDA gives $TV_n$ as of the **end of Year $n$**.
+- **Key watch-outs:**
+  - **Cyclicality:** Never apply a peak-cycle peer multiple to peak Year $n$ EBITDA—you will double-count the cycle. Use a normalised through-the-cycle multiple.
+  - **Growth fade:** Today's peers may trade at 16x EV/EBITDA because they are growing at 15% today. By Year 5, your company will be larger and slower-growing, so its Year 5 exit multiple should usually be lower than today's high-growth peer multiple.
+  - **Blended valuation pitfall:** Using an Exit Multiple turns part of your DCF into a relative valuation. If the whole sector is in a bubble today, your DCF inherits that bubble.
+
+### 4. Converting Between Methods (The Cross-Check)
+
+Because both methods compute $TV_n$ at the end of Year $n$, you should always convert one into the other to sanity-check your assumptions:
+
+**A. Implied perpetual growth rate ($g$) from an Exit Multiple:**
+Start from $TV_n = \frac{FCF_n(1+g)}{r - g}$ and solve for $g$:
+
+$$TV_n(r - g) = FCF_n + FCF_n \cdot g$$
+
+$$g = \frac{TV_n \cdot r - FCF_n}{TV_n + FCF_n}$$
+
+If your 12x exit multiple implies $g = 8.5\%$ when WACC is 12%, that is a red flag—no mature business grows at 8.5% forever.
+
+**B. Implied Exit Multiple from Gordon Growth:**
+
+$$\text{Implied Exit EV/EBITDA} = \frac{TV_{\text{Gordon}}}{\text{EBITDA}_n}$$
+
+If Gordon Growth gives an implied EV/EBITDA of 5.5x for an Indian FMCG leader whose mature global peers trade at 12x–15x, check whether your $g$ is too conservative or your Year 5 FCF conversion is artificially depressed.
+
+### 5. Discounting TV Correctly and Mid-Year Adjustments
+
+**Rule 1: Discount from Year $n$, NOT Year $n+1$.**
+A very common mistake in interviews and Excel models: seeing $FCF_{n+1}$ in the numerator of $\frac{FCF_{n+1}}{r - g}$ and thinking $TV$ sits at Year $n+1$. It does not! By definition of a perpetuity, discounting a stream starting at $t = n+1$ brings its value to **one period earlier**, which is **$t = n$** (end of Year $n$). Therefore:
+
+$$PV(TV) = \frac{TV_n}{(1 + r)^n}$$
+
+**Rule 2: Mid-Year Convention.**
+In reality, a company does not earn all its annual cash flow on 31 March at 11:59 PM—cash flows arrive throughout the year, roughly at the midpoint ($t - 0.5$).
+- **Explicit FCFs:** Each Year $t$ cash flow is discounted by $(1 + r)^{t - 0.5}$ instead of $(1 + r)^t$. Mathematically, this is identical to multiplying the end-of-year PV of explicit FCFs by $(1 + r)^{0.5}$.
+- **Gordon Growth TV:** Because the perpetual cash flows after Year $n$ also arrive mid-year ($n+0.5, n+1.5, \dots$), the mid-year Gordon Growth TV sits at $n - 0.5$ (or equivalently, $TV_n \times (1+r)^{0.5}$ discounted over $n$ years):
+
+$$PV(TV_{\text{Gordon, mid-year}}) = \frac{TV_n}{(1 + r)^{n - 0.5}} = \frac{TV_n}{(1 + r)^n} \times (1 + r)^{0.5}$$
+
+- **Exit Multiple TV:** An exit multiple models a hypothetical sale of the business at the **end of Year $n$**, so it is still discounted by $(1 + r)^n$ (no $(1+r)^{0.5}$ adjustment on the exit TV).
+
+## L2 Worked examples
+
+<WorkedExample title="Gordon Growth Terminal Value and TV Share of Enterprise Value" time="3 min" difficulty="easy">
+
+**Problem:** **Vindhya Consumer Products Ltd**, a Pune-based FMCG company, has projected 5-year FCFFs (in ₹ crore) of `90, 102, 114, 125, 136`. Its WACC is 12% and the analyst assumes a perpetual growth rate $g$ of 4%. Compute: (a) Terminal Value at Year 5, (b) PV of Terminal Value, (c) Total Enterprise Value, and (d) Terminal Value as a percentage of Enterprise Value.
+
+**Solution:**
+1. **PV of explicit FCFFs (Years 1–5):**
+   $$PV_{\text{explicit}} = \frac{90}{1.12^1} + \frac{102}{1.12^2} + \frac{114}{1.12^3} + \frac{125}{1.12^4} + \frac{136}{1.12^5} = ₹399.42\text{ crore}$$
+2. **Terminal Value at Year 5:**
+   $$TV_5 = \frac{136 \times (1 + 0.04)}{0.12 - 0.04} = \frac{141.44}{0.08} = ₹1,768.00\text{ crore}$$
+3. **PV of Terminal Value (discounted 5 years, not 6):**
+   $$PV(TV_5) = \frac{1,768.00}{1.12^5} = ₹1,003.21\text{ crore}$$
+4. **Total Enterprise Value and TV Share:**
+   $$EV = 399.42 + 1,003.21 = ₹1,402.63\text{ crore}$$
+   $$\text{TV Share} = \frac{1,003.21}{1,402.63} \times 100 = 71.52\%$$
+
+Notice that 71.52% of Vindhya's valuation comes from Terminal Value—right in the typical 60%–80% band.
+
+<Result expr="tv_gordon(136, 0.12, 0.04)" value={1768.0} unit="₹ cr" />
+<Result expr="dcf_ev(0.12, [90, 102, 114, 125, 136], tv_gordon(136, 0.12, 0.04))" value={1402.63} unit="₹ cr" />
+<Result expr="pct(tv_gordon(136, 0.12, 0.04) / (1.12**5), dcf_ev(0.12, [90, 102, 114, 125, 136], tv_gordon(136, 0.12, 0.04)))" value={71.52} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Normalising Final-Year FCFF Before Gordon Growth" time="4 min" difficulty="medium">
+
+**Problem:** **Deccan Precision Gears Pvt Ltd** reports projected Year 5 EBIT of ₹200 crore, a 25% tax rate, and D&A of ₹40 crore. In Year 5, the company is finishing a one-off ₹50 crore plant expansion, pushing total Year 5 Capex to ₹95 crore, and faces a ₹25 crore working capital build for a new product launch. In steady state (Year 6 onward), maintenance Capex is ₹45 crore and annual NWC change is ₹10 crore. At WACC = 11.5% and $g = 4\%$, compare the unadjusted Terminal Value with the normalised Terminal Value.
+
+**Solution:**
+1. **Unadjusted Year 5 FCFF:**
+   $$FCFF_{5,\text{unadj}} = 200 \times (1 - 0.25) + 40 - 95 - 25 = 150 + 40 - 95 - 25 = ₹70.00\text{ crore}$$
+   $$TV_{5,\text{unadj}} = \frac{70 \times 1.04}{0.115 - 0.04} = \frac{72.80}{0.075} = ₹970.67\text{ crore}$$
+2. **Normalised steady-state Year 5 FCFF:**
+   $$FCFF_{5,\text{norm}} = 200 \times (1 - 0.25) + 40 - 45 - 10 = 150 + 40 - 45 - 10 = ₹135.00\text{ crore}$$
+   $$TV_{5,\text{norm}} = \frac{135 \times 1.04}{0.115 - 0.04} = \frac{140.40}{0.075} = ₹1,872.00\text{ crore}$$
+
+Using unadjusted Year 5 Capex and NWC would have cut Terminal Value nearly in half by assuming the one-off expansion repeats every year forever.
+
+<Result expr="tv_gordon(fcff(200, 0.25, 40, 95, 25), 0.115, 0.04)" value={970.67} unit="₹ cr" />
+<Result expr="tv_gordon(fcff(200, 0.25, 40, 45, 10), 0.115, 0.04)" value={1872.0} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Exit Multiple Terminal Value and Enterprise Value" time="3 min" difficulty="easy">
+
+**Problem:** **Sahyadri Foods Ltd** has projected Year 5 EBITDA of ₹240 crore. Comparable listed Indian packaged food companies trade at a median EV/EBITDA of 11.5x. The PV of Sahyadri's explicit Years 1–5 FCFFs is ₹420 crore, and WACC is 12%. Compute the Exit Multiple Terminal Value and total Enterprise Value.
+
+**Solution:**
+1. **Terminal Value at Year 5:**
+   $$TV_5 = 240 \times 11.5 = ₹2,760.00\text{ crore}$$
+2. **PV of Terminal Value (discounted 5 years at 12%):**
+   $$PV(TV_5) = \frac{2,760.00}{1.12^5} = ₹1,566.10\text{ crore}$$
+3. **Total Enterprise Value:**
+   $$EV = 420.00 + 1,566.10 = ₹1,986.10\text{ crore}$$
+
+<Result expr="tv_exit(240, 11.5)" value={2760.0} unit="₹ cr" />
+<Result expr="420 + tv_exit(240, 11.5) / (1.12**5)" value={1986.1} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Converting Between Exit Multiple and Gordon Growth" time="5 min" difficulty="medium">
+
+**Problem:** Continuing **Sahyadri Foods Ltd** (Year 5 EBITDA = ₹240 crore, normalised Year 5 FCFF = ₹140 crore, WACC = 12%):
+(a) What perpetual growth rate $g$ is implied by the 11.5x Exit EV/EBITDA multiple ($TV_5 = ₹2,760$ crore)?
+(b) If you instead run Gordon Growth with $g = 4.5\%$, what is the implied Year 5 EV/EBITDA exit multiple?
+
+**Solution:**
+1. **Implied $g$ from 11.5x Exit Multiple:**
+   $$g = \frac{TV_5 \cdot r - FCF_5}{TV_5 + FCF_5} = \frac{2,760 \times 0.12 - 140}{2,760 + 140} = \frac{331.20 - 140}{2,900} = \frac{191.20}{2,900} = 0.06593 \approx 6.59\%$$
+2. **Implied Exit Multiple from Gordon Growth ($g = 4.5\%$):**
+   $$TV_{\text{Gordon}} = \frac{140 \times 1.045}{0.12 - 0.045} = \frac{146.30}{0.075} = ₹1,950.67\text{ crore}$$
+   $$\text{Implied EV/EBITDA} = \frac{1,950.67}{240} = 8.13\text{x}$$
+
+Notice the clear trade-off: 11.5x implies 6.59% perpetual growth, while 4.5% perpetual growth implies an 8.13x exit multiple.
+
+<Result expr="(tv_exit(240, 11.5) * 0.12 - 140) / (tv_exit(240, 11.5) + 140) * 100" value={6.59} unit="%" />
+<Result expr="tv_gordon(140, 0.12, 0.045) / 240" value={8.13} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="Mid-Year Convention Adjustment for Gordon Growth vs Exit Multiple" time="4 min" difficulty="medium">
+
+**Problem:** **Narmada Beverages Ltd** has projected FCFFs for Years 1–5 of `80, 90, 100, 110, 120` ₹ crore, Year 5 EBITDA of ₹180 crore, WACC of 12%, and $g = 4\%$. Compute Enterprise Value under:
+(a) Standard end-of-year discounting with Gordon Growth TV.
+(b) Mid-year convention with Gordon Growth TV.
+(c) Mid-year convention for explicit FCFs combined with an 11x Exit Multiple TV (year-end sale).
+
+**Solution:**
+1. **End-of-year Gordon Growth EV:**
+   $$PV_{\text{explicit, EOY}} = 352.35\text{ crore}, \quad TV_5 = \frac{120 \times 1.04}{0.12 - 0.04} = 1,560.00\text{ crore}$$
+   $$EV_{\text{EOY}} = 352.35 + \frac{1,560.00}{1.12^5} = 352.35 + 885.19 = ₹1,237.54\text{ crore}$$
+2. **Mid-year Gordon Growth EV:**
+   Both explicit FCFs and Gordon Growth TV arrive half a year earlier, so multiply by $(1.12)^{0.5} = 1.0583$:
+   $$EV_{\text{mid, GG}} = 1,237.54 \times 1.12^{0.5} = ₹1,309.69\text{ crore}$$
+3. **Mid-year explicit FCFs + Exit Multiple TV (11x Year 5 EBITDA = ₹1,980 crore at end of Year 5):**
+   Explicit FCFs get the $1.12^{0.5}$ adjustment, while the exit sale remains discounted by $1.12^5$:
+   $$EV_{\text{mid, Exit}} = 352.35 \times 1.12^{0.5} + \frac{1,980.00}{1.12^5} = 372.89 + 1,123.51 = ₹1,496.40\text{ crore}$$
+
+<Result expr="dcf_ev(0.12, [80, 90, 100, 110, 120], tv_gordon(120, 0.12, 0.04))" value={1237.54} unit="₹ cr" />
+<Result expr="dcf_ev(0.12, [80, 90, 100, 110, 120], tv_gordon(120, 0.12, 0.04)) * (1.12**0.5)" value={1309.69} unit="₹ cr" />
+<Result expr="pv_series(0.12, [80, 90, 100, 110, 120]) * (1.12**0.5) + tv_exit(180, 11) / (1.12**5)" value={1496.40} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Full DCF Cross-Check and Interpreting a Valuation Gap" time="6 min" difficulty="hard">
+
+**Problem:** For **Aravalli Retail Ltd**, explicit Years 1–5 FCFFs are `60, 72, 85, 98, 112` ₹ crore, Year 5 EBITDA is ₹210 crore, WACC is 12.5%, $g = 4\%$, and peer median EV/EBITDA is 11.0x. Compute EV under both methods, find the percentage gap (Exit Multiple EV vs Gordon Growth EV), calculate the implied $g$ of the 11.0x multiple, and interpret the gap.
+
+**Solution:**
+1. **Gordon Growth EV:**
+   $$TV_{\text{GG}} = \frac{112 \times 1.04}{0.125 - 0.04} = ₹1,370.35\text{ crore} \implies EV_{\text{GG}} = ₹1,053.70\text{ crore}$$
+2. **Exit Multiple EV:**
+   $$TV_{\text{Exit}} = 210 \times 11.0 = ₹2,310.00\text{ crore} \implies EV_{\text{Exit}} = ₹1,575.14\text{ crore}$$
+3. **Percentage gap:**
+   $$\text{Gap} = \frac{1,575.14 - 1,053.70}{1,053.70} \times 100 = +49.49\%$$
+4. **Implied $g$ of 11.0x multiple:**
+   $$g_{\text{implied}} = \frac{2,310 \times 0.125 - 112}{2,310 + 112} = \frac{176.75}{2,422} = 7.30\%$$
+5. **Interpretation:** Exit Multiple EV is nearly 50% higher because 11.0x implies 7.30% perpetual growth—far above a 4% steady-state rate. Either (a) listed retail peers currently trade on high-growth multiples that will compress by Year 5, (b) Aravalli's Year 5 FCF conversion ($112 / 210 = 53.3\%$) is still depressed by store-rollout Capex and needs normalisation, or (c) the market is pricing peers at a lower WACC than 12.5%. You would show both numbers in a sensitivity/football-field range and investigate Year 5 Capex before picking a point estimate.
+
+<Result expr="dcf_ev(0.125, [60, 72, 85, 98, 112], tv_gordon(112, 0.125, 0.04))" value={1053.70} unit="₹ cr" />
+<Result expr="dcf_ev(0.125, [60, 72, 85, 98, 112], tv_exit(210, 11.0))" value={1575.14} unit="₹ cr" />
+<Result expr="pct_change(dcf_ev(0.125, [60, 72, 85, 98, 112], tv_gordon(112, 0.125, 0.04)), dcf_ev(0.125, [60, 72, 85, 98, 112], tv_exit(210, 11.0)))" value={49.49} unit="%" />
+<Result expr="(tv_exit(210, 11.0) * 0.125 - 112) / (tv_exit(210, 11.0) + 112) * 100" value={7.30} unit="%" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Five Terminal Value traps to avoid">
+
+1. **Discounting $TV_n$ by $(1+r)^{n+1}$ instead of $(1+r)^n$:** Seeing $FCF_{n+1}$ in the numerator tricks analysts into discounting by $n+1$ years. Always discount $TV_n$ by $n$ years.
+2. **Forgetting $(1 + g)$ in the numerator:** Writing $FCF_n / (r - g)$ instead of $FCF_n(1 + g) / (r - g)$ understates TV by $g$ (e.g., 4%–5%).
+3. **Using unnormalised Year $n$ Capex or NWC:** Feeding a heavy expansion year into Gordon Growth permanently depresses TV; feeding a zero-Capex maintenance holiday artificially inflates it.
+4. **Setting $g$ above nominal GDP growth (or above $r$):** A perpetual growth rate of 8%–10% in a mature DCF implies the company eventually swallows the entire economy.
+5. **Blindly using today's high-growth peer multiple as the Year 5 exit multiple:** High-growth peers trade at rich multiples today because of near-term growth; by Year 5, growth has slowed, so exit multiples usually fade toward mature-sector levels.
+
+</Callout>
+
+## Practice questions
+
+<PracticeSet lesson="m2-terminal-value" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-terminal-value" />
+
+## L3 Interview angle
+
+In PS interviews, Terminal Value questions test whether you treat a DCF as a mechanical Excel exercise or as an economic argument. Interviewers will push on: *"Your TV is 75% of the DCF—doesn't that make the whole model a guess?"*, *"How do you defend a 4% terminal growth rate for an Indian consumer company?"*, and *"Why did your Gordon Growth and Exit Multiple values diverge by 35%?"* Always answer first with the economic principle, then back it up with a cross-check (implied $g$, implied multiple, or ROIC consistency).
+
+<InterviewAngle lesson="m2-terminal-value" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "damodaran-online", note: "Aswath Damodaran's valuation notes on Terminal Value, steady-state reinvestment, and growth bounds" },
+  { link: "wall-street-prep", note: "Step-by-step guides on Gordon Growth vs Exit Multiple and mid-year convention" },
+  { link: "cfi-resources", note: "Terminal Value formula breakdowns and DCF cross-checks" },
+  { link: "zerodha-varsity", note: "Fundamental Analysis module on DCF intuition in an Indian market context" }
+]} />

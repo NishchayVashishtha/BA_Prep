@@ -1,0 +1,257 @@
+---
+id: m5-time-work
+module: m5
+title: Time & Work
+priority: P0
+estMinutes: 40
+prerequisites: ["m5-ratio-proportion"]
+days: [4]
+jd: "Solve quantitative and analytical case problems quickly and accurately"
+summary: Solve combined work, leaving/joining, pipes & cisterns, alternate-day, efficiency, and wage-split problems fast using the LCM total-work method.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Work as a unit:** If a worker finishes a job in $T$ days, their daily work rate is $1/T$. Combined rate is the sum of individual rates: $\frac{1}{T_{\text{total}}} = \frac{1}{A} + \frac{1}{B} + \dots$
+- **LCM method (fastest):** Assume Total Work = $\text{LCM}$ of all given times. Divide Total Work by each time to get integer daily units. Avoid fractions completely.
+- **Man-Days-Hours rule:** $\frac{M_1 \times D_1 \times H_1}{W_1} = \frac{M_2 \times D_2 \times H_2}{W_2}$ when all workers have equal efficiency.
+- **Pipes & cisterns:** Inlet pipes have positive rates ($+1/T$); outlet pipes or leaks have negative rates ($-1/T$). Net rate = sum of inflows minus outflows.
+- **Alternate days:** Group one full cycle (for example, Day 1 = A, Day 2 = B). Find how many complete cycles fit into Total Work, then assign the remaining units step by step.
+- **Efficiency & time:** Efficiency is inversely proportional to time taken for the same job ($\text{Efficiency} \propto 1/\text{Time}$). If A is 50% more efficient than B, efficiency ratio is $3:2$ and time ratio is $2:3$.
+- **Wages:** Total pay is split in proportion to **actual work done** by each person, not their daily rate alone (unless everyone worked the same number of days).
+
+**Key shortcut:** Pick Total Work = $\text{LCM}$ of times. Every rate becomes a whole number, so leaving, joining, and alternate-day problems reduce to simple addition and subtraction.
+
+</TLDR>
+
+## Learning objectives
+
+- Convert any "days to finish" statement into integer daily work units using the LCM method.
+- Solve combined-work problems where workers join or leave midway without getting tangled in fractions.
+- Model pipes, cisterns, and leaks using signed rates (positive for inlets, negative for outlets).
+- Compute exact completion time for alternate-day and cyclical work schedules.
+- Translate efficiency percentages and ratios into work rates and headcount-days ($M \times D \times H / W$).
+- Split contract wages fairly in proportion to each contributor's share of total work completed.
+
+## Why this matters at PS
+
+Time & Work is a staple of Indian business-analyst aptitude tests because it tests whether you can turn rates, bottlenecks, and resource constraints into clean arithmetic under time pressure. At Preferred Square, analysts regularly size project timelines, estimate how adding or removing analysts changes delivery dates, and identify operational bottlenecks (the business equivalent of a leaking pipe). Mastering the LCM method lets you solve these questions in 45–60 seconds without fraction errors.
+
+## L0 Intuition
+
+Think of a job as moving 60 boxes from a warehouse to a truck.
+
+- **Unit-fraction view:** If Aarav takes 12 hours, he moves $1/12$ of the pile per hour. If Bhavna takes 15 hours, she moves $1/15$ per hour. Adding $1/12 + 1/15$ works, but fractions slow you down when someone leaves after 3 hours.
+- **LCM view:** Instead of calling the pile "1 job", call it **60 boxes** (the LCM of 12 and 15). Now Aarav moves $60/12 = 5$ boxes/hour and Bhavna moves $60/15 = 4$ boxes/hour. Together they move $5 + 4 = 9$ boxes/hour.
+
+Nothing about the problem changed, yet every number became an integer. Whether someone leaves after 2 hours, works on alternate days, or a leak drains 2 boxes/hour, you just track boxes added and removed.
+
+## L1 Mechanics
+
+### 1. Unit Rate vs LCM Method
+
+$$
+\text{Work} = \text{Rate} \times \text{Time} \qquad \text{Rate} = \frac{\text{Work}}{\text{Time}}
+$$
+
+For two workers taking $A$ and $B$ days:
+
+$$
+T_{\text{together}} = \frac{AB}{A + B}
+$$
+
+For three or more workers, or whenever workers start and stop at different times, use the **LCM method**:
+1. Set $\text{Total Work } W = \text{LCM}(t_1, t_2, \dots)$.
+2. Compute each worker's rate: $r_i = W / t_i$.
+3. Sum the active rates for each phase of the project.
+
+### 2. Leaving and Joining Midway
+
+Break the timeline into phases where the active team is constant:
+- **Forward:** Calculate work done in Phase 1 ($\text{active rate} \times \text{days}$), subtract from $W$, then divide remaining work by Phase 2's rate.
+- **Backward ("leaves $k$ days before completion"):** Treat the last $k$ days as Phase 2 (only the remaining worker is active), compute that work, and subtract it from $W$ to find how long everyone worked together.
+
+### 3. Pipes & Cisterns (Signed Rates)
+
+An inlet fills at $+W / t_{\text{in}}$ per hour; an outlet or leak empties at $-W / t_{\text{out}}$ per hour.
+
+$$
+\text{Net Rate} = \sum \text{Inlet Rates} - \sum \text{Outlet Rates}
+$$
+
+If Net Rate is positive, the tank fills in $W / \text{Net Rate}$ hours. If Net Rate is negative, a full tank empties in $W / |\text{Net Rate}|$ hours.
+
+### 4. Alternate-Day Patterns
+
+1. Find $W = \text{LCM}$ and individual daily rates.
+2. Compute **Cycle Work** = sum of work in one full rotation (e.g., 2 days if A and B alternate).
+3. Divide $W$ by Cycle Work to get the largest integer number of full cycles $q$ such that $q \times \text{Cycle Work} \le W$ (if exact, you are done).
+4. Assign the remaining work $W - q \times \text{Cycle Work}$ day by day in the exact starting order.
+
+### 5. Efficiency Ratios & Man-Days
+
+- **Efficiency:** If A is $p\%$ more efficient than B, then $r_A : r_B = (100 + p) : 100$. Time taken is in the inverse ratio $100 : (100 + p)$.
+- **Man-Days-Hours:** When $M$ identical workers work $H$ hours/day for $D$ days to complete $W$ units of work:
+
+$$
+\frac{M_1 D_1 H_1}{W_1} = \frac{M_2 D_2 H_2}{W_2}
+$$
+
+### 6. Wages Split by Work Done
+
+If workers earn a total contract fee $F$, each worker's share is:
+
+$$
+\text{Share}_i = F \times \frac{\text{Work done by } i}{\text{Total Work } W}
+$$
+
+Only when every worker works for the **same** number of days does the wage ratio equal the daily-rate (efficiency) ratio.
+
+<Callout type="hinglish" title="LCM se fraction khatam">
+Jab bhi Time & Work mein "leaves after 3 days" ya "alternate days" dikhe, seedha times ka LCM le kar Total Work maan lo. Har kisi ka 1-day work integer ban jaata hai, aur fraction ki galti zero ho jaati hai.
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+The Preferred Square online assessment format (sectional timers, negative marking, calculator rules) is confirmed only in the exam instructions on test day. Read the prompt carefully before starting; if there is no on-screen calculator, rely on the LCM method to keep all intermediate numbers as small integers.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Combined work of three workers via LCM" time="1 min" difficulty="easy">
+
+**Problem.** Narmada Steel assigns a maintenance job. Aarav can finish it in 12 days, Bhavna in 15 days, and Chirag in 20 days. How many days will they take working together?
+
+**Target solve time:** 45 seconds.
+
+**Solution.**
+1. Set $\text{Total Work} = \text{LCM}(12, 15, 20) = 60\text{ units}$.
+2. Daily rates: Aarav $= 60/12 = 5$, Bhavna $= 60/15 = 4$, Chirag $= 60/20 = 3$.
+3. Combined rate $= 5 + 4 + 3 = 12\text{ units/day}$.
+4. Time together $= 60 / 12 = 5\text{ days}$.
+
+<Result expr="combined_days(12, 15, 20)" value={5} unit="days" />
+
+</WorkedExample>
+
+<WorkedExample title="Worker leaving midway" time="2 min" difficulty="medium">
+
+**Problem.** Divya can complete an audit in 15 days and Eshan in 20 days. They start together, but Divya leaves after 3 days. How many **total** days does it take to finish the entire audit?
+
+**Target solve time:** 75 seconds.
+
+**Solution.**
+1. Set $\text{Total Work} = \text{LCM}(15, 20) = 60\text{ units}$.
+2. Daily rates: Divya $= 60/15 = 4$, Eshan $= 60/20 = 3$.
+3. Work done in first 3 days together $= 3 \times (4 + 3) = 21\text{ units}$.
+4. Remaining work $= 60 - 21 = 39\text{ units}$.
+5. Eshan finishes alone in $39 / 3 = 13\text{ days}$.
+6. Total days $= 3 + 13 = 16\text{ days}$.
+
+<Result expr="3 + (60 - 3*(60/15 + 60/20)) / (60/20)" value={16} unit="days" />
+
+</WorkedExample>
+
+<WorkedExample title="Pipes and cisterns with a leak" time="2 min" difficulty="medium">
+
+**Problem.** At Godavari Pipes, inlet P fills a tank in 10 hours and inlet Q fills it in 15 hours. An outlet valve R at the bottom empties a full tank in 30 hours. If all three are opened together, in how many hours will the empty tank be filled?
+
+**Target solve time:** 60 seconds.
+
+**Solution.**
+1. Set Tank Capacity $= \text{LCM}(10, 15, 30) = 30\text{ units}$.
+2. Hourly rates: $P = +3$, $Q = +2$, $R = -1$.
+3. Net fill rate $= 3 + 2 - 1 = +4\text{ units/hour}$.
+4. Time to fill $= 30 / 4 = 7.5\text{ hours}$.
+
+<Result expr="pipes_time(10, 15, -30)" value={7.5} unit="hours" />
+
+</WorkedExample>
+
+<WorkedExample title="Alternate-day work schedule" time="2 min" difficulty="medium">
+
+**Problem.** Farah can complete a financial model in 8 days and Gaurav in 12 days. They work on alternate days, with Farah starting on Day 1. In how many days is the model finished?
+
+**Target solve time:** 90 seconds.
+
+**Solution.**
+1. Set $\text{Total Work} = \text{LCM}(8, 12) = 24\text{ units}$.
+2. Daily rates: Farah $= 24/8 = 3$, Gaurav $= 24/12 = 2$.
+3. One 2-day cycle (Farah + Gaurav) $= 3 + 2 = 5\text{ units}$.
+4. Complete cycles: $4$ cycles take $4 \times 2 = 8\text{ days}$ and finish $4 \times 5 = 20\text{ units}$.
+5. Remaining work $= 24 - 20 = 4\text{ units}$.
+6. Day 9 (Farah): completes $3\text{ units}$; $1\text{ unit}$ remains.
+7. Day 10 (Gaurav): needs $1 / 2 = 0.5\text{ day}$ for the last unit.
+8. Total time $= 8 + 1 + 0.5 = 9.5\text{ days}$.
+
+<Result expr="8 + 1 + (24 - 4*(3+2) - 3) / 2" value={9.5} unit="days" />
+
+</WorkedExample>
+
+<WorkedExample title="Efficiency ratio to solo days" time="2 min" difficulty="medium">
+
+**Problem.** Hina is 40% more efficient than Ishaan. Working together, they finish a client deliverable in 14 days. How many days would Hina take to finish it alone?
+
+**Target solve time:** 60 seconds.
+
+**Solution.**
+1. Efficiency ratio $\text{Hina} : \text{Ishaan} = 140 : 100 = 7 : 5$.
+2. Let Hina's rate $= 7\text{ units/day}$ and Ishaan's rate $= 5\text{ units/day}$.
+3. Combined rate $= 7 + 5 = 12\text{ units/day}$.
+4. Total Work $= 12 \times 14 = 168\text{ units}$.
+5. Hina's solo time $= 168 / 7 = 24\text{ days}$.
+
+<Result expr="((7 + 5) * 14) / 7" value={24} unit="days" />
+
+</WorkedExample>
+
+<WorkedExample title="Splitting wages by work done" time="2 min" difficulty="medium">
+
+**Problem.** Jaya can complete a task in 10 days and Kabir in 15 days. With Lata's help, all three finish the task together in 5 days for a total fee of ₹18,000. How much should Lata be paid?
+
+**Target solve time:** 60 seconds.
+
+**Solution.**
+1. Set $\text{Total Work} = \text{LCM}(10, 15, 5) = 30\text{ units}$.
+2. Daily rates: Jaya $= 30/10 = 3$, Kabir $= 30/15 = 2$, Combined $(J + K + L) = 30/5 = 6$.
+3. Lata's daily rate $= 6 - (3 + 2) = 1\text{ unit/day}$.
+4. Since all three worked for 5 days, Lata's work $= 5 \times 1 = 5\text{ units}$ out of $30$, which is $1/6$ of the job.
+5. Lata's wage $= 18000 \times (5 / 30) = \text{₹}3,000$.
+
+<Result expr="18000 * (5 * (30/5 - 30/10 - 30/15)) / 30" value={3000} unit="₹" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Adding times instead of rates:** If A takes 10 days and B takes 15 days, their combined time is **less than** 10 days ($6$ days), never $10 + 15 = 25$ or $(10+15)/2 = 12.5$.
+- **Forgetting who starts in alternate-day problems:** If A and B have different rates, "A starts" vs "B starts" can change the final fractional day. Always assign remaining units in the exact turn order.
+- **Splitting wages by daily rate when days differ:** If A works 4 days and B works 6 days, split the fee by $(\text{rate} \times \text{days})$ for each person, not by $\text{rate}$ alone.
+- **Confusing "leaves after $k$ days" with "leaves $k$ days before completion":** Read carefully—one anchors from Day 0, the other from the end.
+- **Treating an outlet pipe as positive:** Always attach a minus sign to leaks and drains before summing rates.
+
+## Practice questions
+
+Work through this 20-question ladder from basic LCM drills to multi-stage pipes, alternate days, and wage splits.
+
+<PracticeSet lesson="m5-time-work" />
+
+## Mini quiz
+
+Test your speed and accuracy on 10 mixed Time & Work questions.
+
+<MiniQuiz lesson="m5-time-work" />
+
+## L3 Interview angle
+
+In Business Analyst interviews, Time & Work rarely appears as a textbook "pipes and tanks" riddle. Instead, interviewers wrap the same math inside **staffing capacity**, **SLA turnaround**, **process bottlenecks**, and **contractor payout** scenarios—and then push you with a follow-up ("What if our senior analyst leaves halfway?" or "How do you sanity-check that 6.4 days makes sense?").
+
+<InterviewAngle lesson="m5-time-work" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "khan-finance", note: "Rate and unit-analysis fundamentals" },
+  { link: "case-interview-vc", note: "Applying rate math to operational capacity cases" }
+]} />

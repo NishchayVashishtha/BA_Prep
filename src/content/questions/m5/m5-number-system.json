@@ -1,0 +1,489 @@
+{
+  "lesson": "m5-number-system",
+  "module": "m5",
+  "practice": [
+    {
+      "id": "m5-number-system-p01",
+      "module": "m5",
+      "topic": "divisibility",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A 5-digit invoice number `48x36` is divisible by 9. What is the single-digit value of `x`?",
+      "options": [
+        "3",
+        "5",
+        "6",
+        "8"
+      ],
+      "correctIndex": 2,
+      "answer": 6,
+      "check": "27 - (4 + 8 + 3 + 6)",
+      "hint": "A number is divisible by 9 when the sum of its digits is a multiple of 9.",
+      "solutionSteps": [
+        "Sum the known digits: 4 + 8 + 3 + 6 = 21.",
+        "The next multiple of 9 above 21 is 27.",
+        "Therefore, x = 27 - 21 = 6."
+      ],
+      "commonMistake": "Using the divisibility rule of 3 (which allows x = 0, 3, 6, 9) instead of 9.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["divisibility", "number-system"]
+    },
+    {
+      "id": "m5-number-system-p02",
+      "module": "m5",
+      "topic": "factors",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "How many positive factors (including 1 and 360) does $360$ have?",
+      "answer": 24,
+      "check": "(3 + 1) * (2 + 1) * (1 + 1)",
+      "unit": "factors",
+      "hint": "Prime factorise 360 first, then add 1 to each exponent and multiply.",
+      "solutionSteps": [
+        "Prime factorise: 360 = 36 x 10 = 2^3 x 3^2 x 5^1.",
+        "Apply d(N) = (a1 + 1)(a2 + 1)(a3 + 1) = (3 + 1)(2 + 1)(1 + 1).",
+        "Multiply: 4 x 3 x 2 = 24 factors."
+      ],
+      "commonMistake": "Forgetting to add 1 to the exponents, or omitting 1 and 360 themselves.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["factors", "prime-factorisation"]
+    },
+    {
+      "id": "m5-number-system-p03",
+      "module": "m5",
+      "topic": "units-digit",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Find the units digit of $3^{47}$.",
+      "answer": 7,
+      "check": "pow(3, 47, 10)",
+      "unit": "",
+      "hint": "The units digits of powers of 3 repeat every 4 steps: 3, 9, 7, 1.",
+      "solutionSteps": [
+        "The units digit cycle of 3 is {3, 9, 7, 1}, which has length 4.",
+        "Divide the exponent 47 by 4: 47 = 4 x 11 + 3, so the remainder is 3.",
+        "The 3rd term in the cycle is 3^3 = 27, so the units digit is 7."
+      ],
+      "commonMistake": "Dividing 47 by 3 instead of 4, or picking the 1st term instead of the 3rd.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["units-digit", "cyclicity"]
+    },
+    {
+      "id": "m5-number-system-p04",
+      "module": "m5",
+      "topic": "hcf-lcm",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Two positive integers have $\\text{HCF} = 14$ and $\\text{LCM} = 420$. If one of the numbers is $84$, what is the other number?",
+      "options": [
+        "56",
+        "70",
+        "84",
+        "98"
+      ],
+      "correctIndex": 1,
+      "answer": 70,
+      "check": "14 * 420 // 84",
+      "hint": "Use the identity: First number x Second number = HCF x LCM.",
+      "solutionSteps": [
+        "Apply a x b = HCF(a, b) x LCM(a, b).",
+        "84 x b = 14 x 420.",
+        "Divide both sides by 84: b = (14 x 420) / 84 = 420 / 6 = 70."
+      ],
+      "commonMistake": "Dividing LCM by HCF (420 / 14 = 30) instead of multiplying HCF x LCM.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["hcf-lcm", "number-system"]
+    },
+    {
+      "id": "m5-number-system-p05",
+      "module": "m5",
+      "topic": "divisibility",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A 6-digit warehouse code `7354xy` is divisible by $88$. Find the value of $x + y$.",
+      "answer": 7,
+      "check": "[x + y for x in range(10) for y in range(10) if (735400 + 10*x + y) % 88 == 0][0]",
+      "unit": "",
+      "hint": "Split 88 into co-prime factors 8 and 11. Use the 11 rule first, then check the last 3 digits for divisibility by 8.",
+      "solutionSteps": [
+        "88 = 8 x 11 (co-prime). For divisibility by 11: (7 + 5 + x) - (3 + 4 + y) = 5 + x - y must be 0 or a multiple of 11.",
+        "So either y - x = 5 or x - y = 6.",
+        "For divisibility by 8, the last 3 digits 4xy must be divisible by 8 (so y must be even). Testing pairs with y - x = 5: x = 1, y = 6 gives 416, and 416 / 8 = 52.",
+        "Check 735416 / 88 = 8357. Hence x = 1, y = 6, and x + y = 7."
+      ],
+      "commonMistake": "Forgetting that y must be even for 4xy to be divisible by 8, or swapping the odd/even digit sums in the 11 rule.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["divisibility", "co-prime"]
+    },
+    {
+      "id": "m5-number-system-p06",
+      "module": "m5",
+      "topic": "hcf-lcm",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Three automated quality scanners at a plant beep every $18$ seconds, $24$ seconds, and $36$ seconds. If they beep together at 10:00:00 AM, after how many seconds will they next beep together?",
+      "answer": 72,
+      "check": "lcm(18, lcm(24, 36))",
+      "unit": "seconds",
+      "hint": "Simultaneous repeat problems require the LCM of the three intervals.",
+      "solutionSteps": [
+        "Prime factorise each interval: 18 = 2 x 3^2, 24 = 2^3 x 3, 36 = 2^2 x 3^2.",
+        "Take the highest power of each prime: LCM = 2^3 x 3^2 = 8 x 9 = 72 seconds."
+      ],
+      "commonMistake": "Computing the HCF (6 seconds) instead of the LCM (72 seconds).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["hcf-lcm", "word-problem"]
+    },
+    {
+      "id": "m5-number-system-p07",
+      "module": "m5",
+      "topic": "prime-numbers",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following numbers is a prime number?",
+      "options": [
+        "161",
+        "187",
+        "197",
+        "221"
+      ],
+      "correctIndex": 2,
+      "answer": 197,
+      "check": "197",
+      "hint": "Test prime divisors up to the square root of each number (up to 13).",
+      "solutionSteps": [
+        "161 = 7 x 23 (composite).",
+        "187 = 11 x 17 (composite, since 1 + 7 = 8).",
+        "221 = 13 x 17 (composite).",
+        "For 197, sqrt(197) is about 14.03. None of 2, 3, 5, 7, 11, 13 divide 197, so 197 is prime."
+      ],
+      "commonMistake": "Stopping prime checks at 7 or 11 and missing 13 x 17 = 221.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["prime-numbers", "number-system"]
+    },
+    {
+      "id": "m5-number-system-p08",
+      "module": "m5",
+      "topic": "remainders",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the remainder when $29^{75}$ is divided by $28$?",
+      "answer": 1,
+      "check": "pow(29, 75, 28)",
+      "unit": "",
+      "hint": "Replace 29 with its remainder when divided by 28.",
+      "solutionSteps": [
+        "29 divided by 28 leaves a remainder of 1.",
+        "By modular arithmetic, 29^75 mod 28 = 1^75 mod 28 = 1."
+      ],
+      "commonMistake": "Trying to compute the units digit of 29^75 instead of reducing the base modulo 28.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["remainders", "modular-arithmetic"]
+    },
+    {
+      "id": "m5-number-system-p09",
+      "module": "m5",
+      "topic": "factors",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "How many **odd** positive factors does $1,200$ have?",
+      "answer": 6,
+      "check": "sum(1 for i in range(1, 1201, 2) if 1200 % i == 0)",
+      "unit": "factors",
+      "hint": "Prime factorise 1,200, then ignore the power of 2 completely.",
+      "solutionSteps": [
+        "Prime factorise: 1,200 = 12 x 100 = (2^2 x 3) x (2^2 x 5^2) = 2^4 x 3^1 x 5^2.",
+        "Odd factors cannot contain any factor of 2, so drop 2^4.",
+        "Multiply (exponent + 1) for the odd primes: (1 + 1)(2 + 1) = 2 x 3 = 6 odd factors."
+      ],
+      "commonMistake": "Counting total factors (30) instead of dropping the power of 2.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["factors", "odd-factors"]
+    },
+    {
+      "id": "m5-number-system-p10",
+      "module": "m5",
+      "topic": "recurring-decimals",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Express $0.1\\overline{36}$ as a fraction $\\frac{p}{q}$ in lowest terms and enter the value of $p + q$.",
+      "answer": 25,
+      "check": "(136 - 1) // gcd(136 - 1, 990) + 990 // gcd(136 - 1, 990)",
+      "unit": "",
+      "hint": "Use the mixed recurring formula: (all digits - non-repeating digits) / (990).",
+      "solutionSteps": [
+        "There are 2 repeating digits (36) and 1 non-repeating digit (1), so the denominator is 990.",
+        "Numerator = 136 - 1 = 135, giving 135 / 990.",
+        "Divide top and bottom by HCF(135, 990) = 45 to get 3 / 22.",
+        "Thus p = 3, q = 22, and p + q = 25."
+      ],
+      "commonMistake": "Using 999 in the denominator instead of 990, or forgetting to reduce 135/990 to lowest terms.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["recurring-decimals", "fractions"]
+    },
+    {
+      "id": "m5-number-system-p11",
+      "module": "m5",
+      "topic": "surds",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Simplify the expression $\\frac{\\sqrt{50} + \\sqrt{18}}{\\sqrt{8}}$.",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2,
+      "answer": 4,
+      "check": "round((math.sqrt(50) + math.sqrt(18)) / math.sqrt(8))",
+      "hint": "Factor out the largest perfect square inside each square root so every term is a multiple of sqrt(2).",
+      "solutionSteps": [
+        "Rewrite each surd: sqrt(50) = 5*sqrt(2), sqrt(18) = 3*sqrt(2), and sqrt(8) = 2*sqrt(2).",
+        "Add the numerator: 5*sqrt(2) + 3*sqrt(2) = 8*sqrt(2).",
+        "Divide by 2*sqrt(2): 8*sqrt(2) / (2*sqrt(2)) = 4."
+      ],
+      "commonMistake": "Adding the numbers inside the roots directly (writing sqrt(50) + sqrt(18) = sqrt(68)).",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 60,
+      "tags": ["surds", "simplification"]
+    },
+    {
+      "id": "m5-number-system-p12",
+      "module": "m5",
+      "topic": "hcf-lcm",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Find the smallest positive integer greater than $100$ that leaves a remainder of $3$ when divided by $6$, $8$, and $12$.",
+      "answer": 123,
+      "check": "min(n for n in range(101, 200) if n % 6 == 3 and n % 8 == 3 and n % 12 == 3)",
+      "unit": "",
+      "hint": "Numbers leaving remainder 3 when divided by 6, 8, and 12 have the form k x LCM(6, 8, 12) + 3.",
+      "solutionSteps": [
+        "Find LCM(6, 8, 12) = 24.",
+        "Any number leaving remainder 3 is of the form 24k + 3.",
+        "Test multiples of 24: for k = 4, 24(4) + 3 = 99 (not greater than 100); for k = 5, 24(5) + 3 = 123."
+      ],
+      "commonMistake": "Stopping at 99 (which is less than 100) or subtracting 3 instead of adding 3.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["hcf-lcm", "remainders"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m5-number-system-q01",
+      "module": "m5",
+      "topic": "divisibility",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following numbers is divisible by $11$?",
+      "options": [
+        "42,815",
+        "53,922",
+        "61,432",
+        "74,218"
+      ],
+      "correctIndex": 1,
+      "answer": 53922,
+      "check": "[n for n in [42815, 53922, 61432, 74218] if n % 11 == 0][0]",
+      "hint": "Subtract the sum of even-positioned digits from the sum of odd-positioned digits.",
+      "solutionSteps": [
+        "For 53,922: odd positions = 5 + 9 + 2 = 16; even positions = 3 + 2 = 5.",
+        "Difference = 16 - 5 = 11, which is a multiple of 11."
+      ],
+      "commonMistake": "Adding adjacent pairs instead of alternating digits.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["divisibility"]
+    },
+    {
+      "id": "m5-number-system-q02",
+      "module": "m5",
+      "topic": "units-digit",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the units digit of $2^{50} + 3^{50}$?",
+      "answer": 3,
+      "check": "(pow(2, 50, 10) + pow(3, 50, 10)) % 10",
+      "unit": "",
+      "hint": "Both 2 and 3 have a units-digit cycle of length 4. Find 50 mod 4 first.",
+      "solutionSteps": [
+        "Divide 50 by 4: remainder is 2.",
+        "Units digit of 2^50 matches 2^2 = 4; units digit of 3^50 matches 3^2 = 9.",
+        "Add the units digits: 4 + 9 = 13, so the units digit is 3."
+      ],
+      "commonMistake": "Forgetting to take the units digit after adding 4 and 9 (answering 13 instead of 3).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["units-digit", "cyclicity"]
+    },
+    {
+      "id": "m5-number-system-q03",
+      "module": "m5",
+      "topic": "factors",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "How many positive factors does $N = 2^3 \\times 3^2 \\times 7^1$ have?",
+      "answer": 24,
+      "check": "(3 + 1) * (2 + 1) * (1 + 1)",
+      "unit": "factors",
+      "hint": "Add 1 to each exponent and multiply.",
+      "solutionSteps": [
+        "Exponents are 3, 2, and 1.",
+        "Total factors = (3 + 1)(2 + 1)(1 + 1) = 4 x 3 x 2 = 24."
+      ],
+      "commonMistake": "Multiplying the exponents directly (3 x 2 x 1 = 6) instead of adding 1 to each.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["factors"]
+    },
+    {
+      "id": "m5-number-system-q04",
+      "module": "m5",
+      "topic": "perfect-squares",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the smallest positive integer $k$ such that $252 \\times k$ is a perfect square?",
+      "options": [
+        "2",
+        "3",
+        "6",
+        "7"
+      ],
+      "correctIndex": 3,
+      "answer": 7,
+      "check": "min(k for k in range(1, 253) if int(math.sqrt(252 * k))**2 == 252 * k)",
+      "hint": "Prime factorise 252 and pair up the primes. Whichever prime is unpaired is k.",
+      "solutionSteps": [
+        "252 = 4 x 63 = 2^2 x 3^2 x 7^1.",
+        "2 and 3 already have even powers, while 7 has an odd power (1).",
+        "Multiplying by k = 7 makes every exponent even (252 x 7 = 1,764 = 42^2)."
+      ],
+      "commonMistake": "Guessing 2 or 3 without prime factorising 252 first.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["perfect-squares", "factors"]
+    },
+    {
+      "id": "m5-number-system-q05",
+      "module": "m5",
+      "topic": "hcf-lcm",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "The HCF of two positive integers is $15$ and their product is $3,375$. Find their LCM.",
+      "answer": 225,
+      "check": "3375 // 15",
+      "unit": "",
+      "hint": "Product of two numbers equals HCF x LCM.",
+      "solutionSteps": [
+        "Use a x b = HCF x LCM.",
+        "3,375 = 15 x LCM.",
+        "LCM = 3,375 / 15 = 225."
+      ],
+      "commonMistake": "Multiplying 3,375 by 15 instead of dividing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["hcf-lcm"]
+    },
+    {
+      "id": "m5-number-system-q06",
+      "module": "m5",
+      "topic": "remainders",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Find the remainder when $23^{41}$ is divided by $24$.",
+      "answer": 23,
+      "check": "pow(23, 41, 24)",
+      "unit": "",
+      "hint": "Write 23 as -1 modulo 24, then convert a negative remainder back to positive.",
+      "solutionSteps": [
+        "23 is congruent to -1 modulo 24.",
+        "(-1)^41 = -1 (since 41 is odd).",
+        "Convert -1 back to a positive remainder modulo 24: 24 - 1 = 23."
+      ],
+      "commonMistake": "Reporting -1 as the final answer instead of 23, or thinking (-1)^41 is +1.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["remainders", "modular-arithmetic"]
+    },
+    {
+      "id": "m5-number-system-q07",
+      "module": "m5",
+      "topic": "recurring-decimals",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Express $0.\\overline{45}$ as a fraction $\\frac{p}{q}$ in lowest terms and enter $p + q$.",
+      "answer": 16,
+      "check": "45 // gcd(45, 99) + 99 // gcd(45, 99)",
+      "unit": "",
+      "hint": "Pure recurring decimals with 2 repeating digits use 99 as the initial denominator.",
+      "solutionSteps": [
+        "0.4545... = 45 / 99.",
+        "Divide numerator and denominator by HCF(45, 99) = 9 to get 5 / 11.",
+        "Therefore p + q = 5 + 11 = 16."
+      ],
+      "commonMistake": "Using 100 in the denominator (45/100 = 9/20) instead of 99.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["recurring-decimals"]
+    },
+    {
+      "id": "m5-number-system-q08",
+      "module": "m5",
+      "topic": "surds",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Rationalise $\\frac{12}{\\sqrt{7} - \\sqrt{3}}$ and write it in the form $a(\\sqrt{7} + \\sqrt{3})$. What is the value of $a$?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "correctIndex": 1,
+      "answer": 3,
+      "check": "12 // (7 - 3)",
+      "hint": "Multiply numerator and denominator by the conjugate (sqrt(7) + sqrt(3)).",
+      "solutionSteps": [
+        "Multiply top and bottom by (sqrt(7) + sqrt(3)).",
+        "The denominator becomes (sqrt(7))^2 - (sqrt(3))^2 = 7 - 3 = 4.",
+        "Divide 12 by 4 to get 3(sqrt(7) + sqrt(3)), so a = 3."
+      ],
+      "commonMistake": "Computing the denominator as 7 + 3 = 10 instead of 7 - 3 = 4.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 55,
+      "tags": ["surds", "rationalisation"]
+    }
+  ]
+}

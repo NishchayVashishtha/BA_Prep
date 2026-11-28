@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-terminal-value",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-terminal-value-f01",
+      "topic": "terminal-value",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What share of a typical 5-year DCF's Enterprise Value comes from Terminal Value?",
+      "back": "Usually 60% to 80%. Because explicit forecasts cover only 5 years while Terminal Value captures all cash flows from Year 6 into perpetuity, small changes in WACC, g, or the exit multiple drive most of the valuation."
+    },
+    {
+      "id": "m2-terminal-value-f02",
+      "topic": "gordon-growth",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Write the Gordon Growth (Perpetuity Growth) Terminal Value formula.",
+      "back": "$TV_n = \\frac{FCF_{n+1}}{r - g} = \\frac{FCF_n \\times (1 + g)}{r - g}$, where $r$ is WACC (for FCFF) and $g$ is the perpetual nominal growth rate ($g$ strictly less than $r$)."
+    },
+    {
+      "id": "m2-terminal-value-f03",
+      "topic": "discounting-tv",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "In a 5-year DCF, do you discount $TV_5 = FCF_6 / (WACC - g)$ by $(1 + WACC)^5$ or $(1 + WACC)^6$?",
+      "back": "By $(1 + WACC)^5$. A perpetuity starting at $t = 6$ values cash flows as of one period earlier, which is the end of Year 5 ($t = 5$)."
+    },
+    {
+      "id": "m2-terminal-value-f04",
+      "topic": "normalising-fcf",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why must you normalise $FCF_n$ before plugging it into Gordon Growth?",
+      "back": "Gordon Growth projects $FCF_n$ into perpetuity. If Year $n$ has one-off expansion Capex or abnormal working capital swings, feeding raw $FCF_n$ into the formula repeats that distortion forever. Steady-state Capex should reflect maintenance plus modest growth."
+    },
+    {
+      "id": "m2-terminal-value-f05",
+      "topic": "choosing-g",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the two hard bounds on the perpetual growth rate $g$?",
+      "back": "1) Mathematical bound: $g$ must be strictly less than $r$ (WACC). 2) Economic bound: $g$ cannot exceed long-run nominal GDP growth (in the same currency as WACC and cash flows), or the company would eventually outgrow the entire economy."
+    },
+    {
+      "id": "m2-terminal-value-f06",
+      "topic": "exit-multiple",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How is Terminal Value computed under the Exit Multiple method?",
+      "back": "$TV_n = \\text{EBITDA}_n \\times \\text{Exit EV/EBITDA}$ (using a normalised, through-the-cycle peer multiple). It gives $TV_n$ as of the end of Year $n$, so discount by $(1 + WACC)^n$."
+    },
+    {
+      "id": "m2-terminal-value-f07",
+      "topic": "implied-growth",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you convert an Exit Multiple $TV_n$ into an implied perpetual growth rate $g$?",
+      "back": "$g = \\frac{TV_n \\cdot r - FCF_n}{TV_n + FCF_n}$. Always check if the implied $g$ is economically realistic (e.g., an implied $g$ of 7%–8% signals an overly aggressive exit multiple)."
+    },
+    {
+      "id": "m2-terminal-value-f08",
+      "topic": "implied-multiple",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you convert a Gordon Growth $TV_n$ into an implied Exit EV/EBITDA multiple?",
+      "back": "$\\text{Implied EV/EBITDA}_n = \\frac{TV_{\\text{Gordon}}}{\\text{EBITDA}_n}$. Compare this against mature listed peers to verify your $g$ and Year $n$ FCF conversion."
+    },
+    {
+      "id": "m2-terminal-value-f09",
+      "topic": "mid-year-convention",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How does the mid-year convention affect Gordon Growth TV vs Exit Multiple TV?",
+      "back": "Gordon Growth TV models ongoing cash flows arriving mid-year, so multiply $PV(TV)$ by $(1 + WACC)^{0.5}$. Exit Multiple TV models a year-end sale at $t = n$, so it stays discounted by $(1 + WACC)^n$ without the $(1 + WACC)^{0.5}$ adjustment."
+    },
+    {
+      "id": "m2-terminal-value-f10",
+      "topic": "reinvestment",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the steady-state relationship between perpetual growth $g$, reinvestment rate, and ROIC?",
+      "back": "$g = \\text{Reinvestment Rate} \\times \\text{ROIC}$, so $\\text{Reinvestment Rate} = \\frac{g}{\\text{ROIC}}$. Positive $g$ requires positive net reinvestment (Capex exceeding D&A plus NWC growth) unless ROIC is infinite."
+    }
+  ]
+}

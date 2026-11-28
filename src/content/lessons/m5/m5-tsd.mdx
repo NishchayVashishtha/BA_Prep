@@ -1,0 +1,258 @@
+---
+id: m5-tsd
+module: m5
+title: Time, Speed & Distance
+priority: P0
+estMinutes: 45
+prerequisites: ["m5-ratio-proportion"]
+days: [4]
+jd: "Solve quantitative and analytical case problems quickly and accurately"
+summary: Master Time, Speed & Distance for aptitude tests and operations cases using unit conversions, relative speed, trains, boats, circular tracks and the inverse-ratio shortcut.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Core formula:** $\text{Distance} = \text{Speed} \times \text{Time}$, so $S = D/T$ and $T = D/S$. Always match units before multiplying.
+- **Unit conversion:** Multiply $\text{km/h}$ by $5/18$ to get $\text{m/s}$; multiply $\text{m/s}$ by $18/5$ to get $\text{km/h}$. Memorise key pairs: $18\text{ km/h} = 5\text{ m/s}$, $36 = 10$, $54 = 15$, $72 = 20$, $90 = 25$, $108 = 30$.
+- **Ratio method:** When distance is constant, speed and time are inversely proportional ($S_1 / S_2 = T_2 / T_1$). A $25\%$ ($1/4$) rise in speed cuts time by $20\%$ ($1/5$).
+- **Average speed trap:** Never take the arithmetic mean of speeds. For equal distances at speeds $a$ and $b$, average speed is the harmonic mean $2ab/(a+b)$. In general, $\text{Avg Speed} = \text{Total Distance} / \text{Total Time}$.
+- **Relative speed:** Opposite directions add ($S_1 + S_2$); same direction subtracts ($|S_1 - S_2|$).
+- **Trains:** Distance covered is always the sum of moving lengths. Pole/person = $L_{\text{train}}$; platform/bridge = $L_{\text{train}} + L_{\text{platform}}$; two trains = $L_1 + L_2$.
+- **Boats and streams:** Downstream $D = B + W$, Upstream $U = B - W$, so still-water speed $B = (D + U)/2$ and stream speed $W = (D - U)/2$.
+- **Circular tracks:** Two runners on a track of length $L$ first meet after $L / (S_1 + S_2)$ (opposite) or $L / |S_1 - S_2|$ (same direction). They meet at the starting point at $\text{LCM}(L/S_1, L/S_2)$.
+
+</TLDR>
+
+## Learning objectives
+
+- Convert between $\text{km/h}$ and $\text{m/s}$ mentally in under 3 seconds.
+- Solve constant-distance problems using the inverse-ratio method without writing full equations.
+- Avoid the average speed trap by using harmonic mean or total-distance-over-total-time.
+- Compute meeting and overtaking times using relative speed for vehicles, trains and circular tracks.
+- Solve boats-and-streams and race head-start problems within a 45-second target.
+
+## Why this matters at PS
+
+Business Analyst work at Preferred Square often touches logistics, supply-chain sizing, field-force routing and operations due diligence. In an operations case, you may need to calculate fleet turnaround times, warehouse-to-store delivery capacity, or how a $20\%$ speed-up in dispatch affects daily trips. On the aptitude side, Time, Speed & Distance (TSD) is a staple of Indian quant assessments because it tests unit discipline, ratio thinking from <L id="m5-ratio-proportion">Ratio & Proportion</L>, and resistance to classic traps like averaging speeds.
+
+<Callout type="verify" title="Verify on the day">
+The exact sectional timing and calculator rules for the PS online assessment are confirmed only in the test-day instructions. Practise TSD mental maths without a calculator so you can clear each question in 45 seconds even if no on-screen calculator is provided.
+</Callout>
+
+## L0 Intuition
+
+Speed is simply how much distance you cover per unit of time. If a truck moves at $60\text{ km/h}$, every hour gives you $60\text{ km}$. If it moves for $2.5$ hours, it covers $150\text{ km}$.
+
+Now imagine two trucks on the same highway. If they drive **towards each other** at $50\text{ km/h}$ and $70\text{ km/h}$, the gap between them shrinks by $50 + 70 = 120\text{ km}$ every hour. If they drive in the **same direction**, the faster truck gains only $70 - 50 = 20\text{ km}$ every hour on the slower one. That single idea—how fast the gap opens or closes—solves relative speed, trains, and circular-track meetings without memorising ten separate formulas.
+
+The second big intuition is **inverse proportion**. For a fixed trip (say Gurugram to Jaipur, $270\text{ km}$), going faster means taking less time. If you double your speed, you halve your time. Whenever a problem says "same distance, different speeds", think ratios immediately: if speed is in ratio $3:4$, time must be in ratio $4:3$.
+
+## L1 Mechanics
+
+### 1. Core formula and unit conversion
+
+$$
+\text{Distance} = \text{Speed} \times \text{Time}, \qquad \text{Speed} = \frac{\text{Distance}}{\text{Time}}, \qquad \text{Time} = \frac{\text{Distance}}{\text{Speed}}
+$$
+
+Since $1\text{ km} = 1000\text{ m}$ and $1\text{ hour} = 3600\text{ s}$:
+
+$$
+1\text{ km/h} = \frac{1000}{3600}\text{ m/s} = \frac{5}{18}\text{ m/s}, \qquad 1\text{ m/s} = \frac{18}{5}\text{ km/h}
+$$
+
+| Speed ($\text{km/h}$) | $18$ | $36$ | $45$ | $54$ | $72$ | $90$ | $108$ |
+|---|---|---|---|---|---|---|---|
+| Speed ($\text{m/s}$) | $5$ | $10$ | $12.5$ | $15$ | $20$ | $25$ | $30$ |
+
+<Callout type="hinglish" title="5/18 ya 18/5?">
+Chhote unit ($\text{m/s}$) mein jaana ho toh chhota fraction $5/18$ lagao; bade unit ($\text{km/h}$) mein jaana ho toh bada fraction $18/5$ lagao. Bas $18\text{ km/h} = 5\text{ m/s}$ yaad rakho, baaki sab iske multiples hain.
+</Callout>
+
+### 2. Average speed and the ratio method
+
+**Average speed** is always total distance divided by total time:
+
+$$
+\text{Average Speed} = \frac{D_1 + D_2 + \dots + D_n}{T_1 + T_2 + \dots + T_n}
+$$
+
+For **two equal distances** covered at speeds $a$ and $b$:
+
+$$
+\text{Average Speed} = \frac{2ab}{a + b}
+$$
+
+For **constant distance**, speed and time are inversely proportional:
+
+$$
+\frac{S_1}{S_2} = \frac{T_2}{T_1}
+$$
+
+If speed increases by $1/n$, time decreases by $1/(n+1)$. If speed decreases by $1/n$, time increases by $1/(n-1)$ (for $n$ greater than $1$).
+
+### 3. Relative speed and trains
+
+| Situation | Effective distance | Effective speed |
+|---|---|---|
+| Two bodies moving in opposite directions | Initial gap $D$ | $S_1 + S_2$ |
+| Two bodies moving in the same direction | Initial gap $D$ | $\|S_1 - S_2\|$ |
+| Train crossing a pole / standing person | $L_{\text{train}}$ | $S_{\text{train}}$ |
+| Train crossing a platform / bridge / tunnel | $L_{\text{train}} + L_{\text{platform}}$ | $S_{\text{train}}$ |
+| Two trains crossing (opposite / same) | $L_1 + L_2$ | $S_1 + S_2$ / $\|S_1 - S_2\|$ |
+
+### 4. Boats and streams
+
+Let $B$ be the boat's speed in still water and $W$ be the stream's speed:
+
+$$
+D = B + W \text{ (Downstream)}, \qquad U = B - W \text{ (Upstream)}
+$$
+
+$$
+B = \frac{D + U}{2}, \qquad W = \frac{D - U}{2}
+$$
+
+### 5. Races and circular tracks
+
+- **Linear race ("A beats B by $x$ metres"):** When A finishes distance $L$, B has covered $L - x$. Thus $S_A : S_B = L : (L - x)$.
+- **Head start ("A gives B a start of $t$ seconds"):** B runs for $t$ seconds longer than A, or starts ahead by $S_B \times t$ metres.
+- **Circular track of length $L$:**
+  - First meeting anywhere on the track: $T_{\text{first}} = L / (S_1 + S_2)$ (opposite) or $L / |S_1 - S_2|$ (same direction).
+  - First meeting at the starting point: $T_{\text{start}} = \text{LCM}(L/S_1, L/S_2)$.
+  - Distinct meeting points around the track: reduce $S_1 : S_2$ to lowest integer ratio $a : b$. They meet at $a + b$ distinct points if moving in opposite directions, and $|a - b|$ distinct points if moving in the same direction.
+
+## L2 Worked examples
+
+<WorkedExample title="Unit conversion and basic TSD" time="45 sec" difficulty="easy">
+
+**Problem.** A delivery van of Deccan Couriers travels at $72\text{ km/h}$. How many metres does it cover in $35$ seconds?
+
+**Target solve time:** 40 seconds.
+
+**Shortcut route.** Memorised table: $72\text{ km/h} = 4 \times 18\text{ km/h} = 4 \times 5 = 20\text{ m/s}$. Multiply by $35$ seconds.
+
+**Solution.** Speed $= 72 \times 5/18 = 20\text{ m/s}$. Distance $= 20 \times 35 = 700\text{ m}$.
+
+<Result expr="tsd_distance(kmph_to_mps(72), 35)" value={700} unit="m" />
+
+</WorkedExample>
+
+<WorkedExample title="Average speed trap on a round trip" time="45 sec" difficulty="easy">
+
+**Problem.** A Vindhya Freight truck drives from Pune to Nashik at $40\text{ km/h}$ and returns along the same route at $60\text{ km/h}$. Find the average speed for the entire round trip.
+
+**Target solve time:** 40 seconds.
+
+**Shortcut route.** Distance is equal both ways, so use the harmonic mean $2ab/(a+b)$, never $(40+60)/2 = 50$.
+
+**Solution.** Average speed $= (2 \times 40 \times 60) / (40 + 60) = 4800 / 100 = 48\text{ km/h}$.
+
+<Result expr="avg_speed([1, 1], [40, 60])" value={48} unit="km/h" />
+
+</WorkedExample>
+
+<WorkedExample title="Train crossing a platform" time="1 min" difficulty="medium">
+
+**Problem.** A $240\text{ m}$ long Satpura Rail freight train runs at $54\text{ km/h}$. How many seconds will it take to completely cross a $360\text{ m}$ long platform?
+
+**Target solve time:** 45 seconds.
+
+**Shortcut route.** Total distance is train plus platform: $240 + 360 = 600\text{ m}$. Convert $54\text{ km/h}$ to $15\text{ m/s}$.
+
+**Solution.** Time $= 600 / 15 = 40$ seconds.
+
+<Result expr="train_cross_time(240, kmph_to_mps(54), 360, 0)" value={40} unit="seconds" />
+
+</WorkedExample>
+
+<WorkedExample title="Two trains in opposite directions" time="1 min" difficulty="medium">
+
+**Problem.** Train A ($150\text{ m}$ long) moves at $54\text{ km/h}$ and Train B ($210\text{ m}$ long) moves towards it on a parallel track at $36\text{ km/h}$. How many seconds do they take to cross each other completely?
+
+**Target solve time:** 45 seconds.
+
+**Shortcut route.** Opposite directions add speeds: $54 + 36 = 90\text{ km/h} = 25\text{ m/s}$. Total length $= 150 + 210 = 360\text{ m}$.
+
+**Solution.** Time $= 360 / 25 = 14.4$ seconds.
+
+<Result expr="train_cross_time(150, kmph_to_mps(54), 210, kmph_to_mps(36), False)" value={14.4} unit="seconds" />
+
+</WorkedExample>
+
+<WorkedExample title="Boats and streams" time="1 min" difficulty="medium">
+
+**Problem.** A Saraswati Ferries barge travels $48\text{ km}$ downstream in $2$ hours and returns the same $48\text{ km}$ upstream in $3$ hours. Find the speed of the stream in $\text{km/h}$.
+
+**Target solve time:** 45 seconds.
+
+**Shortcut route.** Downstream speed $D = 48/2 = 24\text{ km/h}$. Upstream speed $U = 48/3 = 16\text{ km/h}$. Stream speed $W = (D - U)/2$.
+
+**Solution.** $W = (24 - 16)/2 = 4\text{ km/h}$ (and still-water speed $B = (24 + 16)/2 = 20\text{ km/h}$).
+
+<Result expr="boat_speeds(48/2, 48/3)[1]" value={4} unit="km/h" />
+
+</WorkedExample>
+
+<WorkedExample title="Inverse-ratio shortcut for late/early arrival" time="1 min" difficulty="medium">
+
+**Problem.** Walking at $4/5$ of his usual speed, Arjun reaches his Gurugram office $12$ minutes late. What is his usual travel time in minutes?
+
+**Target solve time:** 45 seconds.
+
+**Shortcut route.** Distance is constant, so speed ratio $4:5$ gives time ratio $5:4$. The difference of $1$ part equals $12$ minutes.
+
+**Solution.** Usual time corresponds to $4$ parts, so $4 \times 12 = 48$ minutes.
+
+<Result expr="12 * 4" value={48} unit="minutes" />
+
+</WorkedExample>
+
+<WorkedExample title="Circular track meeting at start" time="1.5 min" difficulty="hard">
+
+**Problem.** Meera and Rohan run around a $600\text{ m}$ circular track in the same direction at $6\text{ m/s}$ and $4\text{ m/s}$, starting together from the same point. After how many seconds will they meet at the starting point for the first time?
+
+**Target solve time:** 60 seconds.
+
+**Shortcut route.** Find each runner's lap time: $T_M = 600/6 = 100\text{ s}$ and $T_R = 600/4 = 150\text{ s}$. Take the LCM of the lap times.
+
+**Solution.** $\text{LCM}(100, 150) = 300$ seconds (which is $5$ minutes). Note: their first meeting anywhere on the track happens earlier, at $600 / (6 - 4) = 300\text{ s}$ here as well!
+
+<Result expr="lcm(600 // 6, 600 // 4)" value={300} unit="seconds" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Averaging speeds directly:** Taking $(40 + 60)/2 = 50\text{ km/h}$ for equal distances instead of $2ab/(a+b) = 48\text{ km/h}$. Average speed is weighted by **time**, not distance.
+- **Flipping $5/18$ and $18/5$:** Multiplying $\text{km/h}$ by $18/5$ gives a huge $\text{m/s}$ number. Sanity-check: $\text{m/s}$ is always smaller than $\text{km/h}$.
+- **Forgetting the platform or second train's length:** Crossing a platform requires clearing the entire train, so total distance is $L_{\text{train}} + L_{\text{platform}}$.
+- **Using wrong relative speed sign:** Subtracting speeds for opposite directions or adding for same direction. Picture the gap: head-on shrinks fast (add); chasing shrinks slowly (subtract).
+- **Confusing "beats by $x$ metres" with head start:** If A beats B by $40\text{ m}$ in a $400\text{ m}$ race, B has run $360\text{ m}$ when A finishes, so $S_A / S_B = 400 / 360$.
+- **Mixing minutes and hours:** Converting $12$ minutes to $0.12$ hours instead of $12/60 = 0.2$ hours. Always divide minutes by $60$.
+
+## Practice questions
+
+Work through this 20-question ladder (easy to hard). Aim for 45 seconds on easy items and 60 to 90 seconds on multi-step train, boat, and circular-track problems.
+
+<PracticeSet lesson="m5-tsd" />
+
+## Mini quiz
+
+Ten mixed questions to test your 45-second speed and accuracy across all TSD sub-topics.
+
+<MiniQuiz lesson="m5-tsd" />
+
+## L3 Interview angle
+
+In consulting and Business Analyst interviews, TSD rarely appears as a pure textbook train problem—instead, it shows up inside **operations, supply-chain, and fleet-sizing cases**. Interviewers test whether you keep units consistent (tonnes-km, trips per day, minutes vs hours), avoid the average-speed trap when comparing outbound and return legs, and do mental sanity checks before committing to a number. Expect follow-ups like "what if loading takes 30 minutes at each stop" or "how many extra trucks do we need if speed drops $20\%$ during monsoon".
+
+<InterviewAngle lesson="m5-tsd" />
+
+## Further reading
+
+Build a 45-second reflex by drilling unit conversions ($18\text{ km/h} = 5\text{ m/s}$ multiples) and ratio-method problems daily without a calculator. Always verify units before multiplying and run a quick magnitude check on every answer.
+
+<FurtherReading items={[{ link: "preplounge", note: "mental maths and case quant drills for consulting interviews" }]} />

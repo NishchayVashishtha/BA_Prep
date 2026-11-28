@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-tsd",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-tsd-f01",
+      "topic": "Unit conversion",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you convert km/h to m/s and m/s to km/h?",
+      "back": "km/h to m/s: multiply by 5/18. m/s to km/h: multiply by 18/5. Sanity check: m/s is always the smaller number (e.g., 72 km/h = 20 m/s)."
+    },
+    {
+      "id": "m5-tsd-f02",
+      "topic": "Speed conversion table",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are the m/s equivalents of 18, 36, 54, 72, 90 and 108 km/h?",
+      "back": "18 km/h = 5 m/s; 36 = 10 m/s; 54 = 15 m/s; 72 = 20 m/s; 90 = 25 m/s; 108 = 30 m/s. Every +18 km/h adds +5 m/s."
+    },
+    {
+      "id": "m5-tsd-f03",
+      "topic": "Average speed",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the average speed when covering two equal distances at speeds a and b?",
+      "back": "Harmonic mean: 2ab / (a + b), NOT (a + b) / 2. For example, 40 km/h and 60 km/h over equal distances gives (2 x 40 x 60) / (40 + 60) = 48 km/h."
+    },
+    {
+      "id": "m5-tsd-f04",
+      "topic": "Inverse ratio method",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When distance is constant and speed increases by 25% (1/4), by what percentage does travel time drop?",
+      "back": "Time drops by 20% (1/5). Speed ratio is 4 : 5, so inverse time ratio is 5 : 4, a reduction of 1 part out of 5 = 20%."
+    },
+    {
+      "id": "m5-tsd-f05",
+      "topic": "Relative speed",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you combine speeds S1 and S2 for relative speed?",
+      "back": "Opposite directions (moving towards or away): add S1 + S2. Same direction (chasing or overtaking): subtract |S1 - S2|."
+    },
+    {
+      "id": "m5-tsd-f06",
+      "topic": "Train crossing lengths",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What total distance does a train of length L1 cover when crossing (a) a pole, (b) a platform of length L2, and (c) another train of length L2?",
+      "back": "(a) Pole or standing person: L1. (b) Platform, bridge or tunnel: L1 + L2. (c) Another moving train: L1 + L2, divided by relative speed."
+    },
+    {
+      "id": "m5-tsd-f07",
+      "topic": "Boats and streams",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Given downstream speed D and upstream speed U, how do you find still-water speed B and stream speed W?",
+      "back": "Still-water speed B = (D + U) / 2. Stream speed W = (D - U) / 2. Example: D = 24 km/h, U = 16 km/h gives B = 20 km/h and W = 4 km/h."
+    },
+    {
+      "id": "m5-tsd-f08",
+      "topic": "Circular tracks",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Two runners start together on a circular track of length L at speeds S1 and S2. When do they first meet (a) anywhere, and (b) at the starting point?",
+      "back": "(a) Anywhere: L / (S1 + S2) if opposite, or L / |S1 - S2| if same direction. (b) At the starting point: LCM(L/S1, L/S2)."
+    },
+    {
+      "id": "m5-tsd-f09",
+      "topic": "Races and head starts",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "In a 1,000 m race, A beats B by 100 m. What is the ratio of their speeds SA : SB?",
+      "back": "10 : 9. When A finishes 1,000 m, B has covered 900 m in the same time, so SA : SB = 1,000 : 900 = 10 : 9."
+    },
+    {
+      "id": "m5-tsd-f10",
+      "topic": "Minutes to hours trap",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Why is 15 minutes NOT 0.15 hours, and what are 12, 15, 20, 36 and 45 minutes in hours?",
+      "back": "There are 60 minutes in an hour, not 100. 12 min = 0.2 h (1/5); 15 min = 0.25 h (1/4); 20 min = 1/3 h; 36 min = 0.6 h (3/5); 45 min = 0.75 h (3/4)."
+    }
+  ]
+}

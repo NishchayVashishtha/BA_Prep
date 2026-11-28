@@ -1,0 +1,81 @@
+{
+ "lesson": "m5-mixtures-alligation",
+ "module": "m5",
+ "questions": [
+  {
+   "id": "m5-mixtures-alligation-i01",
+   "category": "case",
+   "question": "A client sells two product lines: Hardware with ₹80 crore revenue at 15% gross margin, and Software with ₹40 crore revenue at 60% gross margin. What is the blended gross margin, and how much Software revenue would be needed to push the blended margin to 35% (keeping Hardware at ₹80 crore)?",
+   "whatInterviewerIsTesting": "Whether you recognise gross margin as a revenue-weighted mixture and can use alligation backwards to size a revenue target in a case.",
+   "modelAnswer": "Currently, Hardware contributes 15% of 80 = ₹12 crore gross profit, and Software contributes 60% of 40 = ₹24 crore. Total gross profit is ₹36 crore on ₹120 crore revenue, so the blended margin is 30%. To reach a 35% blended margin, apply alligation on 15% and 60% with mean 35%: Hardware / Software = (60 - 35) / (35 - 15) = 25 / 20 = 5 / 4. Since Hardware is ₹80 crore (5 parts, so 1 part = ₹16 crore), Software revenue must be 4 x 16 = ₹64 crore—an increase of ₹24 crore.",
+   "followUps": [
+    {
+     "q": "Why can't we just average 15% and 60% to get 37.5%?",
+     "a": "Because Hardware has twice the revenue of Software, so the blended margin is pulled two-thirds of the way toward 15%, landing at 30%."
+    },
+    {
+     "q": "What if Software margin dropped to 50% instead?",
+     "a": "Then alligation gives Hardware / Software = (50 - 35) / (35 - 15) = 15 / 20 = 3 / 4, so Software would need to be (4/3) x 80 = ₹106.7 crore."
+    }
+   ],
+   "commonMistakes": [
+    "Weighting margins by unit volume instead of revenue.",
+    "Flipping the alligation ratio 25 : 20 to 20 : 25."
+   ],
+   "priority": "P0"
+  },
+  {
+   "id": "m5-mixtures-alligation-i02",
+   "category": "technical",
+   "question": "A company raises ₹150 crore of senior debt at 9% and ₹50 crore of mezzanine debt at 15%. What is the blended pre-tax cost of debt, and how does it change if they refinance ₹50 crore of senior debt into mezzanine?",
+   "whatInterviewerIsTesting": "Mental weighted-average speed and understanding how shifting mix changes a blended rate.",
+   "modelAnswer": "Initially, the weights are 150 : 50 = 3 : 1. The blended cost is (3 x 9% + 1 x 15%) / 4 = 42% / 4 = 10.5%. If ₹50 crore shifts from 9% to 15%, the weights become 100 : 100 = 1 : 1, so the blended rate moves right to the midpoint of 9% and 15%, which is 12.0%. Quick check: shifting 25% of total debt by +6 percentage points adds 0.25 x 6 = +1.5 percentage points, taking 10.5% to 12.0%.",
+   "followUps": [
+    {
+     "q": "If the company wants a blended pre-tax cost of 11% on ₹200 crore total debt, how much mezzanine debt can it hold?",
+     "a": "By alligation on 9% and 15% for mean 11%: Senior / Mezz = (15 - 11) / (11 - 9) = 4 / 2 = 2 : 1. Out of ₹200 crore, mezzanine is 1/3 = ₹66.7 crore."
+    }
+   ],
+   "commonMistakes": [
+    "Taking a simple average of 9% and 15% initially.",
+    "Recomputing from scratch instead of using the 25% x 6% = 1.5% shift shortcut."
+   ],
+   "priority": "P0"
+  },
+  {
+   "id": "m5-mixtures-alligation-i03",
+   "category": "technical",
+   "question": "In a repeated replacement problem, why doesn't removing 20% three times leave 40% of the original substance?",
+   "whatInterviewerIsTesting": "Conceptual clarity on compounding decay versus linear subtraction.",
+   "modelAnswer": "Because after the first removal and replacement with water, the vessel no longer holds 100% pure substance. Every subsequent draw removes 20% of the remaining pure substance AND 20% of the water already added. So each step multiplies the remaining pure substance by 0.80, giving 0.80^3 = 0.512, or 51.2%, rather than 100% - 60% = 40%.",
+   "followUps": [
+    {
+     "q": "Where does this show up in business or finance?",
+     "a": "It is identical to compounding decline—for example, annual customer cohort retention (if 20% of a cohort churns each year, 51.2% remain after 3 years) or WDV depreciation."
+    }
+   ],
+   "commonMistakes": [
+    "Confusing linear subtraction (1 - nx/V) with geometric decay (1 - x/V)^n."
+   ],
+   "priority": "P0"
+  },
+  {
+   "id": "m5-mixtures-alligation-i04",
+   "category": "case",
+   "question": "A tea distributor blends ₹300/kg and ₹450/kg teas and sells the blend at ₹420/kg for a 20% profit. Walk me through how you find the mixing ratio in under 30 seconds.",
+   "whatInterviewerIsTesting": "Whether you catch the SP vs CP trap immediately under time pressure.",
+   "modelAnswer": "First, I never put ₹420 into the alligation cross because ₹420 is a selling price, while ₹300 and ₹450 are cost prices. At a 20% profit, cost price is 420 / 1.20 = ₹350/kg. Now alligate 300 and 450 around 350: the distances are 350 - 300 = 50 and 450 - 350 = 100, so the ratio of ₹300 tea to ₹450 tea is 100 : 50 = 2 : 1. Sanity check: ₹350 is closer to ₹300 than ₹450, so we need more of the ₹300 tea.",
+   "followUps": [
+    {
+     "q": "What if the distributor wanted a 25% profit at the same ₹420/kg selling price?",
+     "a": "Then CP = 420 / 1.25 = ₹336/kg. Alligation gives (450 - 336) : (336 - 300) = 114 : 36 = 19 : 6."
+    }
+   ],
+   "commonMistakes": [
+    "Using ₹420 directly in the cross, which gives 30 : 120 = 1 : 4.",
+    "Subtracting 20% of 420 (getting ₹336) instead of dividing by 1.20 (getting ₹350)."
+   ],
+   "priority": "P0"
+  }
+ ]
+}

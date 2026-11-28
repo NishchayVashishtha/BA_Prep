@@ -1,0 +1,650 @@
+{
+  "lesson": "m7-para-jumbles-vocabulary",
+  "module": "m7",
+  "practice": [
+    {
+      "id": "m7-para-jumbles-vocabulary-p01",
+      "module": "m7",
+      "topic": "para-jumbles",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Arrange the following sentences into a coherent paragraph:\n\n- **A.** This delay forced the exporter to air-freight shipments, eroding its quarterly profit.\n- **B.** However, congestion at key transshipment hubs added twelve days to sea transit times.\n- **C.** Surya Auto Components shifted 40% of its European exports to sea routes to cut logistics costs.\n- **D.** Management is now renegotiating delivery windows with overseas buyers to avoid repeat air-freight penalties.",
+      "options": [
+        "CBAD",
+        "CABD",
+        "BCAD",
+        "CDAB"
+      ],
+      "correctIndex": 0,
+      "hint": "Find the sentence that introduces the company by full name and states the initial decision.",
+      "solutionSteps": [
+        "C introduces Surya Auto Components and its initial shift to sea routes, with no backward-pointing connectors, so C is the opener.",
+        "B starts with 'However' and introduces the problem (12-day delay on sea transit), directly contrasting C's cost-cutting plan (CB).",
+        "A refers to 'This delay' and states the financial consequence (air-freight eroding profit), giving CBA.",
+        "D states management's corrective response to avoid repeat penalties, closing the sequence: CBAD."
+      ],
+      "commonMistake": "Placing A before B because both mention freight; 'This delay' in A requires B's 12-day delay to come first.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["para-jumbles", "connectors", "pronoun-antecedent"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p02",
+      "module": "m7",
+      "topic": "para-jumbles",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Arrange the following sentences into a coherent paragraph:\n\n- **A.** As a result, its cash conversion cycle lengthened from 38 days to 64 days.\n- **B.** To win market share from regional distributors, Deccan Pharma extended 60-day credit terms to smaller pharmacies.\n- **C.** The firm eventually had to draw on a short-term working capital facility to pay raw-material suppliers on time.\n- **D.** While monthly sales rose 18% on paper, collections lagged well behind billing.",
+      "options": [
+        "BDAC",
+        "BADC",
+        "DBAC",
+        "BCAD"
+      ],
+      "correctIndex": 0,
+      "hint": "Link the action (credit terms) to the immediate billing-vs-collection gap, then the CCC impact, then the funding fix.",
+      "solutionSteps": [
+        "B introduces Deccan Pharma and its decision to extend 60-day credit terms, making it the clear opener.",
+        "D contrasts the paper sales growth with lagging collections, which directly results from extending credit in B (BD).",
+        "A ('As a result, its cash conversion cycle lengthened...') captures the metric impact of lagging collections in D (BDA).",
+        "C explains how the firm funded the working capital gap created in A, giving BDAC."
+      ],
+      "commonMistake": "Jumping straight from B to A and putting D at the end; D explains *why* the CCC lengthened in A.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["para-jumbles", "cause-effect", "working-capital"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p03",
+      "module": "m7",
+      "topic": "para-jumbles",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Arrange the five sentences into a coherent paragraph:\n\n- **A.** Such automated reconciliation cut monthly book-closing time from nine days to three.\n- **B.** Previously, finance analysts spent four days each month matching bank statements manually against ERP entries.\n- **C.** The company then deployed a rule-based script to flag unmatched invoices automatically.\n- **D.** Narmada Logistics processed over 18,000 vendor invoices a month across twelve depots.\n- **E.** This manual workflow frequently produced human transposition errors and delayed management reporting.",
+      "options": [
+        "DBECA",
+        "DEBCA",
+        "BDCEA",
+        "DCBEA"
+      ],
+      "correctIndex": 0,
+      "hint": "Follow chronology: scale of operations -> old manual process -> problem with manual process -> automation -> outcome.",
+      "solutionSteps": [
+        "D introduces Narmada Logistics and the scale of invoices without any backward reference, making D the opener.",
+        "B ('Previously, finance analysts...') describes the manual matching process for those invoices (DB).",
+        "E ('This manual workflow...') directly points back to B's manual matching and states its errors (DBE).",
+        "C ('The company then deployed...') introduces the automated fix, and A ('Such automated reconciliation...') gives the result: DBECA."
+      ],
+      "commonMistake": "Putting E before B; 'This manual workflow' in E must follow the description of manual matching in B.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["para-jumbles", "chronology", "mandatory-pair"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p04",
+      "module": "m7",
+      "topic": "para-jumbles",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Arrange the following sentences into a coherent paragraph:\n\n- **A.** Yet analysts caution that headline EV sales figures mask wide regional disparities.\n- **B.** Government purchase subsidies and falling battery pack costs have accelerated electric two-wheeler adoption in India.\n- **C.** In contrast, smaller towns still lag because charging reliability and local service networks remain thin.\n- **D.** Metros and Tier-1 cities account for nearly two-thirds of registrations, aided by denser charging infrastructure.",
+      "options": [
+        "BADC",
+        "BDAC",
+        "ABDC",
+        "BACD"
+      ],
+      "correctIndex": 0,
+      "hint": "Notice the two-step contrast: general adoption (B) -> caution on regional disparities (A) -> Tier-1 cities (D) -> 'In contrast' smaller towns (C).",
+      "solutionSteps": [
+        "B is a general opening statement explaining why electric two-wheeler adoption has accelerated.",
+        "A ('Yet analysts caution...') qualifies B's optimism by introducing regional disparities (BA).",
+        "D illustrates the high-adoption side of those disparities (Metros and Tier-1 cities), and C ('In contrast, smaller towns...') provides the opposing half (DC).",
+        "Reading B -> A -> D -> C confirms a clean macro-to-granular flow."
+      ],
+      "commonMistake": "Placing C before D; 'In contrast, smaller towns still lag' in C requires the positive metro benchmark in D first.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 80,
+      "tags": ["para-jumbles", "contrast-pair"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p05",
+      "module": "m7",
+      "topic": "odd-one-out",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Four of the five sentences below form a coherent paragraph on SaaS unit economics. Which sentence is the **odd one out**?\n\n- **A.** Customer acquisition cost (CAC) measures the total sales and marketing spend required to sign one paying account.\n- **B.** If monthly churn rises sharply, customer lifetime shrinks and CAC payback stretches beyond comfortable limits.\n- **C.** Investors therefore track the LTV-to-CAC ratio alongside payback months to judge whether growth is capital-efficient.\n- **D.** Meanwhile, cloud hosting providers have announced new data-centre regions in Mumbai and Hyderabad.\n- **E.** High upfront CAC can still be healthy if strong retention produces high lifetime value (LTV).",
+      "options": [
+        "Sentence B",
+        "Sentence C",
+        "Sentence D",
+        "Sentence E"
+      ],
+      "correctIndex": 2,
+      "hint": "Identify the four sentences that stay focused on CAC, LTV, churn, and payback.",
+      "solutionSteps": [
+        "Sentences A, E, B, and C form a tight paragraph (AEBC) defining CAC, linking it to retention/LTV, showing churn's impact on payback, and explaining why investors track LTV-to-CAC.",
+        "Sentence D shifts abruptly to cloud data-centre real estate announcements in Mumbai and Hyderabad, which is off-scope from SaaS unit economics."
+      ],
+      "commonMistake": "Picking B because it sounds negative; B is part of the same unit-economics argument contrasting E.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["odd-one-out", "unit-economics"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p06",
+      "module": "m7",
+      "topic": "odd-one-out",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Four of the five sentences below form a coherent paragraph on sovereign bond yields. Which sentence is the **odd one out**?\n\n- **A.** When inflation surprises on the upside, bond investors demand a higher yield to protect their real returns.\n- **B.** Rising government bond yields also push up corporate borrowing costs because corporate bonds are priced at a spread over sovereign benchmarks.\n- **C.** Consequently, capital-intensive companies often defer debt-funded expansion during periods of elevated yields.\n- **D.** Equity mutual funds saw record SIP inflows from retail investors during the same fiscal year.\n- **E.** A hawkish central bank stance reinforces this upward pressure on yields by signalling tighter liquidity.",
+      "options": [
+        "Sentence B",
+        "Sentence C",
+        "Sentence D",
+        "Sentence E"
+      ],
+      "correctIndex": 2,
+      "hint": "Look for the sentence that switches from bond yields and corporate borrowing to retail equity SIPs.",
+      "solutionSteps": [
+        "A, E, B, and C form a logical chain (AEBC): inflation pushes yields up -> hawkish central bank reinforces yield pressure -> corporate borrowing spreads rise -> firms defer debt-funded capex.",
+        "D introduces retail SIP inflows into equity mutual funds, breaking the causal chain on bond yields and debt costs."
+      ],
+      "commonMistake": "Eliminating E because it mentions the central bank; central bank stance directly drives bond yields in the same paragraph.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["odd-one-out", "macroeconomics"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p07",
+      "module": "m7",
+      "topic": "paragraph-completion",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Choose the sentence that best completes the paragraph:\n\n> \"During commercial due diligence on Vindhya Retail, the team noticed that store count had doubled in three years while EBITDA per store fell 35%. Footfall data showed that several new outlets were opened within two kilometres of existing stores, pulling customers away from older branches. Unless management slows overlapping store openings, ______________________.\"",
+      "options": [
+        "revenue growth will continue to mask declining per-store returns and weaken overall capital efficiency.",
+        "the company will immediately file for insolvency within the next quarter.",
+        "online grocery delivery apps will completely replace physical retail across India by 2028.",
+        "store managers should focus exclusively on renegotiating electricity tariffs."
+      ],
+      "correctIndex": 0,
+      "hint": "Match the cause (cannibalisation from overlapping stores) with its direct financial implication in a measured tone.",
+      "solutionSteps": [
+        "The paragraph describes cannibalisation: doubling store count grew total footprint, but EBITDA per store dropped 35%.",
+        "Option 0 directly completes the 'Unless...' warning by linking continued openings to weakening per-store returns and capital efficiency.",
+        "Option 1 ('immediately file for insolvency') and Option 2 ('completely replace') are extreme overstatements; Option 3 ('electricity tariffs') is off-scope."
+      ],
+      "commonMistake": "Choosing an extreme outcome like insolvency when the passage only shows declining per-store returns.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["paragraph-completion", "due-diligence"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p08",
+      "module": "m7",
+      "topic": "business-vocabulary",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In an M&A memo, an analyst writes: *\"Acquiring the regional diagnostics chain at 8x EBITDA will be immediately **accretive** to the buyer's earnings per share.\"* What does **accretive** mean here?",
+      "options": [
+        "It will increase earnings per share after the deal.",
+        "It will reduce earnings per share due to extra debt.",
+        "It will require regulatory approval from SEBI.",
+        "It will be financed entirely through internal cash reserves."
+      ],
+      "correctIndex": 0,
+      "hint": "Contrast 'accretive' with 'dilutive' in deal analysis.",
+      "solutionSteps": [
+        "In corporate finance, an accretive acquisition increases the acquirer's EPS (earnings per share) post-transaction.",
+        "The opposite—reducing EPS—is called dilutive."
+      ],
+      "commonMistake": "Confusing accretive (EPS-increasing) with dilutive (EPS-reducing), or assuming it refers to deal funding.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["vocabulary", "deals"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p09",
+      "module": "m7",
+      "topic": "business-vocabulary",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which word best fits the blank?\n\n> \"Before releasing the ₹25 crore acquisition holdback, the buyer placed the funds in ________ with a neutral bank until the seller cleared all pending GST audits.\"",
+      "options": [
+        "escrow",
+        "arrears",
+        "amortisation",
+        "attrition"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for the term meaning a neutral third-party account holding funds until conditions are met.",
+      "solutionSteps": [
+        "Escrow is a legal arrangement where a neutral third party holds funds until specified contractual conditions (here, clearing GST audits) are fulfilled.",
+        "Arrears means overdue unpaid dues; amortisation is spreading cost over time; attrition is staff/customer turnover."
+      ],
+      "commonMistake": "Choosing arrears because of 'pending', even though arrears refers to overdue debt rather than a conditional holdback account.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["vocabulary", "deals"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p10",
+      "module": "m7",
+      "topic": "roots-affixes",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Using root and prefix clues (**un-** = not, **encumber** = burden with a claim), what does **unencumbered cash** mean on a balance sheet?",
+      "options": [
+        "Cash that is free of liens, pledges, or legal restrictions and available to use",
+        "Cash that has already been pledged as collateral for a term loan",
+        "Cash expected to be collected from customers after 90 days",
+        "Cash lost due to foreign exchange translation differences"
+      ],
+      "correctIndex": 0,
+      "hint": "Break the word into 'un-' (not) + 'encumbered' (burdened or restricted).",
+      "solutionSteps": [
+        "Encumbered means burdened with a legal claim, mortgage, or lien.",
+        "Adding the prefix 'un-' reverses the meaning: unencumbered cash is unrestricted and freely usable by the business."
+      ],
+      "commonMistake": "Thinking unencumbered means 'unaccounted for' or 'not yet collected' (which would be receivables, not cash).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["roots-prefixes", "accounting-vocabulary"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p11",
+      "module": "m7",
+      "topic": "synonyms-antonyms",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Choose the word **most nearly opposite in meaning** (antonym) to **mitigate** in the phrase *\"mitigate supply-chain risk\"*:",
+      "options": [
+        "Exacerbate",
+        "Alleviate",
+        "Corroborate",
+        "Reconcile"
+      ],
+      "correctIndex": 0,
+      "hint": "Mitigate means to make a risk or harm less severe. Find the verb meaning to make it worse.",
+      "solutionSteps": [
+        "Mitigate means to reduce the severity or impact of something negative.",
+        "Exacerbate means to make a problem, bad situation, or negative feeling worse—making it the exact antonym.",
+        "Alleviate is a synonym of mitigate; corroborate means confirm; reconcile means make consistent."
+      ],
+      "commonMistake": "Picking alleviate (which is a synonym, not an antonym) by misreading the question.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["antonyms", "risk-vocabulary"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p12",
+      "module": "m7",
+      "topic": "synonyms-antonyms",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Choose the word **closest in meaning** (synonym) to **corroborate** in *\"Channel checks corroborate management's revenue guidance\"*:",
+      "options": [
+        "Substantiate",
+        "Contradict",
+        "Extrapolate",
+        "Preclude"
+      ],
+      "correctIndex": 0,
+      "hint": "Channel checks either support or refute management's claim; which option means 'support with evidence'?",
+      "solutionSteps": [
+        "Corroborate means to confirm or give independent support to a statement or finding.",
+        "Substantiate (support with proof or evidence) is the closest synonym.",
+        "Contradict and preclude oppose or prevent; extrapolate means extend a trend forward."
+      ],
+      "commonMistake": "Confusing corroborate with collaborate (to work together).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["synonyms", "analytical-vocabulary"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p13",
+      "module": "m7",
+      "topic": "one-word-substitution",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Select the **one-word substitution** for: *\"An asset or commodity whose individual units are essentially interchangeable, such as ₹500 notes or crude oil of the same grade.\"*",
+      "options": [
+        "Fungible",
+        "Contingent",
+        "Granular",
+        "Anomalous"
+      ],
+      "correctIndex": 0,
+      "hint": "This term is widely used in banking, commodities, and crypto/token discussions.",
+      "solutionSteps": [
+        "Fungible describes goods or assets where any unit is mutually interchangeable with another of identical kind and value.",
+        "Contingent means dependent on a future event; granular means fine-grained/detailed; anomalous means unusual."
+      ],
+      "commonMistake": "Picking granular because it sounds technical, even though granular refers to level of detail, not interchangeability.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["one-word-substitution", "finance-vocabulary"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p14",
+      "module": "m7",
+      "topic": "idioms",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "During a case discussion, an investor asks: *\"Do the founders still have **skin in the game** after the Series B round?\"* What is the investor asking?",
+      "options": [
+        "Whether the founders retain a meaningful personal financial stake in the company's outcome",
+        "Whether the founders have signed a non-compete agreement in the software industry",
+        "Whether the company's operating expenses exceed its gross profit",
+        "Whether the founders plan to outsource customer support operations"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about alignment of incentives between founders and outside investors.",
+      "solutionSteps": [
+        "'Skin in the game' is a business idiom meaning the decision-maker bears personal financial risk or upside in the outcome.",
+        "In a Series B context, investors want to know founders still hold meaningful equity so incentives remain aligned."
+      ],
+      "commonMistake": "Taking the phrase literally or confusing it with operational involvement alone without financial stake.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["idioms", "deals"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-p15",
+      "module": "m7",
+      "topic": "context-clues",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Use context clues to determine the meaning of **secular** in the sentence:\n\n> \"Unlike **cyclical** cement demand that rises and falls with monsoon and construction booms, India's shift toward formal digital payments is a **secular** trend expected to persist across economic slowdowns.\"",
+      "options": [
+        "Long-term and structural, independent of short-term business cycles",
+        "Non-religious or unrelated to cultural festivals",
+        "Temporary and driven solely by one-time government discounts",
+        "Highly volatile from quarter to quarter"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the contrast signal 'Unlike cyclical... that rises and falls...' and the clue 'expected to persist across economic slowdowns'.",
+      "solutionSteps": [
+        "'Unlike cyclical...' sets up a direct contrast with short-term up-and-down business cycles.",
+        "'Expected to persist across economic slowdowns' defines secular in finance/economics as a long-term structural trend.",
+        "In general English 'secular' can mean non-religious, but context clues here lock it to the financial meaning."
+      ],
+      "commonMistake": "Picking 'non-religious' from general English memory instead of reading the contrast clue in the finance sentence.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["context-clues", "macroeconomics"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m7-para-jumbles-vocabulary-q01",
+      "module": "m7",
+      "topic": "para-jumbles",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Arrange the following sentences into a coherent paragraph:\n\n- **A.** However, heavy discounting during the festive quarter compressed gross margins by 320 basis points.\n- **B.** Consequently, net profit remained flat despite the strong top-line expansion.\n- **C.** Vindhya Retail posted 22% year-on-year revenue growth in FY25 on the back of aggressive online promotions.\n- **D.** Analysts now expect the retailer to scale back couponing in Q1 to rebuild profitability.",
+      "options": [
+        "CABD",
+        "CBAD",
+        "ACBD",
+        "CADB"
+      ],
+      "correctIndex": 0,
+      "hint": "Start with the full entity name and revenue result, then contrast with margin compression, then net profit consequence, then outlook.",
+      "solutionSteps": [
+        "C introduces Vindhya Retail and its 22% revenue growth without backward connectors, making C the opener.",
+        "A ('However, heavy discounting... compressed gross margins') contrasts C's revenue growth (CA).",
+        "B ('Consequently, net profit remained flat despite the strong top-line expansion') gives the combined result of C and A (CAB).",
+        "D states analysts' forward expectation to rebuild profitability, completing CABD."
+      ],
+      "commonMistake": "Placing B before A; B says 'despite the strong top-line expansion', which assumes the margin hit in A has already been stated.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 80,
+      "tags": ["para-jumbles", "connectors"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-q02",
+      "module": "m7",
+      "topic": "para-jumbles",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Arrange the following sentences into a coherent paragraph:\n\n- **A.** This discrepancy prompted the audit committee to order a physical inventory count across all four warehouses.\n- **B.** During the year-end close, the finance team noticed that book inventory was ₹6.4 crore higher than shipment logs suggested.\n- **C.** The review ultimately uncovered unrecorded damaged goods and led to a one-time write-off.\n- **D.** They initially suspected a timing lag in ERP invoicing.",
+      "options": [
+        "BDAC",
+        "BADC",
+        "DBAC",
+        "BCAD"
+      ],
+      "correctIndex": 0,
+      "hint": "'They' in D refers to 'the finance team' in B, and 'This discrepancy' in A refers to the ₹6.4 crore gap in B.",
+      "solutionSteps": [
+        "B sets the scene (year-end close, finance team spots a ₹6.4 crore gap), making it the opener.",
+        "D ('They initially suspected...') uses 'They' for the finance team and states their first hypothesis (BD).",
+        "A ('This discrepancy prompted...') escalates to the audit committee ordering a physical count (BDA).",
+        "C ('The review ultimately uncovered...') gives the final finding and write-off, completing BDAC."
+      ],
+      "commonMistake": "Putting A immediately after B and stranding 'They initially suspected' in D after the audit committee is introduced.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 85,
+      "tags": ["para-jumbles", "pronoun-antecedent"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-q03",
+      "module": "m7",
+      "topic": "odd-one-out",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Four of the five sentences below form a coherent paragraph on credit covenants. Identify the **odd one out**:\n\n- **A.** Term loan agreements typically include financial covenants such as a maximum debt-to-EBITDA ratio.\n- **B.** These thresholds act as early warning triggers for lenders before a borrower's liquidity deteriorates severely.\n- **C.** If a borrower breaches a covenant, banks may restrict dividend payouts or require fresh equity infusion.\n- **D.** Venture capital funds, by contrast, invest primarily through preferred equity in early-stage startups.\n- **E.** Finance teams therefore monitor covenant headroom every quarter alongside cash flow forecasts.",
+      "options": [
+        "Sentence B",
+        "Sentence C",
+        "Sentence D",
+        "Sentence E"
+      ],
+      "correctIndex": 2,
+      "hint": "Find the sentence that leaves the topic of bank loan covenants.",
+      "solutionSteps": [
+        "A, B, C, and E form a unified paragraph (ABCE) explaining what loan covenants are, why lenders use them, what happens on breach, and how finance teams monitor headroom.",
+        "D shifts to venture capital preferred equity in startups, which does not belong in a paragraph on bank loan covenants."
+      ],
+      "commonMistake": "Picking E because it mentions cash flow forecasts; monitoring covenant headroom is directly tied to loan covenants.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["odd-one-out", "credit-vocabulary"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-q04",
+      "module": "m7",
+      "topic": "paragraph-completion",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Choose the sentence that best completes the paragraph:\n\n> \"When benchmarking peer companies for a valuation, selecting firms solely by industry label can distort multiples. A software firm with 80% recurring subscription revenue commands a very different EV/EBITDA multiple from a legacy IT services vendor billing hourly projects. ______________________.\"",
+      "options": [
+        "Analysts should therefore filter peers by business model, margin profile, and growth rate rather than sector name alone.",
+        "Consequently, valuation multiples are completely useless in emerging markets like India.",
+        "In addition, software engineers in Bengaluru often prefer flexible hybrid work schedules.",
+        "Therefore, every company in the same Nifty index should trade at the exact same multiple."
+      ],
+      "correctIndex": 0,
+      "hint": "Look for a practical conclusion that follows directly from why sector labels alone distort peer multiples.",
+      "solutionSteps": [
+        "The paragraph contrasts two sub-models within tech to show why industry labels alone mislead peer benchmarking.",
+        "Option 0 provides the exact analytical takeaway: filter peers by business model, margins, and growth.",
+        "Options 1 and 3 draw absurd extreme conclusions; Option 2 is completely off-topic."
+      ],
+      "commonMistake": "Picking an extreme statement when the passage simply argues for tighter peer selection criteria.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 70,
+      "tags": ["paragraph-completion", "valuation"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-q05",
+      "module": "m7",
+      "topic": "business-vocabulary",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A lender's credit note states: *\"Despite tight near-term **liquidity**, the manufacturer remains **solvent** because its plant assets far exceed total liabilities.\"* What is the distinction being drawn?",
+      "options": [
+        "Short-term cash availability is tight, but long-term asset backing is sufficient to cover total debt.",
+        "The firm has too much cash on hand and zero long-term debt.",
+        "The firm has already defaulted on all supplier payments and filed for bankruptcy.",
+        "Revenue is growing rapidly while gross margins are negative."
+      ],
+      "correctIndex": 0,
+      "hint": "Liquidity = short-term ability to pay cash obligations; solvency = long-term net worth / asset coverage of debt.",
+      "solutionSteps": [
+        "Liquidity measures how easily a firm can meet near-term cash bills.",
+        "Solvency measures whether total assets exceed total liabilities over the long run."
+      ],
+      "commonMistake": "Treating liquidity and solvency as exact synonyms.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["vocabulary", "accounting"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-q06",
+      "module": "m7",
+      "topic": "context-clues",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What does **anomalous** mean in the sentence: *\"Excluding the **anomalous** Q3 insurance payout, core operating margins held steady at 14.2%.\"*?",
+      "options": [
+        "Unusual and deviating from the normal recurring pattern",
+        "Guaranteed to repeat every quarter",
+        "Unreported in the statutory financial statements",
+        "Directly proportional to unit sales volume"
+      ],
+      "correctIndex": 0,
+      "hint": "Notice why the analyst excludes the Q3 insurance payout to find 'core operating margins'.",
+      "solutionSteps": [
+        "Core operating margins exclude one-off, non-recurring distortions.",
+        "Anomalous means abnormal or deviating from what is standard or expected."
+      ],
+      "commonMistake": "Confusing anomalous with 'anonymous' (unnamed).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["context-clues", "analytical-vocabulary"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-q07",
+      "module": "m7",
+      "topic": "synonyms-antonyms",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which word is the **closest synonym** to **succinct** in *\"Keep the investment committee memo succinct\"*?",
+      "options": [
+        "Concise",
+        "Verbose",
+        "Ambiguous",
+        "Tenuous"
+      ],
+      "correctIndex": 0,
+      "hint": "Executives want memos that are brief and clear.",
+      "solutionSteps": [
+        "Succinct means briefly and clearly expressed.",
+        "Concise is its direct synonym; verbose means overly wordy (antonym); ambiguous means unclear; tenuous means weak."
+      ],
+      "commonMistake": "Confusing succinct with 'superficial' (shallow); succinct means brief yet complete.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["synonyms", "communication"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-q08",
+      "module": "m7",
+      "topic": "roots-affixes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Knowing that **cred-** means *trust/believe* and **bene-** means *good/well*, which pair of meanings is correct for **credence** and **beneficiary**?",
+      "options": [
+        "Credence = belief/acceptance as true; Beneficiary = person who receives a benefit or payout",
+        "Credence = overdue debt; Beneficiary = person who owes money",
+        "Credence = legal penalty; Beneficiary = external auditor",
+        "Credence = cash reserve; Beneficiary = minority competitor"
+      ],
+      "correctIndex": 0,
+      "hint": "Connect 'cred-' to credible/credit, and 'bene-' to benefit.",
+      "solutionSteps": [
+        "Credence comes from 'cred-' (believe/trust), meaning acceptance that something is true (e.g., 'lend credence to a claim').",
+        "Beneficiary comes from 'bene-' (good), meaning the party entitled to receive a benefit or financial payout."
+      ],
+      "commonMistake": "Assuming credence means 'credit score' or 'loan balance'.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 45,
+      "tags": ["roots-prefixes", "vocabulary"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-q09",
+      "module": "m7",
+      "topic": "idioms",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If a consultant says, *\"Give me a **ballpark figure** for the warehouse lease before we build the full model,\"* what are they asking for?",
+      "options": [
+        "A rough, reasonable estimate",
+        "An audited, rupee-exact quotation",
+        "A legal lease agreement signed by both parties",
+        "A ten-year discounted cash flow schedule"
+      ],
+      "correctIndex": 0,
+      "hint": "This is asked before building the detailed model.",
+      "solutionSteps": [
+        "A ballpark figure is an approximate estimate within a reasonable range, useful for quick sizing before detailed modelling.",
+        "The other options describe exact audited quotes, binding legal contracts, or full 10-year DCF models, which go far beyond a quick estimate."
+      ],
+      "commonMistake": "Confusing ballpark figure with an exact audited number.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["idioms", "consulting"]
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-q10",
+      "module": "m7",
+      "topic": "one-word-substitution",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Choose the best **term** for: *\"A legal duty requiring an advisor or fund manager to act solely in the best financial interest of their client.\"*",
+      "options": [
+        "Fiduciary duty",
+        "Discretionary spend",
+        "Contingent claim",
+        "Pro forma adjustment"
+      ],
+      "correctIndex": 0,
+      "hint": "Root 'fid-' means trust/faith (as in fidelity).",
+      "solutionSteps": [
+        "Fiduciary duty is the legal and ethical obligation to act in another party's best financial interest.",
+        "Discretionary means optional; contingent means conditional; pro forma means adjusted/projected."
+      ],
+      "commonMistake": "Picking 'discretionary' because fund managers sometimes have discretionary mandates; the duty of trust itself is fiduciary.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["one-word-substitution", "governance"]
+    }
+  ]
+}

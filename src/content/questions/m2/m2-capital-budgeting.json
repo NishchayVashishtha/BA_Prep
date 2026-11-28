@@ -1,0 +1,636 @@
+{
+  "lesson": "m2-capital-budgeting",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-capital-budgeting-p01",
+      "module": "m2",
+      "topic": "npv",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Satpura Agro Tech Ltd invests ₹ 25 crore today (t = 0) in a cold-storage unit and expects net cash inflows of ₹ 10 crore, ₹ 12 crore, and ₹ 11 crore at the end of Years 1, 2, and 3. At a 10% cost of capital, what is the NPV in ₹ crore (2 decimals)?",
+      "answer": 2.27,
+      "check": "npv(0.10, [-25, 10, 12, 11])",
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Discount each future cash flow by (1.10)^t and subtract the ₹ 25 crore initial outlay.",
+      "solutionSteps": [
+        "PV of Year 1 = 10 / 1.10 = 9.091 crore.",
+        "PV of Year 2 = 12 / 1.21 = 9.917 crore.",
+        "PV of Year 3 = 11 / 1.331 = 8.264 crore.",
+        "Total PV of inflows = 9.091 + 9.917 + 8.264 = 27.273 crore.",
+        "NPV = 27.273 - 25 = 2.27 crore."
+      ],
+      "commonMistake": "Discounting the ₹ 25 crore initial outlay by 1.10 instead of keeping it at t = 0.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["npv", "dcf"]
+    },
+    {
+      "id": "m2-capital-budgeting-p02",
+      "module": "m2",
+      "topic": "irr",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Vindhya Auto Components Ltd spends ₹ 50 crore today on a robotic welding line that generates ₹ 22 crore, ₹ 24 crore, and ₹ 20 crore at the end of Years 1, 2, and 3. Compute the project's IRR in percent (2 decimals).",
+      "answer": 15.52,
+      "check": "irr([-50, 22, 24, 20])*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Find the discount rate r where -50 + 22/(1+r) + 24/(1+r)^2 + 20/(1+r)^3 = 0.",
+      "solutionSteps": [
+        "Try r = 15%: NPV = -50 + 22/1.15 + 24/1.3225 + 20/1.5209 = -50 + 19.130 + 18.147 + 13.150 = +0.427 crore.",
+        "Try r = 16%: NPV = -50 + 22/1.16 + 24/1.3456 + 20/1.5609 = -50 + 18.966 + 17.836 + 12.813 = -0.385 crore.",
+        "Interpolate between 15% and 16%: 15 + 0.427 / (0.427 + 0.385) = 15.53% (exact: 15.52%)."
+      ],
+      "commonMistake": "Forgetting that IRR is a percentage rate, or stopping after one trial rate without interpolating.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["irr", "interpolation"]
+    },
+    {
+      "id": "m2-capital-budgeting-p03",
+      "module": "m2",
+      "topic": "payback",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Godavari Packaging Ltd invests ₹ 36 crore today and receives ₹ 10 crore, ₹ 14 crore, ₹ 16 crore, and ₹ 12 crore over Years 1 to 4. What is the simple payback period in years (2 decimals)?",
+      "answer": 2.75,
+      "check": "payback([-36, 10, 14, 16, 12])",
+      "tolerance": 0.01,
+      "unit": "years",
+      "hint": "Track cumulative nominal cash flows until they turn positive, then interpolate within that year.",
+      "solutionSteps": [
+        "After Year 1: -36 + 10 = -26 crore remaining.",
+        "After Year 2: -26 + 14 = -12 crore remaining.",
+        "In Year 3, ₹ 16 crore arrives, so recovery happens at 2 + (12 / 16) = 2.75 years."
+      ],
+      "commonMistake": "Rounding up to 3 years instead of interpolating 12/16 = 0.75 within Year 3.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["payback", "liquidity"]
+    },
+    {
+      "id": "m2-capital-budgeting-p04",
+      "module": "m2",
+      "topic": "discounted-payback",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Malabar Spices & Extracts Ltd invests ₹ 30 crore today at a 10% discount rate. Cash inflows are ₹ 12 crore, ₹ 14 crore, ₹ 15 crore, and ₹ 10 crore in Years 1 to 4. What is the discounted payback period in years (2 decimals)?",
+      "answer": 2.67,
+      "check": "discounted_payback(0.10, [-30, 12, 14, 15, 10])",
+      "tolerance": 0.02,
+      "unit": "years",
+      "hint": "Discount each year's cash flow at 10% first, then compute cumulative discounted cash flows.",
+      "solutionSteps": [
+        "PV(Y1) = 12 / 1.10 = 10.909; cumulative = -19.091 crore.",
+        "PV(Y2) = 14 / 1.21 = 11.570; cumulative = -7.521 crore.",
+        "PV(Y3) = 15 / 1.331 = 11.270; cumulative turns positive (+3.749 crore).",
+        "Discounted payback = 2 + 7.521 / 11.270 = 2.67 years."
+      ],
+      "commonMistake": "Using nominal cash flows (which gives 2.27 years) instead of discounted cash flows.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": ["discounted-payback", "tvm"]
+    },
+    {
+      "id": "m2-capital-budgeting-p05",
+      "module": "m2",
+      "topic": "profitability-index",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Deccan Cold Chain Ltd evaluates a ₹ 45 crore warehouse project with inflows of ₹ 18 crore, ₹ 20 crore, and ₹ 22 crore in Years 1 to 3 at a 12% hurdle rate. What is the Profitability Index (2 decimals)?",
+      "answer": 1.06,
+      "check": "profitability_index(0.12, [-45, 18, 20, 22])",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "PI = (PV of future inflows) / (Initial outlay).",
+      "solutionSteps": [
+        "PV of inflows = 18/1.12 + 20/1.12^2 + 22/1.12^3 = 16.071 + 15.944 + 15.659 = 47.674 crore.",
+        "PI = 47.674 / 45 = 1.0594 = 1.06x."
+      ],
+      "commonMistake": "Dividing NPV (2.674) by 45 to get 0.06 instead of dividing PV of inflows (47.674) by 45.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["profitability-index", "pi"]
+    },
+    {
+      "id": "m2-capital-budgeting-p06",
+      "module": "m2",
+      "topic": "mirr",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Aravalli Solar Systems Ltd invests ₹ 20 crore today and receives ₹ 10 crore, ₹ 12 crore, and ₹ 14 crore in Years 1 to 3. If both the financing rate and reinvestment rate are 10%, compute the MIRR in percent (2 decimals).",
+      "answer": 25.25,
+      "check": "mirr([-20, 10, 12, 14], 0.10, 0.10)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Compound all positive cash flows to Year 3 at 10%, then solve (FV / 20)^(1/3) - 1.",
+      "solutionSteps": [
+        "FV of inflows at Year 3 = 10*(1.10)^2 + 12*(1.10)^1 + 14 = 12.10 + 13.20 + 14.00 = 39.30 crore.",
+        "PV of outflows = 20 crore.",
+        "MIRR = (39.30 / 20)^(1/3) - 1 = 1.965^(1/3) - 1 = 25.25%."
+      ],
+      "commonMistake": "Taking the simple average or forgetting to compound Year 1 and Year 2 inflows forward to Year 3.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 100,
+      "tags": ["mirr", "reinvestment"]
+    },
+    {
+      "id": "m2-capital-budgeting-p07",
+      "module": "m2",
+      "topic": "crossover-rate",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Narmada Precision Ltd compares two mutually exclusive machines: Machine X costs ₹ 30 crore and returns ₹ 20 crore in Year 1 and ₹ 20 crore in Year 2. Machine Y costs ₹ 70 crore and returns ₹ 30 crore in Year 1 and ₹ 62 crore in Year 2. What is the crossover rate in percent (2 decimals)?",
+      "answer": 15.73,
+      "check": "irr([-40, 10, 42])*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Compute the incremental cash flow (Y minus X) at each year and find its IRR.",
+      "solutionSteps": [
+        "Incremental cash flows (Y - X): t=0 is -70 - (-30) = -40; t=1 is 30 - 20 = +10; t=2 is 62 - 20 = +42.",
+        "Solve -40 + 10/(1+r) + 42/(1+r)^2 = 0.",
+        "Using the quadratic formula on 40(1+r)^2 - 10(1+r) - 42 = 0 gives 1+r = 1.1573, so r = 15.73%."
+      ],
+      "commonMistake": "Averaging the two individual IRRs instead of computing the IRR of the incremental cash flows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": ["crossover-rate", "mutually-exclusive"]
+    },
+    {
+      "id": "m2-capital-budgeting-p08",
+      "module": "m2",
+      "topic": "npv",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A ₹ 60 crore expansion generates ₹ 20 crore, ₹ 25 crore, and ₹ 30 crore over Years 1 to 3. At a 14% hurdle rate, what is the NPV in ₹ crore (2 decimals)?",
+      "answer": -2.97,
+      "check": "npv(0.14, [-60, 20, 25, 30])",
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Discount each inflow at 14% and subtract ₹ 60 crore.",
+      "solutionSteps": [
+        "PV(Y1) = 20 / 1.14 = 17.544 crore.",
+        "PV(Y2) = 25 / 1.2996 = 19.237 crore.",
+        "PV(Y3) = 30 / 1.4815 = 20.249 crore.",
+        "NPV = 17.544 + 19.237 + 20.249 - 60 = -2.97 crore (reject)."
+      ],
+      "commonMistake": "Dropping the negative sign or accepting because nominal inflows (75 crore) exceed 60 crore.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["npv", "decision-rule"]
+    },
+    {
+      "id": "m2-capital-budgeting-p09",
+      "module": "m2",
+      "topic": "irr",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A 1-year bridge project requires ₹ 80 crore today and returns a single lump sum of ₹ 94.4 crore at the end of Year 1. What is its IRR in percent?",
+      "answer": 18,
+      "check": "irr([-80, 94.4])*100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "For a 1-period project, IRR = (CF1 / |CF0|) - 1.",
+      "solutionSteps": [
+        "Set -80 + 94.4 / (1 + r) = 0.",
+        "1 + r = 94.4 / 80 = 1.18, so IRR = 18%."
+      ],
+      "commonMistake": "Dividing the profit (14.4) by the final payoff (94.4) instead of the initial cost (80).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["irr", "mental-maths"]
+    },
+    {
+      "id": "m2-capital-budgeting-p10",
+      "module": "m2",
+      "topic": "borrowing-cf",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A vendor offers ₹ 15 crore upfront today (t = 0) in exchange for a ₹ 18.3 crore repayment at t = 1. At a 12% cost of capital, what is the NPV of this arrangement in ₹ crore (2 decimals)?",
+      "answer": -1.34,
+      "check": "npv(0.12, [15, -18.3])",
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "This is a borrowing cash flow: +15 at t = 0 and -18.3 discounted by 1.12 at t = 1.",
+      "solutionSteps": [
+        "PV of repayment = -18.3 / 1.12 = -16.339 crore.",
+        "NPV = +15 - 16.339 = -1.34 crore.",
+        "Even though the IRR is 22%, it is a borrowing cost above 12%, so NPV is negative."
+      ],
+      "commonMistake": "Flipping the signs or accepting because IRR (22%) exceeds 12%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["irr-trap", "borrowing-cash-flows"]
+    },
+    {
+      "id": "m2-capital-budgeting-p11",
+      "module": "m2",
+      "topic": "profitability-index",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A project requires an initial investment of ₹ 30 crore and has an NPV of ₹ 7.5 crore. What is its Profitability Index?",
+      "options": [
+        "0.25x",
+        "0.75x",
+        "1.25x",
+        "4.00x"
+      ],
+      "correctIndex": 2,
+      "check": "1 + 7.5 / 30",
+      "hint": "Recall the identity PI = 1 + (NPV / Initial Outlay).",
+      "solutionSteps": [
+        "PV of future cash flows = Initial Outlay + NPV = 30 + 7.5 = 37.5 crore.",
+        "PI = 37.5 / 30 = 1.25x."
+      ],
+      "commonMistake": "Computing NPV / Outlay = 7.5 / 30 = 0.25x and forgetting to add 1.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["profitability-index", "identity"]
+    },
+    {
+      "id": "m2-capital-budgeting-p12",
+      "module": "m2",
+      "topic": "npv",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A toll-road concession costs ₹ 50 crore today and generates ₹ 8 crore in Year 1, growing at 2% per year forever. At a 12% discount rate, what is the NPV in ₹ crore?",
+      "answer": 30,
+      "check": "-50 + perpetuity_pv(8, 0.12, 0.02)",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Use the growing perpetuity formula CF1 / (r - g) for the inflows, then subtract the ₹ 50 crore cost.",
+      "solutionSteps": [
+        "PV of growing perpetuity = 8 / (0.12 - 0.02) = 8 / 0.10 = 80 crore.",
+        "NPV = 80 - 50 = 30 crore."
+      ],
+      "commonMistake": "Multiplying 8 by 1.02 when the ₹ 8 crore is already Year 1's cash flow.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["npv", "perpetuity"]
+    },
+    {
+      "id": "m2-capital-budgeting-p13",
+      "module": "m2",
+      "topic": "payback",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A ₹ 24 crore project pays ₹ 8 crore per year for 4 years at a 10% discount rate. How much longer is its discounted payback than its simple payback?",
+      "options": [
+        "0.25 years",
+        "0.50 years",
+        "0.75 years",
+        "1.00 year"
+      ],
+      "correctIndex": 2,
+      "check": "discounted_payback(0.10, [-24, 8, 8, 8, 8]) - payback([-24, 8, 8, 8, 8])",
+      "hint": "Simple payback is 24 / 8 = 3.00 years. Compute the discounted payback at 10% and subtract 3.00.",
+      "solutionSteps": [
+        "Simple payback = 24 / 8 = 3.00 years.",
+        "Discounted inflows: Y1 = 7.273, Y2 = 6.612, Y3 = 6.011 (cumulative = 19.895, leaving 4.105).",
+        "Y4 discounted inflow = 8 / 1.10^4 = 5.464. Discounted payback = 3 + 4.105 / 5.464 = 3.75 years.",
+        "Difference = 3.75 - 3.00 = 0.75 years."
+      ],
+      "commonMistake": "Assuming simple and discounted payback are the same for level annuities.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": ["payback", "discounted-payback"]
+    },
+    {
+      "id": "m2-capital-budgeting-p14",
+      "module": "m2",
+      "topic": "capital-rationing",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Under a hard capital budget of ₹ 40 crore, which combination of independent projects maximises total NPV?",
+      "data": {
+        "kind": "table",
+        "title": "Available Projects (₹ crore)",
+        "columns": ["Project", "Cost", "NPV", "PI"],
+        "rows": [
+          ["A", 25, 6.0, 1.24],
+          ["B", 20, 5.2, 1.26],
+          ["C", 20, 4.8, 1.24],
+          ["D", 15, 3.0, 1.20]
+        ],
+        "unit": "₹ cr"
+      },
+      "options": [
+        "Project A + Project D (NPV ₹ 9.0 crore)",
+        "Project B + Project C (NPV ₹ 10.0 crore)",
+        "Project A only (NPV ₹ 6.0 crore)",
+        "Project B + Project D (NPV ₹ 8.2 crore)"
+      ],
+      "correctIndex": 1,
+      "hint": "Check all feasible combinations whose total cost is at most ₹ 40 crore.",
+      "solutionSteps": [
+        "Budget is ₹ 40 crore. Feasible pairs: A+D (cost 40, NPV = 6.0 + 3.0 = 9.0), B+C (cost 40, NPV = 5.2 + 4.8 = 10.0), B+D (cost 35, NPV = 8.2).",
+        "B + C uses the full ₹ 40 crore budget and delivers the highest total NPV of ₹ 10.0 crore."
+      ],
+      "commonMistake": "Greedily picking Project A just because it has the highest standalone NPV (₹ 6.0 crore).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["capital-rationing", "pi"]
+    },
+    {
+      "id": "m2-capital-budgeting-p15",
+      "module": "m2",
+      "topic": "mirr",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A ₹ 25 crore project generates ₹ 12 crore, ₹ 14 crore, and ₹ 15 crore in Years 1 to 3. If the financing rate is 10% and the reinvestment rate is 8%, what is the MIRR in percent (2 decimals)?",
+      "answer": 20.84,
+      "check": "mirr([-25, 12, 14, 15], 0.10, 0.08)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Compound positive inflows to Year 3 using the 8% reinvestment rate, then divide by 25 and take the cube root.",
+      "solutionSteps": [
+        "FV of inflows at 8% = 12*(1.08)^2 + 14*(1.08)^1 + 15 = 13.997 + 15.120 + 15.000 = 44.117 crore.",
+        "PV of outflows = 25 crore (at t = 0).",
+        "MIRR = (44.117 / 25)^(1/3) - 1 = 1.7647^(1/3) - 1 = 20.84%."
+      ],
+      "commonMistake": "Compounding inflows at the 10% financing rate instead of the 8% reinvestment rate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 110,
+      "tags": ["mirr", "reinvestment"]
+    },
+    {
+      "id": "m2-capital-budgeting-p16",
+      "module": "m2",
+      "topic": "multiple-irr",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A mining project has cash flows (-₹ 100 cr, +₹ 60 cr, +₹ 80 cr, -₹ 50 cr) over Years 0 to 3. At most how many real IRRs can this project have?",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "correctIndex": 1,
+      "check": "2",
+      "hint": "Count the number of sign changes in the cash-flow sequence (Descartes' Rule of Signs).",
+      "solutionSteps": [
+        "The signs are -, +, +, -.",
+        "Sign change 1: from t=0 (-) to t=1 (+). Sign change 2: from t=2 (+) to t=3 (-).",
+        "By Descartes' Rule of Signs, there are at most 2 positive real IRRs."
+      ],
+      "commonMistake": "Counting the number of negative cash flows or total periods instead of sign changes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["multiple-irr", "descartes-rule"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-capital-budgeting-q01",
+      "module": "m2",
+      "topic": "npv",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A ₹ 35 crore plant upgrade delivers ₹ 14 crore, ₹ 16 crore, and ₹ 18 crore over Years 1 to 3. At a 12% cost of capital, what is the NPV in ₹ crore (2 decimals)?",
+      "answer": 3.07,
+      "check": "npv(0.12, [-35, 14, 16, 18])",
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Discount each inflow by 1.12^t and subtract ₹ 35 crore.",
+      "solutionSteps": [
+        "PV(Y1) = 14 / 1.12 = 12.500 crore.",
+        "PV(Y2) = 16 / 1.2544 = 12.755 crore.",
+        "PV(Y3) = 18 / 1.4049 = 12.812 crore.",
+        "NPV = 12.500 + 12.755 + 12.812 - 35 = 3.07 crore."
+      ],
+      "commonMistake": "Using 12% simple interest instead of compound discounting.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["npv", "dcf"]
+    },
+    {
+      "id": "m2-capital-budgeting-q02",
+      "module": "m2",
+      "topic": "irr",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A ₹ 40 crore automation project returns ₹ 18 crore, ₹ 20 crore, and ₹ 22 crore in Years 1 to 3. What is its IRR in percent (2 decimals)?",
+      "answer": 22.48,
+      "check": "irr([-40, 18, 20, 22])*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Test r = 22% and r = 23%, then interpolate.",
+      "solutionSteps": [
+        "At 22%: -40 + 18/1.22 + 20/1.4884 + 22/1.8158 = -40 + 14.754 + 13.437 + 12.116 = +0.307 crore.",
+        "At 23%: -40 + 18/1.23 + 20/1.5129 + 22/1.8609 = -40 + 14.634 + 13.220 + 11.822 = -0.324 crore.",
+        "Interpolating gives ~22.48%."
+      ],
+      "commonMistake": "Stopping at 22% without checking how close NPV is to zero.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["irr", "interpolation"]
+    },
+    {
+      "id": "m2-capital-budgeting-q03",
+      "module": "m2",
+      "topic": "payback",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An investment of ₹ 48 crore generates ₹ 15 crore, ₹ 18 crore, ₹ 20 crore, and ₹ 15 crore in Years 1 to 4. What is the simple payback period in years (2 decimals)?",
+      "answer": 2.75,
+      "check": "payback([-48, 15, 18, 20, 15])",
+      "tolerance": 0.01,
+      "unit": "years",
+      "hint": "Cumulative flows after Year 2 are -48 + 15 + 18 = -15 crore.",
+      "solutionSteps": [
+        "After Year 1: -48 + 15 = -33 crore.",
+        "After Year 2: -33 + 18 = -15 crore.",
+        "In Year 3, ₹ 20 crore arrives, so payback = 2 + 15/20 = 2.75 years."
+      ],
+      "commonMistake": "Dividing 48 by the average cash flow (17) instead of tracking year-by-year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["payback"]
+    },
+    {
+      "id": "m2-capital-budgeting-q04",
+      "module": "m2",
+      "topic": "discounted-payback",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A ₹ 25 crore project produces ₹ 10 crore, ₹ 12 crore, and ₹ 14 crore over Years 1 to 3. At a 10% discount rate, what is the discounted payback period in years (2 decimals)?",
+      "answer": 2.57,
+      "check": "discounted_payback(0.10, [-25, 10, 12, 14])",
+      "tolerance": 0.02,
+      "unit": "years",
+      "hint": "Discount each cash flow by 1.10^t before taking the cumulative sum.",
+      "solutionSteps": [
+        "PV(Y1) = 10 / 1.10 = 9.091; cumulative = -15.909.",
+        "PV(Y2) = 12 / 1.21 = 9.917; cumulative = -5.992.",
+        "PV(Y3) = 14 / 1.331 = 10.518; payback = 2 + 5.992 / 10.518 = 2.57 years."
+      ],
+      "commonMistake": "Using nominal cash flows (which gives 2.21 years).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 110,
+      "tags": ["discounted-payback"]
+    },
+    {
+      "id": "m2-capital-budgeting-q05",
+      "module": "m2",
+      "topic": "profitability-index",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A ₹ 50 crore project delivers ₹ 22 crore, ₹ 24 crore, and ₹ 20 crore over Years 1 to 3 at a 10% discount rate. What is its Profitability Index (2 decimals)?",
+      "answer": 1.10,
+      "check": "profitability_index(0.10, [-50, 22, 24, 20])",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Compute PV of the three inflows at 10% and divide by 50.",
+      "solutionSteps": [
+        "PV of inflows = 22/1.1 + 24/1.21 + 20/1.331 = 20.000 + 19.835 + 15.026 = 54.861 crore.",
+        "PI = 54.861 / 50 = 1.10x."
+      ],
+      "commonMistake": "Dividing NPV (4.861) by 50 to get 0.10x instead of 1.10x.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["profitability-index"]
+    },
+    {
+      "id": "m2-capital-budgeting-q06",
+      "module": "m2",
+      "topic": "mirr",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A ₹ 30 crore project returns ₹ 14 crore, ₹ 16 crore, and ₹ 18 crore over Years 1 to 3. If the financing rate is 12% and the reinvestment rate is 10%, what is the MIRR in percent (2 decimals)?",
+      "answer": 20.54,
+      "check": "mirr([-30, 14, 16, 18], 0.12, 0.10)*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Compound inflows to Year 3 at 10%, then compute (FV / 30)^(1/3) - 1.",
+      "solutionSteps": [
+        "FV of inflows at 10% = 14*(1.10)^2 + 16*(1.10)^1 + 18 = 16.94 + 17.60 + 18.00 = 52.54 crore.",
+        "MIRR = (52.54 / 30)^(1/3) - 1 = 1.7513^(1/3) - 1 = 20.54%."
+      ],
+      "commonMistake": "Using 12% instead of 10% to compound the positive inflows.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 100,
+      "tags": ["mirr"]
+    },
+    {
+      "id": "m2-capital-budgeting-q07",
+      "module": "m2",
+      "topic": "crossover-rate",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Project M costs ₹ 25 crore and returns ₹ 16 crore in Year 1 and ₹ 16 crore in Year 2. Project N costs ₹ 50 crore and returns ₹ 24 crore in Year 1 and ₹ 40 crore in Year 2. What is the crossover rate in percent (2 decimals)?",
+      "answer": 15.28,
+      "check": "irr([-25, 8, 24])*100",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Find the IRR of the incremental cash flow (N - M) = [-25, +8, +24].",
+      "solutionSteps": [
+        "Incremental cash flows (N - M): [-25, 8, 24].",
+        "Solve -25 + 8/(1+r) + 24/(1+r)^2 = 0.",
+        "Quadratic root: (8 + sqrt(64 + 2400)) / 50 - 1 = (8 + 49.639)/50 - 1 = 15.28%."
+      ],
+      "commonMistake": "Taking the difference of the two standalone IRRs.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 140,
+      "tags": ["crossover-rate"]
+    },
+    {
+      "id": "m2-capital-budgeting-q08",
+      "module": "m2",
+      "topic": "multiple-irr",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A project with cash flows [-100, 230, -132] has IRRs of 10% and 20%. What is its NPV in ₹ crore at an 18% discount rate (2 decimals)?",
+      "answer": 0.11,
+      "check": "npv(0.18, [-100, 230, -132])",
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Compute -100 + 230/1.18 - 132/(1.18^2).",
+      "solutionSteps": [
+        "PV(Y1) = 230 / 1.18 = 194.915 crore.",
+        "PV(Y2) = -132 / 1.3924 = -94.800 crore.",
+        "NPV = -100 + 194.915 - 94.800 = +0.11 crore."
+      ],
+      "commonMistake": "Assuming NPV is negative at 18% because 18% is below the 20% IRR.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["multiple-irr", "npv"]
+    },
+    {
+      "id": "m2-capital-budgeting-q09",
+      "module": "m2",
+      "topic": "npv-vs-irr",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Two mutually exclusive projects have positive NPVs at the firm's 11% WACC. Project A has NPV ₹ 14 crore and IRR 19%; Project B has NPV ₹ 9 crore and IRR 28%. Which should the firm choose?",
+      "options": [
+        "Project A, because it adds more rupee wealth (higher NPV)",
+        "Project B, because it has the higher percentage return (higher IRR)",
+        "Both projects, since both beat the 11% WACC",
+        "Neither, because NPV and IRR conflict"
+      ],
+      "correctIndex": 0,
+      "hint": "For mutually exclusive projects, only one can be chosen; pick the one that maximises shareholder wealth.",
+      "solutionSteps": [
+        "Because the projects are mutually exclusive, the firm cannot take both.",
+        "NPV directly measures rupee wealth added above WACC: ₹ 14 crore beats ₹ 9 crore, so choose Project A."
+      ],
+      "commonMistake": "Choosing Project B based on its 28% IRR (falling into the scale trap).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["npv-vs-irr", "mutually-exclusive"]
+    },
+    {
+      "id": "m2-capital-budgeting-q10",
+      "module": "m2",
+      "topic": "excel-npv",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In Excel, cell B1 holds CF_0 (-40), and cells B2:B5 hold CF_1 to CF_4. With discount rate in A1, which formula correctly computes NPV?",
+      "options": [
+        "=NPV(A1, B1:B5)",
+        "=B1 + NPV(A1, B2:B5)",
+        "=NPV(A1, B2:B5) - B1",
+        "=IRR(B1:B5)"
+      ],
+      "correctIndex": 1,
+      "hint": "Excel's NPV function discounts the first argument in the range by (1 + rate)^1.",
+      "solutionSteps": [
+        "Excel's NPV(rate, values) assumes the first cell in values occurs at t = 1.",
+        "Therefore, B1 (at t = 0, already negative) must be added outside NPV: =B1 + NPV(A1, B2:B5)."
+      ],
+      "commonMistake": "Including B1 inside =NPV(A1, B1:B5), which wrongly discounts CF_0 by one period.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["excel", "npv"]
+    }
+  ]
+}

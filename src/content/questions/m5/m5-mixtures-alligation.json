@@ -1,0 +1,909 @@
+{
+ "lesson": "m5-mixtures-alligation",
+ "module": "m5",
+ "practice": [
+  {
+   "id": "m5-mixtures-alligation-p01",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Drill 1 (Foundation): Aravalli Grains mixes wheat costing ₹32/kg with wheat costing ₹44/kg to get a mixture worth ₹36/kg. If 20 kg of the ₹44/kg wheat are used, how many kg of the ₹32/kg wheat are needed?",
+   "options": [
+    "10 kg",
+    "30 kg",
+    "40 kg",
+    "50 kg"
+   ],
+   "correctIndex": 2,
+   "answer": 40,
+   "check": "20 * alligation(32, 44, 36)",
+   "unit": "kg",
+   "hint": "Set up the alligation cross with 32, 44, and mean 36. The ratio of quantities is (44 - 36) : (36 - 32).",
+   "solutionSteps": [
+    "By alligation: Qty(₹32) / Qty(₹44) = (44 - 36) / (36 - 32) = 8 / 4 = 2 / 1.",
+    "Since 1 part = 20 kg of ₹44/kg wheat, 2 parts = 40 kg of ₹32/kg wheat."
+   ],
+   "commonMistake": "Flipping the ratio to 1 : 2 and answering 10 kg. Since ₹36 is closer to ₹32 than to ₹44, there must be more ₹32 wheat.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "drill-1",
+    "alligation",
+    "price-mixture"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p02",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "Drill 1 (Foundation): 15 kg of sugar at ₹40/kg are mixed with 25 kg of sugar at ₹56/kg. What is the cost price per kg of the mixture (in ₹)?",
+   "answer": 50,
+   "check": "weighted_avg([40, 56], [15, 25])",
+   "tolerance": 0.01,
+   "unit": "₹/kg",
+   "hint": "Compute total cost divided by total weight.",
+   "solutionSteps": [
+    "Total cost = 15 x 40 + 25 x 56 = 600 + 1,400 = ₹2,000.",
+    "Total weight = 15 + 25 = 40 kg.",
+    "Cost per kg = 2,000 / 40 = ₹50/kg."
+   ],
+   "commonMistake": "Taking the simple average (40 + 56) / 2 = ₹48/kg and ignoring the unequal weights.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "drill-1",
+    "weighted-average"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p03",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Drill 1 (Foundation): Vindhya ChemLab mixes 30 litres of a 20% acid solution with 20 litres of a 50% acid solution. What is the acid percentage in the resulting mixture?",
+   "options": [
+    "30%",
+    "32%",
+    "35%",
+    "38%"
+   ],
+   "correctIndex": 1,
+   "answer": 32,
+   "check": "weighted_avg([20, 50], [30, 20])",
+   "unit": "%",
+   "hint": "Find total pure acid in litres and divide by total volume (50 litres).",
+   "solutionSteps": [
+    "Acid from first solution = 20% of 30 = 6 litres.",
+    "Acid from second solution = 50% of 20 = 10 litres.",
+    "Total acid = 16 litres in 50 litres of mixture = 16 / 50 = 32%."
+   ],
+   "commonMistake": "Taking the simple average (20% + 50%) / 2 = 35% without weighting by volume.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "drill-1",
+    "concentration"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p04",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "Drill 1 (Foundation): How many litres of pure water must be added to 40 litres of a 60% milk solution to reduce the milk concentration to 40%?",
+   "answer": 20,
+   "check": "40 * (60 - 40) / 40",
+   "tolerance": 0.01,
+   "unit": "litres",
+   "hint": "The quantity of pure milk (24 litres) does not change when water is added.",
+   "solutionSteps": [
+    "Pure milk in 40 litres = 60% of 40 = 24 litres.",
+    "For 24 litres to be 40% of the new mixture, new total volume = 24 / 0.40 = 60 litres.",
+    "Water added = 60 - 40 = 20 litres."
+   ],
+   "commonMistake": "Taking 20% of 40 = 8 litres instead of keeping the pure milk quantity constant.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "drill-1",
+    "dilution"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p05",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Drill 1 (Foundation): A regional bank has two loan books: ₹120 crore at 9% interest and ₹80 crore at 14% interest. What is the blended interest rate of the combined portfolio?",
+   "options": [
+    "11.0%",
+    "11.5%",
+    "12.0%",
+    "10.5%"
+   ],
+   "correctIndex": 0,
+   "answer": 11,
+   "check": "weighted_avg([9, 14], [120, 80])",
+   "unit": "%",
+   "hint": "Weight the interest rates by the loan book sizes (120 and 80, which simplify to 3 : 2).",
+   "solutionSteps": [
+    "Weights simplify to 120 : 80 = 3 : 2.",
+    "Blended rate = (3 x 9 + 2 x 14) / (3 + 2) = (27 + 28) / 5 = 55 / 5 = 11.0%."
+   ],
+   "commonMistake": "Averaging 9% and 14% directly to get 11.5%.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "drill-1",
+    "weighted-average",
+    "finance-context"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p06",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Drill 1 (Foundation): How many litres of a 75% alcohol solution must be mixed with 35 litres of a 30% alcohol solution to produce a 50% alcohol solution?",
+   "answer": 28,
+   "check": "35 / alligation(30, 75, 50)",
+   "tolerance": 0.01,
+   "unit": "litres",
+   "hint": "Use alligation on 30% and 75% with mean 50%.",
+   "solutionSteps": [
+    "By alligation: Qty(30%) / Qty(75%) = (75 - 50) / (50 - 30) = 25 / 20 = 5 / 4.",
+    "Since 5 parts = 35 litres, 1 part = 7 litres.",
+    "Qty(75%) = 4 x 7 = 28 litres."
+   ],
+   "commonMistake": "Flipping the ratio 5 : 4 to 4 : 5 and getting 43.75 litres.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "drill-1",
+    "alligation",
+    "concentration"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p07",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Drill 1 (Foundation): A car travels part of a journey at 40 km/h and the rest at 70 km/h, achieving an average speed of 52 km/h for the entire 5-hour trip. How many hours did it travel at 40 km/h?",
+   "options": [
+    "2 hours",
+    "2.5 hours",
+    "3 hours",
+    "3.5 hours"
+   ],
+   "correctIndex": 2,
+   "answer": 3,
+   "check": "5 * alligation(40, 70, 52) / (1 + alligation(40, 70, 52))",
+   "unit": "hours",
+   "hint": "Alligation on speeds (km/h) gives the ratio of TIMES spent at each speed.",
+   "solutionSteps": [
+    "Alligation on speeds: Time(40) / Time(70) = (70 - 52) / (52 - 40) = 18 / 12 = 3 / 2.",
+    "Total time = 5 hours, split in ratio 3 : 2.",
+    "Time at 40 km/h = (3 / 5) x 5 = 3 hours."
+   ],
+   "commonMistake": "Thinking the 3 : 2 ratio is the ratio of distances instead of times.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "drill-1",
+    "alligation",
+    "speed-weight"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p08",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Drill 2 (Application): Deccan Tea Traders mixes tea costing ₹240/kg with tea costing ₹360/kg. By selling the mixture at ₹330/kg, the trader makes a 10% profit. If 12 kg of the ₹360/kg tea are used, how many kg of the ₹240/kg tea are needed?",
+   "answer": 12,
+   "check": "12 * alligation(240, 360, cp_from_sp(330, 10))",
+   "tolerance": 0.01,
+   "unit": "kg",
+   "hint": "First find the cost price of the mixture: 330 / 1.10.",
+   "solutionSteps": [
+    "CP of mixture = 330 / 1.10 = ₹300/kg.",
+    "Alligation on 240, 360, mean 300: Qty(240) / Qty(360) = (360 - 300) / (300 - 240) = 60 / 60 = 1 : 1.",
+    "Since 12 kg of ₹360/kg tea are used, 12 kg of ₹240/kg tea are needed."
+   ],
+   "commonMistake": "Using SP ₹330 directly in the middle of the alligation cross instead of converting to CP ₹300.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "drill-2",
+    "profit-on-mixing",
+    "alligation"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p09",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Drill 2 (Application): Narmada Dairy buys pure milk at ₹50/litre, adds free water, and sells the mixture at ₹50/litre to earn a 25% profit. How many litres of water are added to 40 litres of pure milk?",
+   "options": [
+    "8 litres",
+    "10 litres",
+    "12 litres",
+    "16 litres"
+   ],
+   "correctIndex": 1,
+   "answer": 10,
+   "check": "40 * 0.25",
+   "unit": "litres",
+   "hint": "When selling at the cost price of pure milk, the 25% profit comes entirely from the free water added.",
+   "solutionSteps": [
+    "CP of mixture = 50 / 1.25 = ₹40/litre.",
+    "Alligation with milk (₹50) and water (₹0) for mean ₹40: Milk / Water = (40 - 0) / (50 - 40) = 40 / 10 = 4 : 1.",
+    "For 40 litres of milk, water added = 40 / 4 = 10 litres (which is 25% of 40)."
+   ],
+   "commonMistake": "Taking 25% of the final mixture instead of 25% of the pure milk.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "drill-2",
+    "profit-on-mixing",
+    "milk-water"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p10",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Drill 2 (Application): A cask contains 80 litres of pure spirit. 16 litres are drawn out and replaced with water. This process is performed twice in total. How many litres of pure spirit remain in the cask?",
+   "answer": 51.2,
+   "check": "80 * (1 - 16/80)**2",
+   "tolerance": 0.01,
+   "unit": "litres",
+   "hint": "Use V(1 - x/V)^n with V = 80, x = 16, n = 2.",
+   "solutionSteps": [
+    "Fraction removed each time = 16 / 80 = 1 / 5 = 0.20.",
+    "Remaining spirit after 2 operations = 80 x (1 - 0.20)^2 = 80 x 0.64 = 51.2 litres."
+   ],
+   "commonMistake": "Subtracting 16 twice (80 - 32 = 48 litres), forgetting that the second draw removes a mixture of spirit and water.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "drill-2",
+    "replacement"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p11",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Drill 2 (Application): A 50-litre tank is full of pure milk. 10 litres are removed and replaced with water, and this is repeated two more times (3 operations total). What percentage of the final mixture is pure milk?",
+   "options": [
+    "40.0%",
+    "51.2%",
+    "64.0%",
+    "48.8%"
+   ],
+   "correctIndex": 1,
+   "answer": 51.2,
+   "check": "100 * (1 - 10/50)**3",
+   "unit": "%",
+   "hint": "The percentage remaining is 100 x (1 - x/V)^3.",
+   "solutionSteps": [
+    "Fraction removed per step = 10 / 50 = 0.20, so 0.80 remains after each step.",
+    "After 3 operations: (0.80)^3 = 0.512 = 51.2%."
+   ],
+   "commonMistake": "Using n = 2 instead of n = 3 when the problem says 'removed and repeated two more times', or reporting water % (48.8%).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "drill-2",
+    "replacement"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p12",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Drill 2 (Application): A vessel contains V litres of pure wine. 9 litres are drawn out and replaced with water, and the operation is repeated once more (2 times total). The final ratio of wine to water is 49 : 15. Find V (in litres).",
+   "answer": 72,
+   "check": "9 / (1 - (49 / (49 + 15))**0.5)",
+   "tolerance": 0.01,
+   "unit": "litres",
+   "hint": "Wine fraction = 49 / (49 + 15) = 49 / 64 = (7/8)^2.",
+   "solutionSteps": [
+    "Fraction of wine remaining = 49 / (49 + 15) = 49 / 64.",
+    "(1 - 9/V)^2 = 49 / 64, so 1 - 9/V = 7 / 8.",
+    "9/V = 1 / 8, giving V = 72 litres."
+   ],
+   "commonMistake": "Setting (1 - 9/V)^2 = 49 / 15 instead of 49 / (49 + 15).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "drill-2",
+    "replacement",
+    "reverse-replacement"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p13",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Drill 2 (Application): Godavari Spices blends pepper at ₹450/kg with pepper at ₹300/kg and sells the blend at ₹420/kg for a 20% profit. If the total blend weighs 75 kg, how many kg of the ₹450/kg pepper were used?",
+   "options": [
+    "25 kg",
+    "30 kg",
+    "45 kg",
+    "50 kg"
+   ],
+   "correctIndex": 0,
+   "answer": 25,
+   "check": "75 * alligation(450, 300, cp_from_sp(420, 20)) / (1 + alligation(450, 300, cp_from_sp(420, 20)))",
+   "unit": "kg",
+   "hint": "First get CP of mixture = 420 / 1.20 = 350, then use alligation.",
+   "solutionSteps": [
+    "CP of mixture = 420 / 1.20 = ₹350/kg.",
+    "Alligation (450, 300, mean 350): Qty(450) / Qty(300) = (350 - 300) / (450 - 350) = 50 / 100 = 1 / 2.",
+    "Out of 75 kg total, Qty(450) = (1 / 3) x 75 = 25 kg."
+   ],
+   "commonMistake": "Using SP ₹420 directly in alligation, which gives a flipped/wrong ratio.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "drill-2",
+    "profit-on-mixing"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p14",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Drill 2 (Application): A 60-litre container of pure milk has 12 litres removed and replaced with water. Next, 15 litres of the mixture are removed and replaced with water. How many litres of pure milk remain?",
+   "answer": 36,
+   "check": "60 * (1 - 12/60) * (1 - 15/60)",
+   "tolerance": 0.01,
+   "unit": "litres",
+   "hint": "Multiply V by (1 - x1/V) and then by (1 - x2/V).",
+   "solutionSteps": [
+    "After step 1 (12 L removed): remaining fraction = 1 - 12/60 = 48/60 = 4/5.",
+    "After step 2 (15 L removed): remaining fraction = 1 - 15/60 = 45/60 = 3/4.",
+    "Pure milk remaining = 60 x (4/5) x (3/4) = 36 litres."
+   ],
+   "commonMistake": "Subtracting 12 and 15 directly (60 - 27 = 33 litres) instead of multiplying the remaining fractions.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 65,
+   "tags": [
+    "drill-2",
+    "replacement",
+    "unequal-steps"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p15",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "Drill 3 (Case & Speed): Konkan Cashews mixes three grades of cashews costing ₹600/kg, ₹750/kg, and ₹900/kg in the ratio 2 : 3 : 1. What is the cost per kg of the blend (in ₹)?",
+   "answer": 725,
+   "check": "weighted_avg([600, 750, 900], [2, 3, 1])",
+   "tolerance": 0.01,
+   "unit": "₹/kg",
+   "hint": "Compute (2x600 + 3x750 + 1x900) / (2 + 3 + 1).",
+   "solutionSteps": [
+    "Total cost for 6 kg = 2(600) + 3(750) + 1(900) = 1,200 + 2,250 + 900 = ₹4,350.",
+    "Cost per kg = 4,350 / 6 = ₹725/kg."
+   ],
+   "commonMistake": "Dividing by 3 (number of grades) instead of 6 (sum of ratio parts).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "drill-3",
+    "three-ingredients",
+    "weighted-average"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p16",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Drill 3 (Case & Speed): Based on the table below, what is the blended gross margin (%) of Satpura Retail across all three divisions?",
+   "data": {
+    "kind": "table",
+    "title": "Satpura Retail — Division Performance",
+    "columns": [
+     "Division",
+     "Revenue (₹ cr)",
+     "Gross Margin (%)"
+    ],
+    "rows": [
+     [
+      "Staples",
+      100,
+      12
+     ],
+     [
+      "Packaged Foods",
+      60,
+      25
+     ],
+     [
+      "Personal Care",
+      40,
+      35
+     ]
+    ],
+    "unit": "₹ cr / %"
+   },
+   "options": [
+    "20.5%",
+    "24.0%",
+    "18.5%",
+    "22.0%"
+   ],
+   "correctIndex": 0,
+   "answer": 20.5,
+   "check": "weighted_avg([12, 25, 35], [100, 60, 40])",
+   "unit": "%",
+   "hint": "Gross margin % is weighted by revenue, not by division count.",
+   "solutionSteps": [
+    "Gross profit by division: 12% of 100 = 12 cr; 25% of 60 = 15 cr; 35% of 40 = 14 cr.",
+    "Total gross profit = 12 + 15 + 14 = ₹41 crore.",
+    "Total revenue = 100 + 60 + 40 = ₹200 crore.",
+    "Blended gross margin = 41 / 200 = 20.5%."
+   ],
+   "commonMistake": "Taking the simple average (12 + 25 + 35) / 3 = 24.0%.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "drill-3",
+    "case-math",
+    "three-ingredients"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p17",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "Drill 3 (Case & Speed): Vessel A contains 40 litres of a 30% alcohol solution, and Vessel B contains 60 litres of an 80% alcohol solution. First, 20 litres from B are poured into A and mixed. Then 20 litres from A are poured back into B. What is the final alcohol concentration (%) in Vessel A?",
+   "answer": 46.67,
+   "check": "(40*0.30 + 20*0.80) / 60 * 100",
+   "tolerance": 0.1,
+   "unit": "%",
+   "hint": "Pouring 20 litres out of A back into B does NOT change the concentration inside A.",
+   "solutionSteps": [
+    "After pouring 20 L from B into A, A has 40 + 20 = 60 litres.",
+    "Alcohol in A = 30% of 40 + 80% of 20 = 12 + 16 = 28 litres.",
+    "Concentration in A = 28 / 60 = 7 / 15 = 46.67%.",
+    "Pouring 20 L of a uniform mixture out of A leaves its concentration unchanged at 46.67%."
+   ],
+   "commonMistake": "Trying to recalculate A's concentration after pouring 20 L back into B (only B's concentration changes in the second step).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "drill-3",
+    "two-stage-mixing"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p18",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Drill 3 (Case & Speed): Using the same setup as p17 (Vessel A has 40 L of 30% alcohol; Vessel B has 60 L of 80% alcohol; 20 L from B go into A, then 20 L from A go back into B), what is the final alcohol concentration (%) in Vessel B?",
+   "options": [
+    "65.00%",
+    "68.89%",
+    "71.25%",
+    "73.33%"
+   ],
+   "correctIndex": 1,
+   "answer": 68.89,
+   "check": "(40*0.80 + 20*((40*0.30 + 20*0.80)/60)) / 60 * 100",
+   "tolerance": 0.1,
+   "unit": "%",
+   "hint": "After giving 20 L to A, B has 40 L of 80% alcohol left, and receives 20 L of 46.67% alcohol from A.",
+   "solutionSteps": [
+    "After first transfer, B has 40 L at 80% = 32 L pure alcohol.",
+    "B receives 20 L from A at 28/60 (7/15) concentration = 20 x 7/15 = 28/3 = 9.333 L pure alcohol.",
+    "Total alcohol in B = 32 + 9.333 = 41.333 L in 60 L total.",
+    "Concentration in B = 41.333 / 60 = 68.89%."
+   ],
+   "commonMistake": "Assuming B receives 30% alcohol from A instead of A's updated 46.67% concentration.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "drill-3",
+    "two-stage-mixing"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p19",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "Drill 3 (Case & Speed): A trader mixes three oils priced at ₹120/L, ₹150/L, and ₹210/L. He mixes the ₹120/L and ₹150/L oils in a 1 : 2 ratio first, and then mixes that intermediate blend with the ₹210/L oil to get a final blend costing ₹160/L. If 10 litres of the ₹210/L oil are used, how many litres of the ₹150/L oil are in the final blend?",
+   "answer": 16.67,
+   "check": "(10 * alligation(weighted_avg([120, 150], [1, 2]), 210, 160)) * (2/3)",
+   "tolerance": 0.1,
+   "unit": "litres",
+   "hint": "First find the price of the 1:2 intermediate blend (₹140/L), then alligate ₹140/L with ₹210/L for mean ₹160/L.",
+   "solutionSteps": [
+    "Intermediate blend of ₹120 and ₹150 in 1 : 2 ratio = (120 + 300) / 3 = ₹140/L.",
+    "Alligate ₹140/L and ₹210/L for mean ₹160/L: Qty(140) / Qty(210) = (210 - 160) / (160 - 140) = 50 / 20 = 5 / 2.",
+    "For 10 L of ₹210/L oil, intermediate blend = 10 x 5 / 2 = 25 L.",
+    "In 25 L of intermediate blend (1 : 2 ratio), ₹150/L oil = (2 / 3) x 25 = 16.67 litres."
+   ],
+   "commonMistake": "Forgetting to split the 25 L intermediate blend in the 1 : 2 ratio at the end.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 90,
+   "tags": [
+    "drill-3",
+    "three-ingredients",
+    "alligation"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-p20",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Drill 3 (Case & Speed): A 100-litre tank of pure chemical has 10% removed and replaced with water, then 20% removed and replaced with water, and finally 25% removed and replaced with water. How many litres of pure chemical remain?",
+   "options": [
+    "45.0 litres",
+    "54.0 litres",
+    "55.0 litres",
+    "48.6 litres"
+   ],
+   "correctIndex": 1,
+   "answer": 54,
+   "check": "100 * 0.90 * 0.80 * 0.75",
+   "unit": "litres",
+   "hint": "Multiply 100 by the remaining fractions (0.90, 0.80, 0.75).",
+   "solutionSteps": [
+    "Remaining after 10% removal = 0.90.",
+    "Remaining after 20% removal = 0.80.",
+    "Remaining after 25% removal = 0.75.",
+    "Final pure chemical = 100 x 0.90 x 0.80 x 0.75 = 54 litres."
+   ],
+   "commonMistake": "Adding the percentages (10% + 20% + 25% = 55% removed, leaving 45 litres).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "drill-3",
+    "replacement",
+    "successive-pct"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "m5-mixtures-alligation-q01",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Two varieties of pulses costing ₹84/kg and ₹108/kg are mixed to get a blend costing ₹92/kg. If 24 kg of the ₹108/kg variety are used, how many kg of the ₹84/kg variety are needed?",
+   "options": [
+    "12 kg",
+    "36 kg",
+    "48 kg",
+    "54 kg"
+   ],
+   "correctIndex": 2,
+   "answer": 48,
+   "check": "24 * alligation(84, 108, 92)",
+   "unit": "kg",
+   "hint": "Alligation ratio = (108 - 92) : (92 - 84).",
+   "solutionSteps": [
+    "Qty(84) / Qty(108) = (108 - 92) / (92 - 84) = 16 / 8 = 2 : 1.",
+    "For 24 kg of ₹108/kg pulses, Qty(84) = 2 x 24 = 48 kg."
+   ],
+   "commonMistake": "Flipping the ratio to 1 : 2 and answering 12 kg.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "alligation"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-q02",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "numeric",
+   "question": "A 60-litre mixture of milk and water contains 25% water. How many litres of pure milk must be added so that water becomes 20% of the mixture?",
+   "answer": 15,
+   "check": "60 * 0.25 / 0.20 - 60",
+   "tolerance": 0.01,
+   "unit": "litres",
+   "hint": "The quantity of water (15 litres) stays constant.",
+   "solutionSteps": [
+    "Water in 60 L = 25% of 60 = 15 litres.",
+    "For 15 L to be 20% of the new mixture, new total = 15 / 0.20 = 75 litres.",
+    "Pure milk added = 75 - 60 = 15 litres."
+   ],
+   "commonMistake": "Taking 5% of 60 = 3 litres.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "concentration",
+    "dilution"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-q03",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A trader mixes coffee costing ₹500/kg with chicory costing ₹200/kg and sells the blend at ₹440/kg at a 10% profit. If 10 kg of chicory are used, how many kg of coffee are in the blend?",
+   "options": [
+    "15 kg",
+    "20 kg",
+    "25 kg",
+    "30 kg"
+   ],
+   "correctIndex": 1,
+   "answer": 20,
+   "check": "10 * alligation(500, 200, cp_from_sp(440, 10))",
+   "unit": "kg",
+   "hint": "Convert SP ₹440 to CP first: 440 / 1.10 = 400.",
+   "solutionSteps": [
+    "CP of blend = 440 / 1.10 = ₹400/kg.",
+    "Alligation (500, 200, mean 400): Qty(coffee) / Qty(chicory) = (400 - 200) / (500 - 400) = 200 / 100 = 2 : 1.",
+    "For 10 kg of chicory, coffee = 2 x 10 = 20 kg."
+   ],
+   "commonMistake": "Putting SP ₹440 in the centre of the cross.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "profit-on-mixing"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-q04",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "A 200-litre drum of pure diesel has 20 litres drawn out and replaced with kerosene. This is done 3 times in total. How many litres of diesel remain?",
+   "answer": 145.8,
+   "check": "200 * (1 - 20/200)**3",
+   "tolerance": 0.01,
+   "unit": "litres",
+   "hint": "Use V(1 - x/V)^n with V = 200, x = 20, n = 3.",
+   "solutionSteps": [
+    "Fraction removed per step = 20 / 200 = 0.10, so 0.90 remains.",
+    "After 3 steps: 200 x (0.90)^3 = 200 x 0.729 = 145.8 litres."
+   ],
+   "commonMistake": "Subtracting 20 three times to get 140 litres.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "replacement"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-q05",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A vessel holds V litres of pure milk. 15 litres are removed and replaced with water, and the operation is repeated once more (2 times total). The final ratio of milk to water is 9 : 7. What is V?",
+   "options": [
+    "45 litres",
+    "60 litres",
+    "75 litres",
+    "90 litres"
+   ],
+   "correctIndex": 1,
+   "answer": 60,
+   "check": "15 / (1 - (9 / (9 + 7))**0.5)",
+   "unit": "litres",
+   "hint": "Milk fraction = 9 / (9 + 7) = 9 / 16 = (3/4)^2.",
+   "solutionSteps": [
+    "Fraction of milk remaining = 9 / (9 + 7) = 9 / 16.",
+    "(1 - 15/V)^2 = 9 / 16, so 1 - 15/V = 3 / 4.",
+    "15/V = 1 / 4, giving V = 60 litres."
+   ],
+   "commonMistake": "Using 9 / 7 instead of 9 / 16.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 70,
+   "tags": [
+    "reverse-replacement"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-q06",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Three grades of almonds costing ₹600/kg, ₹800/kg, and ₹1,100/kg are mixed in the ratio 3 : 2 : 1. What is the cost per kg of the mixture (in ₹)?",
+   "answer": 750,
+   "check": "weighted_avg([600, 800, 1100], [3, 2, 1])",
+   "tolerance": 0.01,
+   "unit": "₹/kg",
+   "hint": "Compute (3x600 + 2x800 + 1x1100) / (3 + 2 + 1).",
+   "solutionSteps": [
+    "Total cost for 6 kg = 1,800 + 1,600 + 1,100 = ₹4,500.",
+    "Cost per kg = 4,500 / 6 = ₹750/kg."
+   ],
+   "commonMistake": "Dividing by 3 instead of 6.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "three-ingredients"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-q07",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A milkman buys milk at ₹60/litre, adds free water, and sells the mixture at ₹60/litre to make a 20% profit. What percentage of the final mixture is water?",
+   "options": [
+    "16.67%",
+    "20.00%",
+    "25.00%",
+    "15.00%"
+   ],
+   "correctIndex": 0,
+   "answer": 16.67,
+   "check": "100 * (20 / 120)",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "20% profit means 20 parts water per 100 parts milk, so total mixture is 120 parts.",
+   "solutionSteps": [
+    "For 100 L milk (cost ₹6,000), selling at ₹60/L for 20% profit requires revenue of ₹7,200, i.e., 120 L of mixture.",
+    "Water = 120 - 100 = 20 L.",
+    "Percentage of water in mixture = 20 / 120 = 16.67%."
+   ],
+   "commonMistake": "Answering 20% (which is water as a % of milk, not as a % of the total mixture).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "profit-on-mixing",
+    "common-error"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-q08",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "A 40-litre solution is 35% sugar. How many litres of a 75% sugar solution must be added to make a 55% sugar solution?",
+   "answer": 40,
+   "check": "40 / alligation(35, 75, 55)",
+   "tolerance": 0.01,
+   "unit": "litres",
+   "hint": "55% is the exact midpoint of 35% and 75%.",
+   "solutionSteps": [
+    "Alligation (35, 75, mean 55): Qty(35%) / Qty(75%) = (75 - 55) / (55 - 35) = 20 / 20 = 1 : 1.",
+    "Since 40 litres of 35% solution are used, 40 litres of 75% solution are needed."
+   ],
+   "commonMistake": "Setting up the equation with 40 as the final volume instead of the initial volume.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "concentration",
+    "alligation"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-q09",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "A SaaS company has two customer cohorts: Enterprise (400 customers, 5% annual churn) and SMB (1,600 customers, 20% annual churn). What is the blended annual customer churn rate (%)?",
+   "options": [
+    "12.5%",
+    "15.0%",
+    "17.0%",
+    "18.0%"
+   ],
+   "correctIndex": 2,
+   "answer": 17,
+   "check": "weighted_avg([5, 20], [400, 1600])",
+   "unit": "%",
+   "hint": "Customer churn rate is weighted by customer count (400 : 1,600 = 1 : 4).",
+   "solutionSteps": [
+    "Weights: 400 : 1,600 = 1 : 4.",
+    "Blended churn = (1 x 5% + 4 x 20%) / 5 = (5 + 80) / 5 = 17.0%."
+   ],
+   "commonMistake": "Taking the simple average (5% + 20%) / 2 = 12.5%.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "case-math",
+    "weighted-average"
+   ]
+  },
+  {
+   "id": "m5-mixtures-alligation-q10",
+   "module": "m5",
+   "topic": "mixtures-alligation",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "numeric",
+   "question": "A 50-litre vat of pure glycerine has 10 litres removed and replaced with water, and then 20 litres of the mixture are removed and replaced with water. How many litres of pure glycerine remain?",
+   "answer": 24,
+   "check": "50 * (1 - 10/50) * (1 - 20/50)",
+   "tolerance": 0.01,
+   "unit": "litres",
+   "hint": "Multiply 50 by (1 - 10/50) and (1 - 20/50).",
+   "solutionSteps": [
+    "After step 1: 1 - 10/50 = 4/5 remains.",
+    "After step 2: 1 - 20/50 = 3/5 remains.",
+    "Pure glycerine left = 50 x (4/5) x (3/5) = 24 litres."
+   ],
+   "commonMistake": "Subtracting 10 + 20 = 30 to get 20 litres.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 55,
+   "tags": [
+    "replacement",
+    "unequal-steps"
+   ]
+  }
+ ]
+}

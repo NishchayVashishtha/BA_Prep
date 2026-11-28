@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-time-work",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-time-work-f01",
+      "topic": "Unit rate & combined work",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "If A finishes a job in a days and B in b days, how long do they take together?",
+      "back": "Time together = (a x b) / (a + b). Example: 12 days and 24 days -> (12 x 24) / 36 = 8 days. Always less than the faster worker's solo time."
+    },
+    {
+      "id": "m5-time-work-f02",
+      "topic": "LCM total-work method",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why is the LCM method faster than 1/A + 1/B for Time & Work problems?",
+      "back": "Setting Total Work = LCM(times) turns every worker's daily output into a whole number. Leaving, joining, and alternate-day problems become integer addition and subtraction instead of fraction arithmetic."
+    },
+    {
+      "id": "m5-time-work-f03",
+      "topic": "Man-Days-Hours rule",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the Man-Days-Hours-Work proportionality formula?",
+      "back": "(M1 x D1 x H1) / W1 = (M2 x D2 x H2) / W2, assuming identical efficiency per worker. Work W goes in the denominator; workers, days, and hours/day go in the numerator."
+    },
+    {
+      "id": "m5-time-work-f04",
+      "topic": "Pipes & cisterns",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you handle an outlet pipe or leak in the LCM method?",
+      "back": "Assign a negative hourly rate (-Capacity / empty_time) to every outlet or leak, and a positive rate to every inlet. Net fill rate = sum of inlets minus sum of outlets."
+    },
+    {
+      "id": "m5-time-work-f05",
+      "topic": "Finding a hidden leak",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "A tap fills a tank in F hours, but with a leak it takes T hours (T > F). How long does the leak alone take to empty a full tank?",
+      "back": "Leak empty time = (F x T) / (T - F). Example: tap fills in 10 h, with leak takes 12 h -> (10 x 12) / (12 - 10) = 60 hours."
+    },
+    {
+      "id": "m5-time-work-f06",
+      "topic": "Leaving before completion",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you solve 'A and B work together, but A leaves k days before completion'?",
+      "back": "Compute the work B does alone in the last k days (k x rate_B), subtract it from Total Work W, and divide the remainder by (rate_A + rate_B) to get the days they worked together."
+    },
+    {
+      "id": "m5-time-work-f07",
+      "topic": "Alternate-day cycles",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the 3-step procedure for alternate-day work problems?",
+      "back": "1) Find Total Work W = LCM and individual rates. 2) Compute 1 full cycle's work and find the largest integer cycles q with q x cycle_work <= W. 3) Assign the remaining work day by day starting from Day 1's worker."
+    },
+    {
+      "id": "m5-time-work-f08",
+      "topic": "Efficiency & time ratio",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "If A is 25% more efficient than B, what is the ratio of their efficiencies and the ratio of their solo times?",
+      "back": "Efficiency ratio A : B = 125 : 100 = 5 : 4. Since time is inversely proportional to efficiency for the same work, time ratio A : B = 4 : 5."
+    },
+    {
+      "id": "m5-time-work-f09",
+      "topic": "Splitting wages",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When workers finish a job together and split a fee, what determines each person's wage share?",
+      "back": "Share is proportional to actual work completed (rate x days worked), NOT daily rate alone. Only if everyone works the exact same number of days does the wage ratio equal the efficiency ratio."
+    },
+    {
+      "id": "m5-time-work-f10",
+      "topic": "Sanity check on combined time",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What is the fastest sanity check for any combined-work answer?",
+      "back": "Combined time must be strictly less than the fastest individual's time, and greater than (fastest time / number of workers). For 10 and 15 days, the answer must lie between 5 and 10 days (exact = 6)."
+    }
+  ]
+}

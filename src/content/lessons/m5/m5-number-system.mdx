@@ -1,0 +1,236 @@
+---
+id: m5-number-system
+module: m5
+title: Number System
+priority: P1
+estMinutes: 35
+prerequisites: ["m5-percentages"]
+days: [3]
+jd: "Solve quantitative and analytical case problems quickly and accurately"
+summary: Master divisibility rules (2 to 13), factor counting, HCF/LCM, remainder cyclicity, prime checks, and recurring decimals/surds for fast OA solving.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Divisibility:** Break composite divisors into co-prime factors (e.g., $72 = 8 \times 9$, $88 = 8 \times 11$). Test 8 using the last 3 digits and 9 using the digit sum.
+- **Factor count:** If $N = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$, total factors $d(N) = (a_1 + 1)(a_2 + 1)\cdots(a_k + 1)$. Only perfect squares have an odd number of factors.
+- **HCF and LCM:** For any two positive integers, $a \times b = \text{HCF}(a,b) \times \text{LCM}(a,b)$. Two numbers are co-prime when $\text{HCF} = 1$.
+- **Units digit & remainders:** Units digits repeat in cycles of at most 4 (divide the exponent by 4; remainder 0 means power 4). Use negative remainders ($17 \equiv -1 \pmod{18}$) to collapse large powers in seconds.
+- **Prime & square checks:** To test if $n$ is prime, check prime divisors up to $\lfloor\sqrt{n}\rfloor$. A perfect square never ends in $2, 3, 7,$ or $8$, and its digital root is always $1, 4, 7,$ or $9$.
+- **Recurring decimals & surds:** $0.\overline{ab} = \frac{ab}{99}$ and $0.a\overline{bc} = \frac{abc - a}{990}$. Rationalise $\frac{1}{\sqrt{a} - \sqrt{b}}$ by multiplying top and bottom by $\sqrt{a} + \sqrt{b}$.
+
+Key formulas:
+
+- Total factors: $d(N) = \prod (a_i + 1)$
+- Product rule: $a \times b = \text{HCF}(a, b) \times \text{LCM}(a, b)$
+- Fraction LCM/HCF: $\text{LCM}\left(\frac{a}{b}, \frac{c}{d}\right) = \frac{\text{LCM}(a, c)}{\text{HCF}(b, d)}$ and $\text{HCF}\left(\frac{a}{b}, \frac{c}{d}\right) = \frac{\text{HCF}(a, c)}{\text{LCM}(b, d)}$
+- Mixed recurring decimal: $0.a\overline{bc} = \frac{abc - a}{990}$
+
+</TLDR>
+
+## Learning objectives
+
+- Apply divisibility rules from 2 to 13 and composite co-prime splits (such as 12, 36, 72, 88) without long division.
+- Count total, even, and odd factors of any integer using prime factorisation.
+- Solve HCF and LCM word problems involving batching, bells, and two-number identities.
+- Compute units digits and remainders of large powers using cyclicity and negative remainders.
+- Identify prime numbers and rule out non-squares in under 15 seconds.
+- Convert recurring decimals to lowest-term fractions and simplify basic surds.
+
+## Why this matters at PS
+
+Online assessments (OAs) for Business Analyst roles test how cleanly you handle numbers under time pressure. Number System questions rarely require advanced theory; instead, they reward pattern recognition—spotting a divisibility split, reducing a huge exponent to a remainder of $-1$, or factoring a batch size using HCF. Those same habits carry over to consulting cases when you check whether a revenue target or unit-economics split divides cleanly across stores, SKUs, or billing cycles.
+
+## L0 Intuition
+
+Think of prime factorisation as the **DNA of a number**. Every integer greater than 1 is built by multiplying prime blocks ($2, 3, 5, 7, 11, \dots$). Once you see those prime blocks, almost every Number System question becomes mechanical:
+
+- **Divisibility** asks whether the divisor's prime blocks are all sitting inside the dividend.
+- **HCF** is the overlap (minimum power of shared primes), while **LCM** is the combined footprint (maximum power of all primes).
+- **Remainders** are just clock arithmetic: once you wrap around a modulus (like a 12-hour clock), big powers repeat in short loops.
+
+## L1 Mechanics
+
+### 1. Divisibility rules (2 to 13)
+
+| Divisor | Rule | Quick example |
+|---|---|---|
+| 2 | Last digit is even ($0, 2, 4, 6, 8$) | $4,318 \to 8$ is even |
+| 3 | Sum of digits is divisible by 3 | $5,142 \to 5+1+4+2 = 12$ |
+| 4 | Last 2 digits form a number divisible by 4 | $7,324 \to 24 \div 4 = 6$ |
+| 5 | Last digit is $0$ or $5$ | $9,465$ |
+| 6 | Divisible by both 2 and 3 | $2,136$ (even, sum $= 12$) |
+| 7 | Double the last digit and subtract from the rest; repeat | $343 \to 34 - 2(3) = 28$ |
+| 8 | Last 3 digits form a number divisible by 8 | $51,240 \to 240 \div 8 = 30$ |
+| 9 | Sum of digits is divisible by 9 | $8,397 \to 8+3+9+7 = 27$ |
+| 10 | Last digit is $0$ | $1,250$ |
+| 11 | (Sum of odd-positioned digits) minus (sum of even-positioned digits) is $0$ or a multiple of 11 | $9,185 \to (9+8)-(1+5) = 11$ |
+| 12 | Divisible by both 3 and 4 (co-prime split) | $1,428$ |
+| 13 | Multiply last digit by 4 and add to the rest; repeat | $169 \to 16 + 4(9) = 52 = 13 \times 4$ |
+
+**Composite divisors:** Always split into **co-prime** factors ($\text{HCF} = 1$). For example, test $72$ using $8$ and $9$, and test $88$ using $8$ and $11$. Never split $12$ into $2$ and $6$ because $2$ and $6$ share a factor of $2$ (for instance, $18$ is divisible by both $2$ and $6$, yet $18$ is not divisible by $12$).
+
+### 2. Factor-counting formula
+
+Write $N$ in prime-factorised form:
+
+$$N = p_1^{a_1} \times p_2^{a_2} \times \cdots \times p_k^{a_k}$$
+
+- **Total number of factors:** $d(N) = (a_1 + 1)(a_2 + 1)\cdots(a_k + 1)$.
+- **Odd factors:** Ignore the power of $2$ completely and multiply $(a_i + 1)$ for the odd primes only.
+- **Even factors:** Total factors minus odd factors (or $a_1 \times \prod_{i \ge 2}(a_i + 1)$).
+- **Perfect square insight:** Every prime exponent $a_i$ is even, so $(a_i + 1)$ is odd, which means **only perfect squares have an odd number of total factors**.
+
+### 3. HCF, LCM, and co-prime tricks
+
+- **Two-number identity:** $a \times b = \text{HCF}(a, b) \times \text{LCM}(a, b)$.
+- **Co-prime numbers:** Two integers $a$ and $b$ are co-prime if $\text{HCF}(a, b) = 1$ (e.g., any two consecutive integers like $14$ and $15$, or any two distinct primes). Their $\text{LCM}$ is simply $a \times b$.
+- **Word-problem cues:**
+  - *"Largest identical crate / tile / container with no remainder"* $\implies$ **HCF**.
+  - *"Next time bells ring together / runners meet at start"* $\implies$ **LCM**.
+  - *"Smallest number leaving the same remainder $r$ when divided by $a, b, c$"* $\implies \text{LCM}(a, b, c) + r$.
+
+### 4. Remainders and units digit cyclicity
+
+- **Units digit of $a^n$:** Only the units digit of $a$ matters.
+  - Digits $0, 1, 5, 6$ always end in themselves ($0, 1, 5, 6$).
+  - Digits $4$ and $9$ have cycle length 2 ($4^1=4, 4^2=16$; $9^1=9, 9^2=81$).
+  - Digits $2, 3, 7, 8$ have cycle length 4. Divide $n$ by $4$ to get remainder $r$. If $r = 0$, use power $4$; otherwise use power $r$.
+- **Remainder theorem (modular arithmetic):**
+  - $(a + b) \bmod d = ((a \bmod d) + (b \bmod d)) \bmod d$
+  - $(a \times b) \bmod d = ((a \bmod d) \times (b \bmod d)) \bmod d$
+  - **Negative remainder trick:** If $17$ is divided by $18$, the remainder is $+17$, which behaves identically to $-1$. So $17^{200} \equiv (-1)^{200} = 1 \pmod{18}$.
+
+### 5. Prime, composite, and perfect squares
+
+- **Prime check for $n$:** Test divisibility only by primes $p \le \sqrt{n}$. For example, to check $197$, since $\sqrt{197} \approx 14.03$, test only $2, 3, 5, 7, 11, 13$. None divide $197$, so $197$ is prime.
+- **6k ± 1 filter:** Every prime greater than $3$ is of the form $6k + 1$ or $6k - 1$ (though the converse is not always true, e.g. $25 = 6(4) + 1$).
+- **Quick non-square rejections:** A perfect square **cannot** end in $2, 3, 7,$ or $8$, cannot end in an odd number of zeroes, and must have a digital root (repeated digit sum) of $1, 4, 7,$ or $9$.
+
+### 6. Recurring decimals and surds
+
+- **Pure recurring:** $0.\overline{d_1 d_2 \dots d_k} = \frac{d_1 d_2 \dots d_k}{99\dots9}$ ($k$ nines). Example: $0.\overline{36} = \frac{36}{99} = \frac{4}{11}$.
+- **Mixed recurring:** Put the full decimal digits minus the non-repeating part in the numerator; put one $9$ per repeating digit followed by one $0$ per non-repeating digit in the denominator. Example: $0.1\overline{6} = \frac{16 - 1}{90} = \frac{15}{90} = \frac{1}{6}$.
+- **Surds:** Pull out square factors ($\sqrt{72} = \sqrt{36 \times 2} = 6\sqrt{2}$) and rationalise denominators using $(a - b)(a + b) = a^2 - b^2$:
+
+$$\frac{1}{\sqrt{a} - \sqrt{b}} = \frac{\sqrt{a} + \sqrt{b}}{a - b}$$
+
+<Callout type="hinglish" title="OA speed shortcut">
+
+Jab bhi power bahut badi ho (jaise $7^{2025}$ ya $17^{200}$), poora number calculate karne ki galti mat karo. Units digit ke liye exponent ko 4 se divide karo, aur remainder ke liye $+1$ ya $-1$ ka base dhoondho.
+
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+
+Check the OA instructions on exam day for whether an on-screen basic calculator is enabled and whether there is negative marking. Number System questions are ideal quick wins when you spot the shortcut, but skip any brute-force search if it takes more than 90 seconds.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Counting total and odd factors" time="1 min" difficulty="easy">
+
+**Problem.** Find the total number of positive factors and the number of odd factors of $720$.
+
+**Shortcut solution.** Prime factorise $720$:
+
+$$720 = 72 \times 10 = (8 \times 9) \times (2 \times 5) = 2^4 \times 3^2 \times 5^1$$
+
+Add $1$ to each exponent and multiply for total factors: $(4 + 1)(2 + 1)(1 + 1) = 5 \times 3 \times 2 = 30$.
+
+For odd factors, drop $2^4$ and multiply the remaining $(a_i + 1)$ terms: $(2 + 1)(1 + 1) = 3 \times 2 = 6$.
+
+<Result expr="(4+1)*(2+1)*(1+1)" value={30} unit="factors" />
+<Result expr="(2+1)*(1+1)" value={6} unit="odd factors" />
+
+</WorkedExample>
+
+<WorkedExample title="HCF batching in warehouse packing" time="1 min 30 s" difficulty="medium">
+
+**Problem.** Shakti Agro needs to pack $144$ bags of Basmati rice and $216$ bags of pulses into identical crates so each crate holds the same number of rice bags and the same number of pulse bags, with zero bags left over. What is the maximum number of crates they can make, and how many total bags go into each crate?
+
+**Shortcut solution.** Maximum identical crates = $\text{HCF}(144, 216)$. Since $144 = 72 \times 2$ and $216 = 72 \times 3$, and $2$ and $3$ are co-prime, $\text{HCF}(144, 216) = 72$ crates.
+
+Each crate then holds $2$ bags of rice and $3$ bags of pulses, giving $2 + 3 = 5$ total bags per crate.
+
+<Result expr="gcd(144, 216)" value={72} unit="crates" />
+<Result expr="(144 + 216) // gcd(144, 216)" value={5} unit="bags/crate" />
+
+</WorkedExample>
+
+<WorkedExample title="Units digit and negative remainder" time="1 min 30 s" difficulty="medium">
+
+**Problem.** Find (a) the units digit of $7^{2025}$ and (b) the remainder when $17^{200}$ is divided by $18$.
+
+**Shortcut solution.** (a) The units digit cycle of $7$ is $7, 9, 3, 1$ (length 4). Divide $2025$ by $4$: $2025 = 4 \times 506 + 1$, so the remainder is $1$. The units digit matches $7^1 = 7$.
+
+(b) Write $17 \equiv -1 \pmod{18}$. Raising to an even power gives $(-1)^{200} = 1$. So the remainder is $1$.
+
+<Result expr="pow(7, 2025, 10)" value={7} unit="" />
+<Result expr="pow(17, 200, 18)" value={1} unit="" />
+
+</WorkedExample>
+
+<WorkedExample title="Making a number a perfect square" time="1 min" difficulty="medium">
+
+**Problem.** Find the smallest positive integer $k$ such that $180 \times k$ is a perfect square, and find $\sqrt{180 \times k}$.
+
+**Shortcut solution.** Prime factorise $180$:
+
+$$180 = 36 \times 5 = 2^2 \times 3^2 \times 5^1$$
+
+For a perfect square, every prime exponent must be even. Both $2^2$ and $3^2$ already have even exponents, while $5^1$ needs one more $5$. So $k = 5$. Then $180 \times 5 = 900$, and $\sqrt{900} = 30$.
+
+<Result expr="5" value={5} unit="" />
+<Result expr="int(math.sqrt(180 * 5))" value={30} unit="" />
+
+</WorkedExample>
+
+<WorkedExample title="Recurring decimal to lowest-term fraction" time="1 min" difficulty="medium">
+
+**Problem.** Express the mixed recurring decimal $0.2\overline{7}$ as a fraction $\frac{p}{q}$ in lowest terms, and find $p + q$.
+
+**Shortcut solution.** Use the mixed recurring formula:
+
+$$0.2\overline{7} = \frac{27 - 2}{90} = \frac{25}{90}$$
+
+Divide numerator and denominator by $\text{HCF}(25, 90) = 5$ to get $\frac{5}{18}$. Thus $p = 5$, $q = 18$, and $p + q = 23$.
+
+<Result expr="(27 - 2) // gcd(27 - 2, 90) + 90 // gcd(27 - 2, 90)" value={23} unit="" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Using non-co-prime splits for divisibility:** Testing divisibility by $12$ using $2$ and $6$ fails (for example, $18$ passes $2$ and $6$ but is not divisible by $12$). Always use co-prime splits such as $3$ and $4$.
+- **Forgetting the $r = 0$ rule in units digit cyclicity:** When the exponent is a multiple of $4$ (such as $2^{20}$), the units digit is that of $2^4 = 6$, not $2^0 = 1$.
+- **Stopping at $1$ as a prime:** $1$ is neither prime nor composite. The smallest prime is $2$, which is also the only even prime.
+- **Confusing HCF and LCM in word problems:** Largest identical group size uses HCF; earliest simultaneous repeat uses LCM.
+- **Applying the pure-recurring rule to mixed decimals:** $0.2\overline{7}$ is $\frac{27-2}{90}$, not $\frac{27}{99}$.
+
+## Practice questions
+
+Work through this 12-question ladder from easy speed checks to multi-step OA problems.
+
+<PracticeSet lesson="m5-number-system" />
+
+## Mini quiz
+
+Eight timed questions. Aim for 45 to 75 seconds per question.
+
+<MiniQuiz lesson="m5-number-system" />
+
+## L3 Interview angle
+
+In consulting and BA interviews, Number System ideas rarely show up as textbook proofs; instead, they appear as quick sanity checks inside case math ("can 420 stores be split evenly across 8 regions?") or short brainteasers on factors and divisibility. State your prime split or divisibility check out loud so the interviewer can follow your logic.
+
+<InterviewAngle lesson="m5-number-system" />
+
+## Further reading
+
+Build speed by practising mental prime factorisation of two- and three-digit numbers for 10 minutes a day, and keep a list of squares up to $30^2$ and cubes up to $15^3$ in your error notebook.
+
+<FurtherReading items={[{ link: "khan-stats", note: "foundational math and probability drills for quantitative speed" }]} />

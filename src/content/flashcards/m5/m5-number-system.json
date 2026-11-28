@@ -1,0 +1,70 @@
+{
+  "lesson": "m5-number-system",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-number-system-f01",
+      "topic": "Divisibility splits",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How do you test divisibility by composite numbers like 12, 72, or 88?",
+      "back": "Split into co-prime factors (HCF = 1): 12 = 3 x 4, 72 = 8 x 9, 88 = 8 x 11. Never use non-co-prime splits like 2 x 6 for 12."
+    },
+    {
+      "id": "m5-number-system-f02",
+      "topic": "Divisibility by 7, 11, 13",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What are the quick divisibility tests for 7, 11, and 13?",
+      "back": "7: double the last digit and subtract from the rest. 11: (sum of odd-place digits) minus (sum of even-place digits) is 0 or a multiple of 11. 13: multiply the last digit by 4 and add to the rest."
+    },
+    {
+      "id": "m5-number-system-f03",
+      "topic": "Factor counting",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "If N = p1^a x p2^b x p3^c, how do you find total factors and odd factors?",
+      "back": "Total factors = (a + 1)(b + 1)(c + 1). For odd factors, drop the power of 2 completely and multiply (exponent + 1) for the odd primes only."
+    },
+    {
+      "id": "m5-number-system-f04",
+      "topic": "HCF and LCM identity",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the relationship between two positive integers a, b and their HCF and LCM?",
+      "back": "a x b = HCF(a, b) x LCM(a, b). For co-prime numbers, HCF = 1 and LCM = a x b. Note: this two-number product identity does NOT hold for three numbers."
+    },
+    {
+      "id": "m5-number-system-f05",
+      "topic": "Units digit cyclicity",
+      "deck": "numbers",
+      "priority": "P1",
+      "front": "How do you find the units digit of a^n when the base ends in 2, 3, 7, or 8?",
+      "back": "All four digits have a cycle of length 4. Divide n by 4 to get remainder r. If r = 0, use power 4 (not 0); otherwise use power r."
+    },
+    {
+      "id": "m5-number-system-f06",
+      "topic": "Negative remainder trick",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How does the negative remainder trick simplify 17^200 mod 18?",
+      "back": "17 leaves remainder -1 when divided by 18. So 17^200 mod 18 = (-1)^200 = 1. If an odd power gives -1, add the divisor (18 - 1 = 17) to get the positive remainder."
+    },
+    {
+      "id": "m5-number-system-f07",
+      "topic": "Perfect square checks",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How can you rule out a perfect square in 5 seconds, and what is special about its factor count?",
+      "back": "A perfect square never ends in 2, 3, 7, or 8, never ends in an odd number of zeroes, and always has a digital root of 1, 4, 7, or 9. Only perfect squares have an ODD number of total factors."
+    },
+    {
+      "id": "m5-number-system-f08",
+      "topic": "Recurring decimals & surds",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do you convert 0.a(bc-bar) to a fraction, and how do you rationalise 1 / (sqrt(a) - sqrt(b))?",
+      "back": "0.a(bc-bar) = (abc - a) / 990 (one 9 per repeating digit, one 0 per non-repeating digit). Rationalise by multiplying top and bottom by (sqrt(a) + sqrt(b)) to get (sqrt(a) + sqrt(b)) / (a - b)."
+    }
+  ]
+}

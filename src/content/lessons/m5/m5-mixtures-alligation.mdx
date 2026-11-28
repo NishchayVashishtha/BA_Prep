@@ -1,0 +1,272 @@
+---
+id: m5-mixtures-alligation
+module: m5
+title: Mixtures & Alligation
+priority: P0
+estMinutes: 40
+prerequisites: ["m5-ratio-proportion", "m5-averages"]
+days: [4]
+jd: "Solve quantitative and analytical case problems quickly and accurately"
+summary: Master the alligation cross, weighted averages for two and three ingredients, profit-on-mixing traps, and repeated replacement formulas to solve mixture problems in under 60 seconds.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Alligation is just a visual weighted average:** When two ingredients at prices or concentrations $c_1$ and $c_2$ are mixed to get a mean $c_m$, their quantity ratio is $\frac{q_1}{q_2} = \frac{c_2 - c_m}{c_m - c_1}$.
+- **The mean always sits between the extremes:** $c_1 \le c_m \le c_2$, and the mixture pulls closer to the ingredient with the larger quantity.
+- **Profit on mixing trap:** Never put the selling price (SP) in the middle of the alligation cross if the two ingredients are given at cost price (CP). Convert SP to CP first using $\text{CP} = \frac{\text{SP}}{1 + p}$.
+- **Repeated replacement:** Starting with volume $V$ of pure substance, if you remove $x$ litres and replace with water $n$ times, the remaining pure quantity is $V \left(1 - \frac{x}{V}\right)^n$.
+- **Three-ingredient mixtures:** Use weighted average $\frac{\sum q_i c_i}{\sum q_i}$ when ratios are given, or pair ingredients above and below the target mean to find valid mixing ratios.
+
+**Key formulas**
+- Alligation ratio: $\frac{q_1}{q_2} = \frac{|c_2 - c_m|}{|c_m - c_1|}$
+- Repeated replacement: $\text{Pure left} = V \left(1 - \frac{x}{V}\right)^n$
+- Weighted average (3+ ingredients): $c_m = \frac{q_1 c_1 + q_2 c_2 + q_3 c_3}{q_1 + q_2 + q_3}$
+
+</TLDR>
+
+## Learning objectives
+
+1. Set up and read the alligation cross for two-ingredient price, concentration, and average problems without flipping the ratio.
+2. Solve profit-on-mixing questions by converting selling price to cost price before applying alligation.
+3. Apply the repeated replacement formula $V(1 - x/V)^n$ both forward (to find final quantity) and backward (to find initial volume or fraction removed).
+4. Compute blended prices and concentrations for three-ingredient mixtures using weighted averages and pairing.
+5. Spot and avoid the classic mixture traps: flipped ratios, using quantity instead of price, and forgetting that total volume stays constant during replacement.
+
+## Why this matters at PS
+
+Business Analysts frequently analyse blended unit economics: blended gross margin across product lines, blended interest cost across debt tranches, or blended customer acquisition cost across channels. Every blended metric is a mixture problem. In quantitative aptitude tests and case interviews, alligation turns a 2-minute algebraic equation into a 20-second mental calculation.
+
+## L0 Intuition
+
+Imagine blending two grades of coffee: Grade A costs ₹400/kg and Grade B costs ₹250/kg. If you mix equal weights (1:1), the blend costs ₹325/kg, right in the middle. If you want the blend to cost ₹300/kg (closer to Grade B), you clearly need more Grade B than Grade A.
+
+How much more? Look at the distances from the target ₹300:
+- Grade A is ₹100 away ($400 - 300 = 100$).
+- Grade B is ₹50 away ($300 - 250 = 50$).
+
+To balance the "pull" on the average, the quantities must be in the **inverse** ratio of their distances: $\text{Qty A} : \text{Qty B} = 50 : 100 = 1 : 2$. That is the entire idea behind alligation—a seesaw where the heavier weight sits closer to the fulcrum.
+
+## L1 Mechanics
+
+### 1. The Alligation Cross (Two Ingredients)
+
+From <L id="m5-averages">Averages</L>, the weighted average of two quantities $q_1$ and $q_2$ with unit values $c_1$ and $c_2$ is:
+
+$$c_m = \frac{q_1 c_1 + q_2 c_2}{q_1 + q_2}$$
+
+Rearranging this gives the **Alligation Rule**:
+
+$$\frac{q_1}{q_2} = \frac{c_2 - c_m}{c_m - c_1}$$
+
+Write $c_1$ on the top-left, $c_2$ on the top-right, and $c_m$ in the centre. Subtract diagonally:
+- Bottom-left = $|c_2 - c_m|$ (belongs to Ingredient 1)
+- Bottom-right = $|c_m - c_1|$ (belongs to Ingredient 2)
+
+| Ingredient 1 | Centre (Mean) | Ingredient 2 |
+|---|---|---|
+| $c_1$ | | $c_2$ |
+| | $c_m$ | |
+| $|c_2 - c_m|$ | | $|c_m - c_1|$ |
+
+The ratio $q_1 : q_2$ is read **straight across the bottom row**: $|c_2 - c_m| : |c_m - c_1|$.
+
+### 2. Concentration & Price Mixtures; Profit on Mixing
+
+Alligation works on **any** intensive property (a per-unit measure):
+- Price per kg (₹/kg)
+- Percentage concentration (% alcohol, % acid, % milk)
+- Margin (%) or interest rate (% p.a.)
+- Speed (km/h, weighted by **time**, not distance)
+
+**Profit on mixing rule:** All three numbers in the cross must be on the **same basis** (all Cost Price, or all Selling Price). If ingredients are given at CP and the mixture is sold at SP with profit $p\%$:
+
+$$\text{CP}_{\text{mix}} = \frac{\text{SP}_{\text{mix}}}{1 + p/100}$$
+
+Review <L id="m5-profit-loss">Profit & Loss</L> if you need a refresher on fast CP-from-SP conversions. When water (cost ₹0) is mixed with milk to earn a profit by selling at CP, the percentage profit directly equals the ratio of water to milk!
+
+### 3. Repeated Replacement Formula
+
+Suppose a vessel holds $V$ litres of a pure liquid (say, milk). In each step, $x$ litres of the current mixture are drawn out and replaced with $x$ litres of a second liquid (say, water). Total volume stays $V$ after every step.
+
+After $n$ identical operations, the quantity of the original pure liquid remaining is:
+
+$$\text{Pure remaining} = V \left(1 - \frac{x}{V}\right)^n$$
+
+And the fraction of the original liquid remaining is $\left(1 - \frac{x}{V}\right)^n$.
+
+**When different amounts are replaced** ($x_1$ in step 1, $x_2$ in step 2, $x_3$ in step 3):
+
+$$\text{Pure remaining} = V \left(1 - \frac{x_1}{V}\right)\left(1 - \frac{x_2}{V}\right)\left(1 - \frac{x_3}{V}\right)$$
+
+### 4. Three-Ingredient Mixtures
+
+When three ingredients with unit values $c_1, c_2, c_3$ are mixed in a known ratio $q_1 : q_2 : q_3$ (see <L id="m5-ratio-proportion">Ratio & Proportion</L>), use the weighted average directly:
+
+$$c_m = \frac{q_1 c_1 + q_2 c_2 + q_3 c_3}{q_1 + q_2 + q_3}$$
+
+When you need a **mixing ratio** for three ingredients to hit a target mean $c_m$ (where $c_1$ and $c_2$ are below $c_m$, and $c_3$ is above $c_m$):
+1. Pair $(c_1, c_3)$ using alligation to get a ratio $a : b_1$ that yields $c_m$.
+2. Pair $(c_2, c_3)$ using alligation to get a ratio $d : b_2$ that yields $c_m$.
+3. Add the parts for $c_3$: a valid mixing ratio is $a : d : (b_1 + b_2)$. (Any positive combination of the two pairs works.)
+
+### 5. Practice Ladder: 3 Mixed-Set Drills
+
+Use the 20 practice questions below as three timed drills:
+- **Drill 1 (p01–p07, Foundation, 45–60 s/Q):** Two-ingredient price and concentration alligation, basic weighted averages.
+- **Drill 2 (p08–p14, Application, 60–90 s/Q):** Profit on mixing, water dilution, and forward/reverse repeated replacement.
+- **Drill 3 (p15–p20, Case & Speed, 90 s/Q):** Three-ingredient blends, multi-step replacements, and PS-style blended margin cases.
+
+<Callout type="hinglish" title="Alligation ka seedha rule">
+
+Jo cheez poochi hai, uske neeche waala number uska share hota hai—diagonal minus karne ke baad cross-read mat karna! Left ingredient ke liye bottom-left, right ingredient ke liye bottom-right.
+
+</Callout>
+
+<Callout type="verify" title="Verify on the day">
+
+The Preferred Square online assessment format is not confirmed. Before starting the test, check the instruction screen for negative marking, sectional timers, and whether an on-screen calculator is available, and pace yourself accordingly.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Two-ingredient price mixture using alligation" time="1 min" difficulty="easy">
+
+**Problem.** Aravalli Grains mixes Basmati rice costing ₹72/kg with Sona Masoori rice costing ₹48/kg to create a blend costing ₹56/kg. If 30 kg of Sona Masoori rice are used, how many kg of Basmati rice are needed?
+
+**Step 1.** Set up the alligation cross with Basmati (72) on the left, Sona Masoori (48) on the right, and the mean (56) in the centre.
+
+**Step 2.** Subtract diagonally:
+- Under Basmati: $|48 - 56| = 8$
+- Under Sona Masoori: $|56 - 72| = 16$
+
+**Step 3.** Ratio of Basmati to Sona Masoori = $8 : 16 = 1 : 2$.
+
+**Step 4.** Since 30 kg of Sona Masoori (2 parts) are used, 1 part = $30 / 2 = 15$ kg of Basmati.
+
+<Result expr="30 * alligation(72, 48, 56)" value={15} unit="kg" />
+
+</WorkedExample>
+
+<WorkedExample title="Concentration mixture of two solutions" time="2 min" difficulty="medium">
+
+**Problem.** Vindhya ChemLab has 45 litres of a 25% ethanol solution. How many litres of a 60% ethanol solution must be added to obtain a 45% ethanol solution?
+
+**Step 1.** Apply alligation on concentrations: 25% on the left, 60% on the right, 45% in the centre.
+
+**Step 2.** Subtract diagonally:
+- Under 25% solution: $60 - 45 = 15$
+- Under 60% solution: $45 - 25 = 20$
+
+**Step 3.** Ratio of 25% solution to 60% solution = $15 : 20 = 3 : 4$.
+
+**Step 4.** Since 3 parts = 45 litres, 1 part = 15 litres. Therefore, 60% solution needed = $4 \times 15 = 60$ litres.
+
+<Result expr="45 / alligation(25, 60, 45)" value={60} unit="litres" />
+
+</WorkedExample>
+
+<WorkedExample title="Profit on mixing: convert SP to CP first" time="2 min" difficulty="medium">
+
+**Problem.** Deccan Tea Traders mixes Darjeeling tea costing ₹320/kg with Assam tea costing ₹200/kg. By selling the mixture at ₹288/kg, the trader earns a 20% profit. If 10 kg of Assam tea are used, how many kg of Darjeeling tea are in the blend?
+
+**Step 1.** Convert the selling price to cost price first:
+$$\text{CP}_{\text{mix}} = \frac{288}{1.20} = ₹240/\text{kg}$$
+
+**Step 2.** Apply alligation on cost prices (320, 200, mean 240):
+- Under Darjeeling (320): $|200 - 240| = 40$
+- Under Assam (200): $|240 - 320| = 80$
+
+**Step 3.** Ratio of Darjeeling to Assam = $40 : 80 = 1 : 2$.
+
+**Step 4.** For 10 kg of Assam tea, Darjeeling tea = $10 / 2 = 5$ kg.
+
+<Result expr="cp_from_sp(288, 20)" value={240} unit="₹/kg" />
+
+<Result expr="10 * alligation(320, 200, cp_from_sp(288, 20))" value={5} unit="kg" />
+
+</WorkedExample>
+
+<WorkedExample title="Repeated replacement: forward calculation" time="2 min" difficulty="medium">
+
+**Problem.** Narmada Dairy has a 100-litre vat of pure milk. 20 litres of milk are drawn out and replaced with water. This operation is repeated twice more (3 operations in total). How many litres of pure milk remain in the vat?
+
+**Step 1.** Identify $V = 100$ litres, $x = 20$ litres, and $n = 3$ operations.
+
+**Step 2.** Fraction removed each time = $\frac{20}{100} = 0.20$, so fraction remaining each time = $1 - 0.20 = 0.80$.
+
+**Step 3.** After 3 operations:
+$$\text{Milk left} = 100 \times (0.80)^3 = 100 \times 0.512 = 51.2\text{ litres}$$
+
+<Result expr="100 * (1 - 20/100)**3" value={51.2} unit="litres" />
+
+</WorkedExample>
+
+<WorkedExample title="Three-ingredient mixture with simple ratio" time="2 min" difficulty="hard">
+
+**Problem.** Malabar Coffee Roasters blends Grade A coffee (₹400/kg), Grade B (₹300/kg), and Grade C (₹200/kg) in the ratio $1 : 2 : 2$. Find the cost price per kg of the blend.
+
+**Step 1.** Multiply each price by its ratio weight:
+- Grade A: $1 \times 400 = 400$
+- Grade B: $2 \times 300 = 600$
+- Grade C: $2 \times 200 = 400$
+
+**Step 2.** Total cost for $1 + 2 + 2 = 5$ kg is $400 + 600 + 400 = ₹1,400$.
+
+**Step 3.** Cost per kg = $\frac{1400}{5} = ₹280/\text{kg}$.
+
+<Result expr="weighted_avg([400, 300, 200], [1, 2, 2])" value={280} unit="₹/kg" />
+
+</WorkedExample>
+
+<WorkedExample title="Reverse replacement: finding initial volume" time="3 min" difficulty="hard">
+
+**Problem.** Chambal Lubricants has a drum containing $V$ litres of pure base oil. 12 litres are drawn out and replaced with additive, and the process is repeated once more (2 operations total). The final ratio of base oil to additive is $16 : 9$. Find the initial volume $V$.
+
+**Step 1.** From the final ratio $16 : 9$, the fraction of base oil remaining out of the total volume is:
+$$\frac{16}{16 + 9} = \frac{16}{25}$$
+
+**Step 2.** Set up the replacement equation for $n = 2$:
+$$\left(1 - \frac{12}{V}\right)^2 = \frac{16}{25}$$
+
+**Step 3.** Take the square root of both sides:
+$$1 - \frac{12}{V} = \frac{4}{5} \implies \frac{12}{V} = \frac{1}{5} \implies V = 60\text{ litres}$$
+
+<Result expr="12 / (1 - (16 / (16 + 9))**0.5)" value={60} unit="litres" />
+
+</WorkedExample>
+
+## Common mistakes
+
+1. **Flipping the ratio:** Writing $q_1 : q_2 = (c_m - c_1) : (c_2 - c_m)$ instead of $(c_2 - c_m) : (c_m - c_1)$. Always sanity-check: the ingredient **closer** to the mean must have the **larger** quantity.
+2. **Mixing SP and CP in the same cross:** Putting a selling price in the centre when the two ingredients are cost prices. Always convert SP to CP first.
+3. **Using quantity instead of price (or vice versa) as weights:** In speed-time mixtures, alligation on speeds gives the ratio of **times**, not distances. In margin mixtures across branches, alligation on gross margin % gives the ratio of **revenues**, not units sold.
+4. **Miscounting $n$ in replacement problems:** "Done once and repeated twice more" means $n = 3$, not $n = 2$. Read the phrasing carefully.
+5. **Using final-to-other ratio instead of final-to-total:** If milk : water = $16 : 9$, the fraction of milk remaining is $\frac{16}{25}$, not $\frac{16}{9}$.
+
+## Practice questions
+
+Work through the 20 questions below across the three mixed-set drills (Drill 1: p01–p07, Drill 2: p08–p14, Drill 3: p15–p20).
+
+<PracticeSet lesson="m5-mixtures-alligation" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m5-mixtures-alligation" />
+
+## L3 Interview angle
+
+In PS case and technical interviews, mixture problems rarely appear as "milk and water." Instead, interviewers test blended gross margins, blended interest rates across debt tranches, or blended churn across customer segments. They want to see if you immediately recognise which weight applies (revenue for margins, principal for interest rates, customer count for churn) and whether you can estimate the blended figure mentally before calculating.
+
+<InterviewAngle lesson="m5-mixtures-alligation" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "khan-stats", note: "Weighted averages and expected value intuition" },
+  { link: "khan-finance", note: "Blended rates and portfolio returns" },
+  { link: "zerodha-varsity", note: "Portfolio and financial ratio applications" }
+]} />

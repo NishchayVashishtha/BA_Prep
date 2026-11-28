@@ -1,0 +1,101 @@
+{
+  "lesson": "m2-terminal-value",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-terminal-value-i01",
+      "category": "technical",
+      "question": "How would you defend a 4% terminal growth rate for an Indian consumer company?",
+      "whatInterviewerIsTesting": "Whether you understand nominal vs real growth, currency consistency in INR DCFs, economic bounds (GDP ceiling), and how to cross-check g against implied exit multiples and ROIC.",
+      "modelAnswer": "I would defend 4% as a conservative, economically grounded nominal INR perpetual growth rate in three steps. First, currency consistency: because our Indian consumer DCF uses nominal INR cash flows and an INR WACC, g must be a nominal INR rate—roughly long-run inflation plus modest real volume/mix growth—rather than a 2% US rate. Second, economic ceiling: no single FMCG company can outgrow India's long-run nominal GDP forever, and by Year 6–10 a mature consumer brand will grow slower than the broader economy as penetration saturates, making 4%–5% a defensible steady-state rate (verify current RBI inflation targets and MoSPI nominal GDP benchmarks on the day). Third, cross-check: I would show the implied Year 5 EV/EBITDA multiple and verify that Year 5 Capex and NWC reflect the steady-state reinvestment required to support 4% growth (Reinvestment Rate = g / ROIC), rather than assuming free growth.",
+      "followUps": [
+        {
+          "q": "What if the company is currently growing revenue at 18% a year?",
+          "a": "18% belongs in the explicit forecast period (or a 10-year two-stage forecast if the high-growth runway is long). Terminal growth g applies only after competitive advantages mature and growth converges toward or below nominal GDP."
+        },
+        {
+          "q": "Why not use 6% or 7% since India grows faster than developed markets?",
+          "a": "While India's near-term nominal GDP growth is higher, a perpetuity lasts forever—meaning 50 or 100 years out, as the economy matures, nominal growth slows. Using 4%–5% avoids over-inflating 70% of the DCF on an aggressive infinite-horizon assumption."
+        }
+      ],
+      "commonMistakes": [
+        "Quoting 2% from US textbooks without adjusting for Indian nominal inflation.",
+        "Saying '4% is standard' without linking it to nominal GDP growth, market saturation, or reinvestment requirements.",
+        "Forgetting to check the implied EV/EBITDA multiple that 4% produces."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-terminal-value-i02",
+      "category": "technical",
+      "question": "Terminal Value is 75% of your DCF. Does that mean the entire valuation is just a guess?",
+      "whatInterviewerIsTesting": "Whether you panic when challenged on DCF sensitivity or can explain why TV is large and how analysts discipline it.",
+      "modelAnswer": "No—TV being 75% of Enterprise Value is normal for a 5-year DCF of a growing business, because Years 1–5 capture only five years of cash flows (often weighed down by growth Capex) while TV captures decades of mature cash generation. What keeps it from being a guess is discipline on three fronts: first, extending the explicit forecast to 7–10 years if the business is still in high growth so TV carries less weight; second, normalising Year n margins, Capex, and NWC so steady-state cash flow is realistic; and third, cross-checking Gordon Growth against an Exit Multiple and presenting a two-way sensitivity table (WACC vs g) rather than a single point estimate.",
+      "followUps": [
+        {
+          "q": "When would TV be lower than 60% of a DCF?",
+          "a": "When the explicit forecast is longer (e.g., 10 years), when WACC is very high (discounting distant cash flows heavily), or for a finite-life asset like a toll road concession or mine."
+        }
+      ],
+      "commonMistakes": [
+        "Agreeing that the DCF is useless and saying you should only use multiples.",
+        "Claiming TV is large because it isn't discounted."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-terminal-value-i03",
+      "category": "technical",
+      "question": "Your Gordon Growth DCF gives an Enterprise Value of ₹1,050 crore, while the Exit Multiple method gives ₹1,550 crore. How do you explain and resolve the gap?",
+      "whatInterviewerIsTesting": "Your ability to convert between TV methods, diagnose valuation drivers, and avoid blindly averaging two numbers.",
+      "modelAnswer": "I would never blindly average the two. Instead, I would convert the Exit Multiple into its implied perpetual growth rate g—and convert Gordon Growth into its implied EV/EBITDA—to see which assumption is out of line. A 48% higher Exit Multiple value usually points to one of three causes: (1) today's peer multiple reflects high near-term growth or a cyclical peak that will fade by Year 5; (2) my Year 5 FCFF is still depressed by expansion Capex and needs normalisation before feeding Gordon Growth; or (3) the market is pricing peers at a lower WACC than mine. Once I diagnose the driver, I adjust the inconsistent input and present both methods in a valuation range.",
+      "followUps": [
+        {
+          "q": "Which method do investment banks and PE funds prefer?",
+          "a": "PE funds and deal teams often anchor on Exit Multiples because they model an actual exit in Year 5, while intrinsic/academic valuations prefer Gordon Growth to avoid importing market bubbles. Best practice is to run one as primary and the other as a mandatory sanity check."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'I would take the average of ₹1,050 crore and ₹1,550 crore.'",
+        "Blaming the gap on discounting without checking implied g or FCF normalisation."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-terminal-value-i04",
+      "category": "technical",
+      "question": "Walk me through how you discount Terminal Value, and how the mid-year convention changes it.",
+      "whatInterviewerIsTesting": "Precision on timeline mechanics (Year n vs Year n+1) and practical Excel modelling conventions.",
+      "modelAnswer": "In a 5-year DCF, both Gordon Growth—$FCF_5(1+g)/(WACC - g)$—and Exit Multiple—$\\text{EBITDA}_5 \\times \\text{Multiple}$—give Terminal Value as of the end of Year 5, not Year 6. So under standard end-of-year discounting, you discount TV by $(1 + WACC)^5$. Under the mid-year convention, explicit FCFs are assumed to arrive at $t = 0.5, 1.5, \\dots, 4.5$, which multiplies their PV by $(1 + WACC)^{0.5}$. For Gordon Growth TV, perpetual cash flows also arrive mid-year, so PV(TV) is likewise multiplied by $(1 + WACC)^{0.5}$ (equivalently discounted by $n - 0.5$). For an Exit Multiple TV, however, the exit represents a sale at the end of Year 5, so it remains discounted by $(1 + WACC)^5$.",
+      "followUps": [
+        {
+          "q": "By roughly how much does switching to mid-year convention raise a Gordon Growth DCF?",
+          "a": "By $(1 + WACC)^{0.5} - 1$, which at a 12% WACC is about 5.8% across both explicit FCFs and Terminal Value."
+        }
+      ],
+      "commonMistakes": [
+        "Discounting Gordon Growth TV by $(1 + WACC)^6$ because $FCF_6$ is in the numerator.",
+        "Applying the $(1 + WACC)^{0.5}$ uplift to an Exit Multiple TV that assumes a year-end sale."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-terminal-value-i05",
+      "category": "case",
+      "question": "A client's Year 5 FCFF is ₹40 crore because they are building a new ₹100 crore factory in Year 5. Should you use ₹40 crore in Gordon Growth?",
+      "whatInterviewerIsTesting": "Practical modelling judgement—recognising that steady-state cash flow requires normalising one-off Capex.",
+      "modelAnswer": "No. If you plug ₹40 crore into Gordon Growth, you are mathematically assuming the company spends ₹100 crore on a brand-new factory every single year forever, which will severely undervalue the business. Instead, I would normalise Year 5 Capex to steady-state maintenance plus modest growth Capex (typically near or slightly above D&A, consistent with $g / \\text{ROIC}$) and normalise NWC changes. Alternatively, I would extend the explicit forecast until the factory ramps up and cash flows stabilise, then compute Terminal Value.",
+      "followUps": [
+        {
+          "q": "What if the company is growing at 4% forever—can maintenance Capex equal D&A?",
+          "a": "In strict steady state with inflation and real growth, Capex usually needs to be slightly above D&A to support nominal asset replacement and working capital growth, though D&A is a useful starting benchmark."
+        }
+      ],
+      "commonMistakes": [
+        "Leaving the one-off expansion Capex in Year 5 FCFF.",
+        "Setting Year 5 Capex to zero, which overstates steady-state FCF."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

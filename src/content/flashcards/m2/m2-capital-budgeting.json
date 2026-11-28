@@ -1,0 +1,86 @@
+{
+  "lesson": "m2-capital-budgeting",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-capital-budgeting-f01",
+      "topic": "NPV Rule",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the NPV formula and decision rule?",
+      "back": "NPV = CF_0 + sum of CF_t / (1 + r)^t for t = 1 to n. Accept if NPV > 0 because it directly measures the rupee wealth created above the cost of capital."
+    },
+    {
+      "id": "m2-capital-budgeting-f02",
+      "topic": "IRR Definition",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is Internal Rate of Return (IRR)?",
+      "back": "The discount rate r* that sets a project's NPV equal to zero. For conventional cash flows (one initial outflow followed by inflows), accept if IRR > hurdle rate."
+    },
+    {
+      "id": "m2-capital-budgeting-f03",
+      "topic": "IRR Reinvestment Assumption",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What reinvestment rate do NPV and IRR each assume for intermediate cash inflows?",
+      "back": "NPV assumes intermediate inflows are reinvested at the cost of capital (WACC). IRR assumes they are reinvested at the IRR itself, which is often unrealistically high."
+    },
+    {
+      "id": "m2-capital-budgeting-f04",
+      "topic": "Multiple IRRs",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When can a project have more than one IRR?",
+      "back": "When cash flows change sign more than once (non-conventional cash flows, e.g., -, +, -). By Descartes' Rule of Signs, each sign change allows up to one positive real IRR."
+    },
+    {
+      "id": "m2-capital-budgeting-f05",
+      "topic": "Payback vs Discounted Payback",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do Simple Payback and Discounted Payback differ, and what is their shared flaw?",
+      "back": "Simple payback uses nominal cash flows; discounted payback uses PV-discounted cash flows (so it is always longer when r > 0). Both ignore all cash flows after the cut-off date."
+    },
+    {
+      "id": "m2-capital-budgeting-f06",
+      "topic": "Profitability Index",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Formula for Profitability Index (PI) and when is it preferred over NPV?",
+      "back": "PI = (PV of future cash inflows) / |CF_0| = 1 + (NPV / |CF_0|). Preferred for ranking independent projects under capital rationing (a hard budget cap)."
+    },
+    {
+      "id": "m2-capital-budgeting-f07",
+      "topic": "MIRR Formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How is Modified IRR (MIRR) computed?",
+      "back": "MIRR = (FV of positive inflows compounded to year n at r_reinvest / PV of negative outflows discounted to t=0 at r_finance)^(1/n) - 1. Always gives a unique rate."
+    },
+    {
+      "id": "m2-capital-budgeting-f08",
+      "topic": "Crossover Rate",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the crossover rate between two mutually exclusive projects A and B?",
+      "back": "The discount rate at which NPV_A = NPV_B, computed as the IRR of the incremental cash flows (CF_B - CF_A). Above vs below it, the NPV ranking of A and B flips."
+    },
+    {
+      "id": "m2-capital-budgeting-f09",
+      "topic": "Excel NPV Trap",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Why is =NPV(rate, B1:B5) wrong if B1 holds CF_0?",
+      "back": "Excel's NPV() treats the first cell in the range as t = 1, not t = 0. Always write =B1 + NPV(rate, B2:B5) when B1 is CF_0."
+    },
+    {
+      "id": "m2-capital-budgeting-f10",
+      "topic": "Borrowing Cash Flows",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "A deal has cash flows [+10, -12.2] and IRR = 22%. Why is NPV negative at a 10% hurdle?",
+      "back": "Because cash comes in at t = 0 and goes out at t = 1, it is a borrowing pattern. The 22% IRR is the borrowing cost—higher than the 10% hurdle, so NPV = 10 - 12.2/1.10 = -1.09."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "lesson": "m5-time-work",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-time-work-i01",
+      "category": "technical",
+      "question": "A senior analyst at Deccan Warehousing can build a monthly KPI pack in 6 hours, while a junior analyst takes 12 hours. If they split the work and collaborate, how long will the pack take, and what is your quick sanity check?",
+      "whatInterviewerIsTesting": "Whether you immediately convert times to hourly rates (or use the LCM method) without falling into the average-time trap, and whether you state a clear mental-math bound.",
+      "modelAnswer": "They will finish in 4 hours. Using a 12-unit pack (LCM of 6 and 12), the senior analyst completes 2 units/hour and the junior completes 1 unit/hour. Together their rate is 3 units/hour, so 12 / 3 = 4 hours. Sanity check: combined time must be less than the senior analyst's solo time (6 hours) and more than half of it (3 hours, since the junior is slower than the senior). Four hours sits right in that 3 to 6 hour window.",
+      "followUps": [
+        {
+          "q": "What if the senior analyst can only join after the junior has worked alone for 3 hours?",
+          "a": "In 3 hours, the junior completes 3 units out of 12, leaving 9 units. Together at 3 units/hour, they finish the remaining 9 units in 3 more hours, for a total of 6 hours."
+        },
+        {
+          "q": "In real project work, why might they take slightly more than 4 hours?",
+          "a": "Coordination overhead—handing off files, aligning definitions, and reviewing each other's tabs—reduces effective combined throughput below the theoretical sum of solo rates."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging 6 and 12 to say 9 hours.",
+        "Adding 6 + 12 to say 18 hours.",
+        "Ignoring coordination or dependency constraints when asked the practical follow-up."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-time-work-i02",
+      "category": "case",
+      "question": "Satpura Packaging's new automated line can fill a warehouse dispatch order in 10 hours. However, because of a recurring conveyor jam that acts like a leakage rate, the same order actually takes 12 hours to clear. How long would the jam alone take to undo a full order's worth of progress, and how would you frame this to the plant head?",
+      "whatInterviewerIsTesting": "Ability to recognise an operational bottleneck as a negative work rate (identical to a pipe-and-leak problem) and translate the math into an actionable business insight.",
+      "modelAnswer": "The jam's effective drag rate is equivalent to emptying a full order in 60 hours. Using LCM(10, 12) = 60 units, the line's gross rate is +6 units/hour and its net rate with the jam is +5 units/hour. That means the jam costs 1 unit/hour, which is 60 / 1 = 60 hours for a full order. To the plant head, I would frame this as a 16.7% capacity loss (1 out of every 6 units of gross output lost to jams), meaning fixing the conveyor recovers 2 hours per 10-hour batch without buying any new machinery.",
+      "followUps": [
+        {
+          "q": "If fixing the jam costs ₹1.2 lakh and saves 2 hours per batch across 30 batches a month, when do you break even if each line-hour costs ₹2,500?",
+          "a": "Savings = 30 x 2 x ₹2,500 = ₹1.5 lakh/month, so the ₹1.2 lakh fix pays back in under a month (0.8 months)."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting 12 - 10 = 2 hours and calling that the jam's solo rate.",
+        "Giving only the 60-hour figure without translating it into percentage capacity lost (16.7%)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-time-work-i03",
+      "category": "technical",
+      "question": "A client project pays a fixed ₹90,000 fee. Contractor A can finish it alone in 15 days, and Contractor B in 20 days. They work together for 4 days, and then B finishes the rest alone. How should the ₹90,000 be split?",
+      "whatInterviewerIsTesting": "Understanding that wages depend on actual work delivered, not daily rate or days worked alone.",
+      "modelAnswer": "A should get ₹24,000 and B should get ₹66,000. Using LCM(15, 20) = 60 units, A's rate is 4 units/day and B's rate is 3 units/day. In the 4 days A worked, A delivered 4 x 4 = 16 units out of 60, which is 4/15 of the project. So A's share is ₹90,000 x (16 / 60) = ₹24,000, and B gets the remaining ₹66,000 (for 44 units). Note that even though A is faster per day, B earns more because B completed 73.3% of the total work.",
+      "followUps": [
+        {
+          "q": "How many total days did the project take?",
+          "a": "After 4 days together (28 units done), 32 units remain. B finishes at 3 units/day in 10.67 days, so total duration is 14.67 days."
+        },
+        {
+          "q": "What if they had worked together the entire time?",
+          "a": "Then their shares would match their efficiency ratio 4 : 3, giving A ₹51,429 and B ₹38,571 (approx.)."
+        }
+      ],
+      "commonMistakes": [
+        "Splitting ₹90,000 in the rate ratio 4:3 even though A left after 4 days.",
+        "Splitting by days worked (4 days vs 14.67 days) without weighting by each contractor's daily output."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-time-work-i04",
+      "category": "case",
+      "question": "Aravalli Logistics has 12 data-entry operators who clear 1,800 invoices in 5 days working 6 hours a day. Next month, invoice volume jumps to 2,700 and the client demands a 3-day turnaround, with operators working 9 hours a day. How many operators do you need?",
+      "whatInterviewerIsTesting": "Clean setup of the Man-Days-Hours-Work proportionality equation without mixing up numerator and denominator.",
+      "modelAnswer": "We need 20 operators (8 additional hires). Using (M1 x D1 x H1) / W1 = (M2 x D2 x H2) / W2: (12 x 5 x 6) / 1800 = (M2 x 3 x 9) / 2700. Notice 1800 / (12 x 5 x 6) = 5 invoices per operator-hour. For 2,700 invoices at 5 invoices/hour, we need 540 operator-hours. With 3 days x 9 hours = 27 hours per operator, M2 = 540 / 27 = 20 operators.",
+      "followUps": [
+        {
+          "q": "If you cannot hire 8 new operators and can only add 3 temporary staff (15 total), how many hours a day would they need to work to still hit 3 days?",
+          "a": "540 operator-hours / (15 operators x 3 days) = 12 hours/day, which likely requires overtime pay or shift splitting."
+        }
+      ],
+      "commonMistakes": [
+        "Putting Work W in the numerator instead of the denominator.",
+        "Forgetting to check whether the question asks for total operators (20) or additional operators (8)."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

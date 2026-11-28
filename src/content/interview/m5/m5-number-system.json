@@ -1,0 +1,64 @@
+{
+  "lesson": "m5-number-system",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-number-system-i01",
+      "category": "technical",
+      "question": "Suppose you have 100 lockers numbered 1 to 100, all initially closed. 100 people walk by: person k toggles every locker that is a multiple of k. After all 100 people pass, which lockers remain open and why?",
+      "whatInterviewerIsTesting": "Whether you connect a classic consulting brainteaser to the factor-counting insight that only perfect squares have an odd number of factors.",
+      "modelAnswer": "Only the 10 perfect-square lockers (1, 4, 9, 16, 25, 36, 49, 64, 81, 100) remain open. Locker n is toggled once for each of its positive factors. Since all factors normally come in pairs (d and n/d), most numbers have an even number of factors and end up closed. Only perfect squares have a repeated factor sqrt(n), giving them an odd number of factors, so they stay open.",
+      "followUps": [
+        {
+          "q": "What if there were 500 lockers instead of 100?",
+          "a": "The same rule holds: the open lockers are all perfect squares up to 500. Since 22^2 = 484 and 23^2 = 529, exactly 22 lockers remain open."
+        },
+        {
+          "q": "What is the state of locker 72?",
+          "a": "72 = 2^3 x 3^2, which has (3+1)(2+1) = 12 factors (even), so locker 72 is toggled 12 times and ends up closed."
+        }
+      ],
+      "commonMistakes": [
+        "Trying to simulate the toggles for the first 10-15 lockers without spotting the factor-pair symmetry.",
+        "Confusing prime numbers (which have 2 factors, so they end up closed) with perfect squares."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m5-number-system-i02",
+      "category": "case",
+      "question": "A FMCG client, Vardhan Foods, wants to ship 144 cartons of biscuits and 216 cartons of snacks in identical mixed pallets with zero leftover cartons. How many pallets can they build at most, and how does this change if they add 90 cartons of juice?",
+      "whatInterviewerIsTesting": "Whether you can translate an operational batching problem into HCF cleanly and adjust when a third SKU is added.",
+      "modelAnswer": "The maximum number of identical pallets is HCF(144, 216) = 72 pallets, with 2 biscuit cartons and 3 snack cartons per pallet. If we add 90 cartons of juice, we need HCF(144, 216, 90) = HCF(72, 90) = 18 pallets. Each of the 18 pallets will carry 8 biscuit cartons, 12 snack cartons, and 5 juice cartons.",
+      "followUps": [
+        {
+          "q": "Why would a supply chain manager care about maximising the number of identical pallets?",
+          "a": "More identical pallets mean smaller, more frequent store deliveries and standardised handling without repacking at regional hubs."
+        }
+      ],
+      "commonMistakes": [
+        "Computing LCM instead of HCF.",
+        "Assuming the two-number identity a x b = HCF x LCM applies directly to three numbers."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m5-number-system-i03",
+      "category": "technical",
+      "question": "In your head, how would you check if 1,073 is prime, and how would you check if 4,356 is divisible by 36?",
+      "whatInterviewerIsTesting": "Mental arithmetic discipline: using the sqrt(n) bound for primes and co-prime splits for composite divisibility.",
+      "modelAnswer": "For 1,073, sqrt(1,073) is just under 33 (since 33^2 = 1,089), so I only need to test primes up to 31. Quick checks: not 2, 3, 5, 7, 11, 13, 17, 19, 23; testing 29 gives 29 x 37 = 1,073, so 1,073 is composite. For 4,356 and 36, I split 36 into co-prime factors 4 and 9. Last two digits 56 are divisible by 4 (56 = 4 x 14), and digit sum 4 + 3 + 5 + 6 = 18 is divisible by 9, so 4,356 is divisible by 36.",
+      "followUps": [
+        {
+          "q": "Is 4,356 also a perfect square?",
+          "a": "Yes: 4,356 / 36 = 121 = 11^2, so 4,356 = 6^2 x 11^2 = 66^2."
+        }
+      ],
+      "commonMistakes": [
+        "Testing 36 using 6 and 6 (not co-prime) or 2 and 18 (not co-prime).",
+        "Checking only small primes up to 11 when testing a 4-digit number for primality."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

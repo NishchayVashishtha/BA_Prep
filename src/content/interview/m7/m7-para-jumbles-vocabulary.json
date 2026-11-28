@@ -1,0 +1,94 @@
+{
+  "lesson": "m7-para-jumbles-vocabulary",
+  "module": "m7",
+  "questions": [
+    {
+      "id": "m7-para-jumbles-vocabulary-i01",
+      "category": "fit",
+      "question": "How do you structure a messy set of findings into a crisp 3-sentence summary for a busy Consultant?",
+      "whatInterviewerIsTesting": "Whether you apply top-down paragraph logic (clear opener, linked cause-effect, clear takeaway) in real work.",
+      "modelAnswer": "I start with a single answer-first opener that names the entity and the headline finding—no dangling pronouns or warm-up fluff. Second, I give the one or two supporting drivers linked with clear cause-effect or contrast words like 'because' or 'however'. Third, I close with the business implication or next action so the Consultant knows what to do without asking follow-up questions.",
+      "followUps": [
+        {
+          "q": "What is the most common reason junior analysts' emails feel confusing?",
+          "a": "They bury the conclusion at the bottom after three paragraphs of raw data, or use vague pronouns like 'this' and 'it' without making clear which metric or quarter they mean."
+        },
+        {
+          "q": "How do you check your own paragraph before hitting send?",
+          "a": "I read the first sentence alone to see if the main point is obvious, then check that every transition word ('however', 'therefore') matches the actual logic between sentences."
+        }
+      ],
+      "commonMistakes": [
+        "Giving a vague answer like 'I just write clearly and check grammar' without naming structure or flow.",
+        "Walking chronologically through how you did the analysis instead of leading with the finding."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-i02",
+      "category": "technical",
+      "question": "A client asks what 'liquidity vs solvency' and 'accretive vs dilutive' mean—explain both pairs in plain English without textbook jargon.",
+      "whatInterviewerIsTesting": "Precision of business vocabulary and ability to translate finance terms for non-finance stakeholders.",
+      "modelAnswer": "Liquidity is whether a business has enough cash right now to pay this month's bills and salaries. Solvency is whether the business owns more than it owes over the long run—so a company can own valuable factories and be solvent, yet still face a liquidity crunch if cash is stuck in inventory. On deals, accretive means an acquisition boosts earnings per share for existing owners, while dilutive means it shrinks earnings per share or reduces their ownership slice.",
+      "followUps": [
+        {
+          "q": "Can a company be profitable and still face a liquidity crunch?",
+          "a": "Yes. If sales grow fast on 90-day credit terms, accounting profit rises immediately while cash sits in receivables, leaving the firm short on cash to pay suppliers."
+        },
+        {
+          "q": "Why might a buyer still do a dilutive deal?",
+          "a": "If the target brings a strategic moat, faster long-term growth, or cost synergies that make the combined business stronger after year one."
+        }
+      ],
+      "commonMistakes": [
+        "Using the word itself in the definition (e.g., 'liquidity is how liquid your assets are').",
+        "Mixing up liquidity (short-term cash) with profitability (revenue minus expenses)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-i03",
+      "category": "case",
+      "question": "During a case discussion, you hear a peer say: 'Margins dropped because of macro headwinds and operational bottlenecks.' How would you make that statement more granular?",
+      "whatInterviewerIsTesting": "Whether you spot vague buzzwords ('headwinds', 'bottlenecks') and convert them into concrete, testable drivers.",
+      "modelAnswer": "I would separate the external and internal pieces and tie each to a measurable driver. For 'macro headwinds', I would specify whether input commodity prices rose or FX moved against us. For 'operational bottlenecks', I would pinpoint which stage slowed down—for example, plant utilisation, warehouse dispatch, or customs clearance—and check how many basis points of margin each factor explains.",
+      "followUps": [
+        {
+          "q": "Why do consulting interviewers push back on buzzwords like 'synergy' or 'headwind'?",
+          "a": "Because buzzwords hide the real mechanism. Unless you name the specific cost line or revenue driver, you cannot model it or fix it."
+        },
+        {
+          "q": "How do you avoid sounding overly academic when speaking?",
+          "a": "Pair every technical term with a concrete example or number—say 'gross margin fell 150 bps due to higher polymer costs' instead of 'input inflation created a headwind'."
+        }
+      ],
+      "commonMistakes": [
+        "Replacing one buzzword with another (e.g., 'secular challenges') instead of naming a concrete driver.",
+        "Agreeing with vague phrasing instead of breaking it down."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m7-para-jumbles-vocabulary-i04",
+      "category": "fit",
+      "question": "As a CS or non-finance graduate moving into business analysis, how are you building fluency in financial and consulting vocabulary?",
+      "whatInterviewerIsTesting": "Self-awareness, structured preparation habit, and honesty about bridging the domain gap.",
+      "modelAnswer": "Instead of memorising random word lists, I group terms by how they appear in real financial statements and deal memos—accounting, valuation, risk, and macro—and tie each term to a concrete example. I revise 15 terms a day using active-recall flashcards and practise reading Indian business news and company filings so I see how terms like 'working capital', 'covenant', and 'contingent liability' are actually used in context.",
+      "followUps": [
+        {
+          "q": "Give me two finance terms you learned recently and explain how they connect.",
+          "a": "Accrual and cash conversion cycle: accrual accounting books revenue when earned, while the cash conversion cycle measures how many days it actually takes to turn inventory and receivables back into cash."
+        },
+        {
+          "q": "What do you do if an interviewer or client uses a term you do not know?",
+          "a": "I do not bluff. I use context clues to follow the core point, and if a decision depends on the exact definition, I ask a quick clarifying question."
+        }
+      ],
+      "commonMistakes": [
+        "Pretending you already know every finance term or bluffing through an unfamiliar acronym.",
+        "Saying you only watch videos without active recall or writing practice."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

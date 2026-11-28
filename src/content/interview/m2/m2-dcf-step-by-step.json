@@ -1,0 +1,111 @@
+{
+  "lesson": "m2-dcf-step-by-step",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-dcf-step-by-step-i01",
+      "category": "technical",
+      "question": "Walk me through a DCF from top to bottom.",
+      "whatInterviewerIsTesting": "Whether you have a crisp, structured mental model of all 7 steps and understand the link between operating drivers, cash flows, discount rate, and equity value.",
+      "modelAnswer": "I build an unlevered DCF in seven steps. First, I project operating drivers — revenue growth, EBIT margin, tax rate, D&A, capex, and working capital — over a 5- to 10-year explicit period until growth and margins fade to a steady state. Second, I compute Unlevered Free Cash Flow (FCFF) each year as EBIT(1 - t) + D&A - Capex - ΔNWC. Third, I calculate WACC using CAPM for cost of equity and after-tax current borrowing yield for debt, weighted by market values. Fourth, I compute Terminal Value at the end of the explicit period using either Gordon Growth or an exit EV/EBITDA multiple. Fifth, I discount the explicit FCFFs and the Terminal Value back to today at WACC to get Enterprise Value. Sixth, I bridge from EV to Equity Value by subtracting debt, minority interest, and preferred stock and adding cash, then divide by diluted shares to get implied share price. Seventh, I run sanity checks — TV share of EV, implied exit multiple, reinvestment rate versus growth, and sensitivity tables.",
+      "followUps": [
+        {
+          "q": "Why do we use FCFF instead of Net Income?",
+          "a": "Net Income includes non-cash charges like D&A, ignores capital expenditure and working capital cash needs, and is affected by capital structure (interest). FCFF measures true operating cash available to all capital providers."
+        },
+        {
+          "q": "When would you use a 10-year explicit forecast instead of 5 years?",
+          "a": "When the company is still growing rapidly or investing heavily in Year 5 and has not yet reached steady-state margins and reinvestment."
+        }
+      ],
+      "commonMistakes": [
+        "Skipping the EV-to-Equity bridge and calling EV the equity value",
+        "Discounting Terminal Value by n + 1 years instead of n years",
+        "Forgetting to mention sanity checks at the end"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-dcf-step-by-step-i02",
+      "category": "case",
+      "question": "Your DCF gives ₹900 per share, while the stock is trading at ₹600. What do you do?",
+      "whatInterviewerIsTesting": "Investment judgement, intellectual honesty, and whether you treat a DCF as a diagnostic tool rather than a magic number.",
+      "modelAnswer": "I would neither immediately call it a 'Strong Buy' nor force WACC higher just to make my model output ₹600. First, I audit my own model: are my terminal growth rate, steady-state margins, or reinvestment assumptions too aggressive, or is my WACC too low? Second, I run a reverse DCF — holding WACC fixed, I solve for what revenue growth or margin the ₹600 market price is implying. Third, I cross-check with peer trading multiples (EV/EBITDA, P/E) to see if the whole sector is cheap or if this stock has a specific discount. Finally, I look for qualitative reasons — governance concerns, customer concentration, capex cycle risk, or a missing catalyst. Only if my assumptions survive that scrutiny and I can articulate what the market is missing would I pitch it as undervalued.",
+      "followUps": [
+        {
+          "q": "What is a reverse DCF and why is it useful here?",
+          "a": "A reverse DCF works backward from the current ₹600 market price to back out the implied growth rate or margin. It turns a vague 'the stock is cheap' claim into a concrete testable debate about whether the business can beat those implied expectations."
+        },
+        {
+          "q": "What if your audit shows 85% of the ₹900 value sits in the Terminal Value?",
+          "a": "That tells me my valuation is heavily sensitive to terminal assumptions (WACC and g), so I should extend the explicit forecast period and check whether my terminal reinvestment rate matches my growth rate."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'Buy immediately because there is a 50% upside'",
+        "Blindly tweaking WACC or g until the DCF equals ₹600",
+        "Ignoring peer multiples and qualitative risks"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-dcf-step-by-step-i03",
+      "category": "technical",
+      "question": "Which Terminal Value method do you prefer — Gordon Growth or Exit Multiple — and how do you sanity-check it?",
+      "whatInterviewerIsTesting": "Understanding of the trade-off between intrinsic perpetuity assumptions and market-based multiples, plus practical cross-checking.",
+      "modelAnswer": "I prefer using Gordon Growth as the primary method because a DCF is meant to be an intrinsic valuation independent of current market sentiment, whereas an exit multiple imports today's market pricing into Year 5. However, I always cross-check with the Exit Multiple method by dividing my Gordon Terminal Value by Year 5 EBITDA to see the implied exit EV/EBITDA. If peers trade at 8x and my Gordon TV implies 16x, my terminal growth rate is likely too high or WACC too low. I also check that TV is roughly 60%–80% of EV and that terminal reinvestment equals g / ROIC.",
+      "followUps": [
+        {
+          "q": "Can terminal growth g ever exceed nominal GDP growth forever?",
+          "a": "No. A company growing faster than nominal GDP forever would eventually become larger than the entire economy. In India, long-run nominal GDP growth is the upper bound, and analysts typically verify current RBI/MoSPI projections."
+        },
+        {
+          "q": "What happens if terminal Capex is set below D&A while g is positive?",
+          "a": "The firm would be shrinking its fixed asset base every year in perpetuity, which cannot support positive long-term growth."
+        }
+      ],
+      "commonMistakes": [
+        "Picking whichever method gives a higher valuation",
+        "Using g >= WACC, which breaks the Gordon Growth formula",
+        "Forgetting to check the implied exit multiple"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-dcf-step-by-step-i04",
+      "category": "technical",
+      "question": "Explain mid-year discounting versus year-end discounting. When does it matter?",
+      "whatInterviewerIsTesting": "Attention to modelling detail and intuition on time value of money.",
+      "modelAnswer": "Year-end discounting assumes all of Year t's cash flow arrives on the last day of the year, so it discounts by (1 + WACC)^t. In reality, most businesses earn revenue and pay expenses smoothly throughout the year, so on average cash arrives halfway through the year at t - 0.5. Mid-year discounting adjusts for this by multiplying the year-end PV of explicit FCFFs by (1 + WACC)^0.5 — for example, at a 12% WACC, that increases the PV of explicit FCFFs by about 5.8%. It matters most for businesses with steady year-round cash flows (like FMCG or retail), and less for seasonal or project-based businesses that collect cash near year-end.",
+      "followUps": [
+        {
+          "q": "If you use mid-year discounting on explicit FCFFs, how should you discount the Terminal Value?",
+          "a": "Be consistent with the TV formula: standard Gordon Growth gives a value as of year-end n if FCFF_n is treated as year-end, so you discount by (1 + WACC)^n; if you treat cash flows as mid-year throughout, you adjust TV by (1 + WACC)^0.5 as well."
+        }
+      ],
+      "commonMistakes": [
+        "Subtracting 0.5 from WACC instead of the exponent",
+        "Using mid-year discounting for a business that receives 90% of cash in Q4"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-dcf-step-by-step-i05",
+      "category": "technical",
+      "question": "What are the most common mistakes you look for when reviewing someone else's DCF model?",
+      "whatInterviewerIsTesting": "Whether you can act as a critical reviewer of financial models, a core Business Analyst skill at PS.",
+      "modelAnswer": "I run a four-point audit. First, consistency between cash flows and discount rate: FCFF must be discounted at WACC, not Cost of Equity, and rupee cash flows need a rupee risk-free rate. Second, terminal year economics: terminal g cannot exceed nominal GDP, Capex must be at least equal to D&A if g is positive, and the implied reinvestment rate (g / ROIC) must be realistic. Third, discounting mechanics: Terminal Value sits at Year n and must be discounted by (1 + WACC)^n, not n + 1 or left undiscounted. Fourth, the EV-to-Equity bridge: subtract total debt and minority interest, add cash, and divide by diluted — not basic — shares.",
+      "followUps": [
+        {
+          "q": "Why diluted shares instead of basic shares?",
+          "a": "In-the-money employee stock options and convertible instruments will dilute existing shareholders if exercised, so using basic shares overstates value per share."
+        }
+      ],
+      "commonMistakes": [
+        "Only checking Excel formula syntax without checking economic logic",
+        "Ignoring working capital sign errors (adding ΔNWC when revenue grows)"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

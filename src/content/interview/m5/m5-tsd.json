@@ -1,0 +1,98 @@
+{
+  "lesson": "m5-tsd",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-tsd-i01",
+      "category": "case",
+      "question": "A Vindhya Freight truck drives 240 km from Gurugram to Jaipur at 60 km/h and returns along the same route at 80 km/h. Without a calculator, what is the average speed for the round trip?",
+      "whatInterviewerIsTesting": "Whether you avoid the arithmetic-mean trap (70 km/h), compute total distance over total time cleanly, and handle mental division with a quick sanity check.",
+      "modelAnswer": "The average speed is about 68.6 km/h (480 / 7 km/h), NOT 70 km/h. Outbound time is 240 / 60 = 4 hours, and return time is 240 / 80 = 3 hours. Total distance is 480 km over 7 hours, so average speed is 480 / 7 = 68 and 4/7 km/h, or roughly 68.6 km/h. Sanity check: because the truck spends more time at the slower speed (4 hours vs 3 hours), the true average must be below 70 km/h.",
+      "followUps": [
+        {
+          "q": "What if the truck spends 1 hour unloading in Jaipur before returning?",
+          "a": "Total distance stays 480 km, but total turnaround time rises from 7 to 8 hours, so effective average speed drops to 480 / 8 = 60 km/h."
+        },
+        {
+          "q": "Could the return speed ever be fast enough to make the round-trip average 120 km/h?",
+          "a": "No. The outbound leg alone already took 4 hours. Even if the return took 0 hours (infinite speed), 480 km / 4 hours = 120 km/h, which is impossible."
+        }
+      ],
+      "commonMistakes": [
+        "Taking the simple average (60 + 80) / 2 = 70 km/h.",
+        "Forgetting to double the 240 km distance when computing total distance.",
+        "Ignoring dwell/loading time when asked for effective turnaround speed."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-tsd-i02",
+      "category": "technical",
+      "question": "Narmada Logistics vans cover a fixed 180 km corridor in 4 hours at 45 km/h. If a new expressway raises average driving speed by 20% to 54 km/h, how many minutes of driving time are saved per trip?",
+      "whatInterviewerIsTesting": "Whether you apply the inverse-ratio shortcut (speed up 1/5 means time down 1/6) instead of getting stuck in long division, and express the answer in clean operational units.",
+      "modelAnswer": "Each trip saves 40 minutes of driving time. Since distance is fixed at 180 km, speed and time are inversely proportional. A 20% (1/5) increase in speed reduces travel time by 1/6. One-sixth of 4 hours (240 minutes) is 40 minutes, bringing driving time down to 3 hours 20 minutes. Cross-check: 180 / 54 = 10/3 hours = 3 hours 20 minutes.",
+      "followUps": [
+        {
+          "q": "If loading and unloading add a fixed 1 hour per trip, what is the percentage reduction in total turnaround time?",
+          "a": "Total turnaround drops from 5 hours (300 min) to 4 hours 20 minutes (260 min), a saving of 40 / 300 = 13.3%, smaller than the 16.7% driving-time saving."
+        },
+        {
+          "q": "If speed instead dropped by 20% due to monsoon traffic, how many extra minutes would the drive take?",
+          "a": "Speed down 1/5 means time up 1/4: 1/4 of 4 hours = 60 extra minutes (5 hours driving)."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming a 20% speed increase cuts travel time by 20% (48 minutes) instead of 16.7% (40 minutes).",
+        "Applying the percentage saving to total turnaround time rather than driving time only.",
+        "Leaving 10/3 hours as 3.33 hours and misreading .33 as 33 minutes."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-tsd-i03",
+      "category": "case",
+      "question": "A Deccan Couriers van leaves the Gurugram hub at 9:00 AM at 50 km/h. At 9:30 AM, a supervisor leaves on a motorbike at 75 km/h along the same highway to hand over a missed manifest. When and how far from the hub does the supervisor catch the van?",
+      "whatInterviewerIsTesting": "Whether you model head starts cleanly and use relative speed in the same direction rather than setting up messy simultaneous equations.",
+      "modelAnswer": "The supervisor catches the van at 10:30 AM, 75 km from the hub. In the 30-minute head start (0.5 hours), the van travels 50 x 0.5 = 25 km. Once the supervisor starts at 9:30 AM, both move in the same direction, so the gap closes at a relative speed of 75 - 50 = 25 km/h. Time to close a 25 km gap at 25 km/h is 1 hour, which is 10:30 AM. Distance = 75 x 1 = 75 km (check: van drives 1.5 hours x 50 = 75 km).",
+      "followUps": [
+        {
+          "q": "What if the van instead turns around at 9:30 AM and drives back towards the hub at 50 km/h?",
+          "a": "They now move in opposite directions, so relative speed is 75 + 50 = 125 km/h. They meet in 25 / 125 = 0.2 hours (12 minutes), at 9:42 AM, 15 km from the hub."
+        },
+        {
+          "q": "How fast would the supervisor need to ride to catch the van in 30 minutes instead of 1 hour?",
+          "a": "To close 25 km in 0.5 hours, relative speed must be 50 km/h, so the supervisor needs 50 + 50 = 100 km/h."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to convert 30 minutes to 0.5 hours when calculating the head start.",
+        "Adding speeds (125 km/h) instead of subtracting (25 km/h) when both travel in the same direction.",
+        "Reporting the catch-up duration (1 hour) as the distance or forgetting to add it to 9:30 AM."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m5-tsd-i04",
+      "category": "technical",
+      "question": "A Godavari Shipping barge takes 3 hours to travel 60 km downstream and 5 hours to return the same 60 km upstream. What is the barge's speed in still water and the speed of the river current?",
+      "whatInterviewerIsTesting": "Whether you translate travel times into downstream and upstream speeds first, then recover still-water and stream speeds without confusing the two.",
+      "modelAnswer": "The barge's still-water speed is 16 km/h and the river current is 4 km/h. Downstream speed D = 60 / 3 = 20 km/h, and upstream speed U = 60 / 5 = 12 km/h. Still-water speed B = (D + U) / 2 = (20 + 12) / 2 = 16 km/h. Stream speed W = (D - U) / 2 = (20 - 12) / 2 = 4 km/h. Quick check: 16 + 4 = 20 km/h downstream and 16 - 4 = 12 km/h upstream.",
+      "followUps": [
+        {
+          "q": "What is the barge's average speed for the 120 km round trip?",
+          "a": "Total distance 120 km divided by total time 8 hours = 15 km/h (which equals (B^2 - W^2)/B = (256 - 16)/16 = 15 km/h)."
+        },
+        {
+          "q": "If monsoon currents double the river speed to 8 km/h, how long will the 60 km upstream leg take?",
+          "a": "Upstream speed drops to 16 - 8 = 8 km/h, so the 60 km trip takes 60 / 8 = 7.5 hours."
+        }
+      ],
+      "commonMistakes": [
+        "Averaging the times (3 and 5 -> 4 hours, giving 15 km/h) instead of averaging the speeds (20 and 12 -> 16 km/h).",
+        "Forgetting to divide (D - U) by 2, reporting 8 km/h as the current instead of 4 km/h.",
+        "Confusing still-water speed with downstream speed."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

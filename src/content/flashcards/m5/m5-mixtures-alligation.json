@@ -1,0 +1,86 @@
+{
+ "lesson": "m5-mixtures-alligation",
+ "module": "m5",
+ "cards": [
+  {
+   "id": "m5-mixtures-alligation-f01",
+   "topic": "Alligation rule",
+   "deck": "formula",
+   "priority": "P0",
+   "front": "Alligation ratio for two ingredients at c1 and c2 mixed to get mean cm",
+   "back": "q1 / q2 = (c2 - cm) / (cm - c1). Read straight across the bottom row: bottom-left is q1's share, bottom-right is q2's share."
+  },
+  {
+   "id": "m5-mixtures-alligation-f02",
+   "topic": "Repeated replacement",
+   "deck": "formula",
+   "priority": "P0",
+   "front": "Pure quantity left after replacing x litres out of V litres n times",
+   "back": "Pure left = V * (1 - x / V)^n. Total volume stays V after every step."
+  },
+  {
+   "id": "m5-mixtures-alligation-f03",
+   "topic": "Unequal replacement",
+   "deck": "formula",
+   "priority": "P0",
+   "front": "Pure quantity left when x1, x2, x3 litres are replaced in 3 steps from volume V",
+   "back": "Pure left = V * (1 - x1 / V) * (1 - x2 / V) * (1 - x3 / V)."
+  },
+  {
+   "id": "m5-mixtures-alligation-f04",
+   "topic": "Profit on mixing",
+   "deck": "concept",
+   "priority": "P0",
+   "front": "What must you do before putting a mixture's selling price into the alligation cross?",
+   "back": "Convert SP to CP first: CP = SP / (1 + profit%). All three values in the cross must be on the same basis (all CP or all SP)."
+  },
+  {
+   "id": "m5-mixtures-alligation-f05",
+   "topic": "Milk-water profit shortcut",
+   "deck": "concept",
+   "priority": "P0",
+   "front": "Free water is added to milk and sold at the CP of pure milk for p% profit. What is the ratio of water to milk?",
+   "back": "Water : Milk = p : 100. For example, 25% profit means 25 parts water per 100 parts milk (1 : 4)."
+  },
+  {
+   "id": "m5-mixtures-alligation-f06",
+   "topic": "Three-ingredient blend",
+   "deck": "formula",
+   "priority": "P0",
+   "front": "Blended value of three ingredients c1, c2, c3 in ratio q1 : q2 : q3",
+   "back": "cm = (q1*c1 + q2*c2 + q3*c3) / (q1 + q2 + q3). Divide by the sum of ratio parts, not by 3."
+  },
+  {
+   "id": "m5-mixtures-alligation-f07",
+   "topic": "Sanity check on ratio",
+   "deck": "concept",
+   "priority": "P0",
+   "front": "How do you instantly check that you haven't flipped the alligation ratio?",
+   "back": "The ingredient closer in value to the mean cm must have the larger quantity."
+  },
+  {
+   "id": "m5-mixtures-alligation-f08",
+   "topic": "Reverse replacement",
+   "deck": "concept",
+   "priority": "P0",
+   "front": "If final milk : water is 16 : 9 after 2 replacements, what fraction goes on the RHS of (1 - x/V)^2?",
+   "back": "16 / (16 + 9) = 16 / 25, NOT 16 / 9. Always divide by the total parts."
+  },
+  {
+   "id": "m5-mixtures-alligation-f09",
+   "topic": "Speed alligation weight",
+   "deck": "concept",
+   "priority": "P0",
+   "front": "When you apply alligation to two speeds (km/h) and an average speed, what does the resulting ratio represent?",
+   "back": "The ratio of TIMES spent at each speed, not the ratio of distances."
+  },
+  {
+   "id": "m5-mixtures-alligation-f10",
+   "topic": "Business Analyst weights",
+   "deck": "numbers",
+   "priority": "P0",
+   "front": "What weights apply when blending: (a) gross margin %, (b) interest rates, (c) customer churn %?",
+   "back": "(a) Revenue, (b) Principal / debt balance, (c) Customer count at the start of the period."
+  }
+ ]
+}

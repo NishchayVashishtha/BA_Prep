@@ -1,0 +1,99 @@
+{
+  "lesson": "m2-capital-budgeting",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-capital-budgeting-i01",
+      "category": "technical",
+      "question": "A project's IRR is 22 percent, but its NPV is negative at our 10 percent hurdle rate. Is that possible?",
+      "whatInterviewerIsTesting": "Do you mechanically repeat 'accept if IRR > hurdle' or do you understand the shape of the NPV profile for borrowing-type and non-conventional cash flows?",
+      "modelAnswer": "Yes, it is completely possible in two situations. First, if the project has borrowing-type cash flows—cash inflow upfront at t = 0 followed by outflows later, such as +10 crore today and -12.2 crore next year. Here the IRR is 22 percent, which represents the effective borrowing cost, not an investment return. At a 10 percent hurdle, NPV is 10 - 12.2/1.10 = -1.09 crore, so we reject it because borrowing at 22 percent is worse than our 10 percent cost of capital. Second, if cash flows change sign more than once (say -, +, -), there can be multiple IRRs—for example, 8 percent and 22 percent—where NPV is positive only between 8 and 22 percent, or negative between them depending on the signs. In both cases, NPV gives the right answer directly.",
+      "followUps": [
+        {
+          "q": "So how do you modify the IRR decision rule for a borrowing project?",
+          "a": "For a borrowing pattern (+ followed by -), you accept only if IRR is less than the hurdle rate, because you want a cheaper borrowing rate than your cost of capital."
+        },
+        {
+          "q": "Give a real-world corporate example of a non-conventional cash flow.",
+          "a": "An open-cast mine or a solar plant with large upfront capex, positive operating cash flows in the middle years, and a heavy environmental decommissioning or site-restoration outflow in the final year."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'No, that is mathematically impossible because IRR > WACC always means NPV > 0'.",
+        "Only mentioning multiple IRRs and missing the simpler borrowing-cash-flow case."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-capital-budgeting-i02",
+      "category": "technical",
+      "question": "Why do NPV and IRR sometimes disagree when ranking two mutually exclusive projects, and how do you resolve the conflict?",
+      "whatInterviewerIsTesting": "Can you identify the scale and timing causes of ranking conflicts, and use NPV / incremental IRR cleanly?",
+      "modelAnswer": "NPV and IRR can rank two mutually exclusive projects differently for two reasons: project scale and cash-flow timing. On scale, a ₹ 10 crore project earning 40 percent IRR adds less rupee wealth than a ₹ 100 crore project earning 20 percent IRR at a 10 percent WACC. On timing, IRR implicitly assumes intermediate cash flows are reinvested at the IRR itself, whereas NPV assumes reinvestment at WACC; so a front-loaded project looks better on IRR while a back-loaded project can have higher NPV at low discount rates. To resolve the conflict, always pick the project with the higher NPV, because NPV directly measures rupee wealth added for shareholders. You can also verify this by computing the IRR of the incremental cash flow (Large minus Small): if the incremental IRR beats WACC, take the larger project.",
+      "followUps": [
+        {
+          "q": "What is the crossover rate?",
+          "a": "It is the discount rate where both projects have the exact same NPV, equal to the IRR of the incremental cash flows. Below the crossover rate, the higher-NPV (larger or later-paying) project wins; above it, the higher-IRR project wins."
+        }
+      ],
+      "commonMistakes": [
+        "Picking the higher IRR project because 'percentage return is higher'.",
+        "Forgetting to mention the reinvestment rate assumption difference."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-capital-budgeting-i03",
+      "category": "technical",
+      "question": "When would you ever rely on Payback Period or Profitability Index instead of NPV?",
+      "whatInterviewerIsTesting": "Do you understand practical constraints like liquidity risk and capital rationing, rather than reciting textbook formulas?",
+      "modelAnswer": "NPV is always the primary value criterion, but Payback and Profitability Index solve specific practical problems. Payback (ideally Discounted Payback) is a fast liquidity and risk screen: if a client is cash-constrained or operating in a volatile market where Year 4–5 cash flows are highly uncertain, knowing we recover our ₹ 40 crore outlay in 2.8 years gives management comfort. Profitability Index is essential under hard capital rationing—when we have more positive-NPV projects than our capex budget allows. Ranking by PI maximises NPV per rupee of scarce capital, though we still check combinations to ensure no budget is left idle.",
+      "followUps": [
+        {
+          "q": "If a firm has ₹ 50 crore budget and Project A (cost ₹ 30 cr, PI 1.25) vs Projects B and C (cost ₹ 25 cr each, PI 1.20 each), what should it do?",
+          "a": "Take B and C together. Project A gives NPV of ₹ 7.5 crore and leaves ₹ 20 crore idle; B and C use all ₹ 50 crore and generate ₹ 5 crore + ₹ 5 crore = ₹ 10 crore of total NPV."
+        }
+      ],
+      "commonMistakes": [
+        "Saying Payback is useless and should never be calculated.",
+        "Blindly picking the highest-PI project under capital rationing without checking budget utilisation."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-capital-budgeting-i04",
+      "category": "technical",
+      "question": "What is MIRR, and why do financial modellers prefer it over standard IRR?",
+      "whatInterviewerIsTesting": "Do you know how MIRR fixes IRR's mathematical flaws?",
+      "modelAnswer": "Modified IRR (MIRR) fixes the two biggest flaws of standard IRR: the unrealistic reinvestment assumption and multiple IRRs. Standard IRR assumes every intermediate cash inflow is reinvested at the IRR itself—which overstates returns for high-IRR projects. MIRR instead compounds all positive cash inflows to the final year at a realistic reinvestment rate (usually WACC), discounts any negative outflows back to t = 0 at the financing rate, and solves for the single compound growth rate between those two numbers. Because all outflows are at t = 0 and all inflows at t = n, MIRR always produces one unique answer.",
+      "followUps": [
+        {
+          "q": "If a project's IRR is 32 percent and WACC is 11 percent, will MIRR be higher or lower than 32 percent?",
+          "a": "Lower, because intermediate cash flows are compounded at 11 percent instead of 32 percent, pulling the terminal value and effective return down toward WACC."
+        }
+      ],
+      "commonMistakes": [
+        "Confusing MIRR with XIRR (which handles irregular calendar dates, not reinvestment rates)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m2-capital-budgeting-i05",
+      "category": "case",
+      "question": "A client is evaluating a ₹ 40 crore plant expansion with a 3-year payback, 15.4% IRR, and ₹ 3.0 crore NPV at 12% WACC. How do you present your recommendation?",
+      "whatInterviewerIsTesting": "Can you deliver an answer-first, executive-ready recommendation combining all metrics?",
+      "modelAnswer": "I recommend proceeding with the ₹ 40 crore expansion because it creates ₹ 3.0 crore in net present value today after covering all operating costs and the 12 percent cost of capital. Its 15.4 percent IRR gives a 340-basis-point cushion above WACC, and the 2.8-year simple payback (3.7 years discounted) means capital is recovered well within the 4-year horizon. Before final sign-off, I would run a quick sensitivity check on volume and margin assumptions—since a ₹ 3.0 crore NPV on a ₹ 40 crore outlay (PI of 1.07x) is positive but modest if capex overruns by 8–10 percent.",
+      "followUps": [
+        {
+          "q": "What if capex jumps from ₹ 40 crore to ₹ 44 crore?",
+          "a": "Since the PV of inflows is ₹ 43.0 crore, a ₹ 44 crore outlay would push NPV to -₹ 1.0 crore and PI below 1.0x, flipping the recommendation to Reject unless cash flows improve."
+        }
+      ],
+      "commonMistakes": [
+        "Listing the five numbers without giving a clear Accept/Reject recommendation first.",
+        "Ignoring the thin margin of safety (PI = 1.07x) on a ₹ 40 crore commitment."
+      ],
+      "priority": "P0"
+    }
+  ]
+}
