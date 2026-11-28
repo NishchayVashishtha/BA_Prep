@@ -170,7 +170,7 @@
    "module": "m11",
    "topic": "working-capital-defence",
    "priority": "P0",
-   "difficulty": "numeric",
+   "difficulty": "medium",
    "question": "A fictional manufacturer has Inventory = ₹60 lakh, Receivables = ₹45 lakh, Payables = ₹50 lakh, Annual Revenue = ₹450 lakh, and Annual COGS = ₹300 lakh (365-day year). What is its Cash Conversion Cycle (CCC) in days? Round to 2 decimal places.",
    "answer": 48.67,
    "check": "ccc(dso(45,450), dio(60,300), dpo(50,300))",
@@ -189,7 +189,8 @@
    "tags": [
     "working-capital",
     "ccc"
-   ]
+   ],
+   "type": "numeric"
   },
   {
    "id": "m11-resume-skill-defence-p09",
@@ -542,7 +543,8 @@
    "correctIndex": 1,
    "hint": "Filter-context modification and context transition.",
    "solutionSteps": [
-    "CALCULATE is the central DAX function that alters filter context and turns an active row context into an equivalent filter context."
+    "CALCULATE is the central DAX function that alters filter context and turns an active row context into an equivalent filter context.",
+    "It is essential for dynamic aggregations that override or modify existing report filter selections."
    ],
    "commonMistake": "Treating CALCULATE as a simple arithmetic wrapper like Excel's SUM.",
    "interviewFrequency": "medium",
@@ -599,7 +601,8 @@
    "unit": "days",
    "hint": "CCC = DIO + DSO - DPO.",
    "solutionSteps": [
-    "CCC = 40 + 35 - 50 = 25 days."
+    "CCC = 40 + 35 - 50 = 25 days.",
+    "DIO and DSO tie up cash, while DPO provides supplier financing that offsets the cycle."
    ],
    "commonMistake": "Adding DPO instead of subtracting it.",
    "interviewFrequency": "high",
@@ -656,7 +659,8 @@
    "correctIndex": 1,
    "hint": "Outlier resistance.",
    "solutionSteps": [
-    "A single extreme high or low peer pulls the mean sharply, whereas the median represents the typical middle peer."
+    "A single extreme high or low peer pulls the mean sharply, whereas the median represents the typical middle peer.",
+    "For skewed financial metrics and multiples, median is standard practice in equity research."
    ],
    "commonMistake": "Blindly taking AVERAGE() across a skewed peer set.",
    "interviewFrequency": "high",

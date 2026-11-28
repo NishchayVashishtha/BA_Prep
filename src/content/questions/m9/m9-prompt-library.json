@@ -65,7 +65,7 @@
    "module": "m9",
    "topic": "prompt-roi",
    "priority": "P1",
-   "difficulty": "numeric",
+   "difficulty": "easy",
    "type": "numeric",
    "question": "Manual preparation of a peer benchmarking brief takes 50 minutes. With a structured prompt, drafting takes 5 minutes and mandatory source verification takes 15 minutes. What is the net percentage of time saved?",
    "answer": 60,
@@ -120,7 +120,7 @@
    "module": "m9",
    "topic": "research-prompts",
    "priority": "P1",
-   "difficulty": "numeric",
+   "difficulty": "medium",
    "type": "numeric",
    "question": "An AI peer-screening prompt returns 5 companies with EV/EBITDA multiples of 8.2x, 9.0x, 9.4x, 10.6x, and 22.8x. How many turns (x) higher is the mean multiple compared to the median multiple?",
    "answer": 2.6,
@@ -174,7 +174,7 @@
    "module": "m9",
    "topic": "data-cleaning",
    "priority": "P1",
-   "difficulty": "numeric",
+   "difficulty": "medium",
    "type": "numeric",
    "question": "A Prompt 18 pandas deduplication check flags 12 duplicate rows in a ₹360 lakh revenue extract. Those 12 duplicate rows sum to ₹24 lakh. By what percentage did the uncleaned extract overstate true revenue?",
    "answer": 7.14,
@@ -250,7 +250,7 @@
    "module": "m9",
    "topic": "prompt-roi",
    "priority": "P1",
-   "difficulty": "numeric",
+   "difficulty": "easy",
    "type": "numeric",
    "question": "An analyst runs a Prompt 20 anomaly script on 1,200 monthly KPI rows and flags 27 rows with gross margin > 100% or <= 0%. What percentage of rows were flagged?",
    "answer": 2.25,
@@ -259,7 +259,8 @@
    "unit": "%",
    "hint": "Use pct(27, 1200) = (27 / 1200) * 100.",
    "solutionSteps": [
-    "Flagged share = (27 / 1200) * 100 = 2.25%."
+    "Flagged share = (27 / 1200) * 100 = 2.25%.",
+    "Anomaly checks alert analysts to dirty or inconsistent rows before data enters models."
    ],
    "commonMistake": "Reporting 0.0225 instead of 2.25%.",
    "interviewFrequency": "low",
@@ -288,7 +289,8 @@
    "correctIndex": 0,
    "hint": "Think of the 6-block checklist taught across all 20 prompts in this lesson.",
    "solutionSteps": [
-    "The 6-part template is Role, Context, Task, Constraints, Output Format, Examples."
+    "The 6-part template is Role, Context, Task, Constraints, Output Format, Examples.",
+    "Omitting constraints or examples leads to unformatted prose and hallucinated figures."
    ],
    "commonMistake": "Dropping Constraints or Examples, which leads to unformatted prose and hallucinated figures.",
    "interviewFrequency": "high",
@@ -330,7 +332,7 @@
    "module": "m9",
    "topic": "prompt-roi",
    "priority": "P1",
-   "difficulty": "numeric",
+   "difficulty": "medium",
    "type": "numeric",
    "question": "Preparing 6 client slide outlines manually takes 35 minutes each (210 minutes total). Using Prompt 11, prompting takes 5 minutes and fact-checking/editing takes 11 minutes per outline. How many total hours are saved across the 6 outlines?",
    "answer": 1.9,
@@ -382,7 +384,7 @@
    "module": "m9",
    "topic": "data-cleaning",
    "priority": "P1",
-   "difficulty": "mcq",
+   "difficulty": "medium",
    "type": "mcq",
    "question": "A Prompt 17 pandas cleaning pipeline converts messy INR strings (`'₹ 1,45,000'`) to numeric. Why should the prompt instruct `errors='coerce'` and log row counts before and after?",
    "options": [
@@ -395,7 +397,7 @@
    "hint": "Silent row drops hide data quality bugs; explicit NaN flagging lets you inspect malformed inputs.",
    "solutionSteps": [
     "errors='coerce' converts invalid strings into NaN instead of raising a ValueError.",
-    "Logging row counts and inspecting coerced NaNs ensures malformed entries (like 'N/A' or 'TBD') are reviewed, not silently lost."
+    "Logging row counts and inspecting coerced NaNs ensures malformed entries (like 'N/A' or 'Pending Review') are reviewed, not silently lost."
    ],
    "commonMistake": "Calling .dropna() immediately without counting how many rows failed parsing.",
    "interviewFrequency": "medium",
@@ -410,7 +412,7 @@
    "module": "m9",
    "topic": "benchmarking",
    "priority": "P1",
-   "difficulty": "numeric",
+   "difficulty": "medium",
    "type": "numeric",
    "question": "An AI summary reports a 5-peer average net margin of 14.0%, but the individual peer margins are 9.5%, 10.5%, 11.0%, 12.0%, and 27.0%. By how many percentage points does the AI-reported mean exceed the median?",
    "answer": 3.0,
@@ -448,7 +450,8 @@
    "correctIndex": 1,
    "hint": "Consultants scan slides in 5 seconds; dense text and ungrounded currency conversions ruin clarity.",
    "solutionSteps": [
-    "Tight word caps (<=15 words/bullet), bold lead-ins, and exact number preservation keep slides scannable and accurate."
+    "Tight word caps (<=15 words/bullet), bold lead-ins, and exact number preservation keep slides scannable and accurate.",
+    "Consultants scan slides in seconds, so concise bullets with bold lead-ins maximize impact."
    ],
    "commonMistake": "Letting AI round or re-estimate numbers while compressing prose.",
    "interviewFrequency": "medium",
@@ -463,7 +466,7 @@
    "module": "m9",
    "topic": "data-cleaning",
    "priority": "P1",
-   "difficulty": "mcq",
+   "difficulty": "medium",
    "type": "mcq",
    "question": "In Prompt 18, a transaction extract shows two rows with the same customer_id, txn_date, and amount_inr (₹1,500), but DIFFERENT txn_id values (`TXN-901` and `TXN-902`). What should the analyst do?",
    "options": [

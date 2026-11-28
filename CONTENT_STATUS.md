@@ -103,9 +103,10 @@ Topics not given a day in the master 13-day plan, and where they were placed (al
 - Base plan: 13 days; D1-D12 each about 8 h of study (480 min +/- 30), D13 is checklist and interview day.
 - Total lesson time in the outline: 73 h across 109 lessons; scheduled in the plan: about 63.4 h; reserve about 9.6 h.
 
-## Pilot + Batch 1 & 2 status (2026-11-28) — validator PASS
+## Full Sync Status (2026-11-28) — validator PASS
 
-Ready: 37 of 109 lessons + diagnostic mock (32 Qs) + 3 Excel workbook pairs (`core`, `finance`, `dcf-build`). Columns: status, lesson, priority, WE, practice, quiz, flashcards (have/target).
+Ready: 73 of 109 lessons + 12 cases + 2 mocks (diagnostic & mock OA 1) + 4 Excel workbooks.
+Columns: status, lesson, priority, WE, practice, quiz, flashcards (have/target). All 73 lessons validated PASS with 0 failures.
 
 | status | lesson | P | WE | practice | quiz | flashcards |
 |---|---|---|---|---|---|---|
