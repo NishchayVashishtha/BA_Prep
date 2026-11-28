@@ -1,0 +1,70 @@
+{
+  "lesson": "m8-sql-ctes-windows-cohorts",
+  "module": "m8",
+  "cards": [
+    {
+      "id": "m8-sql-ctes-windows-cohorts-f01",
+      "topic": "cte",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "When should you use a CTE (`WITH ... AS`) instead of a nested subquery?",
+      "back": "Use CTEs whenever a query has 2+ logical steps (e.g., deduplicate -> aggregate -> rank). CTEs read top-to-bottom, can be referenced multiple times, and keep cohort or window pipelines auditable."
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-f02",
+      "topic": "ranking",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Compare ROW_NUMBER(), RANK(), and DENSE_RANK() on scores [100, 90, 90, 80].",
+      "back": "ROW_NUMBER: 1, 2, 3, 4 (breaks ties arbitrarily unless ORDER BY is unique). RANK: 1, 2, 2, 4 (leaves gap). DENSE_RANK: 1, 2, 2, 3 (no gap — use for 'Nth highest distinct value')."
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-f03",
+      "topic": "dedup",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do you deduplicate a table where duplicate natural keys (e.g. `email`) have different IDs or dates?",
+      "back": "`WITH r AS (SELECT *, ROW_NUMBER() OVER (PARTITION BY email ORDER BY signup_date DESC, customer_id DESC) AS rn FROM customers) SELECT * FROM r WHERE rn = 1`. `SELECT DISTINCT *` will NOT remove these."
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-f04",
+      "topic": "lag-lead",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why must you filter dates AFTER computing LAG() when calculating Jan 2025 MoM growth?",
+      "back": "WHERE runs before window functions. Filtering to 2025 in the same query removes Dec 2024 before LAG() runs, making Jan 2025 MoM growth NULL. Compute LAG() in a CTE first, then filter in the outer query."
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-f05",
+      "topic": "window-frame",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "Write the window clause for a 3-month trailing moving average (current month + prior 2 months).",
+      "back": "`AVG(revenue_cr) OVER (PARTITION BY company_id ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)`."
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-f06",
+      "topic": "percent-of-total",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do you compute each row's share of total without collapsing rows?",
+      "back": "`ROUND(val * 100.0 / SUM(val) OVER (), 1)`. Empty `OVER ()` sums across the whole result set; `OVER (PARTITION BY group)` sums within each group."
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-f07",
+      "topic": "range-vs-rows",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the default window frame when ORDER BY is inside OVER (...), and what trap does it cause?",
+      "back": "Default is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. If two rows share the same ORDER BY value, RANGE sums all ties at once. Add `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` for strict row-by-row running totals."
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-f08",
+      "topic": "cohort-retention",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "In cohort retention SQL, why must the month-offset test stay inside COUNT(DISTINCT CASE WHEN ...) instead of WHERE?",
+      "back": "Filtering active months in WHERE drops non-returning customers from `cohort_size`, distorting the denominator and reporting 100% retention."
+    }
+  ]
+}

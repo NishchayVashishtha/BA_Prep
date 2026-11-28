@@ -1,0 +1,70 @@
+{
+ "lesson": "m9-prompt-library",
+ "module": "m9",
+ "cards": [
+  {
+   "id": "m9-prompt-library-f01",
+   "topic": "prompt-template",
+   "deck": "concept",
+   "priority": "P1",
+   "front": "What are the 6 blocks of the reusable analyst prompt template?",
+   "back": "Role, Context, Task, Constraints, Output Format, and Examples (few-shot anchors)."
+  },
+  {
+   "id": "m9-prompt-library-f02",
+   "topic": "prompt-patterns",
+   "deck": "concept",
+   "priority": "P1",
+   "front": "What is the Cognitive Verifier / Flipped Interaction pattern (Vanderbilt)?",
+   "back": "Instructing the AI to ask 3–5 clarifying questions about missing inputs (currency, fiscal year, tax regime) before producing its final answer."
+  },
+  {
+   "id": "m9-prompt-library-f03",
+   "topic": "modelling-prompts",
+   "deck": "concept",
+   "priority": "P1",
+   "front": "What should an AI do vs NOT do in financial modelling?",
+   "back": "DO: brainstorm drivers, explain/audit formulas, generate Excel/Python templates, design scenarios. DO NOT: compute final DCF/WACC arithmetic in prose or invent assumptions."
+  },
+  {
+   "id": "m9-prompt-library-f04",
+   "topic": "research-prompts",
+   "deck": "concept",
+   "priority": "P1",
+   "front": "Which two constraints prevent hallucinations in Industry Primer & Document Summary prompts?",
+   "back": "1) Never invent quantitative figures—tag missing benchmarks as `[VERIFY]` or `'Not disclosed'`. 2) Restrict document summaries strictly to the pasted excerpt."
+  },
+  {
+   "id": "m9-prompt-library-f05",
+   "topic": "deck-prompts",
+   "deck": "concept",
+   "priority": "P1",
+   "front": "What makes a consulting slide action title (Prompt 12) better than a topic title?",
+   "back": "An action title states the 'so-what' conclusion in <=15 words with an active verb and one anchor metric (e.g., 'EBITDA margin fell 220 bps due to freight inflation')."
+  },
+  {
+   "id": "m9-prompt-library-f06",
+   "topic": "data-cleaning",
+   "deck": "concept",
+   "priority": "P1",
+   "front": "Why must Prompt 18 distinguish exact duplicates from soft (same-day, same-amount) duplicates?",
+   "back": "Same-day, same-amount rows with different `txn_id`s may be genuine repeat purchases; log and verify them instead of deleting blindly."
+  },
+  {
+   "id": "m9-prompt-library-f07",
+   "topic": "prompt-roi",
+   "deck": "formula",
+   "priority": "P1",
+   "front": "Net Time Saved (%) formula for AI-assisted analyst work?",
+   "back": "$\\text{Time Saved (\\%)} = \\frac{\\text{Manual Time} - (\\text{Prompt Time} + \\text{Verification Time})}{\\text{Manual Time}} \\times 100$. Always include verification time."
+  },
+  {
+   "id": "m9-prompt-library-f08",
+   "topic": "data-cleaning",
+   "deck": "numbers",
+   "priority": "P1",
+   "front": "What three red-flag thresholds belong in a Prompt 20 financial KPI anomaly script?",
+   "back": "1) `revenue <= 0`, 2) `gross_margin > 100%` or `< -50%`, and 3) monthly value `> 3x` group median (e.g., 100x lakh-vs-crore unit slip)."
+  }
+ ]
+}

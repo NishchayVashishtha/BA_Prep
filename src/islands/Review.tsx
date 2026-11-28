@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Plan } from '../lib/types';
 import { useStore } from '../lib/useStore';
 import { useCards } from '../lib/useBank';
@@ -6,9 +6,9 @@ import { addDays, isDue, ymd } from '../lib/sm2';
 import { markRevision, revisionsDue, saveEod, setExt, togglePlan } from '../lib/storage';
 import { blockHref, pickDay, replanDay } from '../lib/planlib';
 
-interface Props { plan: Plan; readyIds: string[]; mockIds: string[]; titles: Record<string, string>; base: string }
+interface Props { plan: Plan; readyIds: string[]; mockIds: string[]; caseIds?: string[]; titles: Record<string, string>; base: string }
 
-export default function Review({ plan, readyIds, mockIds, titles, base }: Props) {
+export default function Review({ plan, readyIds, mockIds, caseIds = [], titles, base }: Props) {
   const store = useStore(); const cards = useCards();
   const today = ymd(); const hours = store.settings.hours;
   const day = pickDay(plan, today);
@@ -20,10 +20,13 @@ export default function Review({ plan, readyIds, mockIds, titles, base }: Props)
   const revs = revisionsDue(store, today);
   const upcoming = Object.entries(store.lessonsDone).flatMap(([id, ts]) => [1, 3, 7].map((o) => ({ id, o, due: addDays(ymd(new Date(ts)), o) })))
     .filter((r) => r.due > today && r.due <= addDays(today, 7)).sort((a, b) => a.due.localeCompare(b.due));
-  const href = (b: any) => blockHref(b, readyIds, mockIds);
+  const href = (b: any) => blockHref(b, readyIds, mockIds, caseIds);
   const cur = store.eod.find((e) => e.date === today);
   const [f, setF] = useState({ learned: cur?.learned ?? '', formulas: cur?.formulas ?? '', fix: cur?.fix ?? '' });
   const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    if (cur) setF({ learned: cur.learned, formulas: cur.formulas, fix: cur.fix });
+  }, [cur?.ts]);
 
   return (
     <div className="space-y-6">

@@ -1,0 +1,222 @@
+---
+id: m1-unit-economics-cac-ltv
+module: m1
+title: "Unit Economics, CAC & LTV"
+priority: P0
+estMinutes: 45
+prerequisites: ["m1-break-even"]
+days: [9]
+jd: "Analyse financial and operating data for trends and risks; support business plans and feasibility studies"
+summary: "Measure profitability and cash recovery per customer using fully loaded CAC, gross-margin-adjusted LTV, LTV/CAC, payback months, and cohort retention."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Unit economics** measure the revenue, contribution margin, and cash flow of one fundamental unit (one customer, one order, or one store) before fixed corporate overheads.
+- **Customer Acquisition Cost (CAC)** must be **fully loaded** (paid ads plus sales salaries, commissions, agency fees, and onboarding subsidies), and you must separate **blended CAC** from **paid CAC** so free organic sign-ups do not mask rising ad costs.
+- **Lifetime Value (LTV)** measures cumulative **gross profit** (never revenue) over a customer's life: $\text{LTV} = \frac{\text{ARPU} \times \text{Gross Margin}}{\text{Churn}}$, or $\frac{\text{ARPU} \times \text{Gross Margin}}{c + r}$ when discounted at rate $r$.
+- **CAC payback** in months is $\frac{\text{CAC}}{\text{Monthly ARPU} \times \text{Gross Margin}}$. Healthy benchmarks are $\text{LTV}/\text{CAC} \ge 3\text{x}$ and payback under 12 to 18 months—but fast growth with long payback can still drain cash.
+- **Cohort retention** tracks how each signup month actually stays and spends over time; constant-churn formulas mislead whenever early-month churn is steep or expansion revenue kicks in.
+
+</TLDR>
+
+## Learning objectives
+
+- Define unit economics for subscription and transaction businesses, and separate variable unit costs from fixed overheads.
+- Compute fully loaded CAC versus paid-only CAC, and explain why blended CAC hides marginal channel deterioration.
+- Calculate gross-margin LTV and discounted LTV, keeping monthly or annual periods consistent across ARPU, churn, and discount rate.
+- Evaluate unit health using LTV/CAC and CAC payback in months, and identify when those rules of thumb mislead.
+- Interpret cohort retention curves to diagnose real customer lifetime value and link them to SQL cohort tables.
+- Explain why a fast-growing business can report an LTV/CAC of 5x and still burn through its cash balance.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts evaluate startups, consumer brands, and B2B software companies during commercial due diligence, growth-equity investments, and turnaround reviews. Consolidated income statements often look ugly at early-stage firms because fixed R&D and leadership salaries sit above a small revenue base—or look misleadingly healthy when organic referrals hide expensive ad channels. Unit economics strip away corporate overhead to answer two questions: *does each incremental customer make money on a variable basis, and how many months does it take to get our cash back?* That directly builds on <L id="m1-break-even">break-even analysis</L> and links P&L margins to <L id="m1-working-capital-ccc">working capital and cash flow</L>.
+
+## L0 Intuition
+
+Think of a neighbourhood tiffin service deciding whether to print flyers and hire a sales rider. Suppose each flyer campaign plus rider bonus costs ₹600 to win one new subscriber (that is **CAC**). Every month, that subscriber pays ₹1,000 for meals, and groceries plus kitchen gas and delivery fuel cost ₹600, leaving ₹400 of **contribution margin** (gross profit).
+
+Two questions immediately tell you whether the tiffin business is healthy or a cash trap:
+
+1. **How many months until the ₹600 flyer cost comes back in cash?** At ₹400 profit per month, it takes $600 / 400 = 1.5$ months (**CAC payback**).
+2. **How much total profit does that subscriber leave before cancelling?** If the average subscriber stays 10 months, she generates $10 \times 400 = ₹4,000$ in **LTV**—more than 6 times the ₹600 spent to win her.
+
+Now imagine instead that acquiring a customer costs ₹4,800, payback takes 12 months, and you sign up 1,000 new customers every month. Even though every customer is wildly profitable over five years, you must lay out ₹48 lakh upfront every month long before the ₹400 monthly trickles arrive. That gap between lifetime profitability and upfront cash outflow is where promising businesses run out of money.
+
+## L1 Mechanics
+
+### 1. Defining the unit and contribution margin
+
+Pick the unit that matches how management allocates capital: **per customer** (SaaS, D2C subscriptions), **per order** (food delivery, quick commerce), or **per store/dark-store** (retail chains). For order-based businesses, check contribution margin at three levels:
+
+- **CM1 (Gross profit per unit):** Revenue minus COGS (product cost, payment gateway fee, direct hosting/kitchen cost).
+- **CM2 (Contribution after fulfilment):** CM1 minus packaging, last-mile logistics, and customer support directly tied to the order.
+- **CM3 (Post-marketing contribution):** CM2 minus variable performance marketing spent to generate that order.
+
+Never mix fixed head-office rent or engineering salaries into unit contribution—but never omit fulfilment, returns, or onboarding costs that scale with every new customer.
+
+### 2. Customer Acquisition Cost (CAC): fully loaded vs paid-only, blended vs channel
+
+$$\text{CAC} = \frac{\text{Total Sales & Marketing Cost in Period}}{\text{New Customers Acquired in Same Period}}$$
+
+Two common distortions inflate unit economics in pitch decks:
+
+1. **Paid-only vs fully loaded CAC:** Dividing only Facebook/Google ad spend by new customers ignores agency retainers, marketing and sales salaries, sales commissions, CRM tools, and free welcome-kit/trial subsidies. Always compute **fully loaded CAC** for decision-making.
+2. **Blended vs channel CAC:** Blended CAC divides total S&M spend by *all* new customers (paid + organic + referral). If 50% of sign-ups arrive organically, a blended CAC of ₹1,000 hides a paid-channel CAC of ₹2,000. As paid campaigns scale, organic share shrinks and marginal CAC rises sharply.
+
+Also watch for **timing mismatch**: in B2B sales with a 60-day sales cycle, Month 1 S&M spend wins customers who close in Month 3, so divide Month 1 spend by Month 3 closes (lagged CAC).
+
+### 3. Lifetime Value (LTV): simple, discounted, and limits
+
+The standard steady-state formula uses **gross profit** (contribution) per period, not top-line revenue:
+
+$$\text{LTV} = \frac{\text{ARPU} \times \text{Gross Margin (\%)}}{\text{Churn Rate}}$$
+
+Here $\frac{1}{\text{Churn Rate}}$ is the implied average customer lifetime. **Keep time units identical**: monthly ARPU divided by monthly churn equals annual ARPU divided by annual churn, provided churn is steady. Mixing monthly ARPU (₹1,000) with annual churn (24%) understates or overstates LTV by a factor of 12!
+
+Because a rupee three years from now is worth less than a rupee today, analysts also compute **discounted LTV** using periodic discount rate $r$ (WACC or hurdle rate) and churn $c$:
+
+$$\text{LTV}_{\text{discounted}} = \frac{\text{ARPU} \times \text{Gross Margin (\%)}}{c + r}$$
+
+**Limits of the constant-churn formula:**
+- **Front-loaded churn:** Consumer apps often lose 40% of a cohort in Month 1 and only 3% per month thereafter. Using Month 1 churn makes LTV look tiny; using Month 6 churn makes LTV look artificially huge.
+- **Negative net churn / expansion:** B2B SaaS products often upsell seats, so **Net Revenue Retention (NRR)** exceeds 100% ($\text{net revenue churn} \le 0$). The $\frac{1}{c}$ formula explodes to infinity when net churn is zero or negative—always cap horizon (e.g. 5-year LTV) or model expansion explicitly by cohort.
+- **Ignore-COGS trap:** Using $\text{ARPU} / \text{Churn}$ (revenue LTV) instead of gross-margin LTV overstates value by $1 / \text{Gross Margin}$—a fatal error for low-margin marketplaces or D2C brands.
+
+### 4. LTV/CAC ratio and CAC payback in months
+
+$$\text{CAC Payback (months)} = \frac{\text{Fully Loaded CAC}}{\text{Monthly ARPU} \times \text{Gross Margin (\%)}}$$
+
+| Metric | Rule-of-thumb benchmark | When it misleads |
+|---|---|---|
+| **LTV / CAC** | At least 3.0x | Inflated by revenue instead of gross margin, unlagged blended CAC, or tiny late-stage churn assumed forever |
+| **CAC Payback** | Under 12 months (consumer / SMB); under 18 months (enterprise) | Ignores upfront working capital, early churn cliffs before payback month, or fixed-overhead burn |
+
+<Callout type="hinglish" title="Simple thumb rule">
+LTV/CAC batata hai ki customer *kitna* kamayega, par Payback batata hai ki aapka cash *kitni jaldi* wapas aayega. Agar cash wapas aane mein 24 mahine lag rahe hain, toh 6x LTV/CAC par bhi company cash-out ho sakti hai.
+</Callout>
+
+### 5. Cohort view: why retention curves beat averages
+
+Averages hide whether newer customers churn faster than early adopters or whether a retention curve flattens out. A **cohort retention table** groups users by signup month (Cohort 0) and tracks active percentage or gross profit in Month 1, Month 2, Month 3, and so on.
+
+- If the retention curve **flattens** (e.g. drops to 35% by Month 3 and stays near 30% through Month 12), the retained core generates durable LTV.
+- If the curve **decays steadily toward zero**, the product lacks long-term stickiness and paid scaling will destroy capital.
+
+To build cohort retention matrices from raw transaction logs without shrinking the denominator, see <L id="m8-sql-ctes-windows-cohorts">SQL: CTEs, Window Functions, Cohorts & Dedup</L>.
+
+<Callout type="verify" title="Verify definitions before benchmarking">
+Always confirm whether a company reports logo churn or revenue churn, whether gross margin excludes payment fees and onboarding support, and whether CAC includes sales salaries and free-trial giveaways. Two peers quoting "LTV/CAC of 4x" often use incompatible denominators.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Paid-only vs fully loaded and blended vs channel CAC" time="4 min" difficulty="easy">
+
+**Aravalli Roast Co.** (fictional Indian D2C specialty coffee subscription) spends ₹12,00,000 on performance ads, ₹2,00,000 on an agency retainer, and ₹4,00,000 on growth-team salaries in October. Every new subscriber also receives a welcome kit costing ₹150. Out of 1,200 new subscribers added in October, 900 came from paid ads and 300 arrived organically via word-of-mouth. Compute (a) paid-only ad CAC, (b) blended fully loaded CAC, and (c) paid-channel fully loaded CAC.
+
+1. **Paid-only ad CAC** divides only ad spend by paid sign-ups: $12,00,000 / 900 = ₹1,333.33$.
+2. **Blended fully loaded CAC** adds all acquisition costs ($12,00,000 + 2,00,000 + 4,00,000 + 150 \times 1,200 = ₹19,80,000$) and divides by all 1,200 subscribers: $19,80,000 / 1,200 = ₹1,650$.
+3. **Paid-channel fully loaded CAC** assigns paid ads, marketing overheads, and paid onboarding kits ($12,00,000 + 2,00,000 + 4,00,000 + 150 \times 900 = ₹19,35,000$) to the 900 paid subscribers: $19,35,000 / 900 = ₹2,150$. Notice how organic sign-ups made blended CAC look 23% cheaper than the marginal paid cost.
+
+<Result expr="1200000/900" value={1333.33} unit="₹" />
+<Result expr="(1200000+200000+400000+150*1200)/1200" value={1650} unit="₹" />
+<Result expr="(1200000+200000+400000+150*900)/900" value={2150} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Gross-margin LTV, revenue-LTV trap, and CAC payback" time="4 min" difficulty="easy">
+
+**VidyutLedger SaaS** (fictional GST and invoicing platform in Pune) charges ₹1,200 per month (ARPU). Direct cloud hosting, payment gateway fees, and onboarding support cost ₹300 per active user per month. Monthly logo churn is 4%, and fully loaded CAC is ₹9,000. Compute gross-margin LTV, the LTV/CAC ratio, and CAC payback in months, and compare with the erroneous revenue-based LTV.
+
+1. **Gross margin:** $(1,200 - 300) / 1,200 = 0.75$ (75%), giving ₹900 monthly gross profit per customer.
+2. **Gross-margin LTV:** $\frac{1,200 \times 0.75}{0.04} = ₹22,500$. (Using revenue instead of gross margin gives $1,200 / 0.04 = ₹30,000$, overstating value by 33%.)
+3. **LTV/CAC ratio:** $22,500 / 9,000 = 2.5\text{x}$—below the 3.0x hurdle, even though revenue LTV/CAC looked like $3.33\text{x}$.
+4. **CAC payback:** $9,000 / (1,200 \times 0.75) = 9,000 / 900 = 10$ months.
+
+<Result expr="ltv(1200, 0.75, 0.04)" value={22500} unit="₹" />
+<Result expr="ltv(1200, 0.75, 0.04)/9000" value={2.5} unit="x" />
+<Result expr="cac_payback_months(9000, 1200, 0.75)" value={10} unit="months" />
+
+</WorkedExample>
+
+<WorkedExample title="Discounted LTV vs undiscounted LTV" time="4 min" difficulty="medium">
+
+**Satpura HealthClub** (fictional tele-nutrition subscription) earns annual ARPU of ₹12,000 at a 70% gross margin. Annual churn is 25% and the company's annual hurdle discount rate is 15%. Compute undiscounted LTV, discounted LTV, and the percentage by which undiscounted LTV overstates economic value.
+
+1. **Annual gross profit per customer:** $12,000 \times 0.70 = ₹8,400$.
+2. **Undiscounted LTV:** $8,400 / 0.25 = ₹33,600$.
+3. **Discounted LTV:** $\frac{8,400}{0.25 + 0.15} = \frac{8,400}{0.40} = ₹21,000$.
+4. **Overstatement:** $(33,600 - 21,000) / 21,000 \times 100 = 60\%$. Ignoring the time value of money dramatically inflates long-tail cash flows.
+
+<Result expr="ltv(12000, 0.70, 0.25)" value={33600} unit="₹" />
+<Result expr="ltv(12000, 0.70, 0.25 + 0.15)" value={21000} unit="₹" />
+<Result expr="(ltv(12000, 0.70, 0.25)-ltv(12000, 0.70, 0.40))/ltv(12000, 0.70, 0.40)*100" value={60} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Cohort retention curve and true payback" time="5 min" difficulty="medium">
+
+**ZaykaBox** (fictional office meal subscription in Bengaluru) acquires a Month 0 cohort of 1,000 customers at ₹1,500 CAC each. Each active customer earns ₹1,000 monthly revenue at a 40% gross margin (₹400 gross profit/month). Observed cohort retention in Months 1 to 6 is: 60%, 45%, 35%, 30%, 30%, 30% (and flattens at 30% thereafter). Calculate the cumulative 6-month gross profit per acquired user and the actual cohort payback in months.
+
+1. **Cumulative gross profit over Months 1–6 per original customer:** Sum the retention percentages ($0.60 + 0.45 + 0.35 + 0.30 + 0.30 + 0.30 = 2.30$ active customer-months) and multiply by ₹400: $2.30 \times 400 = ₹920$.
+2. **Remaining CAC unrecovered at Month 6:** $1,500 - 920 = ₹580$ per acquired user.
+3. **Monthly cohort recovery from Month 7 onward:** With 30% steady retention, each original user generates $0.30 \times 400 = ₹120$ per month.
+4. **Additional months required:** $580 / 120 = 4.83$ months, so total cohort payback is $6 + 4.83 = 10.83$ months—much slower than the naive $1,500 / 400 = 3.75$ months if you ignored early-month drop-off!
+
+<Result expr="400*(0.60+0.45+0.35+0.30+0.30+0.30)" value={920} unit="₹" />
+<Result expr="6 + (1500 - 400*(0.60+0.45+0.35+0.30+0.30+0.30))/(400*0.30)" value={10.83} unit="months" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked case: should Tapti Cloud Ops scale paid marketing?" time="6 min" difficulty="hard">
+
+**Tapti Cloud Ops** (fictional Indian B2B workflow SaaS) currently adds 200 customers/month (120 paid, 80 organic). Paid ads cost ₹6,00,000/month and sales/onboarding costs ₹4,00,000/month (₹2,000 variable onboarding per user across 200 users = ₹4,00,000). Monthly ARPU is ₹2,500, gross margin is 80%, and monthly churn is 2%. Fixed R&D/G&A burn (net of existing customer profit) is ₹20,00,000/month, and cash in bank is ₹2,50,00,000 (₹2.5 crore).
+
+Management proposes tripling paid acquisitions from 120 to 360/month, which pushes **marginal paid CAC** to ₹18,000 per paid customer. Evaluate LTV, marginal paid LTV/CAC, marginal payback, and the Month 1 cash burn jump to decide whether to scale immediately.
+
+1. **LTV per customer:** $\text{LTV} = \frac{2,500 \times 0.80}{0.02} = \frac{2,000}{0.02} = ₹1,00,000$.
+2. **Current paid CAC** = $(6,00,000 / 120) + 2,000 = ₹7,000$ (monthly paid outlay = $120 \times 7,000 = ₹8,40,000$).
+3. **Proposed marginal paid LTV/CAC and payback:** At ₹18,000 CAC, $\text{LTV}/\text{CAC} = 1,00,000 / 18,000 = 5.56\text{x}$ (well above 3x!), and payback is $18,000 / 2,000 = 9$ months.
+4. **Cash flow stress test:** Monthly paid acquisition outlay jumps from ₹8.4 lakh to $360 \times 18,000 = ₹64.8\text{ lakh}$—an extra ₹56.4 lakh cash outflow in Month 1 alone. Combined with ₹20 lakh fixed burn, immediate cash outflow surges to ₹76.4 lakh/month before the 9-month payback kicks in, threatening the ₹2.5 crore runway inside four to five months.
+5. **Decision:** Do **not** triple spend all at once. Unit economics support scaling, so either **ramp in gated tranches** (+60 paid users/month) or shift customers to **annual upfront contracts** (collecting ₹30,000 on Day 1 eliminates the 9-month payback trough).
+
+<Result expr="ltv(2500, 0.80, 0.02)" value={100000} unit="₹" />
+<Result expr="ltv(2500, 0.80, 0.02)/18000" value={5.56} unit="x" />
+<Result expr="cac_payback_months(18000, 2500, 0.80)" value={9} unit="months" />
+<Result expr="360*18000 - 120*7000" value={5640000} unit="₹" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Using revenue instead of gross profit in LTV:** Overstates customer value and makes low-margin businesses look healthy.
+- **Mixing time periods:** Dividing monthly ARPU by annual churn (or vice versa) creates a 12x error.
+- **Treating blended CAC as marginal CAC:** Scaling paid ads increases the paid share of sign-ups and pushes marginal CAC above the historical blended average.
+- **Ignoring payback and cash timing:** High LTV/CAC does not prevent insolvency if CAC is paid on Day 0 while gross profit arrives over 18 months.
+- **Extrapolating late-month low churn to Month 0:** Always check cohort retention curves before trusting a single steady-state churn number.
+
+## Practice questions
+
+Solve these 15 problems covering CAC loading, LTV adjustments, payback, cohort recovery, and scaling decisions before checking the step-by-step solutions.
+
+<PracticeSet lesson="m1-unit-economics-cac-ltv" />
+
+## Mini quiz
+
+Complete these 10 timed questions without notes to test definitions, formula discipline, and cash-burn diagnostics.
+
+<MiniQuiz lesson="m1-unit-economics-cac-ltv" />
+
+## L3 Interview angle
+
+In PS technical and case interviews, the classic curveball is: **"A startup shows an LTV/CAC of 5x, yet its cash balance is falling every month. How is that possible?"** Answer-first structure: **LTV/CAC is a lifetime profitability ratio, whereas cash burn is a timing and scale problem.** Walk through four concrete drivers: (1) **Upfront CAC vs slow payback**—every new customer requires cash on Day 0 while gross margin arrives over 12–18 months, so faster customer growth widens the working-capital trough; (2) **Fixed R&D and G&A overhead** excluded from unit economics can exceed total contribution margin at current scale; (3) **Overstated LTV** from revenue-based formulas, ignored discounting, or optimistic steady-state churn hiding Month-1 drop-offs; and (4) **Collections lag or inventory build-up** (working capital) delaying actual cash receipt.
+
+<InterviewAngle lesson="m1-unit-economics-cac-ltv" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "cfi-resources", note: "Guides on unit economics, SaaS metrics, LTV/CAC ratios, and payback period" }, { link: "wall-street-prep", note: "Articles on SaaS cohorts, net revenue retention, and unit-level contribution margins" }, { link: "zerodha-varsity", note: "Fundamental analysis modules on unit margins and cash flow vs accounting profitability" }]} />

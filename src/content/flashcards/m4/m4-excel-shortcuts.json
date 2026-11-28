@@ -1,0 +1,86 @@
+{
+  "lesson": "m4-excel-shortcuts",
+  "module": "m4",
+  "cards": [
+    {
+      "id": "m4-excel-shortcuts-f01",
+      "topic": "navigation",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do Ctrl+Arrow, Ctrl+Shift+Arrow, Ctrl+Home, and Ctrl+End differ?",
+      "back": "Ctrl+Arrow jumps to the edge of the data block; Ctrl+Shift+Arrow selects to the edge; Ctrl+Home jumps to A1; Ctrl+End jumps to the furthest used cell on the sheet."
+    },
+    {
+      "id": "m4-excel-shortcuts-f02",
+      "topic": "sheets-navigation",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What shortcuts switch worksheet tabs and snap back to the active cell after scrolling?",
+      "back": "Ctrl+Page Up / Page Down (Mac: Option+Left/Right) switch worksheet tabs. Ctrl+Backspace (Mac: Ctrl+Delete) snaps the screen back to the active cell."
+    },
+    {
+      "id": "m4-excel-shortcuts-f03",
+      "topic": "editing",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What do F2 and F4 do on Windows Excel, and what are their Mac equivalents?",
+      "back": "F2 edits the active cell (Mac: Ctrl+U / Fn+F2). F4 toggles $ references inside a formula (Mac: Cmd+T) and repeats the last action outside edit mode (Mac: Cmd+Y)."
+    },
+    {
+      "id": "m4-excel-shortcuts-f04",
+      "topic": "formula-fills",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Compare Ctrl+Enter, Ctrl+D, Ctrl+R, and Ctrl+Shift+Enter.",
+      "back": "Ctrl+Enter fills every selected cell with the current entry; Ctrl+D fills down from the top row; Ctrl+R fills right from the left column; Ctrl+Shift+Enter enters legacy CSE array formulas."
+    },
+    {
+      "id": "m4-excel-shortcuts-f05",
+      "topic": "autosum-date",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Give the Windows and Mac shortcuts for AutoSum and static today's date.",
+      "back": "AutoSum: Alt+= (Windows) / Cmd+Shift+T (Mac). Static today's date: Ctrl+; (Windows) / Cmd+; (Mac). New line in cell: Alt+Enter / Ctrl+Option+Return."
+    },
+    {
+      "id": "m4-excel-shortcuts-f06",
+      "topic": "formatting-keys",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What do Ctrl+1, Ctrl+Shift+1, Ctrl+Shift+4, and Ctrl+Shift+5 format?",
+      "back": "Ctrl+1 opens Format Cells; Ctrl+Shift+1 applies 2-decimal Number; Ctrl+Shift+4 applies Currency; Ctrl+Shift+5 applies Percentage."
+    },
+    {
+      "id": "m4-excel-shortcuts-f07",
+      "topic": "alt-h-sequences",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "List the five essential Alt+H formatting sequences (Windows).",
+      "back": "Alt+H, H (Fill Colour); Alt+H, F, C (Font Colour); Alt+H, B (Borders); Alt+H, 0 / 9 (Increase/Decrease Decimals); Alt+H, F, P (Format Painter)."
+    },
+    {
+      "id": "m4-excel-shortcuts-f08",
+      "topic": "auditing",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you trace precedents, jump back, show all formulas, and draw/remove audit arrows?",
+      "back": "Ctrl+[ traces direct precedents and F5, Enter returns; Ctrl+` toggles Show Formulas; Alt+M, P draws precedent arrows, Alt+M, D draws dependents, and Alt+M, A, A removes all arrows."
+    },
+    {
+      "id": "m4-excel-shortcuts-f09",
+      "topic": "tables-paste",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Give the shortcuts for Table, AutoFilter, Paste Special, and Go To Special.",
+      "back": "Table: Ctrl+T (Mac Cmd+T); Filter: Ctrl+Shift+L (Mac Cmd+Shift+F); Paste Special: Ctrl+Alt+V (Mac Cmd+Ctrl+V); Go To / Special: F5 or Ctrl+G."
+    },
+    {
+      "id": "m4-excel-shortcuts-f10",
+      "topic": "spaced-routine",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "How is the 5-minute spaced shortcut drill structured?",
+      "back": "Practise 8 shortcuts a day for 5 days (40 total) inside a clean table with no mouse: Day 1 Navigation, Day 2 Selection/Formulas, Day 3 Fills/Formats, Day 4 Alt+H/Audit, Day 5 Arrows/Tables/Paste Special."
+    }
+  ]
+}

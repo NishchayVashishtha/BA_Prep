@@ -1,0 +1,90 @@
+{
+  "lesson": "m1-unit-economics-cac-ltv",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-unit-economics-cac-ltv-i01",
+      "category": "case",
+      "question": "A SaaS startup presents an LTV/CAC ratio of 5x, yet its cash balance is falling every month. How is that possible, and what would you check?",
+      "whatInterviewerIsTesting": "Can you separate lifetime unit profitability from cash timing, working capital, and fixed-cost burn?",
+      "modelAnswer": "LTV/CAC measures lifetime profit per customer, not monthly cash flow. First, CAC is paid upfront on Day 0 while gross profit is earned over time: if CAC is ₹18,000 and monthly gross profit is ₹1,500 (12-month payback), tripling monthly acquisitions pushes upfront cash outflows far ahead of collections. Second, fixed R&D and G&A overheads sit outside unit economics and can exceed total contribution margin at early scale. Third, check whether the 5x figure is overstated—for example, using revenue instead of gross margin, skipping discounting, or extrapolating low late-month churn across a cohort that loses half its users in Month 1.",
+      "followUps": [
+        {
+          "q": "If the startup collects annual subscriptions upfront instead of monthly, what happens to cash?",
+          "a": "Day-1 cash inflow covers CAC immediately (zero-month payback), turning growth from a cash drain into a working-capital float."
+        },
+        {
+          "q": "Which three data cuts would you ask for first in diligence?",
+          "a": "1) Channel-level fully loaded CAC (separating paid from organic), 2) Monthly cohort retention and gross-margin recovery curves, and 3) Fixed overhead burn plus receivables/deferred-revenue schedules."
+        }
+      ],
+      "commonMistakes": [
+        "Saying the 5x LTV/CAC must be fake without explaining the upfront-CAC vs payback timing gap.",
+        "Forgetting fixed R&D/G&A overheads that do not sit inside LTV or CAC."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-i02",
+      "category": "technical",
+      "question": "How do you calculate LTV, and what are the three most common errors analysts make with it?",
+      "whatInterviewerIsTesting": "Formula accuracy (gross margin, not revenue) and awareness of real-world model traps.",
+      "modelAnswer": "Standard steady-state LTV = (ARPU x Gross Margin %) / Churn Rate, or divided by (Churn + Discount Rate) when discounted. The three common errors are: (1) multiplying by revenue instead of gross margin, which inflates value for low-margin models; (2) mixing monthly ARPU with annual churn (12x error); and (3) ignoring front-loaded Month-1 churn or negative net churn where the 1/churn perpetuity formula breaks down.",
+      "followUps": [
+        {
+          "q": "What if a SaaS company has 110% Net Revenue Retention?",
+          "a": "Do not plug -10% net churn into 1/churn. Project cohort cash flows over a finite 5-to-7-year window and discount them at WACC/hurdle rate."
+        },
+        {
+          "q": "Which costs belong in gross margin for a SaaS vs D2C business?",
+          "a": "For SaaS: cloud hosting, third-party API/data fees, payment gateway fees, and customer onboarding/support. For D2C: COGS, packaging, last-mile shipping, payment fees, and return/damage provisions."
+        }
+      ],
+      "commonMistakes": [
+        "Quoting ARPU / Churn without Gross Margin.",
+        "Forgetting time-period consistency between ARPU and churn."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-i03",
+      "category": "technical",
+      "question": "Why is blended CAC dangerous when evaluating a proposal to double marketing spend?",
+      "whatInterviewerIsTesting": "Understanding marginal vs average economics and channel mix shifts.",
+      "modelAnswer": "Blended CAC includes organic, direct, and referral sign-ups alongside paid sign-ups. Suppose a brand spends ₹10 lakh on ads to win 500 paid buyers while 500 organic buyers arrive free: blended CAC looks like ₹1,000, but paid CAC is ₹2,000. When marketing spend doubles, organic sign-ups rarely double—almost all incremental buyers come from higher-cost paid channels, pushing marginal CAC above ₹2,000 and shrinking payback.",
+      "followUps": [
+        {
+          "q": "How do you handle a 60-day B2B sales cycle in CAC calculations?",
+          "a": "Use lagged CAC: divide Month-t sales and marketing costs by customers closed in Month t+2 so spend is matched to the cohort it actually created."
+        },
+        {
+          "q": "What belongs in fully loaded CAC besides ad spend?",
+          "a": "Sales and marketing salaries, commissions, agency retainers, marketing software, and promotional onboarding discounts or free welcome kits."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming organic traffic scales proportionally with paid ad spend.",
+        "Using paid-only ad spend without sales team salaries and onboarding subsidies."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-i04",
+      "category": "case",
+      "question": "An Indian D2C brand has LTV/CAC of 3.5x on paper, yet investors refuse to fund a marketing expansion. What unit-economics red flags might be hiding?",
+      "whatInterviewerIsTesting": "Commercial due-diligence scepticism on D2C unit metrics.",
+      "modelAnswer": "First, check whether LTV used gross margin before last-mile delivery, COD (cash-on-delivery) return-to-origin losses, and payment fees—those often cut D2C contribution margin in half. Second, check whether repeat-order rate was projected smoothly when most buyers drop off after order one. Third, check CAC payback: if payback is 18+ months on low repeat frequency, growth eats working capital rapidly.",
+      "followUps": [
+        {
+          "q": "What is CM1 vs CM2 vs CM3 in D2C?",
+          "a": "CM1 is revenue minus product COGS; CM2 deducts shipping, packaging, returns, and gateway fees; CM3 deducts performance marketing cost."
+        }
+      ],
+      "commonMistakes": [
+        "Evaluating D2C on CM1 alone without logistics, returns, and COD charges.",
+        "Ignoring repeat purchase decay across cohorts."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

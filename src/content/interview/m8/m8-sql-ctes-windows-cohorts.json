@@ -1,0 +1,78 @@
+{
+  "lesson": "m8-sql-ctes-windows-cohorts",
+  "module": "m8",
+  "questions": [
+    {
+      "id": "m8-sql-ctes-windows-cohorts-i01",
+      "category": "technical",
+      "question": "Walk me through how you would deduplicate a messy customer or transaction table in SQL before reporting KPIs.",
+      "whatInterviewerIsTesting": "Whether you distinguish exact-row duplicates from natural-key duplicates and avoid `SELECT DISTINCT *` blindly.",
+      "modelAnswer": "First I diagnose the type of duplicate by grouping on the business key (`HAVING COUNT(*) > 1`). If rows are exact copies across every column—like `monthly_kpis` or `transactions` in our portfolio dataset—I wrap `SELECT DISTINCT` across the table's columns in an initial CTE before any joins or sums. If the same natural entity appears with different surrogate IDs or timestamps—like repeat `email` registrations in `customers`—`SELECT DISTINCT` removes nothing. There I use `ROW_NUMBER() OVER (PARTITION BY email ORDER BY signup_date DESC, customer_id DESC)` in a CTE and filter `WHERE rn = 1` (using a unique tie-breaker like `customer_id` so the choice is deterministic).",
+      "followUps": [
+        {
+          "q": "Why include `customer_id` as a tie-breaker in ORDER BY?",
+          "a": "If two rows for the same email have the exact same `signup_date`, `ROW_NUMBER()` without a unique tie-breaker becomes non-deterministic across query runs."
+        }
+      ],
+      "commonMistakes": [
+        "Using `SELECT DISTINCT *` when duplicate records have different IDs or timestamps.",
+        "Deduplicating AFTER joining to another table, which wastes compute and risks hiding join fan-out."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-i02",
+      "category": "technical",
+      "question": "Why can't you filter `WHERE ROW_NUMBER() OVER (...) = 1` in the same SELECT statement, and how do you solve it?",
+      "whatInterviewerIsTesting": "Understanding of SQL evaluation order for window functions vs WHERE/HAVING.",
+      "modelAnswer": "In SQL logical execution order, `WHERE`, `GROUP BY`, and `HAVING` all execute BEFORE window functions are evaluated (window functions run during the `SELECT` phase). Because the window result does not exist yet when `WHERE` runs, referencing a window function in `WHERE` is a syntax error. The clean fix is to compute the window function inside a CTE (or derived table) and filter `WHERE rn = 1` in the outer query.",
+      "followUps": [
+        {
+          "q": "Is there any SQL dialect that lets you avoid the outer query?",
+          "a": "Snowflake, BigQuery, and DuckDB support the `QUALIFY` clause (`QUALIFY ROW_NUMBER() OVER (...) = 1`), which runs after window functions. Standard SQL, SQLite, and PostgreSQL require the CTE or subquery wrapper."
+        }
+      ],
+      "commonMistakes": [
+        "Writing `HAVING rn = 1` without understanding that HAVING runs before window functions too.",
+        "Forgetting that `ORDER BY` inside `OVER (...)` sorts the window calculation, not necessarily the final query output."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-i03",
+      "category": "case",
+      "question": "How do you build a monthly cohort retention table in SQL from a raw `transactions` table?",
+      "whatInterviewerIsTesting": "End-to-end analytical SQL design: clean data -> cohort definition -> self-join/activity join -> safe denominator.",
+      "modelAnswer": "I build it in three CTEs. First, `clean_txns` deduplicates exact duplicate rows and keeps only `status = 'Success'`. Second, `cohorts` groups by `customer_id` across all history to find each customer's first-purchase month (`MIN(substr(txn_date, 1, 7))`)—crucially without filtering dates yet, so returning 2024 customers aren't mislabelled as 2025 cohorts. Third, I join `cohorts` back to `clean_txns` on `customer_id`, compute `month_index` (months between `txn_month` and `cohort_month`), and aggregate `COUNT(DISTINCT customer_id)` by `(cohort_month, month_index)`. Dividing each `month_index` active count by the Month-0 cohort size (`MAX(CASE WHEN month_index = 0 THEN active_users END) OVER (PARTITION BY cohort_month)`) gives the retention matrix without ever shrinking the denominator.",
+      "followUps": [
+        {
+          "q": "How would you change the query for revenue retention (net dollar retention) instead of logo retention?",
+          "a": "Instead of `COUNT(DISTINCT customer_id)` at each `month_index`, I sum `amount_inr` at each `(cohort_month, month_index)` and divide by the cohort's Month-0 total revenue."
+        }
+      ],
+      "commonMistakes": [
+        "Filtering transaction dates before computing `MIN(txn_date)`, corrupting cohort assignment.",
+        "Forgetting `DISTINCT` inside `COUNT(customer_id)` in Month N, counting repeat purchases in the same month as extra retained users."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-i04",
+      "category": "technical",
+      "question": "When computing a 3-month moving average or MoM growth for 2026 only, what subtle bug happens if you put the `2026` filter inside the window CTE?",
+      "whatInterviewerIsTesting": "Practical debugging instinct on time-series window queries.",
+      "modelAnswer": "If I put `WHERE month >= '2026-01'` inside the CTE that runs `LAG(revenue_cr)` or `AVG(revenue_cr) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)`, then `2026-01` has no prior rows in the window. `LAG` returns NULL for January, and the 3-month moving average for January averages only 1 month while February averages only 2 months. The fix is to keep the full history (2024–2026) inside the window CTE and apply `WHERE month >= '2026-01'` only in the outer `SELECT`.",
+      "followUps": [
+        {
+          "q": "What if a company has a missing month in the middle of the time series?",
+          "a": "`LAG(col, 1)` and `ROWS BETWEEN 2 PRECEDING` count physical rows, not calendar months! If a month is missing, `LAG` jumps back two calendar months. In production, I left-join onto a complete calendar spine (`months` table) before running `LAG` or moving averages."
+        }
+      ],
+      "commonMistakes": [
+        "Filtering the display window before computing `LAG`, `LEAD`, or rolling averages.",
+        "Assuming `ROWS BETWEEN 2 PRECEDING` handles missing calendar months automatically."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

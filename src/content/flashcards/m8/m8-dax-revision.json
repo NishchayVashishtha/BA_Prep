@@ -1,0 +1,70 @@
+{
+  "lesson": "m8-dax-revision",
+  "module": "m8",
+  "cards": [
+    {
+      "id": "m8-dax-revision-f01",
+      "topic": "star-schema",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is a star schema in Power BI, and how should relationships flow?",
+      "back": "A central **Fact table** (transactions, monthly KPIs) surrounded by **Dimension tables** (Companies, Customers, Date). Relationships are 1-to-many (`Dim[key]` -> `Fact[key]`) with **single-direction** filtering from Dimension to Fact."
+    },
+    {
+      "id": "m8-dax-revision-f02",
+      "topic": "measure-vs-column",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "When do you use a Calculated Column versus a Measure in DAX?",
+      "back": "Calculated Columns compute row-by-row at data refresh, use RAM, and serve as slicers/axis categories (e.g., Deal Size Tier). Measures compute dynamically at query time using filter context and must be used for ratios/margins/KPIs."
+    },
+    {
+      "id": "m8-dax-revision-f03",
+      "topic": "context",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Distinguish Row Context from Filter Context in DAX.",
+      "back": "**Row context** means 'current row' (inside calculated columns or iterator functions like `SUMX`). **Filter context** is the active set of filters from slicers, visuals, and `CALCULATE`. Iterators do NOT create filter context unless wrapped in `CALCULATE` (context transition)."
+    },
+    {
+      "id": "m8-dax-revision-f04",
+      "topic": "calculate",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What does `CALCULATE(<expression>, <filter1>, ...)` do?",
+      "back": "`CALCULATE` evaluates an expression inside a **modified filter context**: it adds, overwrites, or removes filters (via `ALL`, `ALLEXCEPT`, `REMOVEFILTERS`) and performs context transition if called inside a row context."
+    },
+    {
+      "id": "m8-dax-revision-f05",
+      "topic": "all-vs-allexcept",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do `ALL(Dim[Sector])` and `ALLEXCEPT(Companies, Companies[Sector])` differ inside `CALCULATE`?",
+      "back": "`ALL(Dim[Sector])` removes filters only on `Sector` (for share-of-total across sectors). `ALLEXCEPT(Companies, Companies[Sector])` removes all filters on `Companies` *except* `Sector` (useful for share-within-sector)."
+    },
+    {
+      "id": "m8-dax-revision-f06",
+      "topic": "divide",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "Why always write `DIVIDE([EBITDA], [Revenue], 0)` instead of `[EBITDA] / [Revenue]`?",
+      "back": "`DIVIDE` safely handles zero or BLANK denominators by returning `BLANK()` (or the optional 3rd alternate value) instead of throwing `Infinity` or errors in visuals."
+    },
+    {
+      "id": "m8-dax-revision-f07",
+      "topic": "time-intelligence",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What are the 3 rules for a Power BI Date table so `TOTALYTD` and `SAMEPERIODLASTYEAR` work?",
+      "back": "1) Continuous calendar dates with no gaps (full years). 2) Marked as Date Table (`Mark as Date Table`) on a unique `Date` column. 3) Related 1-to-many to the fact table's date key."
+    },
+    {
+      "id": "m8-dax-revision-f08",
+      "topic": "sum-vs-sumx",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why does `SUM(Fact[Qty]) * SUM(Fact[Price])` give the wrong revenue compared to `SUMX(Fact, Fact[Qty] * Fact[Price])`?",
+      "back": "Multiplying two `SUM`s multiplies grand totals instead of row-level products. `SUMX` is an iterator that evaluates `Qty * Price` row by row and then sums the results."
+    }
+  ]
+}

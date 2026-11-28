@@ -1,0 +1,629 @@
+{
+  "lesson": "m3-feasibility-study",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-feasibility-study-p01",
+      "module": "m3",
+      "topic": "feasibility-vs-viability",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How does **feasibility** differ from **commercial/financial viability** in a project evaluation?",
+      "options": [
+        "Feasibility asks whether the project can be built and operated technically, legally, and operationally; viability asks whether it generates sufficient risk-adjusted returns to justify the capital",
+        "Feasibility only checks IRR, whereas viability only checks environmental permits",
+        "Viability is checked after construction finishes, whereas feasibility is checked by auditors",
+        "They are identical terms for computing payback period"
+      ],
+      "correctIndex": 0,
+      "hint": "Distinguish 'Can we do it?' from 'Should we do it economically?'",
+      "solutionSteps": [
+        "Feasibility tests technical, regulatory, site, and operational execution capability.",
+        "Viability tests whether market demand, unit economics, and cash flows exceed the cost of capital with an acceptable risk profile."
+      ],
+      "commonMistake": "Treating a positive NPV spreadsheet as proof that a project is feasible without checking permits, land, or engineering constraints.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["feasibility-vs-viability"]
+    },
+    {
+      "id": "m3-feasibility-study-p02",
+      "module": "m3",
+      "topic": "six-dimensions",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which set captures the **six core dimensions** of a comprehensive feasibility study?",
+      "options": [
+        "Market, Technical, Operational, Financial, Regulatory, and Timeline/Risk",
+        "Marketing, Branding, Logo Design, Tax, Audit, and Dividends",
+        "WACC, Beta, Equity Value, Net Debt, NWC Peg, and Locked Box",
+        "TAM, SAM, SOM, P/E, EV/EBITDA, and ROE"
+      ],
+      "correctIndex": 0,
+      "hint": "Every project must pass commercial demand, engineering, execution, returns, legal permits, and schedule risk.",
+      "solutionSteps": [
+        "A MECE feasibility framework checks both execution readiness and economic return.",
+        "It screens six gates: Market, Technical, Operational, Financial, Regulatory/ESG, and Timeline & Risk."
+      ],
+      "commonMistake": "Evaluating only Market and Financial dimensions and missing Regulatory or Technical bottlenecks.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["six-dimensions"]
+    },
+    {
+      "id": "m3-feasibility-study-p03",
+      "module": "m3",
+      "topic": "unit-economics",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "**Panipat Technical Textiles** plans a 4,000-spindle unit. At steady-state **85% utilisation**, revenue is **₹1,200/spindle-month**, variable power & fibre cost is **₹700/spindle-month**, and annual fixed opex is **₹1.24 crore**. What is steady-state annual **EBITDA** (in ₹ crore)?",
+      "answer": 0.8,
+      "check": "round((4000*0.85*12*(1200-700))/10000000 - 1.24, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Active spindles = 4,000 × 85% = 3,400; contribution = ₹500/spindle-month × 12 months.",
+      "solutionSteps": [
+        "Active spindles = 4,000 × 0.85 = 3,400 spindles.",
+        "Annual contribution = (3,400 × 12 × ₹500) / 1,00,00,000 = ₹2.04 crore.",
+        "Steady-state EBITDA = ₹2.04 cr - ₹1.24 cr = ₹0.80 crore."
+      ],
+      "commonMistake": "Using 100% capacity (4,000 spindles) instead of 85% steady-state utilisation.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["financial-feasibility", "ebitda"]
+    },
+    {
+      "id": "m3-feasibility-study-p04",
+      "module": "m3",
+      "topic": "break-even",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A cold-chain facility has **8,000 pallets** maximum capacity, unit contribution of **₹1,000/pallet-month**, annual fixed opex of **₹3.60 crore**, and annual straight-line depreciation of **₹1.20 crore**. What **occupancy rate (%)** is required for **EBIT break-even** ($\text{EBIT} = 0$)?",
+      "answer": 50.0,
+      "check": "round((3.60 + 1.20) / (8000 * 12 * 1000 / 10000000) * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Maximum annual contribution at 100% occupancy = 8,000 × 12 × ₹1,000 = ₹9.60 crore. Cover ₹3.60 cr + ₹1.20 cr = ₹4.80 crore.",
+      "solutionSteps": [
+        "Max contribution at 100% occupancy = (8,000 × 12 × ₹1,000) / 10^7 = ₹9.60 crore.",
+        "Total fixed charges (Fixed Opex + D&A) = ₹3.60 cr + ₹1.20 cr = ₹4.80 crore.",
+        "EBIT break-even occupancy = (4.80 / 9.60) × 100 = 50.0%."
+      ],
+      "commonMistake": "Leaving out depreciation (₹1.20 cr) when asked for EBIT break-even (which yields cash opex break-even of 37.5%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["break-even", "cold-chain"]
+    },
+    {
+      "id": "m3-feasibility-study-p05",
+      "module": "m3",
+      "topic": "break-even",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same facility (**8,000 pallets**, ₹1,000/pallet-month contribution, ₹3.60 crore fixed opex, ₹1.20 crore D&A), what is the **cash operating (EBITDA = 0) break-even occupancy** (%)?",
+      "answer": 37.5,
+      "check": "round(3.60 / (8000 * 12 * 1000 / 10000000) * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "At EBITDA = 0, contribution only needs to cover cash fixed opex (₹3.60 cr), excluding non-cash D&A.",
+      "solutionSteps": [
+        "Max contribution at 100% occupancy = ₹9.60 crore.",
+        "Cash fixed opex = ₹3.60 crore.",
+        "Cash operating break-even occupancy = (3.60 / 9.60) × 100 = 37.5%."
+      ],
+      "commonMistake": "Including non-cash depreciation in cash operating break-even.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["break-even"]
+    },
+    {
+      "id": "m3-feasibility-study-p06",
+      "module": "m3",
+      "topic": "capex-contingency",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "**Ambala MedPack** gets base EPC quotes of **₹18.0 crore** for machinery and **₹7.0 crore** for civil works, plus plans **₹3.0 crore** for initial working capital at $t=0$. Standard feasibility practice adds a **12% contingency** on hard capex (machinery + civil works, not working capital). What is total $t=0$ **capital outlay** (in ₹ crore)?",
+      "answer": 31.0,
+      "check": "round((18.0 + 7.0)*1.12 + 3.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Apply 12% contingency to ₹25.0 crore hard capex (₹28.0 crore), then add ₹3.0 crore working capital.",
+      "solutionSteps": [
+        "Base hard capex = ₹18.0 cr + ₹7.0 cr = ₹25.0 crore.",
+        "Hard capex with 12% contingency = ₹25.0 cr × 1.12 = ₹28.0 crore.",
+        "Total $t=0$ outlay including ₹3.0 cr working capital = ₹28.0 cr + ₹3.0 cr = ₹31.0 crore."
+      ],
+      "commonMistake": "Skipping contingency or applying capex contingency to working capital.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["capex", "financial-feasibility"]
+    },
+    {
+      "id": "m3-feasibility-study-p07",
+      "module": "m3",
+      "topic": "npv-feasibility",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Rohtak EV Battery Pack** requires **₹15.0 crore** upfront capex and generates project free cash flows of **₹1.5 cr, ₹3.5 cr, ₹5.5 cr, ₹6.0 cr, and ₹8.5 cr** over Years 1–5 (Year 5 includes residual value). At a **12%** discount rate, what is the project's **NPV** (in ₹ crore)?",
+      "answer": 1.68,
+      "check": "round(npv(0.12, [-15.0, 1.5, 3.5, 5.5, 6.0, 8.5]), 2)",
+      "tolerance": 0.02,
+      "unit": "₹ cr",
+      "hint": "Discount each Year 1–5 cash flow at 12% and subtract ₹15.0 crore initial outlay.",
+      "solutionSteps": [
+        "PV of inflows = 1.5/1.12 + 3.5/1.12^2 + 5.5/1.12^3 + 6.0/1.12^4 + 8.5/1.12^5 = 1.339 + 2.790 + 3.915 + 3.813 + 4.823 = ₹16.68 crore.",
+        "NPV = ₹16.68 crore - ₹15.00 crore = +₹1.68 crore."
+      ],
+      "commonMistake": "Forgetting to discount Year 1–5 flows before summing against ₹15.0 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["npv-feasibility"]
+    },
+    {
+      "id": "m3-feasibility-study-p08",
+      "module": "m3",
+      "topic": "sensitivity",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A project has a base-case **NPV of +₹3.20 crore** on a **₹25.0 crore** initial capex (at 12% hurdle rate). If actual capex overruns by **20%** (with all future cash flows unchanged), what is the **new NPV** (in ₹ crore)?",
+      "answer": -1.8,
+      "check": "round(3.20 - 25.0*0.20, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Capex occurs at t=0 (undiscounted), so a 20% overrun (₹5.0 cr) reduces NPV dollar-for-dollar by ₹5.0 crore.",
+      "solutionSteps": [
+        "Capex overrun = 20% × ₹25.0 crore = ₹5.00 crore at t=0.",
+        "New NPV = ₹3.20 cr - ₹5.00 cr = -₹1.80 crore (project turns unviable)."
+      ],
+      "commonMistake": "Discounting the t=0 capex overrun by 1.12 instead of subtracting it at 1x.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["sensitivity", "capex"]
+    },
+    {
+      "id": "m3-feasibility-study-p09",
+      "module": "m3",
+      "topic": "delay-impact",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A warehouse build costs **₹20.0 crore** at $t=0$ and has a base PV of future cash inflows equal to **₹22.40 crore** (so base NPV = **+₹2.40 crore** at **12%** discount rate). If regulatory permit delays push **every future cash inflow back by exactly 1 full year** (while the ₹20.0 crore outlay stays at $t=0$), what is the **delayed NPV** (in ₹ crore)?",
+      "answer": 0.0,
+      "check": "round(22.40 / 1.12 - 20.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Pushing every future inflow back by 1 year divides the entire PV of inflows (₹22.40 cr) by (1 + 0.12).",
+      "solutionSteps": [
+        "Delaying every inflow by 1 year multiplies their combined PV by 1 / 1.12.",
+        "New PV of inflows = ₹22.40 crore / 1.12 = ₹20.00 crore.",
+        "Delayed NPV = ₹20.00 cr - ₹20.00 cr = ₹0.00 crore (a 1-year delay wipes out the entire +₹2.40 cr buffer)."
+      ],
+      "commonMistake": "Subtracting only 12% of ₹2.40 crore instead of discounting the full ₹22.40 crore PV of inflows by 1 year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["delay-impact", "sensitivity"]
+    },
+    {
+      "id": "m3-feasibility-study-p10",
+      "module": "m3",
+      "topic": "no-go-criteria",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A feasibility model shows **+₹2.1 crore NPV** and **14.5% IRR** (vs 12% WACC) for a ₹45 crore chemical plant. Which finding is the strongest reason to recommend a **No-Go** (or indefinite hold)?",
+      "options": [
+        "State Pollution Control Board (SPCB) rules classify the site as a 'Red' restricted zone, making statutory consent to establish legally unobtainable",
+        "The plant uses straight-line depreciation instead of WDV",
+        "Year 1 utilisation is 50% instead of 100%",
+        "A competing firm also operates in another state 800 km away"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for a non-negotiable regulatory or physical showstopper.",
+      "solutionSteps": [
+        "Feasibility precedes financial return: a project must be legally and physically executable before NPV matters.",
+        "If statutory environmental clearance cannot be legally obtained for the proposed site, the project is infeasible regardless of how attractive the Excel NPV looks."
+      ],
+      "commonMistake": "Assuming financial returns override binding legal or regulatory prohibitions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["no-go-criteria", "regulatory"]
+    },
+    {
+      "id": "m3-feasibility-study-p11",
+      "module": "m3",
+      "topic": "capital-rationing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has **₹30.0 crore** of total capex budget. Project Alpha costs **₹30.0 crore** and delivers **+₹4.5 crore NPV**. Project Beta costs **₹15.0 crore** and delivers **+₹3.0 crore NPV**, and Project Gamma costs **₹15.0 crore** and delivers **+₹2.7 crore NPV**. What is the **Profitability Index (PI)** of Project Alpha?",
+      "answer": 1.15,
+      "check": "round((30.0 + 4.5) / 30.0, 2)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "PI = PV of future cash inflows / Initial investment = (Investment + NPV) / Investment.",
+      "solutionSteps": [
+        "PV of Alpha's inflows = ₹30.0 cr + ₹4.5 cr = ₹34.5 crore.",
+        "PI of Alpha = 34.5 / 30.0 = 1.15x (compared with 1.20x for Beta and 1.18x for Gamma; picking Beta + Gamma yields ₹5.7 cr NPV on the same ₹30 cr budget!)."
+      ],
+      "commonMistake": "Picking Project Alpha just because its standalone NPV (₹4.5 cr) exceeds Beta (₹3.0 cr) or Gamma (₹2.7 cr) individually.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["capital-rationing", "profitability-index"]
+    },
+    {
+      "id": "m3-feasibility-study-p12",
+      "module": "m3",
+      "topic": "report-structure",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the purpose of attaching **Conditions Precedent** (e.g., 'Conditional Go subject to 40% anchor pre-leasing and fixed-price EPC') to a feasibility study recommendation?",
+      "options": [
+        "To prevent releasing full construction capital until the biggest commercial and execution risks identified in the study are de-risked",
+        "To delay writing the financial model until after the plant is built",
+        "To eliminate the need for regulatory permits",
+        "To guarantee 100% utilisation on Day 1"
+      ],
+      "correctIndex": 0,
+      "hint": "Think stage-gated capital release tied to key risk mitigations.",
+      "solutionSteps": [
+        "Large capital projects often fail when capex is released unconditionally before key commercial and engineering risks are locked down.",
+        "A Conditional Go protects capital by requiring management to verify critical assumptions (anchor off-take, turnkey EPC pricing, permits) before breaking ground."
+      ],
+      "commonMistake": "Treating feasibility as a blind binary 'yes/no' without specifying risk-gating conditions.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["report-structure", "risk-mitigation"]
+    },
+    {
+      "id": "m3-feasibility-study-p13",
+      "module": "m3",
+      "topic": "risk-adjusted-npv",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A solar-component line has a **70% probability** of earning **+₹6.0 crore NPV** and a **30% probability** (if import-duty policy shifts adversely) of losing **-₹16.0 crore NPV**. What is the **expected NPV** (in ₹ crore)?",
+      "answer": -0.6,
+      "check": "round(expected_value([6.0, -16.0], [0.70, 0.30]), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Compute (0.70 × 6.0) + (0.30 × -16.0).",
+      "solutionSteps": [
+        "Upside weighted contribution = 0.70 × 6.0 = +₹4.20 crore.",
+        "Downside weighted contribution = 0.30 × (-16.0) = -₹4.80 crore.",
+        "Expected NPV = 4.20 - 4.80 = -₹0.60 crore (No-Go unless tariff risk is hedged)."
+      ],
+      "commonMistake": "Reporting the +₹6.0 crore base case while ignoring the 30% regulatory tail risk.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["risk-adjusted-npv", "no-go-criteria"]
+    },
+    {
+      "id": "m3-feasibility-study-p14",
+      "module": "m3",
+      "topic": "ramp-up-dscr",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A ₹25.0 crore plant is financed with **₹15.0 crore** term debt requiring **₹2.50 crore** of total Year-1 principal + interest debt service. During Year-1 ramp-up (45% utilisation), Year-1 cash flow available for debt service (EBITDA minus cash taxes) is **₹1.80 crore**. What is the Year-1 **Debt Service Coverage Ratio (DSCR)**?",
+      "answer": 0.72,
+      "check": "round(1.80 / 2.50, 2)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "DSCR = Cash flow available for debt service / Total debt service.",
+      "solutionSteps": [
+        "Year-1 DSCR = ₹1.80 crore / ₹2.50 crore = 0.72x.",
+        "Since DSCR is below 1.0x (and typically banks require >= 1.25x), the project needs a 12-month principal moratorium or higher equity funding during Year-1 ramp-up."
+      ],
+      "commonMistake": "Checking only steady-state Year-3 DSCR and missing the Year-1 ramp-up debt-service shortfall.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["ramp-up", "debt-service"]
+    },
+    {
+      "id": "m3-feasibility-study-p15",
+      "module": "m3",
+      "topic": "lease-vs-build",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Instead of spending **₹24.0 crore** upfront to build a warehouse, a logistics firm can lease a built-to-suit facility for **₹3.00 crore/year** (payable at year-end for 5 years, ignoring tax/residual differences for a quick screen). Using a **12%** discount rate, what is the **PV of the 5-year lease payments** (in ₹ crore)?",
+      "answer": 10.81,
+      "check": "round(annuity_pv(3.0, 0.12, 5), 2)",
+      "tolerance": 0.02,
+      "unit": "₹ cr",
+      "hint": "Use the 5-year ordinary annuity PV formula at 12% on ₹3.00 crore/year.",
+      "solutionSteps": [
+        "PV of 5-year ₹3.00 cr/yr annuity at 12% = 3.00 × [1 - (1.12)^(-5)] / 0.12.",
+        "PV factor = 3.60478.",
+        "PV of lease payments = 3.00 × 3.60478 = ₹10.81 crore (leaving capital free and lowering demand risk if market volumes disappoint)."
+      ],
+      "commonMistake": "Multiplying 3.00 × 5 = ₹15.0 crore without discounting future lease payments.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["options-evaluated", "tvm"]
+    },
+    {
+      "id": "m3-feasibility-study-p16",
+      "module": "m3",
+      "topic": "market-feasibility",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a **market feasibility** check for a new 10,000-pallet cold storage in Sonipat, Haryana, total district cold-chain demand is 60,000 pallets and existing players hold 55,000 pallets running at 92% occupancy. What should you test **next** before confirming demand?",
+      "options": [
+        "Whether the existing 55,000 pallets can accommodate our target temperature band (e.g., pharma +2 to +8°C vs potato storage) and whether any rivals have new facilities under construction",
+        "What the promoter's personal dividend payout was last year",
+        "How many pallets are stored in South India",
+        "Whether straight-line depreciation gives a lower tax bill than WDV"
+      ],
+      "correctIndex": 0,
+      "hint": "Cold storage is not fungible across commodities, and future supply additions can crush Day-1 occupancy.",
+      "solutionSteps": [
+        "Potato cold stores cannot serve pharma or frozen dairy without different insulation, racking, and FSSAI/GDP certification.",
+        "Checking temperature-band fit and upcoming competitor capacity pipeline prevents walking into a localised glut."
+      ],
+      "commonMistake": "Treating all regional warehouse capacity as identical and ignoring competitor projects under construction.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["market-feasibility", "cold-chain"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-feasibility-study-q01",
+      "module": "m3",
+      "topic": "feasibility-vs-viability",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which statement accurately captures **feasibility vs viability**?",
+      "options": [
+        "Feasibility tests whether the project can be executed technically, operationally, and legally; viability tests whether it creates net economic value above the hurdle rate",
+        "Viability comes before feasibility and ignores cash flow",
+        "A project with positive NPV is automatically technically and legally feasible",
+        "Feasibility studies are only used for software startups, not physical plants"
+      ],
+      "correctIndex": 0,
+      "hint": "Can it work vs Does it pay.",
+      "solutionSteps": [
+        "Feasibility checks real-world execution constraints (land, engineering, permits, operations).",
+        "Viability checks whether risk-adjusted financial returns exceed the cost of capital."
+      ],
+      "commonMistake": "Assuming financial viability guarantees operational or regulatory feasibility.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["feasibility-vs-viability"]
+    },
+    {
+      "id": "m3-feasibility-study-q02",
+      "module": "m3",
+      "topic": "unit-economics",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A Haryana cold-storage hub has **12,000 pallets** capacity. At **75% occupancy**, contribution per occupied pallet-month is **₹1,000**, and annual fixed operating costs are **₹4.20 crore**. What is steady-state annual **EBITDA** (in ₹ crore)?",
+      "answer": 6.6,
+      "check": "round((12000*0.75*12*1000)/10000000 - 4.20, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Occupied pallets = 9,000; annual contribution = 9,000 × 12 × ₹1,000 = ₹10.80 crore.",
+      "solutionSteps": [
+        "Occupied pallets = 12,000 × 75% = 9,000 pallets.",
+        "Annual contribution = (9,000 × 12 × ₹1,000) / 10^7 = ₹10.80 crore.",
+        "Annual EBITDA = ₹10.80 cr - ₹4.20 cr = ₹6.60 crore."
+      ],
+      "commonMistake": "Forgetting to multiply monthly contribution by 12 months.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["cold-chain", "ebitda"]
+    },
+    {
+      "id": "m3-feasibility-study-q03",
+      "module": "m3",
+      "topic": "break-even",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A **10,000-pallet** facility earns **₹1,500/pallet-month** contribution (max contribution at 100% occupancy = ₹18.00 crore/year). Annual fixed opex is **₹5.40 crore** and annual depreciation is **₹1.80 crore**. What is the **EBIT break-even occupancy** (%)?",
+      "answer": 40.0,
+      "check": "round((5.40 + 1.80) / (10000 * 12 * 1500 / 10000000) * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Required contribution = 5.40 + 1.80 = ₹7.20 crore; divide by ₹18.00 crore.",
+      "solutionSteps": [
+        "Required contribution for EBIT = 0 is ₹5.40 cr + ₹1.80 cr = ₹7.20 crore.",
+        "Max contribution at 100% occupancy = ₹18.00 crore.",
+        "EBIT break-even occupancy = (7.20 / 18.00) × 100 = 40.0%."
+      ],
+      "commonMistake": "Excluding ₹1.80 crore depreciation from EBIT break-even.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["break-even"]
+    },
+    {
+      "id": "m3-feasibility-study-q04",
+      "module": "m3",
+      "topic": "npv-feasibility",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the feasibility cash-flow table below at a **10% discount rate**, calculate the project's **NPV** (in ₹ crore).",
+      "data": {
+        "kind": "table",
+        "title": "Project Cash Flows (₹ cr)",
+        "columns": ["Year", "Cash Flow (₹ cr)"],
+        "rows": [
+          ["Year 0 (Capex)", -18.0],
+          ["Year 1 (Ramp-up)", 2.2],
+          ["Year 2", 4.84],
+          ["Year 3", 6.655],
+          ["Year 4 (incl. Residual)", 14.641]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 3.0,
+      "check": "round(npv(0.10, [-18.0, 2.2, 4.84, 6.655, 14.641]), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Notice each inflow divides cleanly by powers of 1.10: 2.2/1.1 = 2.0, 4.84/1.21 = 4.0, 6.655/1.331 = 5.0, 14.641/1.4641 = 10.0.",
+      "solutionSteps": [
+        "PV of inflows = 2.0 + 4.0 + 5.0 + 10.0 = ₹21.00 crore.",
+        "NPV = ₹21.00 cr - ₹18.00 cr = +₹3.00 crore."
+      ],
+      "commonMistake": "Summing undiscounted cash flows (28.336 - 18.0 = ₹10.34 cr) instead of discounting at 10%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["npv-feasibility"]
+    },
+    {
+      "id": "m3-feasibility-study-q05",
+      "module": "m3",
+      "topic": "sensitivity",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In the project above (**base NPV = +₹3.00 crore** on **₹18.0 crore** Year-0 capex), by what minimum **capex overrun percentage (%)** would NPV drop to zero (assuming future inflows stay ₹21.00 crore PV)?",
+      "answer": 16.67,
+      "check": "round(3.0 / 18.0 * 100, 2)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "NPV hits zero when capex rises by ₹3.0 crore (from ₹18.0 cr to ₹21.0 cr).",
+      "solutionSteps": [
+        "Maximum tolerable capex increase before NPV = 0 is ₹3.00 crore.",
+        "Percentage overrun = (3.00 / 18.00) × 100 = 16.67%."
+      ],
+      "commonMistake": "Dividing ₹3.00 crore by ₹21.00 crore (14.29%) instead of by the ₹18.00 crore base capex.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sensitivity", "capex"]
+    },
+    {
+      "id": "m3-feasibility-study-q06",
+      "module": "m3",
+      "topic": "no-go-criteria",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An investment team presents a **+₹4.0 crore NPV** feasibility model, yet the advisory partner still recommends **No-Go** because the project relies on a 100% single-customer offtake with no take-or-pay floor, and a 10% capex overrun flips NPV negative. Which principle does this demonstrate?",
+      "options": [
+        "Positive deterministic NPV is necessary but not sufficient—fragile margin of safety and unmitigated commercial risk warrant a No-Go or Conditional Go",
+        "NPV should never be used in feasibility studies",
+        "Any project with capex over ₹10 crore should always be rejected",
+        "Customer concentration only matters in software companies"
+      ],
+      "correctIndex": 0,
+      "hint": "Think margin of safety + risk mitigation.",
+      "solutionSteps": [
+        "Base-case NPV only reflects one deterministic path.",
+        "When downside risks (single-customer reliance + thin capex buffer) flip returns negative, recommend No-Go or require take-or-pay contracts and fixed-price EPC as Conditions Precedent."
+      ],
+      "commonMistake": "Treating a base-case positive NPV as an unconditional green light.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["no-go-criteria", "risk-mitigation"]
+    },
+    {
+      "id": "m3-feasibility-study-q07",
+      "module": "m3",
+      "topic": "risk-adjusted-npv",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A cold-chain hub has a **60% chance** of achieving **+₹5.0 crore NPV** and a **40% chance** (if local grid power delays force diesel gensets) of **-₹10.0 crore NPV**. What is the **expected NPV** (in ₹ crore)?",
+      "answer": -1.0,
+      "check": "round(expected_value([5.0, -10.0], [0.60, 0.40]), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Compute (0.60 × 5.0) + (0.40 × -10.0).",
+      "solutionSteps": [
+        "Weight each scenario's NPV by its probability: (0.60 × +5.0) = +₹3.00 crore and (0.40 × -10.0) = -₹4.00 crore.",
+        "Expected NPV = 3.00 - 4.00 = -₹1.00 crore (fails the risk-adjusted financial gate)."
+      ],
+      "commonMistake": "Ignoring the negative sign on the downside NPV.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["risk-adjusted-npv"]
+    },
+    {
+      "id": "m3-feasibility-study-q08",
+      "module": "m3",
+      "topic": "delay-impact",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A ₹40.0 crore plant has a base PV of future operating cash inflows of **₹44.00 crore** (base NPV = +₹4.00 crore at a **10%** hurdle rate). If permitting delays push all future inflows back by **1 year** while capex remains at $t=0$, what is the **new NPV** (in ₹ crore)?",
+      "answer": 0.0,
+      "check": "round(44.0 / 1.10 - 40.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Divide ₹44.00 crore by 1.10, then subtract ₹40.00 crore.",
+      "solutionSteps": [
+        "Shifted PV of inflows = ₹44.00 crore / 1.10 = ₹40.00 crore.",
+        "New NPV = ₹40.00 cr - ₹40.00 cr = ₹0.00 crore."
+      ],
+      "commonMistake": "Thinking a 1-year delay has zero impact on NPV because total nominal rupees didn't change.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["delay-impact"]
+    },
+    {
+      "id": "m3-feasibility-study-q09",
+      "module": "m3",
+      "topic": "report-structure",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What are the **six standard sections** of an executive feasibility study report in logical order?",
+      "options": [
+        "Decision Question -> Approach -> Findings by Dimension -> Options Evaluated -> Recommendation -> Conditions & Next Steps",
+        "Appendix -> Balance Sheet -> Tax Return -> Marketing Slogans -> Summary",
+        "Capex -> Depreciation -> Logo -> Hiring -> Exit",
+        "Problem -> Blame -> Cost Cuts -> Audit -> Close"
+      ],
+      "correctIndex": 0,
+      "hint": "Start with the decision question, examine findings and options, and end with recommendation + conditions.",
+      "solutionSteps": [
+        "Start by framing the exact decision question and research approach, then present findings across all six feasibility dimensions.",
+        "Compare strategic options before delivering an answer-first Go/Conditional/No-Go recommendation with explicit Conditions Precedent."
+      ],
+      "commonMistake": "Presenting only one pre-selected option without comparing alternatives like phased build or leasing.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["report-structure"]
+    },
+    {
+      "id": "m3-feasibility-study-q10",
+      "module": "m3",
+      "topic": "regulatory-feasibility",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When assessing a greenfield agro-food or cold-chain facility in Haryana, which **non-financial checks** are essential before releasing land/construction funds?",
+      "options": [
+        "Change of Land Use (CLU) zoning, State Pollution Control Board (SPCB) consent, confirmed 3-phase substation power sanction, and FSSAI/fire NOCs",
+        "Only the target's historical 3-year dividend payout ratio",
+        "Checking whether the Mumbai Stock Exchange is open on Saturdays",
+        "Confirming the founder's personal share-pledge ratio"
+      ],
+      "correctIndex": 0,
+      "hint": "Focus on land zoning, environmental permits, power utility load, and food/safety licences.",
+      "solutionSteps": [
+        "Greenfield infrastructure in India stalls most frequently on agricultural-to-industrial CLU approvals, SPCB consents, and dedicated electricity feeder capacity.",
+        "Verify all four in the Technical and Regulatory feasibility tracks before committing capital."
+      ],
+      "commonMistake": "Assuming industrial power and land-use permissions arrive automatically after buying a plot.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["regulatory-feasibility", "cold-chain"]
+    }
+  ]
+}

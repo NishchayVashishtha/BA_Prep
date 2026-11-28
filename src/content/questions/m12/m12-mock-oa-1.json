@@ -1,0 +1,1689 @@
+{
+ "lesson": "m12-mock-oa-1",
+ "module": "m12",
+ "practice": [],
+ "quiz": [
+  {
+   "id": "m12-mock-oa-1-q01",
+   "module": "m12",
+   "topic": "Percentages",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "A B2B SaaS firm's quarterly recurring revenue fell by 20% in Q1 and then increased by 35% in Q2. What is the net percentage change from the pre-Q1 baseline?",
+   "options": [
+    "8.0% increase",
+    "15.0% increase",
+    "10.0% increase",
+    "12.5% increase"
+   ],
+   "correctIndex": 0,
+   "check": "successive_pct(-20, 35)",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "Use successive percentage multipliers rather than adding -20% and +35%.",
+   "solutionSteps": [
+    "Take the pre-Q1 baseline as 100.",
+    "After a 20% drop in Q1, revenue becomes 100 * 0.80 = 80.",
+    "After a 35% rise in Q2, revenue becomes 80 * 1.35 = 108, which is an 8.0% net increase."
+   ],
+   "commonMistake": "Adding the two percentages directly (-20 + 35 = +15%) ignores that the 35% growth applies to the smaller Q1 base of 80.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "quant",
+    "percentages",
+    "successive-change"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q02",
+   "module": "m12",
+   "topic": "Ratio & Proportion",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Asha, Bharat, and Charu share an advisory bonus pool in the ratio 3 : 4 : 5. If Bharat receives ₹1,44,000 more than Asha, what is the total bonus pool?",
+   "options": [
+    "₹14,40,000",
+    "₹17,28,000",
+    "₹18,00,000",
+    "₹15,60,000"
+   ],
+   "correctIndex": 1,
+   "check": "144000 * (3 + 4 + 5)",
+   "unit": "₹",
+   "hint": "Find the value of 1 ratio part from the difference between Bharat (4 parts) and Asha (3 parts).",
+   "solutionSteps": [
+    "Bharat minus Asha = 4 - 3 = 1 part = ₹1,44,000.",
+    "Total parts in the pool = 3 + 4 + 5 = 12 parts.",
+    "Total pool = 12 * 1,44,000 = ₹17,28,000."
+   ],
+   "commonMistake": "Dividing ₹1,44,000 by 7 (sum of Asha and Bharat's parts) instead of taking their difference (1 part).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 55,
+   "tags": [
+    "quant",
+    "ratio-proportion"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q03",
+   "module": "m12",
+   "topic": "Profit & Loss",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "A distributor buys 240 units of a component at ₹250 per unit. It sells 150 units at a 20% profit and the remaining 90 units at a 10% loss. What is the overall profit percentage across all 240 units?",
+   "answer": 8.75,
+   "check": "profit_pct(240*250, 150*250*1.2 + 90*250*0.9)",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "Compute the weighted average profit percentage using unit counts (150 and 90 out of 240), since unit cost is identical.",
+   "solutionSteps": [
+    "Total cost = 240 * 250 = ₹60,000.",
+    "Total selling price = (150 * 250 * 1.20) + (90 * 250 * 0.90) = 45,000 + 20,250 = ₹65,250.",
+    "Overall profit % = (65,250 - 60,000) / 60,000 * 100 = 5,250 / 60,000 * 100 = 8.75%."
+   ],
+   "commonMistake": "Taking a simple average of +20% and -10% (+5%) instead of weighting by the number of units sold at each margin.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "quant",
+    "profit-loss",
+    "weighted-average"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q04",
+   "module": "m12",
+   "topic": "Simple & Compound Interest",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "What is the difference (in ₹) between annual compound interest and simple interest on a principal of ₹40,000 at 10% per annum for 3 years?",
+   "answer": 1240,
+   "check": "ci_interest(40000, 0.10, 3) - si(40000, 0.10, 3)",
+   "tolerance": 0.5,
+   "unit": "₹",
+   "hint": "Simple interest is 30% of principal over 3 years; compound interest factor is (1.1)^3 - 1 = 0.331.",
+   "solutionSteps": [
+    "Simple interest = 40,000 * 0.10 * 3 = ₹12,000.",
+    "Compound interest = 40,000 * (1.10^3 - 1) = 40,000 * 0.331 = ₹13,240.",
+    "Difference = 13,240 - 12,000 = ₹1,240 (shortcut: P * r^2 * (3 + r) = 40,000 * 0.01 * 3.1 = 1,240)."
+   ],
+   "commonMistake": "Using the 2-year difference formula P * r^2 (which gives ₹400) instead of accounting for interest-on-interest across all 3 years.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 80,
+   "tags": [
+    "quant",
+    "simple-compound-interest"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q05",
+   "module": "m12",
+   "topic": "Averages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "The average monthly billing of 18 consultants at a firm is ₹4.5 lakh. When 2 senior partners join the roster, the team's average monthly billing rises to ₹4.9 lakh. What is the average monthly billing of the 2 senior partners (in ₹ lakh)?",
+   "options": [
+    "₹8.5 lakh",
+    "₹17.0 lakh",
+    "₹5.3 lakh",
+    "₹8.1 lakh"
+   ],
+   "correctIndex": 0,
+   "check": "(20*4.9 - 18*4.5)/2",
+   "tolerance": 0.05,
+   "unit": "₹ lakh",
+   "hint": "Find the total billing of all 20 members minus the total billing of the original 18, then divide by 2.",
+   "solutionSteps": [
+    "Original total for 18 consultants = 18 * 4.5 = ₹81.0 lakh.",
+    "New total for 20 members = 20 * 4.9 = ₹98.0 lakh.",
+    "Combined billing of the 2 partners = 98.0 - 81.0 = ₹17.0 lakh, so their average is 17.0 / 2 = ₹8.5 lakh."
+   ],
+   "commonMistake": "Reporting the combined billing of both partners (₹17.0 lakh) instead of dividing by 2 to get their average.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "quant",
+    "averages"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q06",
+   "module": "m12",
+   "topic": "Time, Speed & Distance",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Two freight trains of lengths 180 m and 220 m run on parallel tracks in opposite directions at 54 km/h and 36 km/h respectively. How many seconds do they take to completely cross each other?",
+   "options": [
+    "16 seconds",
+    "20 seconds",
+    "80 seconds",
+    "12 seconds"
+   ],
+   "correctIndex": 0,
+   "check": "train_cross_time(180, kmph_to_mps(54), 220, kmph_to_mps(36), False)",
+   "tolerance": 0.05,
+   "unit": "s",
+   "hint": "Total distance is the sum of both lengths; relative speed in opposite directions is the sum of speeds converted to m/s.",
+   "solutionSteps": [
+    "Total distance to clear each other = 180 + 220 = 400 m.",
+    "Relative speed (opposite directions) = 54 + 36 = 90 km/h = 90 * (5/18) = 25 m/s.",
+    "Time = 400 / 25 = 16 seconds."
+   ],
+   "commonMistake": "Subtracting the speeds (54 - 36 = 18 km/h -> 5 m/s, giving 80 s), which applies only when moving in the same direction.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "quant",
+    "time-speed-distance"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q07",
+   "module": "m12",
+   "topic": "Time & Work",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Pipe A can fill a storage tank in 12 hours, Pipe B can fill it in 15 hours, and Pipe C can empty it in 20 hours. All three pipes are opened together for 4 hours, after which Pipe C is closed. How many total hours from the start does it take to fill the tank completely?",
+   "options": [
+    "8 hours",
+    "6 hours",
+    "10 hours",
+    "7.5 hours"
+   ],
+   "correctIndex": 0,
+   "check": "4 + (1 - 4 / pipes_time(12, 15, -20)) * combined_days(12, 15)",
+   "tolerance": 0.05,
+   "unit": "hours",
+   "hint": "Compute the fraction filled in the first 4 hours with all 3 pipes open, then divide the remaining fraction by the combined fill rate of A and B.",
+   "solutionSteps": [
+    "Net hourly rate with A, B, and C open = 1/12 + 1/15 - 1/20 = (5 + 4 - 3)/60 = 6/60 = 1/10 of the tank per hour.",
+    "In 4 hours, fraction filled = 4 * (1/10) = 0.40, leaving 0.60 unfilled.",
+    "With C closed, rate of A + B = 1/12 + 1/15 = 9/60 = 3/20 per hour; remaining time = 0.60 / (3/20) = 4 hours, so total time = 4 + 4 = 8 hours."
+   ],
+   "commonMistake": "Giving only the remaining time after C is closed (4 hours) instead of the total time from the start (8 hours).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 95,
+   "tags": [
+    "quant",
+    "time-and-work",
+    "pipes-cisterns"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q08",
+   "module": "m12",
+   "topic": "Mixtures & Alligation",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A spice trader blends Grade A pepper costing ₹320/kg with Grade B pepper costing ₹470/kg and sells the blend at ₹440/kg to earn a 10% profit. If 40 kg of Grade B pepper is used, how many kg of Grade A pepper are needed?",
+   "options": [
+    "35 kg",
+    "45.7 kg",
+    "30 kg",
+    "28 kg"
+   ],
+   "correctIndex": 0,
+   "check": "40 * alligation(320, 470, cp_from_sp(440, 10))",
+   "tolerance": 0.05,
+   "unit": "kg",
+   "hint": "First convert the ₹440/kg selling price to cost price using the 10% profit margin, then apply alligation.",
+   "solutionSteps": [
+    "Cost price of the blend = 440 / 1.10 = ₹400/kg.",
+    "By alligation, Grade A : Grade B = (470 - 400) : (400 - 320) = 70 : 80 = 7 : 8.",
+    "Since 8 parts correspond to 40 kg of Grade B (5 kg per part), Grade A needed = 7 * 5 = 35 kg."
+   ],
+   "commonMistake": "Using the selling price ₹440/kg directly in the alligation cross instead of converting to the ₹400/kg cost price first.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 80,
+   "tags": [
+    "quant",
+    "mixtures-alligation"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q09",
+   "module": "m12",
+   "topic": "Permutation & Combination",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "A 4-member project squad must be selected from 6 finance analysts and 4 data analysts so that the squad includes at least 2 data analysts. In how many distinct ways can the squad be formed?",
+   "answer": 115,
+   "check": "ncr(4,2)*ncr(6,2) + ncr(4,3)*ncr(6,1) + ncr(4,4)*ncr(6,0)",
+   "tolerance": 0.1,
+   "unit": "ways",
+   "hint": "Break 'at least 2 data analysts' into three disjoint cases: 2, 3, or 4 data analysts.",
+   "solutionSteps": [
+    "Case 1 (2 data, 2 finance): C(4,2) * C(6,2) = 6 * 15 = 90 ways.",
+    "Case 2 (3 data, 1 finance): C(4,3) * C(6,1) = 4 * 6 = 24 ways; Case 3 (4 data, 0 finance): C(4,4) * C(6,0) = 1 way.",
+    "Total ways = 90 + 24 + 1 = 115."
+   ],
+   "commonMistake": "Using C(4,2) * C(8,2) = 168, which double-counts squads with 3 or 4 data analysts.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 85,
+   "tags": [
+    "quant",
+    "permutation-combination"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q10",
+   "module": "m12",
+   "topic": "Probability",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Tray X contains 2 red and 8 blue audit files, while Tray Y contains 3 red and 2 blue audit files. One tray is picked at random (equal probability) and one file is drawn at random. Given that the drawn file is red, what is the probability (in %) that it came from Tray Y?",
+   "options": [
+    "75.0%",
+    "60.0%",
+    "30.0%",
+    "50.0%"
+   ],
+   "correctIndex": 0,
+   "check": "bayes(3/5, 0.5, 0.5*(2/10) + 0.5*(3/5)) * 100",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "Apply Bayes' theorem: divide P(Tray Y and Red) by the total probability P(Red).",
+   "solutionSteps": [
+    "P(Tray X and Red) = 0.5 * (2/10) = 0.10; P(Tray Y and Red) = 0.5 * (3/5) = 0.30.",
+    "Total P(Red) = 0.10 + 0.30 = 0.40.",
+    "P(Tray Y | Red) = 0.30 / 0.40 = 0.75, or 75.0%."
+   ],
+   "commonMistake": "Answering P(Red | Tray Y) = 60.0% instead of the conditional posterior P(Tray Y | Red) = 75.0%.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 95,
+   "tags": [
+    "quant",
+    "probability",
+    "bayes-theorem"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q11",
+   "module": "m12",
+   "topic": "Number System",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "What is the remainder when $3^{54} + 5$ is divided by $8$?",
+   "options": [
+    "6",
+    "4",
+    "2",
+    "0"
+   ],
+   "correctIndex": 0,
+   "check": "(pow(3, 54, 8) + 5) % 8",
+   "unit": "",
+   "hint": "Notice that $3^2 = 9$ leaves a remainder of 1 when divided by 8.",
+   "solutionSteps": [
+    "Since $3^2 = 9 \\equiv 1 \\pmod{8}$, rewrite $3^{54}$ as $(3^2)^{27}$.",
+    "Thus $3^{54} \\equiv 1^{27} = 1 \\pmod{8}$.",
+    "Adding 5 gives $1 + 5 = 6 \\pmod{8}$, so the remainder is 6."
+   ],
+   "commonMistake": "Assuming powers of 3 always leave remainder 3 mod 8, forgetting that even powers of 3 are congruent to 1 mod 8.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "quant",
+    "number-system",
+    "remainders"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q12",
+   "module": "m12",
+   "topic": "Data Sufficiency",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "What was Vindhya Motors' net profit margin (%) in FY25?\n\n**Statement I:** Gross profit was ₹180 crore on revenue of ₹600 crore, and operating expenses excluding depreciation were ₹90 crore.\n\n**Statement II:** Depreciation was ₹20 crore, interest expense was ₹10 crore, other income was zero, and the effective tax rate on positive EBT was 25%.",
+   "options": [
+    "Statement I alone is sufficient, while Statement II alone is not sufficient.",
+    "Statement II alone is sufficient, while Statement I alone is not sufficient.",
+    "Both Statements I and II together are necessary to answer the question.",
+    "Either Statement I alone or Statement II alone is sufficient."
+   ],
+   "correctIndex": 2,
+   "hint": "Trace the income statement from Revenue down to Net Profit and check which statement supplies each missing line.",
+   "solutionSteps": [
+    "Statement I gives Revenue (600), Gross Profit (180), and cash OpEx (90), so EBITDA = 90, but lacks D&A, interest, and tax.",
+    "Statement II gives D&A (20), interest (10), and tax rate (25%), but lacks revenue and EBITDA.",
+    "Combined: EBIT = 90 - 20 = 70, EBT = 60, Net Profit = 60 * 0.75 = ₹45 crore, and margin = 45/600 = 7.5%. Both statements together are required."
+   ],
+   "commonMistake": "Assuming Statement I alone gives operating profit without noticing that depreciation is excluded and supplied only in Statement II.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "quant",
+    "data-sufficiency",
+    "income-statement"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q13",
+   "module": "m12",
+   "topic": "Data Interpretation: Tables",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Refer to the table above. What is the total number of defective units (in thousands) produced across all four plants combined?",
+   "data": {
+    "kind": "table",
+    "title": "Deccan Bearings Ltd: Plant-wise Quarterly Output, Defect Rate & Unit Cost",
+    "columns": [
+     "Plant",
+     "Output (000s)",
+     "Defect Rate (%)",
+     "Unit Cost (₹)"
+    ],
+    "rows": [
+     [
+      "Pune",
+      120,
+      2.5,
+      400
+     ],
+     [
+      "Chennai",
+      150,
+      4.0,
+      360
+     ],
+     [
+      "Hosur",
+      80,
+      1.5,
+      450
+     ],
+     [
+      "Bhiwadi",
+      100,
+      3.0,
+      380
+     ]
+    ],
+    "unit": "Mixed (see headers)"
+   },
+   "options": [
+    "13.2 thousand",
+    "11.0 thousand",
+    "12.4 thousand",
+    "15.0 thousand"
+   ],
+   "correctIndex": 0,
+   "check": "120*0.025 + 150*0.04 + 80*0.015 + 100*0.03",
+   "tolerance": 0.05,
+   "unit": "thousand",
+   "hint": "Multiply each plant's output (in thousands) by its defect percentage, then sum across the four plants.",
+   "solutionSteps": [
+    "Pune: 120 * 2.5% = 3.0 thousand; Chennai: 150 * 4.0% = 6.0 thousand.",
+    "Hosur: 80 * 1.5% = 1.2 thousand; Bhiwadi: 100 * 3.0% = 3.0 thousand.",
+    "Total defective units = 3.0 + 6.0 + 1.2 + 3.0 = 13.2 thousand."
+   ],
+   "commonMistake": "Adding the four defect rates (11.0%) instead of weighting each rate by its plant's output volume.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 65,
+   "tags": [
+    "di",
+    "data-interpretation-tables"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q14",
+   "module": "m12",
+   "topic": "Data Interpretation: Tables",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Refer to the table above. What is the weighted average unit cost (in ₹) across all 450 thousand units produced by Deccan Bearings Ltd? Give your answer to 2 decimal places.",
+   "data": {
+    "kind": "table",
+    "title": "Deccan Bearings Ltd: Plant-wise Quarterly Output, Defect Rate & Unit Cost",
+    "columns": [
+     "Plant",
+     "Output (000s)",
+     "Defect Rate (%)",
+     "Unit Cost (₹)"
+    ],
+    "rows": [
+     [
+      "Pune",
+      120,
+      2.5,
+      400
+     ],
+     [
+      "Chennai",
+      150,
+      4.0,
+      360
+     ],
+     [
+      "Hosur",
+      80,
+      1.5,
+      450
+     ],
+     [
+      "Bhiwadi",
+      100,
+      3.0,
+      380
+     ]
+    ],
+    "unit": "Mixed (see headers)"
+   },
+   "answer": 391.11,
+   "check": "weighted_avg([400, 360, 450, 380], [120, 150, 80, 100])",
+   "tolerance": 0.05,
+   "unit": "₹",
+   "hint": "Total cost across all four plants divided by total units (450 thousand).",
+   "solutionSteps": [
+    "Plant costs (in ₹ thousand): Pune = 120*400 = 48,000; Chennai = 150*360 = 54,000; Hosur = 80*450 = 36,000; Bhiwadi = 100*380 = 38,000.",
+    "Total cost = 48,000 + 54,000 + 36,000 + 38,000 = ₹1,76,000 thousand.",
+    "Weighted average unit cost = 1,76,000 / 450 = ₹391.11."
+   ],
+   "commonMistake": "Taking the unweighted mean of the four unit costs ((400+360+450+380)/4 = ₹397.50), which overweights high-cost, low-volume Hosur.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 95,
+   "tags": [
+    "di",
+    "data-interpretation-tables",
+    "weighted-average"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q15",
+   "module": "m12",
+   "topic": "Data Interpretation: Tables",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Refer to the table above. Next quarter, Pune's unit cost increases by 10% and Chennai cuts its defect rate to 2.0%, while all plant outputs and other defect rates remain unchanged. By what percentage do total defective units across the company fall? (to 2 decimal places)",
+   "data": {
+    "kind": "table",
+    "title": "Deccan Bearings Ltd: Plant-wise Quarterly Output, Defect Rate & Unit Cost",
+    "columns": [
+     "Plant",
+     "Output (000s)",
+     "Defect Rate (%)",
+     "Unit Cost (₹)"
+    ],
+    "rows": [
+     [
+      "Pune",
+      120,
+      2.5,
+      400
+     ],
+     [
+      "Chennai",
+      150,
+      4.0,
+      360
+     ],
+     [
+      "Hosur",
+      80,
+      1.5,
+      450
+     ],
+     [
+      "Bhiwadi",
+      100,
+      3.0,
+      380
+     ]
+    ],
+    "unit": "Mixed (see headers)"
+   },
+   "options": [
+    "22.73% reduction",
+    "50.00% reduction",
+    "29.41% reduction",
+    "18.18% reduction"
+   ],
+   "correctIndex": 0,
+   "check": "-pct_change(13.2, 120*0.025 + 150*0.02 + 80*0.015 + 100*0.03)",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "Pune's unit cost change does not affect defect counts. Compare the drop in Chennai's defective units to the original total of 13.2 thousand.",
+   "solutionSteps": [
+    "Original total defective units = 13.2 thousand (Pune 3.0 + Chennai 6.0 + Hosur 1.2 + Bhiwadi 3.0).",
+    "When Chennai's defect rate drops from 4.0% to 2.0%, Chennai's defects drop from 6.0 to 3.0 thousand (a reduction of 3.0 thousand).",
+    "Percentage reduction = 3.0 / 13.2 * 100 = 22.73%."
+   ],
+   "commonMistake": "Dividing the 3.0 thousand drop by the new total (10.2 thousand -> 29.41%), or reporting Chennai's own 50% defect reduction instead of the company-wide reduction.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 105,
+   "tags": [
+    "di",
+    "data-interpretation-tables"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q16",
+   "module": "m12",
+   "topic": "Data Interpretation: Stacked Bar Charts",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Refer to the chart above. By what percentage did Malabar Consumer Co's total revenue grow from FY22 to FY25?",
+   "data": {
+    "kind": "stacked-bar",
+    "title": "Malabar Consumer Co: Segment Revenue Mix (FY22–FY25)",
+    "columns": [
+     "Year",
+     "Beverages",
+     "Snacks",
+     "Dairy"
+    ],
+    "rows": [
+     [
+      "FY22",
+      180,
+      120,
+      100
+     ],
+     [
+      "FY23",
+      200,
+      150,
+      130
+     ],
+     [
+      "FY24",
+      225,
+      195,
+      180
+     ],
+     [
+      "FY25",
+      240,
+      240,
+      240
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "options": [
+    "80.0%",
+    "44.4%",
+    "180.0%",
+    "50.0%"
+   ],
+   "correctIndex": 0,
+   "check": "pct_change(180+120+100, 240+240+240)",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "Sum the three segments for FY22 and FY25, then compute percentage growth over FY22.",
+   "solutionSteps": [
+    "FY22 total revenue = 180 + 120 + 100 = ₹400 crore.",
+    "FY25 total revenue = 240 + 240 + 240 = ₹720 crore.",
+    "Growth = (720 - 400) / 400 * 100 = 320 / 400 * 100 = 80.0%."
+   ],
+   "commonMistake": "Dividing the ₹320 crore gain by FY25 revenue (720) to get 44.4%, or forgetting to subtract 100% from 720/400.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "di",
+    "data-interpretation-charts"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q17",
+   "module": "m12",
+   "topic": "Data Interpretation: Stacked Bar Charts",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Refer to the chart above. What is the compound annual growth rate (CAGR, in %) of the Dairy segment from FY22 to FY25? Give your answer to 1 decimal place.",
+   "data": {
+    "kind": "stacked-bar",
+    "title": "Malabar Consumer Co: Segment Revenue Mix (FY22–FY25)",
+    "columns": [
+     "Year",
+     "Beverages",
+     "Snacks",
+     "Dairy"
+    ],
+    "rows": [
+     [
+      "FY22",
+      180,
+      120,
+      100
+     ],
+     [
+      "FY23",
+      200,
+      150,
+      130
+     ],
+     [
+      "FY24",
+      225,
+      195,
+      180
+     ],
+     [
+      "FY25",
+      240,
+      240,
+      240
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "answer": 33.9,
+   "check": "cagr(100, 240, 3)*100",
+   "tolerance": 0.1,
+   "unit": "%",
+   "hint": "From FY22 to FY25 there are 3 compounding periods: CAGR = (240 / 100)^(1/3) - 1.",
+   "solutionSteps": [
+    "Dairy revenue: FY22 = ₹100 crore, FY25 = ₹240 crore; number of compounding years = 2025 - 2022 = 3.",
+    "Growth multiple = 240 / 100 = 2.40.",
+    "CAGR = 2.40^(1/3) - 1 = 1.3389 - 1 = 33.9%."
+   ],
+   "commonMistake": "Using 4 years (number of bars) instead of 3 compounding intervals (gives 24.5%), or dividing 140% total growth by 3 (gives 46.7%).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 95,
+   "tags": [
+    "di",
+    "data-interpretation-charts",
+    "cagr"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q18",
+   "module": "m12",
+   "topic": "Data Interpretation: Stacked Bar Charts",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Refer to the chart above. By how many percentage points did the Snacks segment's share of total revenue change from FY22 to FY25? (to 2 decimal places)",
+   "data": {
+    "kind": "stacked-bar",
+    "title": "Malabar Consumer Co: Segment Revenue Mix (FY22–FY25)",
+    "columns": [
+     "Year",
+     "Beverages",
+     "Snacks",
+     "Dairy"
+    ],
+    "rows": [
+     [
+      "FY22",
+      180,
+      120,
+      100
+     ],
+     [
+      "FY23",
+      200,
+      150,
+      130
+     ],
+     [
+      "FY24",
+      225,
+      195,
+      180
+     ],
+     [
+      "FY25",
+      240,
+      240,
+      240
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "options": [
+    "3.33 percentage points",
+    "11.11 percentage points",
+    "100.00 percentage points",
+    "5.00 percentage points"
+   ],
+   "correctIndex": 0,
+   "check": "pct_points(pct(120, 400), pct(240, 720))",
+   "tolerance": 0.05,
+   "unit": "pp",
+   "hint": "Find Snacks' % share in FY22 and in FY25 separately, then subtract FY22 share from FY25 share.",
+   "solutionSteps": [
+    "FY22 Snacks share = 120 / 400 = 30.00%.",
+    "FY25 Snacks share = 240 / 720 = 33.33%.",
+    "Change in share = 33.33% - 30.00% = +3.33 percentage points."
+   ],
+   "commonMistake": "Computing the relative percent growth of the share (3.33 / 30 = 11.11%) instead of the absolute difference in percentage points.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 100,
+   "tags": [
+    "di",
+    "data-interpretation-charts",
+    "percentage-points"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q19",
+   "module": "m12",
+   "topic": "Data Interpretation: Line Charts",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Refer to the line chart above. In which quarter did Satpura FinTech record the largest quarter-on-quarter (QoQ) absolute improvement in operating profit (Revenue minus Operating Cost)?",
+   "data": {
+    "kind": "line",
+    "title": "Satpura FinTech: Quarterly Revenue and Operating Cost",
+    "columns": [
+     "Quarter",
+     "Revenue",
+     "Operating Cost"
+    ],
+    "rows": [
+     [
+      "Q1 FY25",
+      120,
+      135
+     ],
+     [
+      "Q2 FY25",
+      150,
+      145
+     ],
+     [
+      "Q3 FY25",
+      180,
+      156
+     ],
+     [
+      "Q4 FY25",
+      210,
+      168
+     ],
+     [
+      "Q1 FY26",
+      250,
+      185
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "options": [
+    "Q1 FY26",
+    "Q2 FY25",
+    "Q3 FY25",
+    "Q4 FY25"
+   ],
+   "correctIndex": 0,
+   "hint": "Calculate operating profit (Revenue - Cost) for each quarter first, then compare the quarter-to-quarter jumps.",
+   "solutionSteps": [
+    "Operating profit by quarter: Q1 FY25 = -15; Q2 FY25 = +5; Q3 FY25 = +24; Q4 FY25 = +42; Q1 FY26 = +65.",
+    "QoQ improvements: Q2 FY25 = +20; Q3 FY25 = +19; Q4 FY25 = +18; Q1 FY26 = +23.",
+    "The largest QoQ improvement occurred in Q1 FY26 (+₹23 crore)."
+   ],
+   "commonMistake": "Picking Q2 FY25 (+₹20 crore) because it moved from loss to profit, without checking Q1 FY26's +₹23 crore jump.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "di",
+    "data-interpretation-line-charts"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q20",
+   "module": "m12",
+   "topic": "Data Interpretation: Line Charts",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Refer to the line chart above. What is Satpura FinTech's cumulative operating profit (Revenue minus Operating Cost, in ₹ crore) across all five quarters shown?",
+   "data": {
+    "kind": "line",
+    "title": "Satpura FinTech: Quarterly Revenue and Operating Cost",
+    "columns": [
+     "Quarter",
+     "Revenue",
+     "Operating Cost"
+    ],
+    "rows": [
+     [
+      "Q1 FY25",
+      120,
+      135
+     ],
+     [
+      "Q2 FY25",
+      150,
+      145
+     ],
+     [
+      "Q3 FY25",
+      180,
+      156
+     ],
+     [
+      "Q4 FY25",
+      210,
+      168
+     ],
+     [
+      "Q1 FY26",
+      250,
+      185
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "answer": 121,
+   "check": "(120-135) + (150-145) + (180-156) + (210-168) + (250-185)",
+   "tolerance": 0.1,
+   "unit": "₹ crore",
+   "hint": "Remember that Q1 FY25 had an operating loss of ₹15 crore; either sum the 5 quarterly profits or take total 5-quarter revenue minus total 5-quarter cost.",
+   "solutionSteps": [
+    "Total 5-quarter revenue = 120 + 150 + 180 + 210 + 250 = ₹910 crore.",
+    "Total 5-quarter operating cost = 135 + 145 + 156 + 168 + 185 = ₹789 crore.",
+    "Cumulative operating profit = 910 - 789 = ₹121 crore (check: -15 + 5 + 24 + 42 + 65 = 121)."
+   ],
+   "commonMistake": "Treating Q1 FY25's gap as +15 instead of -15 (gives 151), or ignoring Q1 FY25 completely (gives 136).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 80,
+   "tags": [
+    "di",
+    "data-interpretation-line-charts"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q21",
+   "module": "m12",
+   "topic": "Data Interpretation: Line Charts",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Refer to the line chart above. If Satpura FinTech's revenue grows from Q1 FY26 to Q2 FY26 at the same QoQ percentage rate as it did from Q4 FY25 to Q1 FY26, while operating cost stays flat at ₹185 crore, what will be the projected operating profit in Q2 FY26 (in ₹ crore, to 1 decimal place)?",
+   "data": {
+    "kind": "line",
+    "title": "Satpura FinTech: Quarterly Revenue and Operating Cost",
+    "columns": [
+     "Quarter",
+     "Revenue",
+     "Operating Cost"
+    ],
+    "rows": [
+     [
+      "Q1 FY25",
+      120,
+      135
+     ],
+     [
+      "Q2 FY25",
+      150,
+      145
+     ],
+     [
+      "Q3 FY25",
+      180,
+      156
+     ],
+     [
+      "Q4 FY25",
+      210,
+      168
+     ],
+     [
+      "Q1 FY26",
+      250,
+      185
+     ]
+    ],
+    "unit": "₹ crore"
+   },
+   "options": [
+    "₹112.6 crore",
+    "₹105.0 crore",
+    "₹297.6 crore",
+    "₹97.6 crore"
+   ],
+   "correctIndex": 0,
+   "check": "250 * (250 / 210) - 185",
+   "tolerance": 0.1,
+   "unit": "₹ crore",
+   "hint": "Multiply Q1 FY26 revenue (250) by the growth factor (250/210), then subtract ₹185 crore.",
+   "solutionSteps": [
+    "QoQ revenue factor from Q4 FY25 to Q1 FY26 = 250 / 210 = 1.1905 (about +19.05%).",
+    "Projected Q2 FY26 revenue = 250 * (250 / 210) = ₹297.62 crore.",
+    "Projected operating profit = 297.62 - 185 = ₹112.6 crore."
+   ],
+   "commonMistake": "Adding the absolute ₹40 crore revenue jump (giving 290 - 185 = ₹105.0 crore) instead of applying the same percentage growth rate.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 100,
+   "tags": [
+    "di",
+    "data-interpretation-line-charts"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q22",
+   "module": "m12",
+   "topic": "Three-Statement Linkages",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "A manufacturing firm records an additional ₹20 crore of depreciation expense in FY25. Its corporate tax rate is 25%, and CapEx and working capital remain unchanged. What is the net impact on ending cash on the balance sheet?",
+   "options": [
+    "₹5 crore increase (cash rises by ₹5 crore)",
+    "₹15 crore decrease (cash falls by ₹15 crore)",
+    "₹20 crore decrease (cash falls by ₹20 crore)",
+    "₹0 crore (no change because depreciation is non-cash)"
+   ],
+   "correctIndex": 0,
+   "check": "20 * 0.25",
+   "tolerance": 0.01,
+   "unit": "₹ crore",
+   "hint": "Depreciation reduces taxable income and taxes paid, while being added back in full on the cash flow statement.",
+   "solutionSteps": [
+    "On the income statement, EBIT and EBT fall by ₹20 crore; tax falls by 20 * 25% = ₹5 crore, so Net Income falls by ₹15 crore.",
+    "On the cash flow statement (CFO), start with -₹15 crore Net Income and add back +₹20 crore non-cash depreciation.",
+    "Net CFO and ending cash increase by +₹5 crore (the depreciation tax shield)."
+   ],
+   "commonMistake": "Thinking cash is unchanged because depreciation is non-cash, forgetting the real ₹5 crore cash tax savings.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "accounting",
+    "three-statements",
+    "linkages"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q23",
+   "module": "m12",
+   "topic": "Three-Statement Linkages",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "On the final day of FY25, a trading firm purchases ₹50 crore of inventory entirely on supplier credit (Accounts Payable) and immediately sells ₹30 crore of that inventory for ₹45 crore in cash. Assuming a 30% tax rate paid in cash and no other changes, what is the net change in Cash from these transactions?",
+   "options": [
+    "₹40.5 crore increase",
+    "₹10.5 crore increase",
+    "₹45.0 crore increase",
+    "₹5.0 crore decrease"
+   ],
+   "correctIndex": 0,
+   "check": "(45 - 30)*(1 - 0.30) - (50 - 30) + 50",
+   "tolerance": 0.05,
+   "unit": "₹ crore",
+   "hint": "Trace both direct cash movements (₹45 cr cash collected minus tax on ₹15 cr profit) and indirect CFO reconciliation.",
+   "solutionSteps": [
+    "Income statement: Revenue = +45, COGS = -30, Pre-tax profit = +15, Tax (30%) = -4.5, Net Income = +10.5 crore.",
+    "Working capital changes: Inventory rises by 50 - 30 = +₹20 crore (cash outflow -20); Accounts Payable rises by +₹50 crore (cash inflow +50).",
+    "CFO = Net Income (10.5) - ΔInventory (20) + ΔAP (50) = +₹40.5 crore (check: ₹45 cr cash collected minus ₹4.5 cr cash tax = ₹40.5 cr)."
+   ],
+   "commonMistake": "Stopping at Net Income (₹10.5 crore) and ignoring that the ₹50 crore purchase was financed on supplier credit rather than cash.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 95,
+   "tags": [
+    "accounting",
+    "three-statements",
+    "working-capital"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q24",
+   "module": "m12",
+   "topic": "Working Capital & CCC",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Godavari Agro reports FY25 Revenue of ₹1,825 crore, COGS of ₹1,095 crore, Accounts Receivable of ₹200 crore, Inventory of ₹150 crore, and Accounts Payable of ₹120 crore. Using a 365-day year, what is its Cash Conversion Cycle (CCC) in days?",
+   "answer": 50,
+   "check": "ccc(dso(200, 1825, 365), dio(150, 1095, 365), dpo(120, 1095, 365))",
+   "tolerance": 0.1,
+   "unit": "days",
+   "hint": "CCC = DSO + DIO - DPO. Use Revenue as the denominator for DSO, and COGS for DIO and DPO.",
+   "solutionSteps": [
+    "DSO = (200 / 1,825) * 365 = 40 days.",
+    "DIO = (150 / 1,095) * 365 = 50 days; DPO = (120 / 1,095) * 365 = 40 days.",
+    "CCC = 40 + 50 - 40 = 50 days."
+   ],
+   "commonMistake": "Using Revenue instead of COGS in the denominator for DIO and DPO, or adding DPO instead of subtracting it.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 80,
+   "tags": [
+    "accounting",
+    "working-capital-ccc"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q25",
+   "module": "m12",
+   "topic": "Ratio Analysis & DuPont",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Aravalli Packaging has a Net Profit Margin of 8%, an Asset Turnover of 1.5x, and an Equity Multiplier (Assets / Equity) of 2.5x. Using the 3-step DuPont identity, what is its Return on Equity (ROE)?",
+   "options": [
+    "30.0%",
+    "12.0%",
+    "20.0%",
+    "16.0%"
+   ],
+   "correctIndex": 0,
+   "check": "dupont(8, 100, 100/1.5, (100/1.5)/2.5)[3]*100",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "ROE = Net Margin * Asset Turnover * Equity Multiplier.",
+   "solutionSteps": [
+    "Write the 3-step DuPont formula: ROE = (Net Income / Revenue) * (Revenue / Assets) * (Assets / Equity).",
+    "Multiply the three components: 8% * 1.5 * 2.5.",
+    "= 12% * 2.5 = 30.0%."
+   ],
+   "commonMistake": "Multiplying only Net Margin by Asset Turnover (8% * 1.5 = 12.0%), which gives Return on Assets (ROA) instead of ROE.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 55,
+   "tags": [
+    "accounting",
+    "dupont",
+    "ratios"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q26",
+   "module": "m12",
+   "topic": "CAPM & WACC",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Chambal Infra has a market value of equity of ₹600 crore (cost of equity = 14%) and market value of debt of ₹400 crore (pre-tax cost of debt = 10%). If the marginal corporate tax rate is 30%, what is the company's WACC in percent?",
+   "answer": 11.2,
+   "check": "wacc(600, 400, 0.14, 0.10, 0.30)*100",
+   "tolerance": 0.05,
+   "unit": "%",
+   "hint": "WACC = (E/V)*Re + (D/V)*Rd*(1 - tax). Remember to apply the tax shield only to debt.",
+   "solutionSteps": [
+    "Total capital V = 600 + 400 = ₹1,000 crore, so equity weight = 0.60 and debt weight = 0.40.",
+    "After-tax cost of debt = 10% * (1 - 0.30) = 7.0%.",
+    "WACC = (0.60 * 14%) + (0.40 * 7.0%) = 8.4% + 2.8% = 11.2%."
+   ],
+   "commonMistake": "Forgetting the tax shield on debt (0.6*14 + 0.4*10 = 12.4%), or multiplying equity cost by (1 - tax) as well.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "finance",
+    "wacc"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q27",
+   "module": "m12",
+   "topic": "DCF & Terminal Value",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "In a DCF valuation, a firm's Year 3 Free Cash Flow to Firm (FCFF) is ₹100 crore, its WACC is 12%, and its perpetual growth rate after Year 3 is 4%. Using the Gordon Growth method, what is the Present Value today (t = 0) of the Terminal Value alone? (in ₹ crore, to 1 decimal place)",
+   "options": [
+    "₹925.3 crore",
+    "₹1,300.0 crore",
+    "₹889.7 crore",
+    "₹1,036.4 crore"
+   ],
+   "correctIndex": 0,
+   "check": "tv_gordon(100, 0.12, 0.04)/(1.12**3)",
+   "tolerance": 0.1,
+   "unit": "₹ crore",
+   "hint": "First compute TV at Year 3 as FCFF3*(1+g)/(WACC-g), then discount that Year-3 TV back 3 years at 12%.",
+   "solutionSteps": [
+    "Terminal Value at end of Year 3 = 100 * (1 + 0.04) / (0.12 - 0.04) = 104 / 0.08 = ₹1,300.0 crore.",
+    "Discount back 3 years at 12%: 1,300 / (1.12)^3 = 1,300 / 1.404928.",
+    "PV of Terminal Value = ₹925.3 crore."
+   ],
+   "commonMistake": "Reporting the undiscounted Year-3 Terminal Value (₹1,300.0 crore), or omitting (1 + g) in the numerator (gives ₹889.7 crore).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 95,
+   "tags": [
+    "finance",
+    "dcf",
+    "terminal-value"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q28",
+   "module": "m12",
+   "topic": "Enterprise Value Bridge",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Narmada Steel has an equity market capitalization of ₹3,200 crore, total debt of ₹950 crore, cash & marketable securities of ₹300 crore, minority interest of ₹150 crore, and preferred stock of ₹100 crore. What is its Enterprise Value (EV)?",
+   "options": [
+    "₹4,100 crore",
+    "₹3,850 crore",
+    "₹4,700 crore",
+    "₹3,950 crore"
+   ],
+   "correctIndex": 0,
+   "check": "ev_from_equity(3200, 950, 300, 150, 100)",
+   "tolerance": 0.1,
+   "unit": "₹ crore",
+   "hint": "EV = Market Cap + Total Debt + Minority Interest + Preferred Stock - Cash.",
+   "solutionSteps": [
+    "Add all non-common capital claims to Market Cap: 3,200 + 950 (debt) + 150 (minority interest) + 100 (preferred) = ₹4,400 crore.",
+    "Subtract cash & marketable securities: 4,400 - 300 = ₹4,100 crore."
+   ],
+   "commonMistake": "Omitting minority interest and preferred stock (gives ₹3,850 crore), or adding cash instead of subtracting it (gives ₹4,700 crore).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 65,
+   "tags": [
+    "finance",
+    "ev-bridge"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q29",
+   "module": "m12",
+   "topic": "Excel Core Functions",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "In an Excel sheet, range `A2:A6` contains `{\"Ops\", \"Sales\", \"Ops\", \"Finance\", \"Ops\"}` and range `B2:B6` contains `{40, 55, 60, 30, 25}`. What value does `=SUMIFS(B2:B6, A2:A6, \"Ops\", B2:B6, \">30\")` return?",
+   "options": [
+    "100",
+    "125",
+    "155",
+    "60"
+   ],
+   "correctIndex": 0,
+   "check": "sum(b for a, b in zip(['Ops','Sales','Ops','Finance','Ops'], [40,55,60,30,25]) if a == 'Ops' and b > 30)",
+   "unit": "",
+   "hint": "SUMIFS applies an AND condition across all criteria pairs: department must be Ops AND value must be strictly greater than 30.",
+   "solutionSteps": [
+    "Check rows where column A equals \"Ops\": row 2 (40), row 4 (60), and row 6 (25).",
+    "Filter further for column B > 30: row 2 (40) and row 4 (60) pass; row 6 (25) fails.",
+    "Sum the qualifying values: 40 + 60 = 100."
+   ],
+   "commonMistake": "Summing all Ops rows including 25 (gives 125), or treating the two criteria as OR instead of AND.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "excel",
+    "sumifs"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q30",
+   "module": "m12",
+   "topic": "Excel Shortcuts & Lookups",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "While editing an Excel formula, which key toggles absolute/relative cell references (`$A$1`, `A$1`, `$A1`, `A1`), and which lookup pattern avoids breaking when a new column is inserted inside the lookup table?",
+   "options": [
+    "F4; INDEX/MATCH",
+    "F2; VLOOKUP with column index number",
+    "Ctrl+Shift+L; HLOOKUP with exact match",
+    "Alt+=; OFFSET with fixed column integer"
+   ],
+   "correctIndex": 0,
+   "hint": "F2 enters cell edit mode; look for the key that cycles dollar signs ($) and the lookup pair that references the return column directly.",
+   "solutionSteps": [
+    "Pressing F4 inside the formula bar cycles through $A$1, A$1, $A1, and A1.",
+    "INDEX(return_range, MATCH(key, lookup_range, 0)) references the return range directly instead of hardcoding a column count, so inserting a column inside the table does not break it."
+   ],
+   "commonMistake": "Confusing F2 (edit active cell) with F4 (toggle absolute reference), or assuming a hardcoded VLOOKUP column index updates automatically on column insertion.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "excel",
+    "shortcuts",
+    "index-match"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q31",
+   "module": "m12",
+   "topic": "Number Series",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Find the missing term in the series: `7, 15, 31, 63, ?, 255`",
+   "options": [
+    "127",
+    "126",
+    "125",
+    "95"
+   ],
+   "correctIndex": 0,
+   "check": "63*2 + 1",
+   "unit": "",
+   "hint": "Compare each term with twice the preceding term (or inspect the doubling differences).",
+   "solutionSteps": [
+    "Each term equals 2 times the previous term plus 1: 7*2+1=15, 15*2+1=31, 31*2+1=63.",
+    "Missing term = 63 * 2 + 1 = 127 (check next term: 127 * 2 + 1 = 255)."
+   ],
+   "commonMistake": "Doubling 63 without adding 1 (gives 126), or adding the previous gap 32 again (gives 95).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "logical-reasoning",
+    "number-series"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q32",
+   "module": "m12",
+   "topic": "Coding-Decoding",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "In a certain code language, `CAT` is coded as `57` and `BOND` is coded as `73`. Using the same rule, what is the numeric code for `DEBT`?",
+   "answer": 77,
+   "check": "sum(27 - (ord(c) - 64) for c in 'DEBT')",
+   "tolerance": 0.1,
+   "unit": "",
+   "hint": "Check the reverse alphabetical positions (A = 26, B = 25, ..., Z = 1) and sum them.",
+   "solutionSteps": [
+    "Reverse position = 27 - standard position (A=26, ..., Z=1). Check CAT: 24 + 26 + 7 = 57; BOND: 25 + 12 + 13 + 23 = 73.",
+    "For DEBT: D = 27 - 4 = 23; E = 27 - 5 = 22; B = 27 - 2 = 25; T = 27 - 20 = 7.",
+    "Sum = 23 + 22 + 25 + 7 = 77."
+   ],
+   "commonMistake": "Summing forward positions (4 + 5 + 2 + 20 = 31) without checking how CAT gives 57.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "logical-reasoning",
+    "coding-decoding"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q33",
+   "module": "m12",
+   "topic": "Blood Relations",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Vikram (male) is the father of Priya (female) and Arjun (male). Priya is married to Kabir (male). Rohan (male) is the son of Arjun. Neha (female) is the only sister of Kabir. How is Kabir related to Rohan?",
+   "options": [
+    "Uncle (paternal aunt's husband)",
+    "Brother-in-law",
+    "Cousin",
+    "Grandfather"
+   ],
+   "correctIndex": 0,
+   "hint": "Trace Rohan's parent (Arjun) and Arjun's sibling (Priya), then see who Priya is married to.",
+   "solutionSteps": [
+    "Arjun is Rohan's father, and Priya is Arjun's sister, making Priya Rohan's paternal aunt.",
+    "Kabir is married to Priya, so Kabir is Rohan's uncle (paternal aunt's husband). Neha is irrelevant extra information."
+   ],
+   "commonMistake": "Getting distracted by Neha and trying to trace Kabir's side of the family instead of Rohan's direct link through Priya.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 70,
+   "tags": [
+    "logical-reasoning",
+    "blood-relations"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q34",
+   "module": "m12",
+   "topic": "Direction Sense",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "numeric",
+   "question": "Meera walks 12 km east from her office, turns left and walks 5 km, turns left again and walks 24 km, and finally turns right and walks 4 km. What is the straight-line distance (in km) between her office and her final position?",
+   "answer": 15,
+   "check": "math.hypot(12 - 24, 5 + 4)",
+   "tolerance": 0.1,
+   "unit": "km",
+   "hint": "Track net East-West and North-South displacements separately, then apply Pythagoras.",
+   "solutionSteps": [
+    "12 km East -> (12, 0); left (North) 5 km -> (12, 5); left (West) 24 km -> (-12, 5); right (North) 4 km -> (-12, 9).",
+    "Net displacement: 12 km West and 9 km North.",
+    "Straight-line distance = sqrt(12^2 + 9^2) = sqrt(144 + 81) = sqrt(225) = 15 km."
+   ],
+   "commonMistake": "Turning South instead of North on the final right turn from facing West (which gives 1 km North and sqrt(145) km).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 75,
+   "tags": [
+    "logical-reasoning",
+    "direction-sense"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q35",
+   "module": "m12",
+   "topic": "Seating Arrangement",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Six analysts — Amit, Bhavna, Chirag, Divya, Esha, and Farhan — sit around a circular table facing the center.\n\n**Clues:**\n(1) Amit sits directly opposite Divya.\n(2) Bhavna sits immediately to the right of Amit.\n(3) Esha sits immediately between Bhavna and Divya.\n(4) Farhan does not sit next to Amit.\n\nWho sits directly opposite Bhavna?",
+   "options": [
+    "Farhan",
+    "Chirag",
+    "Esha",
+    "Divya"
+   ],
+   "correctIndex": 0,
+   "hint": "Place Amit and Divya opposite each other, put Bhavna to Amit's immediate right, then fill the seat between Bhavna and Divya.",
+   "solutionSteps": [
+    "Label seats 0 to 5 counter-clockwise (so moving +1 is to a seated person's right). Put Amit at 0 -> Divya is opposite at 3.",
+    "Bhavna is immediately right of Amit -> seat 1. Esha is between Bhavna (1) and Divya (3) -> seat 2.",
+    "Remaining seats are 4 and 5. Since Farhan is not next to Amit (0), Farhan takes seat 4 and Chirag takes seat 5. Opposite Bhavna (1) is seat 4 = Farhan."
+   ],
+   "commonMistake": "Reversing left and right when facing the center, or forgetting that opposite seats on a 6-person circle are 3 steps apart.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 70,
+   "tags": [
+    "logical-reasoning",
+    "seating-arrangement"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q36",
+   "module": "m12",
+   "topic": "Seating Arrangement",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Six analysts — Amit, Bhavna, Chirag, Divya, Esha, and Farhan — sit around a circular table facing the center.\n\n**Clues:**\n(1) Amit sits directly opposite Divya.\n(2) Bhavna sits immediately to the right of Amit.\n(3) Esha sits immediately between Bhavna and Divya.\n(4) Farhan does not sit next to Amit.\n\nWho sits immediately to the left of Amit?",
+   "options": [
+    "Chirag",
+    "Farhan",
+    "Bhavna",
+    "Esha"
+   ],
+   "correctIndex": 0,
+   "hint": "Use the completed circular order from Clue (4): only one person can sit in the seat next to Amit on his left.",
+   "solutionSteps": [
+    "From Clue (2), Bhavna occupies the seat immediately to Amit's right.",
+    "Clue (4) states Farhan does not sit next to Amit, so Farhan cannot take Amit's immediate left seat.",
+    "With Divya opposite and Esha between Bhavna and Divya, the only person left for Amit's immediate left is Chirag."
+   ],
+   "commonMistake": "Picking Bhavna (who is to Amit's immediate right) or Farhan (violating Clue 4).",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 65,
+   "tags": [
+    "logical-reasoning",
+    "seating-arrangement"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q37",
+   "module": "m12",
+   "topic": "Seating Arrangement",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Six analysts — Amit, Bhavna, Chirag, Divya, Esha, and Farhan — sit around a circular table facing the center.\n\n**Clues:**\n(1) Amit sits directly opposite Divya.\n(2) Bhavna sits immediately to the right of Amit.\n(3) Esha sits immediately between Bhavna and Divya.\n(4) Farhan does not sit next to Amit.\n\nIf Bhavna and Farhan swap seats, who sits between Esha and Amit after the swap?",
+   "options": [
+    "Farhan",
+    "Bhavna",
+    "Chirag",
+    "Divya"
+   ],
+   "correctIndex": 0,
+   "hint": "Originally Bhavna sat between Amit and Esha. Check who moves into Bhavna's original seat.",
+   "solutionSteps": [
+    "Before the swap, the counter-clockwise order is Amit (0), Bhavna (1), Esha (2), Divya (3), Farhan (4), Chirag (5).",
+    "Notice that seat 1 (originally Bhavna) lies directly between Amit (0) and Esha (2).",
+    "When Bhavna and Farhan swap seats, Farhan moves into seat 1, so Farhan now sits between Esha and Amit."
+   ],
+   "commonMistake": "Answering Bhavna based on the original layout without applying the swap.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "logical-reasoning",
+    "seating-arrangement"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q38",
+   "module": "m12",
+   "topic": "Syllogisms",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "**Statements:**\n(1) All startups are risky.\n(2) Some risky ventures are profitable.\n(3) No profitable venture is ignored.\n\n**Conclusions:**\nI. Some startups are profitable.\nII. Some risky ventures are not ignored.\nIII. No startup is ignored.\n\nWhich option logically follows?",
+   "options": [
+    "Only conclusion II follows",
+    "Only conclusions I and II follow",
+    "Only conclusions II and III follow",
+    "None of the conclusions follows"
+   ],
+   "correctIndex": 0,
+   "hint": "Check if the 'profitable' circle must overlap 'startups' (not forced), and trace the overlap between 'risky' and 'profitable' through statement (3).",
+   "solutionSteps": [
+    "Conclusion I is not forced: the profitable risky ventures could all lie outside the startups circle.",
+    "Conclusion II follows: by (2), at least some ventures are both risky and profitable; by (3), none of those profitable ventures are ignored, so some risky ventures are not ignored.",
+    "Conclusion III is not forced because unprofitable startups can be ignored. Therefore, only conclusion II follows."
+   ],
+   "commonMistake": "Assuming 'All A are B' and 'Some B are C' implies 'Some A are C' (Conclusion I), which is a classic undistributed-middle fallacy.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 85,
+   "tags": [
+    "logical-reasoning",
+    "syllogisms"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q39",
+   "module": "m12",
+   "topic": "Reading Comprehension: Main Idea",
+   "priority": "P0",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Read the passage and answer the question.\n\n**Passage:** Mid-sized cold-storage operators across western India are gradually pivoting away from single-crop potato warehousing toward multi-temperature hubs serving pharmaceuticals and quick-commerce grocers. Single-crop storage leaves chambers idle for four months a year and exposes operators to steep price swings when harvests glut local mandis. Multi-chamber facilities, by contrast, command higher realized tariffs per cubic foot and maintain steadier year-round utilization. Yet the transition is capital-intensive: retrofitting old ammonia plants with precision humidity sensors and backup power generators often costs 35% to 45% of original facility outlay, while industrial electricity tariffs squeeze operating margins. Consequently, lenders increasingly require operators to sign three-year take-or-pay anchor contracts with distributors before releasing expansion debt. Analysts expect well-capitalized regional chains to consolidate fragmented single-asset owners over the next five years.\n\nWhat is the primary purpose of the passage?",
+   "options": [
+    "To explain why regional cold-storage operators are shifting toward multi-temperature hubs and the financial hurdles involved",
+    "To argue that potato farming in western India is no longer profitable for local distributors",
+    "To criticize banks for refusing to lend to the agricultural warehousing sector",
+    "To compare the energy efficiency of ammonia cooling systems against solar generators"
+   ],
+   "correctIndex": 0,
+   "hint": "Look for the option that captures both the strategic shift described in the first half and the capital/financing constraints in the second half.",
+   "solutionSteps": [
+    "The first half explains the shift from single-crop potato storage to multi-temperature pharma and quick-commerce hubs to raise utilization.",
+    "The second half details retrofit capex, power tariffs, and lenders' take-or-pay contract requirements.",
+    "Option A summarizes both halves accurately without exaggerating or inventing claims."
+   ],
+   "commonMistake": "Choosing an overly narrow detail (potato profitability or energy efficiency) or an unsupported criticism of banks.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 70,
+   "tags": [
+    "verbal",
+    "reading-comprehension"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q40",
+   "module": "m12",
+   "topic": "Reading Comprehension: Detail & Inference",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Read the passage and answer the question.\n\n**Passage:** Mid-sized cold-storage operators across western India are gradually pivoting away from single-crop potato warehousing toward multi-temperature hubs serving pharmaceuticals and quick-commerce grocers. Single-crop storage leaves chambers idle for four months a year and exposes operators to steep price swings when harvests glut local mandis. Multi-chamber facilities, by contrast, command higher realized tariffs per cubic foot and maintain steadier year-round utilization. Yet the transition is capital-intensive: retrofitting old ammonia plants with precision humidity sensors and backup power generators often costs 35% to 45% of original facility outlay, while industrial electricity tariffs squeeze operating margins. Consequently, lenders increasingly require operators to sign three-year take-or-pay anchor contracts with distributors before releasing expansion debt. Analysts expect well-capitalized regional chains to consolidate fragmented single-asset owners over the next five years.\n\nAccording to the passage, why do lenders insist on three-year take-or-pay anchor contracts before funding retrofits?",
+   "options": [
+    "High retrofit capex and electricity tariff pressure make predictable revenue necessary before taking on debt",
+    "Quick-commerce grocers refuse to store goods in facilities older than three years",
+    "Single-crop potato farmers demand multi-year price guarantees from warehouses",
+    "Ammonia refrigeration plants must be replaced completely every thirty-six months"
+   ],
+   "correctIndex": 0,
+   "hint": "Look at the word 'Consequently' in the passage and trace what immediately precedes it.",
+   "solutionSteps": [
+    "The sentence before 'Consequently' notes that retrofitting costs 35%–45% of original outlay and electricity tariffs squeeze margins.",
+    "Take-or-pay anchor contracts lock in committed utilization and cash flows to service the expansion debt.",
+    "Options B, C, and D contradict or fabricate details not in the text."
+   ],
+   "commonMistake": "Selecting plausible-sounding industry statements (Option C or D) that are never mentioned in the passage.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 75,
+   "tags": [
+    "verbal",
+    "reading-comprehension"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q41",
+   "module": "m12",
+   "topic": "Reading Comprehension: Inference & Logic",
+   "priority": "P0",
+   "difficulty": "hard",
+   "type": "mcq",
+   "question": "Read the passage and answer the question.\n\n**Passage:** Mid-sized cold-storage operators across western India are gradually pivoting away from single-crop potato warehousing toward multi-temperature hubs serving pharmaceuticals and quick-commerce grocers. Single-crop storage leaves chambers idle for four months a year and exposes operators to steep price swings when harvests glut local mandis. Multi-chamber facilities, by contrast, command higher realized tariffs per cubic foot and maintain steadier year-round utilization. Yet the transition is capital-intensive: retrofitting old ammonia plants with precision humidity sensors and backup power generators often costs 35% to 45% of original facility outlay, while industrial electricity tariffs squeeze operating margins. Consequently, lenders increasingly require operators to sign three-year take-or-pay anchor contracts with distributors before releasing expansion debt. Analysts expect well-capitalized regional chains to consolidate fragmented single-asset owners over the next five years.\n\nWhich development would most weaken the analysts' prediction of consolidation by well-capitalized regional chains?",
+   "options": [
+    "State governments introduce subsidized low-cost credit and power rebates exclusively for standalone single-asset cold-storage owners",
+    "Quick-commerce grocers expand into ten more tier-2 cities across western India",
+    "Industrial electricity tariffs rise by another 15% over the next two years",
+    "Pharmaceutical distributors require stricter temperature-logging audits from storage partners"
+   ],
+   "correctIndex": 0,
+   "hint": "Ask what currently drives consolidation (small owners cannot afford retrofit capex or power squeeze) and pick what removes that disadvantage.",
+   "solutionSteps": [
+    "Analysts expect consolidation because single-asset owners struggle with the heavy retrofit capex (35%–45%) and electricity costs.",
+    "Subsidized credit and power rebates targeted exclusively at standalone single-asset owners let them upgrade independently rather than selling out to regional chains.",
+    "Options B, C, and D increase capital/compliance pressure and would actually strengthen the consolidation thesis."
+   ],
+   "commonMistake": "Choosing Option C (rising power tariffs), which accelerates consolidation by squeezing smaller players further rather than weakening it.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 85,
+   "tags": [
+    "verbal",
+    "reading-comprehension",
+    "critical-reasoning"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q42",
+   "module": "m12",
+   "topic": "Sentence Correction",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Which option best corrects the following sentence?\n\n\"Having reviewed the quarterly variance report, the revised forecast was submitted by the analyst to both the finance head and the COO.\"",
+   "options": [
+    "Having reviewed the quarterly variance report, the analyst submitted the revised forecast to both the finance head and the COO.",
+    "Having reviewed the quarterly variance report, the revised forecast had been submitted by the analyst to both the finance head and the COO.",
+    "Reviewing the quarterly variance report, the revised forecast was submitted by the analyst to the finance head as well as the COO.",
+    "Having reviewed the quarterly variance report, both the finance head and the COO received the revised forecast from the analyst."
+   ],
+   "correctIndex": 0,
+   "hint": "Check the opening participial modifier: who actually reviewed the report?",
+   "solutionSteps": [
+    "'Having reviewed the quarterly variance report' must modify the person who performed the review ('the analyst'), not 'the revised forecast' or 'the finance head and the COO'.",
+    "Option A places 'the analyst' immediately after the comma and keeps the active voice clean and concise.",
+    "Options B, C, and D retain the dangling modifier."
+   ],
+   "commonMistake": "Fixing only the tense or 'both...and' phrasing while leaving the dangling modifier ('Having reviewed..., the revised forecast...').",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 65,
+   "tags": [
+    "verbal",
+    "sentence-correction",
+    "modifiers"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q43",
+   "module": "m12",
+   "topic": "Para Jumble",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Arrange the following four sentences into a logical paragraph:\n\n**P:** This mismatch forces distributors to fund the timing gap through costly short-term working capital lines.\n**Q:** In regional FMCG distribution, headline revenue growth often masks tightening liquidity.\n**R:** Shifting sales incentives from gross billing to cash collected typically shortens receivables cycles within two quarters.\n**S:** Field teams chasing quarter-end volume targets routinely extend 60-day credit to retailers while suppliers still demand payment in 15 days.\n\nWhich sequence is correct?",
+   "options": [
+    "Q - S - P - R",
+    "S - Q - P - R",
+    "Q - P - S - R",
+    "P - Q - S - R"
+   ],
+   "correctIndex": 0,
+   "hint": "Identify the broad opening thesis, then the concrete cause, then the financial consequence ('This mismatch'), and finally the remedy.",
+   "solutionSteps": [
+    "Q introduces the central claim: revenue growth can mask tight liquidity.",
+    "S explains how this happens operationally (60-day receivables vs 15-day payables); P ('This mismatch') refers directly to that 60-vs-15-day gap in S.",
+    "R closes with the actionable fix (tying incentives to cash collected). Order: Q - S - P - R."
+   ],
+   "commonMistake": "Placing P before S, which leaves 'This mismatch' with no clear antecedent.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 80,
+   "tags": [
+    "verbal",
+    "para-jumble"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q44",
+   "module": "m12",
+   "topic": "SQL Output Reading",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Consider the `invoices` table below and the SQL query that follows.\n\n| id | client | amount | status |\n|---|---|---|---|\n| 1 | Alpha | 400 | Paid |\n| 2 | Alpha | NULL | Paid |\n| 3 | Alpha | 200 | Pending |\n| 4 | Beta | 500 | Paid |\n| 5 | Beta | 300 | Paid |\n| 6 | Gamma | 900 | Pending |\n\n```sql\nSELECT client, SUM(amount) AS total\nFROM invoices\nWHERE status = 'Paid'\nGROUP BY client\nHAVING COUNT(*) >= 2;\n```\n\nWhat is the value of `total` returned for `Alpha`?",
+   "options": [
+    "400 (NULL is ignored by SUM, but counted by COUNT(*))",
+    "600 (includes Pending invoice id 3)",
+    "Alpha is excluded because COUNT(amount) is 1",
+    "NULL (SUM returns NULL when any row in the group is NULL)"
+   ],
+   "correctIndex": 0,
+   "check": "400",
+   "unit": "",
+   "hint": "Check how `WHERE status = 'Paid'` filters rows first, then compare `COUNT(*)` against `SUM(amount)` when a column contains NULL.",
+   "solutionSteps": [
+    "WHERE status = 'Paid' keeps rows 1, 2 (both Alpha) and rows 4, 5 (both Beta); rows 3 and 6 are dropped.",
+    "For Alpha, there are 2 Paid rows, so COUNT(*) = 2 >= 2 (Alpha passes the HAVING filter because COUNT(*) counts rows regardless of NULLs).",
+    "SUM(amount) ignores the NULL in row 2 and sums the non-NULL value, returning 400."
+   ],
+   "commonMistake": "Confusing COUNT(*) with COUNT(amount) (which would be 1 and exclude Alpha), or thinking SUM(amount) propagates NULL.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 80,
+   "tags": [
+    "sql",
+    "group-by",
+    "null-handling"
+   ]
+  },
+  {
+   "id": "m12-mock-oa-1-q45",
+   "module": "m12",
+   "topic": "Pandas Output Reading",
+   "priority": "P0",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Consider a pandas DataFrame `df` with 5 rows:\n\n| city | rev |\n|---|---|\n| Pune | 120 |\n| Pune | 150 |\n| Mumbai | 200 |\n| Pune | NaN |\n| Pune | 130 |\n\nWhat number is printed by the code below?\n\n```python\ns = df[df['city'] == 'Pune']['rev'].fillna(0)\nprint(round(s.mean(), 1))\n```",
+   "options": [
+    "100.0 (fillna(0) converts NaN to 0 before averaging over 4 rows)",
+    "133.3 (mean ignores NaN and averages over 3 rows)",
+    "400.0 (sum of Pune revenues instead of mean)",
+    "120.0 (mean across all 5 rows including Mumbai)"
+   ],
+   "correctIndex": 0,
+   "check": "(120+150+0+130)/4",
+   "tolerance": 0.05,
+   "unit": "",
+   "hint": "Notice `.fillna(0)` is called BEFORE `.mean()` — how does that affect the denominator?",
+   "solutionSteps": [
+    "Filtering `city == 'Pune'` keeps 4 rows with `rev` values `[120, 150, NaN, 130]`.",
+    "`.fillna(0)` replaces `NaN` with `0`, producing `[120, 150, 0, 130]`.",
+    "`.mean()` divides the sum (400) by all 4 elements, giving `100.0`."
+   ],
+   "commonMistake": "Skipping NaN in the denominator and dividing 400 by 3 (133.3), which only happens if `.fillna(0)` is NOT called.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 80,
+   "tags": [
+    "pandas",
+    "missing-values"
+   ]
+  }
+ ]
+}

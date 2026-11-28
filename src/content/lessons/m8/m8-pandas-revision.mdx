@@ -1,0 +1,227 @@
+---
+id: m8-pandas-revision
+module: m8
+title: pandas Revision
+priority: P1
+estMinutes: 30
+prerequisites: ["m8-sql-joins-aggregation"]
+days: [8]
+jd: "Python (pandas) data manipulation, time series and data cleaning"
+summary: Revise vectorized pandas selection, groupby-agg, merge, pivot_table, melt, datetime resampling, missing data, and SQL-to-pandas translation.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Use `.loc[rows, cols]` for label-based selection (inclusive slices) and `.iloc[rows, cols]` for 0-based positional slicing (end-exclusive).
+- Never loop over rows with `.iterrows()`: prefer vectorized column arithmetic, `np.where` / `np.select`, and `.groupby().transform()`.
+- Always call `.copy()` after boolean filtering before assigning a new column, or assign directly via `df.loc[mask, 'col'] = val` to avoid `SettingWithCopyWarning`.
+- `groupby().size()` counts all rows including `NaN` (like SQL `COUNT(*)`); `groupby().count()` counts non-`NaN` entries per column (like SQL `COUNT(col)`).
+- `pd.merge(left, right, on='key', how='left')` joins horizontally on keys; `pd.concat([df1, df2], ignore_index=True)` stacks rows vertically; `pivot_table` converts long-to-wide and `melt` reverses wide-to-long.
+- For time series, parse dates with `pd.to_datetime`, sort chronologically before `.rolling()` or `.pct_change()`, and use `.resample('ME')` / `.resample('QE')` for calendar aggregation.
+- Clean missing values intentionally (`dropna`, grouped `.ffill()`, `fillna`) and winsorize extreme values with `.clip(q05, q95)` instead of blindly deleting rows.
+
+</TLDR>
+
+## Learning objectives
+
+- Select, filter, and create columns safely using `.loc`, `.iloc`, `.copy()`, and vectorized NumPy/pandas expressions.
+- Aggregate and reshape tabular data cleanly using `groupby().agg()`, `merge()`, `pivot_table()`, `melt()`, and `concat()`.
+- Parse dates, resample transaction logs to month/quarter end, and compute rolling averages and grouped cumulative sums.
+- Diagnose missing values and outliers using `isna()`, `dropna()`, grouped `ffill()`, and `clip()`.
+- Translate common SQL analytical patterns (`WHERE`, `GROUP BY`, `LEFT JOIN`, anti-join, `LAG`, `ROW_NUMBER` dedup) directly into idiomatic pandas.
+
+## Why this matters at PS
+
+At Preferred Square, SQL handles warehouse extraction, while **Python (pandas)** handles the analytical middle mile: cleaning messy Excel/CSV exports, running rolling time-series diagnostics, winsorizing skewed customer transactions, and automating multi-tab outputs. Because `Python (pandas, NumPy, SciPy)` sits directly on your resume, interviewers expect fluent translation between SQL and pandas—especially around deduplication, `merge` grain traps, and `groupby` vs `transform`.
+
+## L0 Intuition
+
+If SQL is a structured query language over database tables, pandas is an **in-memory programmable spreadsheet** where every column is a fast NumPy array:
+
+- Filtering a table is passing a True/False mask (`df[df['stage'] == 'Growth']`).
+- A SQL `GROUP BY` is `.groupby('col').agg(...)`.
+- An Excel PivotTable is `df.pivot_table(...)`, and unpivoting a wide table back into tidy rows is `df.melt(...)`.
+
+The #1 shift from basic Python to analytical pandas is thinking in **columns (vectors)** rather than `for` loops over rows.
+
+## L1 Mechanics
+
+### 1. Selection, filtering, and vectorized operations
+
+- **`.loc` vs `.iloc`**: `df.loc[mask, ['name', 'invested_cr']]` selects by labels (slices like `.loc[0:2]` include label `2`); `df.iloc[0:2, 0:3]` selects by integer position (half-open, excludes `2` and `3`).
+- **Avoid `SettingWithCopyWarning`**: write `k = df[df['company_id'] == 1].copy()` before adding `k['margin'] = ...`, or assign directly on the original DataFrame with `df.loc[mask, 'new_col'] = value`.
+- **Vectorized over loops**: write `k['ebitda_margin_pct'] = k['ebitda_cr'] * 100 / k['revenue_cr']` and `np.where(d['stage'] == 'Closed', 1, 0)` instead of `iterrows()` or `.apply(axis=1)`. Reserve `.apply` only for custom logic that cannot be vectorized.
+
+### 2. Groupby, merge, pivot_table, melt, and concat
+
+```python
+# Multi-metric groupby with clean column names
+summary = (
+    deals.dropna(subset=['value_cr'])
+         .groupby('owner_analyst', as_index=False)
+         .agg(n_deals=('deal_id', 'count'), total_cr=('value_cr', 'sum'))
+)
+
+# Left merge + anti-join (companies with zero customers)
+m = portfolio_companies.merge(customers[['company_id', 'customer_id']], on='company_id', how='left')
+no_cust = m[m['customer_id'].isna()]
+
+# Wide pivot and long melt
+pv = deals.groupby(['stage', 'deal_type']).size().unstack(fill_value=0).reset_index()
+long_df = pv.melt(id_vars='stage', var_name='deal_type', value_name='n')
+
+# Vertical stacking (UNION ALL)
+all_txns = pd.concat([txns_h1, txns_h2], ignore_index=True)
+```
+
+<Callout type="tip" title="Validate merge cardinality">
+Pass `validate='one_to_many'` or `validate='many_to_one'` inside `pd.merge(...)` whenever you expect a clean lookup join. Pandas will immediately raise a `MergeError` if duplicate keys sneak into the dimension table and threaten to multiply your rows.
+</Callout>
+
+### 3. Datetime handling, resampling, and rolling windows
+
+1. Parse date strings explicitly: `df['dt'] = pd.to_datetime(df['txn_date'])`. Extract month periods with `df['dt'].dt.to_period('M').astype(str)`.
+2. **Resampling** (calendar-aware aggregation): set the datetime column as index and call `.resample('ME')['amount_inr'].sum()` (month-end) or `.resample('QE')['amount_inr'].sum()` (quarter-end).
+3. **Rolling & grouped time series**: ALWAYS sort by `['company_id', 'month']` first! Then compute:
+   - MoM growth: `df.groupby('company_id')['revenue_cr'].pct_change() * 100`
+   - 3-month rolling average: `df.groupby('company_id')['revenue_cr'].transform(lambda s: s.rolling(3).mean())`
+   - Running total: `df.groupby('company_id')['ebitda_cr'].cumsum()`
+
+### 4. Missing data and outliers
+
+- **Inspect first**: `df.isna().mean() * 100` gives missing percentage per column.
+- **`dropna(subset=['value_cr'])`**: drop rows missing a critical field only (`subset=...`), never globally across all columns.
+- **`fillna` & grouped `ffill`**: use `customers['city'].fillna('Unknown')` for categories, and `df.sort_values(['company_id', 'month']).groupby('company_id')['cash_cr'].ffill()` for time-series balances so Company A's cash never leaks into Company B.
+- **Outliers (`clip`)**: winsorize noisy ticket sizes at quantiles via `lo, hi = s.quantile(0.05), s.quantile(0.95); s.clip(lo, hi)`.
+
+### 5. SQL-to-pandas translation table
+
+| Task | SQL pattern | pandas equivalent |
+|---|---|---|
+| Filter rows | `WHERE stage = 'Growth'` | `df[df['stage'] == 'Growth']` |
+| Group & count all | `GROUP BY seg` + `COUNT(*)` | `df.groupby('seg').size().reset_index(name='n')` |
+| Exact row dedup | `SELECT DISTINCT *` | `df.drop_duplicates()` |
+| Entity dedup (latest) | `ROW_NUMBER() OVER (PARTITION BY email ORDER BY dt DESC)` | `df.sort_values('dt').drop_duplicates('email', keep='last')` |
+| Left join | `LEFT JOIN right ON a.id = b.id` | `left.merge(right, on='id', how='left')` |
+| Anti-join | `LEFT JOIN ... WHERE b.id IS NULL` | `m = left.merge(right, on='id', how='left'); m[m['b_col'].isna()]` |
+| Prior value (`LAG`) | `LAG(rev) OVER (PARTITION BY cid ORDER BY m)` | `df.sort_values(['cid','m']).groupby('cid')['rev'].shift(1)` |
+| Running sum | `SUM(x) OVER (PARTITION BY cid ORDER BY m)` | `df.sort_values(['cid','m']).groupby('cid')['x'].cumsum()` |
+| Stack tables | `UNION ALL` | `pd.concat([df1, df2], ignore_index=True)` |
+
+<Callout type="hinglish" title="Index reset aur sort mat bhoolna">
+`rolling()`, `pct_change()`, `shift()`, ya `ffill()` chalane se pehle `.sort_values()` zaroor karo—warna pandas galat row order par window chala dega aur error bhi nahi dega!
+</Callout>
+
+## L2 Worked examples
+
+All four examples verify outputs on the portfolio CSVs in `public/data/csv/`.
+
+<WorkedExample title="Boolean filtering and vectorized sum on portfolio_companies" time="2 min" difficulty="easy">
+
+**Problem.** Filter `portfolio_companies` to `stage == 'Buyout'` and compute total `invested_cr`.
+
+**Code.**
+```python
+buyout = portfolio_companies[portfolio_companies['stage'] == 'Buyout']
+result = float(buyout['invested_cr'].sum())
+```
+
+**Steps.**
+1. The boolean mask keeps the 3 Buyout companies: Kaveri Cold Chain (340.0), Rajdhani Freight Tech (280.0), and Trident Solar (410.0).
+2. Summing `invested_cr` gives $340 + 280 + 410 = 1030.0$ crore—matching the SQL result exactly.
+
+<Result expr="340+280+410" value={1030} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Vectorized EBITDA margin after deduplication" time="3 min" difficulty="medium">
+
+**Problem.** Drop exact duplicates in `monthly_kpis`, compute `ebitda_margin_pct = ebitda_cr / revenue_cr * 100`, and find the average monthly margin for `Nimbus Pay` (`company_id == 2`) across `2025`.
+
+**Code.**
+```python
+k = monthly_kpis.drop_duplicates().copy()
+k['margin'] = k['ebitda_cr'] / k['revenue_cr'] * 100
+m25 = k[(k['company_id'] == 2) & (k['month'].str.startswith('2025-'))]
+result = round(float(m25['margin'].mean()), 2)
+```
+
+**Steps.**
+1. `.drop_duplicates()` removes the 2 repeated KPI rows; `.copy()` prevents `SettingWithCopyWarning`.
+2. Vectorized division computes monthly margins for all rows in one pass.
+3. Filtering to `company_id == 2` and `2025-` months yields an average margin of `6.56%`.
+
+<Result expr="6.56" value={6.56} unit="% (Nimbus Pay 2025 avg margin)" />
+
+</WorkedExample>
+
+<WorkedExample title="Chronological sort + 3-month rolling average" time="3 min" difficulty="medium">
+
+**Problem.** For `Orion SaaS` (`company_id == 10`), drop duplicates, sort by `month`, and compute the 3-month rolling average of `revenue_cr` for `2026-06`.
+
+**Code.**
+```python
+k = monthly_kpis[monthly_kpis['company_id'] == 10].drop_duplicates().sort_values('month')
+k['roll3'] = k['revenue_cr'].rolling(3).mean()
+result = round(float(k.loc[k['month'] == '2026-06', 'roll3'].iloc[0]), 2)
+```
+
+**Steps.**
+1. Sorting ascending places `2026-04` (16.30), `2026-05` (16.79), and `2026-06` (17.06) consecutively.
+2. `.rolling(3).mean()` averages those three consecutive months: $(16.30 + 16.79 + 17.06) / 3 = 16.7167 \approx 16.72$ crore.
+
+<Result expr="round((16.30+16.79+17.06)/3, 2)" value={16.72} unit="₹ cr (3M rolling rev)" />
+
+</WorkedExample>
+
+<WorkedExample title="Winsorizing skewed transaction amounts with clip()" time="4 min" difficulty="medium">
+
+**Problem.** Take deduplicated `Success` transactions with non-null `amount_inr`. Compare the raw mean ticket size (₹47,057.11) with the mean after clipping at the 5th and 95th percentiles.
+
+**Code.**
+```python
+t = transactions.drop_duplicates()
+s = t.loc[(t['status'] == 'Success') & (t['amount_inr'].notna()), 'amount_inr']
+lo, hi = s.quantile(0.05), s.quantile(0.95)
+result = round(float(s.clip(lo, hi).mean()), 2)
+```
+
+**Steps.**
+1. High-value Enterprise payments pull the raw mean up to ₹47,057.11.
+2. `s.clip(lo, hi)` caps values below the 5th percentile and above the 95th percentile without dropping any transactions.
+3. The clipped mean falls to ₹43,998.96—showing ₹3,058.15 of top-tail skew.
+
+<Result expr="43998.96" value={43998.96} unit="₹ (clipped mean)" />
+<Result expr="47057.11-43998.96" value={3058.15} unit="₹ (tail skew impact)" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Mutating a filtered slice (`df[mask]['col'] = ...`) without `.copy()`, triggering `SettingWithCopyWarning` or silently failing to persist edits.
+- Calling `.rolling()`, `.pct_change()`, `.shift()`, or `.ffill()` without sorting chronologically and grouping by entity ID first.
+- Confusing `.groupby().size()` (counts all rows) with `.groupby().count()` (skips `NaN`s in each column).
+- Calling `pd.merge()` without `validate=...` or checking row counts afterwards, allowing duplicate keys to silently fan out totals.
+- Using `df.dropna()` across the entire DataFrame instead of targeting `subset=[...]`, discarding valid rows over unrelated missing columns.
+
+## Practice questions
+
+Each exercise loads `portfolio_companies`, `monthly_kpis`, `customers`, `transactions`, and `deals` from `public/data/csv/*.csv` plus `pd` and `np`. Write code that sets `result` (combined with the 5 pandas starter questions and 8 quiz questions, this completes the 25-question pandas bank).
+
+<PracticeSet lesson="m8-pandas-revision" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m8-pandas-revision" />
+
+## L3 Interview angle
+
+Interviewers test pandas at two levels: **idiomatic habits** (vectorization vs `iterrows()`, `.loc` vs `.iloc`, `SettingWithCopyWarning`, `size` vs `count`) and **data-hygiene instincts** (deduplicating before merging, sorting before rolling/ffill, winsorizing vs dropping outliers). Always explain how you validate row counts before and after every `merge` or `dropna`.
+
+<InterviewAngle lesson="m8-pandas-revision" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "pandas-docs", note: "Official pandas user guide covering indexing, GroupBy, merge/concat, reshaping and time series" }, { link: "mode-sql", note: "Useful side-by-side reference when translating SQL aggregation and window logic into pandas" }]} />

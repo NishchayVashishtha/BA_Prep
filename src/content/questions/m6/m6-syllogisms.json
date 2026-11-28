@@ -1,0 +1,819 @@
+{
+  "lesson": "m6-syllogisms",
+  "module": "m6",
+  "practice": [
+    {
+      "id": "m6-syllogisms-p01",
+      "module": "m6",
+      "topic": "all-chain",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All analysts are graduates.\n2. All graduates are diligent.\n\n**Conclusions:**\nI. All analysts are diligent.\nII. Some diligent people are analysts.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 4,
+      "hint": "Draw three concentric circles: Analysts inside Graduates inside Diligent.",
+      "solutionSteps": [
+        "Analysts sits inside Graduates, which sits inside Diligent, so All analysts are diligent (Conclusion I follows).",
+        "Because Analysts is a subset of Diligent, some diligent people are analysts (Conclusion II follows).",
+        "Both conclusions I and II follow."
+      ],
+      "commonMistake": "Rejecting 'Some diligent people are analysts' because you think 'Some' cannot follow from 'All'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-p02",
+      "module": "m6",
+      "topic": "some-no",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some bonds are AAA-rated.\n2. No AAA-rated instrument is risky.\n\n**Conclusions:**\nI. Some bonds are not risky.\nII. No bond is risky.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "Check whether the non-AAA portion of bonds is forced to be disjoint from risky.",
+      "solutionSteps": [
+        "The bonds that are AAA-rated can never be risky, so Some bonds are not risky (I follows).",
+        "Other bonds (outside AAA) could still be risky, so No bond is risky (II) is not definitely true.",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Extending 'No AAA is risky' to all bonds.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-p03",
+      "module": "m6",
+      "topic": "all-some",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All equity funds are volatile.\n2. Some liquid funds are equity funds.\n\n**Conclusions:**\nI. Some liquid funds are volatile.\nII. All volatile funds are equity funds.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "All A are B does NOT convert to All B are A.",
+      "solutionSteps": [
+        "Liquid funds overlap Equity funds, which lie completely inside Volatile -> Some liquid funds are volatile (I follows).",
+        "All Equity funds are Volatile does not imply All Volatile are Equity (II fails).",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Illegally reversing 'All equity funds are volatile' into 'All volatile funds are equity funds'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-p04",
+      "module": "m6",
+      "topic": "all-no",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "**Statements:**\n1. No startup is debt-free.\n2. All unicorns are startups.\n\n**Conclusions:**\nI. No unicorn is debt-free.\nII. Some startups are unicorns.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 4,
+      "hint": "Unicorns sits entirely inside Startups, and Startups is completely disjoint from Debt-free.",
+      "solutionSteps": [
+        "Since Unicorns is inside Startups and no startup is debt-free, no unicorn can be debt-free (I follows).",
+        "From 'All unicorns are startups', conversion gives 'Some startups are unicorns' (II follows).",
+        "Both conclusions I and II follow."
+      ],
+      "commonMistake": "Doubting Conclusion II when 'All unicorns are startups' directly converts to 'Some startups are unicorns'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-p05",
+      "module": "m6",
+      "topic": "some-some",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some audits are delayed.\n2. Some delayed tasks are critical.\n\n**Conclusions:**\nI. Some audits are critical.\nII. All critical tasks are delayed.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 3,
+      "hint": "Draw the minimal-overlap chain: Audits touches Delayed on the left, Critical touches Delayed on the right, without Audits touching Critical.",
+      "solutionSteps": [
+        "Two 'Some' links do not force the end circles to overlap: Audits and Critical can be disjoint (I fails).",
+        "'Some delayed are critical' never implies 'All critical are delayed' (II fails).",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "commonMistake": "Assuming two overlapping 'Some' circles must overlap each other.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-p06",
+      "module": "m6",
+      "topic": "all-somenot",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All banks are regulated.\n2. Some NBFCs are not regulated.\n\n**Conclusions:**\nI. Some NBFCs are not banks.\nII. No bank is an NBFC.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about where the unregulated NBFCs can sit relative to Banks.",
+      "solutionSteps": [
+        "Every bank is regulated, so an unregulated NBFC cannot be a bank -> Some NBFCs are not banks (I follows).",
+        "Other NBFCs (the regulated ones) could still overlap Banks, so No bank is an NBFC (II) is not definitely true.",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Assuming Banks and NBFCs are completely disjoint.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-p07",
+      "module": "m6",
+      "topic": "either-or",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some loans are secured.\n2. No secured loan is defaulted.\n\n**Conclusions:**\nI. Some loans are defaulted.\nII. No loan is defaulted.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 2,
+      "hint": "Check the three Either-Or conditions on Conclusions I and II.",
+      "solutionSteps": [
+        "Unsecured loans (if any) may overlap Defaulted (making I true, II false) or stay disjoint from Defaulted (making II true, I false).",
+        "Both fail individually, both share the terms Loans and Defaulted, and Some + No is a complementary pair.",
+        "Either conclusion I or conclusion II follows."
+      ],
+      "commonMistake": "Picking 'Neither' without noticing the Some + No complementary pair.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["logical-reasoning", "syllogisms", "either-or"]
+    },
+    {
+      "id": "m6-syllogisms-p08",
+      "module": "m6",
+      "topic": "either-or",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All fintechs use APIs.\n2. Some banks use APIs.\n\n**Conclusions:**\nI. Some fintechs are banks.\nII. No fintech is a bank.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 2,
+      "hint": "Both Fintechs and Banks overlap APIs, so Fintechs and Banks may or may not touch each other.",
+      "solutionSteps": [
+        "Fintechs sits inside APIs; Banks overlaps APIs. Fintechs and Banks might overlap (I holds) or stay separate (II holds).",
+        "Neither is definite alone, both share Fintechs and Banks, and Some + No is a complementary pair.",
+        "Either conclusion I or conclusion II follows."
+      ],
+      "commonMistake": "Forgetting that 'Some + No' forces one of the two to hold in every Venn diagram.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["logical-reasoning", "syllogisms", "either-or"]
+    },
+    {
+      "id": "m6-syllogisms-p09",
+      "module": "m6",
+      "topic": "possibility",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some consultants are CFAs.\n2. All CFAs are quants.\n\n**Conclusions:**\nI. All consultants being quants is a possibility.\nII. Some quants are not consultants.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "Test if Quants can swallow all of Consultants without breaking either premise.",
+      "solutionSteps": [
+        "If Quants contains all Consultants (with CFAs inside Quants overlapping Consultants), both statements still hold -> Conclusion I (possibility) follows.",
+        "In that exact same diagram where Consultants = Quants, 'Some quants are not consultants' is false -> Conclusion II fails definitely.",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Assuming 'Some consultants are CFAs' prevents Quants from containing all Consultants.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["logical-reasoning", "syllogisms", "possibility"]
+    },
+    {
+      "id": "m6-syllogisms-p10",
+      "module": "m6",
+      "topic": "possibility",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. No sovereign bond is illiquid.\n2. All treasury bills are sovereign bonds.\n\n**Conclusions:**\nI. Some treasury bills being illiquid is a possibility.\nII. No treasury bill is illiquid.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 1,
+      "hint": "Can Treasury bills ever touch Illiquid when Treasury bills sit inside Sovereign bonds?",
+      "solutionSteps": [
+        "Treasury bills sit completely inside Sovereign bonds, which are disjoint from Illiquid. Thus No treasury bill is illiquid (II follows).",
+        "Because II is definitely true, Some treasury bills being illiquid is impossible (I fails).",
+        "Only conclusion II follows."
+      ],
+      "commonMistake": "Thinking every 'is a possibility' statement is automatically true.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["logical-reasoning", "syllogisms", "possibility"]
+    },
+    {
+      "id": "m6-syllogisms-p11",
+      "module": "m6",
+      "topic": "either-or",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All promoters are shareholders.\n2. All directors are shareholders.\n\n**Conclusions:**\nI. All promoters are directors.\nII. Some promoters are not directors.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 2,
+      "hint": "Check if 'All P are D' and 'Some P are not D' share the exact same term order P -> D.",
+      "solutionSteps": [
+        "Inside Shareholders, Promoters could sit inside Directors (I holds, II fails) or outside/partially overlapping Directors (II holds, I fails).",
+        "Both fail individually, both share subject Promoters and predicate Directors in the same order, and All + Some not is a complementary pair.",
+        "Either conclusion I or conclusion II follows."
+      ],
+      "commonMistake": "Rejecting Either-Or on All + Some not when subject and predicate are actually in the same order.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["logical-reasoning", "syllogisms", "either-or"]
+    },
+    {
+      "id": "m6-syllogisms-p12",
+      "module": "m6",
+      "topic": "either-or-trap",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some routers are switches.\n2. Some switches are firewalls.\n\n**Conclusions:**\nI. All routers are firewalls.\nII. No router is a firewall.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 3,
+      "hint": "Careful! Check whether 'All + No' can both be false at the same time.",
+      "solutionSteps": [
+        "Draw Routers partially overlapping Firewalls (so some routers are firewalls, and some routers are not firewalls).",
+        "In that valid diagram, 'All routers are firewalls' is FALSE and 'No router is a firewall' is ALSO FALSE!",
+        "Because All + No is NOT a complementary pair, Neither conclusion I nor conclusion II follows."
+      ],
+      "commonMistake": "Picking 'Either I or II' for an All + No pair.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["logical-reasoning", "syllogisms", "either-or"]
+    },
+    {
+      "id": "m6-syllogisms-p13",
+      "module": "m6",
+      "topic": "only-a-few",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Only a few SMEs are exporters.\n2. All exporters earn forex.\n\n**Conclusions:**\nI. Some SMEs earn forex.\nII. Some SMEs do not earn forex.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "Some SMEs are not exporters—must they also stay outside 'earn forex'?",
+      "solutionSteps": [
+        "'Only a few SMEs are exporters' gives Some SMEs are exporters AND Some SMEs are not exporters.",
+        "Since All exporters earn forex, the exporting SMEs definitely earn forex (I follows).",
+        "However, non-exporting SMEs could still sit inside the wider 'earn forex' circle (e.g., IT freelancers), so II is not definite.",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Thinking 'Some SMEs are not exporters' forces 'Some SMEs do not earn forex'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["logical-reasoning", "syllogisms", "only-a-few"]
+    },
+    {
+      "id": "m6-syllogisms-p14",
+      "module": "m6",
+      "topic": "only-a-few",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Only a few startups raise Series B.\n2. No Series B firm is bootstrapped.\n\n**Conclusions:**\nI. Some startups are not bootstrapped.\nII. All startups being bootstrapped is a possibility.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "The startups that DID raise Series B cannot be bootstrapped.",
+      "solutionSteps": [
+        "Some startups raised Series B, and no Series B firm is bootstrapped -> those startups are not bootstrapped (I follows).",
+        "Because I is definitely true, 'All startups being bootstrapped' can never happen (II fails).",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Confusing 'Only a few' with 'None' or misreading Conclusion II.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["logical-reasoning", "syllogisms", "only-a-few", "possibility"]
+    },
+    {
+      "id": "m6-syllogisms-p15",
+      "module": "m6",
+      "topic": "multi-term",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All A are B.\n2. Some B are C.\n3. No C is D.\n\n**Conclusions:**\nI. Some B are not D.\nII. No A is D.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the slice of B that overlaps C, and check if A has to touch C or stay clear of D.",
+      "solutionSteps": [
+        "The slice of B inside C cannot touch D (since No C is D) -> Some B are not D (I follows).",
+        "A sits inside B, and we can draw D overlapping A (while keeping D disjoint from C) -> No A is D (II) fails.",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Drawing A inside the B-C overlap and wrongly assuming No A is D.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-p16",
+      "module": "m6",
+      "topic": "possibility",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some X are Y.\n2. All Y are Z.\n3. No Z is W.\n\n**Conclusions:**\nI. All X being W is a possibility.\nII. Some X are not W.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 1,
+      "hint": "Follow the chain from the X-Y overlap into Z and against W.",
+      "solutionSteps": [
+        "Some X are Y, and All Y are Z, so Some X are Z. Since No Z is W, those X cannot be W -> Some X are not W (II follows).",
+        "Because at least one X is definitely outside W, 'All X being W' is impossible (I fails).",
+        "Only conclusion II follows."
+      ],
+      "commonMistake": "Thinking X could sit entirely inside W despite its overlap with Y.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["logical-reasoning", "syllogisms", "possibility"]
+    },
+    {
+      "id": "m6-syllogisms-p17",
+      "module": "m6",
+      "topic": "only-keyword",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Only analysts are Excel leads.\n2. Some analysts are MBAs.\n\n**Conclusions:**\nI. All Excel leads are analysts.\nII. Some Excel leads are MBAs.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "'Only A are B' translates to 'All B are A'.",
+      "solutionSteps": [
+        "'Only analysts are Excel leads' means All Excel leads are analysts (I follows).",
+        "Excel leads and MBAs are both subsets/overlaps of Analysts, so they need not overlap each other (II fails).",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Reading 'Only analysts are Excel leads' backwards as 'All analysts are Excel leads'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["logical-reasoning", "syllogisms", "only"]
+    },
+    {
+      "id": "m6-syllogisms-p18",
+      "module": "m6",
+      "topic": "multi-term",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "**Statements:**\n1. No P is Q.\n2. All Q are R.\n3. Some R are S.\n\n**Conclusions:**\nI. Some R are not P.\nII. Some S are not P.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "Check whether S could sit entirely inside P while still touching the part of R outside Q.",
+      "solutionSteps": [
+        "All Q sit inside R, and No P is Q -> the Q portion inside R is outside P, so Some R are not P (I follows).",
+        "We can place S completely inside P, touching the non-Q region of R, breaking 'Some S are not P' (II fails).",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Assuming S must overlap Q when it only has to overlap R.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-p19",
+      "module": "m6",
+      "topic": "either-or",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All K are L.\n2. No L is M.\n3. Some L are N.\n\n**Conclusions:**\nI. Some N are K.\nII. No N is K.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 2,
+      "hint": "Statement 2 is a distractor; check whether N touching L forces N to touch K.",
+      "solutionSteps": [
+        "K sits inside L, and N overlaps L. N may overlap K (I holds) or touch only L outside K (II holds).",
+        "Neither I nor II follows definitely, both share N and K, and Some + No is a complementary pair.",
+        "Either conclusion I or conclusion II follows."
+      ],
+      "commonMistake": "Getting distracted by 'No L is M' and picking Neither.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["logical-reasoning", "syllogisms", "either-or"]
+    },
+    {
+      "id": "m6-syllogisms-p20",
+      "module": "m6",
+      "topic": "conversion-trap",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All derivatives are contracts.\n2. Some contracts are not hedged.\n\n**Conclusions:**\nI. Some derivatives are not hedged.\nII. All hedged items are contracts.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 3,
+      "hint": "Derivatives sit inside Contracts—could all Derivatives lie inside the hedged portion of Contracts?",
+      "solutionSteps": [
+        "The unhedged contracts could all lie in (Contracts minus Derivatives), allowing all derivatives to be hedged (I fails).",
+        "Nothing forces Hedged to lie inside Contracts (II fails).",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "commonMistake": "Assuming the 'some contracts not hedged' must include some derivatives.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["logical-reasoning", "syllogisms"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m6-syllogisms-q01",
+      "module": "m6",
+      "topic": "all-some",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All audits are reports.\n2. Some reports are confidential.\n\n**Conclusions:**\nI. Some audits are confidential.\nII. Some reports are audits.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 1,
+      "hint": "Check minimal overlap between Audits and Confidential, and direct conversion of Statement 1.",
+      "solutionSteps": [
+        "Audits sits inside Reports; Confidential can overlap Reports outside Audits -> I fails.",
+        "From 'All audits are reports', conversion gives 'Some reports are audits' -> II follows.",
+        "Only conclusion II follows."
+      ],
+      "commonMistake": "Letting Confidential overlap Audits by default, or rejecting 'Some reports are audits'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-q02",
+      "module": "m6",
+      "topic": "all-no",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "**Statements:**\n1. No bond is equity.\n2. All debentures are bonds.\n\n**Conclusions:**\nI. No debenture is equity.\nII. Some bonds are debentures.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 4,
+      "hint": "Debentures sit inside Bonds, and Bonds are disjoint from Equity.",
+      "solutionSteps": [
+        "Debentures lie inside Bonds, which have zero overlap with Equity -> No debenture is equity (I follows).",
+        "Conversion of 'All debentures are bonds' gives 'Some bonds are debentures' (II follows).",
+        "Both conclusions I and II follow."
+      ],
+      "commonMistake": "Thinking 'Some bonds are debentures' is uncertain when All debentures are bonds.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-q03",
+      "module": "m6",
+      "topic": "some-all",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some traders use Python.\n2. All Python users know SQL.\n\n**Conclusions:**\nI. Some traders know SQL.\nII. All SQL users are traders.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "Traders who use Python sit inside SQL users.",
+      "solutionSteps": [
+        "Traders overlap Python, and Python lies inside SQL -> Some traders know SQL (I follows).",
+        "Nothing forces all SQL users to be traders (II fails).",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Over-generalising Conclusion II.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-q04",
+      "module": "m6",
+      "topic": "all-no",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All banks are lenders.\n2. No lender is unregulated.\n\n**Conclusions:**\nI. Some banks are unregulated.\nII. No bank is unregulated.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 1,
+      "hint": "Don't blindly pick Either-Or on Some + No before checking whether one of them is already definitely true!",
+      "solutionSteps": [
+        "Banks sits inside Lenders, which is disjoint from Unregulated -> No bank is unregulated (II follows definitely!).",
+        "Because II is definitely true, you must pick Only II, NOT Either-Or!",
+        "Only conclusion II follows."
+      ],
+      "commonMistake": "Seeing 'Some + No' and picking Either-Or without checking if 'No' is already definite.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-q05",
+      "module": "m6",
+      "topic": "either-or",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some stocks are midcaps.\n2. All largecaps are stocks.\n\n**Conclusions:**\nI. Some largecaps are midcaps.\nII. No largecap is a midcap.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 2,
+      "hint": "Forget real-world finance definitions—stick strictly to the statements!",
+      "solutionSteps": [
+        "Strict logic only: Largecaps sits inside Stocks, and Midcaps overlaps Stocks. Largecaps and Midcaps may overlap (I) or remain disjoint (II).",
+        "Neither is definite alone, both share Largecaps and Midcaps, and Some + No is a complementary pair.",
+        "Either conclusion I or conclusion II follows."
+      ],
+      "commonMistake": "Using real-world finance knowledge ('largecaps and midcaps cannot overlap') instead of the given statements.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["logical-reasoning", "syllogisms", "either-or"]
+    },
+    {
+      "id": "m6-syllogisms-q06",
+      "module": "m6",
+      "topic": "either-or",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some vendors are audited.\n2. Some audited firms are listed.\n\n**Conclusions:**\nI. All vendors are listed.\nII. Some vendors are not listed.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 2,
+      "hint": "Check if All + Some not with matching subject/predicate (Vendors -> Listed) is a complementary pair.",
+      "solutionSteps": [
+        "Vendors could sit completely inside Listed (I holds) or have at least one vendor outside Listed (II holds).",
+        "Neither I nor II follows definitely, both have matching order Vendors -> Listed, and All + Some not is a complementary pair.",
+        "Either conclusion I or conclusion II follows."
+      ],
+      "commonMistake": "Assuming only 'Some + No' can form an Either-Or pair.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["logical-reasoning", "syllogisms", "either-or"]
+    },
+    {
+      "id": "m6-syllogisms-q07",
+      "module": "m6",
+      "topic": "possibility",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All tech stocks are growth stocks.\n2. Some tech stocks pay dividends.\n\n**Conclusions:**\nI. All dividend payers being growth stocks is a possibility.\nII. Some growth stocks pay dividends.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 4,
+      "hint": "Check both the possibility of Growth swallowing Dividend payers and the definite overlap.",
+      "solutionSteps": [
+        "We can draw Dividend payers completely inside Growth stocks (overlapping Tech stocks) -> I (possibility) follows.",
+        "Tech stocks sits inside Growth stocks and overlaps Dividend payers -> Some growth stocks pay dividends (II follows definitely).",
+        "Both conclusions I and II follow."
+      ],
+      "commonMistake": "Rejecting Conclusion I by drawing Dividend payers extending outside Growth stocks.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["logical-reasoning", "syllogisms", "possibility"]
+    },
+    {
+      "id": "m6-syllogisms-q08",
+      "module": "m6",
+      "topic": "only-a-few",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Only a few clients are listed.\n2. No listed firm is opaque.\n\n**Conclusions:**\nI. Some clients are not opaque.\nII. Some opaque firms are clients.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 0,
+      "hint": "Must the unlisted clients be opaque, or can they merely be transparent too?",
+      "solutionSteps": [
+        "Some clients are listed, and no listed firm is opaque -> those listed clients are not opaque (I follows).",
+        "The unlisted clients might be opaque OR might not be opaque, so 'Some opaque firms are clients' (II) is not guaranteed.",
+        "Only conclusion I follows."
+      ],
+      "commonMistake": "Assuming that unlisted clients must be opaque.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["logical-reasoning", "syllogisms", "only-a-few"]
+    },
+    {
+      "id": "m6-syllogisms-q09",
+      "module": "m6",
+      "topic": "multi-term",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "**Statements:**\n1. All X are Y.\n2. No Y is Z.\n3. All W are Z.\n\n**Conclusions:**\nI. No X is W.\nII. Some Y are not W.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 4,
+      "hint": "X is inside Y, W is inside Z, and Y and Z are completely disjoint.",
+      "solutionSteps": [
+        "Since Y and Z are disjoint, their subsets X (inside Y) and W (inside Z) are also completely disjoint -> No X is W (I follows).",
+        "Since No Y is W (and Y is non-empty), Some Y are not W holds definitely (II follows).",
+        "Both conclusions I and II follow."
+      ],
+      "commonMistake": "Doubting 'Some Y are not W' when 'No Y is W' is true.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["logical-reasoning", "syllogisms"]
+    },
+    {
+      "id": "m6-syllogisms-q10",
+      "module": "m6",
+      "topic": "either-or-trap",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "**Statements:**\n1. Some mergers fail.\n2. No failure is cheap.\n\n**Conclusions:**\nI. All mergers are cheap.\nII. No merger is cheap.",
+      "options": [
+        "Only conclusion I follows",
+        "Only conclusion II follows",
+        "Either conclusion I or conclusion II follows",
+        "Neither conclusion I nor conclusion II follows",
+        "Both conclusions I and II follow"
+      ],
+      "correctIndex": 3,
+      "hint": "First check whether Conclusion I is even possible, then check Conclusion II.",
+      "solutionSteps": [
+        "Mergers that fail cannot be cheap, so Some mergers are not cheap -> 'All mergers are cheap' (I) is impossible!",
+        "Non-failing mergers could be cheap or expensive, so 'No merger is cheap' (II) is merely possible, not definite.",
+        "Neither conclusion I nor conclusion II follows."
+      ],
+      "commonMistake": "Choosing Either-Or on an All + No pair.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["logical-reasoning", "syllogisms", "either-or"]
+    }
+  ]
+}

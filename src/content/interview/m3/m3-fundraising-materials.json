@@ -1,0 +1,78 @@
+{
+  "lesson": "m3-fundraising-materials",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-fundraising-materials-i01",
+      "category": "technical",
+      "question": "You are preparing a growth-equity Pitch Deck for a profitable mid-market Indian company. What goes on Slide 1 and why?",
+      "whatInterviewerIsTesting": "Whether you apply answer-first communication and know what grabs an investor's attention in the first 30 seconds.",
+      "modelAnswer": "Beyond the title and confidentiality legend, Slide 1 (or the Executive Summary opener immediately following the cover) must present a crisp one-line investment thesis plus four proof anchors: (1) what the company does and its core moat, (2) scale and growth proof (e.g., ₹45 crore FY25E revenue growing at 39% CAGR with 22% EBITDA margin), (3) key unit/customer proof (e.g., 94% repeat revenue), and (4) the exact raise and use of funds (e.g., raising ₹25 crore primary growth equity to add two hubs). Investors screen dozens of decks weekly; leading with the thesis and hard proof earns a full read.",
+      "followUps": [
+        {
+          "q": "What if this is a pre-NDA Teaser instead of a post-NDA Pitch Deck?",
+          "a": "Then Slide 1 must use a project codename, broad geography (e.g., 'Western India'), and anonymised highlights so competitors and staff cannot identify the company before signing an NDA."
+        }
+      ],
+      "commonMistakes": [
+        "Leaving Slide 1 as an empty logo cover followed by five slides of generic macro history.",
+        "Putting customer names or city-specific giveaways on a pre-NDA Teaser."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-fundraising-materials-i02",
+      "category": "technical",
+      "question": "Explain the difference between a Teaser, a Pitch Deck, and an Information Memorandum (IM) in a live fundraising or M&A process.",
+      "whatInterviewerIsTesting": "Clarity on deal workflow, document depth, and confidentiality staging.",
+      "modelAnswer": "Each document serves a distinct stage of the investor funnel. The **Anonymous Teaser** (1–2 pages) goes out pre-NDA to generate initial interest using a codename, investment highlights, and summary financials without disclosing identity. The **Pitch Deck** (12–18 slides) is narrative-led and visual, used in live management presentations to build conviction on the market, unit economics, and team. The **Information Memorandum (IM)** (30–60 pages) is shared post-NDA alongside the Virtual Data Room; it is exhaustive, fact-dense, and built to withstand financial and commercial due diligence.",
+      "followUps": [
+        {
+          "q": "How do you manage sensitive contracts in the Virtual Data Room?",
+          "a": "Stage the VDR in two phases: Phase 1 includes audited financials and anonymised top-10 customer cohorts; Phase 2 releases named contracts, pricing schedules, and IP only to shortlisted term-sheet bidders."
+        }
+      ],
+      "commonMistakes": [
+        "Sending a full 50-page IM before an NDA is signed.",
+        "Cramming IM-level text walls onto Pitch Deck slides."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-fundraising-materials-i03",
+      "category": "case",
+      "question": "Before sending out a Teaser, IM, and Pitch Deck, you spot that the Pitch Deck cites a 16.5% EBITDA margin while the audited model shows 15.0%. How do you investigate and fix it?",
+      "whatInterviewerIsTesting": "Attention to detail, Quality of Earnings awareness, and cross-document reconciliation discipline.",
+      "modelAnswer": "First, I would check the bridge between audited operating EBITDA and the deck's figure—often a team mistakenly includes non-operating 'Other Income' (such as a one-time land sale, GST refund, or insurance claim) inside EBITDA, or uses an outdated flash estimate. Second, I would strip out the non-recurring gain so all three documents report the exact same 15.0% recurring EBITDA margin, and move the one-off item to a transparent footnote. Third, I would re-check implied EV/EBITDA valuation and Net Debt across the Teaser, Deck, IM, and Excel model before anything leaves the firm.",
+      "followUps": [
+        {
+          "q": "What happens if you leave the 16.5% figure in the deck and fix it only in the IM?",
+          "a": "Diligence analysts catch the discrepancy on Day 1, suspect aggressive accounting across the rest of the model, and apply a valuation haircut."
+        }
+      ],
+      "commonMistakes": [
+        "Leaving non-operating gains inside EBITDA to make margins look higher.",
+        "Fixing the Pitch Deck without checking whether the Teaser valuation multiple also relied on the inflated EBITDA."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-fundraising-materials-i04",
+      "category": "technical",
+      "question": "A B2B SaaS founder wants to show 150% 'Net Revenue Retention' by including new customers acquired during the year. Why is that wrong, and what is the right formula?",
+      "whatInterviewerIsTesting": "Exact knowledge of SaaS investor metrics used in fundraising decks.",
+      "modelAnswer": "Including new logos in NRR violates cohort logic—NRR specifically measures whether the **existing customer base** from 12 months ago expanded or shrank over the year. The correct formula is `(Beginning ARR + Expansion ARR − Churned & Contraction ARR) / Beginning ARR`. New logo ARR belongs in the overall Ending ARR bridge (`Beginning + New + Expansion − Churn`), never inside NRR or GRR. Misstating NRR is a major red flag in SaaS diligence.",
+      "followUps": [
+        {
+          "q": "How is Gross Revenue Retention (GRR) different from NRR?",
+          "a": "GRR excludes expansion (`(Beginning ARR − Churn − Contraction) / Beginning ARR`), so GRR can never exceed 100% and exposes hidden churn that heavy upselling might mask in NRR."
+        }
+      ],
+      "commonMistakes": [
+        "Adding New Logo ARR into the NRR numerator.",
+        "Confusing NRR (>100% possible) with GRR (capped at 100%)."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

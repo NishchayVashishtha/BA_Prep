@@ -26,11 +26,33 @@ export function layoutDay(day: PlanDay, hours: number, base: number): LBlock[] {
     return { ...b, startAt: toHHMM(start), mins };
   });
 }
-export function blockHref(b: PlanBlock, readyIds: string[], mockIds: string[]): string | null {
-  if (!b.ref) return null;
-  if (mockIds.includes(b.ref)) return url(`mock/${b.ref}/`);
-  if (readyIds.includes(b.ref)) return url(`learn/${b.ref}/`);
+const EXTRA_ROUTES: Record<string, string> = {
+  'm12-mock-interview-1': 'interviews/mi-technical/',
+  'm12-mock-interview-2': 'interviews/mi-case-finance/',
+  'm12-mock-interview-3': 'interviews/mi-hr-fit/',
+  'm12-cheatsheet-finance-formulas': 'cheatsheets/finance-formulas/',
+  'm12-cheatsheet-valuation': 'cheatsheets/valuation/',
+  'm12-cheatsheet-excel': 'cheatsheets/excel/',
+  'm12-cheatsheet-sql': 'cheatsheets/sql/',
+  'm12-cheatsheet-dax': 'cheatsheets/dax/',
+  'm12-cheatsheet-frameworks': 'cheatsheets/frameworks/',
+  'm12-cheatsheet-aptitude': 'cheatsheets/aptitude-formulas/',
+  'm12-cheatsheet-mental-math': 'cheatsheets/mental-math/',
+  'm5-cheatsheet-aptitude-formulas': 'cheatsheets/aptitude-formulas/',
+  'm5-cheatsheet-mental-math': 'cheatsheets/mental-math/',
+};
+
+export function refHref(ref: string | undefined, readyIds: string[], mockIds: string[], caseIds: string[] = []): string | null {
+  if (!ref) return null;
+  if (mockIds.includes(ref)) return url(`mock/${ref}/`);
+  if (readyIds.includes(ref)) return url(`learn/${ref}/`);
+  if (caseIds.includes(ref)) return url(`cases/${ref}/`);
+  if (EXTRA_ROUTES[ref]) return url(EXTRA_ROUTES[ref]);
   return null;
+}
+
+export function blockHref(b: PlanBlock, readyIds: string[], mockIds: string[], caseIds: string[] = []): string | null {
+  return refHref(b.ref, readyIds, mockIds, caseIds);
 }
 /** Quiz drawn from the day's lessons, trimmed to the time budget (deterministic order by day). */
 export function eodQuestions(bank: PQuestion[], day: PlanDay): PQuestion[] {

@@ -2,8 +2,10 @@
 
 Run: .venv/bin/python scripts/gen_excel.py
 Writes public/downloads/m4-excel-core-functions-{starter,solved}.xlsx,
-        public/downloads/m4-excel-finance-functions-{starter,solved}.xlsx, and
-        public/downloads/m4-excel-guided-dcf-build-{starter,solved}.xlsx
+        public/downloads/m4-excel-pivots-cleaning-{starter,solved}.xlsx,
+        public/downloads/m4-excel-finance-functions-{starter,solved}.xlsx,
+        public/downloads/m4-excel-guided-dcf-build-{starter,solved}.xlsx, and
+        public/downloads/m4-excel-comps-dashboard-{starter,solved}.xlsx
 
 Convention in every workbook: blue font = hard-coded input, black font = formula, green font = link from another
 sheet, yellow fill = answer cell the learner fills (starter) / the formula that fills it (solved).
@@ -11,10 +13,12 @@ Every solved check is asserted against an independent Python recomputation, and 
 the solved file is recalculated headlessly and every Checks row must read PASS.
 """
 import datetime as dt
+import json
 import math
 import os
 import random
 import shutil
+import statistics
 import subprocess
 import sys
 import tempfile
@@ -921,15 +925,660 @@ def build_dcf(solved):
 
 
 # ======================================================================================================
+# WORKBOOK B: PIVOTS, TEXT CLEANING & DATES (EXERCISES 6-10)
+# ======================================================================================================
+def b2b_orders():
+    rng = random.Random(20261130)
+    zones = ["North", "South", "East", "West"]
+    segs = [("Enterprise", 85000, 0.08), ("Mid-Market", 42000, 0.05), ("SMB", 18000, 0.02)]
+    qtrs = ["Q1 FY26", "Q2 FY26"]
+    rows = []
+    for i in range(36):
+        z = zones[i % 4]
+        seg, base, disc = segs[(i + rng.randrange(3)) % 3]
+        qtr = qtrs[i % 2]
+        gross = round(base * rng.uniform(0.8, 1.35), 0)
+        d = round(disc + rng.choice([0.0, 0.01, 0.02]), 3)
+        net = round(gross * (1 - d), 2)
+        rows.append((f"ORD-{101 + i:03d}", z, seg, qtr, gross, d, net))
+    return rows
+
+
+def build_pivots_cleaning(solved):
+    b = Book("m4-excel-pivots-cleaning", "M4 Workbook B - Pivots, Text Cleaning & Dates (Ex 6-10)", solved)
+    orders = b2b_orders()
+    zones = ["North", "South", "East", "West"]
+    segs = ["Enterprise", "Mid-Market", "SMB"]
+
+    # ---- Ex6 Pivot-Equivalent Summary Tables
+    ws = b.sheet("Ex6_PivotSummary", "Exercise 6 - Pivot-Equivalent Summary Tables (SUMIFS, COUNTIFS, AVERAGEIFS)",
+                 "openpyxl cannot build native Excel PivotTables; build interactive PivotTables in Excel via Insert > PivotTable on A4:G40, "
+                 "and complete the dynamic SUMIFS/COUNTIFS/AVERAGEIFS formula equivalents in J5:M9 and J13:M16.",
+                 "Pivot-equivalent cross-tab and segment KPIs via SUMIFS, COUNTIFS, AVERAGEIFS")
+    b.hdr(ws, 4, 1, ["Order ID", "Zone", "Segment", "Quarter", "Gross (Rs)", "Discount %", "Net Revenue (Rs)"])
+    for i, (oid, z, seg, qtr, gr, d, net) in enumerate(orders):
+        r = 5 + i
+        b.inp(ws, f"A{r}", oid)
+        b.inp(ws, f"B{r}", z)
+        b.inp(ws, f"C{r}", seg)
+        b.inp(ws, f"D{r}", qtr)
+        b.inp(ws, f"E{r}", gr, "#,##0")
+        b.inp(ws, f"F{r}", d, "0.0%")
+        b.inp(ws, f"G{r}", net, "#,##0.00")
+
+    b.label(ws, "I3", "Table 1: Zone x Segment Net Revenue (SUMIFS Pivot Equivalent)", True)
+    b.hdr(ws, 4, 9, ["Zone \\ Segment"] + segs + ["Zone Total"])
+    for i, z in enumerate(zones):
+        r = 5 + i
+        b.inp(ws, f"I{r}", z)
+        for j, seg in enumerate(segs):
+            col = L(10 + j)
+            exp = sum(x[6] for x in orders if x[1] == z and x[2] == seg)
+            b.ans(ws, f"{col}{r}",
+                  f"=SUMIFS($G$5:$G$40,$B$5:$B$40,$I{r},$C$5:$C$40,{col}$4)",
+                  exp, f"Net Rev {z} x {seg}", 1e-4, "#,##0.00")
+        ztot = sum(x[6] for x in orders if x[1] == z)
+        b.ans(ws, f"M{r}", f"=SUM(J{r}:L{r})", ztot, f"Zone Total {z}", 1e-4, "#,##0.00")
+    b.label(ws, "I9", "Grand Total", True)
+    for j, seg in enumerate(segs):
+        col = L(10 + j)
+        stot = sum(x[6] for x in orders if x[2] == seg)
+        b.ans(ws, f"{col}9", f"=SUM({col}5:{col}8)", stot, f"Segment Total {seg}", 1e-4, "#,##0.00")
+    gtot = sum(x[6] for x in orders)
+    b.ans(ws, "M9", "=SUM(M5:M8)", gtot, "Grand Total Net Revenue", 1e-4, "#,##0.00")
+
+    b.label(ws, "I11", "Table 2: Segment Summary (COUNTIFS, SUMIFS, AVERAGEIFS)", True)
+    b.hdr(ws, 12, 9, ["Segment", "Order Count", "Net Revenue (Rs)", "Avg Order (Rs)", "Rev Share %"])
+    for i, seg in enumerate(segs):
+        r = 13 + i
+        b.inp(ws, f"I{r}", seg)
+        vals = [x[6] for x in orders if x[2] == seg]
+        b.ans(ws, f"J{r}", f"=COUNTIFS($C$5:$C$40,$I{r})", len(vals), f"Count {seg}", 1e-6, "#,##0")
+        b.ans(ws, f"K{r}", f"=SUMIFS($G$5:$G$40,$C$5:$C$40,$I{r})", sum(vals), f"Sum {seg}", 1e-4, "#,##0.00")
+        b.ans(ws, f"L{r}", f"=AVERAGEIFS($G$5:$G$40,$C$5:$C$40,$I{r})", sum(vals) / len(vals), f"Avg {seg}", 1e-4, "#,##0.00")
+        b.ans(ws, f"M{r}", f"=K{r}/$K$16", sum(vals) / gtot, f"Share {seg}", 1e-6, "0.0%")
+    b.label(ws, "I16", "All Segments", True)
+    b.ans(ws, "J16", "=SUM(J13:J15)", len(orders), "Total Order Count", 1e-6, "#,##0")
+    b.ans(ws, "K16", "=SUM(K13:K15)", gtot, "Total Net Rev check", 1e-4, "#,##0.00")
+    b.ans(ws, "L16", "=K16/J16", gtot / len(orders), "Blended Avg Order", 1e-4, "#,##0.00")
+    b.ans(ws, "M16", "=SUM(M13:M15)", 1.0, "Share Sum = 100%", 1e-6, "0.0%")
+    b.label(ws, "I18", "Pivot note: openpyxl cannot pre-build PivotTables; compare your Excel PivotTable against J5:M9 and J13:M16.")
+    for c in "IJKLM":
+        ws.column_dimensions[c].width = 18
+
+    # ---- Ex7 Text Cleaning & Parsing
+    ws = b.sheet("Ex7_TextCleaning", "Exercise 7 - Text Cleaning & Parsing (TRIM, CLEAN, PROPER, TEXTJOIN)",
+                 "Clean messy SKU tags (strip spaces and tabs/newlines with TRIM+CLEAN, uppercase), normalise vendor names (PROPER+TRIM+CLEAN), "
+                 "extract City, Year and Serial using MID/RIGHT/VALUE, and build a pipe-delimited label using TEXTJOIN.",
+                 "TRIM, CLEAN, UPPER, PROPER, MID, RIGHT, VALUE, TEXTJOIN")
+    raw_skus = [
+        ("  in-mum-2026-0412 \t", "  bharat   paper mills  ", "PAP"),
+        ("in-blr-2025-0089\n ", "  navneet\t office  systems ", "INK"),
+        ("  in-del-2026-1140  ", "aravalli   stationery co ", "BND"),
+        ("in-mum-2024-0305\t ", "  sahyadri  binders pvt ltd", "BND"),
+        ("  in-hyd-2026-0771 ", "deccan\n  ink  traders  ", "INK"),
+        ("in-pun-2025-0520 \n", "  malwa   packaging  works", "PAP"),
+        ("  in-mum-2026-0918  ", "konkan   kraft  supplies ", "PAP"),
+        ("in-chn-2025-0164\t ", "  coromandel  files  llp ", "FIL"),
+    ]
+    b.hdr(ws, 4, 1, ["Raw SKU Tag", "Raw Vendor Name", "Category", "Clean SKU", "Clean Vendor",
+                     "City (MID)", "Year (num)", "Serial (num)", "Joined Label (TEXTJOIN)"])
+    clean_items = []
+    for i, (rsku, rven, cat) in enumerate(raw_skus):
+        r = 5 + i
+        b.inp(ws, f"A{r}", rsku)
+        b.inp(ws, f"B{r}", rven)
+        b.inp(ws, f"C{r}", cat)
+        csku = " ".join(rsku.replace("\t", "").replace("\n", "").split()).upper()
+        cven = " ".join(rven.replace("\t", "").replace("\n", "").split()).title()
+        city = csku[3:6]
+        yr = int(csku[7:11])
+        ser = int(csku[-4:])
+        joined = f"{city} | {cat} | {cven}"
+        clean_items.append((csku, cven, city, yr, ser, joined))
+        b.ans(ws, f"D{r}", f"=UPPER(TRIM(CLEAN(A{r})))", None)
+        b.ans(ws, f"E{r}", f"=PROPER(TRIM(CLEAN(B{r})))", None)
+        b.ans(ws, f"F{r}", f"=MID(D{r},4,3)", None)
+        b.ans(ws, f"G{r}", f"=VALUE(MID(D{r},8,4))", yr, f"Batch Year row {i + 1}")
+        b.ans(ws, f"H{r}", f"=VALUE(RIGHT(D{r},4))", ser, f"Item Serial row {i + 1}")
+        b.ans(ws, f"I{r}", f'=_xlfn.TEXTJOIN(" | ",TRUE,F{r},C{r},E{r})', None)
+    b.label(ws, "A14", "Verification Checks (numeric proxies for text formulas)", True)
+    b.label(ws, "A15", "Count of MUM city codes")
+    b.ans(ws, "B15", '=COUNTIF(F5:F12,"MUM")', sum(1 for x in clean_items if x[2] == "MUM"), "Count MUM SKUs")
+    b.label(ws, "A16", "Length of Clean SKU D5 (must be 16)")
+    b.ans(ws, "B16", "=LEN(D5)", len(clean_items[0][0]), "LEN Clean SKU D5")
+    b.label(ws, "A17", "Exact match count for Joined Label I5")
+    b.ans(ws, "B17", f'=COUNTIF(I5:I12,"{clean_items[0][5]}")', 1, "Exact match Joined Label I5")
+    b.label(ws, "A18", "Sum of parsed serial numbers")
+    b.ans(ws, "B18", "=SUM(H5:H12)", sum(x[4] for x in clean_items), "Sum of serial numbers")
+    for c, w in [("D", 20), ("E", 26), ("I", 36)]:
+        ws.column_dimensions[c].width = w
+
+    # ---- Ex8 Date Arithmetic
+    ws = b.sheet("Ex8_DateArithmetic", "Exercise 8 - Date Arithmetic (EDATE, EOMONTH, NETWORKDAYS, Indian FY)",
+                 "Calculate contract end dates (EDATE), start month-ends (EOMONTH), business days excluding the 2026 holiday list (NETWORKDAYS), "
+                 "and the Indian Financial Year end year (Apr-Mar: e.g. Jan-2026 -> 2026, Apr-2026 -> 2027).",
+                 "EDATE, EOMONTH, NETWORKDAYS with holiday range, Indian FY logic")
+    holidays = [dt.date(2026, 1, 26), dt.date(2026, 5, 1), dt.date(2026, 8, 15), dt.date(2026, 10, 2)]
+    b.hdr(ws, 4, 11, ["Holidays (2026)"])
+    for i, hd in enumerate(holidays):
+        b.inp(ws, f"K{5 + i}", hd, "dd-mmm-yyyy")
+    contracts = [
+        ("CTR-01", dt.date(2026, 1, 12), 6, dt.date(2026, 2, 5)),
+        ("CTR-02", dt.date(2026, 3, 18), 3, dt.date(2026, 3, 28)),
+        ("CTR-03", dt.date(2026, 4, 10), 6, dt.date(2026, 4, 15)),
+        ("CTR-04", dt.date(2026, 5, 4), 4, dt.date(2026, 6, 1)),
+        ("CTR-05", dt.date(2026, 7, 15), 5, dt.date(2026, 8, 20)),
+        ("CTR-06", dt.date(2026, 9, 1), 3, dt.date(2026, 11, 10)),
+    ]
+    serial = lambda d: (d - dt.date(1899, 12, 30)).days
+
+    def add_months(d, m):
+        yr = d.year + (d.month - 1 + m) // 12
+        mo = (d.month - 1 + m) % 12 + 1
+        dim = [31, 29 if yr % 4 == 0 and (yr % 100 != 0 or yr % 400 == 0) else 28,
+               31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1]
+        return dt.date(yr, mo, min(d.day, dim))
+
+    def eomonth(d):
+        nxt = add_months(dt.date(d.year, d.month, 1), 1)
+        return nxt - dt.timedelta(days=1)
+
+    def net_wd(s, e, hols):
+        hset = set(hols)
+        return sum(1 for k in range((e - s).days + 1)
+                   if (s + dt.timedelta(days=k)).weekday() < 5 and (s + dt.timedelta(days=k)) not in hset)
+
+    b.hdr(ws, 4, 1, ["Contract ID", "Start Date", "Term (Months)", "Invoice Date",
+                     "End Date (EDATE)", "Start Month-End (EOMONTH)", "Working Days", "Indian FY End Year"])
+    wds = []
+    fys = []
+    ends = []
+    for i, (cid, sd, tm, invd) in enumerate(contracts):
+        r = 5 + i
+        b.inp(ws, f"A{r}", cid)
+        b.inp(ws, f"B{r}", sd, "dd-mmm-yyyy")
+        b.inp(ws, f"C{r}", tm)
+        b.inp(ws, f"D{r}", invd, "dd-mmm-yyyy")
+        ed = add_months(sd, tm)
+        eom = eomonth(sd)
+        wd = net_wd(sd, ed, holidays)
+        fy_end = invd.year + (1 if invd.month >= 4 else 0)
+        ends.append(ed)
+        wds.append(wd)
+        fys.append(fy_end)
+        b.ans(ws, f"E{r}", f"=EDATE(B{r},C{r})", serial(ed), f"EDATE {cid}", 0, "dd-mmm-yyyy")
+        b.ans(ws, f"F{r}", f"=EOMONTH(B{r},0)", serial(eom), f"EOMONTH {cid}", 0, "dd-mmm-yyyy")
+        b.ans(ws, f"G{r}", f"=NETWORKDAYS(B{r},E{r},$K$5:$K$8)", wd, f"NETWORKDAYS {cid}", 0, "#,##0")
+        b.ans(ws, f"H{r}", f"=YEAR(D{r})+IF(MONTH(D{r})>=4,1,0)", fy_end, f"Indian FY {cid}", 0, "0")
+    b.label(ws, "A12", "Average working days per contract", True)
+    b.ans(ws, "B12", "=AVERAGE(G5:G10)", sum(wds) / len(wds), "Avg working days", 1e-6, "0.00")
+    b.label(ws, "A13", "Count of invoices in FY27 (FY End Year = 2027)", True)
+    b.ans(ws, "B13", "=COUNTIF(H5:H10,2027)", sum(1 for x in fys if x == 2027), "Count FY27 invoices")
+    b.label(ws, "A14", "Latest contract end date (serial)", True)
+    b.ans(ws, "B14", "=MAX(E5:E10)", serial(max(ends)), "Latest end date", 0, "dd-mmm-yyyy")
+
+    # ---- Ex9 Data-Cleaning & Audit Checks
+    ws = b.sheet("Ex9_DataChecks", "Exercise 9 - Data-Cleaning & Audit Checks",
+                 "Audit the 12-row raw expense import (A5:D16). It contains duplicate Invoice IDs, blank amounts, trailing-space vendor names, "
+                 "and numeric amounts stored as text strings. Build helper audit flags in E5:G16 and the summary audit panel in J5:J13.",
+                 "Duplicate detection, COUNTBLANK, text-number detection, whitespace audit, reconciliation")
+    raw_exp = [
+        ("INV-101", "  Apex Stationery  ", "Ops", 14500),
+        ("INV-102", "Metro Couriers", "Logistics", "8200"),
+        ("INV-103", "Kiran Printers", "Marketing", 22000),
+        ("INV-102", "Metro Couriers", "Logistics", 8200),
+        ("INV-104", "Surya Tech ", "IT", None),
+        ("INV-105", "Nanda Pantry", "Admin", 6400),
+        ("INV-106", "Apex Stationery", "Ops", "11500"),
+        ("INV-107", "Vikas Travels", "Sales", 19800),
+        ("INV-105", "Nanda Pantry", "Admin", 6400),
+        ("INV-108", "  Horizon Papers", "Ops", 9300),
+        ("INV-109", "Zenith Logistics", "Logistics", None),
+        ("INV-110", "Meera Packaging", "Ops", -1500),
+    ]
+    b.hdr(ws, 4, 1, ["Invoice ID", "Vendor Name", "Department", "Amount (Rs)",
+                     "ID Freq (COUNTIF)", "Dirty Space (1/0)", "Clean Amount (Rs)"])
+    id_counts = {x[0]: sum(1 for y in raw_exp if y[0] == x[0]) for x in raw_exp}
+    clean_amts = []
+    naive_sum = 0
+    for i, (iid, ven, dept, amt) in enumerate(raw_exp):
+        r = 5 + i
+        b.inp(ws, f"A{r}", iid)
+        b.inp(ws, f"B{r}", ven)
+        b.inp(ws, f"C{r}", dept)
+        if amt is not None:
+            b.inp(ws, f"D{r}", amt)
+        if isinstance(amt, (int, float)):
+            naive_sum += amt
+            clean_amts.append(float(amt))
+        elif isinstance(amt, str):
+            clean_amts.append(float(amt))
+        else:
+            clean_amts.append(0.0)
+        dirty = 1 if len(ven) != len(ven.strip()) else 0
+        b.ans(ws, f"E{r}", f"=COUNTIF($A$5:$A$16,A{r})", id_counts[iid], f"ID Freq {iid} r{r}")
+        b.ans(ws, f"F{r}", f"=IF(LEN(B{r})<>LEN(TRIM(B{r})),1,0)", dirty, None)
+        b.ans(ws, f"G{r}", f'=IF(ISNUMBER(D{r}),D{r},IF(D{r}="",0,VALUE(D{r})))', clean_amts[-1], f"Clean Amt r{r}", 1e-6, "#,##0.00")
+
+    b.hdr(ws, 4, 9, ["Audit Metric", "Result"])
+    audit_rows = [
+        ("Total rows (COUNTA)", "=COUNTA(A5:A16)", len(raw_exp), "#,##0"),
+        ("Blank amount cells (COUNTBLANK)", "=COUNTBLANK(D5:D16)", sum(1 for x in raw_exp if x[3] is None), "#,##0"),
+        ("Numeric amount cells (COUNT)", "=COUNT(D5:D16)", sum(1 for x in raw_exp if isinstance(x[3], (int, float))), "#,##0"),
+        ("Text-formatted amounts", "=COUNTA(D5:D16)-COUNT(D5:D16)", sum(1 for x in raw_exp if isinstance(x[3], str)), "#,##0"),
+        ("Rows with duplicate Invoice ID", '=COUNTIF(E5:E16,">1")', sum(1 for x in raw_exp if id_counts[x[0]] > 1), "#,##0"),
+        ("Rows with extra leading/trailing spaces", "=SUM(F5:F16)", sum(1 for x in raw_exp if len(x[1]) != len(x[1].strip())), "#,##0"),
+        ("Naive SUM(D5:D16) (misses text numbers)", "=SUM(D5:D16)", naive_sum, "#,##0.00"),
+        ("Cleaned Total Amount (Rs)", "=SUM(G5:G16)", sum(clean_amts), "#,##0.00"),
+        ("Undercount caught by audit (Rs)", "=J12-J11", sum(clean_amts) - naive_sum, "#,##0.00"),
+    ]
+    for i, (lab, form, exp, fmt) in enumerate(audit_rows):
+        r = 5 + i
+        b.label(ws, f"I{r}", lab)
+        b.ans(ws, f"J{r}", form, exp, lab, 1e-6, fmt)
+    ws.column_dimensions["I"].width = 36
+    ws.column_dimensions["J"].width = 16
+
+    # ---- Ex10 End-to-End Clean + Regional Win Summary
+    ws = b.sheet("Ex10_CleanAndPivot", "Exercise 10 - End-to-End Clean & Regional Win Summary",
+                 "Clean messy CRM region names and deal statuses in F5:H20 (with EOMONTH close month-end), "
+                 "then build the regional win-rate and won-revenue summary table in K5:O9.",
+                 "Combining text cleaning, EOMONTH, COUNTIFS, SUMIFS, AVERAGEIFS")
+    crm = [
+        ("D-01", " north ", dt.date(2026, 4, 12), "won ", 18.5),
+        ("D-02", "NORTH", dt.date(2026, 4, 24), "Lost", 12.0),
+        ("D-03", "  south", dt.date(2026, 5, 3), " WON", 24.0),
+        ("D-04", "East ", dt.date(2026, 5, 19), "Won ", 15.0),
+        ("D-05", " west ", dt.date(2026, 5, 27), "lost ", 9.5),
+        ("D-06", "South  ", dt.date(2026, 6, 8), "won", 31.0),
+        ("D-07", "  north", dt.date(2026, 6, 14), "WON ", 22.5),
+        ("D-08", "EAST", dt.date(2026, 6, 22), " lost", 11.0),
+        ("D-09", "West ", dt.date(2026, 7, 5), "Won", 28.0),
+        ("D-10", " south ", dt.date(2026, 7, 18), "LOST", 14.0),
+        ("D-11", "North ", dt.date(2026, 7, 29), "Won ", 19.0),
+        ("D-12", "  east ", dt.date(2026, 8, 9), "won", 16.5),
+        ("D-13", "WEST", dt.date(2026, 8, 17), "Won", 34.0),
+        ("D-14", "south", dt.date(2026, 8, 25), "Lost ", 10.5),
+        ("D-15", "  North", dt.date(2026, 9, 6), "lost", 13.0),
+        ("D-16", " west", dt.date(2026, 9, 21), "WON ", 26.0),
+    ]
+    b.hdr(ws, 4, 1, ["Deal ID", "Raw Region", "Close Date", "Raw Status", "Value (Rs lakh)",
+                     "Clean Region", "Close Month-End", "Clean Status"])
+    cleaned_crm = []
+    for i, (did, rreg, cdt, rst, val) in enumerate(crm):
+        r = 5 + i
+        b.inp(ws, f"A{r}", did)
+        b.inp(ws, f"B{r}", rreg)
+        b.inp(ws, f"C{r}", cdt, "dd-mmm-yyyy")
+        b.inp(ws, f"D{r}", rst)
+        b.inp(ws, f"E{r}", val, "0.0")
+        creg = rreg.strip().title()
+        cstat = rst.strip().upper()
+        cleaned_crm.append((creg, eomonth(cdt), cstat, val))
+        b.ans(ws, f"F{r}", f"=PROPER(TRIM(CLEAN(B{r})))", None)
+        b.ans(ws, f"G{r}", f"=EOMONTH(C{r},0)", serial(eomonth(cdt)), f"Month-End {did}", 0, "dd-mmm-yyyy")
+        b.ans(ws, f"H{r}", f"=UPPER(TRIM(CLEAN(D{r})))", None)
+
+    b.hdr(ws, 4, 10, ["Region", "Total Deals", "Won Deals", "Won Value (Rs lakh)", "Avg Won Deal", "Win Rate %"])
+    for i, reg in enumerate(zones):
+        r = 5 + i
+        b.inp(ws, f"J{r}", reg)
+        tot_d = [x for x in cleaned_crm if x[0] == reg]
+        won_d = [x for x in tot_d if x[2] == "WON"]
+        b.ans(ws, f"K{r}", f"=COUNTIFS($F$5:$F$20,$J{r})", len(tot_d), f"Total deals {reg}")
+        b.ans(ws, f"L{r}", f'=COUNTIFS($F$5:$F$20,$J{r},$H$5:$H$20,"WON")', len(won_d), f"Won deals {reg}")
+        b.ans(ws, f"M{r}", f'=SUMIFS($E$5:$E$20,$F$5:$F$20,$J{r},$H$5:$H$20,"WON")', sum(x[3] for x in won_d), f"Won value {reg}", 1e-4, "#,##0.0")
+        b.ans(ws, f"N{r}", f'=AVERAGEIFS($E$5:$E$20,$F$5:$F$20,$J{r},$H$5:$H$20,"WON")', sum(x[3] for x in won_d) / len(won_d), f"Avg won {reg}", 1e-4, "#,##0.00")
+        b.ans(ws, f"O{r}", f"=IFERROR(L{r}/K{r},0)", len(won_d) / len(tot_d), f"Win rate {reg}", 1e-6, "0.0%")
+    b.label(ws, "J9", "Total / Blended", True)
+    all_won = [x for x in cleaned_crm if x[2] == "WON"]
+    b.ans(ws, "K9", "=SUM(K5:K8)", len(cleaned_crm), "Total CRM deals")
+    b.ans(ws, "L9", "=SUM(L5:L8)", len(all_won), "Total won deals")
+    b.ans(ws, "M9", "=SUM(M5:M8)", sum(x[3] for x in all_won), "Total won value", 1e-4, "#,##0.0")
+    b.ans(ws, "N9", "=M9/L9", sum(x[3] for x in all_won) / len(all_won), "Blended avg won deal", 1e-4, "#,##0.00")
+    b.ans(ws, "O9", "=L9/K9", len(all_won) / len(cleaned_crm), "Blended win rate", 1e-6, "0.0%")
+    for c in "JKLMNO":
+        ws.column_dimensions[c].width = 16
+
+    return b, [
+        ("Purpose", "Workbook B (Exercises 6-10): pivot-equivalent summary tables, text cleaning, date arithmetic, data audit checks, and end-to-end CRM cleaning."),
+        ("Pivot note", "openpyxl cannot create native Excel PivotTable objects. Ex6 and Ex10 build dynamic SUMIFS/COUNTIFS/AVERAGEIFS formula equivalents; you can also insert a PivotTable on the raw table to verify."),
+        ("How to use", "Starter: fill every yellow cell with a formula. Open the Checks sheet to see PASS / FAIL against Python-computed values."),
+        ("Dates & FY", "Dates are real Excel dates. Indian Financial Year runs April to March (e.g. Feb-2026 -> FY end year 2026; Apr-2026 -> FY end year 2027)."),
+    ]
+
+
+# ======================================================================================================
+# WORKBOOK F: TRADING COMPS & KPI DASHBOARD (EXERCISES 26-30)
+# ======================================================================================================
+def _pctile_inc(vals, p):
+    """Exact Excel PERCENTILE(vals, p) inclusive linear interpolation."""
+    s = sorted(vals)
+    idx = p * (len(s) - 1)
+    lo = int(math.floor(idx))
+    hi = int(math.ceil(idx))
+    if lo == hi:
+        return s[lo]
+    return s[lo] + (idx - lo) * (s[hi] - s[lo])
+
+
+def build_comps_dashboard(solved):
+    b = Book("m4-excel-comps-dashboard", "M4 Workbook F - Trading Comps & KPI Dashboard (Ex 26-30)", solved)
+    comps_path = os.path.join(HERE, "..", "src", "data", "companies", "comps.json")
+    with open(comps_path, encoding="utf-8") as f:
+        peers = json.load(f)["peers"]
+
+    # Fictional target: Malwa Consumer Foods Ltd (Packaged foods, INR crore)
+    tgt = dict(
+        name="Malwa Consumer Foods Ltd",
+        revenue=3200.0,
+        ebitda=576.0,
+        ebit=464.0,
+        netIncome=312.0,
+        bookValue=1850.0,
+        debt=420.0,
+        cash=240.0,
+        minorities=0.0,
+        shares=40.0,
+        price=210.0,
+    )
+
+    # Precompute exact peer metrics using formula logic (unrounded Market Cap & EV)
+    p_calc = []
+    for p in peers:
+        mcap = p["sharePrice"] * p["sharesCr"]
+        ev = ev_from_equity(mcap, p["debt"], p["cash"], p["minorities"])
+        em = p["ebitda"] / p["revenue"]
+        nd_eb = (p["debt"] - p["cash"]) / p["ebitda"]
+        ev_rev = ev / p["revenue"]
+        ev_eb = ev / p["ebitda"]
+        ev_ebit = ev / p["ebit"]
+        pe = mcap / p["netIncome"]
+        pb = mcap / p["bookValue"]
+        p_calc.append(dict(
+            sector=p["sector"], mcap=mcap, ev=ev, em=em, nd_eb=nd_eb,
+            ev_rev=ev_rev, ev_eb=ev_eb, ev_ebit=ev_ebit, pe=pe, pb=pb
+        ))
+
+    # ---- Ex26 Trading Comps Table
+    ws = b.sheet("Ex26_CompsTable", "Exercise 26 - Trading Comparables Table (Rs crore)",
+                 "10 fictional Indian consumer peers from comps.json (inputs in blue A5:M14). Compute Market Cap, Enterprise Value, "
+                 "EBITDA Margin %, Net Debt/EBITDA, EV/Revenue, EV/EBITDA, EV/EBIT, P/E and P/B in N5:V14.",
+                 "Peer inputs from comps.json and live Market Cap, EV, margin, leverage and multiple formulas")
+    b.hdr(ws, 4, 1, [
+        "Company", "Ticker", "Sector", "Price (Rs)", "Shares (cr)", "Debt", "Cash", "Minorities",
+        "Revenue", "EBITDA", "EBIT", "Net Income", "Book Value",
+        "Market Cap", "EV", "EBITDA Margin %", "Net Debt / EBITDA", "EV / Rev", "EV / EBITDA", "EV / EBIT", "P / E", "P / B"
+    ])
+    for i, (p, c) in enumerate(zip(peers, p_calc)):
+        r = 5 + i
+        inp_vals = [
+            (p["name"], None), (p["ticker"], None), (p["sector"], None),
+            (p["sharePrice"], "0.0"), (p["sharesCr"], "0.00"), (p["debt"], "#,##0.0"),
+            (p["cash"], "#,##0.0"), (p["minorities"], "#,##0.0"), (p["revenue"], "#,##0.0"),
+            (p["ebitda"], "#,##0.0"), (p["ebit"], "#,##0.0"), (p["netIncome"], "#,##0.0"),
+            (p["bookValue"], "#,##0.0"),
+        ]
+        for j, (v, fmt) in enumerate(inp_vals):
+            b.inp(ws, f"{L(1 + j)}{r}", v, fmt)
+        tck = p["ticker"]
+        b.ans(ws, f"N{r}", f"=D{r}*E{r}", c["mcap"], f"{tck} Market Cap", 1e-2, "#,##0.0")
+        b.ans(ws, f"O{r}", f"=N{r}+F{r}-G{r}+H{r}", c["ev"], f"{tck} EV", 1e-2, "#,##0.0")
+        b.ans(ws, f"P{r}", f"=J{r}/I{r}", c["em"], f"{tck} EBITDA Margin", 1e-4, "0.0%")
+        b.ans(ws, f"Q{r}", f"=(F{r}-G{r})/J{r}", c["nd_eb"], f"{tck} Net Debt/EBITDA", 1e-3, "0.00")
+        b.ans(ws, f"R{r}", f"=O{r}/I{r}", c["ev_rev"], f"{tck} EV/Rev", 1e-3, "0.00")
+        b.ans(ws, f"S{r}", f"=O{r}/J{r}", c["ev_eb"], f"{tck} EV/EBITDA", 1e-3, "0.00")
+        b.ans(ws, f"T{r}", f"=O{r}/K{r}", c["ev_ebit"], f"{tck} EV/EBIT", 1e-3, "0.00")
+        b.ans(ws, f"U{r}", f"=N{r}/L{r}", c["pe"], f"{tck} P/E", 1e-3, "0.00")
+        b.ans(ws, f"V{r}", f"=N{r}/M{r}", c["pb"], f"{tck} P/B", 1e-3, "0.00")
+    ws.column_dimensions["A"].width = 24
+    ws.column_dimensions["C"].width = 22
+    for idx_c in range(14, 23):
+        ws.column_dimensions[L(idx_c)].width = 14
+
+    # ---- Ex27 Summary Stats & Sector Filter
+    ws = b.sheet("Ex27_SummaryStats", "Exercise 27 - Summary Statistics & Sector Subsets",
+                 "Compute Min, 25th Percentile (PERCENTILE ..., 0.25), Median, Mean, 75th Percentile (PERCENTILE ..., 0.75) and Max "
+                 "across all 10 peers in B5:H10, then compare sector means via COUNTIF and AVERAGEIF in B14:F16.",
+                 "MIN, PERCENTILE (Q1/Q3), MEDIAN, AVERAGE, MAX, and COUNTIF/AVERAGEIF sector slices")
+    metrics = [
+        ("EV / Revenue", "R", "ev_rev", "0.00"),
+        ("EV / EBITDA", "S", "ev_eb", "0.00"),
+        ("EV / EBIT", "T", "ev_ebit", "0.00"),
+        ("P / E", "U", "pe", "0.00"),
+        ("P / B", "V", "pb", "0.00"),
+        ("EBITDA Margin %", "P", "em", "0.0%"),
+        ("Net Debt / EBITDA", "Q", "nd_eb", "0.00"),
+    ]
+    b.hdr(ws, 4, 1, ["Statistic"] + [m[0] for m in metrics])
+    stat_rows = [
+        ("Min", lambda vs: min(vs), lambda col: f"=MIN(Ex26_CompsTable!{col}$5:{col}$14)"),
+        ("Q1 (25th Pct)", lambda vs: _pctile_inc(vs, 0.25), lambda col: f"=PERCENTILE(Ex26_CompsTable!{col}$5:{col}$14,0.25)"),
+        ("Median", lambda vs: statistics.median(vs), lambda col: f"=MEDIAN(Ex26_CompsTable!{col}$5:{col}$14)"),
+        ("Mean", lambda vs: statistics.mean(vs), lambda col: f"=AVERAGE(Ex26_CompsTable!{col}$5:{col}$14)"),
+        ("Q3 (75th Pct)", lambda vs: _pctile_inc(vs, 0.75), lambda col: f"=PERCENTILE(Ex26_CompsTable!{col}$5:{col}$14,0.75)"),
+        ("Max", lambda vs: max(vs), lambda col: f"=MAX(Ex26_CompsTable!{col}$5:{col}$14)"),
+    ]
+    stats_lookup = {}
+    for i, (sname, py_fn, xl_fn) in enumerate(stat_rows):
+        r = 5 + i
+        b.label(ws, f"A{r}", sname, sname in ("Median", "Mean"))
+        stats_lookup[sname] = {}
+        for j, (mlab, ex_col, key, fmt) in enumerate(metrics):
+            col = L(2 + j)
+            vals = [c[key] for c in p_calc]
+            exp = py_fn(vals)
+            stats_lookup[sname][key] = exp
+            b.ans(ws, f"{col}{r}", xl_fn(ex_col), exp, f"{sname} {mlab}", 1e-4, fmt, link=True)
+
+    b.label(ws, "A12", "Sector Subset Comparison (COUNTIF & AVERAGEIF)", True)
+    b.hdr(ws, 13, 1, ["Sector Filter", "Peer Count", "Avg EV/Rev", "Avg EV/EBITDA", "Avg P/E", "Avg EBITDA Margin %"])
+    for i, sec in enumerate(["Packaged foods", "Home and personal care", "All Peers"]):
+        r = 14 + i
+        b.inp(ws, f"A{r}", sec)
+        sub = p_calc if sec == "All Peers" else [c for c in p_calc if c["sector"] == sec]
+        if sec == "All Peers":
+            b.ans(ws, f"B{r}", "=COUNTA(Ex26_CompsTable!C5:C14)", len(sub), "All Peers Count", 1e-6, "0", link=True)
+            b.ans(ws, f"C{r}", "=AVERAGE(Ex26_CompsTable!R5:R14)", statistics.mean(x["ev_rev"] for x in sub), "All Avg EV/Rev", 1e-4, "0.00", link=True)
+            b.ans(ws, f"D{r}", "=AVERAGE(Ex26_CompsTable!S5:S14)", statistics.mean(x["ev_eb"] for x in sub), "All Avg EV/EBITDA", 1e-4, "0.00", link=True)
+            b.ans(ws, f"E{r}", "=AVERAGE(Ex26_CompsTable!U5:U14)", statistics.mean(x["pe"] for x in sub), "All Avg P/E", 1e-4, "0.00", link=True)
+            b.ans(ws, f"F{r}", "=AVERAGE(Ex26_CompsTable!P5:P14)", statistics.mean(x["em"] for x in sub), "All Avg EBITDA Margin", 1e-4, "0.0%", link=True)
+        else:
+            b.ans(ws, f"B{r}", f"=COUNTIF(Ex26_CompsTable!$C$5:$C$14,A{r})", len(sub), f"Count {sec}", 1e-6, "0", link=True)
+            b.ans(ws, f"C{r}", f"=AVERAGEIF(Ex26_CompsTable!$C$5:$C$14,A{r},Ex26_CompsTable!$R$5:$R$14)", statistics.mean(x["ev_rev"] for x in sub), f"Avg EV/Rev {sec}", 1e-4, "0.00", link=True)
+            b.ans(ws, f"D{r}", f"=AVERAGEIF(Ex26_CompsTable!$C$5:$C$14,A{r},Ex26_CompsTable!$S$5:$S$14)", statistics.mean(x["ev_eb"] for x in sub), f"Avg EV/EBITDA {sec}", 1e-4, "0.00", link=True)
+            b.ans(ws, f"E{r}", f"=AVERAGEIF(Ex26_CompsTable!$C$5:$C$14,A{r},Ex26_CompsTable!$U$5:$U$14)", statistics.mean(x["pe"] for x in sub), f"Avg P/E {sec}", 1e-4, "0.00", link=True)
+            b.ans(ws, f"F{r}", f"=AVERAGEIF(Ex26_CompsTable!$C$5:$C$14,A{r},Ex26_CompsTable!$P$5:$P$14)", statistics.mean(x["em"] for x in sub), f"Avg Margin {sec}", 1e-4, "0.0%", link=True)
+
+    # ---- Ex28 Implied Valuation
+    ws = b.sheet("Ex28_ImpliedValuation", "Exercise 28 - Implied Valuation for Malwa Consumer Foods Ltd",
+                 "Apply Q1, Median and Q3 peer multiples from Ex27_SummaryStats to Malwa Consumer Foods Ltd (inputs in B5:B14). "
+                 "Bridge EV to Equity Value and divide by diluted shares (40.0 cr) to obtain Implied Share Price (Rs).",
+                 "EV-based and Equity-based (P/E) implied valuation across Q1, Median, and Q3")
+    b.hdr(ws, 4, 1, ["Target Input (Malwa Consumer)", "Value"])
+    t_rows = [
+        ("Revenue (Rs cr)", tgt["revenue"], "#,##0.0"),
+        ("EBITDA (Rs cr)", tgt["ebitda"], "#,##0.0"),
+        ("EBIT (Rs cr)", tgt["ebit"], "#,##0.0"),
+        ("Net Income (Rs cr)", tgt["netIncome"], "#,##0.0"),
+        ("Book Value (Rs cr)", tgt["bookValue"], "#,##0.0"),
+        ("Total Debt (Rs cr)", tgt["debt"], "#,##0.0"),
+        ("Cash & Equivalents (Rs cr)", tgt["cash"], "#,##0.0"),
+        ("Minority Interest (Rs cr)", tgt["minorities"], "#,##0.0"),
+        ("Diluted Shares (crore)", tgt["shares"], "0.00"),
+        ("Current Share Price (Rs)", tgt["price"], "0.00"),
+    ]
+    for i, (lab, val, fmt) in enumerate(t_rows):
+        r = 5 + i
+        b.label(ws, f"A{r}", lab, i in (1, 3, 8, 9))
+        b.inp(ws, f"B{r}", val, fmt)
+
+    b.hdr(ws, 4, 4, ["Methodology", "Target Metric", "Percentile", "Peer Multiple",
+                     "Implied EV (Rs cr)", "Implied Equity (Rs cr)", "Implied Share Price (Rs)"])
+    methods = [
+        ("EV / Revenue", "$B$5", "ev_rev", "B", False),
+        ("EV / EBITDA", "$B$6", "ev_eb", "C", False),
+        ("EV / EBIT", "$B$7", "ev_ebit", "D", False),
+        ("P / E", "$B$8", "pe", "E", True),
+    ]
+    pct_points = [("Low (Q1)", "Q1 (25th Pct)", 6), ("Mid (Median)", "Median", 7), ("High (Q3)", "Q3 (75th Pct)", 9)]
+    implied_px = {}
+    row_cursor = 5
+    for mname, metric_ref, key, stat_col, is_eq in methods:
+        implied_px[mname] = []
+        tmetric = tgt["revenue"] if key == "ev_rev" else tgt["ebitda"] if key == "ev_eb" else tgt["ebit"] if key == "ev_ebit" else tgt["netIncome"]
+        for plab, skey, srow in pct_points:
+            r = row_cursor
+            mult = stats_lookup[skey][key]
+            if is_eq:
+                eq_v = tmetric * mult
+                ev_v = ev_from_equity(eq_v, tgt["debt"], tgt["cash"], tgt["minorities"])
+            else:
+                ev_v = tmetric * mult
+                eq_v = equity_from_ev(ev_v, tgt["debt"], tgt["cash"], tgt["minorities"])
+            px_v = eq_v / tgt["shares"]
+            implied_px[mname].append(px_v)
+            b.inp(ws, f"D{r}", mname)
+            b.ans(ws, f"E{r}", f"={metric_ref}", tmetric, None, 1e-4, "#,##0.0")
+            b.inp(ws, f"F{r}", plab)
+            b.ans(ws, f"G{r}", f"=Ex27_SummaryStats!{stat_col}{srow}", mult, f"{mname} {plab} mult", 1e-4, "0.00", link=True)
+            if is_eq:
+                b.ans(ws, f"I{r}", f"=E{r}*G{r}", eq_v, f"{mname} {plab} Equity", 1e-2, "#,##0.0")
+                b.ans(ws, f"H{r}", f"=I{r}+$B$10-$B$11+$B$12", ev_v, f"{mname} {plab} EV", 1e-2, "#,##0.0")
+            else:
+                b.ans(ws, f"H{r}", f"=E{r}*G{r}", ev_v, f"{mname} {plab} EV", 1e-2, "#,##0.0")
+                b.ans(ws, f"I{r}", f"=H{r}-$B$10+$B$11-$B$12", eq_v, f"{mname} {plab} Equity", 1e-2, "#,##0.0")
+            b.ans(ws, f"J{r}", f"=I{r}/$B$13", px_v, f"{mname} {plab} Share Px", 1e-2, "#,##0.00")
+            row_cursor += 1
+    ws.column_dimensions["A"].width = 28
+    ws.column_dimensions["D"].width = 16
+    for c in "EFGHIJ":
+        ws.column_dimensions[c].width = 16
+
+    # ---- Ex29 Football Field Range
+    ws = b.sheet("Ex29_FootballField", "Exercise 29 - Valuation Football-Field Summary (Rs per share)",
+                 "Consolidate Q1 (Low), Median (Mid), and Q3 (High) implied share prices from Ex28_ImpliedValuation, "
+                 "compute range widths and midpoint upside vs current price (Rs 210), and summarise blended valuation.",
+                 "Football-field price range, range width, midpoint upside, and blended span")
+    b.hdr(ws, 4, 1, ["Methodology", "Low (Q1, Rs)", "Mid (Median, Rs)", "High (Q3, Rs)", "Range Width (Rs)", "Mid Upside vs Current %"])
+    ff_rows = [("EV / Revenue", 5, 6, 7), ("EV / EBITDA", 8, 9, 10), ("EV / EBIT", 11, 12, 13), ("P / E", 14, 15, 16)]
+    for i, (mname, r_lo, r_mi, r_hi) in enumerate(ff_rows):
+        r = 5 + i
+        lo, mi, hi = implied_px[mname]
+        b.inp(ws, f"A{r}", mname)
+        b.ans(ws, f"B{r}", f"=Ex28_ImpliedValuation!J{r_lo}", lo, f"FF Low {mname}", 1e-2, "#,##0.00", link=True)
+        b.ans(ws, f"C{r}", f"=Ex28_ImpliedValuation!J{r_mi}", mi, f"FF Mid {mname}", 1e-2, "#,##0.00", link=True)
+        b.ans(ws, f"D{r}", f"=Ex28_ImpliedValuation!J{r_hi}", hi, f"FF High {mname}", 1e-2, "#,##0.00", link=True)
+        b.ans(ws, f"E{r}", f"=D{r}-B{r}", hi - lo, f"FF Width {mname}", 1e-2, "#,##0.00")
+        b.ans(ws, f"F{r}", f"=(C{r}-Ex28_ImpliedValuation!$B$14)/Ex28_ImpliedValuation!$B$14", (mi - tgt["price"]) / tgt["price"], f"FF Upside {mname}", 1e-4, "0.0%")
+
+    b.label(ws, "A10", "Blended Equal-Weighted Average", True)
+    avg_lo = statistics.mean(implied_px[m][0] for m in implied_px)
+    avg_mi = statistics.mean(implied_px[m][1] for m in implied_px)
+    avg_hi = statistics.mean(implied_px[m][2] for m in implied_px)
+    b.ans(ws, "B10", "=AVERAGE(B5:B8)", avg_lo, "Blended Low Px", 1e-2, "#,##0.00")
+    b.ans(ws, "C10", "=AVERAGE(C5:C8)", avg_mi, "Blended Mid Px", 1e-2, "#,##0.00")
+    b.ans(ws, "D10", "=AVERAGE(D5:D8)", avg_hi, "Blended High Px", 1e-2, "#,##0.00")
+    b.ans(ws, "E10", "=D10-B10", avg_hi - avg_lo, "Blended Range Width", 1e-2, "#,##0.00")
+    b.ans(ws, "F10", "=(C10-Ex28_ImpliedValuation!$B$14)/Ex28_ImpliedValuation!$B$14", (avg_mi - tgt["price"]) / tgt["price"], "Blended Mid Upside %", 1e-4, "0.0%")
+
+    b.label(ws, "A12", "Overall Floor (Min of Lows)")
+    b.ans(ws, "B12", "=MIN(B5:B8)", min(implied_px[m][0] for m in implied_px), "Overall Floor Px", 1e-2, "#,##0.00")
+    b.label(ws, "A13", "Overall Ceiling (Max of Highs)")
+    b.ans(ws, "B13", "=MAX(D5:D8)", max(implied_px[m][2] for m in implied_px), "Overall Ceiling Px", 1e-2, "#,##0.00")
+    b.label(ws, "A14", "Broadest Range Width")
+    b.ans(ws, "B14", "=MAX(E5:E8)", max(implied_px[m][2] - implied_px[m][0] for m in implied_px), "Broadest Width", 1e-2, "#,##0.00")
+
+    # ---- Ex30 KPI & Sector Dashboard
+    ws = b.sheet("Ex30_KPIDashboard", "Exercise 30 - Executive KPI & Sector Dashboard",
+                 "Build an executive summary comparing Malwa Consumer Foods against peer medians (Ex26-Ex29) and a 4-sector peer breakdown "
+                 "using COUNTIF, SUMIF and AVERAGEIF.",
+                 "Executive KPI comparison, valuation signal, and sector summary dashboard")
+    b.hdr(ws, 4, 1, ["Executive KPI", "Malwa Consumer", "Peer Median", "Spread / Upside", "Assessment"])
+    cur_ev = ev_from_equity(tgt["price"] * tgt["shares"], tgt["debt"], tgt["cash"], tgt["minorities"])
+    cur_ev_eb = cur_ev / tgt["ebitda"]
+    tgt_em = tgt["ebitda"] / tgt["revenue"]
+    tgt_nd_eb = (tgt["debt"] - tgt["cash"]) / tgt["ebitda"]
+    med_ev_eb = stats_lookup["Median"]["ev_eb"]
+    med_em = stats_lookup["Median"]["em"]
+    med_nd_eb = stats_lookup["Median"]["nd_eb"]
+    upside = (avg_mi - tgt["price"]) / tgt["price"]
+    sig_num = 1 if upside > 0.1 else (-1 if upside < -0.1 else 0)
+
+    b.label(ws, "A5", "Share Price vs Blended Midpoint (Rs)")
+    b.ans(ws, "B5", "=Ex28_ImpliedValuation!B14", tgt["price"], None, 1e-4, "#,##0.00", link=True)
+    b.ans(ws, "C5", "=Ex29_FootballField!C10", avg_mi, None, 1e-2, "#,##0.00", link=True)
+    b.ans(ws, "D5", "=(C5-B5)/B5", upside, "KPI Blended Upside %", 1e-4, "0.0%")
+    b.ans(ws, "E5", '=IF(D5>0.1,"UNDERVALUED",IF(D5<-0.1,"OVERVALUED","FAIR VALUE"))', None)
+
+    b.label(ws, "A6", "Current EV / EBITDA vs Peer Median (x)")
+    b.ans(ws, "B6", "=(Ex28_ImpliedValuation!B14*Ex28_ImpliedValuation!B13+Ex28_ImpliedValuation!B10-Ex28_ImpliedValuation!B11+Ex28_ImpliedValuation!B12)/Ex28_ImpliedValuation!B6",
+          cur_ev_eb, "KPI Target EV/EBITDA", 1e-3, "0.00", link=True)
+    b.ans(ws, "C6", "=Ex27_SummaryStats!C7", med_ev_eb, None, 1e-3, "0.00", link=True)
+    b.ans(ws, "D6", "=B6-C6", cur_ev_eb - med_ev_eb, "KPI EV/EBITDA Spread", 1e-3, "0.00")
+    b.ans(ws, "E6", '=IF(D6<0,"TRADING AT DISCOUNT","TRADING AT PREMIUM")', None)
+
+    b.label(ws, "A7", "EBITDA Margin % vs Peer Median")
+    b.ans(ws, "B7", "=Ex28_ImpliedValuation!B6/Ex28_ImpliedValuation!B5", tgt_em, "KPI Target Margin", 1e-4, "0.0%", link=True)
+    b.ans(ws, "C7", "=Ex27_SummaryStats!G7", med_em, None, 1e-4, "0.0%", link=True)
+    b.ans(ws, "D7", "=B7-C7", tgt_em - med_em, "KPI Margin Spread", 1e-4, "0.0%")
+    b.ans(ws, "E7", '=IF(D7>=0,"ABOVE MEDIAN","BELOW MEDIAN")', None)
+
+    b.label(ws, "A8", "Net Debt / EBITDA vs Peer Median (x)")
+    b.ans(ws, "B8", "=(Ex28_ImpliedValuation!B10-Ex28_ImpliedValuation!B11)/Ex28_ImpliedValuation!B6", tgt_nd_eb, "KPI Target Leverage", 1e-3, "0.00", link=True)
+    b.ans(ws, "C8", "=Ex27_SummaryStats!H7", med_nd_eb, None, 1e-3, "0.00", link=True)
+    b.ans(ws, "D8", "=B8-C8", tgt_nd_eb - med_nd_eb, "KPI Leverage Spread", 1e-3, "0.00")
+    b.ans(ws, "E8", '=IF(D8<=0,"CONSERVATIVE","HIGHER LEVERAGE")', None)
+
+    b.label(ws, "A9", "Valuation Signal Code (1=Under, 0=Fair, -1=Over)")
+    b.ans(ws, "B9", "=IF(D5>0.1,1,IF(D5<-0.1,-1,0))", sig_num, "KPI Signal Code", 1e-6, "0")
+
+    b.label(ws, "A12", "Sector Breakdown Table (COUNTIF, SUMIF, AVERAGEIF)", True)
+    b.hdr(ws, 13, 1, ["Sector", "Company Count", "Total Market Cap (Rs cr)", "Avg EV / EBITDA (x)", "Avg EBITDA Margin %"])
+    sectors = ["Packaged foods", "Home and personal care", "Beverages", "Dairy"]
+    for i, sec in enumerate(sectors):
+        r = 14 + i
+        b.inp(ws, f"A{r}", sec)
+        sub = [c for c in p_calc if c["sector"] == sec]
+        b.ans(ws, f"B{r}", f"=COUNTIF(Ex26_CompsTable!$C$5:$C$14,A{r})", len(sub), f"Sector Count {sec}", 1e-6, "0", link=True)
+        b.ans(ws, f"C{r}", f"=SUMIF(Ex26_CompsTable!$C$5:$C$14,A{r},Ex26_CompsTable!$N$5:$N$14)", sum(x["mcap"] for x in sub), f"Sector MCap {sec}", 1e-1, "#,##0.0", link=True)
+        b.ans(ws, f"D{r}", f"=AVERAGEIF(Ex26_CompsTable!$C$5:$C$14,A{r},Ex26_CompsTable!$S$5:$S$14)", statistics.mean(x["ev_eb"] for x in sub), f"Sector EV/EBITDA {sec}", 1e-3, "0.00", link=True)
+        b.ans(ws, f"E{r}", f"=AVERAGEIF(Ex26_CompsTable!$C$5:$C$14,A{r},Ex26_CompsTable!$P$5:$P$14)", statistics.mean(x["em"] for x in sub), f"Sector Margin {sec}", 1e-4, "0.0%", link=True)
+    b.label(ws, "A18", "All Peers", True)
+    b.ans(ws, "B18", "=SUM(B14:B17)", len(p_calc), "Dashboard Total Peers", 1e-6, "0")
+    b.ans(ws, "C18", "=SUM(C14:C17)", sum(x["mcap"] for x in p_calc), "Dashboard Total MCap", 1e-1, "#,##0.0")
+    b.ans(ws, "D18", "=AVERAGE(Ex26_CompsTable!S5:S14)", statistics.mean(x["ev_eb"] for x in p_calc), "Dashboard Avg EV/EBITDA", 1e-3, "0.00", link=True)
+    b.ans(ws, "E18", "=AVERAGE(Ex26_CompsTable!P5:P14)", statistics.mean(x["em"] for x in p_calc), "Dashboard Avg Margin", 1e-4, "0.0%", link=True)
+    ws.column_dimensions["A"].width = 34
+    for c in "BCDE":
+        ws.column_dimensions[c].width = 22
+
+    return b, [
+        ("Purpose", "Workbook F (Exercises 26-30): Trading comparables table from comps.json, summary statistics, implied valuation football field, and executive KPI dashboard."),
+        ("How to use", "Starter: fill every yellow cell with a live formula. Open Checks to verify PASS / FAIL against Python-computed values."),
+        ("Quartile note", "Summary stats use Excel PERCENTILE(range, 0.25/0.75) (inclusive quartiles) for universal Excel/LibreOffice compatibility."),
+        ("Target company", "Malwa Consumer Foods Ltd is a fictional Packaged Foods company used to demonstrate EV-to-Equity and P/E football-field valuation."),
+    ]
+
+
+# ======================================================================================================
 def recalc_and_verify(path):
-    """Round-trip through LibreOffice to recalculate, then require every Checks row to read PASS."""
+    """Round-trip through LibreOffice to recalculate, then require every Checks row to read PASS and zero formula errors."""
     if not shutil.which("soffice"):
         print("  (LibreOffice not found; skipped recalculation check)")
         return
     tmp = tempfile.mkdtemp()
-    subprocess.run(["soffice", "--headless", "--convert-to", "xlsx", "--outdir", tmp, path],
+    subprocess.run(["soffice", f"-env:UserInstallation=file://{tmp}/lo", "--headless", "--convert-to", "xlsx", "--outdir", tmp, path],
                    check=True, capture_output=True, timeout=180)
     wb = openpyxl.load_workbook(os.path.join(tmp, os.path.basename(path)), data_only=True)
+    err_tokens = ("#REF!", "#DIV/0!", "#VALUE!", "#NAME?", "#N/A", "#NUM!", "Err:")
+    formula_errs = []
+    for ws in wb.worksheets:
+        for row in ws.iter_rows(values_only=False):
+            for cell in row:
+                if isinstance(cell.value, str) and any(tok in cell.value for tok in err_tokens):
+                    formula_errs.append((ws.title, cell.coordinate, cell.value))
     ck = wb["Checks"]
     bad = []
     n = 0
@@ -939,12 +1588,13 @@ def recalc_and_verify(path):
             if row[5] != "PASS":
                 bad.append(row)
     shutil.rmtree(tmp, ignore_errors=True)
+    assert not formula_errs, f"{os.path.basename(path)}: formula errors found: {formula_errs[:5]}"
     assert not bad, f"{os.path.basename(path)}: failing checks after recalculation: {bad[:5]}"
-    print(f"  recalculated in LibreOffice: {n} checks all PASS")
+    print(f"  recalculated in LibreOffice: {n} checks all PASS, 0 formula errors")
 
 
 def main():
-    for builder in (build_core, build_fin, build_dcf):
+    for builder in (build_core, build_pivots_cleaning, build_fin, build_dcf, build_comps_dashboard):
         for solved in (False, True):
             b, instr = builder(solved)
             b.finish(instr)

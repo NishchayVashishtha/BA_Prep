@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-data-sufficiency",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-data-sufficiency-f01",
+      "topic": "Decision tree",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the strict order of steps in the 12-TEN Data Sufficiency decision tree?",
+      "back": "1. Test Statement I alone (ignore II). 2. Test Statement II alone (forget I completely). 3. Combine I and II ONLY if neither statement is sufficient alone."
+    },
+    {
+      "id": "m5-data-sufficiency-f02",
+      "topic": "Yes/No sufficiency",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "In a Yes/No Data Sufficiency question, is a statement sufficient if it proves the answer is always 'No'?",
+      "back": "Yes! A definitive 'Always No' is 100% sufficient. A statement is insufficient in a Yes/No question only when some valid cases give 'Yes' and others give 'No'."
+    },
+    {
+      "id": "m5-data-sufficiency-f03",
+      "topic": "Value sufficiency",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the sufficiency criterion for a Value DS question ('What is x?')?",
+      "back": "The statement(s) must yield exactly ONE unique value. Finding even two distinct valid values (e.g., x = 3 and x = 4) immediately proves insufficiency."
+    },
+    {
+      "id": "m5-data-sufficiency-f04",
+      "topic": "C-trap / carry-over",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the 'carry-over trap' (C-trap) in Data Sufficiency?",
+      "back": "Accidentally keeping a constraint from Statement I in your head when evaluating Statement II alone, causing you to pick 'Both together' when Statement II actually works by itself."
+    },
+    {
+      "id": "m5-data-sufficiency-f05",
+      "topic": "Dependent equations",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "When do two linear equations a1*x + b1*y = c1 and a2*x + b2*y = c2 NOT yield a unique (x, y)?",
+      "back": "When a1/a2 = b1/b2 (the left-hand sides are scalar multiples). If c1/c2 matches too, they are the exact same equation; if not, they are inconsistent."
+    },
+    {
+      "id": "m5-data-sufficiency-f06",
+      "topic": "Hidden domain traps",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "If a DS question does not state 'positive integer', what four test values should you check for inequalities and powers?",
+      "back": "Check: (1) negative integers (-2), (2) negative fractions (-0.5), (3) zero (0), and (4) positive fractions between 0 and 1 (0.5), plus integers > 1."
+    },
+    {
+      "id": "m5-data-sufficiency-f07",
+      "topic": "Ratios vs absolutes",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When does a ratio A : B = 3 : 5 suffice alone, and when does it fail?",
+      "back": "It suffices alone for percentage, margin, or fraction questions (e.g., A's share = 37.5%). It fails alone for absolute amount questions ('How many rupees did A receive?')."
+    },
+    {
+      "id": "m5-data-sufficiency-f08",
+      "topic": "Business margin DS",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What minimum inputs determine Gross Margin %, Break-even Units, and DuPont ROE?",
+      "back": "Gross Margin % needs COGS/Revenue ratio (not rupee revenue). Break-even Units needs Fixed Cost and (Price - Variable Cost). DuPont ROE needs Net Margin x Asset Turnover x Equity Multiplier."
+    },
+    {
+      "id": "m5-data-sufficiency-f09",
+      "topic": "Inequality sign flip",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Why is 'a / b > 1' insufficient to prove 'a > b' without knowing the sign of b?",
+      "back": "If b < 0 (e.g., a = -4, b = -2), a / b = 2 > 1 holds, yet a < b. Multiplying an inequality by a negative number flips the inequality sign."
+    },
+    {
+      "id": "m5-data-sufficiency-f10",
+      "topic": "Prime factor trap",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "Why is N = p^2 * q^3 (where p and q are primes) insufficient to determine the number of factors of N?",
+      "back": "Because 'p and q are primes' does NOT guarantee p != q. If p != q, factors = 3 x 4 = 12; if p = q, N = p^5 has 6 factors."
+    }
+  ]
+}

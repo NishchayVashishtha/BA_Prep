@@ -1,0 +1,200 @@
+{
+  "id": "case-12",
+  "title": "Merger of two regional dairy cooperatives",
+  "type": "M&A",
+  "priority": "P0",
+  "difficulty": "hard",
+  "estimatedMinutes": 20,
+  "days": [10],
+  "prompt": "## Client situation\n\nTwo neighbouring producer-owned dairy cooperatives—**Malwa Dugdh Sangh** (Indore–Ujjain belt, Madhya Pradesh) and **Hadoti Dairy Union** (Kota–Bundi belt, Rajasthan)—are evaluating a **merger into a unified regional federation (Madhya-Hadoti Dairy Federation)**.\n\nMalwa has spare plant capacity and excess raw milk routed into low-margin bulk commodities, whereas Hadoti is strong in branded value-added dairy (VAD: curd, paneer, lassi) but is running at **94% plant utilisation** and plans to spend **₹65.0 crore** on a greenfield VAD plant.\n\n## The question\n\n**Does merging Malwa Dugdh Sangh and Hadoti Dairy Union create net economic value for the combined balance sheet and farmer-members? Quantify synergies, capex avoidance, the farmer-payout harmonisation trap, and governance risks.**\n\n- Exhibit 1: Standalone operational and financial profiles (FY26, ₹ cr unless stated)\n- Exhibit 2: Product-mix unit economics (₹ per litre milk equivalent)\n- Exhibit 3: Merger synergies, capex avoidance and integration outlays\n- Exhibit 4: Procurement-parity risk and cooperative governance constraints\n\nAssume 365 days/year, 25.0% tax rate on incremental cooperative corporate surplus, and 11.0% WACC.",
+  "data": [
+    {
+      "title": "Exhibit 1: Standalone operational & financial summary (FY26, ₹ cr unless stated)",
+      "columns": ["Metric", "Malwa Dugdh Sangh (MP)", "Hadoti Dairy Union (Raj)", "Combined Standalone"],
+      "rows": [
+        ["Daily milk procurement (LLPD — lakh litres/day)", 5.5, 3.5, 9.0],
+        ["Revenue (₹ cr)", 920.0, 680.0, 1600.0],
+        ["EBITDA (₹ cr)", 41.4, 51.0, 92.4],
+        ["EBITDA margin (%)", 4.5, 7.5, 5.78],
+        ["Product mix (Liquid / Bulk Commodities / VAD)", "62% / 28% / 10%", "40% / 5% / 55%", "53% / 19% / 28%"],
+        ["Processing plant utilisation (%)", 64.0, 94.0, 75.7],
+        ["Farmer procurement price paid (₹/litre)", 44.0, 45.5, 44.58],
+        ["Total Debt / Cash (₹ cr)", "110.0 Debt / 15.0 Cash", "70.0 Debt / 25.0 Cash", "180.0 Debt / 40.0 Cash"]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 2: Product-mix unit economics (₹ per litre milk-equivalent)",
+      "columns": ["Category", "Gross margin (₹/L)", "EBITDA margin (₹/L)", "Notes"],
+      "rows": [
+        ["Liquid pouch milk", 5.0, 1.6, "High volume, fast cash cycle, price-capped"],
+        ["Bulk commodities (SMP / Bulk Ghee)", 4.2, 1.2, "Margin-dilutive sink for Malwa's flush surplus"],
+        ["Value-Added Dairy (VAD: curd, paneer, lassi)", 11.5, 5.2, "Strongest brand pull; Hadoti faces capacity shortfall"]
+      ],
+      "unit": "₹/litre"
+    },
+    {
+      "title": "Exhibit 3: Synergy levers, capex avoidance & integration outlays (₹ cr)",
+      "columns": ["Item", "Amount", "Phasing & notes"],
+      "rows": [
+        ["Mix-shift synergy (1.0 LLPD shifted from Bulk SMP/Ghee to VAD)", "+₹4.00/litre EBITDA uplift", "Uses Malwa's spare plant capacity for Hadoti's branded VAD; 50% in Year 1, 100% by Year 2"],
+        ["Indore–Kota border chilling & cold-chain route consolidation", "₹12.0 cr / year", "Cost synergy; 50% in Year 1, 100% by Year 2"],
+        ["Packaging, cultures & cattle-feed procurement scale", "₹8.0 cr / year", "Cost synergy; 50% in Year 1, 100% by Year 2"],
+        ["Avoidance of Hadoti's planned greenfield VAD plant", "₹65.0 cr capex avoided", "Replaced by ₹15.0 cr retrofit of Malwa's idle line (net ₹50.0 cr capex saved at Year 0)"],
+        ["One-time ERP, brand harmonisation & VRS/chilling-centre closure", "₹22.0 cr cash outlay", "Incurred upfront (Year 0–Year 1)"],
+        ["Raw-milk bacterial-count chilling upgrade at Malwa villages", "₹4.0 cr capex", "Required upfront so Malwa milk meets Hadoti VAD quality spec"]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 4: Procurement-parity dis-synergy & cooperative governance risks",
+      "columns": ["Risk area", "Issue", "Potential impact"],
+      "rows": [
+        ["Farmer payout harmonisation", "Malwa's 5.5 LLPD farmers currently receive ₹44.0/L vs Hadoti's ₹45.5/L; union leaders demand immediate parity at ₹45.5/L", "Unconditional +₹1.50/L hike on 5.5 LLPD inflates procurement cost sharply"],
+        ["Interstate cooperative governance", "MP vs Rajasthan State Cooperative Acts differ on board representation and chair rotation", "Deadlock risk over plant closures and surplus retention vs payout"],
+        ["Border-district cannibalisation", "Malwa and Hadoti compete head-to-head in Jhalawar–Neemuch–Mandsaur pouches", "Estimated ₹2.0 cr/yr EBITDA leakage if brands are not cleanly segmented"]
+      ],
+      "unit": "mixed"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "Malwa Dugdh Sangh and Hadoti Dairy Union are considering merging. How is evaluating a cooperative merger different from a standard corporate M&A, and what framework will you use?",
+      "expect": "Notes that in a producer cooperative, value creation must balance **two stakeholders**: (1) Combined entity cash flow, capex efficiency, and Net Debt/EBITDA stability; (2) Sustainable farmer payout per litre (unlike listed equities, cooperatives distribute surplus via milk price/bonus). Structures analysis into: Standalone fit, Quantified Mix + Cost Synergies, Capex Avoidance vs Integration Outlay, and Dis-synergy/Governance Guardrails.",
+      "hint": "Remember a dairy cooperative's objective is both entity solvency/EBITDA AND sustainable farmer milk payout—watch out for procurement-price inflation."
+    },
+    {
+      "say": "Review the standalone profiles and product economics in Exhibits 1 and 2. Why do these two cooperatives fit together?",
+      "reveal": "Exhibit 1: Standalone operational & financial summary (FY26, ₹ cr unless stated)",
+      "expect": "Identifies the exact complementarity: Malwa (5.5 LLPD, ₹920 cr, 4.5% EBITDA) has 36% idle plant capacity (64% utilisation) and dumps 28% of milk into low-margin bulk SMP/ghee (₹1.2/L EBITDA). Hadoti (3.5 LLPD, ₹680 cr, 7.5% EBITDA) generates 55% of sales from high-margin VAD (₹5.2/L EBITDA) but is bottlenecked at 94% utilisation. Combined standalone Net Debt = ₹140.0 cr (1.52x combined ₹92.4 cr EBITDA).",
+      "hint": "Contrast Malwa's 64% utilisation & 28% bulk mix against Hadoti's 94% utilisation & 55% VAD mix."
+    },
+    {
+      "say": "Reveal Exhibits 2 and 3. Quantify the annual run-rate EBITDA synergies, net capex saved, and 5-year NPV of the synergy stream.",
+      "reveal": "Exhibit 2: Product-mix unit economics (₹ per litre milk-equivalent)",
+      "expect": "Computes mix-shift synergy: 1.0 LLPD (100,000 L/day) × 365 days × (₹5.20 - ₹1.20)/L = ₹14.60 cr/yr EBITDA. Adds logistics (₹12.0 cr) + procurement (₹8.0 cr) = **₹34.60 cr/yr total run-rate EBITDA synergies** (lifting combined EBITDA by 37.4% to ₹127.0 cr, 7.94% margin!). Compares upfront outlay: ₹15.0 cr retrofit + ₹22.0 cr integration + ₹4.0 cr chilling upgrade = **₹41.0 cr total cash outlay**, which STILL saves **₹24.0 cr net cash** vs Hadoti's ₹65.0 cr standalone greenfield plant! Evaluates 5-year post-tax synergy NPV against the ₹41.0 cr outlay (with Year-1 at 50% = ₹12.98 cr post-tax and Years 2–5 at 100% = ₹25.95 cr/yr post-tax) → **+₹43.22 cr NPV at 11.0% WACC (43.5% IRR)** even without terminal value!",
+      "hint": "Convert 1.0 LLPD × 365 days × ₹4.00/L into ₹ crore, add the ₹20 cr cost synergies, and compare total ₹41 cr upfront outlay against the ₹65 cr avoided greenfield plant."
+    },
+    {
+      "say": "Now look at Exhibit 4. What happens if union leaders force immediate farmer payout parity at ₹45.5/litre on Day 1?",
+      "reveal": "Exhibit 3: Synergy levers, capex avoidance & integration outlays (₹ cr)",
+      "expect": "Calculates the procurement-parity bomb: 5.5 LLPD (550,000 L/day) × 365 days × ₹1.50/L = **₹30.11 cr/yr cost inflation**! Adding the ₹2.0 cr/yr border-district cannibalisation totals **₹32.11 cr/yr dis-synergy**, wiping out **92.8%** of the ₹34.60 cr/yr gross synergies (leaving only ₹2.49 cr/yr net EBITDA—negative NPV against ₹41.0 cr integration outlay!).",
+      "hint": "Multiply 5.5 lakh litres/day × 365 days × ₹1.50/litre and compare against the ₹34.60 cr gross synergy pool."
+    },
+    {
+      "say": "Reveal Exhibit 4 if not shown, and design the governance & payout structure that saves the deal.",
+      "reveal": "Exhibit 4: Procurement-parity dis-synergy & cooperative governance risks",
+      "expect": "Proposes conditional parity: (1) Tie any ₹1.50/L payout increase to **fat/SNF quality & bacterial-count compliance** (unlocked only after the ₹4 cr village chilling upgrade) AND phase it over 3 years funded out of realised VAD profits; (2) Form a Multi-State Cooperative Society (MSCS) or unified marketing/processing federation keeping village societies independent, with performance-linked board seats; (3) Assign liquid pouches to local brands while consolidating VAD under Hadoti's higher-equity brand.",
+      "hint": "How do you bridge the ₹1.50/L gap without triggering a ₹30.11 cr Day-1 cost shock?"
+    },
+    {
+      "say": "Deliver your 30-second answer-first recommendation to the joint merger committee.",
+      "expect": "Answer first: **Approve the merger ONLY conditional on a 3-year quality-linked payout guardrail.** Financially, the deal unlocks **₹34.60 crore/year in run-rate synergies** (₹14.60 crore VAD mix shift + ₹20.0 crore cost savings), generates **+₹43.2 crore 5-year synergy NPV (43.5% IRR)** on ₹41.0 crore total outlay, and avoids a ₹65.0 crore greenfield plant. However, unconditional Day-1 milk price parity costs **₹30.11 crore/year**, erasing 87% of synergies—so parity must be phased and tied to bacterial-grade milk quality.",
+      "hint": "Lead with 'Conditional Go', cite the ₹34.60 cr synergy vs ₹30.11 cr parity trap, and highlight the ₹65 cr capex avoidance."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** Should Malwa Dugdh Sangh and Hadoti Dairy Union merge, and under what conditions does the merger create net value?\n\n1. **Strategic complementarity & balance-sheet baseline**\n   - Combined standalone: **9.0 LLPD**, **₹1,600.0 cr revenue**, **₹92.4 cr EBITDA (5.78%)**, Net Debt **₹140.0 cr (1.52x EBITDA)**.\n   - Malwa brings 36% idle plant capacity + surplus milk; Hadoti brings 55% VAD mix (₹5.2/L EBITDA) at a 94% utilisation ceiling.\n2. **Gross synergies & net capex avoidance**\n   - **Mix-shift synergy (1.0 LLPD Bulk → VAD):** +₹4.00/L × 365 days = **+₹14.60 cr/yr**.\n   - **Cost synergies:** Cold-chain/route consolidation (**₹12.0 cr**) + procurement (**₹8.0 cr**) = **+₹20.00 cr/yr**.\n   - **Total gross synergies = ₹34.60 cr/yr** (combined EBITDA rises +37.4% to **₹127.0 cr**, **7.94%** margin).\n   - **Upfront cash outlay = ₹41.0 cr** (₹15 cr retrofit + ₹22 cr integration + ₹4 cr chilling) vs **₹65.0 cr greenfield avoided** → **₹24.0 cr net capex saved** + **₹43.22 cr 5-year post-tax synergy NPV** (43.5% IRR).\n3. **The deal-breaker trap (Farmer payout harmonisation)**\n   - Immediate ₹1.50/L parity on Malwa's 5.5 LLPD = **₹30.11 cr/yr**, plus ₹2.0 cr cannibalisation = **₹32.11 cr/yr dis-synergy**, wiping out **92.8% of synergies**.",
+    "math": [
+      {
+        "step": "Combined standalone EBITDA (Malwa ₹41.4 cr + Hadoti ₹51.0 cr)",
+        "expr": "41.4 + 51.0",
+        "value": 92.4,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Combined standalone Net Debt / EBITDA",
+        "expr": "(110.0 + 70.0 - 15.0 - 25.0) / (41.4 + 51.0)",
+        "value": 1.52,
+        "unit": "x"
+      },
+      {
+        "step": "Annual VAD mix-shift synergy = 1.0 LLPD × 365 days × (₹5.20 − ₹1.20)/L (₹ cr)",
+        "expr": "100000 * 365 * (5.20 - 1.20) / 1e7",
+        "value": 14.6,
+        "unit": "₹ cr/yr"
+      },
+      {
+        "step": "Total gross annual run-rate EBITDA synergies (Mix ₹14.6 cr + Logistics ₹12.0 cr + Procurement ₹8.0 cr)",
+        "expr": "(100000 * 365 * 4.0 / 1e7) + 12.0 + 8.0",
+        "value": 34.6,
+        "unit": "₹ cr/yr"
+      },
+      {
+        "step": "Post-synergy combined EBITDA margin (% on ₹1,600.0 cr revenue)",
+        "expr": "pct(92.4 + 34.6, 1600.0)",
+        "value": 7.94,
+        "unit": "%"
+      },
+      {
+        "step": "Total upfront merger outlay (₹15 cr retrofit + ₹22 cr integration + ₹4 cr chilling upgrade)",
+        "expr": "15.0 + 22.0 + 4.0",
+        "value": 41.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Net cash saved vs Hadoti's ₹65.0 cr standalone greenfield VAD plant",
+        "expr": "65.0 - (15.0 + 22.0 + 4.0)",
+        "value": 24.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "5-year NPV of post-tax synergies at 11.0% WACC (₹41 cr outlay; 50% Year 1, 100% Years 2–5, 25% tax)",
+        "expr": "npv(0.11, [-41.0, 34.6*0.5*0.75, 34.6*0.75, 34.6*0.75, 34.6*0.75, 34.6*0.75])",
+        "value": 43.22,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "5-year IRR of synergy cash flows (%)",
+        "expr": "irr([-41.0, 34.6*0.5*0.75, 34.6*0.75, 34.6*0.75, 34.6*0.75, 34.6*0.75]) * 100",
+        "value": 43.5,
+        "unit": "%"
+      },
+      {
+        "step": "Annual cost of unconditional ₹1.50/L farmer payout parity on Malwa's 5.5 LLPD",
+        "expr": "550000 * 365 * 1.50 / 1e7",
+        "value": 30.11,
+        "unit": "₹ cr/yr"
+      },
+      {
+        "step": "Share of gross synergies wiped out by payout parity (₹30.11 cr) + border cannibalisation (₹2.00 cr)",
+        "expr": "pct(550000 * 365 * 1.50 / 1e7 + 2.0, 34.6)",
+        "value": 92.81,
+        "unit": "%"
+      }
+    ],
+    "recommendation": "**Answer first: Proceed with the merger ONLY with a binding 3-year quality-linked farmer payout agreement; reject any structure requiring unconditional Day-1 procurement price parity.**\n\n- **Compelling industrial & capital logic:** Combining Malwa's 36% spare capacity with Hadoti's branded VAD demand unlocks **₹34.60 crore/year in run-rate EBITDA synergies** (lifting combined EBITDA by 37.4% to ₹127.0 crore) and replaces Hadoti's ₹65.0 crore greenfield plant with a ₹15.0 crore retrofit. Even after ₹41.0 crore total upfront outlays, the 5-year synergy NPV is **+₹43.22 crore (43.5% IRR)**.\n- **The ₹30.11 crore parity trap:** Raising Malwa's 5.5 LLPD procurement price unconditionally by ₹1.50/litre costs **₹30.11 crore/year**, which—together with ₹2.0 crore border cannibalisation—wipes out **92.8% of gross synergies** and destroys deal economics.\n- **Three binding conditions to close:**\n  1. **Quality-gated payout bridge:** Fund the ₹4.0 crore village chilling upgrade first, and phase the ₹1.50/litre increase over Years 2–3 strictly as a **fat/SNF & low-bacteria bonus** paid from realised VAD surplus.\n  2. **Multi-State Cooperative governance charter:** Establish balanced MP/Rajasthan board representation with a pre-agreed capital-allocation rule (prioritising debt service under 1.5x Net Debt/EBITDA before annual patronage bonuses).\n  3. **Dual-brand border architecture:** Keep local liquid pouch brands intact while migrating all VAD SKUs onto Hadoti's stronger regional brand."
+  },
+  "scorecard": [
+    {
+      "criterion": "Cooperative M&A framing",
+      "weight": 15,
+      "excellent": "Recognises dual stakeholder goals (entity EBITDA/capex/leverage AND farmer payout per litre) and builds a structured synergy vs dis-synergy tree.",
+      "poor": "Treats the merger purely like a listed equity buyout without addressing cooperative governance or milk-price dynamics."
+    },
+    {
+      "criterion": "Synergy & NPV math",
+      "weight": 30,
+      "excellent": "Accurately calculates ₹14.60 cr VAD mix shift, ₹34.60 cr total synergies, ₹41.0 cr total outlay vs ₹65.0 cr capex avoided, and 5-year synergy NPV (+₹43.22 cr, 43.5% IRR).",
+      "poor": "Makes litre-to-crore unit conversion errors (LLPD × 365), omits the ₹41 cr upfront outlay, or ignores Year-1 phasing."
+    },
+    {
+      "criterion": "Dis-synergy detection (parity trap)",
+      "weight": 25,
+      "excellent": "Quantifies the ₹30.11 cr/yr farmer-payout parity shock (wiping out ~93% of synergies with ₹2 cr cannibalisation) and identifies it as the #1 deal-breaker.",
+      "poor": "Mentions farmer payout risk qualitatively without quantifying the ₹30.11 cr annual impact."
+    },
+    {
+      "criterion": "Governance & commercial design",
+      "weight": 15,
+      "excellent": "Structures practical solutions: fat/SNF quality-linked phased bonus after chilling upgrades, MSCS governance charter, and VAD brand consolidation.",
+      "poor": "Simply tells farmers 'no price rise ever' without a politically viable cooperative transition path."
+    },
+    {
+      "criterion": "Recommendation (answer-first)",
+      "weight": 15,
+      "excellent": "Leads with a crisp 'Conditional Go' anchored on ₹34.6 cr synergies, ₹24 cr net capex saved, and the ₹30.11 cr parity guardrail.",
+      "poor": "Gives an unconditional 'Yes' or fails to tie deal approval to payout conditions."
+    }
+  ]
+}

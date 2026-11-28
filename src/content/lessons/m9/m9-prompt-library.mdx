@@ -1,0 +1,375 @@
+---
+id: m9-prompt-library
+module: m9
+title: Prompt Library for Analysts
+priority: P1
+estMinutes: 35
+prerequisites: []
+days: [9]
+jd: "Use AI tools and prompt engineering for modelling, research and decks"
+summary: Build a reusable 20-prompt analyst toolkit for modelling, research, decks, and data cleaning using the 6-part Role, Context, Task, Constraints, Output Format, and Examples structure.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **The 6-part analyst prompt template:** every high-reliability prompt specifies **Role, Context, Task, Constraints, Output Format, and Examples** (few-shot anchors).
+- **Why structure beats clever phrasing:** vague one-liners invite hallucinations, generic prose, and wrong units; explicit constraints force the model to separate facts from assumptions and show intermediate steps.
+- **20 reusable prompts across 4 workflows:** Modelling (5), Industry & Company Research (5), Executive Decks (5), and Data Cleaning in Excel/Python/SQL (5).
+- **Core Vanderbilt Prompt Engineering takeaways applied to finance:** Persona Pattern, Cognitive Verifier (ask clarifying sub-questions first), Flipped Interaction, Few-Shot Examples, and Output Automater (ready-to-run tables, Excel formulas, or pandas code).
+- **Productivity rule:** $\text{Time Saved (\%)} = \frac{\text{Manual Time} - (\text{Prompt Time} + \text{Verification Time})}{\text{Manual Time}} \times 100$. AI drafts; the analyst owns every number.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Write structured analyst prompts using the 6-part **Role / Context / Task / Constraints / Output Format / Examples** framework.
+- Adapt 20 copy-ready prompts across four core Business Analyst workflows: financial modelling, industry/company research, PowerPoint decks, and data cleaning.
+- Apply Vanderbilt prompt patterns (Persona, Cognitive Verifier, Few-Shot, Structured Output) to prevent unit errors and generic fluff.
+- Quantify the real time savings of AI-assisted work after subtracting mandatory verification time.
+- Explain your prompt workflow clearly in a consulting or finance interview without overstating what AI should automate.
+
+## Why this matters at PS
+
+The Preferred Square Business Analyst JD explicitly asks for **"Use AI tools and prompt engineering for modelling, research and decks"** and lists **AI tools** as a core requirement. Because your profile lists a **Vanderbilt Prompt Engineering** certificate alongside Excel, PowerPoint, SQL, and Python, interviewers will probe whether you use AI like a casual chatbot or like a disciplined analyst. Having a structured 20-prompt library—and knowing when to force tables, assumptions, edge-case checks, or pandas snippets—turns a resume line into concrete operational speed.
+
+<Callout type="alert" title="Public AI tools and confidentiality">
+Never paste real client names, NDA documents, unpublished financials, or customer PII into a public LLM. Use synthetic placeholders such as `[TARGET_CO]` or scaled numbers until your firm confirms an approved enterprise workspace. See <L id="m9-verification-confidentiality">Verification, Hallucinations & Confidentiality</L>.
+</Callout>
+
+## L0 Intuition
+
+Think of a junior intern who is fast at typing, fluent in finance vocabulary, and dangerously eager to please. If you walk past their desk and say, *"Summarise this logistics sector and build a model,"* they will hand you five paragraphs of generic fluff and three guessed numbers.
+
+Instead, if you hand them a clear 6-line brief—who they are acting as, who the audience is, the exact task, what they must **not** invent, the exact table columns to return, and one completed sample row—the first draft comes back 80% usable. That 6-line brief is a **structured prompt**.
+
+<Callout type="hinglish" title="Simple samjho">
+AI ko ek tezz par over-confident intern samjho. Vague prompt doge toh woh khud se numbers bana dega; 6-part template doge (Role, Context, Task, Constraints, Output Format, Examples) toh draft crisp, table-ready aur checkable aayega.
+</Callout>
+
+## L1 Mechanics
+
+### 1. The 6-Part Analyst Prompt Template
+
+Every reusable prompt in your library uses the same six blocks:
+
+| Block | What it does | Analyst example |
+|---|---|---|
+| **Role** | Sets domain rigour and vocabulary | "Act as a senior corporate finance analyst covering Indian mid-cap industrials." |
+| **Context** | Supplies audience, stage, and boundary data | "Audience: Engagement Consultant preparing an IC memo for `[TARGET_CO]` (FY26 rev ₹500 crore)." |
+| **Task** | Defines the exact action verb and deliverable | "Propose 5 operating drivers for a 5-year FCFF forecast and list 2 failure modes per driver." |
+| **Constraints** | Prevents hallucinations, scope creep, and wrong units | "Use ₹ crore and percentages only. Do NOT invent historical figures; mark unverified benchmarks as `[VERIFY]`." |
+| **Output Format** | Locks structure for copy-paste into Excel/PPT/Python | "Return a 5-column Markdown table: Driver, Base Assumption, Bull, Bear, Primary Risk." |
+| **Examples** | Gives 1–2 few-shot rows to lock tone and granularity | "Example row: Revenue growth | 12% fading to 8% | 15% | 6% | Customer concentration." |
+
+### 2. Vanderbilt Prompt Engineering Patterns That Matter Most in BA Work
+
+1. **Persona Pattern (Role):** Anchors technical standards (e.g., Ind AS / CFA conventions rather than generic blog tone).
+2. **Cognitive Verifier Pattern:** Instruct the model: *"Before answering, ask me 3–5 clarifying questions about missing inputs (currency, tax regime, fiscal year-end) if any assumption is ambiguous."*
+3. **Few-Shot Exemplars (Examples):** Providing one completed row fixes column alignment, Indian numbering (`₹ crore`), and concise consulting phrasing better than three sentences of style rules.
+4. **Template / Output Automater Pattern:** Force outputs into GFM tables, CSV blocks, Excel formulas, or runnable `pandas` functions so there is zero manual reformatting.
+
+### 3. The 20 Reusable Analyst Prompts
+
+Use `[BRACKETS]` for inputs you swap in each time. Every prompt below includes all six parts.
+
+#### A. Financial Modelling Prompts (Prompts 1–5)
+
+```text
+PROMPT 1 — Operating Driver Brainstorming (DCF / 3-Statement)
+Role: Act as a corporate finance associate building an unlevered DCF in India.
+Context: Evaluating [TARGET_CO] in the [SECTOR] sector with FY26 revenue of ₹[REV] crore and EBIT margin of [MARGIN]%.
+Task: Propose a 5-year driver table (Revenue growth, EBIT margin, Tax rate, D&A % rev, Capex % rev, Incremental NWC % ΔRev) fading toward steady state.
+Constraints: Use ₹ crore and % only. Do not cite real peers as current data; tag any external benchmark as [VERIFY]. Explain economic rationale in <=15 words per row.
+Output Format: Markdown table with columns: Driver | Y1-Y2 | Y3-Y4 | Y5 Steady State | Economic Rationale.
+Examples: Capex % of Revenue | 8.0% -> 7.0% | 6.0% | 4.5% (near D&A) | Growth capex tapers once utilisation hits 85%.
+```
+
+```text
+PROMPT 2 — Complex Excel Formula Generator
+Role: Act as an Excel financial modelling specialist using Microsoft 365 dynamic arrays.
+Context: Building a monthly KPI tracker where Sheet 'Data' has Company (Col A), Month (Col B), Revenue (Col C), and Status (Col D).
+Task: Write a single non-volatile formula to compute trailing 3-month revenue for [COMPANY] excluding rows marked "Cancelled".
+Constraints: Avoid INDIRECT and OFFSET. Handle divide-by-zero or missing months with IFERROR or IF. Explain each argument in 3 bullets.
+Output Format: 1) Excel formula in a code block, 2) 3-bullet explanation, 3) 2 edge cases to test.
+Examples: Input row: Company="Alpha", Month="2026-03", Revenue=120, Status="Valid" -> included in SUMIFS window.
+```
+
+```text
+PROMPT 3 — Formula Explanation & Audit
+Role: Act as a model auditor reviewing a colleague's workbook before client delivery.
+Context: Found this formula in a DCF summary sheet: [PASTE_FORMULA].
+Task: Translate the formula into plain English, trace the calculation order, and list potential structural risks (sign flips, off-by-one periods, hardcoded constants).
+Constraints: Do not assume cell contents not shown; list what must be inspected in the named cells.
+Output Format: 1) Plain-English meaning (2 sentences), 2) Step-by-step trace, 3) Risk checklist (max 4 bullets).
+Examples: For =NPV(B2, C5:G5)+B5, flag that NPV assumes C5 starts at t=1 while B5 is t=0 outflow.
+```
+
+```text
+PROMPT 4 — Model Error & Sanity-Check Finder
+Role: Act as a CFA charterholder auditing a 5-year DCF output.
+Context: Target has WACC = [WACC]%, terminal g = [G]%, Y5 FCFF = ₹[FCFF5] cr, PV of explicit FCFFs = ₹[PV_EXP] cr, PV of TV = ₹[PV_TV] cr, Debt = ₹[DEBT] cr, Cash = ₹[CASH] cr.
+Task: Check internal consistency across TV share of EV, reinvestment implied by g, EV-to-Equity bridge signs, and WACC vs g spread.
+Constraints: Show exact formulas for every check. Do not invent peer multiples; ask me for peer EV/EBITDA if needed.
+Output Format: Numbered diagnostic log: Check Name | Formula | Red-Flag Threshold | Status/Action.
+Examples: TV % of EV | PV_TV / (PV_EXP + PV_TV) | >85% indicates short explicit horizon | Flag if exceeded.
+```
+
+```text
+PROMPT 5 — Sensitivity & Scenario Assumption Design
+Role: Act as an investment committee analyst stress-testing downside risk.
+Context: Base case assumes [BASE_GROWTH]% revenue CAGR, [BASE_MARGIN]% EBITDA margin, and [WACC]% WACC for [TARGET_CO].
+Task: Design coherent Bull and Bear scenarios linking macro, pricing, and capex (not mechanical +/-1% shifts) plus a 2-way sensitivity grid axis suggestion.
+Constraints: Every scenario shift must state the causal mechanism. Keep WACC > g in all cells.
+Output Format: Scenario comparison table (Bear | Base | Bull) + recommended row/column ranges for a 5x5 Data Table.
+Examples: Bear case: raw material inflation cuts margin by 200 bps while higher working capital lifts NWC % ΔRev from 10% to 14%.
+```
+
+#### B. Industry & Company Research Prompts (Prompts 6–10)
+
+```text
+PROMPT 6 — 10-Minute Industry Primer (India Context)
+Role: Act as a consulting engagement manager briefing an analyst on Day 1 of a sector sprint.
+Context: Preparing background on the Indian [SECTOR] industry for a [MANDATE_TYPE: strategy / DD / investment] mandate.
+Task: Explain the value chain, revenue model, top 4 cost drivers, regulatory touchpoints, and 3 structural tailwinds/headwinds.
+Constraints: Do NOT invent current market size numbers or share %; mark any quantitative placeholder as [VERIFY FROM PRIMARY SOURCE].
+Output Format: Structured 5-section brief, max 350 words total, bulleted.
+Examples: Regulatory touchpoints -> GST slabs, FSSAI/CDSCO/SEBI rules (tag exact current rates as [VERIFY]).
+```
+
+```text
+PROMPT 7 — Comparable Peer Group Criteria & Screening List
+Role: Act as an equity research analyst building a trading comps peer set.
+Context: Target is an Indian [SECTOR] firm with ~₹[REV] crore revenue, [B2B/B2C] mix, and [ASSET_HEAVY/LIGHT] model.
+Task: Define 5 strict screening criteria (business model, scale band, geography, margin profile, capex intensity) and suggest what disqualifies a false peer.
+Constraints: Focus on selection methodology and peer-fit criteria; flag any suggested listed names for manual NSE/BSE/screener verification.
+Output Format: Two tables: 1) Screening Criteria (Criterion | Target Profile | Acceptable Range), 2) Disqualification Traps.
+Examples: Scale band | ₹500 cr revenue | ₹200 cr to ₹1,500 cr | Exclude ₹50,000 cr conglomerates with unrelated segments.
+```
+
+```text
+PROMPT 8 — MECE Due-Diligence Question Tree
+Role: Act as a commercial and financial due-diligence lead.
+Context: Assessing whether [TARGET_CO]'s projected [GROWTH]% revenue growth and [MARGIN]% EBITDA margin are sustainable.
+Task: Build a 3-level MECE question tree covering Demand/Market, Pricing/Mix, Customer Concentration, and Cost/Capacity.
+Constraints: Each leaf question must map to one verifiable data source (e.g., customer cohort table, AR ageing, plant utilisation log).
+Output Format: Indented tree with `[Question] -> [Required Evidence]` on every leaf node.
+Examples: Customer retention -> Cohort revenue retention % by top-10 accounts -> Monthly invoice register.
+```
+
+```text
+PROMPT 9 — Long Document / Annual Report Summariser
+Role: Act as an analyst extracting decision-useful facts from management commentary.
+Context: Pasted below is an anonymised MD&A or management note excerpt (no confidential PII): [PASTE_TEXT].
+Task: Extract (a) growth drivers cited, (b) margin/cost headwinds, (c) capex & debt plans, and (d) vague claims needing quantitative proof.
+Constraints: Quote or cite only facts present in the excerpt. Never extrapolate numbers beyond the text; label missing metrics as "Not disclosed".
+Output Format: 4-section summary table: Claim | Category | Quantitative Proof Given? | Follow-Up Verification Question.
+Examples: "Strong festive demand" | Growth driver | No (% split missing) | Ask for Q3 vs Q2 volume growth %.
+```
+
+```text
+PROMPT 10 — Management / Expert Interview Prep Guide
+Role: Act as a commercial DD consultant preparing a 30-minute call with a plant head or CFO.
+Context: Mandate focuses on [KEY_ISSUE: e.g., working capital spike / capacity bottleneck] at [TARGET_CO].
+Task: Draft 8 non-leading, open-ended questions ordered from broad context to sensitive operational numbers.
+Constraints: Avoid yes/no questions and avoid revealing the investor's valuation hypothesis.
+Output Format: Numbered call script: Question | What It Tests | Good vs Red-Flag Answer Signal.
+Examples: "Walk me through how raw material lead times changed over 12 months." | Supply chain stress | Rising buffer stock vs supplier failure.
+```
+
+#### C. Executive Decks & Communication Prompts (Prompts 11–15)
+
+```text
+PROMPT 11 — Pyramid-Principle Storyline Outline
+Role: Act as a management consultant structuring a 6-slide executive deck.
+Context: Audience is [CONSULTANT / IC]; main recommendation is [GOVERNING_THOUGHT] backed by 3 analytical findings.
+Task: Draft a slide-by-slide storyline (Slide title, key takeaway, chart/table type, and data needed) following Minto's Pyramid Principle.
+Constraints: Answer-first structure only; no "agenda-only" content slides after Slide 1.
+Output Format: Markdown table: Slide # | Action Title (<=15 words) | Supporting Evidence | Visual Type.
+Examples: Slide 2 | Revenue grew 15% CAGR, but rising DSO trapped ₹40 cr in cash | 5-yr rev & DSO chart | Combo bar-line.
+```
+
+```text
+PROMPT 12 — Action-Title Rewrite (Topic Title to Insight Title)
+Role: Act as a consulting slide editor sharpening executive communication.
+Context: Rewriting weak descriptive slide headers into action titles for an Indian [SECTOR] review deck.
+Task: Convert the 4 draft titles and bullet summaries below into crisp <=15-word action titles containing the "so-what" and one anchor number.
+Constraints: Do not invent numbers not provided in my input; keep active verbs and plain English.
+Output Format: Table: Original Title | Rewritten Action Title | Word Count | Why It Is Stronger.
+Examples: "Margin Overview FY22-26" -> "Gross margin fell 220 bps as freight costs outpaced price hikes" (11 words).
+```
+
+```text
+PROMPT 13 — Slide Compression (Dense Paragraph to 3 Bullets)
+Role: Act as a business analyst turning dense research notes into slide-ready text.
+Context: Target slide allows at most 3 bullets of 12–15 words each beside a chart.
+Task: Compress the pasted paragraph into 3 mutually exclusive, scannable bullets with bold lead-ins.
+Constraints: Preserve every exact number and unit from the source text; drop filler adjectives ("significantly", "robustly").
+Output Format: 3 Markdown bullets (`**Lead-in:** fact + number`).
+Examples: **Working capital drag:** DSO widened from 42 to 61 days, consuming ₹18.4 crore cash.
+```
+
+```text
+PROMPT 14 — Executive Speaker Notes (60-Second Walkthrough)
+Role: Act as a presenter coaching a junior analyst before a client readout.
+Context: Presenting Slide [N] with action title "[ACTION_TITLE]" and exhibit showing [KEY_CHART_NUMBERS].
+Task: Write 60-second spoken notes (~130 words) using Answer -> Evidence -> Next Step flow.
+Constraints: Conversational spoken sentences (max 20 words/sentence); no jargon like "synergistic paradigm".
+Output Format: Spoken script + 2 anticipated Consultant/client tough questions.
+Examples: "Our main takeaway on Slide 3 is that EBITDA margin stabilised at 14.2%..."
+```
+
+```text
+PROMPT 15 — Concise Client / Consultant Update Email
+Role: Act as a Business Analyst sending an end-of-day status update to an Engagement Consultant.
+Context: Completed [DONE_ITEMS], blocked on [BLOCKER], need decision on [CHOICE_A vs CHOICE_B] by [DEADLINE].
+Task: Draft an answer-first email with TL;DR at top, scannable bullets, and an explicit ask.
+Constraints: Under 140 words total; polite, zero fluff, no invented facts.
+Output Format: Subject line + email body.
+Examples: Subject: `[TARGET_CO] DCF v2 ready for review — need sign-off on terminal g (5% vs 5.5%)`.
+```
+
+#### D. Data Cleaning & Transformation Prompts (Prompts 16–20)
+
+```text
+PROMPT 16 — Regex Pattern Builder & Edge-Case Tester
+Role: Act as a Python data engineer writing clean regular expressions.
+Context: Cleaning messy Indian invoice codes and GST/amount strings in a CSV column (`"INV-2026/0042 (rev)"`, `"₹ 1,24,500.50*"`).
+Task: Write a Python `re` pattern to extract [TARGET_TOKEN] and explain every token in the regex.
+Constraints: Use raw strings `r"..."`, handle leading/trailing spaces and missing values without crashing.
+Output Format: 1) Python function, 2) Token-by-token breakdown, 3) 4 unit test strings (2 valid, 2 tricky edge cases).
+Examples: Input `"₹ 1,24,500.50*"` -> cleaned float `124500.5`.
+```
+
+```text
+PROMPT 17 — Pandas Data-Cleaning Pipeline Snippet
+Role: Act as a senior Python data analyst using `pandas` 2.x.
+Context: DataFrame `df` has columns `[COLS]` with mixed date formats, string currencies, and duplicate transaction IDs.
+Task: Write a clean, chained pandas pipeline (`.assign()`, `.dropna()`, `.drop_duplicates()`) to standardise types and flag anomalies.
+Constraints: Never mutate silently without printing row counts before/after; avoid `inplace=True`; handle `NaN` safely.
+Output Format: Runnable Python block + summary table of rows dropped/flagged at each step.
+Examples: `df["amount"] = pd.to_numeric(df["amount"].astype(str).str.replace(r"[₹,\s]", "", regex=True), errors="coerce")`.
+```
+
+```text
+PROMPT 18 — Deduplication Business Rules (Exact vs Fuzzy)
+Role: Act as a data quality analyst auditing a customer or transaction table before KPI reporting.
+Context: Table `transactions` has `txn_id`, `customer_id`, `txn_date`, `amount_inr`, `status`, and suspected duplicate rows.
+Task: Define deterministic deduplication rules (exact match vs same-day-same-amount-same-customer) and write both a SQL CTE check and a pandas check.
+Constraints: Distinguish true duplicate rows from legitimate repeat purchases; never delete rows without logging duplicate IDs first.
+Output Format: 1) Decision rule table, 2) SQL `ROW_NUMBER()` audit query, 3) Pandas check snippet.
+Examples: Exact duplicate = identical `(txn_id, customer_id, txn_date, amount_inr)` -> keep 1, log excess.
+```
+
+```text
+PROMPT 19 — SQL Cohort & KPI Query with NULL Guards
+Role: Act as an analytics engineer writing SQLite-compatible SQL.
+Context: Tables `monthly_kpis(company_id, month, revenue_cr, gross_margin_pct, cash_cr)` and `portfolio_companies(company_id, name, sector)`.
+Task: Write a SQL query using CTEs to compute average gross margin and total revenue per sector while excluding NULL revenues and deduplicating `(company_id, month)`.
+Constraints: Use `NULLIF` for any division, avoid SQLite-unsupported window clauses if unneeded, and state assumptions on duplicates.
+Output Format: Commented SQL query + expected output column schema.
+Examples: Wrap division as `SUM(ebitda_cr) / NULLIF(SUM(revenue_cr), 0)`.
+```
+
+```text
+PROMPT 20 — Anomaly & Outlier Triage Script
+Role: Act as a financial data QA analyst checking an imported Excel/CSV extract before modelling.
+Context: Numeric columns `[NUM_COLS]` in `df` may contain negative revenues, 10x unit slips (lakh vs crore), or future dates.
+Task: Write a Python audit script that outputs an exception report (rule violated, row index, value, suggested fix) without overwriting raw data.
+Constraints: Flag `revenue <= 0`, `gross_margin > 100%` or `< -50%`, and values > 3x median per group.
+Output Format: Python function `audit_dataframe(df)` returning a clean exception DataFrame.
+Examples: If Company A revenue jumps from ₹120 cr to ₹12,000 cr in one month, flag as `unit_slip_100x_candidate`.
+```
+
+## L2 Worked examples
+
+<WorkedExample title="Measuring real prompt ROI after verification time" time="3 min" difficulty="easy">
+
+**Problem.** Without AI, drafting a 5-peer benchmarking summary and audit note takes an analyst 42 minutes. Using Prompt 7 and Prompt 11, writing and refining the structured prompt takes 4 minutes, and manually verifying every figure against primary filings takes 12 minutes. Calculate (1) the percentage time saved per deliverable, and (2) total hours saved across 8 such deliverables in a week.
+
+**Solution.**
+1. Total AI-assisted time $= 4 + 12 = 16\text{ minutes}$.
+2. Minutes saved per deliverable $= 42 - 16 = 26\text{ minutes}$.
+3. Percentage time saved:
+   $$\text{Time Saved (\%)} = \frac{42 - 16}{42} \times 100 = \frac{26}{42} \times 100 \approx 61.90\%$$
+4. Weekly hours saved across 8 deliverables $= \frac{26 \times 8}{60} = \frac{208}{60} \approx 3.47\text{ hours}$.
+
+<Result expr="pct(42 - 16, 42)" value={61.90} unit="%" />
+<Result expr="(42 - 16) * 8 / 60" value={3.47} unit="hours" />
+
+</WorkedExample>
+
+<WorkedExample title="Auditing an AI-generated peer benchmarking table" time="4 min" difficulty="medium">
+
+**Problem.** You run a prompt for **Chambal Solar Components Ltd** (fictional) asking for peer EBITDA margins across 5 comparable firms. The model outputs a table with margins: `11.4%`, `13.8%`, `14.2%`, `15.6%`, and `24.5%`, and writes in its summary: *"The peer benchmark margin is 15.9%."* Why is relying on that single headline dangerous, and what is the spread (in percentage points) between the AI's mean and the peer median?
+
+**Solution.**
+1. Sort the 5 peer EBITDA margins: `11.4%, 13.8%, 14.2%, 15.6%, 24.5%`.
+2. Compute the **mean**:
+   $$\text{Mean} = \frac{11.4 + 13.8 + 14.2 + 15.6 + 24.5}{5} = \frac{79.5}{5} = 15.90\%$$
+3. Identify the **median** (middle sorted value, 3rd of 5): $14.20\%$.
+4. The `24.5%` outlier pulls the mean upward. Spread $= 15.90 - 14.20 = 1.70\text{ percentage points}$.
+5. **Prompt fix:** Add a constraint to Prompt 7 / Prompt 11: *"Always report both median and interquartile range alongside mean; never headline mean alone when one peer exceeds median by more than 5 percentage points."*
+
+<Result expr="median([11.4, 13.8, 14.2, 15.6, 24.5])" value={14.2} unit="%" />
+<Result expr="pct_points(median([11.4, 13.8, 14.2, 15.6, 24.5]), mean([11.4, 13.8, 14.2, 15.6, 24.5]))" value={1.70} unit="pp" />
+
+</WorkedExample>
+
+<WorkedExample title="Quantifying impact of a Prompt 18 deduplication script" time="3 min" difficulty="medium">
+
+**Problem.** You use Prompt 18 to write a pandas deduplication audit for a fictional distributor's monthly sales extract. Raw total sales equal ₹480.0 lakh. The script flags 18 exact duplicate invoice rows summing to ₹27.6 lakh. Calculate (1) the corrected net sales, and (2) by what percentage raw sales overstated corrected sales.
+
+**Solution.**
+1. Corrected net sales $= 480.0 - 27.6 = ₹452.4\text{ lakh}$.
+2. Percentage overstatement relative to true (corrected) sales:
+   $$\text{Overstatement (\%)} = \frac{27.6}{452.4} \times 100 \approx 6.10\%$$
+3. **Why Prompt 18 specifies logging first:** Never run `.drop_duplicates()` blindly—inspect the 18 flagged rows first to confirm they are true system duplicates and not two genuine orders placed on the same day.
+
+<Result expr="480 - 27.6" value={452.4} unit="₹ lakh" />
+<Result expr="pct(27.6, 480 - 27.6)" value={6.10} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Upgrading a vague slide prompt into the 6-part template" time="3 min" difficulty="easy">
+
+**Problem.** Rewrite this weak prompt—*"Make a 5-slide PPT outline on why our client's margins dropped"*—into a full 6-part prompt ready for an Engagement Consultant review.
+
+**Solution.**
+- **Role:** Act as a consulting Business Analyst preparing an internal slide storyline for an Engagement Consultant.
+- **Context:** Client `[TARGET_CO]` (Indian packaging firm, FY26 revenue ₹420 cr) saw EBITDA margin compress from 16.5% (FY25) to 13.8% (FY26) despite 9% volume growth.
+- **Task:** Build a 5-slide Pyramid-Principle deck outline diagnosing the 270 bps margin compression across raw material mix, freight inflation, and discounting, ending with 2 margin-recovery levers.
+- **Constraints:** Use action titles of at most 14 words with one anchor metric each. Do not invent numbers outside the inputs above; mark any needed missing split (e.g., SKU mix) as `[DATA NEEDED]`.
+- **Output Format:** Markdown table: `Slide # | Action Title | Key Visual | Required Data`.
+- **Examples:** `Slide 2 | EBITDA margin fell 270 bps as input costs outpaced price hikes | Bridge waterfall | FY25 vs FY26 COGS breakdown`.
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Skipping Constraints and Examples.** Leaving out Constraints invites the LLM to invent market sizes, peer multiples, and fake URLs; leaving out Examples produces long essay paragraphs instead of crisp table rows.
+- **Prompting without subtracting verification time.** Calling AI "90% faster" ignores the 10–15 minutes needed to recompute figures and check primary filings.
+- **Pasting raw confidential client files.** Uploading unredacted client names, deal prices, or PII violates NDAs and firm security policy. Always anonymise or use approved internal tools.
+- **Blindly dropping duplicates in Prompt 17/18.** Two customers placing identical ₹5,000 orders on the same day are valid transactions, not duplicates; deduplicate on unique transaction keys or verify manually before dropping.
+- **Asking AI to compute multi-step DCF math in prose.** LLMs predict tokens, not exact arithmetic. Use AI to propose structure, formulas, or Python/Excel code—then run Excel or Python to compute the numbers.
+
+## Practice questions
+
+<PracticeSet lesson="m9-prompt-library" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m9-prompt-library" />
+
+## L3 Interview angle
+
+Interviewers at PS will see **Prompt Engineering (Vanderbilt)** on your profile and test whether you have **real analyst judgment** behind it. Expect questions like: *"Give me an example of a prompt you wrote for modelling or research,"* *"Where did AI save you time, and where did it fail?"* and *"How do you stop an LLM from hallucinating numbers in a deck?"* Answer in 3 steps: (1) name the 6-part structure (Role, Context, Task, Constraints, Output Format, Examples), (2) state one concrete workflow from the 20 prompts (e.g., generating a pandas dedup audit or drafting a MECE DD tree), and (3) emphasise that AI produces drafts/code while you verify every number in Excel/Python against primary sources.
+
+<InterviewAngle lesson="m9-prompt-library" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "cfi-resources", note: "Corporate Finance Institute articles on financial modelling standards and Excel best practices" }, { link: "macabacus", note: "Excel and PowerPoint formatting conventions used in investment banking and consulting decks" }, { link: "minto-pyramid", note: "Barbara Minto's Pyramid Principle for answer-first storyline and action titles" }, { link: "pandas-docs", note: "Official pandas documentation for verifying generated data-cleaning pipelines" }]} />

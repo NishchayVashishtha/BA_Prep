@@ -1,0 +1,209 @@
+---
+id: m6-syllogisms
+module: m6
+title: Syllogisms & Venn Reasoning
+priority: P0
+estMinutes: 25
+prerequisites: []
+days: [8]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Evaluate categorical statements, definite versus possibility conclusions, and Either-Or complementary pairs accurately in under 60 seconds using minimal and alternative Venn diagrams.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Four statement types:** **All A are B** ($A \subseteq B$), **Some A are B** ($A \cap B \neq \emptyset$), **No A is B** ($A \cap B = \emptyset$), and **Some A are not B** ($A \setminus B \neq \emptyset$).
+- **"Some" means "at least one":** Never read *Some A are B* as *Some A are not B*. Under *Some A are B*, *All A are B* is still possible unless the statement says **Only a few**.
+- **Definite vs Possibility:** A **definite** conclusion must hold in **every** valid Venn diagram. A **possibility** conclusion holds if **at least one** valid Venn diagram permits it (and never contradicts the premises).
+- **Either-Or complementary pair:** Pick *Either I or II* only when (1) **both** conclusions fail individually (each is possible, neither is definite), (2) **both** share the same two terms, and (3) they form a complementary pair (**Some + No**, or **All + Some not**—never *All + No*).
+- **Ignore real-world truth:** Treat given statements as 100% true inside the puzzle even if they sound absurd in real life.
+
+</TLDR>
+
+## Learning objectives
+
+- Represent All, Some, No, and Some-not statements accurately as Venn diagrams and valid conversions.
+- Separate **definite** conclusions (true in all valid diagrams) from **possibility** conclusions (true in at least one valid diagram).
+- Apply the three-condition **Either-Or** test without falling for the *All + No* trap.
+- Decode three-term and four-term syllogisms plus modern OA phrasing (*Only A are B*, *Only a few A are B*) in under 60 seconds.
+
+## Why this matters at PS
+
+Due diligence, credit screening, and investment memos constantly force analysts to separate what **must** follow from the evidence from what is merely **consistent** with it. If an investment policy says *"All Tier-1 NBFCs pass the liquidity screen; some NBFCs carry high unsecured exposure"*, a careless analyst concludes that some Tier-1 NBFCs carry high unsecured exposure—an invalid leap. Syllogisms build the exact mental reflex to test counterexamples before making a claim in front of a partner or client.
+
+## L0 Intuition
+
+Think of each category as a **fence** on a field:
+
+- **All A are B:** Fence $A$ sits completely inside Fence $B$ ($B$ may be bigger, or the two fences may coincide).
+- **No A is B:** Fence $A$ and Fence $B$ cannot touch anywhere.
+- **Some A are B:** At least one dot sits inside the overlap of $A$ and $B$. Where the rest of $A$ and $B$ sit is completely free.
+- **Some A are not B:** At least one dot sits inside $A$ outside $B$.
+
+To prove a **definite** conclusion false, you do not need to prove its opposite—you only need to sketch **one** valid counter-diagram where it fails.
+
+## L1 Mechanics
+
+### 1. The four statements and valid conversions
+
+| Statement | Venn meaning | Always valid conversion | Invalid trap |
+|---|---|---|---|
+| **All A are B** | $A \subseteq B$ | **Some B are A** (and Some A are B) | All B are A |
+| **Some A are B** | $A \cap B \neq \emptyset$ | **Some B are A** | Some A are not B |
+| **No A is B** | $A \cap B = \emptyset$ | **No B is A** (and Some A are not B) | — |
+| **Some A are not B** | $A \setminus B \neq \emptyset$ | *No direct conversion!* | Some B are not A |
+
+### 2. Minimal-overlap diagram vs alternative diagrams
+
+1. Draw the **minimal-overlap (basic)** Venn diagram first—only draw circles touching when a statement forces them to touch.
+2. **Definite check:** If a positive conclusion (*All*, *Some*) fails in the minimal-overlap diagram, it is immediately **false** as a definite conclusion. If a negative conclusion (*No*, *Some not*) holds in the minimal diagram, try stretching a non-restricted circle to overlap—if an alternative valid diagram breaks it, it is **false** as a definite conclusion.
+3. **Possibility check:** Ask *"Can I draw ANY valid diagram matching the given statements where this conclusion holds?"*
+   - If a relationship is already **impossible** (definitely false in all valid diagrams), then calling it a possibility is **false**. Whenever a conclusion is uncertain (true in at least one valid diagram and false in at least one counter-diagram), the possibility conclusion is **true** (note: in strict Indian OA conventions, a conclusion that is already *definitely true* is not treated as a mere possibility).
+
+### 3. The Either-Or (Complementary Pair) Rule
+
+Choose **"Either conclusion I or conclusion II follows"** if and only if **all three** checks pass:
+
+1. **Both fail individually:** Neither conclusion is definitely true on its own (and neither is impossible—both are individually possible).
+2. **Same subject and predicate:** Both refer to the same two terms $X$ and $Y$. (Note: *Some X are Y* and *No X is Y* are symmetric, so *Some X are Y + No Y is X* still works; however, *All X are Y + Some Y are not X* fails because *All* and *Some not* are directional—the terms must align in the same order $X \to Y$.)
+3. **Complementary pair:** One is positive and one is negative in one of two pairs:
+   - **Some $X$ are $Y$** + **No $X$ is $Y$**
+   - **All $X$ are $Y$** + **Some $X$ are not $Y$**
+
+**Critical warning:** **All $X$ are $Y$** + **No $X$ is $Y$** is **NEVER** Either-Or! Why? Because when *Some X are Y* and *Some X are not Y* (a partial overlap), **both** *All X are Y* and *No X is Y* are simultaneously false.
+
+### 4. Modern OA keywords
+
+- **"Only A are B":** Means **All B are A**, and *B* cannot overlap anything outside *A*.
+- **"Only a few A are B":** Means **both** *Some A are B* **and** *Some A are not B* simultaneously! (Unlike plain *Some*, here *All A are B* is strictly impossible.)
+- **"Few / Many / Most / At least some":** All translate directly to **Some**.
+- **"None / Never":** Translates directly to **No**.
+
+<Callout type="hinglish" title="Syllogism fast filter">
+
+"Some" ka matlab sirf "kam se kam ek" hota hai—"Some not" mat maan lena jab tak **"Only a few"** na likha ho. Aur **All + No** kabhi **Either-Or** nahi banta—sirf **Some + No** aur **All + Some not** hi Either-Or banate hain!
+
+</Callout>
+
+<Callout type="mistake" title="Do not confuse 'possible' with 'definite'">
+
+In *"All analysts are graduates; some graduates are CFAs"*, could *all* analysts be CFAs? **Yes** (possibility). Must *some* analysts be CFAs? **No** (definite check fails because the *Analysts* circle inside *Graduates* need not touch the *CFAs* overlap).
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Definite check with All + Some" time="45 s" difficulty="easy">
+
+**Statements:** All analysts are graduates. Some graduates are CFAs.
+
+**Conclusions:**
+- I. All analysts are CFAs.
+- II. Some graduates are analysts.
+
+**Solution.** Place the *Analysts* circle completely inside the *Graduates* circle. Draw the *CFAs* circle overlapping *Graduates*, without touching *Analysts* (minimal overlap).
+- **Conclusion I:** Fails in the minimal diagram (*Analysts* need not touch *CFAs*), so I does **not** follow definitely.
+- **Conclusion II:** Since all analysts are inside *Graduates* (and the category *Analysts* is non-empty), the region of *Analysts* is also inside *Graduates*—so *Some graduates are analysts* holds in every valid diagram.
+
+**Verdict:** **Only conclusion II follows.**
+
+</WorkedExample>
+
+<WorkedExample title="No + Some-not deduction" time="1 min" difficulty="medium">
+
+**Statements:** No startup is profitable. Some fintechs are startups.
+
+**Conclusions:**
+- I. Some fintechs are not profitable.
+- II. Some profitable firms are not fintechs.
+
+**Solution.** *Startups* and *Profitable* are completely disjoint. *Fintechs* overlaps *Startups*, so the portion of *Fintechs* inside *Startups* can never touch *Profitable*.
+- **Conclusion I:** That overlapping slice of *Fintechs* is guaranteed to lie outside *Profitable*, so *Some fintechs are not profitable* holds in **every** valid diagram. **Follows.**
+- **Conclusion II:** Could *all* profitable firms be fintechs (by making the *Fintechs* circle swallow the entire *Profitable* circle while keeping *Startups* disjoint from *Profitable*)? Yes! That counter-diagram breaks Conclusion II.
+
+**Verdict:** **Only conclusion I follows.**
+
+</WorkedExample>
+
+<WorkedExample title="Possibility vs definite impossibility" time="1 min" difficulty="medium">
+
+**Statements:** Some bonds are AAA-rated. All AAA-rated instruments are liquid.
+
+**Conclusions:**
+- I. All bonds being liquid is a possibility.
+- II. No bond is liquid.
+
+**Solution.** *Bonds* overlaps *AAA*, and *AAA* sits completely inside *Liquid*. Therefore, the overlap *Bonds* $\cap$ *AAA* must lie inside *Liquid* (so *Some bonds are liquid* is definitely true).
+- **Conclusion I (Possibility):** Can we expand *Liquid* to swallow the entire *Bonds* circle without breaking either statement? Yes—*Some bonds are AAA* and *All AAA are liquid* still hold. Thus *All bonds being liquid* **is a valid possibility**.
+- **Conclusion II:** Since *Some bonds are liquid* must hold in every diagram, *No bond is liquid* is **impossible**.
+
+**Verdict:** **Only conclusion I follows.**
+
+</WorkedExample>
+
+<WorkedExample title="Either-Or complementary pair" time="1 min 15 s" difficulty="hard">
+
+**Statements:** Some loans are unsecured. No unsecured asset is sovereign.
+
+**Conclusions:**
+- I. Some loans are sovereign.
+- II. No loan is sovereign.
+
+**Solution.** Because *Some loans are unsecured* and *Unsecured* is disjoint from *Sovereign*, we definitely know *Some loans are not sovereign*. However, what about the *other* loans that are not unsecured?
+- **Test I alone:** We can draw *Sovereign* overlapping the non-unsecured part of *Loans* -> I is possible, not definite.
+- **Test II alone:** We can draw *Sovereign* completely disjoint from *Loans* -> II is possible, not definite.
+- **Check Either-Or rules:** (1) Both fail individually (both are possible, neither definite); (2) same terms (*Loans*, *Sovereign*); (3) complementary pair (**Some + No**). In every valid diagram, either *Loans* touches *Sovereign* (I holds) or it does not (II holds).
+
+**Verdict:** **Either conclusion I or conclusion II follows.**
+
+</WorkedExample>
+
+<WorkedExample title="Modern OA 'Only a few' trap" time="1 min 15 s" difficulty="hard">
+
+**Statements:** Only a few NBFCs are AAA-rated. All AAA-rated firms have low funding costs.
+
+**Conclusions:**
+- I. Some NBFCs do not have low funding costs.
+- II. Some NBFCs have low funding costs.
+
+**Solution.** *"Only a few NBFCs are AAA-rated"* means **two** things: *Some NBFCs are AAA-rated* AND *Some NBFCs are not AAA-rated*. Since *AAA* $\subseteq$ *Low-cost*:
+- **Conclusion II:** The NBFCs that are AAA-rated sit inside *Low-cost*, so *Some NBFCs have low funding costs* is **definitely true**.
+- **Conclusion I (Trap!):** We know some NBFCs are outside *AAA*, **but** they do not have to be outside *Low-cost*! A non-AAA NBFC might still sit inside the wider *Low-cost* circle (so *All NBFCs have low funding costs* remains valid!). Thus I does **not** follow definitely.
+
+**Verdict:** **Only conclusion II follows.**
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Treating "Some" as "Some not":** *Some A are B* allows *All A are B* unless the premise says *Only a few*.
+- **Applying Either-Or to "All + No":** *All A are B* and *No A is B* can both be false simultaneously when *A* and *B* partially overlap.
+- **Wrong direction in "All + Some not" Either-Or:** *All A are B* + *Some B are not A* is **NOT** an Either-Or pair (both hold when *A* is a strict subset of *B*). The subject and predicate order must match (*All A are B* + *Some A are not B*).
+- **Reversing "Some A are not B":** *Some A are not B* never implies *Some B are not A* (think: *Some animals are not dogs* does NOT mean *Some dogs are not animals*).
+- **Using real-world knowledge:** If a premise says *"No bank is regulated"*, accept it strictly inside the problem.
+
+## Practice questions
+
+Work through this 20-question ladder from classic two-statement Venn checks to *Either-Or*, *Possibility*, *Only a few*, and 4-term OA items. Target under 60 seconds per item.
+
+<PracticeSet lesson="m6-syllogisms" />
+
+## Mini quiz
+
+Ten timed syllogism questions covering definite conclusions, complementary pairs, possibility checks, and modern OA wording.
+
+<MiniQuiz lesson="m6-syllogisms" />
+
+## L3 Interview angle
+
+While consulting interviews rarely show formal *"All A are B"* drills, interviewers routinely test the underlying skill when reviewing your issue trees or client claims. When someone asserts a conclusion from partial evidence, state the hidden unstated premise, construct a quick counterexample in one sentence, and distinguish what is *provably true* from what is merely *possible*.
+
+<InterviewAngle lesson="m6-syllogisms" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "preplounge", note: "deductive reasoning and structured logic practice" }, { link: "minto-pyramid", note: "deductive vs inductive grouping in consulting communication" }]} />
+
+Related: <L id="m6-analytical-reasoning">Analytical Reasoning: Statements, Assumptions & Inference</L> extends categorical deduction to business arguments, assumptions, and courses of action.

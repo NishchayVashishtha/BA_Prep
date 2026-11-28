@@ -1,0 +1,83 @@
+{
+ "id": "m12-mock-oa-1",
+ "title": "Mock OA 1 (60 min)",
+ "minutes": 60,
+ "sections": [
+  {
+   "name": "Quant",
+   "minutes": 16,
+   "questionIds": [
+    "m12-mock-oa-1-q01",
+    "m12-mock-oa-1-q02",
+    "m12-mock-oa-1-q03",
+    "m12-mock-oa-1-q04",
+    "m12-mock-oa-1-q05",
+    "m12-mock-oa-1-q06",
+    "m12-mock-oa-1-q07",
+    "m12-mock-oa-1-q08",
+    "m12-mock-oa-1-q09",
+    "m12-mock-oa-1-q10",
+    "m12-mock-oa-1-q11",
+    "m12-mock-oa-1-q12"
+   ]
+  },
+  {
+   "name": "Data Interpretation",
+   "minutes": 14,
+   "questionIds": [
+    "m12-mock-oa-1-q13",
+    "m12-mock-oa-1-q14",
+    "m12-mock-oa-1-q15",
+    "m12-mock-oa-1-q16",
+    "m12-mock-oa-1-q17",
+    "m12-mock-oa-1-q18",
+    "m12-mock-oa-1-q19",
+    "m12-mock-oa-1-q20",
+    "m12-mock-oa-1-q21"
+   ]
+  },
+  {
+   "name": "Accounting, Finance & Excel",
+   "minutes": 11,
+   "questionIds": [
+    "m12-mock-oa-1-q22",
+    "m12-mock-oa-1-q23",
+    "m12-mock-oa-1-q24",
+    "m12-mock-oa-1-q25",
+    "m12-mock-oa-1-q26",
+    "m12-mock-oa-1-q27",
+    "m12-mock-oa-1-q28",
+    "m12-mock-oa-1-q29",
+    "m12-mock-oa-1-q30"
+   ]
+  },
+  {
+   "name": "Logical Reasoning",
+   "minutes": 10,
+   "questionIds": [
+    "m12-mock-oa-1-q31",
+    "m12-mock-oa-1-q32",
+    "m12-mock-oa-1-q33",
+    "m12-mock-oa-1-q34",
+    "m12-mock-oa-1-q35",
+    "m12-mock-oa-1-q36",
+    "m12-mock-oa-1-q37",
+    "m12-mock-oa-1-q38"
+   ]
+  },
+  {
+   "name": "Verbal & Data",
+   "minutes": 9,
+   "questionIds": [
+    "m12-mock-oa-1-q39",
+    "m12-mock-oa-1-q40",
+    "m12-mock-oa-1-q41",
+    "m12-mock-oa-1-q42",
+    "m12-mock-oa-1-q43",
+    "m12-mock-oa-1-q44",
+    "m12-mock-oa-1-q45"
+   ]
+  }
+ ],
+ "timeStrategy": "## 60-Minute Pacing & Unknown-Format OA Strategy\nThis mock simulates a full **60-minute, 45-question Business Analyst Online Assessment** across five timed sections (16 + 14 + 11 + 10 + 9 min). Once a section timer expires, you move forward automatically and cannot return.\n\n1. **Check negative marking on the test screen first.** Because the exact PS OA scoring rule is unknown beforehand, always read the instruction screen before clicking Start. If there is **no negative marking**, leave zero blanks (submit a best-eliminated guess in the final 20 seconds). If there **is negative marking**, skip blind guesses and guess only when you can rule out at least two options.\n2. **The 90-second skip rule.** If you have spent 60–90 seconds on any question and still have not locked down the setup or formula, mark it for review and move on immediately. Every question carries the same mark, so sinking 3 minutes into one hard problem costs two easy marks elsewhere.\n3. **Triage order inside each section (Two-Pass Method).**\n   - **Pass 1 (first 65% of section time):** Sweep for direct conceptual/formula hits (3-statement tax shield, Excel functions, series, sentence correction, easy percentages/ratios) and straightforward chart reads.\n   - **Pass 2 (remaining 35% of section time):** Return to marked multi-step items (Data Sufficiency, Bayes probability, DCF/TV discounting, syllogisms, and hard DI percentage-point comparisons).\n4. **Batch set-based questions.**\n   - **Data Interpretation (14 min, 3 sets × 3 Qs):** Spend 25–30 seconds reading column headers, units (`₹ crore`, `000s`, `%`), and axes once per set, then clear all three questions before switching mental context.\n   - **Seating Arrangement & Mini RC:** Map the circular table or passage thesis cleanly on scratch paper once; do not re-derive from scratch on Q2 and Q3 of the set.\n   - **SQL & Pandas output Qs:** Trace `WHERE` before `GROUP BY` / `HAVING`, and check `NULL` / `NaN` behavior before picking an option.\n5. **Post-mock review.** Review your section-by-section accuracy and \"What to skip next time\" list immediately after submitting, and log every mistake or slow question into the Error Notebook."
+}

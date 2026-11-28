@@ -1,0 +1,631 @@
+{
+  "lesson": "m4-ppt-pyramid-storyline",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-ppt-pyramid-storyline-p01",
+      "module": "m4",
+      "topic": "pyramid-principle",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the core rule of Barbara Minto's Pyramid Principle in executive presentations?",
+      "options": [
+        "Start with the governing answer at the top, supported by 3 grouped MECE arguments and backed by evidence below",
+        "Present background data first, methodology second, and reveal the recommendation on the final slide",
+        "Put equal visual weight on every single finding without grouping them",
+        "Keep the recommendation hidden until the Q&A session"
+      ],
+      "correctIndex": 0,
+      "hint": "Consultants communicate top-down (answer-first), not bottom-up (mystery novel).",
+      "solutionSteps": [
+        "The Pyramid Principle leads with the conclusion (governing thought) so busy executives grasp the 'so what' immediately.",
+        "Below the answer sit 3 MECE supporting pillars, each backed by charts or tables."
+      ],
+      "commonMistake": "Opening with 10 slides of background and saving the recommendation for Slide 15.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["pyramid-principle", "answer-first"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p02",
+      "module": "m4",
+      "topic": "scqa",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the **SCQA** opening framework, what does each letter stand for?",
+      "options": [
+        "Situation, Complication, Question, Answer",
+        "Summary, Chart, Quality, Action",
+        "Scope, Cost, Quarter, Audit",
+        "Strategy, Competitor, Quant, Assumption"
+      ],
+      "correctIndex": 0,
+      "hint": "First establish shared context, then what broke, then the decision triggered, then your recommendation.",
+      "solutionSteps": [
+        "S = Situation (agreed baseline), C = Complication (change or tension), Q = Question (decision required), A = Answer (your recommendation).",
+        "SCQA aligns the listener on why the topic matters before diving into analysis."
+      ],
+      "commonMistake": "Turning Situation into a 5-minute history lecture instead of 1–2 non-controversial sentences.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["scqa", "opening"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p03",
+      "module": "m4",
+      "topic": "scqa",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Read this sentence in an executive intro: *'Over the past four quarters, raw-material inflation cut gross margin by 420 bps even as unit volumes rose 11%.'* Which SCQA beat is this?",
+      "options": [
+        "Complication",
+        "Situation",
+        "Question",
+        "Answer"
+      ],
+      "correctIndex": 0,
+      "hint": "It describes the tension or problem that disrupted the status quo and forces a decision.",
+      "solutionSteps": [
+        "Situation states the steady baseline; Complication introduces the disruption (margin drop of 420 bps).",
+        "That Complication naturally leads to the Question ('How do we restore margin?')."
+      ],
+      "commonMistake": "Confusing Complication with Situation because it cites historical facts.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["scqa", "complication"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p04",
+      "module": "m4",
+      "topic": "ghost-deck",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is a **ghost deck**, and when should you build it?",
+      "options": [
+        "A titles-only storyline with rough chart/layout notes drafted *before* formatting any final slides",
+        "A hidden backup appendix containing sensitive client salaries",
+        "A finished deck with animations set to fade out",
+        "A slide template containing only blank white slides with no titles"
+      ],
+      "correctIndex": 0,
+      "hint": "You lock the flow of action titles and required exhibits before spending hours in PowerPoint.",
+      "solutionSteps": [
+        "A ghost deck sequences every action title and specifies what exhibit each slide needs before design work starts.",
+        "Reviewing a ghost deck catches missing arguments and bad slide order in minutes."
+      ],
+      "commonMistake": "Building polished charts for 20 slides before checking whether the storyline flows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["ghost-deck", "storyline"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p05",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You want to show how FY25 EBITDA (`₹90 cr`) moved to FY26 EBITDA (`₹118 cr`) across price gains (`+₹22 cr`), volume growth (`+₹18 cr`), and wage inflation (`-₹12 cr`). Which chart is best?",
+      "options": [
+        "Waterfall chart",
+        "Pie chart",
+        "Scatter plot",
+        "100% stacked bar chart"
+      ],
+      "correctIndex": 0,
+      "hint": "You are bridging a starting value to an ending value across positive and negative drivers.",
+      "solutionSteps": [
+        "A Waterfall chart displays the opening bar (₹90 cr), floating positive/negative variance steps, and the closing bar (₹118 cr).",
+        "Pie and stacked charts cannot cleanly show negative offsets."
+      ],
+      "commonMistake": "Using a clustered column chart for a profit bridge, which hides the cumulative step-by-step walk.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["chart-choice", "waterfall"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p06",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Building a PAT waterfall bridge: FY25 PAT is `₹210 cr`. Drivers in FY26 are Gross Profit `+₹64 cr`, Opex `-₹28 cr`, Interest Savings `+₹9 cr`, and Tax `-₹13 cr`. What is the closing FY26 PAT bar (₹ cr)?",
+      "check": "210 + 64 - 28 + 9 - 13",
+      "answer": 242,
+      "unit": "₹ cr",
+      "hint": "Start at 210, add positive drivers (+64, +9), and subtract negative drivers (-28, -13).",
+      "solutionSteps": [
+        "210 + 64 = 274; 274 - 28 = 246.",
+        "246 + 9 = 255; 255 - 13 = 242 ₹ cr."
+      ],
+      "commonMistake": "Flipping the sign on Interest Savings (+9) or forgetting to subtract Tax (-13).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["waterfall", "bridge-math"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p07",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You want to test whether larger store floor area (sq ft) translates into higher monthly sales per sq ft across 35 retail outlets. Which chart reveals the relationship and outliers immediately?",
+      "options": [
+        "Scatter plot",
+        "Line chart",
+        "Waterfall chart",
+        "Pie chart"
+      ],
+      "correctIndex": 0,
+      "hint": "You have two continuous variables measured across 35 independent outlets.",
+      "solutionSteps": [
+        "A Scatter plot places Store Area on the x-axis and Sales/sq ft on the y-axis for each outlet.",
+        "It instantly highlights positive/negative correlation and underperforming outlier stores."
+      ],
+      "commonMistake": "Using a line chart for cross-sectional outlet data (lines imply continuous time order).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["chart-choice", "scatter"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p08",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why should you replace two side-by-side 5-slice pie charts (FY22 vs FY26 revenue mix) with a **100% stacked column chart**?",
+      "options": [
+        "Human eyes judge linear segment heights on aligned columns accurately, whereas comparing slice angles across two pies is slow and error-prone",
+        "Pie charts cannot display percentages in Excel or PowerPoint",
+        "100% stacked columns automatically compute CAGR",
+        "Pie charts only work for negative numbers"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about visual perception: comparing vertical bar segments vs rotated angles.",
+      "solutionSteps": [
+        "Aligned 100% stacked columns place segments on a common vertical scale so mix shifts jump out immediately.",
+        "Comparing rotated pie angles across multiple years forces readers to read data labels one by one."
+      ],
+      "commonMistake": "Using 3 or 4 pie charts in a row to show multi-year market share changes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["chart-choice", "stacked-bar", "pie-trap"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p09",
+      "module": "m4",
+      "topic": "chart-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A 100% stacked column shows product mix across 3 channels (`Direct, Partner, Marketplace`): FY25 revenue is `[40, 35, 25]` ₹ cr and FY26 revenue is `[45, 45, 60]` ₹ cr. By how many **percentage points** did Marketplace's share increase from FY25 to FY26?",
+      "check": "pct(60, 45+45+60) - pct(25, 40+35+25)",
+      "answer": 15,
+      "unit": "pp",
+      "hint": "Compute Marketplace % of total in FY25 (25/100) and in FY26 (60/150), then subtract.",
+      "solutionSteps": [
+        "FY25 total = 40 + 35 + 25 = 100 ₹ cr -> Marketplace share = 25 / 100 = 25%.",
+        "FY26 total = 45 + 45 + 60 = 150 ₹ cr -> Marketplace share = 60 / 150 = 40%.",
+        "Share increase = 40 - 25 = 15 percentage points."
+      ],
+      "commonMistake": "Computing % growth of the rupee amount ((60-25)/25 = 140%) instead of the percentage-point share shift.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["stacked-bar", "mix-shift", "percentage-points"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p10",
+      "module": "m4",
+      "topic": "pyramid-principle",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under the Pyramid Principle, how many top-level supporting pillars should normally sit directly beneath your governing recommendation?",
+      "options": [
+        "Three (or occasionally four) mutually exclusive, collectively exhaustive pillars",
+        "One single bullet that repeats the title",
+        "Nine to twelve granular observations listed flatly",
+        "Zero—go straight to raw tables"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about the sweet spot for executive working memory and MECE grouping.",
+      "solutionSteps": [
+        "Grouping evidence into 3 (up to 4) MECE pillars makes complex analysis easy to scan and remember.",
+        "Listing 9+ flat bullets forces the audience to figure out the themes themselves."
+      ],
+      "commonMistake": "Creating a 7-pillar Executive Summary where three pillars overlap.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["pyramid-principle", "mece"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p11",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You track monthly on-time delivery percentage over 24 consecutive months (`Jan 2025` to `Dec 2026`) across North and South hubs. Which chart fits best?",
+      "options": [
+        "Line chart with 2 distinct lines (one neutral grey, one accent navy) and direct end-labels",
+        "Vertical pie charts for each month",
+        "A 24-category horizontal bar chart sorted alphabetically",
+        "A waterfall chart of monthly percentages"
+      ],
+      "correctIndex": 0,
+      "hint": "24 continuous monthly points call for a chart that emphasises slope and trajectory.",
+      "solutionSteps": [
+        "A line chart captures continuous 24-month trends, seasonal dips, and divergence between the two hubs cleanly.",
+        "Direct end-labels remove the need for a distant legend."
+      ],
+      "commonMistake": "Using 48 clustered vertical bars for 24 months × 2 hubs, creating visual clutter.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["chart-choice", "line-chart"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p12",
+      "module": "m4",
+      "topic": "exec-summary",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which element is **missing** from a 1-slide Executive Summary that contains a top recommendation banner and 3 supporting pillar cards, but nothing below them?",
+      "options": [
+        "Quantified financial impact / immediate next steps (and key risks with mitigants)",
+        "A 3D background watermark",
+        "Slide transition animations",
+        "A list of every Excel function used in the model"
+      ],
+      "correctIndex": 0,
+      "hint": "An executive approves a plan only when they know what to do tomorrow morning and what could go wrong.",
+      "solutionSteps": [
+        "A complete Executive Summary slide pairs the top answer and 3 proof pillars with a bottom decision strip: Next Steps / Timeline and Key Risks / Mitigants.",
+        "That turns an analytical summary into an actionable decision tool."
+      ],
+      "commonMistake": "Ending an Executive Summary with insights only and no concrete next steps or owner/timeline.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["exec-summary", "recommendation"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p13",
+      "module": "m4",
+      "topic": "chart-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A line chart tracks annual revenue from `₹120 cr` in FY23 to `₹207.36 cr` in FY26 (3 years of compounding). What CAGR (%) should the action title report?",
+      "check": "cagr(120, 207.36, 3)*100",
+      "answer": 20,
+      "unit": "%",
+      "hint": "Use `(207.36 / 120) ** (1/3) - 1`, then express as percent.",
+      "solutionSteps": [
+        "207.36 / 120 = 1.728.",
+        "Cube root of 1.728 = 1.20 -> CAGR = 20.0%."
+      ],
+      "commonMistake": "Dividing total growth (72.8%) by 3 years to report 24.3% simple average growth instead of 20% CAGR.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["line-chart", "cagr", "action-titles"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p14",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A bar chart comparing 5 suppliers' defect rates (`4.1%, 4.3%, 4.5%, 4.6%, 4.8%`) starts its vertical axis at `4.0%` instead of `0%`. Why is that dangerous?",
+      "options": [
+        "It visually exaggerates a modest 0.7 pp difference so 4.8% looks 8x taller than 4.1%",
+        "Excel refuses to render bars when the minimum axis is above zero",
+        "It turns the bar chart into a waterfall chart",
+        "It reverses the sort order of the suppliers"
+      ],
+      "correctIndex": 0,
+      "hint": "Bar charts encode magnitude by length from zero: (4.8 - 4.0) / (4.1 - 4.0) = 8x!",
+      "solutionSteps": [
+        "Truncating a bar chart y-axis at 4.0% makes 4.8% look 8 times as tall as 4.1%, misleading readers.",
+        "Always start bar and column axes at 0 (or switch to a dot/line plot if tiny basis-point gaps are the focus)."
+      ],
+      "commonMistake": "Zooming bar chart axes to 'make small differences look dramatic'.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["chart-hygiene", "zero-baseline"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p15",
+      "module": "m4",
+      "topic": "ghost-deck",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "You are ghost-decking an 8-slide investment memo: Slide 1 is Exec Summary, Slide 2 is SCQA Market Context, and the remaining 6 slides are split equally across 3 Pyramid pillars. Each pillar slide takes 22 minutes to build in PowerPoint once data is ready, while Slides 1–2 take 30 minutes each. How many total hours are needed to build the 8 finished slides?",
+      "check": "(2*30 + 6*22)/60",
+      "answer": 3.2,
+      "unit": "hours",
+      "hint": "Compute total minutes (2 * 30 + 6 * 22) and divide by 60.",
+      "solutionSteps": [
+        "Slides 1–2 = 2 * 30 = 60 minutes.",
+        "6 pillar slides = 6 * 22 = 132 minutes; total = 192 minutes = 3.2 hours."
+      ],
+      "commonMistake": "Forgetting to convert 192 minutes into hours (3.2 h).",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 60,
+      "tags": ["ghost-deck", "planning"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-p16",
+      "module": "m4",
+      "topic": "chart-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A scatter plot compares 5 stores' annual ad spend (`₹ lakh`) vs incremental revenue (`₹ lakh`). Store C spends `₹12 lakh` and generates `₹54 lakh` incremental revenue, while the 5-store benchmark ratio is `3.5x` revenue per rupee of ad spend. How many ₹ lakh above the `3.5x` benchmark line is Store C?",
+      "check": "54 - 12*3.5",
+      "answer": 12,
+      "unit": "₹ lakh",
+      "hint": "At 3.5x ad spend, ₹12 lakh predicts 12 * 3.5 = ₹42 lakh. Compare with actual ₹54 lakh.",
+      "solutionSteps": [
+        "Expected incremental revenue at 3.5x benchmark = 12 * 3.5 = 42 ₹ lakh.",
+        "Outperformance above trend line = 54 - 42 = 12 ₹ lakh."
+      ],
+      "commonMistake": "Computing the ratio 54/12 = 4.5x instead of the rupee outperformance above the 3.5x benchmark.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["scatter", "benchmarking"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-ppt-pyramid-storyline-q01",
+      "module": "m4",
+      "topic": "pyramid-principle",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which two rules govern every level of a Minto Pyramid?",
+      "options": [
+        "Vertical Q&A (higher box summarises boxes below) and Horizontal MECE logical grouping",
+        "Chronological order only and maximum font diversity",
+        "Bottom-up suspense and unlimited bullet points",
+        "One chart per paragraph and mandatory 3D formatting"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about how ideas relate vertically (parent-to-child) and horizontally (sibling-to-sibling).",
+      "solutionSteps": [
+        "Vertically, every parent claim summarises the child points below it and answers 'Why?' or 'How?'.",
+        "Horizontally, sibling points under one parent must be MECE and logically ordered."
+      ],
+      "commonMistake": "Treating the Pyramid as just a visual triangle graphic rather than a logical hierarchy.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["pyramid-principle", "mece"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-q02",
+      "module": "m4",
+      "topic": "scqa",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When presenting to a CEO who has only 5 minutes and already knows the crisis, which SCQA ordering works best?",
+      "options": [
+        "Answer-first (`A → S → C → Q` or headline Answer immediately on Slide 1)",
+        "Spend 4 minutes on Situation and reveal the Answer in minute 5",
+        "Skip Answer entirely and leave the Question open",
+        "Present raw appendices before SCQA"
+      ],
+      "correctIndex": 0,
+      "hint": "Time-pressed executives want the decision upfront before the context.",
+      "solutionSteps": [
+        "Leading with the Answer captures executive attention and frames every supporting slide.",
+        "Standard S-C-Q-A works well in written memos; Answer-first works best in live executive reviews."
+      ],
+      "commonMistake": "Spending 3 slides explaining background facts the client already knows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["scqa", "answer-first"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-q03",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Match the analytical job to the best chart: **Showing how 5 cost drivers moved FY25 unit cost (₹420) down to FY26 unit cost (₹375)**.",
+      "options": [
+        "Waterfall chart",
+        "Line chart",
+        "Scatter plot",
+        "Pie chart"
+      ],
+      "correctIndex": 0,
+      "hint": "A bridge from an opening figure to a closing figure across positive and negative steps.",
+      "solutionSteps": [
+        "A Waterfall chart bridges ₹420 down to ₹375 across individual savings and inflation steps.",
+        "None of the other three charts shows cumulative step-by-step variance."
+      ],
+      "commonMistake": "Picking a line chart because two years (FY25 and FY26) are mentioned.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["chart-choice", "waterfall"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-q04",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Given a table of 7 Indian logistics peers sorted by EV/EBITDA multiple (`6.4x` to `15.2x`), which chart + title combination is strongest?",
+      "options": [
+        "Sorted horizontal bar chart with target highlighted; title states where the client trades vs the 10.4x peer median",
+        "Pie chart of peer multiples; title says 'Peer Multiples Comparison'",
+        "Line chart connecting the 7 peers alphabetically; title says 'EV/EBITDA Trends'",
+        "Scatter plot with peer name on x-axis and 3D bars"
+      ],
+      "correctIndex": 0,
+      "hint": "Cross-sectional ranking of 7 peers needs a sorted bar chart and a quantified 'so what' title.",
+      "solutionSteps": [
+        "Sorted horizontal bars let readers scan peer rankings cleanly and keep company names readable.",
+        "Highlighting the target bar and stating the premium/discount vs peer median makes the action title crisp."
+      ],
+      "commonMistake": "Using a line chart for discrete peer companies (lines imply time continuity).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["chart-choice", "bar-chart", "comps"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-q05",
+      "module": "m4",
+      "topic": "ghost-deck",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why does writing a ghost deck save hours on a consulting project?",
+      "options": [
+        "It validates the logic, slide sequence, and data requests before anyone spends time formatting charts",
+        "It automatically generates Excel formulas inside PowerPoint",
+        "It replaces the Executive Summary slide",
+        "It removes the need for a Source line on finished slides"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about the cost of changing slide order before vs after drawing charts.",
+      "solutionSteps": [
+        "Ghost-decking exposes gaps or weak arguments when slides are still 1-line titles.",
+        "Teams avoid building and formatting charts that later get cut."
+      ],
+      "commonMistake": "Skipping straight to chart formatting on Slide 1 before agreeing on the storyline.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["ghost-deck", "workflow"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-q06",
+      "module": "m4",
+      "topic": "chart-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a waterfall bridge, Opening Cash is `₹48 cr`, CFO adds `+₹34 cr`, Capex uses `-₹22 cr`, Debt Repayment uses `-₹15 cr`, and Equity Issue adds `+₹20 cr`. What is Closing Cash (₹ cr)?",
+      "check": "48 + 34 - 22 - 15 + 20",
+      "answer": 65,
+      "unit": "₹ cr",
+      "hint": "Sum all cash inflows and subtract all cash outflows from Opening Cash ₹48 cr.",
+      "solutionSteps": [
+        "48 + 34 = 82; 82 - 22 = 60.",
+        "60 - 15 = 45; 45 + 20 = 65 ₹ cr."
+      ],
+      "commonMistake": "Treating capex or debt repayment as positive inflows.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["waterfall", "cash-bridge"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-q07",
+      "module": "m4",
+      "topic": "exec-summary",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How should the three supporting pillar cards on an Executive Summary slide be ordered horizontally?",
+      "options": [
+        "In a clear logical order—usually highest financial impact first (or process/structural order)",
+        "Randomly in whatever order the analyst finished the spreadsheets",
+        "Alphabetically by the pillar title's first letter",
+        "With the weakest risk disclaimer in Column 1"
+      ],
+      "correctIndex": 0,
+      "hint": "Horizontal order in a Pyramid must follow a deliberate logic: impact, process, or structure.",
+      "solutionSteps": [
+        "Putting the strongest value driver first (or following a clear 1-2-3 process/structural split) anchors the reader's logic.",
+        "Random or alphabetical ordering breaks Pyramid horizontal coherence."
+      ],
+      "commonMistake": "Ordering pillars arbitrarily or burying the biggest driver in Column 3.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["exec-summary", "pyramid-principle"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-q08",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You want to show **both** that total headcount grew from `400` to `600` over 3 years **and** that Engineering's share rose from `25%` to `45%`. Which chart fits best?",
+      "options": [
+        "Stacked column chart with Engineering placed at the bottom baseline and total labels above each bar",
+        "100% stacked column chart (which hides the growth from 400 to 600)",
+        "Three separate pie charts without totals",
+        "A scatter plot of year vs engineering headcount"
+      ],
+      "correctIndex": 0,
+      "hint": "Unlike a 100% stacked chart, a regular stacked column preserves total height while showing composition.",
+      "solutionSteps": [
+        "A regular stacked column shows total growth (400 -> 600) via total bar height and highlights Engineering clearly when placed on the flat zero baseline.",
+        "A 100% stacked column makes every bar equal height, hiding total headcount growth."
+      ],
+      "commonMistake": "Picking a 100% stacked column when total growth magnitude (400 -> 600) is part of the core message.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["chart-choice", "stacked-bar"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-q09",
+      "module": "m4",
+      "topic": "chart-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the headcount example (`400` total with `25%` Engineering in Year 1; `600` total with `45%` Engineering in Year 3), how many **net new** engineers were added between Year 1 and Year 3?",
+      "check": "600*0.45 - 400*0.25",
+      "answer": 170,
+      "unit": "engineers",
+      "hint": "Compute Engineering headcount in Year 3 (45% of 600) minus Year 1 (25% of 400).",
+      "solutionSteps": [
+        "Year 1 Engineering = 400 * 0.25 = 100 engineers.",
+        "Year 3 Engineering = 600 * 0.45 = 270 engineers; net added = 270 - 100 = 170."
+      ],
+      "commonMistake": "Taking 20% of 600 (120) or 45% of the 200 headcount increase (90).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["stacked-bar", "mix-math"]
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-q10",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why do consulting decks avoid dual-axis line charts unless the two series share a direct mathematical link?",
+      "options": [
+        "Changing the right-hand axis scale arbitrarily can manufacture fake crossovers or visual correlations",
+        "PowerPoint cannot render a secondary axis",
+        "Dual-axis charts always start at 100%",
+        "They cannot include data labels"
+      ],
+      "correctIndex": 0,
+      "hint": "Two independent y-axes let a designer stretch or compress one line to touch the other anywhere.",
+      "solutionSteps": [
+        "Because the two vertical scales are independent, resizing one axis can make an unrelated series appear correlated or cross over dramatically.",
+        "Prefer two stacked small-multiple charts or a scatter plot when showing two distinct metrics."
+      ],
+      "commonMistake": "Putting Revenue (₹ cr) and Margin (%) on dual axes with tweaked scales so they cross at a dramatic point.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["dual-axis", "chart-hygiene"]
+    }
+  ]
+}

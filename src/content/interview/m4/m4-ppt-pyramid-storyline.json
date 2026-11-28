@@ -1,0 +1,78 @@
+{
+  "lesson": "m4-ppt-pyramid-storyline",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-ppt-pyramid-storyline-i01",
+      "category": "case",
+      "question": "Given this data table for an FMCG distributor—FY25 revenue ₹200 cr broken down as Metro 60%, Tier-1 30%, Tier-2 10%; FY26 revenue ₹260 cr broken down as Metro 45%, Tier-1 35%, Tier-2 20%—choose the exact chart and write the slide's action title.",
+      "whatInterviewerIsTesting": "Instant chart selection for dual total-growth + mix-shift data, quick rupee mental math, and action-title synthesis.",
+      "modelAnswer": "First let me check the rupee numbers: Metro shifted from ₹120 cr to ₹117 cr (roughly flat, down 2.5%), Tier-1 grew from ₹60 cr to ₹91 cr (+52%), and Tier-2 jumped from ₹20 cr to ₹52 cr (+160%—more than doubling in both share and rupees). Because both total growth (₹200 cr to ₹260 cr, +30%) and mix shift matter, I would choose a regular Stacked Column chart—placing Tier-2 at the bottom baseline in the accent colour so its growth from ₹20 cr to ₹52 cr and 10% to 20% share is visually anchored—rather than two pie charts. My action title would be: 'Tier-1 and Tier-2 cities drove over 100% of FY26's ₹60 cr revenue growth as Metro sales stalled.'",
+      "followUps": [
+        {
+          "q": "When would you switch from a regular Stacked Column to a 100% Stacked Column here?",
+          "a": "Only if the total ₹200 cr vs ₹260 cr growth were already covered elsewhere and the slide's sole purpose was showing the channel-share shift from 60% Metro to 45% Metro."
+        }
+      ],
+      "commonMistakes": [
+        "Picking two pie charts, which fail to show total growth from ₹200 cr to ₹260 cr.",
+        "Writing a descriptive title like 'FY25 vs FY26 Revenue Mix by City Tier'."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-i02",
+      "category": "technical",
+      "question": "Walk me through how you go from a messy 10-tab Excel analysis to a 10-slide board deck without wasting hours redrawing slides.",
+      "whatInterviewerIsTesting": "Disciplined consulting workflow: synthesis -> Pyramid -> ghost deck -> build.",
+      "modelAnswer": "I never open PowerPoint to design until the storyline is locked. First, I write down the single governing recommendation from my Excel model and group supporting evidence into three MECE Pyramid pillars. Second, I draft a 10-slide ghost deck—just the 10 action titles in sequence plus one line per slide noting the exact chart or table needed. Third, I test the titles alone (the Slide Test) and get quick alignment from my manager in 10 minutes. Only then do I export numbers, choose the exact chart per slide (bar, line, waterfall, stacked, or scatter), and format inside the Slide Master grid.",
+      "followUps": [
+        {
+          "q": "What if one finding in your model contradicts your main recommendation?",
+          "a": "Never hide it. Build it honestly into a 'Risks & Mitigants' pillar or bottom strip on the Executive Summary, showing the break-even sensitivity and how the client can manage it."
+        }
+      ],
+      "commonMistakes": [
+        "Exporting 20 charts from Excel first and trying to stitch a story around them later.",
+        "Designing Slide 1 and Slide 2 completely before outlining Slides 3–10."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-i03",
+      "category": "case",
+      "question": "Give a 45-second SCQA synthesis for a manufacturing client whose domestic EBITDA margin fell from 16% to 11% despite record revenue, and your analysis shows unprofitable custom small-batch SKUs are clogging factory changeover time.",
+      "whatInterviewerIsTesting": "Crisp spoken SCQA structure and answer-first executive presence.",
+      "modelAnswer": "Situation: Over the last three years, your plant hit record revenue growth while historically sustaining 16% EBITDA margins. Complication: This year, margins compressed 500 bps to 11% because small-batch custom SKUs now consume 40% of line changeover hours while contributing under 12% of sales. Question: How can we restore historical 16% margins without sacrificing core customer growth? Answer: We recommend discontinuing or imposing minimum order quantities on the bottom 35 custom SKUs and shifting freed capacity to high-margin standard lines, recovering an estimated 400 bps of margin within two quarters.",
+      "followUps": [
+        {
+          "q": "How would you make this opening even shorter if the client interrupted and asked for the bottom line?",
+          "a": "Lead with the Answer immediately—'We can recover ~400 bps of margin in two quarters by pruning or repricing 35 low-volume custom SKUs that eat 40% of changeover time'—and keep the Situation/Complication to one sentence."
+        }
+      ],
+      "commonMistakes": [
+        "Spending 30 seconds explaining factory operations before stating the recommendation.",
+        "Leaving out the Question or failing to quantify the impact."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-ppt-pyramid-storyline-i04",
+      "category": "technical",
+      "question": "Why do consulting firms rarely use pie charts, and what are the exact alternatives?",
+      "whatInterviewerIsTesting": "Data-visualisation judgement rather than blind dogma.",
+      "modelAnswer": "Human perception is weak at comparing slice angles and areas—especially when a pie has more than 3 slices or compares two time periods side by side—and pies force readers to bounce between a legend and numbers. For comparing parts of one snapshot, a sorted horizontal bar chart with direct data labels is faster to read. For showing composition change over time, a stacked column or 100% stacked column works far better. The only rare exception where a pie or doughnut is acceptable is a stark two-part split like 80% vs 20%, and even there a bar is usually cleaner.",
+      "followUps": [
+        {
+          "q": "What about a Waterfall chart—can it ever replace a bar chart?",
+          "a": "Only when values add or subtract sequentially from an opening total to a closing total (like a PAT bridge or price realisation walk). For independent categories like 5 competitors' market shares, use a sorted bar chart."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'Pie charts are banned' without explaining the perceptual reason (angle comparison vs common baseline length).",
+        "Suggesting a line chart as the replacement for a pie chart."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

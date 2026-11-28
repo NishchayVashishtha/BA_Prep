@@ -1,0 +1,1360 @@
+{
+  "lesson": "m8-sql-ctes-windows-cohorts",
+  "module": "m8",
+  "practice": [
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p01",
+      "module": "m8",
+      "topic": "cte-dedup",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "sql",
+      "question": "Because `transactions` has 14 exact duplicate rows, deduplicate it in a CTE using `SELECT DISTINCT` over all columns first, then return `status`, `n_txns`, and `total_inr` (rounded to 0 decimals), ordered by `n_txns` descending.",
+      "hint": "Put `SELECT DISTINCT txn_id, customer_id, txn_date, amount_inr, status, product FROM transactions` inside a `WITH clean_txns AS (...)` CTE.",
+      "solutionSteps": [
+        "Create CTE `clean_txns` with `SELECT DISTINCT` across all 6 columns of `transactions`.",
+        "Group `clean_txns` by `status`, count rows, and sum `amount_inr`.",
+        "Order by `n_txns DESC`."
+      ],
+      "commonMistake": "Grouping raw `transactions` directly, which overcounts `Success` and `Failed` rows due to the 14 exact duplicates.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "cte",
+        "dedup"
+      ],
+      "answer": "WITH clean_txns AS (SELECT DISTINCT txn_id, customer_id, txn_date, amount_inr, status, product FROM transactions) SELECT status, COUNT(*) AS n_txns, ROUND(SUM(amount_inr), 0) AS total_inr FROM clean_txns GROUP BY status ORDER BY n_txns DESC",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Success",
+          2822,
+          132371647.0
+        ],
+        [
+          "Failed",
+          188,
+          9831785.0
+        ],
+        [
+          "Refunded",
+          103,
+          5238054.0
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p02",
+      "module": "m8",
+      "topic": "window-rank",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "sql",
+      "question": "Deduplicate `monthly_kpis` first, then rank all companies by their **`2026-06` revenue** (`revenue_cr`) descending using `RANK()`. Return `rnk`, `name`, and `revenue_cr` for the top 5 (`rnk <= 5`), ordered by `rnk`, `name`.",
+      "hint": "Dedup in CTE 1, join `portfolio_companies` and compute `RANK() OVER (ORDER BY revenue_cr DESC)` in CTE 2, then filter `rnk <= 5` in the outer SELECT.",
+      "solutionSteps": [
+        "Deduplicate `monthly_kpis` in `clean_kpis`.",
+        "Filter `month = '2026-06'`, join `portfolio_companies`, and compute `RANK() OVER (ORDER BY k.revenue_cr DESC) AS rnk`.",
+        "Filter `WHERE rnk <= 5` in the outer query."
+      ],
+      "commonMistake": "Trying to put `WHERE RANK() OVER (...) <= 5` directly in the same query block (illegal in SQL).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "window",
+        "rank"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, revenue_cr FROM monthly_kpis), ranked AS (SELECT p.name, k.revenue_cr, RANK() OVER (ORDER BY k.revenue_cr DESC) AS rnk FROM clean_kpis k JOIN portfolio_companies p ON p.company_id = k.company_id WHERE k.month = '2026-06') SELECT rnk, name, revenue_cr FROM ranked WHERE rnk <= 5 ORDER BY rnk, name",
+      "orderMatters": true,
+      "expected": [
+        [
+          1,
+          "Trident Solar",
+          66.58
+        ],
+        [
+          2,
+          "Rajdhani Freight Tech",
+          65.04
+        ],
+        [
+          3,
+          "Kaveri Cold Chain",
+          49.22
+        ],
+        [
+          4,
+          "Vasudha Home",
+          39.46
+        ],
+        [
+          5,
+          "Nimbus Pay",
+          38.14
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p03",
+      "module": "m8",
+      "topic": "window-row-number",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Find the **top revenue-generating company within each sector** across all months of `monthly_kpis` (deduplicated first). Return `sector`, `name`, and `total_rev_cr` (rounded to 1 decimal), ordered by `total_rev_cr` descending then `sector`.",
+      "hint": "Chain 3 CTEs: dedup KPIs -> sum per `(sector, name)` -> `ROW_NUMBER() OVER (PARTITION BY sector ORDER BY total_rev_cr DESC)` -> filter `rn = 1`.",
+      "solutionSteps": [
+        "Deduplicate `(company_id, month, revenue_cr)` in `clean_kpis`.",
+        "Aggregate `SUM(revenue_cr)` per `(p.sector, p.name)` in `comp_tot`.",
+        "Partition by `sector` with `ROW_NUMBER()` and keep `rn = 1`."
+      ],
+      "commonMistake": "Applying `ROW_NUMBER()` before aggregating monthly rows into company totals.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "cte",
+        "row_number",
+        "top-n-per-group"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, revenue_cr FROM monthly_kpis), comp_tot AS (SELECT p.sector, p.name, ROUND(SUM(k.revenue_cr), 1) AS total_rev_cr FROM clean_kpis k JOIN portfolio_companies p ON p.company_id = k.company_id GROUP BY p.sector, p.name), r AS (SELECT sector, name, total_rev_cr, ROW_NUMBER() OVER (PARTITION BY sector ORDER BY total_rev_cr DESC) AS rn FROM comp_tot) SELECT sector, name, total_rev_cr FROM r WHERE rn = 1 ORDER BY total_rev_cr DESC, sector",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Energy",
+          "Trident Solar",
+          1705.5
+        ],
+        [
+          "Logistics",
+          "Rajdhani Freight Tech",
+          1429.7
+        ],
+        [
+          "Fintech",
+          "Nimbus Pay",
+          877.9
+        ],
+        [
+          "Consumer",
+          "Vasudha Home",
+          837.0
+        ],
+        [
+          "Agritech",
+          "Surya Agritech",
+          723.7
+        ],
+        [
+          "Healthtech",
+          "Deccan MedDevices",
+          608.7
+        ],
+        [
+          "Software",
+          "Orion SaaS",
+          415.1
+        ],
+        [
+          "Edtech",
+          "Lotus Learning",
+          180.6
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p04",
+      "module": "m8",
+      "topic": "window-dense-rank",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "sql",
+      "question": "Deduplicate `transactions` (`status = 'Success'`) and compute total spend per customer (include 0-spend customers via `LEFT JOIN` + `COALESCE`). Using `DENSE_RANK() OVER (PARTITION BY segment ORDER BY spend_inr DESC)`, return the top 2 ranks per segment (`drnk <= 2`): `segment`, `customer_id`, `spend_inr` (0 decimals), `drnk`, ordered by `segment`, `drnk`, `customer_id`.",
+      "hint": "Chain: `clean_txns` -> `cust_spend` (`LEFT JOIN` + `COALESCE(SUM(...), 0)`) -> `DENSE_RANK()` partitioned by `segment` -> filter `drnk <= 2`.",
+      "solutionSteps": [
+        "Deduplicate successful transactions in `clean_txns`.",
+        "Left-join `customers` to `clean_txns` and sum `amount_inr` per customer (`COALESCE(..., 0)`).",
+        "Rank within `segment` using `DENSE_RANK()` and filter `drnk <= 2`."
+      ],
+      "commonMistake": "Using `ROW_NUMBER()` instead of `DENSE_RANK()`, or forgetting to deduplicate `transactions` before summing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 210,
+      "tags": [
+        "dense_rank",
+        "dedup",
+        "cte"
+      ],
+      "answer": "WITH clean_txns AS (SELECT DISTINCT txn_id, customer_id, amount_inr, status FROM transactions WHERE status = 'Success'), cust_spend AS (SELECT c.customer_id, c.segment, COALESCE(SUM(t.amount_inr), 0) AS spend_inr FROM customers c LEFT JOIN clean_txns t ON t.customer_id = c.customer_id GROUP BY c.customer_id, c.segment), r AS (SELECT segment, customer_id, ROUND(spend_inr, 0) AS spend_inr, DENSE_RANK() OVER (PARTITION BY segment ORDER BY spend_inr DESC) AS drnk FROM cust_spend) SELECT segment, customer_id, spend_inr, drnk FROM r WHERE drnk <= 2 ORDER BY segment, drnk, customer_id",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Consumer",
+          205,
+          55801.0,
+          1
+        ],
+        [
+          "Consumer",
+          5,
+          54258.0,
+          2
+        ],
+        [
+          "Enterprise",
+          68,
+          5583020.0,
+          1
+        ],
+        [
+          "Enterprise",
+          301,
+          4779034.0,
+          2
+        ],
+        [
+          "Mid-market",
+          39,
+          1459081.0,
+          1
+        ],
+        [
+          "Mid-market",
+          78,
+          1335212.0,
+          2
+        ],
+        [
+          "SMB",
+          82,
+          414764.0,
+          1
+        ],
+        [
+          "SMB",
+          256,
+          407010.0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p05",
+      "module": "m8",
+      "topic": "window-lag",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "sql",
+      "question": "For companies with multiple deals in `deals`, calculate the **number of days between consecutive deals** for the same company using `LAG(announced_date)` and `julianday()`. Return the 5 shortest gaps: `name`, `announced_date`, `prev_date`, `days_since_prev` (integer), ordered by `days_since_prev` ascending, then `name`, then `announced_date`.",
+      "hint": "`LAG(announced_date) OVER (PARTITION BY company_id ORDER BY announced_date, deal_id)` gets the prior deal date; `CAST(julianday(announced_date) - julianday(prev_date) AS INTEGER)` gives exact day difference in SQLite.",
+      "solutionSteps": [
+        "Compute `LAG(announced_date)` partitioned by `company_id` and ordered by `announced_date, deal_id`.",
+        "Join `portfolio_companies` and exclude the first deal per company (`WHERE prev_date IS NOT NULL`).",
+        "Compute day difference with `julianday()`, sort by `days_since_prev ASC, p.name, d.announced_date`, and `LIMIT 5`."
+      ],
+      "commonMistake": "Omitting `PARTITION BY company_id`, which subtracts a different company's deal date.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "lag",
+        "dates"
+      ],
+      "answer": "WITH deal_seq AS (SELECT company_id, announced_date, deal_type, value_cr, LAG(announced_date) OVER (PARTITION BY company_id ORDER BY announced_date, deal_id) AS prev_date FROM deals) SELECT p.name, d.announced_date, d.prev_date, CAST(julianday(d.announced_date) - julianday(d.prev_date) AS INTEGER) AS days_since_prev FROM deal_seq d JOIN portfolio_companies p ON p.company_id = d.company_id WHERE d.prev_date IS NOT NULL ORDER BY days_since_prev ASC, p.name, d.announced_date LIMIT 5",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Surya Agritech",
+          "2024-04-11",
+          "2024-03-27",
+          15
+        ],
+        [
+          "Lotus Learning",
+          "2025-03-30",
+          "2025-03-03",
+          27
+        ],
+        [
+          "Trident Solar",
+          "2024-03-04",
+          "2024-02-01",
+          32
+        ],
+        [
+          "Trident Solar",
+          "2024-04-05",
+          "2024-03-04",
+          32
+        ],
+        [
+          "Orion SaaS",
+          "2025-10-10",
+          "2025-09-05",
+          35
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p06",
+      "module": "m8",
+      "topic": "percent-of-total",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "For company 8 (`Trident Solar`) across H1 2026 (`month LIKE '2026-%'`, deduplicated first), show each month's share of H1 2026 revenue using a window total `SUM(revenue_cr) OVER ()`. Return `month`, `revenue_cr`, `pct_of_h1` (rounded to 2 decimals), ordered by `month`.",
+      "hint": "`SUM(revenue_cr) OVER ()` with empty parentheses computes the grand total across all rows in the filtered window without collapsing rows.",
+      "solutionSteps": [
+        "Deduplicate company 8's `2026-%` rows in `clean_kpis`.",
+        "Divide `revenue_cr * 100.0` by `SUM(revenue_cr) OVER ()`.",
+        "Round to 2 decimals and sort by `month`."
+      ],
+      "commonMistake": "Adding `ORDER BY month` inside `SUM(revenue_cr) OVER (...)`, which turns the grand total into a running total.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "window",
+        "percent-of-total"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, revenue_cr FROM monthly_kpis WHERE company_id = 8 AND month LIKE '2026-%') SELECT month, revenue_cr, ROUND(revenue_cr * 100.0 / SUM(revenue_cr) OVER (), 2) AS pct_of_h1 FROM clean_kpis ORDER BY month",
+      "orderMatters": true,
+      "expected": [
+        [
+          "2026-01",
+          60.75,
+          16.03
+        ],
+        [
+          "2026-02",
+          60.48,
+          15.96
+        ],
+        [
+          "2026-03",
+          63.08,
+          16.64
+        ],
+        [
+          "2026-04",
+          63.23,
+          16.68
+        ],
+        [
+          "2026-05",
+          64.91,
+          17.13
+        ],
+        [
+          "2026-06",
+          66.58,
+          17.57
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p07",
+      "module": "m8",
+      "topic": "window-lag",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "For company 1 (`Surya Agritech`, deduplicated), compute monthly **net headcount additions** (`headcount - LAG(headcount)`) over all months, then display only `month >= '2026-01'`. Return `month`, `headcount`, `net_hires`, ordered by `month`.",
+      "hint": "Compute `LAG(headcount) OVER (ORDER BY month)` over the full history first so `2026-01` sees `2025-12`, then filter `month >= '2026-01'`.",
+      "solutionSteps": [
+        "Deduplicate `(company_id, month, headcount)` for `company_id = 1`.",
+        "Compute `headcount - LAG(headcount) OVER (ORDER BY month)` in a second CTE.",
+        "Filter `month >= '2026-01'` in the outer query."
+      ],
+      "commonMistake": "Filtering `month >= '2026-01'` before `LAG()`, leaving `2026-01`'s `net_hires` as NULL.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "lag",
+        "filter-after-window"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, headcount FROM monthly_kpis WHERE company_id = 1), d AS (SELECT month, headcount, headcount - LAG(headcount) OVER (ORDER BY month) AS net_hires FROM clean_kpis) SELECT month, headcount, net_hires FROM d WHERE month >= '2026-01' ORDER BY month",
+      "orderMatters": true,
+      "expected": [
+        [
+          "2026-01",
+          290,
+          2
+        ],
+        [
+          "2026-02",
+          298,
+          8
+        ],
+        [
+          "2026-03",
+          304,
+          6
+        ],
+        [
+          "2026-04",
+          308,
+          4
+        ],
+        [
+          "2026-05",
+          314,
+          6
+        ],
+        [
+          "2026-06",
+          321,
+          7
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p08",
+      "module": "m8",
+      "topic": "window-lead",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "sql",
+      "question": "For company 5 (`Vasudha Home`, deduplicated), display each month from `2026-01` to `2026-05` alongside its **following month's EBITDA** using `LEAD()`. Return `month`, `ebitda_cr`, `next_ebitda`, ordered by `month`. Ensure `2026-05` pulls `2026-06`'s value!",
+      "hint": "Apply `LEAD(ebitda_cr) OVER (ORDER BY month)` before filtering `month BETWEEN '2026-01' AND '2026-05'`.",
+      "solutionSteps": [
+        "Deduplicate `(company_id, month, ebitda_cr)` for `company_id = 5`.",
+        "Compute `LEAD(ebitda_cr) OVER (ORDER BY month) AS next_ebitda` in a CTE.",
+        "Filter `month BETWEEN '2026-01' AND '2026-05'` in the outer SELECT."
+      ],
+      "commonMistake": "Filtering `month <= '2026-05'` inside the CTE, which makes `2026-05`'s `next_ebitda` NULL.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": [
+        "lead",
+        "window"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, ebitda_cr FROM monthly_kpis WHERE company_id = 5), nxt AS (SELECT month, ebitda_cr, LEAD(ebitda_cr) OVER (ORDER BY month) AS next_ebitda FROM clean_kpis) SELECT month, ebitda_cr, next_ebitda FROM nxt WHERE month BETWEEN '2026-01' AND '2026-05' ORDER BY month",
+      "orderMatters": true,
+      "expected": [
+        [
+          "2026-01",
+          4.06,
+          6.48
+        ],
+        [
+          "2026-02",
+          6.48,
+          5.0
+        ],
+        [
+          "2026-03",
+          5.0,
+          6.41
+        ],
+        [
+          "2026-04",
+          6.41,
+          6.98
+        ],
+        [
+          "2026-05",
+          6.98,
+          12.1
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p09",
+      "module": "m8",
+      "topic": "dedup-window",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "In `customers`, keep **only the latest registration per `email`** (ordered by `signup_date DESC, customer_id DESC`). Join to `portfolio_companies` and return `name` and `latest_customers` count per company, ordered by `latest_customers` descending then `name`.",
+      "hint": "Use `ROW_NUMBER() OVER (PARTITION BY email ORDER BY signup_date DESC, customer_id DESC) AS rn` and filter `rn = 1`.",
+      "solutionSteps": [
+        "Number each `email` partition with the newest `signup_date` (and highest `customer_id` tie-breaker) as `rn = 1`.",
+        "Keep `rn = 1`, join `portfolio_companies`, and count rows per `p.name`.",
+        "Order by `latest_customers DESC, p.name`."
+      ],
+      "commonMistake": "Using `SELECT DISTINCT email, company_id`, which fails to deduplicate when two rows for the same email differ in `customer_id` or `signup_date`.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "dedup",
+        "row_number"
+      ],
+      "answer": "WITH dedup_cust AS (SELECT customer_id, company_id, email, signup_date, ROW_NUMBER() OVER (PARTITION BY email ORDER BY signup_date DESC, customer_id DESC) AS rn FROM customers) SELECT p.name, COUNT(*) AS latest_customers FROM dedup_cust d JOIN portfolio_companies p ON p.company_id = d.company_id WHERE d.rn = 1 GROUP BY p.name ORDER BY latest_customers DESC, p.name",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Orion SaaS",
+          55
+        ],
+        [
+          "Vasudha Home",
+          55
+        ],
+        [
+          "Nimbus Pay",
+          45
+        ],
+        [
+          "Arogya Labs",
+          28
+        ],
+        [
+          "Deccan MedDevices",
+          27
+        ],
+        [
+          "Kaveri Cold Chain",
+          26
+        ],
+        [
+          "Surya Agritech",
+          23
+        ],
+        [
+          "Lotus Learning",
+          21
+        ],
+        [
+          "Sahyadri Foods",
+          13
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p10",
+      "module": "m8",
+      "topic": "dedup-cte",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Deduplicate `transactions` first using `SELECT DISTINCT` across all columns, then summarise by `product`: return `product`, `unique_txns` (all statuses), and `success_inr` (sum of `amount_inr` only when `status = 'Success'`, rounded to 0 decimals), ordered by `success_inr` descending.",
+      "hint": "Combine a `SELECT DISTINCT` CTE with `COUNT(*)` and `SUM(CASE WHEN status = 'Success' THEN amount_inr ELSE 0 END)`.",
+      "solutionSteps": [
+        "Deduplicate exact duplicate rows in `dedup_txns`.",
+        "Group by `product`, count all unique transactions, and conditionally sum `amount_inr` for `'Success'`.",
+        "Order by `success_inr DESC`."
+      ],
+      "commonMistake": "Putting `WHERE status = 'Success'` in the outer query, which shrinks `unique_txns` to only successful transactions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "dedup",
+        "case"
+      ],
+      "answer": "WITH dedup_txns AS (SELECT DISTINCT txn_id, customer_id, txn_date, amount_inr, status, product FROM transactions) SELECT product, COUNT(*) AS unique_txns, ROUND(SUM(CASE WHEN status = 'Success' THEN amount_inr ELSE 0 END), 0) AS success_inr FROM dedup_txns GROUP BY product ORDER BY success_inr DESC",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Premium",
+          772,
+          36661142.0
+        ],
+        [
+          "Add-on",
+          774,
+          33548182.0
+        ],
+        [
+          "Standard",
+          806,
+          32009154.0
+        ],
+        [
+          "Starter",
+          761,
+          30153169.0
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p11",
+      "module": "m8",
+      "topic": "running-total",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Deduplicate successful transactions with non-NULL `amount_inr`, aggregate monthly revenue across the entire portfolio for `2025`, and compute the **cumulative 2025 revenue** month by month. Return `ym` (YYYY-MM), `rev_inr` (0 decimals), and `cum_rev_inr` (0 decimals), ordered by `ym`.",
+      "hint": "First `GROUP BY substr(txn_date, 1, 7)` in a CTE, THEN apply `SUM(rev_inr) OVER (ORDER BY ym)` in the outer query.",
+      "solutionSteps": [
+        "Deduplicate `transactions` (`status = 'Success' AND amount_inr IS NOT NULL`) in CTE 1.",
+        "Aggregate monthly revenue for `2025-%` in CTE 2 (`monthly_rev`).",
+        "Apply `SUM(rev_inr) OVER (ORDER BY ym)` on the monthly totals."
+      ],
+      "commonMistake": "Trying to run `SUM(amount_inr) OVER (ORDER BY ym)` directly on raw transaction rows without aggregating by month first.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "cte",
+        "running-total"
+      ],
+      "answer": "WITH clean_txns AS (SELECT DISTINCT txn_id, customer_id, txn_date, amount_inr, status FROM transactions WHERE status = 'Success' AND amount_inr IS NOT NULL), monthly_rev AS (SELECT substr(txn_date, 1, 7) AS ym, ROUND(SUM(amount_inr), 0) AS rev_inr FROM clean_txns WHERE txn_date LIKE '2025-%' GROUP BY ym) SELECT ym, rev_inr, ROUND(SUM(rev_inr) OVER (ORDER BY ym), 0) AS cum_rev_inr FROM monthly_rev ORDER BY ym",
+      "orderMatters": true,
+      "expected": [
+        [
+          "2025-01",
+          4826824.0,
+          4826824.0
+        ],
+        [
+          "2025-02",
+          5853770.0,
+          10680594.0
+        ],
+        [
+          "2025-03",
+          5615928.0,
+          16296522.0
+        ],
+        [
+          "2025-04",
+          5204168.0,
+          21500690.0
+        ],
+        [
+          "2025-05",
+          5861432.0,
+          27362122.0
+        ],
+        [
+          "2025-06",
+          5225612.0,
+          32587734.0
+        ],
+        [
+          "2025-07",
+          5303448.0,
+          37891182.0
+        ],
+        [
+          "2025-08",
+          4481586.0,
+          42372768.0
+        ],
+        [
+          "2025-09",
+          4839879.0,
+          47212647.0
+        ],
+        [
+          "2025-10",
+          4383555.0,
+          51596202.0
+        ],
+        [
+          "2025-11",
+          5841617.0,
+          57437819.0
+        ],
+        [
+          "2025-12",
+          5216555.0,
+          62654374.0
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p12",
+      "module": "m8",
+      "topic": "percent-of-total",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "For month `2026-06` (deduplicated `monthly_kpis`), compute total revenue by `sector` and each sector's **percentage share of total portfolio revenue** (`share_pct`, 1 decimal). Return `sector`, `sector_rev_cr` (2 decimals), `share_pct`, ordered by `share_pct` descending then `sector`.",
+      "hint": "Aggregate sector totals in a CTE first, then apply `SUM(sector_rev_cr) OVER ()` in the outer SELECT.",
+      "solutionSteps": [
+        "Deduplicate `2026-06` KPIs and sum `revenue_cr` by `p.sector` in `sec_tot`.",
+        "Divide each `sector_rev_cr * 100.0` by `SUM(sector_rev_cr) OVER ()`.",
+        "Order by `share_pct DESC, sector`."
+      ],
+      "commonMistake": "Mixing `GROUP BY` and `SUM(k.revenue_cr) OVER ()` incorrectly without a CTE, which sums ungrouped or doubly-aggregated values.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "cte",
+        "percent-of-total"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, revenue_cr FROM monthly_kpis WHERE month = '2026-06'), sec_tot AS (SELECT p.sector, ROUND(SUM(k.revenue_cr), 2) AS sector_rev_cr FROM clean_kpis k JOIN portfolio_companies p ON p.company_id = k.company_id GROUP BY p.sector) SELECT sector, sector_rev_cr, ROUND(sector_rev_cr * 100.0 / SUM(sector_rev_cr) OVER (), 1) AS share_pct FROM sec_tot ORDER BY share_pct DESC, sector",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Logistics",
+          114.26,
+          29.2
+        ],
+        [
+          "Consumer",
+          80.52,
+          20.6
+        ],
+        [
+          "Energy",
+          66.58,
+          17.0
+        ],
+        [
+          "Fintech",
+          38.14,
+          9.8
+        ],
+        [
+          "Agritech",
+          34.33,
+          8.8
+        ],
+        [
+          "Healthtech",
+          32.63,
+          8.3
+        ],
+        [
+          "Software",
+          17.06,
+          4.4
+        ],
+        [
+          "Edtech",
+          7.61,
+          1.9
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p13",
+      "module": "m8",
+      "topic": "cohort-acquisition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Assign each customer a **first-purchase cohort month** (`MIN(substr(txn_date, 1, 7))` across deduplicated `'Success'` transactions). For cohorts `2025-01`, `2025-02`, and `2025-03`, return `cohort_month` and `new_paying_customers`, ordered by `cohort_month`.",
+      "hint": "Compute `MIN(...)` per `customer_id` across ALL dates first, then filter `cohort_month` to Q1 2025.",
+      "solutionSteps": [
+        "Deduplicate `Success` transactions in `clean_txns`.",
+        "Find `MIN(substr(txn_date, 1, 7)) AS cohort_month` grouped by `customer_id` across full history.",
+        "Filter `cohort_month BETWEEN '2025-01' AND '2025-03'` and count customers per cohort."
+      ],
+      "commonMistake": "Filtering `txn_date` to Q1 2025 before taking `MIN()`, which misclassifies 2024 repeat buyers as new Q1 2025 cohorts.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "cohort",
+        "cte"
+      ],
+      "answer": "WITH clean_txns AS (SELECT DISTINCT txn_id, customer_id, txn_date, status FROM transactions WHERE status = 'Success'), first_tx AS (SELECT customer_id, MIN(substr(txn_date, 1, 7)) AS cohort_month FROM clean_txns GROUP BY customer_id) SELECT cohort_month, COUNT(*) AS new_paying_customers FROM first_tx WHERE cohort_month BETWEEN '2025-01' AND '2025-03' GROUP BY cohort_month ORDER BY cohort_month",
+      "orderMatters": true,
+      "expected": [
+        [
+          "2025-01",
+          5
+        ],
+        [
+          "2025-02",
+          10
+        ],
+        [
+          "2025-03",
+          11
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p14",
+      "module": "m8",
+      "topic": "cohort-retention",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "sql",
+      "question": "Using the same **first-purchase cohort** (`MIN(substr(txn_date, 1, 7))` on deduplicated `'Success'` transactions), compute **Month-3 retention** for cohorts `2025-01` through `2025-03`: return `cohort`, `cohort_size`, `m3_active` (distinct cohort members who have a `'Success'` transaction 3 months after `cohort`), and `m3_retention_pct` (1 decimal), ordered by `cohort`.",
+      "hint": "Use `strftime('%Y-%m', f.cohort || '-01', '+3 months')` inside `COUNT(DISTINCT CASE WHEN ... THEN t.customer_id END)`.",
+      "solutionSteps": [
+        "Build `clean_txns` and `first_tx` (`GROUP BY customer_id`).",
+        "Join `first_tx f` to `clean_txns t` on `customer_id`.",
+        "Use `COUNT(DISTINCT f.customer_id)` for `cohort_size` and `COUNT(DISTINCT CASE WHEN substr(t.txn_date, 1, 7) = strftime('%Y-%m', f.cohort || '-01', '+3 months') THEN t.customer_id END)` for `m3_active`.",
+        "Compute retention percent rounded to 1 decimal."
+      ],
+      "commonMistake": "Filtering `WHERE substr(t.txn_date, 1, 7) = ...` in the `WHERE` clause, which drops inactive customers and makes retention artificially 100%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 240,
+      "tags": [
+        "cohort",
+        "retention"
+      ],
+      "answer": "WITH clean_txns AS (SELECT DISTINCT txn_id, customer_id, txn_date, status FROM transactions WHERE status = 'Success'), first_tx AS (SELECT customer_id, MIN(substr(txn_date, 1, 7)) AS cohort FROM clean_txns GROUP BY customer_id) SELECT f.cohort, COUNT(DISTINCT f.customer_id) AS cohort_size, COUNT(DISTINCT CASE WHEN substr(t.txn_date, 1, 7) = strftime('%Y-%m', f.cohort || '-01', '+3 months') THEN t.customer_id END) AS m3_active, ROUND(COUNT(DISTINCT CASE WHEN substr(t.txn_date, 1, 7) = strftime('%Y-%m', f.cohort || '-01', '+3 months') THEN t.customer_id END) * 100.0 / COUNT(DISTINCT f.customer_id), 1) AS m3_retention_pct FROM first_tx f JOIN clean_txns t ON t.customer_id = f.customer_id WHERE f.cohort BETWEEN '2025-01' AND '2025-03' GROUP BY f.cohort ORDER BY f.cohort",
+      "orderMatters": true,
+      "expected": [
+        [
+          "2025-01",
+          5,
+          3,
+          60.0
+        ],
+        [
+          "2025-02",
+          10,
+          5,
+          50.0
+        ],
+        [
+          "2025-03",
+          11,
+          8,
+          72.7
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p15",
+      "module": "m8",
+      "topic": "window-yoy",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Compute **Year-on-Year (YoY) revenue growth percent** (1 decimal) for all 12 companies in `2026-06` compared to `2025-06` using `LAG(revenue_cr, 12)` over deduplicated `monthly_kpis`. Return `name`, `revenue_cr`, `prev_yr_rev`, and `yoy_pct`, ordered by `yoy_pct` descending.",
+      "hint": "Use `LAG(revenue_cr, 12) OVER (PARTITION BY company_id ORDER BY month)` before filtering `month = '2026-06'`.",
+      "solutionSteps": [
+        "Deduplicate `monthly_kpis` in `clean_kpis`.",
+        "Use `LAG(revenue_cr, 12) OVER (PARTITION BY company_id ORDER BY month)` to fetch the same month 12 rows earlier.",
+        "Filter `month = '2026-06'`, join `portfolio_companies`, compute `(rev - prev) * 100.0 / prev`, and sort descending."
+      ],
+      "commonMistake": "Using `LAG(revenue_cr, 1)` (which gives MoM instead of YoY) or omitting `PARTITION BY company_id`.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "lag",
+        "yoy"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, revenue_cr FROM monthly_kpis), yoy AS (SELECT company_id, month, revenue_cr, LAG(revenue_cr, 12) OVER (PARTITION BY company_id ORDER BY month) AS prev_yr_rev FROM clean_kpis) SELECT p.name, y.revenue_cr, y.prev_yr_rev, ROUND((y.revenue_cr - y.prev_yr_rev) * 100.0 / y.prev_yr_rev, 1) AS yoy_pct FROM yoy y JOIN portfolio_companies p ON p.company_id = y.company_id WHERE y.month = '2026-06' ORDER BY yoy_pct DESC",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Vasudha Home",
+          39.46,
+          29.0,
+          36.1
+        ],
+        [
+          "Sahyadri Foods",
+          26.34,
+          19.8,
+          33.0
+        ],
+        [
+          "Surya Agritech",
+          34.33,
+          26.13,
+          31.4
+        ],
+        [
+          "Rajdhani Freight Tech",
+          65.04,
+          49.99,
+          30.1
+        ],
+        [
+          "Deccan MedDevices",
+          28.14,
+          21.71,
+          29.6
+        ],
+        [
+          "Malabar Spices Co",
+          14.72,
+          11.66,
+          26.2
+        ],
+        [
+          "Lotus Learning",
+          7.61,
+          6.07,
+          25.4
+        ],
+        [
+          "Nimbus Pay",
+          38.14,
+          30.69,
+          24.3
+        ],
+        [
+          "Arogya Labs",
+          4.49,
+          3.89,
+          15.4
+        ],
+        [
+          "Orion SaaS",
+          17.06,
+          14.84,
+          15.0
+        ],
+        [
+          "Trident Solar",
+          66.58,
+          59.83,
+          11.3
+        ],
+        [
+          "Kaveri Cold Chain",
+          49.22,
+          45.75,
+          7.6
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p16",
+      "module": "m8",
+      "topic": "moving-average",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "For company 10 (`Orion SaaS`, deduplicated `monthly_kpis`), compute the **3-month trailing moving average** of `revenue_cr` (`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`, rounded to 2 decimals) across all months, then return `month`, `revenue_cr`, `ma_3m` for `2025-10` through `2026-03`, ordered by `month`.",
+      "hint": "Compute `AVG(revenue_cr) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)` over the full deduplicated history in a CTE first, then filter `month BETWEEN '2025-10' AND '2026-03'` in the outer query so `2025-10` includes August and September 2025.",
+      "solutionSteps": [
+        "Deduplicate `monthly_kpis` for `company_id = 10` over full history.",
+        "Compute `AVG(revenue_cr) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)` in a CTE.",
+        "Filter `month BETWEEN '2025-10' AND '2026-03'` in the outer query so `2025-10` averages Aug, Sep, Oct 2025."
+      ],
+      "commonMistake": "Using `RANGE BETWEEN` or omitting the frame clause (`ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`), which averages from the very first row instead of a 3-month window.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "moving-average",
+        "window-frame"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, revenue_cr FROM monthly_kpis WHERE company_id = 10), ma AS (SELECT month, revenue_cr, ROUND(AVG(revenue_cr) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 2) AS ma_3m FROM clean_kpis) SELECT month, revenue_cr, ma_3m FROM ma WHERE month BETWEEN '2025-10' AND '2026-03' ORDER BY month",
+      "orderMatters": true,
+      "expected": [
+        [
+          "2025-10",
+          16.01,
+          15.98
+        ],
+        [
+          "2025-11",
+          15.73,
+          15.96
+        ],
+        [
+          "2025-12",
+          16.25,
+          16.0
+        ],
+        [
+          "2026-01",
+          16.39,
+          16.12
+        ],
+        [
+          "2026-02",
+          16.12,
+          16.25
+        ],
+        [
+          "2026-03",
+          16.44,
+          16.32
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p17",
+      "module": "m8",
+      "topic": "first-order-window",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "sql",
+      "question": "Find each customer's **first successful transaction** (non-NULL `amount_inr`, deduplicated `transactions`, ordered by `txn_date ASC, txn_id ASC`) using `ROW_NUMBER()`. Join to `customers` and compute by `segment`: `n_first_txns` and `avg_first_order_inr` (0 decimals), ordered by `avg_first_order_inr` descending.",
+      "hint": "Partition `clean_txns` by `customer_id`, order by `txn_date, txn_id`, keep `rn = 1`, then join `customers` and group by `segment`.",
+      "solutionSteps": [
+        "Deduplicate `transactions` where `status = 'Success' AND amount_inr IS NOT NULL`.",
+        "Apply `ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY txn_date, txn_id) AS rn`.",
+        "Keep `rn = 1`, join `customers`, and aggregate `COUNT(*)` and `ROUND(AVG(amount_inr), 0)` by `segment`."
+      ],
+      "commonMistake": "Grouping by `customer_id` with `MIN(txn_date)`, which cannot directly fetch the `amount_inr` of that first transaction when ties exist.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 210,
+      "tags": [
+        "row_number",
+        "first-event"
+      ],
+      "answer": "WITH clean_txns AS (SELECT DISTINCT txn_id, customer_id, txn_date, amount_inr FROM transactions WHERE status = 'Success' AND amount_inr IS NOT NULL), r AS (SELECT customer_id, txn_date, amount_inr, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY txn_date, txn_id) AS rn FROM clean_txns) SELECT c.segment, COUNT(*) AS n_first_txns, ROUND(AVG(r.amount_inr), 0) AS avg_first_order_inr FROM r JOIN customers c ON c.customer_id = r.customer_id WHERE r.rn = 1 GROUP BY c.segment ORDER BY avg_first_order_inr DESC",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Enterprise",
+          28,
+          242939.0
+        ],
+        [
+          "Mid-market",
+          82,
+          61762.0
+        ],
+        [
+          "SMB",
+          91,
+          19323.0
+        ],
+        [
+          "Consumer",
+          102,
+          2551.0
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-p18",
+      "module": "m8",
+      "topic": "window-ntile",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Bucket all non-dropped `deals` with known `value_cr` into **4 deal-size quartiles** (`NTILE(4) OVER (ORDER BY value_cr DESC)` \u2014 so quartile 1 holds the largest deals). Return `quartile`, `n_deals`, `min_cr` (1 decimal), and `max_cr` (1 decimal), ordered by `quartile`.",
+      "hint": "Filter `value_cr IS NOT NULL AND stage != 'Dropped'` in CTE 1, assign `NTILE(4)` in CTE 2, and `GROUP BY quartile` in the outer query.",
+      "solutionSteps": [
+        "Filter valid deals (`value_cr IS NOT NULL AND stage != 'Dropped'`).",
+        "Assign `NTILE(4) OVER (ORDER BY value_cr DESC) AS quartile`.",
+        "Group by `quartile` and return count, min, and max."
+      ],
+      "commonMistake": "Leaving NULL `value_cr` rows in the query, which puts NULLs into a quartile bucket.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "ntile",
+        "window"
+      ],
+      "answer": "WITH clean_deals AS (SELECT deal_id, value_cr FROM deals WHERE value_cr IS NOT NULL AND stage != 'Dropped'), ranked AS (SELECT deal_id, value_cr, NTILE(4) OVER (ORDER BY value_cr DESC) AS quartile FROM clean_deals) SELECT quartile, COUNT(*) AS n_deals, ROUND(MIN(value_cr), 1) AS min_cr, ROUND(MAX(value_cr), 1) AS max_cr FROM ranked GROUP BY quartile ORDER BY quartile",
+      "orderMatters": true,
+      "expected": [
+        [
+          1,
+          9,
+          303.5,
+          390.6
+        ],
+        [
+          2,
+          9,
+          205.2,
+          286.4
+        ],
+        [
+          3,
+          9,
+          129.7,
+          196.4
+        ],
+        [
+          4,
+          8,
+          7.1,
+          115.6
+        ]
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m8-sql-ctes-windows-cohorts-q01",
+      "module": "m8",
+      "topic": "window-row-number",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "For each company in `monthly_kpis` (deduplicated), find its **latest month with a non-NULL `cash_cr`**. Return the top 5 companies by that latest cash balance: `name`, `month`, `cash_cr`, ordered by `cash_cr` descending.",
+      "hint": "Filter `cash_cr IS NOT NULL`, use `ROW_NUMBER() OVER (PARTITION BY company_id ORDER BY month DESC)`, keep `rn = 1`, join `portfolio_companies`, sort and `LIMIT 5`.",
+      "solutionSteps": [
+        "Deduplicate `monthly_kpis` where `cash_cr IS NOT NULL`.",
+        "Number rows per company from latest month (`ORDER BY month DESC`).",
+        "Keep `rn = 1`, join names, sort descending by `cash_cr`, and `LIMIT 5`."
+      ],
+      "commonMistake": "Filtering `month = '2026-06'` directly, which drops companies whose `2026-06` cash is NULL.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "row_number",
+        "null"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, cash_cr FROM monthly_kpis WHERE cash_cr IS NOT NULL), latest AS (SELECT company_id, month, cash_cr, ROW_NUMBER() OVER (PARTITION BY company_id ORDER BY month DESC) AS rn FROM clean_kpis) SELECT p.name, l.month, l.cash_cr FROM latest l JOIN portfolio_companies p ON p.company_id = l.company_id WHERE l.rn = 1 ORDER BY l.cash_cr DESC LIMIT 5",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Kaveri Cold Chain",
+          "2026-06",
+          272.31
+        ],
+        [
+          "Rajdhani Freight Tech",
+          "2026-06",
+          245.32
+        ],
+        [
+          "Trident Solar",
+          "2026-06",
+          214.58
+        ],
+        [
+          "Vasudha Home",
+          "2026-06",
+          173.94
+        ],
+        [
+          "Sahyadri Foods",
+          "2026-06",
+          126.98
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-q02",
+      "module": "m8",
+      "topic": "cte-two-stage",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Using CTEs, deduplicate `transactions` (`status = 'Success' AND amount_inr IS NOT NULL`), compute total spend per paying `customer_id`, and then return one summary row: `customers_with_txns` and `avg_ltv_inr` (average total spend per paying customer, rounded to 0 decimals).",
+      "hint": "Aggregate to customer grain in CTE 2 (`SUM(amount_inr)`), then take `COUNT(*)` and `AVG(rev)` in the outer query.",
+      "solutionSteps": [
+        "Deduplicate valid `Success` transactions in `clean_txns`.",
+        "Group by `customer_id` in `c_tot` to get each customer's total spend.",
+        "Count rows and take `ROUND(AVG(rev), 0)` in the outer SELECT."
+      ],
+      "commonMistake": "Taking `AVG(amount_inr)` directly on `transactions`, which gives average order value rather than customer LTV.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "cte",
+        "ltv"
+      ],
+      "answer": "WITH clean_txns AS (SELECT DISTINCT txn_id, customer_id, amount_inr FROM transactions WHERE status = 'Success' AND amount_inr IS NOT NULL), c_tot AS (SELECT customer_id, SUM(amount_inr) AS rev FROM clean_txns GROUP BY customer_id) SELECT COUNT(*) AS customers_with_txns, ROUND(AVG(rev), 0) AS avg_ltv_inr FROM c_tot",
+      "orderMatters": false,
+      "expected": [
+        [
+          303,
+          436870.0
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-q03",
+      "module": "m8",
+      "topic": "rank-vs-dense-rank",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Four companies have EBITDA margins `[25%, 22%, 22%, 18%]`. What values do `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()` assign to the **18% company** when ordered descending?",
+      "options": [
+        "4, 4, and 3",
+        "4, 3, and 3",
+        "4, 3, and 2",
+        "3, 3, and 3"
+      ],
+      "correctIndex": 0,
+      "check": "4",
+      "hint": "`RANK()` leaves a gap after ties (1, 2, 2, 4); `DENSE_RANK()` does not leave a gap (1, 2, 2, 3).",
+      "solutionSteps": [
+        "`ROW_NUMBER()` assigns unique integers 1, 2, 3, 4 -> 18% gets 4.",
+        "`RANK()` assigns 1, 2, 2, 4 (skipping 3 because two rows tied at 2) -> 18% gets 4.",
+        "`DENSE_RANK()` assigns 1, 2, 2, 3 (no skipped rank) -> 18% gets 3."
+      ],
+      "commonMistake": "Confusing `RANK()` and `DENSE_RANK()` on tied values.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "rank",
+        "dense_rank"
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-q04",
+      "module": "m8",
+      "topic": "window-running-total",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "For company 3 (`Kaveri Cold Chain`, deduplicated) in `2025`, return `month`, `ebitda_cr`, and `cum_ebitda_cr` (running sum of `ebitda_cr` rounded to 2 decimals), ordered by `month`.",
+      "hint": "Filter `company_id = 3 AND month LIKE '2025-%'` in the dedup CTE, then use `SUM(ebitda_cr) OVER (ORDER BY month)`.",
+      "solutionSteps": [
+        "Deduplicate `(company_id, month, ebitda_cr)` for company 3 in 2025.",
+        "Apply `ROUND(SUM(ebitda_cr) OVER (ORDER BY month), 2)`.",
+        "Order by `month`."
+      ],
+      "commonMistake": "Using `GROUP BY month` with `SUM(ebitda_cr)`, which returns only that month's EBITDA instead of a cumulative total.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "running-total"
+      ],
+      "answer": "WITH clean_kpis AS (SELECT DISTINCT company_id, month, ebitda_cr FROM monthly_kpis WHERE company_id = 3 AND month LIKE '2025-%') SELECT month, ebitda_cr, ROUND(SUM(ebitda_cr) OVER (ORDER BY month), 2) AS cum_ebitda_cr FROM clean_kpis ORDER BY month",
+      "orderMatters": true,
+      "expected": [
+        [
+          "2025-01",
+          3.77,
+          3.77
+        ],
+        [
+          "2025-02",
+          5.23,
+          9.0
+        ],
+        [
+          "2025-03",
+          8.75,
+          17.75
+        ],
+        [
+          "2025-04",
+          10.96,
+          28.71
+        ],
+        [
+          "2025-05",
+          7.51,
+          36.22
+        ],
+        [
+          "2025-06",
+          4.63,
+          40.85
+        ],
+        [
+          "2025-07",
+          8.36,
+          49.21
+        ],
+        [
+          "2025-08",
+          4.42,
+          53.63
+        ],
+        [
+          "2025-09",
+          9.6,
+          63.23
+        ],
+        [
+          "2025-10",
+          11.67,
+          74.9
+        ],
+        [
+          "2025-11",
+          9.84,
+          84.74
+        ],
+        [
+          "2025-12",
+          6.84,
+          91.58
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-q05",
+      "module": "m8",
+      "topic": "cohort-logic",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a cohort retention query (`first_tx LEFT JOIN transactions`), why must the Month-1 activity check (`txn_month = cohort + 1 month`) sit **inside `COUNT(DISTINCT CASE WHEN ...)`** rather than in the `WHERE` clause?",
+      "options": [
+        "SQLite does not allow date comparisons inside `WHERE`",
+        "Putting it in `WHERE` removes customers who did not transact in Month 1, shrinking `cohort_size` and inflating retention to 100%",
+        "`CASE WHEN` runs faster than `WHERE` on large tables",
+        "Putting it in `WHERE` turns `COUNT(DISTINCT ...)` into `COUNT(*)`"
+      ],
+      "correctIndex": 1,
+      "hint": "Remember that `cohort_size` needs every customer in the cohort, whether or not they returned in Month 1.",
+      "solutionSteps": [
+        "Retention rate = `active_m1 / cohort_size`.",
+        "If you filter `WHERE txn_month = cohort + 1 month`, inactive cohort members are dropped before `COUNT(DISTINCT cohort_customer)` runs, making `cohort_size = active_m1` (100%)."
+      ],
+      "commonMistake": "Filtering activity months in `WHERE` and accidentally reporting 100% retention for every cohort.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "cohort",
+        "retention"
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-q06",
+      "module": "m8",
+      "topic": "window-frame",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "When a table has duplicate dates in the `ORDER BY` column, what is the crucial difference between `SUM(rev) OVER (ORDER BY dt)` (default frame) and `SUM(rev) OVER (ORDER BY dt ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`?",
+      "options": [
+        "There is no difference; both always add row by row",
+        "The default uses `RANGE`, which sums all peer rows sharing the same `dt` together at once, whereas `ROWS` sums strictly row by row",
+        "`ROWS` ignores NULLs whereas `RANGE` treats NULL as zero",
+        "`RANGE` fails unless a `PARTITION BY` is also provided"
+      ],
+      "correctIndex": 1,
+      "hint": "SQL's default window frame when `ORDER BY` is present is `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`.",
+      "solutionSteps": [
+        "With `ORDER BY dt` and no explicit frame, SQL defaults to `RANGE`, treating identical `dt` values as peers so all rows with the same date get the same cumulative sum.",
+        "Specifying `ROWS BETWEEN ...` forces physical row-by-row accumulation (or exact N-row moving averages)."
+      ],
+      "commonMistake": "Using default `RANGE` on non-unique dates and wondering why two transactions on the same day show identical running totals.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "window-frame",
+        "range-vs-rows"
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-q07",
+      "module": "m8",
+      "topic": "dedup-strategy",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In `customers`, the same person (`email`) sometimes registered twice with a new `customer_id` and a later `signup_date`. Why does `SELECT DISTINCT * FROM customers` fail to remove those duplicate people?",
+      "options": [
+        "`DISTINCT` only works on numeric columns",
+        "Because `customer_id` and `signup_date` differ between the two rows, the full rows are distinct; you need `ROW_NUMBER() OVER (PARTITION BY email ...)`",
+        "`DISTINCT` removes NULL cities automatically",
+        "`DISTINCT` only keeps the newest row by default"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what `SELECT DISTINCT` compares: every column in the `SELECT` list.",
+      "solutionSteps": [
+        "`SELECT DISTINCT` eliminates rows only when ALL selected columns are identical.",
+        "When duplicate entities differ in ID or timestamp, `ROW_NUMBER() OVER (PARTITION BY natural_key ORDER BY ...)` lets you choose deterministically which record (earliest or latest) to keep."
+      ],
+      "commonMistake": "Running `SELECT DISTINCT *` and assuming natural-key duplicates were removed.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "dedup"
+      ]
+    },
+    {
+      "id": "m8-sql-ctes-windows-cohorts-q08",
+      "module": "m8",
+      "topic": "top-n-salary",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which query pattern cleanly finds the **second-highest distinct revenue** in `2026-06` even if two companies tie for first place?",
+      "options": [
+        "`ORDER BY revenue_cr DESC LIMIT 1 OFFSET 1`",
+        "`WHERE revenue_cr < MAX(revenue_cr)` inside a single `SELECT`",
+        "A CTE computing `DENSE_RANK() OVER (ORDER BY revenue_cr DESC) AS dr`, followed by `WHERE dr = 2`",
+        "A CTE computing `ROW_NUMBER() OVER (ORDER BY revenue_cr DESC) AS rn`, followed by `WHERE rn = 2`"
+      ],
+      "correctIndex": 2,
+      "hint": "If two companies tie for #1, `LIMIT 1 OFFSET 1` and `ROW_NUMBER() = 2` both return the tied #1 value instead of the true second-highest value.",
+      "solutionSteps": [
+        "With ties at the top (e.g. 66.58, 66.58, 65.04), `ROW_NUMBER()` and `OFFSET 1` return 66.58.",
+        "`DENSE_RANK()` assigns 1, 1, 2 \u2014 so `WHERE dr = 2` reliably returns 65.04."
+      ],
+      "commonMistake": "Using `LIMIT 1 OFFSET 1` or `ROW_NUMBER()` in an interview '2nd highest salary' question without handling ties.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "dense_rank"
+      ]
+    }
+  ]
+}

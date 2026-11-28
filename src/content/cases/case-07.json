@@ -1,0 +1,247 @@
+{
+  "id": "case-07",
+  "title": "Valuing a fictional specialty-chemicals company",
+  "type": "valuation",
+  "priority": "P0",
+  "difficulty": "hard",
+  "estimatedMinutes": 20,
+  "days": [10],
+  "prompt": "## Client situation\n\nMeridian Growth Partners, a Mumbai-based mid-market private equity fund, is evaluating a **100% buyout of Navrang Rasayan Ltd** (fictional), a closely held specialty-chemicals manufacturer operating plants in Dahej and Ankleshwar, Gujarat. Navrang produces agrochemical intermediates and polymer additives for domestic and export customers.\n\nThe promoter family is seeking an **Enterprise Value (EV) of ₹1,600.0 crore** (14.29x FY26 EBITDA of ₹112.0 crore) and wants a binding term sheet within two weeks.\n\n## The question\n\n**What is the fair Enterprise Value and Equity Value per share of Navrang Rasayan Ltd, and should Meridian bid at ₹1,600.0 crore EV?**\n\nBuild a DCF valuation (WACC via Hamada beta relevering + 5-year FCFF + Gordon Growth & Exit Multiple terminal value cross-check), triangulate against trading comparables, bridge EV to Equity Value per share, and adjust for diligence findings.\n\n- Exhibit 1: FY26 actuals and 5-year management forecast (FY27E–FY31E, ₹ cr)\n- Exhibit 2: WACC assumptions and EV-to-Equity bridge items\n- Exhibit 3: Listed Indian specialty-chemical peer multiples\n- Exhibit 4: Commercial, ESG and working-capital diligence findings\n\nAsk for exhibits as you structure your valuation.",
+  "data": [
+    {
+      "title": "Exhibit 1: FY26 actuals and 5-year forecast drivers (₹ cr)",
+      "columns": ["Metric", "FY26A", "FY27E", "FY28E", "FY29E", "FY30E", "FY31E"],
+      "rows": [
+        ["Revenue", 640.0, 720.0, 810.0, 900.0, 980.0, 1050.0],
+        ["EBITDA", 112.0, 133.2, 153.9, 175.5, 191.1, 204.75],
+        ["EBITDA margin (%)", 17.5, 18.5, 19.0, 19.5, 19.5, 19.5],
+        ["Depreciation & amortisation (D&A)", 24.0, 27.0, 30.0, 33.0, 35.0, 37.0],
+        ["EBIT", 88.0, 106.2, 123.9, 142.5, 156.1, 167.75],
+        ["Capex (management base plan)", 34.0, 45.0, 42.0, 38.0, 36.0, 37.0],
+        ["Change in Net Working Capital (ΔNWC)", 11.0, 14.0, 15.0, 14.0, 12.0, 10.0]
+      ],
+      "unit": "₹ cr"
+    },
+    {
+      "title": "Exhibit 2: WACC inputs and EV-to-Equity bridge",
+      "columns": ["Parameter", "Value", "Notes"],
+      "rows": [
+        ["Risk-free rate (10Y G-Sec proxy)", "7.0%", "Verify live RBI/CCIL yield on deal day"],
+        ["India equity risk premium (ERP)", "6.0%", "Historical + implied market risk premium"],
+        ["Peer median unlevered beta", "0.80", "From 4 pure-play listed specialty-chem peers"],
+        ["Target capital structure (Debt / Total Capital)", "20.0% Debt / 80.0% Equity", "Target Debt-to-Equity ratio = 0.25x"],
+        ["Pre-tax cost of debt", "9.6%", "Indicative AA-/A+ Indian term-loan rate"],
+        ["Effective corporate tax rate", "25.0%", "Indian domestic corporate regime"],
+        ["Terminal perpetual growth rate (g)", "5.0%", "In line with long-run real GDP + mild pricing"],
+        ["Total Debt (FY26 close)", "₹140.0 cr", "Term loans + working capital CC"],
+        ["Cash & liquid mutual funds (FY26 close)", "₹45.0 cr", "Unencumbered cash on balance sheet"],
+        ["Minority interest (26% JV partner)", "₹15.0 cr", "Market value of non-controlling stake in Dahej JV"],
+        ["Diluted shares outstanding", "5.0 cr", "Includes vested ESOPs"]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 3: Listed Indian specialty-chemical trading comparables (fictional)",
+      "columns": ["Peer company (fictional)", "EV / FY26 EBITDA (x)", "FY26 EBITDA margin (%)", "3Y Revenue CAGR (%)", "ROCE (%)"],
+      "rows": [
+        ["Vindhya Finechem Ltd", 12.4, 18.8, 13.5, 19.2],
+        ["Tapi Organo Chem Ltd", 11.2, 17.2, 11.0, 16.5],
+        ["Sahyadri Fluorochem Ltd", 13.0, 20.1, 14.8, 21.0],
+        ["Malwa Intermediates Ltd", 10.8, 16.4, 9.8, 15.4]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 4: Commercial, ESG and working-capital diligence findings",
+      "columns": ["Diligence area", "Finding", "Estimated financial impact"],
+      "rows": [
+        ["Environmental compliance (ZLD)", "GPCB notice requires Zero Liquid Discharge (ZLD) upgrade at Ankleshwar plant in FY27", "₹25.0 cr unbudgeted one-time capex in FY27 (Year 1), omitted from Exhibit 1"],
+        ["Customer concentration", "Top agrochemical export client = 28% of revenue; contract renews in FY28 with 150 bps price-down clause", "Creates ~200 bps EBITDA margin risk if volume growth stalls"],
+        ["Working capital stretch", "Trade receivable days rose from 58 days (FY25) to 76 days (FY26) on Red Sea export delays", "Ties up ~₹31.6 cr incremental cash; FY27E ΔNWC may be understated"]
+      ],
+      "unit": "₹ cr / qualitative"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "Meridian is considering buying Navrang Rasayan at ₹1,600 crore EV. How would you structure your valuation of the company?",
+      "expect": "Lays out a structured valuation plan: (1) Compute WACC from first principles via unlevered beta relevering (Hamada) and CAPM; (2) Build 5-year FCFF from EBIT(1-t) + D&A - Capex - ΔNWC; (3) Calculate Terminal Value via Gordon Growth and cross-check with Exit Multiple + implied growth; (4) Triangulate with listed peer EV/EBITDA multiples; (5) Bridge EV to Equity Value per share (subtracting Debt, adding Cash, subtracting Minority Interest) and incorporate diligence adjustments.",
+      "hint": "Anchor on intrinsic DCF + relative comps triangulation, then bridge to equity per share and adjust for off-model diligence items."
+    },
+    {
+      "say": "Let's start with the discount rate and forecast cash flows. Here are Exhibits 1 and 2.",
+      "reveal": "Exhibit 1: FY26 actuals and 5-year forecast drivers (₹ cr)",
+      "expect": "Relevers beta: 0.80 × [1 + (1 - 0.25) × 0.25] = 0.95. Computes CAPM Re = 7.0% + 0.95 × 6.0% = 12.70%, post-tax Rd = 9.6% × 0.75 = 7.20%, and WACC = 0.80 × 12.70% + 0.20 × 7.20% = 11.60%. Builds FCFF: FY27 = 106.2×0.75 + 27 - 45 - 14 = ₹47.65 cr; FY28 = ₹65.93 cr; FY29 = ₹87.88 cr; FY30 = ₹104.08 cr; FY31 = ₹115.81 cr.",
+      "hint": "Use Hamada relevering with D/E = 0.25, then apply FCFF = EBIT(1 - t) + D&A - Capex - ΔNWC for each year."
+    },
+    {
+      "say": "Discount the 5-year FCFFs at 11.60% WACC, compute Terminal Value using Gordon Growth (g = 5.0%), and cross-check it with a 9.5x FY31E EBITDA exit multiple.",
+      "reveal": "Exhibit 2: WACC inputs and EV-to-Equity bridge",
+      "expect": "PV of 5-year FCFFs = ₹292.85 cr. Gordon Growth TV at Year 5 = 115.8125 × 1.05 / (0.116 - 0.05) = ₹1,842.47 cr; discounted at 1.116^5 = ₹1,064.34 cr (78.4% of EV). Total base DCF EV = ₹1,357.19 cr. Exit multiple TV at 9.5x FY31E EBITDA (₹204.75 cr) = ₹1,945.13 cr (PV = ₹1,123.64 cr), giving EV = ₹1,416.49 cr. Notes that Gordon TV implies an 9.0x exit EBITDA multiple, whereas ₹1,600 cr requires an aggressive ~11.1x exit multiple or >5.9% perpetual growth.",
+      "hint": "Discount TV back 5 years (not 6), and check what percentage of EV comes from Terminal Value."
+    },
+    {
+      "say": "How does Navrang compare against listed specialty-chemical peers in Exhibit 3?",
+      "reveal": "Exhibit 3: Listed Indian specialty-chemical trading comparables (fictional)",
+      "expect": "Finds peer median EV/FY26 EBITDA = (11.2 + 12.4)/2 = 11.80x (mean 11.85x), with peer median EBITDA margin ~18.0%. Applying 11.80x to Navrang's ₹112.0 cr FY26 EBITDA implies ₹1,321.60 cr EV. Seller's ₹1,600 cr ask (14.29x) is a 21.1% premium to the best peer median despite Navrang having a slightly lower 17.5% margin and private-company illiquidity.",
+      "hint": "Take the median of the four peer EV/EBITDA multiples and compare Navrang's margin and scale."
+    },
+    {
+      "say": "What did due diligence uncover in Exhibit 4, and how do you adjust EV and Equity Value per share?",
+      "reveal": "Exhibit 4: Commercial, ESG and working-capital diligence findings",
+      "expect": "Deducts the PV of the unbudgeted ₹25.0 cr FY27 ZLD compliance capex: 25.0 / 1.116 = ₹22.40 cr, lowering base Gordon DCF EV from ₹1,357.19 cr to ₹1,334.79 cr. Bridges EV to Equity Value: 1,334.79 - 140.0 (Debt) + 45.0 (Cash) - 15.0 (Minority Interest) = ₹1,224.79 cr, or ₹244.96 per share across 5.0 cr diluted shares. Flags downside risk if top-client price-down (-200 bps margin) hits.",
+      "hint": "Don't forget Minority Interest (₹15 cr) in the EV-to-Equity bridge, and discount the ₹25 cr FY27 ZLD capex back one year at 11.6% WACC."
+    },
+    {
+      "say": "Deliver your 30-second answer-first recommendation to Meridian's Investment Committee.",
+      "expect": "Answer first: Do NOT bid at ₹1,600.0 crore EV. Fair Enterprise Value is ₹1,320–₹1,350 crore (₹1,334.8 crore ZLD-adjusted DCF EV; ₹1,321.6 crore at 11.8x peer median), implying an Equity Value of ₹1,224.8 crore or ~₹245/share. Counter at ₹1,300–₹1,335 crore EV with a ZLD capex deduction and top-client renewal escrow.",
+      "hint": "State your fair EV range, exact per-share equity price, why ₹1,600 cr overpays, and two deal protections."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** What is Navrang Rasayan Ltd worth, and should Meridian bid ₹1,600.0 crore EV (14.29x FY26 EBITDA)?\n\n1. **Cost of capital (WACC)**\n   - Relever peer unlevered beta (0.80) at target D/E = 0.25x, tax 25% → **β_L = 0.95**.\n   - CAPM Re = 7.0% + 0.95 × 6.0% = **12.70%**; post-tax Rd = 9.6% × 0.75 = **7.20%**.\n   - **WACC** (80% E / 20% D) = **11.60%**.\n2. **Intrinsic DCF & terminal value cross-check**\n   - 5-year FCFFs grow from **₹47.65 cr (FY27E)** to **₹115.81 cr (FY31E)**; PV of explicit FCFFs = **₹292.85 cr**.\n   - Gordon Growth TV (g = 5.0%) = **₹1,842.47 cr** (PV **₹1,064.34 cr**, 78.4% of EV) → **Base EV = ₹1,357.19 cr**.\n   - 9.5x FY31E EBITDA exit multiple cross-check gives **₹1,416.49 cr EV**.\n3. **Comps triangulation, diligence adjustment & EV bridge**\n   - Peer median EV/FY26 EBITDA = **11.80x** → **₹1,321.60 cr EV**.\n   - Subtract PV of ₹25.0 cr unbudgeted FY27 ZLD capex (-₹22.40 cr) → **Adjusted DCF EV = ₹1,334.79 cr**.\n   - Equity bridge (-₹140 cr Debt + ₹45 cr Cash - ₹15 cr Minority Interest) = **₹1,224.79 cr**, or **₹244.96/share**.",
+    "math": [
+      {
+        "step": "Relevered equity beta via Hamada formula (unlevered beta 0.80, D/E 0.25, tax 25%)",
+        "expr": "relever_beta(0.80, 0.25, 0.25)",
+        "value": 0.95,
+        "unit": "x"
+      },
+      {
+        "step": "Cost of equity via CAPM (Rf 7.0%, beta 0.95, ERP 6.0%)",
+        "expr": "capm(0.07, 0.95, 0.06)*100",
+        "value": 12.7,
+        "unit": "%"
+      },
+      {
+        "step": "WACC with 80% equity at 12.70% and 20% debt at 9.60% pre-tax (25% tax)",
+        "expr": "wacc(80, 20, capm(0.07, relever_beta(0.80, 0.25, 0.25), 0.06), 0.096, 0.25)*100",
+        "value": 11.6,
+        "unit": "%"
+      },
+      {
+        "step": "FY27E FCFF = EBIT(1-t) + D&A - Capex - ΔNWC",
+        "expr": "fcff(106.2, 0.25, 27.0, 45.0, 14.0)",
+        "value": 47.65,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "FY28E FCFF",
+        "expr": "fcff(123.9, 0.25, 30.0, 42.0, 15.0)",
+        "value": 65.93,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "FY29E FCFF",
+        "expr": "fcff(142.5, 0.25, 33.0, 38.0, 14.0)",
+        "value": 87.88,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "FY30E FCFF",
+        "expr": "fcff(156.1, 0.25, 35.0, 36.0, 12.0)",
+        "value": 104.08,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "FY31E FCFF",
+        "expr": "fcff(167.75, 0.25, 37.0, 37.0, 10.0)",
+        "value": 115.81,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "PV of 5-year explicit FCFFs (FY27E–FY31E) at 11.60% WACC",
+        "expr": "pv_series(0.116, [fcff(106.2,0.25,27,45,14), fcff(123.9,0.25,30,42,15), fcff(142.5,0.25,33,38,14), fcff(156.1,0.25,35,36,12), fcff(167.75,0.25,37,37,10)])",
+        "value": 292.85,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Gordon Growth Terminal Value at Year 5 (g = 5.0%, WACC = 11.60%)",
+        "expr": "tv_gordon(fcff(167.75,0.25,37,37,10), 0.116, 0.05)",
+        "value": 1842.47,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Base DCF Enterprise Value (Gordon Growth method)",
+        "expr": "dcf_ev(0.116, [fcff(106.2,0.25,27,45,14), fcff(123.9,0.25,30,42,15), fcff(142.5,0.25,33,38,14), fcff(156.1,0.25,35,36,12), fcff(167.75,0.25,37,37,10)], tv_gordon(fcff(167.75,0.25,37,37,10), 0.116, 0.05))",
+        "value": 1357.19,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Share of Gordon Growth DCF EV coming from Terminal Value (%)",
+        "expr": "pct(tv_gordon(fcff(167.75,0.25,37,37,10), 0.116, 0.05)/(1.116**5), dcf_ev(0.116, [fcff(106.2,0.25,27,45,14), fcff(123.9,0.25,30,42,15), fcff(142.5,0.25,33,38,14), fcff(156.1,0.25,35,36,12), fcff(167.75,0.25,37,37,10)], tv_gordon(fcff(167.75,0.25,37,37,10), 0.116, 0.05)))",
+        "value": 78.42,
+        "unit": "%"
+      },
+      {
+        "step": "Cross-check DCF Enterprise Value using 9.5x FY31E EBITDA exit multiple",
+        "expr": "dcf_ev(0.116, [fcff(106.2,0.25,27,45,14), fcff(123.9,0.25,30,42,15), fcff(142.5,0.25,33,38,14), fcff(156.1,0.25,35,36,12), fcff(167.75,0.25,37,37,10)], tv_exit(204.75, 9.5))",
+        "value": 1416.49,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Peer median EV/FY26 EBITDA multiple",
+        "expr": "median([12.4, 11.2, 13.0, 10.8])",
+        "value": 11.8,
+        "unit": "x"
+      },
+      {
+        "step": "Trading comps implied EV = 112.0 × 11.80x",
+        "expr": "112.0 * median([12.4, 11.2, 13.0, 10.8])",
+        "value": 1321.6,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "ZLD-adjusted DCF EV (deducting PV of ₹25.0 cr FY27 compliance capex = ₹22.40 cr)",
+        "expr": "dcf_ev(0.116, [fcff(106.2,0.25,27,45,14), fcff(123.9,0.25,30,42,15), fcff(142.5,0.25,33,38,14), fcff(156.1,0.25,35,36,12), fcff(167.75,0.25,37,37,10)], tv_gordon(fcff(167.75,0.25,37,37,10), 0.116, 0.05)) - 25.0/1.116",
+        "value": 1334.79,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Diligence-adjusted Equity Value = EV (1,334.79) − Debt (140) + Cash (45) − Minority Interest (15)",
+        "expr": "equity_from_ev(dcf_ev(0.116, [fcff(106.2,0.25,27,45,14), fcff(123.9,0.25,30,42,15), fcff(142.5,0.25,33,38,14), fcff(156.1,0.25,35,36,12), fcff(167.75,0.25,37,37,10)], tv_gordon(fcff(167.75,0.25,37,37,10), 0.116, 0.05)) - 25.0/1.116, 140.0, 45.0, 15.0)",
+        "value": 1224.79,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Implied fair Equity Value per share (5.0 cr diluted shares)",
+        "expr": "implied_price(dcf_ev(0.116, [fcff(106.2,0.25,27,45,14), fcff(123.9,0.25,30,42,15), fcff(142.5,0.25,33,38,14), fcff(156.1,0.25,35,36,12), fcff(167.75,0.25,37,37,10)], tv_gordon(fcff(167.75,0.25,37,37,10), 0.116, 0.05)) - 25.0/1.116, 140.0, 45.0, 5.0, 15.0)",
+        "value": 244.96,
+        "unit": "₹/share"
+      }
+    ],
+    "recommendation": "**Answer first: Reject the seller's ₹1,600.0 crore EV ask (14.29x FY26 EBITDA). Fair Enterprise Value is ₹1,320–₹1,350 crore (₹1,334.8 crore ZLD-adjusted DCF EV; ₹1,321.6 crore at 11.8x peer median), implying an Equity Value of ₹1,224.8 crore or ₹245 per share.**\n\n- **Valuation triangulation:** Base Gordon Growth DCF gives **₹1,357.2 crore EV** (78.4% from Terminal Value), exit-multiple DCF (9.5x FY31E EBITDA) gives **₹1,416.5 crore**, and listed peer median (11.80x FY26 EBITDA) gives **₹1,321.6 crore**. Paying ₹1,600 crore embeds a 21% multiple premium over peers despite a lower 17.5% margin and private-company illiquidity.\n- **Diligence haircut:** Deducting the PV of the unbudgeted ₹25.0 crore Ankleshwar ZLD compliance capex (-₹22.4 crore) lowers intrinsic EV to **₹1,334.8 crore**. After subtracting ₹140.0 crore debt, adding ₹45.0 crore cash, and deducting ₹15.0 crore minority interest, fair equity value is **₹1,224.8 crore (₹244.96/share)**.\n- **Next steps & deal terms:**\n  1. Submit a counter-bid at **₹1,300–₹1,335 crore EV** (11.6x–11.9x FY26 EBITDA), with a clean working-capital peg set at 58–60 DSO so Meridian does not fund the 76-day export receivable spike.\n  2. Ring-fence ₹25 crore in escrow for the GPCB ZLD capex and make 10% of consideration contingent on renewing the top agrochemical customer contract (28% of sales) without steep margin erosion."
+  },
+  "scorecard": [
+    {
+      "criterion": "Valuation structure & methodology",
+      "weight": 20,
+      "excellent": "Combines WACC from first principles, 5-year FCFF DCF, Gordon vs Exit Multiple cross-check, trading comps, and EV-to-equity bridge cleanly.",
+      "poor": "Relies on a single multiple or uses levered cash flows with WACC."
+    },
+    {
+      "criterion": "WACC & FCFF accuracy",
+      "weight": 30,
+      "excellent": "Correctly releveres beta (0.95), computes CAPM Re (12.70%) and WACC (11.60%), builds all 5 FCFFs accurately, discounts TV back 5 years, and lands near ₹1,357 cr base EV.",
+      "poor": "Forgets tax shield on debt or Hamada relevering, treats Capex/ΔNWC with wrong sign, or discounts TV by 6 years."
+    },
+    {
+      "criterion": "EV bridge & diligence adjustments",
+      "weight": 20,
+      "excellent": "Includes Minority Interest (₹15 cr) alongside Net Debt (₹95 cr) in the bridge, deducts the PV of ₹25 cr ZLD capex, and flags top-client and 76-day DSO risks.",
+      "poor": "Omits minority interest, ignores the unbudgeted ₹25 cr ZLD capex, or forgets to discount it."
+    },
+    {
+      "criterion": "Commercial & comps judgement",
+      "weight": 15,
+      "excellent": "Notes that 78% of DCF EV sits in TV, compares Navrang's 17.5% margin against peers' 11.80x median, and challenges the 14.29x seller ask.",
+      "poor": "Accepts management's ₹1,600 cr ask or ignores Terminal Value sensitivity."
+    },
+    {
+      "criterion": "Answer-first recommendation",
+      "weight": 15,
+      "excellent": "Leads with a clear 'No at ₹1,600 cr', cites ₹1,320–₹1,350 cr EV and ₹245/share, and proposes concrete ZLD escrow and DSO peg protections.",
+      "poor": "Gives a range without a clear bid decision or fails to link diligence findings to deal terms."
+    }
+  ]
+}

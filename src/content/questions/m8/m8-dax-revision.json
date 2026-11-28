@@ -1,0 +1,537 @@
+{
+  "lesson": "m8-dax-revision",
+  "module": "m8",
+  "practice": [
+    {
+      "id": "m8-dax-revision-p01",
+      "module": "m8",
+      "topic": "basic-measure",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "dax",
+      "question": "Using the star schema `FactKPIs[revenue_cr]` and `FactKPIs[ebitda_cr]`, write a DAX measure `EBITDA Margin %` that safely divides total EBITDA by total Revenue (returning `BLANK()` when Revenue is zero).",
+      "hint": "Define `[Total Revenue] = SUM(FactKPIs[revenue_cr])` and `[Total EBITDA] = SUM(FactKPIs[ebitda_cr])`, then use `DIVIDE`.",
+      "solutionSteps": [
+        "Sum numerator `SUM(FactKPIs[ebitda_cr])` and denominator `SUM(FactKPIs[revenue_cr])` so the ratio computes at the aggregate filter context.",
+        "Wrap in `DIVIDE(numerator, denominator)` so zero or blank revenue returns `BLANK()` instead of an error."
+      ],
+      "commonMistake": "Writing `AVERAGE(FactKPIs[ebitda_margin_pct])` or a calculated column, which averages company percentages unweighted instead of weighting by revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["divide", "measure"],
+      "answer": "EBITDA Margin % =\nDIVIDE(\n    SUM(FactKPIs[ebitda_cr]),\n    SUM(FactKPIs[revenue_cr])\n)"
+    },
+    {
+      "id": "m8-dax-revision-p02",
+      "module": "m8",
+      "topic": "calculate-filter",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "dax",
+      "question": "Write a DAX measure `Closed Deal Value` that computes `SUM(FactDeals[value_cr])` only for deals where `FactDeals[stage] = \"Closed\"`.",
+      "hint": "Wrap `SUM(FactDeals[value_cr])` inside `CALCULATE` with the stage predicate.",
+      "solutionSteps": [
+        "Pass `SUM(FactDeals[value_cr])` as the first argument to `CALCULATE`.",
+        "Add `FactDeals[stage] = \"Closed\"` as the filter argument."
+      ],
+      "commonMistake": "Writing `IF(FactDeals[stage] = \"Closed\", SUM(...))` — bare column references fail inside a measure without an aggregation or `CALCULATE`.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["calculate", "filter"],
+      "answer": "Closed Deal Value =\nCALCULATE(\n    SUM(FactDeals[value_cr]),\n    FactDeals[stage] = \"Closed\"\n)"
+    },
+    {
+      "id": "m8-dax-revision-p03",
+      "module": "m8",
+      "topic": "calculate-in-list",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "dax",
+      "question": "Write a DAX measure `Active Pipeline Value` summing `FactDeals[value_cr]` for deals whose `FactDeals[stage]` is in `\"Diligence\"`, `\"Negotiation\"`, or `\"Signed\"`.",
+      "hint": "Use `CALCULATE` with the `IN {\"Diligence\", \"Negotiation\", \"Signed\"}` syntax.",
+      "solutionSteps": [
+        "Use `SUM(FactDeals[value_cr])` inside `CALCULATE`.",
+        "Filter with `FactDeals[stage] IN {\"Diligence\", \"Negotiation\", \"Signed\"}`."
+      ],
+      "commonMistake": "Using SQL parentheses `IN ('Diligence', ...)` instead of DAX curly braces `{...}` and double quotes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["calculate", "in"],
+      "answer": "Active Pipeline Value =\nCALCULATE(\n    SUM(FactDeals[value_cr]),\n    FactDeals[stage] IN {\"Diligence\", \"Negotiation\", \"Signed\"}\n)"
+    },
+    {
+      "id": "m8-dax-revision-p04",
+      "module": "m8",
+      "topic": "all-percent-of-total",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "dax",
+      "question": "Given an existing measure `[Total Revenue]`, write a measure `Sector Share %` that calculates each sector's share of total revenue across **all sectors** in `DimCompany[sector]` (while still respecting any `DimDate` slicer).",
+      "hint": "Divide `[Total Revenue]` by `CALCULATE([Total Revenue], ALL(DimCompany[sector]))`.",
+      "solutionSteps": [
+        "Compute the numerator `[Total Revenue]` under the current visual filter context.",
+        "Remove only the `DimCompany[sector]` filter in the denominator using `ALL(DimCompany[sector])` inside `CALCULATE`.",
+        "Use `DIVIDE` for zero-safe division."
+      ],
+      "commonMistake": "Using `ALL(DimCompany)` or `ALL()` with no arguments, which strips date and stage filters too.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["all", "calculate", "share"],
+      "answer": "Sector Share % =\nDIVIDE(\n    [Total Revenue],\n    CALCULATE(\n        [Total Revenue],\n        ALL(DimCompany[sector])\n    )\n)"
+    },
+    {
+      "id": "m8-dax-revision-p05",
+      "module": "m8",
+      "topic": "allexcept",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "dax",
+      "question": "In a table visual showing `DimCompany[sector]` and `DimCompany[name]`, write a measure `Company Share Within Sector %` using `ALLEXCEPT` so each company's revenue divides by its own sector's total.",
+      "hint": "Use `CALCULATE([Total Revenue], ALLEXCEPT(DimCompany, DimCompany[sector]))` in the denominator.",
+      "solutionSteps": [
+        "`ALLEXCEPT(DimCompany, DimCompany[sector])` clears `DimCompany[name]` and other company columns while keeping `DimCompany[sector]` active.",
+        "Divide `[Total Revenue]` by that sector-total denominator using `DIVIDE`."
+      ],
+      "commonMistake": "Writing `ALL(DimCompany[sector])` instead, which gives share of the entire portfolio rather than share within the sector.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["allexcept", "calculate"],
+      "answer": "Company Share Within Sector % =\nDIVIDE(\n    [Total Revenue],\n    CALCULATE(\n        [Total Revenue],\n        ALLEXCEPT(DimCompany, DimCompany[sector])\n    )\n)"
+    },
+    {
+      "id": "m8-dax-revision-p06",
+      "module": "m8",
+      "topic": "sumx-iterator",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "dax",
+      "question": "In `FactKPIs`, each row holds `revenue_cr` and `gross_margin_pct` (as a whole number, e.g., `55.0` for 55%). Write a measure `Gross Profit Cr` that multiplies `revenue_cr * gross_margin_pct / 100` row-by-row using `SUMX`.",
+      "hint": "Use `SUMX(FactKPIs, FactKPIs[revenue_cr] * FactKPIs[gross_margin_pct] / 100)`.",
+      "solutionSteps": [
+        "`SUMX` opens a row context over `FactKPIs`.",
+        "For each row it evaluates `revenue_cr * gross_margin_pct / 100`, then sums the row results."
+      ],
+      "commonMistake": "Writing `SUM(FactKPIs[revenue_cr]) * AVERAGE(FactKPIs[gross_margin_pct]) / 100`, which mixes unweighted average margins with total revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["sumx", "row-context"],
+      "answer": "Gross Profit Cr =\nSUMX(\n    FactKPIs,\n    DIVIDE(FactKPIs[revenue_cr] * FactKPIs[gross_margin_pct], 100)\n)"
+    },
+    {
+      "id": "m8-dax-revision-p07",
+      "module": "m8",
+      "topic": "time-intelligence-ytd",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "dax",
+      "question": "Using `DimDate[Date]` and `[Total Revenue]`, write an Indian financial-year (April 1 to March 31) Year-to-Date revenue measure `Revenue FYTD` using `TOTALYTD`.",
+      "hint": "Pass `\"31/03\"` (or `\"03-31\"`) as the third `year_end_date` argument to `TOTALYTD`.",
+      "solutionSteps": [
+        "Call `TOTALYTD([Total Revenue], DimDate[Date], \"03-31\")`.",
+        "This resets cumulative revenue every April 1 instead of January 1."
+      ],
+      "commonMistake": "Omitting the third argument, which defaults to December 31 (calendar YTD instead of Indian FY YTD).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["totalytd", "time-intelligence"],
+      "answer": "Revenue FYTD =\nTOTALYTD(\n    [Total Revenue],\n    DimDate[Date],\n    \"03-31\"\n)"
+    },
+    {
+      "id": "m8-dax-revision-p08",
+      "module": "m8",
+      "topic": "time-intelligence-yoy",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "dax",
+      "question": "Using `[Total Revenue]` and `DimDate[Date]`, write a `Revenue YoY %` measure that computes `(Current - Prior Year) / Prior Year` cleanly using `CALCULATE`, `SAMEPERIODLASTYEAR`, and `DIVIDE`.",
+      "hint": "Store `PriorYearRev` in a `VAR`, then return `DIVIDE([Total Revenue] - PriorYearRev, PriorYearRev)`.",
+      "solutionSteps": [
+        "Compute `VAR PriorYearRev = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))`.",
+        "Use `RETURN DIVIDE([Total Revenue] - PriorYearRev, PriorYearRev)` so missing prior years return `BLANK()` cleanly."
+      ],
+      "commonMistake": "Using `DATEADD(..., -1, YEAR)` without `CALCULATE`, or dividing directly without `DIVIDE`, which shows Infinity for the first year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": ["sameperiodlastyear", "var", "yoy"],
+      "answer": "Revenue YoY % =\nVAR PriorYearRev =\n    CALCULATE(\n        [Total Revenue],\n        SAMEPERIODLASTYEAR(DimDate[Date])\n    )\nRETURN\nDIVIDE([Total Revenue] - PriorYearRev, PriorYearRev)"
+    },
+    {
+      "id": "m8-dax-revision-p09",
+      "module": "m8",
+      "topic": "time-intelligence-mom",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "dax",
+      "question": "Write a measure `Prior Month Revenue` using `CALCULATE` and `DATEADD` on `DimDate[Date]`.",
+      "hint": "`DATEADD(DimDate[Date], -1, MONTH)` shifts the active date filter back one calendar month.",
+      "solutionSteps": [
+        "Wrap `[Total Revenue]` in `CALCULATE`.",
+        "Pass `DATEADD(DimDate[Date], -1, MONTH)` as the filter modifier."
+      ],
+      "commonMistake": "Writing `DATEADD(FactKPIs[month], -1, MONTH)` on a text column (`YYYY-MM`) instead of the continuous `DimDate[Date]` column.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["dateadd", "time-intelligence"],
+      "answer": "Prior Month Revenue =\nCALCULATE(\n    [Total Revenue],\n    DATEADD(DimDate[Date], -1, MONTH)\n)"
+    },
+    {
+      "id": "m8-dax-revision-p10",
+      "module": "m8",
+      "topic": "values-selectedvalue",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "dax",
+      "question": "Write a dynamic card title measure `Selected Sector Label` that returns the selected `DimCompany[sector]` when exactly one sector is filtered, or `\"All Sectors\"` otherwise.",
+      "hint": "Use `SELECTEDVALUE(DimCompany[sector], \"All Sectors\")` (or `IF(HASONEVALUE(...), VALUES(...), \"All Sectors\")`).",
+      "solutionSteps": [
+        "`SELECTEDVALUE(column, alternateResult)` checks whether the column has a single distinct value in the current filter context.",
+        "If yes, it returns that value; otherwise it returns `\"All Sectors\"`."
+      ],
+      "commonMistake": "Using `VALUES(DimCompany[sector])` directly in a card without `HASONEVALUE`, which throws an error when multiple sectors are selected.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["selectedvalue", "values"],
+      "answer": "Selected Sector Label =\nSELECTEDVALUE(DimCompany[sector], \"All Sectors\")"
+    },
+    {
+      "id": "m8-dax-revision-p11",
+      "module": "m8",
+      "topic": "filter-iterator",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "dax",
+      "question": "Write a measure `Large Deal Revenue` that sums `FactKPIs[revenue_cr]` **only for companies whose `DimCompany[invested_cr]` exceeds `150` AND whose `[Total Revenue]` measure in the current context exceeds `300`** (requiring `FILTER` over `DimCompany`).",
+      "hint": "Inside `CALCULATE([Total Revenue], FILTER(VALUES(DimCompany[company_id]), ...))`, check `[Total Revenue] > 300` and `CALCULATE(MAX(DimCompany[invested_cr])) > 150` (or `FILTER(DimCompany, ...)`).",
+      "solutionSteps": [
+        "Because `[Total Revenue] > 300` compares a **measure**, you cannot write it as a bare column filter inside `CALCULATE`.",
+        "Iterate over `DimCompany` (or `VALUES(DimCompany[company_id])`) using `FILTER(DimCompany, DimCompany[invested_cr] > 150 && [Total Revenue] > 300)`."
+      ],
+      "commonMistake": "Writing `CALCULATE([Total Revenue], [Total Revenue] > 300)`, which is invalid syntax because `CALCULATE` simple filters only accept column predicates, not measures.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": ["filter", "calculate", "context-transition"],
+      "answer": "Large Deal Revenue =\nCALCULATE(\n    [Total Revenue],\n    FILTER(\n        DimCompany,\n        DimCompany[invested_cr] > 150 && [Total Revenue] > 300\n    )\n)"
+    },
+    {
+      "id": "m8-dax-revision-p12",
+      "module": "m8",
+      "topic": "keepfilters",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "dax",
+      "question": "Write a measure `Growth Stage Revenue` that evaluates `[Total Revenue]` for `DimCompany[stage] = \"Growth\"`, **preserving** any external `stage` slicer (so if the user selects `\"Buyout\"` in a slicer, the measure returns `BLANK()` instead of overriding the slicer to show Growth).",
+      "hint": "Wrap the predicate in `KEEPFILTERS(...)` inside `CALCULATE`.",
+      "solutionSteps": [
+        "Normally, `CALCULATE([Total Revenue], DimCompany[stage] = \"Growth\")` **replaces** any slicer filter on `DimCompany[stage]`.",
+        "Wrapping `KEEPFILTERS(DimCompany[stage] = \"Growth\")` intersects the filter with the user's slicer instead of overwriting it."
+      ],
+      "commonMistake": "Using `CALCULATE([Total Revenue], DimCompany[stage] = \"Growth\")` without `KEEPFILTERS`, causing every row in a Stage matrix to display the Growth total!",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["keepfilters", "calculate"],
+      "answer": "Growth Stage Revenue =\nCALCULATE(\n    [Total Revenue],\n    KEEPFILTERS(DimCompany[stage] = \"Growth\")\n)"
+    },
+    {
+      "id": "m8-dax-revision-p13",
+      "module": "m8",
+      "topic": "countrows-distinctcount",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "dax",
+      "question": "Write a measure `Active Paying Customers` that counts unique `customer_id`s in `FactTransactions` where `FactTransactions[status] = \"Success\"`.",
+      "hint": "Use `CALCULATE(DISTINCTCOUNT(FactTransactions[customer_id]), FactTransactions[status] = \"Success\")`.",
+      "solutionSteps": [
+        "Use `DISTINCTCOUNT(FactTransactions[customer_id])` so repeat transactions by the same customer count once.",
+        "Restrict to `FactTransactions[status] = \"Success\"` via `CALCULATE`."
+      ],
+      "commonMistake": "Using `COUNTROWS(FactTransactions)`, which counts transactions instead of unique customers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["distinctcount", "calculate"],
+      "answer": "Active Paying Customers =\nCALCULATE(\n    DISTINCTCOUNT(FactTransactions[customer_id]),\n    FactTransactions[status] = \"Success\"\n)"
+    },
+    {
+      "id": "m8-dax-revision-p14",
+      "module": "m8",
+      "topic": "star-schema",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In a Power BI star schema with `FactKPIs`, `FactDeals`, `DimCompany`, and `DimDate`, what is the recommended cardinality and cross-filter direction?",
+      "options": [
+        "1-to-many (`Dim` on the 1 side, `Fact` on the many side) with **single-direction** filtering from Dimension to Fact",
+        "Many-to-many with bidirectional filtering across all tables",
+        "1-to-1 between `FactKPIs` and `FactDeals` directly",
+        "Many-to-1 from Dimension to Fact"
+      ],
+      "correctIndex": 0,
+      "hint": "Dimensions filter Facts; Facts never directly join Facts in a clean star schema.",
+      "solutionSteps": [
+        "Each Dimension (`DimCompany`, `DimDate`) has unique keys (1 side) filtering multiple rows in Fact tables (many side).",
+        "Single-direction filtering (`Dim` -> `Fact`) avoids ambiguous filter paths and keeps DAX fast and predictable."
+      ],
+      "commonMistake": "Enabling bidirectional relationships everywhere or joining `FactKPIs` directly to `FactDeals`.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["star-schema", "relationships"]
+    },
+    {
+      "id": "m8-dax-revision-p15",
+      "module": "m8",
+      "topic": "context-transition",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "What happens if you write `[Total Revenue]` (a Measure) inside a Calculated Column on `DimCompany` versus writing `SUM(FactKPIs[revenue_cr])` directly inside that Calculated Column?",
+      "options": [
+        "Both return the exact same company-level revenue",
+        "`[Total Revenue]` triggers **context transition** (implicit `CALCULATE`), returning that company's revenue; bare `SUM(FactKPIs[revenue_cr])` has no filter context and returns the **grand total** of all companies on every row",
+        "Bare `SUM` returns that company's revenue while `[Total Revenue]` returns an error",
+        "Neither works inside a Calculated Column"
+      ],
+      "correctIndex": 1,
+      "hint": "Remember: a Calculated Column has a row context only. Wrapping in `CALCULATE` (or referencing a Measure, which has an implicit `CALCULATE`) converts row context into filter context.",
+      "solutionSteps": [
+        "In a Calculated Column on `DimCompany`, only row context exists—no filter propagates to `FactKPIs`.",
+        "Bare `SUM(FactKPIs[revenue_cr])` ignores row context and sums all rows in `FactKPIs`.",
+        "Referencing `[Total Revenue]` automatically wraps it in `CALCULATE`, transitioning the current `DimCompany` row into a filter on `FactKPIs`."
+      ],
+      "commonMistake": "Writing `SUM(FactTable[col])` inside a Dimension calculated column and getting the identical grand total on every row.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["context-transition", "row-context"]
+    },
+    {
+      "id": "m8-dax-revision-p16",
+      "module": "m8",
+      "topic": "dashboard-design",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A partner reviewing your Power BI portfolio summary sees a high-level Sector bar chart and wants to right-click `Logistics` to jump to a dedicated page listing every Logistics company's KPIs and deals. Which Power BI feature should you configure?",
+      "options": [
+        "A **Drill-through** page with `DimCompany[sector]` in the Drill-through field well",
+        "A Calculated Column duplicating the whole table",
+        "Bidirectional cross-filtering on `DimDate`",
+        "Replacing all measures with `SUMX`"
+      ],
+      "correctIndex": 0,
+      "hint": "Power BI has a dedicated page-navigation feature triggered by right-clicking a data point.",
+      "solutionSteps": [
+        "Open the detail page you want partners to inspect and drag `DimCompany[sector]` into its Drill-through filter well.",
+        "Users can then right-click any sector bar on the overview page and jump directly to the filtered detail page."
+      ],
+      "commonMistake": "Cluttering the executive overview page with 500-row detail tables instead of using drill-through or tooltips.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["powerbi", "dashboard"]
+    },
+    {
+      "id": "m8-dax-revision-p17",
+      "module": "m8",
+      "topic": "weighted-vs-unweighted",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Company A has Revenue ₹100 cr and Gross Margin `gm_pct` = 60 (%). Company B has Revenue ₹300 cr and Gross Margin `gm_pct` = 40 (%). What does `AVERAGE(Fact[gm_pct])` return versus the true DAX measure `DIVIDE(SUMX(Fact, Fact[rev] * Fact[gm_pct] / 100), SUM(Fact[rev]))`?",
+      "options": [
+        "50% vs 45%",
+        "45% vs 50%",
+        "50% vs 50%",
+        "40% vs 45%"
+      ],
+      "correctIndex": 0,
+      "check": "50",
+      "hint": "Simple average = `(60 + 40) / 2`. Revenue-weighted margin = `(60 + 120) / (100 + 300)`.",
+      "solutionSteps": [
+        "`AVERAGE` gives unweighted `(60 + 40) / 2 = 50%`.",
+        "True portfolio gross profit is `100*0.60 + 300*0.40 = 180` on total revenue `400`, giving `180 / 400 = 45%`."
+      ],
+      "commonMistake": "Pre-computing percentages in a column and aggregating with `AVERAGE` in Power BI visuals.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["measure", "weighted-average"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m8-dax-revision-q01",
+      "module": "m8",
+      "topic": "calculate-override",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A table visual has `DimCompany[sector]` on rows (`Agritech`, `Fintech`, `Logistics`). You drop the measure `Fintech Rev = CALCULATE([Total Revenue], DimCompany[sector] = \"Fintech\")` into Values. What appears on the `Logistics` row?",
+      "options": [
+        "`BLANK()`",
+        "Fintech's total revenue (the `CALCULATE` filter overwrites the row's `Logistics` filter)",
+        "Logistics's total revenue",
+        "An error because `Fintech` conflicts with `Logistics`"
+      ],
+      "correctIndex": 1,
+      "hint": "Unless wrapped in `KEEPFILTERS`, a bare column filter inside `CALCULATE` replaces any existing filter on that same column.",
+      "solutionSteps": [
+        "The `Logistics` row places `DimCompany[sector] = \"Logistics\"` in filter context.",
+        "`CALCULATE(..., DimCompany[sector] = \"Fintech\")` overwrites that filter with `\"Fintech\"`, so every row displays Fintech's revenue.",
+        "Wrap in `KEEPFILTERS(...)` if you want non-Fintech rows to return `BLANK()`."
+      ],
+      "commonMistake": "Assuming `CALCULATE` automatically intersects with visual row filters on the same column.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["calculate", "keepfilters"]
+    },
+    {
+      "id": "m8-dax-revision-q02",
+      "module": "m8",
+      "topic": "values-countrows",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "dax",
+      "question": "Write a DAX measure `Active Sectors Count` that counts how many distinct `DimCompany[sector]` values exist in the current filter context using `COUNTROWS` and `VALUES`.",
+      "hint": "`VALUES(DimCompany[sector])` returns a single-column table of visible distinct sectors; wrap it in `COUNTROWS`.",
+      "solutionSteps": [
+        "`VALUES(DimCompany[sector])` respects active filters and returns unique sector values.",
+        "`COUNTROWS(VALUES(DimCompany[sector]))` returns the count of distinct visible sectors."
+      ],
+      "commonMistake": "Using `COUNTROWS(DimCompany)`, which counts companies (12) instead of distinct sectors (8).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["values", "countrows"],
+      "answer": "Active Sectors Count =\nCOUNTROWS(VALUES(DimCompany[sector]))"
+    },
+    {
+      "id": "m8-dax-revision-q03",
+      "module": "m8",
+      "topic": "allselected",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "dax",
+      "question": "Write a measure `Share of Selected Portfolio %` that computes `[Total Revenue]` divided by total revenue across only the companies currently selected by external page slicers (using `ALLSELECTED`).",
+      "hint": "Replace `ALL` with `ALLSELECTED(DimCompany)` inside `CALCULATE`.",
+      "solutionSteps": [
+        "`ALLSELECTED(DimCompany)` removes the inner row-level visual filter (`DimCompany[name]` or `[sector]`) while retaining external slicer filters (e.g., `Stage = Growth`).",
+        "Divide `[Total Revenue]` by `CALCULATE([Total Revenue], ALLSELECTED(DimCompany))` using `DIVIDE`."
+      ],
+      "commonMistake": "Using `ALL(DimCompany)`, which ignores the user's external Stage slicer so the visible shares no longer add up to 100%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["allselected", "calculate"],
+      "answer": "Share of Selected Portfolio % =\nDIVIDE(\n    [Total Revenue],\n    CALCULATE(\n        [Total Revenue],\n        ALLSELECTED(DimCompany)\n    )\n)"
+    },
+    {
+      "id": "m8-dax-revision-q04",
+      "module": "m8",
+      "topic": "time-intelligence-requirements",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why does `SAMEPERIODLASTYEAR(FactTransactions[txn_date])` often fail or return incomplete comparisons in Power BI?",
+      "options": [
+        "`FactTransactions[txn_date]` may have missing dates (weekends/holidays) and duplicate dates; time intelligence requires a **contiguous, unique Date table** marked as a Date Table",
+        "`SAMEPERIODLASTYEAR` only works on integer columns",
+        "`SAMEPERIODLASTYEAR` requires bidirectional relationships",
+        "It only works inside Calculated Columns"
+      ],
+      "correctIndex": 0,
+      "hint": "DAX time-intelligence functions rely on an unbroken calendar grid of full years.",
+      "solutionSteps": [
+        "Time-intelligence functions require a continuous Date table with no gaps across full years and unique date keys.",
+        "Always build a `DimDate` table, mark it as Date Table, and point `SAMEPERIODLASTYEAR(DimDate[Date])` at `DimDate`."
+      ],
+      "commonMistake": "Pointing `TOTALYTD` or `SAMEPERIODLASTYEAR` at the fact table's transaction date column.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["time-intelligence", "date-table"]
+    },
+    {
+      "id": "m8-dax-revision-q05",
+      "module": "m8",
+      "topic": "userelationship",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "dax",
+      "question": "Suppose `DimDate[Date]` has an **active** relationship to `FactDeals[announced_date]` and an **inactive** relationship to `FactDeals[closed_date]`. Write a measure `Deal Value by Closed Date` that activates the `closed_date` relationship.",
+      "hint": "Use `CALCULATE(SUM(FactDeals[value_cr]), USERELATIONSHIP(FactDeals[closed_date], DimDate[Date]))`.",
+      "solutionSteps": [
+        "Pass `SUM(FactDeals[value_cr])` to `CALCULATE`.",
+        "Activate the inactive relationship inside that calculation with `USERELATIONSHIP(FactDeals[closed_date], DimDate[Date])`."
+      ],
+      "commonMistake": "Creating two separate `DimDate` relationships both marked active (Power BI only allows one active path between two tables).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 120,
+      "tags": ["userelationship", "calculate"],
+      "answer": "Deal Value by Closed Date =\nCALCULATE(\n    SUM(FactDeals[value_cr]),\n    USERELATIONSHIP(FactDeals[closed_date], DimDate[Date])\n)"
+    },
+    {
+      "id": "m8-dax-revision-q06",
+      "module": "m8",
+      "topic": "divide-vs-slash",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If `[Total Revenue]` is `0`, what does `[Total EBITDA] / [Total Revenue]` return compared to `DIVIDE([Total EBITDA], [Total Revenue], 0)`?",
+      "options": [
+        "`Infinity` (or `-Infinity` / `NaN`) with `/` versus `0` with `DIVIDE(..., 0)`",
+        "Both return `BLANK()`",
+        "`0` with `/` versus an error with `DIVIDE`",
+        "Both return `Infinity`"
+      ],
+      "correctIndex": 0,
+      "hint": "The `/` operator does not guard against zero denominators.",
+      "solutionSteps": [
+        "`/` produces `Infinity` or `NaN` when the denominator is 0, breaking KPI cards and charts.",
+        "`DIVIDE(num, den, alt)` returns `BLANK()` by default (or `alt`, here `0`) safely when `den = 0`."
+      ],
+      "commonMistake": "Using `/` in ratio measures and exposing `Infinity` on client dashboards when an inactive filter leaves zero revenue.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["divide"]
+    },
+    {
+      "id": "m8-dax-revision-q07",
+      "module": "m8",
+      "topic": "sumx-vs-sum",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Order 1 has `Qty = 2, Price = 100`. Order 2 has `Qty = 3, Price = 200`. What does `SUM(T[Qty]) * SUM(T[Price])` return versus `SUMX(T, T[Qty] * T[Price])`?",
+      "options": [
+        "1,500 versus 800",
+        "800 versus 1,500",
+        "800 versus 800",
+        "500 versus 800"
+      ],
+      "correctIndex": 0,
+      "check": "(2+3)*(100+200)",
+      "hint": "First compute `(2+3) * (100+200)`, then compare with `2*100 + 3*200`.",
+      "solutionSteps": [
+        "`SUM(T[Qty]) * SUM(T[Price]) = (2 + 3) * (100 + 200) = 5 * 300 = 1500` (wrong!).",
+        "`SUMX(T, T[Qty] * T[Price]) = (2 * 100) + (3 * 200) = 200 + 600 = 800` (correct)."
+      ],
+      "commonMistake": "Multiplying two `SUM()` measures instead of using the `SUMX` iterator when row-level multiplication is needed.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["sumx", "iterator"]
+    },
+    {
+      "id": "m8-dax-revision-q08",
+      "module": "m8",
+      "topic": "rolling-3m-dax",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "dax",
+      "question": "Write a DAX measure `Revenue 3M Rolling` using `CALCULATE`, `DATESINPERIOD`, and `MAX(DimDate[Date])` that sums `[Total Revenue]` over the 3-month window ending on the latest date in the current filter context.",
+      "hint": "Use `DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -3, MONTH)` inside `CALCULATE`.",
+      "solutionSteps": [
+        "Find the anchor end date in current context with `MAX(DimDate[Date])`.",
+        "Build the 3-month rolling window using `DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -3, MONTH)`.",
+        "Evaluate `[Total Revenue]` inside `CALCULATE` over that period."
+      ],
+      "commonMistake": "Using `DATEADD(..., -3, MONTH)` directly, which shifts to a single prior month instead of returning a 3-month range.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": ["datesinperiod", "rolling"],
+      "answer": "Revenue 3M Rolling =\nCALCULATE(\n    [Total Revenue],\n    DATESINPERIOD(\n        DimDate[Date],\n        MAX(DimDate[Date]),\n        -3,\n        MONTH\n    )\n)"
+    }
+  ]
+}

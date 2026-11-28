@@ -1,0 +1,243 @@
+---
+id: m3-due-diligence-commercial-operational
+module: m3
+title: Commercial & Operational Due Diligence
+priority: P0
+estMinutes: 40
+prerequisites: ["m3-due-diligence-financial"]
+days: [7]
+jd: "Conduct commercial and operational due diligence, benchmark unit performance, and translate findings into valuation and 100-day plans"
+summary: Validate market attractiveness, competitive defensibility, customer cohorts, and operational capacity using primary evidence, then convert findings into valuation haircuts and 100-day value-creation plans.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Commercial Due Diligence (CDD) answers three questions:** Is the market real and growing? Is the target's historical growth sustainable? Is its competitive position defensible against rivals and substitutes?
+- **Primary evidence beats pitch decks:** Triangulate management claims using **customer calls, expert interviews, channel checks, pricing audits, and third-party industry data**.
+- **Customer & Cohort Rigour:** Check revenue concentration (top-1 / top-5 share), churn, contract lock-ins, and **Net Revenue Retention (NRR)**:
+  $$\text{NRR (\%)} = \frac{\text{Starting Cohort Revenue} - \text{Churn} - \text{Contraction} + \text{Expansion}}{\text{Starting Cohort Revenue}} \times 100$$
+- **Operational Due Diligence (ODD) checks the engine:** Test true effective **capacity utilisation**, unit cost curves, supply-chain single points of failure, IT/ERP readiness, and **key-person dependency**.
+- **So What (Deal Impact):** Every CDD/ODD finding either reduces **Entry Valuation** (earnings haircut or catch-up capex deduction), inserts **SPA protections** (earn-outs, indemnities), or enters the **100-Day Post-Deal Plan**.
+
+</TLDR>
+
+## Learning objectives
+
+- Structure a Commercial Due Diligence (CDD) workplan around market reality, growth sustainability, and competitive moat.
+- Select and triangulate primary evidence sources (customer calls, channel checks, expert interviews, pricing audits) rather than relying solely on management data rooms.
+- Quantify customer concentration risk, gross/net revenue retention, and contract-renewal vulnerability.
+- Audit operational capacity, effective utilisation, unit costs, supply-chain bottlenecks, IT systems, and key-person dependency.
+- Convert CDD and ODD findings into concrete valuation adjustments and a prioritised 100-day post-acquisition plan.
+
+## Why this matters at PS
+
+Financial Due Diligence tells you whether last year's ₹40 crore EBITDA actually happened; Commercial and Operational Due Diligence tell you whether next year's ₹50 crore EBITDA *will* happen. Preferred Square's Business Analyst JD explicitly includes commercial and operational due diligence, KPI benchmarking, and industry research—work that requires looking beyond Excel financials to interview customers or channel partners, benchmark store-level or plant-level KPIs, and test market demand against hockey-stick forecasts. In case and technical interviews, interviewers love testing whether you ask *who buys this product, why don't they switch, and can the factory actually ship the volume promised in Year 3?*
+
+## L0 Intuition
+
+Imagine two regional freight companies in North India, both reporting ₹50 crore of EBITDA and growing 20% a year. On paper, they look identical. Now talk to ten customers and visit both hubs:
+
+- **Company A** gets 55% of its revenue from one e-commerce marketplace on an expiring 12-month rate card, runs its sorting hubs at 96% capacity with frequent truck breakdowns, and relies entirely on the founder's personal relationships to win enterprise tenders.
+- **Company B** serves 180 mid-sized pharma and auto clients under 3-year SLA-backed contracts, retains 108% of cohort revenue every year, runs hubs at 70% utilisation with modern WMS tracking, and has a professional COO running daily dispatch.
+
+FDD alone sees two ₹50 crore EBITDA businesses. **CDD and ODD** immediately spot that Company A's earnings are fragile and capex-starved, whereas Company B's growth is repeatable and defensible.
+
+<Callout type="hinglish" title="FDD vs CDD/ODD — ek line mein">
+FDD pichle saal ka hisaab pakka karta hai (is the past real?); CDD aur ODD agle 5 saal ki kamai check karte hain (will customers stay, can the plant scale, and what breaks after the founder exits?).
+</Callout>
+
+## L1 Mechanics
+
+### 1. The Three Pillars of Commercial Due Diligence (CDD)
+
+CDD tests the commercial assumptions driving the valuation model (compare with <L id="m3-market-entry-framework">Market Entry Framework</L> and <L id="m3-market-sizing">Market Sizing</L>):
+
+| CDD Question | What you test | Key metrics & red flags |
+|---|---|---|
+| **1. Is the market real?** | True addressable size (SAM), underlying volume vs price growth, structural tailwinds vs cyclical spikes | Management quoting national TAM instead of regional SAM; Covid/commodity windfall mistaken for secular trend |
+| **2. Is growth sustainable?** | Market growth vs share gain decomposition, pipeline conversion, store/SKU maturity | Growth driven purely by aggressive discounting, unsustainable credit terms, or one-off government tenders |
+| **3. Is the position defensible?** | Switching costs, brand pull, cost advantage, distribution reach, supplier/substitute threats | Zero product differentiation, high customer price sensitivity, rapid entry of funded rivals |
+
+### 2. Primary Evidence Sources (Triangulation)
+
+Management's Information Memorandum is an advocacy document. Always triangulate across five independent sources:
+- **Customer interviews (blind or disclosed):** 15–30 calls across current buyers, lost/churned accounts, and competitors' customers to score Net Promoter Score (NPS), switching costs, and wallet-share plans.
+- **Expert network interviews:** Former industry executives, procurement heads, and sector specialists to test regulatory shifts and competitive pricing behaviour.
+- **Channel checks:** Mystery shopping, distributor/dealer visits in tier-1 and tier-2 cities to verify actual sell-through, shelf space, and informal rebate schemes.
+- **Pricing & margin audits:** Invoice-level SKU price/discount tracking vs listed competitors to test whether the target holds pricing power or buys volume via rebates.
+- **Third-party & alternative data:** Trade association reports, Vahan/GST/customs import-export data, web-traffic/app-download trends, and store footfall proxies.
+
+### 3. Customer Analysis: Concentration, Cohorts & Contracts
+
+A business is only as safe as its revenue base:
+- **Concentration:** Measure Top-1, Top-5, and Top-10 customer shares. If a single customer exceeds 20%–25% of revenue without long-term lock-in, model the EBITDA hit using **contribution margin** (not blended EBITDA margin, because fixed costs remain if that customer leaves).
+- **Gross vs Net Revenue Retention (GRR & NRR):** Track annual cohorts (link to <L id="m1-unit-economics-cac-ltv">Unit Economics, CAC & LTV</L>):
+  $$\text{GRR (\%)} = \frac{\text{Starting Cohort Rev} - \text{Churn} - \text{Contraction}}{\text{Starting Cohort Rev}} \times 100$$
+  $$\text{NRR (\%)} = \frac{\text{Starting Cohort Rev} - \text{Churn} - \text{Contraction} + \text{Expansion}}{\text{Starting Cohort Rev}} \times 100$$
+  GRR is capped at 100%; NRR above 100% proves existing customers expand spend faster than churn erodes the base.
+- **Contract terms:** Inspect notice periods, change-of-control clauses (can a key client terminate if the company is sold?), minimum-offtake guarantees, and price-escalation pass-through clauses.
+
+### 4. Operational Due Diligence (ODD)
+
+ODD evaluates whether the target's operating engine can deliver the financial forecast without hidden capex or disruptions:
+- **Capacity & Utilisation:** Distinguish **nameplate capacity** from **effective capacity** (accounting for shift patterns, planned maintenance, changeover downtime, and yield loss). If Year-3 forecast volume exceeds effective capacity, budget for extra shifts (opex) or new lines (capex).
+- **Unit Cost Benchmarking:** Compare conversion cost per unit, scrap/yield rates, energy intensity, and freight cost per km against top-quartile peers.
+- **Supply Chain Resilience:** Identify single-source raw materials, import lead-time exposure, and minimum order quantity constraints.
+- **IT & Data Integrity:** Can the ERP produce SKU-level gross margins automatically, or does finance stitch spreadsheets together manually? Poor IT delays post-deal integration and hides margin leaks.
+- **People & Key-Person Dependency:** Check attrition in mid-management, plant-head tenure, and whether top customer relationships sit solely with the outgoing founder.
+
+### 5. From Findings to Valuation & the 100-Day Plan
+
+Every material CDD/ODD finding must land in one of three places:
+
+1. **Valuation Adjustment:**
+   - *Earnings haircut:* Remove at-risk contracts or unsustainable price spikes from forecast EBITDA.
+   - *Catch-up capex deduction:* Subtract deferred plant/fleet replacement capex or mandatory ERP upgrades directly from Enterprise Value (similar to a debt-like item).
+   - *Synergy rule:* Never pay the seller upfront for operational savings (e.g., route optimisation) that the *buyer* has to execute post-closing.
+2. **Deal Structure Protection:** Use earn-outs tied to key contract renewals, retention escrows, or non-compete/transition lock-ins for key founders.
+3. **100-Day Post-Deal Plan:** Sequence quick wins (Days 1–30: lock top-5 accounts, fix ERP reporting; Days 31–60: launch procurement/pricing pilots; Days 61–100: debottleneck plants and hire critical mid-management gaps).
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Decomposing Growth — Market Tailwind vs Share Gain" time="3 min" difficulty="easy">
+
+**Problem:** **Nilgiri Dairy Tech** grew annual revenue from **₹120.00 crore** in FY23 to **₹207.36 crore** in FY26. Third-party industry data shows the regional dairy-equipment market expanded from **₹2,000 crore** to **₹2,662 crore** over the same 3-year period. What percentage of Nilgiri's 3-year rupee revenue growth came from **outperforming the market (market share gain)** rather than riding industry growth?
+
+**Solution:**
+
+1. Measure 3-year market growth factor:
+   $$\text{Market Growth Factor} = \frac{2,662}{2,000} = 1.331 \quad (10.0\%\text{ CAGR})$$
+2. Compute how much revenue Nilgiri would have added by merely growing in line with the market:
+   $$\text{Market-Driven FY26 Revenue} = 120.00 \times 1.331 = ₹159.72\text{ crore}$$
+   $$\text{Market-Driven Growth} = 159.72 - 120.00 = ₹39.72\text{ crore}$$
+3. Compute Nilgiri's total actual growth and share-gain growth:
+   $$\text{Total Growth} = 207.36 - 120.00 = ₹87.36\text{ crore}$$
+   $$\text{Share-Gain Growth} = 207.36 - 159.72 = ₹47.64\text{ crore}$$
+4. Share of total growth driven by outperforming the market:
+   $$\frac{47.64}{87.36} \times 100 = 54.53\%$$
+   (CDD must now interview customers to verify *why* Nilgiri gained share—sustainable tech edge or temporary aggressive discounting.)
+
+<Result expr="round((207.36 - 120*(2662/2000)) / (207.36 - 120) * 100, 2)" value={54.53} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: Quantifying Customer Concentration Risk" time="3 min" difficulty="medium">
+
+**Problem:** **Gomti Precision Tools** generates **₹200.0 crore** in LTM revenue and **₹30.0 crore** in EBITDA (15.0% EBITDA margin), with a **25.0% contribution margin** and fixed costs that cannot be cut in the short run. Its largest OEM customer accounts for **35%** of total revenue. Blind customer interviews reveal a **40% probability** that this OEM shifts **50%** of its current order volume to a second vendor next year. What is the **expected annual EBITDA impact** (in ₹ crore) of this concentration risk?
+
+**Solution:**
+
+1. Compute current revenue from the anchor OEM:
+   $$\text{Anchor OEM Revenue} = 200.0 \times 35\% = ₹70.0\text{ crore}$$
+2. Compute revenue lost if 50% of volume is dual-sourced:
+   $$\text{Revenue at Risk} = 70.0 \times 50\% = ₹35.0\text{ crore}$$
+3. Convert lost revenue into lost EBITDA using the **25.0% contribution margin** (since fixed costs stay unchanged):
+   $$\text{Conditional EBITDA Loss} = 35.0 \times 25\% = ₹8.75\text{ crore}$$
+4. Weight by the 40% probability of occurrence:
+   $$\text{Expected Annual EBITDA Loss} = 8.75 \times 40\% = ₹3.50\text{ crore}$$
+
+<Result expr="round(200 * 0.35 * 0.50 * 0.25 * 0.40, 2)" value={3.5} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Cohort Net Revenue Retention (NRR)" time="3 min" difficulty="easy">
+
+**Problem:** **Tapti Pharma Packaging** onboarded a cohort of 50 mid-market pharma clients in FY24 generating **₹40.0 crore** in annual revenue. In FY25, 4 clients churned (**₹3.2 crore** lost), 6 clients reduced order volumes (**₹1.8 crore** contraction), and retained clients expanded into new blister-pack lines (**₹7.0 crore** upsell). Calculate Tapti's FY25 **Net Revenue Retention (NRR)** (%).
+
+**Solution:**
+
+1. Sum retained, contracted, and expanded revenue from the FY24 cohort:
+   $$\text{FY25 Cohort Revenue} = 40.0 - 3.2 - 1.8 + 7.0 = ₹42.0\text{ crore}$$
+2. Divide by starting FY24 cohort revenue:
+   $$\text{NRR} = \frac{42.0}{40.0} \times 100 = 105.0\%$$
+   (Note: Gross Revenue Retention is $\frac{40.0 - 3.2 - 1.8}{40.0} = 87.5\%$, showing healthy expansion offsetting 12.5% gross attrition.)
+
+<Result expr="round((40.0 - 3.2 - 1.8 + 7.0) / 40.0 * 100, 2)" value={105} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Effective Plant Capacity & Forecast Shortfall" time="3 min" difficulty="medium">
+
+**Problem:** **Indravati Apparel Co.** operates **50** stitching machines on a single 8-hour shift for **300** days per year. Each machine has a nameplate speed of **12 shirts/hour**, but ODD time-and-motion checks show **80% effective efficiency** due to style changeovers and maintenance. Management's base-case model projects volume growing from 8.0 lakh shirts today to **14.0 lakh shirts** in Year 3 with zero expansion capex or second shift. Calculate the Year-3 **annual capacity shortfall** (in lakh shirts).
+
+**Solution:**
+
+1. Compute effective annual capacity (in shirts):
+   $$\text{Nameplate Hours/Year} = 50 \text{ machines} \times 8 \text{ hrs/day} \times 300 \text{ days} = 1,20,000 \text{ machine-hours}$$
+   $$\text{Effective Output} = 1,20,000 \times 12 \text{ shirts/hr} \times 80\% = 11,52,000 \text{ shirts} = 11.52\text{ lakh shirts}$$
+2. Compare Year-3 forecast volume (14.00 lakh) against effective capacity (11.52 lakh):
+   $$\text{Capacity Shortfall} = 14.00 - 11.52 = 2.48\text{ lakh shirts}$$
+3. **ODD Action:** Either model a second shift (adding night-shift supervision and power opex) or insert expansion capex for 11+ new machines in Year 2.
+
+<Result expr="round(14.0 - (50 * 8 * 300 * 12 * 0.80) / 100000, 2)" value={2.48} unit="lakh shirts" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 5: Mini-Case — Translating CDD & ODD into Deal Valuation" time="5 min" difficulty="hard">
+
+**Problem:** A PE fund is bidding **8.0x FY26 EBITDA** for **Brahmaputra Express Logistics**, whose normalised FDD EBITDA is **₹50.0 crore** (headline EV = ₹400.0 crore). Before submitting a binding offer, CDD and ODD report three findings:
+1. **CDD Contract Loss:** An e-commerce client contributing **₹30.0 crore** revenue and **₹3.0 crore** EBITDA (net of variable fleet costs) will not renew upon expiry in 6 months after a rival undercut rates by 12%.
+2. **ODD Catch-up Capex:** 40% of the owned truck fleet is over 8 years old and requires **₹18.0 crore** of immediate replacement capex in Year 1 just to sustain current service SLAs (no revenue growth).
+3. **100-Day Plan Opportunity:** Route-consolidation software can save **₹4.0 crore** annually in fuel/empty backhauls, which the PE fund haircuts by 50% in its internal model and refuses to pay the seller for at entry.
+
+Compute the buyer's **CDD/ODD-adjusted maximum Enterprise Value** (in ₹ crore).
+
+**Solution:**
+
+1. Adjust sustainable EBITDA for the confirmed contract loss (do **not** credit buyer-executed 100-day route savings in entry price):
+   $$\text{Adjusted Sustainable EBITDA} = 50.0 - 3.0 = ₹47.0\text{ crore}$$
+2. Compute multiple-based Enterprise Value:
+   $$\text{Base Adjusted EV} = 8.0 \times 47.0 = ₹376.0\text{ crore}$$
+3. Deduct the mandatory Year-1 catch-up replacement capex (required to keep the existing fleet running):
+   $$\text{Maximum Entry EV} = 376.0 - 18.0 = ₹358.0\text{ crore}$$
+   (Meanwhile, the ₹2.0 crore risk-adjusted route savings go into the **100-Day Plan** to boost post-deal IRR.)
+
+<Result expr="round(8.0*(50.0 - 3.0) - 18.0, 2)" value={358} unit="₹ cr" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Accepting management TAM slides at face value:** Confusing a ₹50,000 crore national category with the ₹800 crore regional segment the target actually serves.
+- **Skipping lost-customer interviews:** Calling only the "reference list" of 5 happy customers handed over by the promoter instead of speaking with churned clients and competitors' distributors.
+- **Using EBITDA margin to price customer loss:** If a major client leaves, variable costs vanish but plant and HO fixed costs stay—always measure revenue-loss risk using **contribution margin**.
+- **Using nameplate capacity instead of effective capacity:** Ignoring shift patterns, changeovers, maintenance shutdowns, and regional bottlenecks (a plant at 75% annual utilisation may be 105% maxed out during peak festival months).
+- **Paying the seller for buyer synergies:** Giving the seller valuation credit at entry for cost savings that require the buyer's capital and 100-day execution after closing.
+
+<Callout type="verify" title="Verify Indian sector licences and labour rules on the day">
+In operational diligence across Indian logistics, pharma, food, or manufacturing targets, verify current state-level factory licences, pollution-control consent renewals, FSSAI/CDSCO approvals, and labour-code compliance norms directly with regulatory counsel before signing.
+</Callout>
+
+## Practice questions
+
+Work through these 16 practice problems covering CDD market checks, customer concentration, cohort retention, operational capacity, and valuation impact.
+
+<PracticeSet lesson="m3-due-diligence-commercial-operational" />
+
+## Mini quiz
+
+Test your Commercial and Operational DD judgement under exam timing with these 10 quiz questions.
+
+<MiniQuiz lesson="m3-due-diligence-commercial-operational" />
+
+## L3 Interview angle
+
+A favourite PS case prompt is: *"Our client is buying a regional logistics company in North India and we have just **two weeks** to run Commercial Due Diligence. How would you design and execute the 2-week sprint?"*
+
+Deliver an answer-first, week-by-week plan in 60 seconds:
+- **Hypotheses first (Day 1):** Confirm whether growth comes from resilient lane density/SLAs or unsustainable rate discounting, and test top-customer stickiness.
+- **Week 1 (Data + Primary Setup):** Slice historical revenue by customer, lane, and industry vertical; map top-20 client concentration and churn; launch 15–20 blind customer/lost-account calls and 5–8 competitor/fleet-broker expert interviews.
+- **Week 2 (Channel Checks + Synthesis):** Run pricing/SLA benchmarking on key corridors (e.g., NCR–Jaipur, NCR–Ludhiana), visit 2–3 sorting hubs to cross-check utilisation and IT tracking with ODD, quantify at-risk EBITDA for the valuation team, and draft the 100-day commercial plan.
+
+<InterviewAngle lesson="m3-due-diligence-commercial-operational" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "case-interview-vc", note: "Market attractiveness, competitive positioning, and commercial case structuring" },
+  { link: "preplounge", note: "M&A and commercial due diligence case drills" },
+  { link: "cfi-resources", note: "Operational KPIs, customer retention metrics, and diligence checklists" },
+  { link: "minto-pyramid", note: "Structuring 100-day plans and executive CDD readouts answer-first" }
+]} />

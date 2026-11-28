@@ -1,0 +1,86 @@
+{
+  "lesson": "m1-unit-economics-cac-ltv",
+  "module": "m1",
+  "cards": [
+    {
+      "id": "m1-unit-economics-cac-ltv-f01",
+      "topic": "unit-economics",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are unit economics and why do investors look at them first?",
+      "back": "The revenue, contribution margin, and cash recovery of one core unit (customer, order, or store) excluding corporate overhead. They show whether scaling the core business creates or destroys value."
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-f02",
+      "topic": "fully-loaded-cac",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the difference between paid-only CAC and fully loaded CAC?",
+      "back": "Paid-only CAC counts only ad spend. Fully loaded CAC includes ads, sales/marketing salaries, commissions, agency fees, tools, and onboarding subsidies—the true cost to win a customer."
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-f03",
+      "topic": "blended-vs-paid",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why can blended CAC mislead when planning a marketing scale-up?",
+      "back": "Blended CAC averages cheap organic/referral sign-ups with paid sign-ups. When ad budgets scale, incremental growth comes mainly from paid channels whose marginal CAC is much higher."
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-f04",
+      "topic": "ltv-formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "State the standard gross-margin LTV formula and the unit-consistency rule.",
+      "back": "LTV = (ARPU x Gross Margin %) / Churn Rate. Always use gross profit (never revenue) and match periods (monthly ARPU with monthly churn, or annual with annual)."
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-f05",
+      "topic": "discounted-ltv",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you compute discounted LTV?",
+      "back": "Discounted LTV = (ARPU x Gross Margin %) / (Churn Rate + Discount Rate), using the same period for all three inputs."
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-f06",
+      "topic": "cac-payback",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for CAC payback period in months?",
+      "back": "CAC Payback (months) = Fully Loaded CAC / (Monthly ARPU x Gross Margin %). It measures how many months it takes to recover acquisition cash."
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-f07",
+      "topic": "benchmarks",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are the rule-of-thumb benchmarks for LTV/CAC and CAC payback?",
+      "back": "LTV/CAC >= 3.0x and CAC payback under 12 months (consumer/SMB) or under 18 months (enterprise), provided churn and gross margin are measured cleanly."
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-f08",
+      "topic": "ltv-limits",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Give two situations where LTV = (ARPU x GM) / Churn breaks down.",
+      "back": "1) Front-loaded Month-1 churn followed by flat retention (steady-state churn overstates LTV). 2) Net negative revenue churn / NRR > 100% (formula divides by zero or negative)."
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-f09",
+      "topic": "cohort-curve",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What distinguishes a healthy cohort retention curve from an unhealthy one?",
+      "back": "A healthy curve flattens out at a durable plateau (e.g. 30-40% retained long-term), whereas an unhealthy curve decays steadily toward zero."
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-f10",
+      "topic": "ltv-cac-cash-burn",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why can a startup with 5x LTV/CAC still burn cash rapidly?",
+      "back": "CAC is paid upfront in cash while LTV arrives slowly over months or years. Rapid customer growth widens the working-capital trough, and fixed R&D/G&A burn plus understated churn or collections lag can drain the bank balance."
+    }
+  ]
+}

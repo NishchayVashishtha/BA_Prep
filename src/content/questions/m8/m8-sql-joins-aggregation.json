@@ -1,0 +1,827 @@
+{
+  "lesson": "m8-sql-joins-aggregation",
+  "module": "m8",
+  "practice": [
+    {
+      "id": "m8-sql-joins-aggregation-p01",
+      "module": "m8",
+      "topic": "group-by",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "sql",
+      "question": "Summarise the `portfolio_companies` table by investment `stage`. Return `stage`, `n_companies`, and `total_invested_cr` (sum of `invested_cr`, rounded to 1 decimal), ordered by `total_invested_cr` descending.",
+      "hint": "Group by `stage`, use `COUNT(*)` and `ROUND(SUM(invested_cr), 1)`, and sort descending.",
+      "solutionSteps": [
+        "Select `stage`, `COUNT(*)` as `n_companies`, and `ROUND(SUM(invested_cr), 1)` as `total_invested_cr` from `portfolio_companies`.",
+        "Group rows by `stage` and order by `total_invested_cr DESC`."
+      ],
+      "commonMistake": "Using `COUNT(invested_cr)` without `GROUP BY stage`, which collapses all 12 companies into one row.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "group-by",
+        "sum"
+      ],
+      "answer": "SELECT stage, COUNT(*) AS n_companies, ROUND(SUM(invested_cr), 1) AS total_invested_cr FROM portfolio_companies GROUP BY stage ORDER BY total_invested_cr DESC",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Buyout",
+          3,
+          1030.0
+        ],
+        [
+          "Growth",
+          6,
+          880.0
+        ],
+        [
+          "Early",
+          2,
+          105.0
+        ],
+        [
+          "Mature",
+          1,
+          70.0
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-p02",
+      "module": "m8",
+      "topic": "inner-join",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "sql",
+      "question": "Join `deals` to `portfolio_companies` to calculate deal count and total disclosed value per sector. Return `sector`, `n_deals`, and `total_value_cr` (rounded to 1 decimal), ordered by `total_value_cr` descending then `sector`.",
+      "hint": "Use `INNER JOIN` on `company_id`. Remember `SUM(d.value_cr)` automatically ignores NULL values.",
+      "solutionSteps": [
+        "Join `deals d` with `portfolio_companies p` on `p.company_id = d.company_id`.",
+        "Group by `p.sector`, compute `COUNT(*)` and `ROUND(SUM(d.value_cr), 1)`.",
+        "Sort by `total_value_cr DESC, p.sector`."
+      ],
+      "commonMistake": "Grouping by `company_id` instead of `p.sector`, or wrapping `value_cr` in `COALESCE` when unnecessary.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "join",
+        "group-by"
+      ],
+      "answer": "SELECT p.sector, COUNT(*) AS n_deals, ROUND(SUM(d.value_cr), 1) AS total_value_cr FROM deals d JOIN portfolio_companies p ON p.company_id = d.company_id GROUP BY p.sector ORDER BY total_value_cr DESC, p.sector",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Energy",
+          9,
+          1799.0
+        ],
+        [
+          "Consumer",
+          5,
+          1443.1
+        ],
+        [
+          "Logistics",
+          5,
+          1254.1
+        ],
+        [
+          "Edtech",
+          5,
+          982.3
+        ],
+        [
+          "Software",
+          5,
+          881.6
+        ],
+        [
+          "Agritech",
+          5,
+          779.0
+        ],
+        [
+          "Healthtech",
+          4,
+          405.3
+        ],
+        [
+          "Fintech",
+          2,
+          157.9
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-p03",
+      "module": "m8",
+      "topic": "anti-join",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Find all portfolio companies that have **zero rows** in the `customers` table using the `LEFT JOIN ... WHERE ... IS NULL` anti-join pattern. Return `company_id` and `name`, ordered by `company_id`.",
+      "hint": "Start from `portfolio_companies`, `LEFT JOIN customers` on `company_id`, and keep rows where `c.customer_id IS NULL`.",
+      "solutionSteps": [
+        "Write `FROM portfolio_companies p LEFT JOIN customers c ON c.company_id = p.company_id`.",
+        "Filter `WHERE c.customer_id IS NULL` to isolate unmatched companies.",
+        "Order by `p.company_id`."
+      ],
+      "commonMistake": "Using an `INNER JOIN`, which drops unmatched companies before `WHERE` can ever see them.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "left-join",
+        "anti-join"
+      ],
+      "answer": "SELECT p.company_id, p.name FROM portfolio_companies p LEFT JOIN customers c ON c.company_id = p.company_id WHERE c.customer_id IS NULL ORDER BY p.company_id",
+      "orderMatters": true,
+      "expected": [
+        [
+          6,
+          "Rajdhani Freight Tech"
+        ],
+        [
+          8,
+          "Trident Solar"
+        ],
+        [
+          11,
+          "Malabar Spices Co"
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-p04",
+      "module": "m8",
+      "topic": "case-aggregation",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "For each `owner_analyst` in `deals`, count their `total_deals` and their `closed_deals` (where `stage = 'Closed'`) in one query using `CASE WHEN`. Order by `closed_deals` descending, then `owner_analyst`.",
+      "hint": "Use `SUM(CASE WHEN stage = 'Closed' THEN 1 ELSE 0 END)` to count only closed deals without filtering out other stages.",
+      "solutionSteps": [
+        "Group `deals` by `owner_analyst`.",
+        "Compute `COUNT(*)` for `total_deals` and conditional `SUM(CASE WHEN stage = 'Closed' THEN 1 ELSE 0 END)` for `closed_deals`.",
+        "Order by `closed_deals DESC, owner_analyst`."
+      ],
+      "commonMistake": "Putting `WHERE stage = 'Closed'` in the query, which hides non-closed deals from `total_deals`.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "case",
+        "conditional-aggregation"
+      ],
+      "answer": "SELECT owner_analyst, COUNT(*) AS total_deals, SUM(CASE WHEN stage = 'Closed' THEN 1 ELSE 0 END) AS closed_deals FROM deals GROUP BY owner_analyst ORDER BY closed_deals DESC, owner_analyst",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Dev Malhotra",
+          11,
+          4
+        ],
+        [
+          "Neha Kapoor",
+          11,
+          4
+        ],
+        [
+          "Rohit Bansal",
+          9,
+          2
+        ],
+        [
+          "Sana Qureshi",
+          9,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-p05",
+      "module": "m8",
+      "topic": "left-join-on-vs-where",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "sql",
+      "question": "For **all 12 portfolio companies**, count how many `Enterprise` customers each company has (`n_customers`). Companies with zero Enterprise customers must still appear with `0`. Return `name` and `n_customers`, ordered by `n_customers` descending then `name`.",
+      "hint": "Put `c.segment = 'Enterprise'` inside the `ON` clause of the `LEFT JOIN`, NOT in `WHERE`, and count `c.customer_id` (not `*`).",
+      "solutionSteps": [
+        "`LEFT JOIN customers c ON c.company_id = p.company_id AND c.segment = 'Enterprise'` keeps all 12 companies.",
+        "Use `COUNT(c.customer_id)` so unmatched companies count as 0 instead of 1.",
+        "Group by `p.company_id, p.name` and sort by `n_customers DESC, p.name`."
+      ],
+      "commonMistake": "Putting `c.segment = 'Enterprise'` in `WHERE`, which turns the `LEFT JOIN` into an `INNER JOIN` and drops companies with zero Enterprise customers, or using `COUNT(*)` which returns 1 for unmatched rows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "left-join",
+        "on-vs-where",
+        "count"
+      ],
+      "answer": "SELECT p.name, COUNT(c.customer_id) AS n_customers FROM portfolio_companies p LEFT JOIN customers c ON c.company_id = p.company_id AND c.segment = 'Enterprise' GROUP BY p.company_id, p.name ORDER BY n_customers DESC, p.name",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Orion SaaS",
+          10
+        ],
+        [
+          "Kaveri Cold Chain",
+          5
+        ],
+        [
+          "Nimbus Pay",
+          3
+        ],
+        [
+          "Surya Agritech",
+          3
+        ],
+        [
+          "Vasudha Home",
+          3
+        ],
+        [
+          "Lotus Learning",
+          2
+        ],
+        [
+          "Sahyadri Foods",
+          2
+        ],
+        [
+          "Arogya Labs",
+          0
+        ],
+        [
+          "Deccan MedDevices",
+          0
+        ],
+        [
+          "Malabar Spices Co",
+          0
+        ],
+        [
+          "Rajdhani Freight Tech",
+          0
+        ],
+        [
+          "Trident Solar",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-p06",
+      "module": "m8",
+      "topic": "null-aggregation",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "For each `acquisition_channel` in `customers`, find `n_customers`, `churned_customers` (non-NULL `churn_date`), and `churn_pct` (percent churned, rounded to 1 decimal). Order by `churn_pct` descending then `acquisition_channel`.",
+      "hint": "`COUNT(churn_date)` counts only non-NULL values, while `COUNT(*)` counts all rows. Multiply numerator by `100.0` to avoid integer division.",
+      "solutionSteps": [
+        "Group `customers` by `acquisition_channel`.",
+        "Use `COUNT(*)` for total customers and `COUNT(churn_date)` for churned customers.",
+        "Calculate `ROUND(COUNT(churn_date) * 100.0 / COUNT(*), 1)` and sort."
+      ],
+      "commonMistake": "Using `COUNT(churn_date) * 100 / COUNT(*)` with integer arithmetic in SQLite, which truncates the percentage to 0.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "null",
+        "rate"
+      ],
+      "answer": "SELECT acquisition_channel, COUNT(*) AS n_customers, COUNT(churn_date) AS churned_customers, ROUND(COUNT(churn_date) * 100.0 / COUNT(*), 1) AS churn_pct FROM customers GROUP BY acquisition_channel ORDER BY churn_pct DESC, acquisition_channel",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Partner",
+          70,
+          21,
+          30.0
+        ],
+        [
+          "Organic",
+          59,
+          14,
+          23.7
+        ],
+        [
+          "Outbound",
+          57,
+          12,
+          21.1
+        ],
+        [
+          "Paid ads",
+          66,
+          13,
+          19.7
+        ],
+        [
+          "Referral",
+          62,
+          9,
+          14.5
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-p07",
+      "module": "m8",
+      "topic": "case-pivot",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Create a pivot-style summary of `transactions` by `product`. Return `product`, `total_txns`, `success_txns`, `failed_txns`, and `refunded_txns`, ordered by `total_txns` descending then `product`.",
+      "hint": "Use three `SUM(CASE WHEN status = ... THEN 1 ELSE 0 END)` expressions inside a single `GROUP BY product` query.",
+      "solutionSteps": [
+        "Group `transactions` by `product`.",
+        "Use `COUNT(*)` for `total_txns` and conditional `SUM(CASE WHEN status = '...' THEN 1 ELSE 0 END)` for each status.",
+        "Order by `total_txns DESC, product`."
+      ],
+      "commonMistake": "Grouping by both `product` and `status`, which produces 12 long rows instead of 4 wide summary rows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "case",
+        "pivot"
+      ],
+      "answer": "SELECT product, COUNT(*) AS total_txns, SUM(CASE WHEN status = 'Success' THEN 1 ELSE 0 END) AS success_txns, SUM(CASE WHEN status = 'Failed' THEN 1 ELSE 0 END) AS failed_txns, SUM(CASE WHEN status = 'Refunded' THEN 1 ELSE 0 END) AS refunded_txns FROM transactions GROUP BY product ORDER BY total_txns DESC, product",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Standard",
+          808,
+          726,
+          55,
+          27
+        ],
+        [
+          "Add-on",
+          778,
+          697,
+          54,
+          27
+        ],
+        [
+          "Premium",
+          777,
+          716,
+          37,
+          24
+        ],
+        [
+          "Starter",
+          764,
+          696,
+          43,
+          25
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-p08",
+      "module": "m8",
+      "topic": "anti-join",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Identify customers who have **never made a single transaction** (any status). Return `customer_id`, `name`, and `segment`, ordered by `customer_id`.",
+      "hint": "`LEFT JOIN transactions` on `customer_id` and filter `WHERE t.txn_id IS NULL`.",
+      "solutionSteps": [
+        "Start from `customers c` and `LEFT JOIN transactions t ON t.customer_id = c.customer_id`.",
+        "Filter `WHERE t.txn_id IS NULL`.",
+        "Select `c.customer_id, c.name, c.segment` and order by `c.customer_id`."
+      ],
+      "commonMistake": "Using `NOT IN (SELECT customer_id FROM transactions)` without checking for NULLs (safe here, but dangerous in general SQL when subqueries contain NULLs).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "left-join",
+        "anti-join"
+      ],
+      "answer": "SELECT c.customer_id, c.name, c.segment FROM customers c LEFT JOIN transactions t ON t.customer_id = c.customer_id WHERE t.txn_id IS NULL ORDER BY c.customer_id",
+      "orderMatters": true,
+      "expected": [
+        [
+          3,
+          "Vihaan Joshi",
+          "Consumer"
+        ],
+        [
+          22,
+          "Sneha Nair",
+          "SMB"
+        ],
+        [
+          46,
+          "Karan Joshi",
+          "Consumer"
+        ],
+        [
+          104,
+          "Priya Mehta",
+          "Mid-market"
+        ],
+        [
+          125,
+          "Karan Joshi",
+          "Mid-market"
+        ],
+        [
+          129,
+          "Priya Gupta",
+          "SMB"
+        ],
+        [
+          164,
+          "Ishita Gupta",
+          "Mid-market"
+        ],
+        [
+          193,
+          "Rahul Khan",
+          "SMB"
+        ],
+        [
+          214,
+          "Arjun Mehta",
+          "Mid-market"
+        ],
+        [
+          260,
+          "Ananya Sharma",
+          "SMB"
+        ],
+        [
+          302,
+          "Rahul Khan",
+          "SMB"
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-p09",
+      "module": "m8",
+      "topic": "having-nulls",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "In `deals`, find every `stage` that has **at least one NULL `value_cr`**. Return `stage`, `n_rows`, `known_values` (non-NULL count), and `null_values`, ordered by `stage`.",
+      "hint": "`COUNT(*) - COUNT(value_cr)` gives the number of NULL rows in each group; filter it in `HAVING`.",
+      "solutionSteps": [
+        "Group `deals` by `stage`.",
+        "Compute `COUNT(*)` (`n_rows`), `COUNT(value_cr)` (`known_values`), and `COUNT(*) - COUNT(value_cr)` (`null_values`).",
+        "Filter `HAVING COUNT(*) - COUNT(value_cr) > 0` and sort by `stage`."
+      ],
+      "commonMistake": "Putting `WHERE value_cr IS NULL` before `GROUP BY`, which causes `known_values` to be 0 instead of 2.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "having",
+        "null"
+      ],
+      "answer": "SELECT stage, COUNT(*) AS n_rows, COUNT(value_cr) AS known_values, COUNT(*) - COUNT(value_cr) AS null_values FROM deals GROUP BY stage HAVING COUNT(*) - COUNT(value_cr) > 0 ORDER BY stage",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Sourcing",
+          6,
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-p10",
+      "module": "m8",
+      "topic": "count-distinct",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "sql",
+      "question": "Join `portfolio_companies` to `customers` on `company_id`. By the **portfolio company's city** (`p.city`), return `city`, `n_companies` (distinct companies), and `n_customers` (distinct customer IDs) for cities with **at least 30 customers**, ordered by `n_customers` descending then `p.city`.",
+      "hint": "Because a 1-to-many join repeats each company row for every customer, you MUST use `COUNT(DISTINCT p.company_id)` to avoid overcounting companies.",
+      "solutionSteps": [
+        "Join `portfolio_companies p` with `customers c` on `c.company_id = p.company_id`.",
+        "Group by `p.city`.",
+        "Use `COUNT(DISTINCT p.company_id)` for companies and `COUNT(DISTINCT c.customer_id)` for customers.",
+        "Filter `HAVING COUNT(DISTINCT c.customer_id) >= 30` and sort."
+      ],
+      "commonMistake": "Writing `COUNT(p.company_id)` instead of `COUNT(DISTINCT p.company_id)`, which inflates the company count to match the customer count (e.g., Bengaluru shows 78 instead of 2).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "count-distinct",
+        "one-to-many-trap"
+      ],
+      "answer": "SELECT p.city, COUNT(DISTINCT p.company_id) AS n_companies, COUNT(DISTINCT c.customer_id) AS n_customers FROM portfolio_companies p LEFT JOIN customers c ON c.company_id = p.company_id GROUP BY p.city HAVING COUNT(DISTINCT c.customer_id) >= 30 ORDER BY n_customers DESC, p.city",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Bengaluru",
+          2,
+          78
+        ],
+        [
+          "Noida",
+          1,
+          59
+        ],
+        [
+          "Mumbai",
+          1,
+          57
+        ],
+        [
+          "Chennai",
+          1,
+          31
+        ],
+        [
+          "Hyderabad",
+          1,
+          30
+        ]
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m8-sql-joins-aggregation-q01",
+      "module": "m8",
+      "topic": "execution-order",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In SQL logical query execution order, which clause runs **immediately before `SELECT`**?",
+      "options": [
+        "WHERE",
+        "GROUP BY",
+        "HAVING",
+        "ORDER BY"
+      ],
+      "correctIndex": 2,
+      "hint": "Recall the sequence: FROM/JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY.",
+      "solutionSteps": [
+        "SQL filters rows (`WHERE`), groups them (`GROUP BY`), filters groups (`HAVING`), and only then evaluates expressions and aliases in `SELECT`.",
+        "Therefore `HAVING` runs immediately before `SELECT` (and `ORDER BY` runs after `SELECT`)."
+      ],
+      "commonMistake": "Assuming `SELECT` runs first because it is written at the top of the query, which causes errors when referencing a `SELECT` alias inside `WHERE`.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "execution-order"
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-q02",
+      "module": "m8",
+      "topic": "where-vs-having",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Using `deals`, exclude `'Dropped'` deals first, then find each `deal_type`'s average `value_cr` (rounded to 1 decimal). Keep only deal types with **at least 5 non-dropped deals**. Return `deal_type`, `avg_value_cr`, ordered by `avg_value_cr` descending.",
+      "hint": "Filter `stage != 'Dropped'` in `WHERE` (row level) and `COUNT(*) >= 5` in `HAVING` (group level).",
+      "solutionSteps": [
+        "Filter `WHERE stage != 'Dropped'` before grouping.",
+        "Group by `deal_type` and filter `HAVING COUNT(*) >= 5`.",
+        "Select `deal_type, ROUND(AVG(value_cr), 1) AS avg_value_cr` and order descending."
+      ],
+      "commonMistake": "Putting `stage != 'Dropped'` inside `HAVING` without grouping by `stage`.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "where",
+        "having"
+      ],
+      "answer": "SELECT deal_type, ROUND(AVG(value_cr), 1) AS avg_value_cr FROM deals WHERE stage != 'Dropped' GROUP BY deal_type HAVING COUNT(*) >= 5 ORDER BY avg_value_cr DESC",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Follow-on funding",
+          254.1
+        ],
+        [
+          "Debt refinancing",
+          219.6
+        ],
+        [
+          "Add-on acquisition",
+          200.7
+        ],
+        [
+          "Strategic partnership",
+          162.9
+        ],
+        [
+          "Partial exit",
+          157.9
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-q03",
+      "module": "m8",
+      "topic": "count-distinct",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Among **active** customers (`churn_date IS NULL`), count the number of **unique people** (distinct `email`) per `segment`. Return `segment`, `unique_people`, ordered by `unique_people` descending then `segment`.",
+      "hint": "Filter `churn_date IS NULL` in `WHERE`, then use `COUNT(DISTINCT email)`.",
+      "solutionSteps": [
+        "Filter `WHERE churn_date IS NULL` on `customers`.",
+        "Group by `segment` and compute `COUNT(DISTINCT email) AS unique_people`.",
+        "Order by `unique_people DESC, segment`."
+      ],
+      "commonMistake": "Writing `churn_date = NULL` (which matches zero rows) or using `COUNT(*)` (which double-counts duplicate emails).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "null",
+        "count-distinct"
+      ],
+      "answer": "SELECT segment, COUNT(DISTINCT email) AS unique_people FROM customers WHERE churn_date IS NULL GROUP BY segment ORDER BY unique_people DESC, segment",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Consumer",
+          76
+        ],
+        [
+          "SMB",
+          76
+        ],
+        [
+          "Mid-market",
+          60
+        ],
+        [
+          "Enterprise",
+          21
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-q04",
+      "module": "m8",
+      "topic": "joins-nulls",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Table A has 4 rows with keys `[1, 2, 2, NULL]`. Table B has 3 rows with keys `[2, NULL, 3]`. How many rows does `SELECT * FROM A INNER JOIN B ON A.k = B.k` return?",
+      "options": [
+        "2 rows",
+        "3 rows",
+        "4 rows",
+        "5 rows"
+      ],
+      "correctIndex": 0,
+      "check": "2",
+      "hint": "In SQL, `NULL = NULL` evaluates to UNKNOWN (never TRUE), while each `2` in A matches the `2` in B.",
+      "solutionSteps": [
+        "The two rows with `k = 2` in A each match the single row with `k = 2` in B, giving `2 * 1 = 2` rows.",
+        "Key `1` in A and key `3` in B have no match.",
+        "In SQL three-valued logic, `NULL = NULL` is UNKNOWN, so NULL keys never match in an `INNER JOIN`."
+      ],
+      "commonMistake": "Assuming `NULL = NULL` matches (which would give 3 rows) or forgetting that duplicate key `2` multiplies.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "join",
+        "null"
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-q05",
+      "module": "m8",
+      "topic": "three-table-join",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "sql",
+      "question": "Find portfolio companies whose **total `Refunded` transaction amount** exceeds \u20b95,00,000 (`500000`). Return `name` and `refunded_inr` (rounded to 0 decimals), ordered by `refunded_inr` descending.",
+      "hint": "Join `transactions` -> `customers` -> `portfolio_companies`, filter `status = 'Refunded'` in `WHERE`, and `HAVING SUM(t.amount_inr) > 500000`.",
+      "solutionSteps": [
+        "Join `transactions t` to `customers c` and `portfolio_companies p`.",
+        "Filter `WHERE t.status = 'Refunded'`.",
+        "Group by `p.name`, apply `HAVING SUM(t.amount_inr) > 500000`, and sort descending."
+      ],
+      "commonMistake": "Comparing `HAVING refunded_inr > 500000` (some SQL dialects forbid SELECT aliases in HAVING; repeat `SUM(...)` to stay portable).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "join",
+        "having"
+      ],
+      "answer": "SELECT p.name, ROUND(SUM(t.amount_inr), 0) AS refunded_inr FROM transactions t JOIN customers c ON c.customer_id = t.customer_id JOIN portfolio_companies p ON p.company_id = c.company_id WHERE t.status = 'Refunded' GROUP BY p.name HAVING SUM(t.amount_inr) > 500000 ORDER BY refunded_inr DESC",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Orion SaaS",
+          1593831.0
+        ],
+        [
+          "Kaveri Cold Chain",
+          1015202.0
+        ],
+        [
+          "Vasudha Home",
+          928308.0
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-q06",
+      "module": "m8",
+      "topic": "left-join-on-vs-where",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "sql",
+      "question": "List portfolio companies that currently have **zero active pipeline deals** (stages `'Diligence'`, `'Negotiation'`, or `'Signed'`). Return `name` and `active_deals` (which will be 0), ordered by `name`.",
+      "hint": "Put the stage filter inside `LEFT JOIN ... ON ... AND d.stage IN (...)` and keep `HAVING COUNT(d.deal_id) = 0`.",
+      "solutionSteps": [
+        "Start from `portfolio_companies p` and `LEFT JOIN deals d ON d.company_id = p.company_id AND d.stage IN ('Diligence', 'Negotiation', 'Signed')`.",
+        "Group by `p.company_id, p.name`.",
+        "Keep `HAVING COUNT(d.deal_id) = 0` and order by `p.name`."
+      ],
+      "commonMistake": "Putting `d.stage IN (...)` in `WHERE`, which drops companies that have no matching active deals.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "left-join",
+        "on-vs-where"
+      ],
+      "answer": "SELECT p.name, COUNT(d.deal_id) AS active_deals FROM portfolio_companies p LEFT JOIN deals d ON d.company_id = p.company_id AND d.stage IN ('Diligence', 'Negotiation', 'Signed') GROUP BY p.company_id, p.name HAVING COUNT(d.deal_id) = 0 ORDER BY p.name",
+      "orderMatters": true,
+      "expected": [
+        [
+          "Malabar Spices Co",
+          0
+        ],
+        [
+          "Vasudha Home",
+          0
+        ]
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-q07",
+      "module": "m8",
+      "topic": "one-to-many-trap",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You join `portfolio_companies` (invested_cr per company) directly to `deals` (one company can have 0 to 5 deals) and run `SELECT p.sector, SUM(p.invested_cr) FROM portfolio_companies p JOIN deals d ON d.company_id = p.company_id GROUP BY p.sector`. What goes wrong?",
+      "options": [
+        "Nothing \u2014 SQL automatically deduplicates `p.invested_cr` by `company_id`",
+        "`SUM(p.invested_cr)` is multiplied by the number of deals each company has, overstating sector capital",
+        "The query raises a syntax error because `invested_cr` is not in `GROUP BY`",
+        "Companies with 0 deals are included with `invested_cr = 0`"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what happens to a parent row's columns when a 1-to-many join produces 4 copies of that parent row.",
+      "solutionSteps": [
+        "A 1-to-many join repeats the parent table's columns on every matching child row.",
+        "Summing a parent-grain metric (`invested_cr`) after joining to a child table (`deals`) double-counts or triple-counts the capital."
+      ],
+      "commonMistake": "Summing a header/parent column after joining a detail/child table without pre-aggregating the child table first.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "one-to-many-trap"
+      ]
+    },
+    {
+      "id": "m8-sql-joins-aggregation-q08",
+      "module": "m8",
+      "topic": "null-semantics",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A table has 5 rows with `cash_cr` values `[10, 20, NULL, 30, NULL]`. What do `COUNT(*)`, `COUNT(cash_cr)`, and `AVG(cash_cr)` return?",
+      "options": [
+        "5, 3, and 20",
+        "5, 3, and 12",
+        "3, 3, and 20",
+        "5, 5, and 12"
+      ],
+      "correctIndex": 0,
+      "check": "5",
+      "hint": "`COUNT(*)` counts rows; `COUNT(col)` and `AVG(col)` both ignore NULLs.",
+      "solutionSteps": [
+        "`COUNT(*)` counts all 5 rows regardless of NULLs.",
+        "`COUNT(cash_cr)` ignores the two NULLs and returns 3.",
+        "`AVG(cash_cr)` divides `(10 + 20 + 30) = 60` by 3 non-NULL values, returning 20 (not `60 / 5 = 12`)."
+      ],
+      "commonMistake": "Assuming `AVG(col)` divides by `COUNT(*)` (treating NULL as 0).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "null",
+        "aggregate"
+      ]
+    }
+  ]
+}

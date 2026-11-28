@@ -1,0 +1,81 @@
+{
+  "lesson": "m10-regulators-exchanges",
+  "module": "m10",
+  "questions": [
+    {
+      "id": "m10-regulators-exchanges-i01",
+      "category": "technical",
+      "question": "How does an RBI repo rate cut change an NBFC's Net Interest Margin (NIM)?",
+      "whatInterviewerIsTesting": "Asset-liability repricing mechanics rather than a naive 'rate cut = good' soundbite.",
+      "modelAnswer": "It depends on the **fixed-versus-floating mix and repricing speed** on both sides of the NBFC's balance sheet. On the liability side, NBFCs borrow via bank term loans (often EBLR/MCLR-linked), commercial paper (CP), and fixed-rate NCDs; a repo cut lowers money-market CP yields and floating bank borrowings fairly quickly. On the asset side, if the NBFC runs a **fixed-rate** book (such as vehicle, gold, or microfinance loans), existing loans stay at old higher yields, so its **NIM expands**. Conversely, if the NBFC runs **floating-rate** mortgages funded by fixed-rate NCDs, asset yields reprice down faster than liabilities, so NIM can temporarily **compress**. Over a 2–4 quarter horizon, lower rates also improve borrower cash flows (reducing NPAs/credit cost) and stimulate loan growth.",
+      "followUps": [
+        {
+          "q": "Beyond NIM, what happens to a bank's SLR bond book when yields fall after a rate cut?",
+          "a": "Bond prices move inversely to yields, so falling G-Sec yields lift the mark-to-market value of the bank's existing SLR/treasury portfolio, generating treasury gains."
+        },
+        {
+          "q": "Where would you check the live repo rate before advising a client on borrowing cost?",
+          "a": "Directly on the Reserve Bank of India homepage (`rbi.org.in`) under Current Rates and the latest MPC Monetary Policy Statement."
+        }
+      ],
+      "commonMistakes": [
+        "Saying a repo cut always widens every NBFC's margin without distinguishing fixed vs floating books.",
+        "Forgetting credit-cost (NPA) and loan-demand second-order effects."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m10-regulators-exchanges-i02",
+      "category": "technical",
+      "question": "Explain the difference between CRR and SLR, and why a 50 bps CRR cut injects liquidity faster than a rate cut alone.",
+      "whatInterviewerIsTesting": "Clarity on RBI's quantity (liquidity) tools vs price (rate) tools.",
+      "modelAnswer": "Repo rate is a **price tool**—it changes the cost of overnight borrowing, whereas CRR and SLR are **quantity/reserve tools** tied to a bank's NDTL. Under **CRR**, banks must park cash with RBI earning **0% interest**; under **SLR**, banks hold approved liquid securities (mainly G-Secs) that earn coupon yield. Cutting CRR by 50 bps immediately releases idle, zero-return cash sitting at RBI directly back into banks' lendable balances across the entire deposit base, easing tight interbank liquidity right away without waiting for banks to borrow from the repo window.",
+      "followUps": [
+        {
+          "q": "If banks already hold excess G-Secs above the statutory SLR minimum, what does a 50 bps SLR cut do?",
+          "a": "Its immediate liquidity effect is muted if banks are already above the floor, though it increases long-run lending headroom."
+        }
+      ],
+      "commonMistakes": [
+        "Saying CRR earns interest or SLR earns zero interest.",
+        "Confusing CRR (cash with RBI) with Repo (overnight borrowing rate)."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m10-regulators-exchanges-i03",
+      "category": "technical",
+      "question": "Why can two companies with the exact same total market capitalisation have very different weights in Nifty 50 or Sensex?",
+      "whatInterviewerIsTesting": "Understanding of free-float market-cap methodology used by NSE and BSE.",
+      "modelAnswer": "Both Nifty 50 and Sensex use **free-float market capitalisation**, not total market cap. Free float excludes locked-in promoter, government, and strategic holdings that do not trade in the open market. If two ₹50,000 crore companies have 75% promoter holding (25% free float = ₹12,500 cr) versus 20% promoter holding (80% free float = ₹40,000 cr), the second company carries more than triple the index weight.",
+      "followUps": [
+        {
+          "q": "Why do global index providers and NSE/BSE prefer free-float weighting over total market cap?",
+          "a": "Because institutional funds tracking the index can only buy the shares actually available to trade in the market; weighting by locked-in promoter shares would create severe liquidity bottlenecks."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming Nifty 50 is price-weighted or total-market-cap weighted."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m10-regulators-exchanges-i04",
+      "category": "case",
+      "question": "A Preferred Square client is an unlisted mid-market manufacturing company exploring a ₹300 crore equity raise or an IPO in 18 months. Which regulators and portals come into play?",
+      "whatInterviewerIsTesting": "Ability to connect RBI, SEBI, MCA, and exchanges to a practical advisory mandate.",
+      "modelAnswer": "First, for historical due diligence today, because the firm is **unlisted**, we pull its statutory financial filings (AOC-4, MGT-7) and charge/debt registrations from the **MCA** portal. Second, if it plans a domestic **IPO**, **SEBI** is the primary capital-markets regulator (reviewing the DRHP/RHP under ICDR regulations) and the company will apply to list on **NSE** and/or **BSE**. Third, if any foreign investor participates or the company raises external commercial borrowing (ECB), **RBI** FEMA guidelines apply—and any term-loan refinancing sits with RBI-regulated banks or NBFCs.",
+      "followUps": [
+        {
+          "q": "What if a listed peer is being valued on an NSE/BSE multiple—where do you verify current share price and index benchmarks?",
+          "a": "On `nseindia.com` or `bseindia.com` on the day of the valuation—never from stale memory."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting MCA for unlisted Indian company filings.",
+        "Confusing SEBI's IPO role with RBI's FX/banking role."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

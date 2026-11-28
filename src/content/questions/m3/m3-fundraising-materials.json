@@ -1,0 +1,450 @@
+{
+  "lesson": "m3-fundraising-materials",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-fundraising-materials-p01",
+      "module": "m3",
+      "topic": "document-funnel",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which fundraising document is sent pre-NDA to generate initial investor interest without disclosing the company's identity?",
+      "options": [
+        "Information Memorandum (IM)",
+        "Anonymous Teaser",
+        "Virtual Data Room Index",
+        "Shareholders' Agreement (SHA)"
+      ],
+      "correctIndex": 1,
+      "answer": "Anonymous Teaser",
+      "hint": "This 1–2 page document uses a project codename and broad geography before an NDA is signed.",
+      "solutionSteps": [
+        "The Anonymous Teaser gives qualified buyers/investors enough financial and strategic highlights to decide whether to sign an NDA.",
+        "The full IM and VDR access follow only after the NDA is executed."
+      ],
+      "commonMistake": "Sending an unredacted Pitch Deck or IM cold before executing an NDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["teaser", "deal-process"]
+    },
+    {
+      "id": "m3-fundraising-materials-p02",
+      "module": "m3",
+      "topic": "teaser-confidentiality",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which snippet violates confidentiality in a pre-NDA Anonymous Teaser?",
+      "options": [
+        "'Project Malabar: Western India B2B specialty packaging manufacturer with ₹60 crore revenue.'",
+        "'FY24–FY26P revenue CAGR of 35% with 22% recurring EBITDA margin.'",
+        "'Founded in 2016 in Karnal by Rajesh Verma; top client is India's largest listed dairy cooperative.'",
+        "'Seeking ₹25 crore primary growth equity for capacity expansion.'"
+      ],
+      "correctIndex": 2,
+      "answer": "'Founded in 2016 in Karnal by Rajesh Verma; top client is India's largest listed dairy cooperative.'",
+      "hint": "Check which bullet lets any analyst identify the company on Google or MCA filings in seconds.",
+      "solutionSteps": [
+        "Naming the founder, exact city, founding year, and anchor customer breaks anonymity immediately.",
+        "Teasers use codenames, regional labels ('North India'), and anonymised customer metrics."
+      ],
+      "commonMistake": "Leaving city + founding year + niche product clues in a teaser so the firm is trivially identifiable.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["teaser", "confidentiality"]
+    },
+    {
+      "id": "m3-fundraising-materials-p03",
+      "module": "m3",
+      "topic": "teaser-valuation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A Teaser financial summary shows FY25E EBITDA of ₹8.0 crore and an indicative pre-money Enterprise Value ask of ₹96.0 crore. What is the implied FY25E EV/EBITDA multiple?",
+      "answer": 12,
+      "check": "96 / 8.0",
+      "unit": "x",
+      "hint": "Divide Enterprise Value by EBITDA.",
+      "solutionSteps": [
+        "EV/EBITDA multiple = Pre-money Enterprise Value / FY25E EBITDA.",
+        "Implied EV/EBITDA = 96.0 / 8.0 = 12.0x."
+      ],
+      "commonMistake": "Dividing Equity Value instead of Enterprise Value by EBITDA.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["teaser", "valuation"]
+    },
+    {
+      "id": "m3-fundraising-materials-p04",
+      "module": "m3",
+      "topic": "im-qoe-discipline",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "While drafting an Information Memorandum (IM), you notice LTM Other Income includes a ₹2.5 crore one-time gain from selling surplus land. How should you present LTM EBITDA?",
+      "options": [
+        "Include the ₹2.5 crore land gain inside EBITDA without mentioning it so the multiple looks cheaper.",
+        "Exclude the ₹2.5 crore land gain from recurring operating EBITDA and disclose it clearly in a separate non-operating footnote/bridge.",
+        "Delete the ₹2.5 crore gain from the audited Profit & Loss statement too.",
+        "Add ₹2.5 crore to revenue instead."
+      ],
+      "correctIndex": 1,
+      "answer": "Exclude the ₹2.5 crore land gain from recurring operating EBITDA and disclose it clearly in a separate non-operating footnote/bridge.",
+      "hint": "An IM must survive Quality of Earnings (QoE) financial due diligence.",
+      "solutionSteps": [
+        "Buyers and investors value recurring operating cash flow, not one-time asset sales.",
+        "Proactively adjusting out one-offs in the IM builds credibility and prevents valuation clawbacks during QoE."
+      ],
+      "commonMistake": "Treating non-recurring Other Income as sustainable operating EBITDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["im", "qoe"]
+    },
+    {
+      "id": "m3-fundraising-materials-p05",
+      "module": "m3",
+      "topic": "equity-dilution",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has a pre-money Enterprise Value of ₹120.0 crore and Net Debt of ₹20.0 crore. It is raising ₹30.0 crore in primary equity. What percentage post-money equity stake (rounded to 2 decimals) will the new investor own?",
+      "data": {
+        "kind": "table",
+        "title": "Transaction Terms",
+        "columns": ["Item", "Amount (₹ crore)"],
+        "rows": [
+          ["Pre-money Enterprise Value", 120],
+          ["Net Debt", 20],
+          ["Primary Equity Raise", 30]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 23.08,
+      "check": "pct(30, (120 - 20) + 30)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "First find Pre-money Equity Value = EV − Net Debt, add the ₹30 crore primary raise for Post-money Equity Value, then compute Primary Raise / Post-money Equity.",
+      "solutionSteps": [
+        "Pre-money Equity Value = 120.0 − 20.0 = ₹100.0 crore.",
+        "Post-money Equity Value = 100.0 + 30.0 = ₹130.0 crore.",
+        "New investor stake = (30.0 / 130.0) × 100 = 23.08%."
+      ],
+      "commonMistake": "Dividing ₹30 crore by Enterprise Value (₹120 crore) or forgetting to add primary cash to pre-money equity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["ev-bridge", "dilution"]
+    },
+    {
+      "id": "m3-fundraising-materials-p06",
+      "module": "m3",
+      "topic": "saas-nrr",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "On a Pitch Deck Traction slide, a SaaS company reports Beginning ARR of ₹20.0 crore, New Logo ARR of ₹7.0 crore, Expansion ARR of ₹4.5 crore, and Churned ARR of ₹1.5 crore. What is its Net Revenue Retention (NRR) in %?",
+      "answer": 115,
+      "check": "pct(20 + 4.5 - 1.5, 20)",
+      "unit": "%",
+      "hint": "NRR tracks ONLY the beginning cohort: (Beginning ARR + Expansion ARR − Churned ARR) / Beginning ARR × 100. Exclude New Logo ARR.",
+      "solutionSteps": [
+        "Retained & expanded ARR from beginning cohort = 20.0 + 4.5 − 1.5 = ₹23.0 crore.",
+        "NRR = (23.0 / 20.0) × 100 = 115.0%."
+      ],
+      "commonMistake": "Including the ₹7.0 crore New Logo ARR in the numerator, which falsely inflates NRR to 150%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["saas", "pitch-deck"]
+    },
+    {
+      "id": "m3-fundraising-materials-p07",
+      "module": "m3",
+      "topic": "pitch-deck-arc",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which slide title follows consulting-grade Pitch Deck standards?",
+      "options": [
+        "'Traction'",
+        "'NRR reached 115% and payback fell to 9 months across 120 enterprise accounts'",
+        "'Company Data Overview'",
+        "'Slide 5: Financials'"
+      ],
+      "correctIndex": 1,
+      "answer": "'NRR reached 115% and payback fell to 9 months across 120 enterprise accounts'",
+      "hint": "Use action titles that state the takeaway insight, not one-word labels.",
+      "solutionSteps": [
+        "Action titles tell the investor the exact conclusion before they even look at the chart.",
+        "Generic labels like 'Traction' or 'Financials' waste prime visual real estate."
+      ],
+      "commonMistake": "Writing topic labels instead of action titles on Pitch Deck slides.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["pitch-deck", "action-titles"]
+    },
+    {
+      "id": "m3-fundraising-materials-p08",
+      "module": "m3",
+      "topic": "saas-grr",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same SaaS cohort (Beginning ARR ₹20.0 crore, Expansion ARR ₹4.5 crore, Churned ARR ₹1.5 crore), what is the Gross Revenue Retention (GRR) in %?",
+      "answer": 92.5,
+      "check": "pct(20 - 1.5, 20)",
+      "unit": "%",
+      "hint": "GRR excludes expansion upside: (Beginning ARR − Churned ARR) / Beginning ARR × 100.",
+      "solutionSteps": [
+        "Remaining base ARR before expansion = 20.0 − 1.5 = ₹18.5 crore.",
+        "GRR = (18.5 / 20.0) × 100 = 92.5%."
+      ],
+      "commonMistake": "Including Expansion ARR in GRR (GRR is capped at 100%).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["saas", "retention"]
+    },
+    {
+      "id": "m3-fundraising-materials-p09",
+      "module": "m3",
+      "topic": "vdr-staging",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why should customer contracts with exact pricing and employee salary registers be placed in Phase 2 of a Virtual Data Room (VDR) rather than Phase 1?",
+      "options": [
+        "To increase the file upload size",
+        "To protect competitively sensitive commercial and HR details until bidders are shortlisted",
+        "Because Phase 1 folders cannot store PDF files",
+        "To hide historical revenue from all investors indefinitely"
+      ],
+      "correctIndex": 1,
+      "answer": "To protect competitively sensitive commercial and HR details until bidders are shortlisted",
+      "hint": "Think about what happens if a competitor enters the VDR early just to inspect customer pricing or poach key engineers.",
+      "solutionSteps": [
+        "Phase 1 gives all NDA-signed investors enough audited financials and anonymised cohort data to submit indicative term sheets.",
+        "Phase 2 exposes named customer contracts and payroll details only to serious shortlisted bidders in confirmatory diligence."
+      ],
+      "commonMistake": "Uploading named customer pricing sheets and staff salaries on Day 1 for dozens of exploratory funds.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["vdr", "confidentiality"]
+    },
+    {
+      "id": "m3-fundraising-materials-p10",
+      "module": "m3",
+      "topic": "consistency-audit",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "During a consistency audit, the Pitch Deck shows LTM EBITDA of ₹15.0 crore, while the audited IM shows recurring EBITDA of ₹13.5 crore (excluding a ₹1.5 crore one-time subsidy). At an 11.0x EV/EBITDA valuation multiple, by how many ₹ crore does the Pitch Deck overstate Enterprise Value?",
+      "answer": 16.5,
+      "check": "(15.0 - 13.5) * 11",
+      "unit": "₹ crore",
+      "hint": "Multiply the ₹1.5 crore EBITDA discrepancy by the 11.0x EV/EBITDA multiple.",
+      "solutionSteps": [
+        "EBITDA overstatement = 15.0 − 13.5 = ₹1.5 crore.",
+        "EV overstatement at 11.0x = 1.5 × 11.0 = ₹16.5 crore."
+      ],
+      "commonMistake": "Reporting only the ₹1.5 crore EBITDA gap instead of translating it into the ₹16.5 crore valuation impact.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["consistency-audit", "valuation"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-fundraising-materials-q01",
+      "module": "m3",
+      "topic": "document-funnel",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the correct sequence of sharing fundraising documents in a formal investment mandate?",
+      "options": [
+        "VDR -> Teaser -> NDA -> Pitch Deck",
+        "Anonymous Teaser -> NDA -> Pitch Deck & Information Memorandum -> VDR",
+        "Information Memorandum -> Anonymous Teaser -> NDA",
+        "Phase 2 VDR -> Anonymous Teaser -> Pitch Deck"
+      ],
+      "correctIndex": 1,
+      "answer": "Anonymous Teaser -> NDA -> Pitch Deck & Information Memorandum -> VDR",
+      "hint": "Confidentiality increases step by step: anonymous outreach comes before NDA; deep diligence follows NDA.",
+      "solutionSteps": [
+        "An Anonymous Teaser initiates outreach without revealing identity.",
+        "Once the investor signs an NDA, management meetings (Pitch Deck), the detailed IM, and staged VDR access follow."
+      ],
+      "commonMistake": "Sharing the IM or VDR before securing a signed NDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["deal-process", "nda"]
+    },
+    {
+      "id": "m3-fundraising-materials-q02",
+      "module": "m3",
+      "topic": "im-qoe-discipline",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An IM table reports LTM Revenue of ₹90.0 crore, recurring operating EBITDA of ₹14.4 crore, and a separate ₹1.8 crore one-time insurance claim gain. What recurring EBITDA margin (%) should appear across the Teaser, IM, and Pitch Deck?",
+      "answer": 16,
+      "check": "pct(14.4, 90)",
+      "unit": "%",
+      "hint": "Use recurring operating EBITDA only (exclude the ₹1.8 crore one-time insurance gain) divided by ₹90.0 crore revenue.",
+      "solutionSteps": [
+        "Recurring EBITDA margin = (14.4 / 90.0) × 100 = 16.0%.",
+        "Including the ₹1.8 crore insurance gain would misstate margin at 18.0%, which diligence would immediately adjust out."
+      ],
+      "commonMistake": "Adding the one-time insurance payout into EBITDA to show 18.0%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["qoe", "ebitda-margin"]
+    },
+    {
+      "id": "m3-fundraising-materials-q03",
+      "module": "m3",
+      "topic": "pitch-deck-arc",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What should the 'Ask & Use of Funds' slide of a Pitch Deck prove?",
+      "options": [
+        "Only the founders' personal salary preferences",
+        "The exact rupee raise, percentage allocation across growth levers, and the 18–24 month milestones that capital unlocks",
+        "A generic pie chart saying '50% Marketing, 50% Operations' with no targets",
+        "A list of past investors without the current round amount"
+      ],
+      "correctIndex": 1,
+      "answer": "The exact rupee raise, percentage allocation across growth levers, and the 18–24 month milestones that capital unlocks",
+      "hint": "Investors fund specific inflection milestones, not vague expense buckets.",
+      "solutionSteps": [
+        "State the exact rupee capital sought and percentage breakdown across product, GTM, and working capital.",
+        "Tie every rupee raised to concrete operating milestones (e.g., reaching ₹35 crore ARR or commissioning Plant 2) over an explicit 18–24 month runway."
+      ],
+      "commonMistake": "Leaving the Ask slide vague or disconnected from the next round's valuation milestones.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["use-of-funds", "pitch-deck"]
+    },
+    {
+      "id": "m3-fundraising-materials-q04",
+      "module": "m3",
+      "topic": "teaser-metrics",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A Teaser financial table lists FY24 Revenue = ₹25.0 crore and FY26P Revenue = ₹49.0 crore. What is the 2-year Revenue CAGR?",
+      "options": [
+        "35.0%",
+        "40.0%",
+        "48.0%",
+        "96.0%"
+      ],
+      "correctIndex": 1,
+      "answer": "40.0%",
+      "check": "cagr(25, 49, 2) * 100",
+      "hint": "Compute (49 / 25)^(1/2) − 1 = (7 / 5) − 1.",
+      "solutionSteps": [
+        "Square root of (49 / 25) = 7 / 5 = 1.40.",
+        "2-year CAGR = 1.40 − 1 = 40.0%."
+      ],
+      "commonMistake": "Dividing total 96% growth by 2 to get 48.0% instead of taking the square root.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["cagr", "teaser"]
+    },
+    {
+      "id": "m3-fundraising-materials-q05",
+      "module": "m3",
+      "topic": "consistency-audit",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which practice prevents version-mismatch errors between the Excel model, Pitch Deck, and Information Memorandum?",
+      "options": [
+        "Having three analysts type numbers manually from memory into each document",
+        "Locking one 'Master Output Summary' tab in the Excel model and reconciling all Teaser, Deck, and IM tables against it before dispatch",
+        "Avoiding numbers on Pitch Deck slides altogether",
+        "Updating the Teaser after investors sign term sheets"
+      ],
+      "correctIndex": 1,
+      "answer": "Locking one 'Master Output Summary' tab in the Excel model and reconciling all Teaser, Deck, and IM tables against it before dispatch",
+      "hint": "Think 'single source of truth' before any document leaves the building.",
+      "solutionSteps": [
+        "Lock one frozen summary tab in the master Excel model so all figures share identical FY definitions and QoE adjustments.",
+        "Reconcile every chart and table across the Teaser, Pitch Deck, and IM against that single source of truth before dispatch."
+      ],
+      "commonMistake": "Editing model assumptions late at night without re-checking slides and IM tables.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["consistency-audit", "workflow"]
+    },
+    {
+      "id": "m3-fundraising-materials-q06",
+      "module": "m3",
+      "topic": "saas-arr-bridge",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A B2B SaaS firm begins the year with ₹16.0 crore ARR, adds ₹8.0 crore from new logos, adds ₹3.2 crore in upsell expansion, and loses ₹1.6 crore to churn. What is Ending ARR in ₹ crore?",
+      "answer": 25.6,
+      "check": "16 + 8 + 3.2 - 1.6",
+      "unit": "₹ crore",
+      "hint": "Ending ARR = Beginning ARR + New Logo ARR + Expansion ARR − Churn ARR.",
+      "solutionSteps": [
+        "Ending ARR = Beginning ARR + New Logo ARR + Expansion ARR − Churn ARR.",
+        "Ending ARR = 16.0 + 8.0 + 3.2 − 1.6 = ₹25.6 crore."
+      ],
+      "commonMistake": "Forgetting to subtract churn or double-counting expansion inside new logos.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["arr-bridge", "saas"]
+    },
+    {
+      "id": "m3-fundraising-materials-q07",
+      "module": "m3",
+      "topic": "im-structure",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How does the tone of an Information Memorandum (IM) differ from a Pitch Deck?",
+      "options": [
+        "The IM uses shorter slogans and omits historical tables.",
+        "The IM is exhaustive, neutral, and diligence-proof—substantiating every operational claim with audited tables, cohorts, and risk disclosures.",
+        "The IM is strictly anonymous and under 1 page.",
+        "The IM only contains projected numbers without historicals."
+      ],
+      "correctIndex": 1,
+      "answer": "The IM is exhaustive, neutral, and diligence-proof—substantiating every operational claim with audited tables, cohorts, and risk disclosures.",
+      "hint": "Remember who reads the IM: buyer/investor diligence teams preparing to underwrite a term sheet.",
+      "solutionSteps": [
+        "A Pitch Deck is narrative-led and visual for live management meetings.",
+        "An IM provides an exhaustive, neutral, diligence-proof factual backbone whose claims tie directly to VDR evidence."
+      ],
+      "commonMistake": "Writing an IM in overly promotional ad-copy tone that irritates diligence teams.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["im", "tone"]
+    },
+    {
+      "id": "m3-fundraising-materials-q08",
+      "module": "m3",
+      "topic": "ev-bridge",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A fundraising deck values the company at ₹132 crore pre-money Enterprise Value with ₹12 crore Net Debt, and seeks ₹40 crore primary equity. What is the Post-Money Equity Value in ₹ crore?",
+      "answer": 160,
+      "check": "(132 - 12) + 40",
+      "unit": "₹ crore",
+      "hint": "Pre-money Equity = EV − Net Debt; Post-money Equity = Pre-money Equity + Primary Raise.",
+      "solutionSteps": [
+        "Pre-money Equity Value = 132 − 12 = ₹120 crore.",
+        "Post-money Equity Value = 120 + 40 = ₹160 crore."
+      ],
+      "commonMistake": "Adding ₹12 crore Net Debt instead of subtracting it, or forgetting the ₹40 crore primary cash injection.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ev-bridge", "valuation"]
+    }
+  ]
+}

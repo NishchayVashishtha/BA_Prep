@@ -1,0 +1,220 @@
+---
+id: m11-resume-skill-defence
+module: m11
+title: Resume Skill Defence
+priority: P0
+estMinutes: 45
+prerequisites: ["m11-jd-decoder"]
+days: [9]
+jd: "Excel and PowerPoint proficiency; analytical, research, attention to detail"
+summary: Build a three-level interview defence for every technical, analytical, and finance skill on your resume so no line turns into a trap under deep questioning.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **The golden rule:** Every single word on your resume is an invitation for the interviewer to test you. If you list it, you must be able to explain it, show an example, state a limitation, and handle one stretch question.
+- **3-level depth defence:** **Level 1 (What & Why)** — 20-second plain definition + honest scope; **Level 2 (Example + Limitation)** — one concrete example (coursework, certificate, or practice build) and one failure edge case; **Level 3 (Stretch Question)** — how a consulting or finance interviewer pushes deeper.
+- **All 13 resume skills covered:** (1) Excel (modelling, pivots, lookups), (2) PowerPoint (executive decks), (3) SQL (CTEs, window functions), (4) Python (pandas, NumPy, SciPy), (5) Power BI (DAX), (6) Prompt engineering, (7) Financial & operating data analysis, (8) Working capital, (9) Unit economics, (10) Customer LTV, (11) Peer benchmarking, (12) Feasibility & root-cause analysis, (13) KPI monitoring.
+- **Honesty boundary:** Never claim live client deals or corporate FP&A experience you do not have. Frame certificates (Google Data Analytics, Microsoft Power BI, Vanderbilt Prompt Engineering), Rannlab UI/UX internship work, and structured practice models accurately.
+- **Key formulas to defend:** $CCC = DIO + DSO - DPO$; $LTV = \frac{ARPU \times GM\%}{\text{Churn}}$; $\text{CAC Payback} = \frac{CAC}{ARPU_{\text{monthly}} \times GM\%}$; median over mean for skewed peer sets.
+- **Live drill:** Pick 5 skills at random, record 60-second spoken answers, and audit for waffle, fake claims, or shaky arithmetic.
+
+</TLDR>
+
+## Learning objectives
+
+- Explain every one of the 13 technical, data, and finance skills in your profile at three progressive levels of depth.
+- Frame academic coursework, certificates, Rannlab internship synthesis, and practice models with complete honesty—neither overclaiming nor underselling.
+- Catch common technical traps across Excel, SQL, Python, DAX, prompt engineering, working capital, unit economics, LTV, benchmarking, feasibility/RCA, and KPIs.
+- Apply STAR scaffolding to convert any project or certificate exercise into a 60-second defensible story.
+- Run a 5-skill live spoken stress test and strip out vague buzzwords before 10 Dec.
+
+## Why this matters at PS
+
+Preferred Square's JD asks for **Excel and PowerPoint proficiency**, **AI tools and prompt engineering**, **analytical and research rigour**, **KPI monitoring and peer benchmarking**, and **feasibility studies**. At the same time, your profile combines a B.Tech CSE background (2023–27, BML Munjal University, CGPA 7.33), three certificates (Google Data Analytics, Microsoft Power BI, Vanderbilt Prompt Engineering), a UI/UX Design internship at Rannlab (Jun–Jul 2025), and 13 listed skills spanning data tools and business metrics. Interviewers specifically probe CS-to-finance candidates on two fronts: *"Did you just put buzzwords on your resume, or can you actually use them under pressure?"* A crisp 3-level defence turns your skills block from a liability into proof that you learn fast and check your own work.
+
+<Callout type="alert" title="Never bluff on a listed skill">
+
+If an interviewer tests `LEFT JOIN` vs `WHERE` filtering, or asks why `VLOOKUP` breaks when a column is inserted, or asks what happens to LTV if churn approaches zero, guessing destroys trust faster than admitting a boundary. State what you know cleanly, show where you have applied it, and name the exact edge case or next step.
+
+</Callout>
+
+## L0 Intuition
+
+Think of each skill on your resume like an **iceberg with three visible layers**:
+
+- **Layer 1 (Waterline — 20 seconds):** What the tool or metric actually is, and what business decision it serves.
+- **Layer 2 (Middle — 25 seconds):** One concrete example you actually built or analysed (clearly stating whether it was coursework, certificate practice, Rannlab design research, or a prep case), plus **one honest limitation** where the tool or metric misleads if misused.
+- **Layer 3 (Deep — 30 seconds):** The "consultant pushback"—the tricky follow-up designed to see if you understand *why* it works, not just *which button to click*.
+
+<Callout type="hinglish" title="Simple samjho">
+
+Resume par jo bhi likha hai, usko "teen-layer shield" se defend karo: pehle 1 line mein matlab aur use-case (L1), phir apna real ya practice example aur ek flaw/limitation (L2), aur aakhir mein interviewer ke tough cross-question ka seedha jawaab (L3). Agar kisi skill par real client kaam nahi kiya hai, toh seedha bolo ki certificate/practice dataset par kiya hai—honesty se respect badhti hai, bluff se game khatam hota hai.
+
+</Callout>
+
+## L1 Mechanics
+
+### Master 3-level defence matrix (all 13 resume skills)
+
+#### Part A: Technical, BI & AI Tools (Skills 1–6)
+
+| # | Skill (from profile) | L1: Core mechanism (what it does) | L2: Concrete framing + key limitation | L3: Typical stretch question & crisp answer |
+|---|---|---|---|---|
+| 1 | **Excel** (modelling, pivots, lookups) | Dynamic models linking inputs to outputs; PivotTables summarise long tables fast; `XLOOKUP` / `INDEX-MATCH` pull keys safely. | **Framing:** Three-statement and ratio practice builds. **Limitation:** `VLOOKUP` breaks if columns shift or lookup key is not leftmost; hard-coded numbers inside formulas ruin auditability. | *"Why `INDEX-MATCH` or `XLOOKUP` over `VLOOKUP`?"* Answer: Both handle left-lookups, survive column insertions, avoid fragile column-index counting, and `XLOOKUP` handles exact match by default plus built-in not-found fallback. |
+| 2 | **PowerPoint** (executive decks) | Pyramid-structured slides where each action title states the "so what" conclusion and charts prove that single message. | **Framing:** Presenting user-flow synthesis at Rannlab (Jun–Jul 2025) and executive-summary practice decks. **Limitation:** Slide clutter or descriptive titles ("Revenue Overview") hide the decision. | *"How do you turn a 40-row Excel sheet into one executive slide?"* Answer: Lead with a single-sentence action title stating the takeaway, choose one clean visual (bridge, bar, or summary table of 4–5 rows), and footnote the source and date. |
+| 3 | **SQL** (CTEs, window functions) | CTEs (`WITH`) stage readable multi-step queries; window functions (`ROW_NUMBER`, `LAG`, `SUM OVER`) compute ranks, cohorts, and running totals without collapsing rows. | **Framing:** Google Data Analytics SQL drills and practice advisory queries (<L id="m8-sql-ctes-windows-cohorts">SQL CTEs & Windows</L>). **Limitation:** Putting a right-table filter inside `WHERE` turns a `LEFT JOIN` into an `INNER JOIN`. | *"Difference between `RANK()`, `DENSE_RANK()`, and `ROW_NUMBER()` on ties?"* Answer: On tied values `[100, 100, 90]`, `ROW_NUMBER` assigns `1, 2, 3`; `RANK` assigns `1, 1, 3` (skips 2); `DENSE_RANK` assigns `1, 1, 2` (no gaps). |
+| 4 | **Python** (pandas, NumPy, SciPy) | `pandas` cleans and groups tabular data; `NumPy` handles fast vectorised math; `SciPy` runs hypothesis tests, distributions, and optimisation. | **Framing:** B.Tech CSE coursework + data-cleaning scripts (<L id="m8-pandas-revision">pandas revision</L>). **Limitation:** Chained indexing causes subtle bugs; unverified `dropna()` or `fillna(0)` distorts averages and margins. | *"When would you pick Python over Excel?"* Answer: When rows exceed comfortable Excel limits, cleaning steps must be repeatable across monthly drops, or you need statistical tests (`scipy.stats`) and regex deduplication without manual errors. |
+| 5 | **Power BI** (DAX) | Star-schema data models with explicit DAX measures (`CALCULATE`, `SUMX`, time intelligence) that respond dynamically to filter context. | **Framing:** Microsoft Power BI certificate dashboards. **Limitation:** Relying on implicit drags instead of measures, or mixing row context with filter context without `CALCULATE`, gives wrong totals. | *"Row context vs filter context in DAX?"* Answer: Row context iterates row-by-row (calculated columns or `SUMX`); filter context comes from slicers/visuals. `CALCULATE` transitions row context into filter context and modifies filters before evaluating the expression. |
+| 6 | **Prompt engineering** | Designing structured prompts (role, context, constraints, format, verification steps) to accelerate drafting, research summaries, and formula checks. | **Framing:** Vanderbilt Prompt Engineering certificate + AI-assisted study workflows. **Limitation:** LLMs hallucinate numbers, invert denominators, and must never receive confidential client data. | *"Give one error AI makes in finance and how you catch it."* Answer: AI may invert a ratio (e.g., dividing revenue by AR instead of AR by revenue for DSO) or invent a citation. I verify every formula on a small hand-checked test row and cross-check external figures against primary filings. |
+
+#### Part B: Financial, Consulting & Analytical Skills (Skills 7–13)
+
+| # | Skill (from profile) | L1: Core mechanism (what it does) | L2: Concrete framing + key limitation | L3: Typical stretch question & crisp answer |
+|---|---|---|---|---|
+| 7 | **Financial & operating data analysis** | Reading multi-year income, balance sheet, and operational series (volumes, utilisation, margins) to isolate trend drivers and red flags. | **Framing:** Structured ratio & DI drills across fictional Indian companies. **Limitation:** Looking only at revenue growth hides margin compression or cash burn. | *"Revenue rose 20% while operating cash flow fell 15%. What do you check?"* Answer: Working capital build-up (rising DSO/receivables or slow-moving inventory), aggressive revenue recognition near year-end, or falling cash margins. |
+| 8 | **Working capital** | Net working capital ($CA - CL$, operating basis ex-cash and short-term debt) and Cash Conversion Cycle ($DIO + DSO - DPO$) measure cash trapped in daily operations. | **Framing:** Practised via <L id="m1-working-capital-ccc">Working Capital & CCC</L>. **Limitation:** Comparing year-end balances instead of averages distorts days if sales are seasonal; stretching DPO too far damages supplier terms. | *"Can negative CCC be healthy?"* Answer: Yes—asset-light marketplaces or e-commerce firms that collect cash upfront (low DSO) and pay suppliers after 45–60 days (high DPO) fund growth with negative working capital, provided supplier relationships stay intact. |
+| 9 | **Unit economics** | Contribution margin per unit or order ($Price - Variable\ Cost$) and CAC payback show whether selling one more unit creates or destroys cash before fixed overheads. | **Framing:** Practised via <L id="m1-unit-economics-cac-ltv">Unit Economics & CAC/LTV</L>. **Limitation:** Omitting payment gateway fees, returns, discounts, or delivery subsidies overstates contribution margin. | *"A startup's revenue doubled but losses widened. How do unit economics diagnose this?"* Answer: If contribution margin per order is negative—or CAC exceeds lifetime gross profit—scaling volume multiplies losses. First check CM1/CM2 per order before cutting fixed overhead. |
+| 10 | **Customer LTV** | Present or cumulative gross profit earned from an average customer over their lifetime: $LTV = \frac{ARPU \times GM\%}{\text{Churn}}$. | **Framing:** SaaS/subscription practice models using gross-margin-adjusted LTV. **Limitation:** Using revenue instead of gross margin inflates LTV; constant-churn assumption breaks when early-month churn differs from tenured cohorts. | *"Why multiply ARPU by gross margin, not revenue, and what is a healthy LTV:CAC?"* Answer: Only gross margin pays back acquisition cost and fixed overhead. A standard healthy benchmark is around 3x or higher with CAC payback under 12 months, adjusted for retention stability and cash runway. |
+| 11 | **Peer benchmarking** | Comparing a target's margins, growth, multiples, or operating KPIs against a truly comparable peer group on consistent definitions. | **Framing:** Practice peer comps tables. **Limitation:** Mixing business models (e.g., B2B manufacturer vs SaaS) or using mean when one outlier skews the set. | *"Mean vs median in benchmarking, and what if accounting policies differ?"* Answer: Prefer median (and interquartile range) because outliers skew the mean. Normalise definitions first—for example, leases, one-off gains, or fiscal year-ends—before declaring a company "underperforming". |
+| 12 | **Feasibility & root-cause analysis (RCA)** | Feasibility tests forward-looking viability (market, technical, cost, NPV/IRR); RCA uses MECE issue trees or 5-Whys to isolate why an existing metric broke. | **Framing:** Coursework debugging/RCA habits + consulting issue-tree drills. **Limitation:** Confusing correlation with root cause, or skipping demand validation in a feasibility check. | *"How are feasibility and due diligence different?"* Answer: Feasibility is forward-looking on a proposed project ("Should we build this plant?"); due diligence is backward- and fact-verifying on an existing target before a transaction ("Are this target's earnings real?"). |
+| 13 | **KPI monitoring** | Tracking a focused scorecard of leading (pipeline, churn signals, DSO trend) and lagging (EBITDA, ROE) metrics against targets with escalation thresholds. | **Framing:** Google Data Analytics + Power BI dashboard designs + Rannlab UX metric thinking. **Limitation:** Tracking 30 vanity metrics dilutes focus; Goodhart's Law (optimising a single KPI hurts quality elsewhere). | *"How do you choose 5 KPIs for a portfolio company review?"* Answer: Pick one growth metric, one profitability/margin metric, one cash/working-capital metric (e.g., CCC or cash runway), one unit/retention metric, and one operational leading indicator—each tied to an owner and threshold. |
+
+---
+
+### STAR scaffolding for academic, certificate & internship proof
+
+When defending a skill via an example, never invent client work. Use this clean 4-beat STAR frame built strictly from real sources (`profile.json`):
+
+1. **Situation (10s):** Name the real context honestly — e.g., *"During my Rannlab UI/UX internship (Jun–Jul 2025)"*, *"In my Microsoft Power BI / Google Data Analytics certificate project"*, or *"In a B.Tech CSE data-analysis assignment"*.
+2. **Task (10s):** State the exact analytical or communication deliverable.
+3. **Action (25s):** Name the specific mechanism you used (e.g., CTE + window function, `CALCULATE` measure, MECE root-cause tree, Pyramid slide title) **and** one check you ran to verify accuracy.
+4. **Result (15s):** Give the concrete outcome or takeaway without inflating unverified corporate revenue impact.
+
+### The 5-skill 60-second live stress test
+
+Run this drill aloud today:
+1. Write all 13 skills on small slips or pick 5 at random (mix at least 2 technical tools, 2 finance concepts, and 1 consulting skill).
+2. Set a 60-second timer per skill.
+3. Deliver **L1 (15s) + L2 example & limitation (30s) + L3 anticipated trap (15s)**.
+4. Record on your phone and check: Did I stay under 60 seconds? Did I invent any experience not on my resume? Did I include one concrete check or limitation?
+
+## L2 Worked examples
+
+<WorkedExample title="3-level defence of Working Capital & Cash Conversion Cycle (with numeric check)" time="4 min" difficulty="medium">
+
+**Problem.** An interviewer sees "Working capital" on your resume and asks: "Walk me through working capital for our fictional firm, Vindhya Components, which has Inventory of ₹45 lakh, Receivables of ₹52 lakh, Payables of ₹38 lakh, Revenue of ₹365 lakh, and COGS of ₹365 lakh (365-day convention). Compute CCC and give one stretch insight."
+
+**Step 1 (L1 — core mechanism):** Working capital is cash tied up in daily operations. We track it via the Cash Conversion Cycle: $CCC = DIO + DSO - DPO$.
+
+**Step 2 (L2 — compute & check):**
+- $DIO = \frac{45}{365} \times 365 = 45$ days.
+- $DSO = \frac{52}{365} \times 365 = 52$ days.
+- $DPO = \frac{38}{365} \times 365 = 38$ days.
+- $CCC = 45 + 52 - 38 = 59$ days.
+**Limitation:** Using closing balances instead of average balances can distort CCC if sales spike in March.
+
+**Step 3 (L3 — stretch insight):** Vindhya funds 59 days of operations out of pocket. Before telling management to stretch DPO from 38 to 60 days to "free cash", I would check whether suppliers offer early-payment discounts or might cut credit terms, and instead investigate why customers take 52 days to pay (DSO ageing).
+
+<Result expr="ccc(dso(52,365), dio(45,365), dpo(38,365))" value={59} unit="days" />
+
+</WorkedExample>
+
+<WorkedExample title="3-level defence of Unit Economics & Customer LTV (with numeric check)" time="4 min" difficulty="medium">
+
+**Problem.** An interviewer asks: "You list Unit economics and Customer LTV. Suppose a fictional subscription SaaS firm, Aravalli Cloud, has monthly ARPU of ₹1,200, gross margin of 70%, monthly logo churn of 5%, and CAC of ₹4,200. Compute LTV, CAC payback in months, and LTV:CAC—then name one limitation."
+
+**Step 1 (L1 — definition):** Customer LTV estimates the cumulative gross profit generated by an average customer over their expected lifetime; CAC payback tells us how many months of gross profit are needed to recover acquisition spend.
+
+**Step 2 (L2 — compute cleanly):**
+- $LTV = \frac{1200 \times 0.70}{0.05} = \frac{840}{0.05} = ₹16,800$.
+- $\text{CAC Payback} = \frac{4200}{1200 \times 0.70} = \frac{4200}{840} = 5.0$ months.
+- $\text{LTV:CAC} = \frac{16800}{4200} = 4.0\text{x}$.
+
+**Step 3 (L2/L3 — limitation & stretch):** Simple LTV assumes constant 5% churn every month and ignores discounting (WACC/cost of capital). In real due diligence, I would inspect **cohort retention curves** (months 1–3 often churn much faster than month 12) and verify that CAC includes sales salaries and failed trials, not just ad spend.
+
+<Result expr="ltv(1200, 0.70, 0.05)" value={16800} unit="INR" />
+<Result expr="cac_payback_months(4200, 1200, 0.70)" value={5} unit="months" />
+
+</WorkedExample>
+
+<WorkedExample title="3-level defence of SQL (CTEs & Window Functions) under a trap question" time="3 min" difficulty="medium">
+
+**Problem.** An interviewer sees "SQL (CTEs, window functions)" and asks: "How would you find the top 2 revenue months per portfolio company using SQL, and what breaks if someone puts a filter on the right table in a `WHERE` clause after a `LEFT JOIN`?"
+
+**Step 1 (L1):** A CTE stages intermediate results cleanly so complex logic stays readable; window functions compute rankings (`DENSE_RANK` or `ROW_NUMBER`) across partitions without collapsing detail rows like `GROUP BY`.
+
+**Step 2 (L2 — query logic & honest framing):** "In my Google Data Analytics SQL practice and advisory query prep, I wrap the ranking inside a CTE: `WITH ranked AS (SELECT company_id, month, revenue_cr, DENSE_RANK() OVER (PARTITION BY company_id ORDER BY revenue_cr DESC) AS rnk FROM monthly_kpis)` and then `SELECT * FROM ranked WHERE rnk <= 2`. Note that `ROW_NUMBER()` breaks ties arbitrarily whereas `DENSE_RANK()` keeps tied top months."
+
+**Step 3 (L3 — `LEFT JOIN` trap):** Filtering a right-table column in `WHERE` (for example `WHERE d.stage = 'Closed'`) removes all `NULL` unmatched rows from the left table, silently turning a `LEFT JOIN` into an `INNER JOIN`. The fix is placing the right-table condition inside the `ON` clause.
+
+</WorkedExample>
+
+<WorkedExample title="3-level defence of Excel & PowerPoint without exaggerating experience" time="3 min" difficulty="easy">
+
+**Problem.** Defend "Excel (modelling, pivots, lookups)" and "PowerPoint (executive decks)" in 45 seconds without inventing corporate consulting deals.
+
+**Step 1 (Excel):** "In Excel, I use PivotTables for rapid multi-dimensional cuts, `XLOOKUP` or `INDEX-MATCH` instead of `VLOOKUP` so column inserts do not break links, and separate blue inputs from black formulas with balance checks in my practice financial models. One limitation I watch for is volatile formulas or hard-coded assumptions buried inside cells."
+
+**Step 2 (PowerPoint):** "For PowerPoint, during my Rannlab UI/UX internship (Jun–Jul 2025) I learned to turn detailed screen/user findings into concise stakeholder presentations, and in my BA prep I apply the Pyramid Principle: an action title stating the takeaway, one supporting chart or compact table, and clear units and sources. A common risk is crowding too many numbers onto one slide instead of splitting into a clear two-slide storyline."
+
+</WorkedExample>
+
+<WorkedExample title="3-level defence of Python (pandas, NumPy, SciPy), Power BI (DAX), & Prompt Engineering" time="4 min" difficulty="medium">
+
+**Problem.** An interviewer asks: "You list Python, Power BI DAX, and Prompt Engineering—how do those three fit a Business Analyst role rather than a software engineering role?"
+
+**Step 1 (Python):** "In `pandas`, `NumPy`, and `SciPy`, I focus on data hygiene and statistical checks—deduplicating messy transaction logs, handling nulls deliberately rather than blindly dropping rows, and running t-tests or regressions when a trend looks suspicious."
+
+**Step 2 (Power BI / DAX):** "From my Microsoft Power BI certificate, I build star-schema models and explicit `CALCULATE` measures so KPI dashboards slice accurately by time, segment, or region—knowing that filter context vs row context is where most beginner DAX totals go wrong."
+
+**Step 3 (Prompt engineering):** "From the Vanderbilt Prompt Engineering certificate, I use structured prompts to draft research outlines, Python cleaning snippets, or Excel formula logic quickly—while keeping client data strictly out of public tools and verifying every formula and number independently."
+
+</WorkedExample>
+
+<WorkedExample title="3-level defence of Peer Benchmarking, Feasibility & RCA, and KPI Monitoring" time="3 min" difficulty="medium">
+
+**Problem.** An interviewer asks: "Contrast feasibility, root-cause analysis, peer benchmarking, and KPI monitoring in one coherent mini-case."
+
+**Step 1 (KPI monitoring & Financial/operating data analysis):** "KPI monitoring spots the warning light—for example, our monthly dashboard shows a fictional retailer's gross margin dropped 3 percentage points over two quarters."
+
+**Step 2 (Peer benchmarking):** "Peer benchmarking tests whether the problem is industry-wide or company-specific by comparing against comparable peers using medians so an outlier does not skew the benchmark."
+
+**Step 3 (RCA vs Feasibility):** "If peers held margins steady, **root-cause analysis (RCA)** uses a MECE tree to find out why ours fell—for example, discounting in one region or rising freight costs. Once we propose a fix like opening a local warehouse, a **feasibility study** tests forward-looking viability—demand, capex, and NPV—before committing capital."
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Listing a tool and only knowing its button name.** Saying "I know PivotTables" without knowing calculated fields, grouping, or data-type pitfalls collapses at Level 2.
+- **Overclaiming real client work.** Saying "I built M&A models for clients" when your profile only has B.Tech CSE, Rannlab UI/UX internship, certificates, and prep builds is an instant integrity red flag.
+- **Confusing revenue LTV with gross-margin LTV.** Always multiply ARPU by gross margin percentage; revenue alone ignores variable cost of delivery.
+- **Using mean instead of median in skewed peer sets.** One ultra-profitable outlier pulls the mean up and makes a normal company look weak.
+- **Ignoring DAX filter context or SQL `LEFT JOIN` `WHERE` traps.** These two classic technical questions trip up data-certified candidates who only remember syntax superficially.
+- **Treating prompt engineering as "asking ChatGPT nicely".** Frame it as structured specification + zero confidential data leakage + mandatory independent verification.
+
+## Practice questions
+
+<PracticeSet lesson="m11-resume-skill-defence" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m11-resume-skill-defence" />
+
+## L3 Interview angle
+
+In a technical-plus-resume round, the interviewer rarely asks you to recite your resume top to bottom. Instead, they pick two skills from opposite ends of your list—say **SQL window functions** and **working capital**—and push three layers deep until you either hit solid rock or start guessing. Keep answers **answer-first**, stay under 60 seconds on the opening response, name **one honest boundary or limitation** proactively, and anchor examples accurately to your certificates, coursework, Rannlab internship, or practice builds.
+
+<InterviewAngle lesson="m11-resume-skill-defence" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "ms-excel-support", note: "Official documentation for XLOOKUP, INDEX-MATCH, and PivotTables" },
+  { link: "mode-sql", note: "Interactive SQL practice for CTEs, joins, and window functions" },
+  { link: "ms-dax-docs", note: "DAX reference for CALCULATE, filter context, and time intelligence" },
+  { link: "pandas-docs", note: "pandas user guide on groupby, merge, and missing-data handling" },
+  { link: "cfi-resources", note: "Free guides on working capital, unit economics, and financial modelling" }
+]} />

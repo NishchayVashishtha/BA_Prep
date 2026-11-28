@@ -1,0 +1,263 @@
+---
+id: m3-case-delivery
+module: m3
+title: "Case Delivery: Maths, Synthesis & Recommendation"
+priority: P0
+estMinutes: 40
+prerequisites: ["m3-hypothesis-driven"]
+days: [8]
+jd: "Structure ambiguous business problems and deliver client-ready recommendations"
+summary: Execute a 25-minute consulting case from sharp clarifying questions and clean formula-first maths to insight-led chart reading, mid-case recovery, and a crisp 30-second answer-first recommendation.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **25-minute case pacing**: **Clarify** (2–3 min) $\rightarrow$ **Structure** (2 min silent prep + 2 min walk-through) $\rightarrow$ **Analyse** (14–16 min across maths & exhibits) $\rightarrow$ **Synthesise** (2 min prep/delivery of a 30-second recommendation).
+- **Clarifying questions**: ask only questions that change your tree (objective + timeline, business model/revenue stream, scope/geography). Never ask for data you should request during analysis.
+- **Case maths discipline**: (1) state the **formula** aloud before plugging numbers, (2) keep **zeroes and units** (₹ crore vs ₹ lakh) labelled at every step, (3) **round sensibly** only after checking with the interviewer, and (4) run an **order-of-magnitude sanity check** + state the *"so what"*.
+- **Reading exhibits**: never read row 1, row 2, row 3 aloud. State the **headline insight first**, cite the **2–3 driving numbers**, and propose the **next analytical step**.
+- **30-second recommendation**: **Answer first** (direct decision + headline target) $\rightarrow$ **3 quantified reasons** $\rightarrow$ **2 key risks & mitigations** $\rightarrow$ **immediate next steps**.
+- **Practise with the scorecard**: apply these habits on all 15 practice cases (`case-01` through `case-15`) in the Cases section (`/cases/`), grading yourself against each case's 5-criterion weighted scorecard (for example, `case-01` weights Structure 20%, Quantitative 25%, Insight & synthesis 25%, Communication 15%, Business judgement 15%, with subsequent cases tailoring weights by topic).
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Pace a 25-minute consulting case cleanly across Clarify, Structure, Analyse, and Synthesise without running out of time at the recommendation.
+- Distinguish high-value clarifying questions from time-wasting or premature data-fishing questions.
+- Execute case maths accurately under pressure using the Formula-First $\rightarrow$ Units $\rightarrow$ Sanity-Check $\rightarrow$ So-What habit.
+- Read tables and charts aloud using the Insight-First, Number-Second rule.
+- Deliver a crisp, answer-first 30-second final recommendation covering decision, three quantified pillars, risks, and next steps.
+- Recover gracefully when an interviewer challenges your structure or points out a calculation error, and self-score using the 15 practice cases in `/cases/`.
+
+## Why this matters at PS
+
+In Preferred Square's Business Analyst interviews, technical knowledge alone does not win an offer—**delivery under conversation** does. You may know every formula from <L id="m1-ratio-analysis">Ratio Analysis & DuPont</L>, <L id="m2-dcf-step-by-step">DCF Step by Step</L>, and <L id="m3-profitability-framework">Profitability Framework</L>, yet still fail a case round if you spend 8 minutes rambling on background questions, lose a zero converting ₹ lakh to ₹ crore, read an exhibit row by row without stating what it means, or bury your final answer at the end of a two-minute monologue. Case delivery is the operating system that makes all your finance and consulting knowledge visible to the interviewer.
+
+## L0 Intuition
+
+Think of a live case interview as flying a commercial aircraft with a co-pilot (the interviewer) watching your checklist:
+
+- **Clarify** is confirming the destination and runway length before takeoff.
+- **Structure** is filing your flight plan (MECE issue tree + <L id="m3-hypothesis-driven">initial hypothesis</L>) so both of you know the route.
+- **Analyse** is scanning the instruments—not reading every gauge aloud, just calling out *"Altitude is dropping 1,000 feet because of headwind; switching to higher thrust"* (insight first, number second).
+- **Synthesise** is landing cleanly in 30 seconds: *"Land at Runway 2 because X, Y, Z; watch for crosswinds; next step is fuel check."*
+
+Even if turbulence hits mid-flight (an arithmetic slip or a structure pushback), a calm pilot acknowledges the instrument reading, adjusts course in five seconds, and lands safely.
+
+## L1 Mechanics
+
+### 1. The 25-minute case timeline
+
+| Phase | Time budget | Your exact job | Common failure mode |
+|---|---|---|---|
+| **1. Clarify** | 2–3 min | Confirm objective & metric, timeline, business model, scope | Asking 10 unfocused questions or fishing for the answer |
+| **2. Structure** | 3–4 min (1.5 min silent + 2 min present) | Present 3–4 MECE buckets, state initial hypothesis, propose where to start | Memorised generic framework; no prioritisation |
+| **3. Analyse** | 14–16 min | Pull exhibits, do formula-first maths, state "so what" after each calc, pivot when disproven | Silent mental maths for 90 seconds; reading tables without synthesis |
+| **4. Synthesise** | 2 min | Take 15–20 sec to collect notes, then deliver 30-sec answer-first recommendation | Recap of chronological journey instead of a decision |
+
+### 2. Clarifying questions: high-value vs time-wasters
+
+Ask **2–4 targeted questions** only if the prompt leaves them ambiguous:
+
+| High-value clarifying questions (ASK) | Time-wasting questions (SKIP) |
+|---|---|
+| *"What is the exact objective and timeline—e.g., 15% EBITDA margin within 18 months, or absolute rupee profit?"* | *"Can you tell me the company's revenue and costs for the last 5 years?"* (That belongs in Analysis.) |
+| *"How does the business make money—B2B contracts, distributor sales, or direct retail?"* | *"Is the market competitive?"* (Too vague; wait for your Competitive Landscape bucket.) |
+| *"Are we looking only at India operations or exports as well?"* | *"Have there been any management changes recently?"* (Unless a clue points there.) |
+| *"Is there a minimum hurdle rate or capex ceiling we must respect?"* | Asking questions whose answers are already in the prompt! |
+
+### 3. Case maths habits: never lose a zero
+
+Follow the **4-step maths protocol** on every calculation:
+
+1. **Formula first (aloud):** *"To find incremental monthly gross profit, I will take Volume $\times$ (Price $-$ Variable Cost)."* Interviewers award partial credit instantly if your formula is right.
+2. **Track zeroes and units explicitly:** Write Indian units (`1 crore = 100 lakh = 10^7`, `1 lakh = 10^5`) on your scratchpad and say the unit at the end of every line.
+3. **Round only with permission:** Ask *"May I round 364 days to 365, or ₹525.6 to ₹525 for speed?"* Never silently round a 4% difference away when comparing two close options.
+4. **Sanity-check + "So what":** Check order of magnitude (*"1 lakh units at ₹50 margin = ₹50 lakh, not ₹50 crore"*), then immediately connect the number to the case (*"That ₹10.2 crore saving closes half our EBITDA gap, so let us test the remaining cost levers next."*).
+
+<Callout type="hinglish" title="Maths bolte waqt chup mat raho">
+Interview mein 60 seconds chup-chaap calculate karna dangerous hota hai—interviewer ko lagta hai tum atak gaye ho. Step-by-step equation bolo, intermediate number batao, aur end mein ek line ka "so what" zaroor do.
+</Callout>
+
+### 4. Reading charts and tables aloud: insight first, number second
+
+When the interviewer hands you an exhibit, pause 5–10 seconds to scan the title, units, and biggest delta. Then speak in **Pyramid order**:
+
+- **Bad (number soup):** *"In FY24 channel A was 120 crore at 40% margin, channel B was 80 crore at 25% margin, in FY26 channel A was 100 crore..."*
+- **Good (insight first):** *"The table shows blended gross margin dropped 3 percentage points—from 34% to 31%—purely due to channel mix shifting toward lower-margin B2B wholesale (which grew from 40% to 60% of revenue), even though each channel's own margin stayed flat. Next, I want to check whether wholesale pricing can be raised or if trade discounts drove that mix shift."*
+
+### 5. The 30-second recommendation & mid-case recovery
+
+Your closing recommendation uses four crisp beats:
+
+1. **Answer first (1 sentence):** *"I recommend **proceeding** with the Tier-2 expansion into Jaipur and Indore—launching 12 outlets for ₹6.96 crore capex."*
+2. **Three quantified reasons (bullets):** Size the prize, payback/economics, and competitive headroom with exact numbers.
+3. **Two concrete risks & mitigations:** Name what could break (e.g., cannibalisation, oil-price spike, distributor pushback) and a realistic pilot/hedge.
+4. **Next steps (1 sentence):** Name the immediate 30-to-90-day validation step.
+
+**How to recover if challenged or wrong:**
+- *Structure challenged ("What about regulation?"):* *"Good catch—let me slot regulatory approvals under my Market Attractiveness / Feasibility bucket and check licensing timelines first."* Never argue.
+- *Maths error spotted by interviewer ("Check that division again"):* *"Thank you—4.8 divided by 0.16 is 30 months, not 3 months. At a 30-month payback against our 24-month hurdle, the investment no longer clears on base assumptions, so let me test whether cutting capex by 20% fixes it."* Calmly updating your takeaway wins points rather than losing them.
+
+### 6. Using the 15 practice cases and scorecard in `/cases/`
+
+Once you finish this lesson, put every habit to work in the **15 practice cases (`case-01` through `case-15`)** located in the Cases section (`/cases/`). They span all 9 consulting and finance case types—profitability (`case-01`, `case-10`), market entry (`case-02`, `case-11`), pricing (`case-03`, `case-13`), growth (`case-04`, `case-14`), M&A (`case-05`, `case-12`), investment (`case-06`), valuation (`case-07`), due diligence (`case-08`, `case-15`), and benchmarking (`case-09`).
+
+Each case in `/cases/` ends with a **5-criterion weighted scorecard** adding up to 100% (for example, `case-01` uses **Structure 20%**, **Quantitative 25%**, **Insight & synthesis 25%**, **Communication 15%**, **Business judgement 15%**, while other cases tailor criterion labels and weights to M&A, valuation, or market entry).
+Run a 20–25 minute timer, speak your answers aloud before revealing each `interviewerScript` hint, and grade yourself honestly against the `excellent` vs `poor` anchors.
+
+## L2 Worked examples
+
+<WorkedExample title="1. Formula-first break-even maths with unit conversion and sanity check" time="4 min" difficulty="easy">
+
+**Context:** **Shivalik Beverages Pvt Ltd** (Himachal Pradesh) is evaluating a new ₹15.0 crore mineral-water bottling line. Net selling price per 20-litre jar = ₹40, variable cost (bottle wash, cap, energy, freight) = ₹25 per jar. Management asks: how many lakh jars must we sell to recover the ₹15.0 crore capex, and how many lakh jars/month is that if we want a **36-month** simple payback?
+
+**Step 1: State the formula first.**
+- $\text{Contribution per jar} = \text{Selling Price} - \text{Variable Cost} = ₹40 - ₹25 = ₹15\text{/jar}$.
+- $\text{Break-even jars} = \frac{\text{Fixed Capex}}{\text{Contribution per jar}}$.
+
+**Step 2: Compute total break-even volume in lakh jars (watch the zeroes!).**
+- $₹15.0\text{ crore} = ₹15 \times 10^7 = ₹15{,}00{,}00{,}000$.
+- Break-even jars = $\frac{15 \times 10^7}{15} = 10^7 = 100\text{ lakh jars}$ (1 crore jars).
+- **Sanity check:** 100 lakh jars $\times$ ₹15/jar = 1,500 lakh rupees = ₹15.0 crore. Exact!
+
+**Step 3: Convert to monthly volume for a 36-month payback.**
+- Monthly jars required = $\frac{100\text{ lakh}}{36\text{ months}} = 2.78\text{ lakh jars/month}$ (~9,260 jars/day).
+- **So what:** Ask the interviewer immediately what the line's maximum rated monthly capacity is—if capacity is only 2.0 lakh jars/month, a 36-month payback is physically impossible!
+
+<Result expr="15e7 / (40 - 25) / 1e5" value={100.0} unit="lakh jars" />
+
+<Result expr="15e7 / (40 - 25) / 36 / 1e5" value={2.78} unit="lakh jars/month" />
+
+</WorkedExample>
+
+<WorkedExample title="2. Reading a channel-mix exhibit aloud (Insight first, number second)" time="5 min" difficulty="medium">
+
+**Context:** **Mahanadi Apparel Pvt Ltd** gives you this exhibit during a profitability case:
+
+| Channel | FY24 Revenue (₹ cr) | FY24 Gross Margin | FY26 Revenue (₹ cr) | FY26 Gross Margin |
+|---|---|---|---|---|
+| Direct Retail | 120 | 40.0% | 100 | 40.0% |
+| B2B Wholesale | 80 | 25.0% | 150 | 25.0% |
+| **Total** | **200** | **?** | **250** | **?** |
+
+**Step 1: Compute blended gross margins (never take a simple average of 40% and 25%!).**
+- FY24 Gross Profit = $(120 \times 0.40) + (80 \times 0.25) = 48.0 + 20.0 = ₹68.0\text{ crore}$.
+- FY24 Blended Margin = $\frac{68.0}{200} = 34.0\%$.
+- FY26 Gross Profit = $(100 \times 0.40) + (150 \times 0.25) = 40.0 + 37.5 = ₹77.5\text{ crore}$.
+- FY26 Blended Margin = $\frac{77.5}{250} = 31.0\%$.
+- Margin change = $31.0\% - 34.0\% = -3.0\text{ percentage points}$.
+
+**Step 2: Deliver the Insight-First spoken readout.**
+- *"Although total revenue grew 25% and absolute gross profit rose ₹9.5 crore, blended gross margin fell **3.0 percentage points** (34.0% to 31.0%). Notice that **neither channel lost margin**—Direct Retail stayed at 40% and B2B Wholesale stayed at 25%. The entire 3-point squeeze came from **channel mix shifting** toward B2B Wholesale (from 40% to 60% of sales). Next, let us investigate why Direct Retail shrank by ₹20 crore."*
+
+<Result expr="pct(100*0.40 + 150*0.25, 250)" value={31.0} unit="%" />
+
+<Result expr="pct(100*0.40 + 150*0.25, 250) - pct(120*0.40 + 80*0.25, 200)" value={-3.0} unit="percentage points" />
+
+</WorkedExample>
+
+<WorkedExample title="3. Quick-math price cut check: why a 20% volume lift still loses profit" time="4 min" difficulty="medium">
+
+**Context:** **Tapti Pharma Distributors** sells an OTC health kit at **₹200/unit** with a variable cost of **₹120/unit**, currently selling **50 lakh units/year**. The sales head proposes a **10% price cut** (to ₹180/unit), projecting a **20% jump in annual volume** (to 60 lakh units/year). Should the CEO approve the cut?
+
+**Step 1: Compute current vs proposed annual gross profit.**
+- Current unit contribution = $₹200 - ₹120 = ₹80\text{/unit}$.
+- Current gross profit = $50\text{ lakh} \times ₹80 = ₹4{,}000\text{ lakh} = ₹40.0\text{ crore}$.
+- Proposed new price = $₹200 \times 0.90 = ₹180\text{/unit}$.
+- New unit contribution = $₹180 - ₹120 = ₹60\text{/unit}$ (note: a 10% price cut slashed unit margin by 25%!).
+- Proposed gross profit = $60\text{ lakh} \times ₹60 = ₹3{,}600\text{ lakh} = ₹36.0\text{ crore}$.
+
+**Step 2: Quantify the profit change and break-even volume lift needed.**
+- Gross profit change = $\frac{36.0 - 40.0}{40.0} = -10.0\%$ (₹4.0 crore lower profit!).
+- Minimum volume lift needed just to stay flat on ₹40.0 crore gross profit = $\frac{40.0\text{ cr}}{₹60} = 66.67\text{ lakh units}$, which requires a $\frac{66.67 - 50}{50} = 33.33\%$ volume increase—far above the projected 20%.
+- **Recommendation:** **Reject** the 10% across-the-board price cut unless elasticity pilots prove volume rises over 33.3%.
+
+<Result expr="pct_change(50 * (200 - 120) / 100, 60 * (200*0.90 - 120) / 100)" value={-10.0} unit="%" />
+
+<Result expr="pct_change(60, 80)" value={33.33} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="4. Recovering mid-case from a decimal slip on payback" time="3 min" difficulty="easy">
+
+**Context:** In a live case for **Indravati Retail Mart**, a store upgrade costs **₹4.80 crore** capex and adds **₹16.0 lakh/month** (₹0.16 crore/month) in incremental store EBITDA. Under time pressure, you accidentally say *"Payback is 3 months"*. The interviewer raises an eyebrow and says: *"Wait—check your units on that payback."*
+
+**Step 1: Acknowledge, fix the unit mismatch immediately, and re-calculate.**
+- Convert both numerator and denominator into the **same unit** (₹ lakh or ₹ crore):
+- Capex = $₹4.80\text{ crore} = ₹480\text{ lakh}$.
+- Corrected payback = $\frac{480\text{ lakh}}{16\text{ lakh/month}} = 30.0\text{ months}$ (2.5 years).
+
+**Step 2: Deliver the calm 2-sentence recovery.**
+- *"Thank you—I dropped a decimal converting crore to lakh. ₹4.80 crore is ₹480 lakh, divided by ₹16 lakh/month gives a **30-month payback**, not 3 months. Against management's 24-month payback hurdle, this upgrade fails unless we cut capex by 20% (to ₹3.84 crore) or raise monthly lift to ₹20 lakh."*
+
+<Result expr="4.8 / 0.16" value={30.0} unit="months" />
+
+</WorkedExample>
+
+<WorkedExample title="5. Self-grading a practice case with the 5-criterion scorecard" time="3 min" difficulty="easy">
+
+**Context:** You just completed a practice market-entry case for **Nilgiri Coffee Roasters** (fictional run) and graded yourself from 1 to 5 on a 5-criterion scorecard (using the general case rubric weights from `case-01`):
+- Structure (weight **20%**): **4 / 5**
+- Quantitative (weight **25%**): **3 / 5** (one rounding slip)
+- Insight & synthesis (weight **25%**): **4 / 5**
+- Communication (weight **15%**): **5 / 5** (crisp 30-sec close)
+- Business judgement (weight **15%**): **4 / 5**
+
+**Step 1: Compute your weighted overall score (out of 5.0, and as a percentage).**
+- Weighted score = $(0.20 \times 4) + (0.25 \times 3) + (0.25 \times 4) + (0.15 \times 5) + (0.15 \times 4) = 0.80 + 0.75 + 1.00 + 0.75 + 0.60 = 3.90\text{ / 5.0}$.
+- Percentage score = $\frac{3.90}{5.0} \times 100 = 78.0\%$.
+
+**Step 2: Action from the scorecard.**
+- Quantitative (25% weight) was your lowest bucket (3/5) and pulled your score below 80%. Before attempting `case-03`, drill 10 mental-maths conversions (lakh/crore and percentage bridges).
+
+<Result expr="0.20*4 + 0.25*3 + 0.25*4 + 0.15*5 + 0.15*4" value={3.9} unit="/ 5" />
+
+<Result expr="pct(3.9, 5.0)" value={78.0} unit="%" />
+
+</WorkedExample>
+
+## Common mistakes
+
+<Callout type="mistake" title="Giving a chronological travelogue instead of a recommendation">
+Saying *"First we looked at revenue, then we checked raw material costs, then we calculated channel mix, and therefore I think..."* forces a busy partner to wait 90 seconds for the answer. Put the decision in Sentence 1, then give the 3 reasons.
+</Callout>
+
+- **Data-fishing in Phase 1:** Asking for historical P&L lines or competitor pricing during Clarifying Questions—use Phase 1 solely to align on objective, scope, and business model.
+- **Silent mental maths:** Going quiet for a minute while crunching numbers on paper makes the interviewer unsure whether you are stuck or solving. Narrate your equation and intermediate numbers.
+- **Ignoring the "so what" after a calculation:** Finishing a number (*"EBITDA margin is 14%"*) and stopping cold instead of stating what it implies for the next branch of the tree.
+- **Getting defensive on pushback:** Treating an interviewer's hint (*"Have you considered working capital?"* or *"Check that decimal"*) as criticism rather than free help.
+
+## Practice questions
+
+Drill case pacing, clarifying questions, unit-safe case maths, exhibit reading, and recommendation structure across these 15 questions.
+
+<PracticeSet lesson="m3-case-delivery" />
+
+## Mini quiz
+
+Test your case-delivery instincts under timed conditions.
+
+<MiniQuiz lesson="m3-case-delivery" />
+
+## L3 Interview angle
+
+At Preferred Square, case interviews test whether a senior consultant could put you in front of a client team tomorrow. On a standard 5-criterion case rubric (such as `case-01`, where **Communication** and **Insight & synthesis** together carry 40% alongside **Quantitative 25%**, **Structure 20%**, and **Business judgement 15%**), delivery counts just as much as raw maths. Practice your delivery end-to-end on the 15 cases in `/cases/` (`case-01` through `case-15`) with a spoken timer: state your formula aloud before every calculation, give the insight before the numbers on every exhibit, and deliver every final recommendation in 30 seconds flat.
+
+<InterviewAngle lesson="m3-case-delivery" />
+
+## Further reading
+
+Use these consulting case resources alongside the 15 interactive practice cases in `/cases/`.
+
+<FurtherReading items={[
+  { link: "case-interview-vc", note: "Victor Cheng's Look Over My Shoulder concepts: hypothesis-led synthesis and case maths" },
+  { link: "preplounge", note: "Interactive case pacing drills, exhibit interpretation, and peer practice tips" },
+  { link: "minto-pyramid", note: "Answer-first synthesis and 30-second executive recommendation structure" },
+  { link: "cfi-resources", note: "Financial ratios, margin bridges, and business-judgement fundamentals" }
+]} />

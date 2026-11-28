@@ -1,0 +1,706 @@
+{
+  "lesson": "m8-pandas-revision",
+  "module": "m8",
+  "practice": [
+    {
+      "id": "m8-pandas-revision-p01",
+      "module": "m8",
+      "topic": "filtering-vectorized",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "pandas",
+      "question": "Filter `portfolio_companies` to companies in `stage == 'Growth'` and set `result` to the sum of `invested_cr` as an integer.",
+      "hint": "Use boolean indexing `portfolio_companies['stage'] == 'Growth'` and `.sum()`.",
+      "solutionSteps": [
+        "Filter rows where `portfolio_companies['stage'] == 'Growth'`.",
+        "Sum the `invested_cr` column and cast to `int`."
+      ],
+      "commonMistake": "Using Python `and` or looping with `iterrows()` instead of vectorized boolean indexing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "filtering",
+        "vectorized"
+      ],
+      "answer": "f = portfolio_companies[portfolio_companies['stage'] == 'Growth']\nresult = int(f['invested_cr'].sum())",
+      "expected": 880
+    },
+    {
+      "id": "m8-pandas-revision-p02",
+      "module": "m8",
+      "topic": "sorting-dedup",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "pandas",
+      "question": "Drop exact duplicate rows in `monthly_kpis`, filter to `month == '2026-06'`, sort by `revenue_cr` descending, and set `result` to a list of `[company_id, revenue_cr]` (with `company_id` as `int` and `revenue_cr` as `float`) for the top 3 companies.",
+      "hint": "Chain `.drop_duplicates()`, filter `month`, `.sort_values('revenue_cr', ascending=False).head(3)`, and convert `company_id` to `int`.",
+      "solutionSteps": [
+        "Deduplicate `monthly_kpis` with `.drop_duplicates()`.",
+        "Filter `month == '2026-06'`, sort by `revenue_cr` descending, and take `.head(3)`.",
+        "Return `[[int(r[0]), float(r[1])] for r in top[['company_id', 'revenue_cr']].values]`."
+      ],
+      "commonMistake": "Calling `.values.tolist()` on mixed int+float columns turns `company_id` into `float` (`8.0`); explicitly cast `int` when integer IDs are expected.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "dedup",
+        "sort"
+      ],
+      "answer": "k = monthly_kpis.drop_duplicates()\ntop = k[k['month'] == '2026-06'].sort_values('revenue_cr', ascending=False).head(3)\nresult = [[int(r[0]), float(r[1])] for r in top[['company_id', 'revenue_cr']].values]",
+      "expected": [
+        [
+          8,
+          66.58
+        ],
+        [
+          6,
+          65.04
+        ],
+        [
+          3,
+          49.22
+        ]
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-p03",
+      "module": "m8",
+      "topic": "groupby-agg",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "pandas",
+      "question": "Drop rows in `deals` where `value_cr` is missing (`NaN`), then group by `owner_analyst` to compute deal `count` and total `value_cr` (`sum`, rounded to 1 decimal). Set `result` to `[owner_analyst, count, sum]` rows sorted by `sum` descending then `owner_analyst`.",
+      "hint": "Use `dropna(subset=['value_cr'])` then `.groupby('owner_analyst')['value_cr'].agg(['count', 'sum'])`.",
+      "solutionSteps": [
+        "Drop rows with NULL `value_cr` via `deals.dropna(subset=['value_cr'])`.",
+        "Group by `owner_analyst` and apply `.agg(['count', 'sum'])` on `value_cr`.",
+        "Reset index, sort by `sum` descending then `owner_analyst` ascending, and format rows."
+      ],
+      "commonMistake": "Calling `.agg({'value_cr': 'count'})` before `dropna` would have different counts if `size` vs `count` were confused; `dropna` first makes the sample explicit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "groupby",
+        "agg",
+        "dropna"
+      ],
+      "answer": "d = deals.dropna(subset=['value_cr'])\ng = d.groupby('owner_analyst')['value_cr'].agg(['count', 'sum']).reset_index().sort_values(['sum', 'owner_analyst'], ascending=[False, True])\nresult = [[r[0], int(r[1]), round(float(r[2]), 1)] for r in g.values]",
+      "expected": [
+        [
+          "Dev Malhotra",
+          10,
+          2570.8
+        ],
+        [
+          "Sana Qureshi",
+          8,
+          1867.4
+        ],
+        [
+          "Neha Kapoor",
+          9,
+          1689.0
+        ],
+        [
+          "Rohit Bansal",
+          9,
+          1575.1
+        ]
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-p04",
+      "module": "m8",
+      "topic": "vectorized-ratio",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "pandas",
+      "question": "After dropping duplicates in `monthly_kpis`, compute vectorized `ebitda_margin_pct = ebitda_cr * 100 / revenue_cr`. For months starting with `'2025-'`, set `result` to `[company_id, avg_margin]` (rounded to 1 decimal) sorted by `company_id`.",
+      "hint": "Compute the new column vectorized, filter `k['month'].str.startswith('2025-')`, and groupby `company_id`.",
+      "solutionSteps": [
+        "Deduplicate `monthly_kpis` and create `ebitda_margin_pct` using vectorized division.",
+        "Filter to `month.str.startswith('2025-')`.",
+        "Group by `company_id`, take `.mean().round(1)`, and format as `[int, float]` pairs."
+      ],
+      "commonMistake": "Writing a `for` loop or `.apply(lambda row: ..., axis=1)` when vectorized column arithmetic is 100x faster and cleaner.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "vectorized",
+        "groupby"
+      ],
+      "answer": "k = monthly_kpis.drop_duplicates().copy()\nk['ebitda_margin_pct'] = k['ebitda_cr'] * 100 / k['revenue_cr']\ng = k[k['month'].str.startswith('2025-')].groupby('company_id')['ebitda_margin_pct'].mean().round(1).reset_index().sort_values('company_id')\nresult = [[int(r[0]), float(r[1])] for r in g.values]",
+      "expected": [
+        [
+          1,
+          16.5
+        ],
+        [
+          2,
+          6.6
+        ],
+        [
+          3,
+          17.0
+        ],
+        [
+          4,
+          25.4
+        ],
+        [
+          5,
+          21.3
+        ],
+        [
+          6,
+          21.3
+        ],
+        [
+          7,
+          19.2
+        ],
+        [
+          8,
+          10.7
+        ],
+        [
+          9,
+          23.3
+        ],
+        [
+          10,
+          -5.8
+        ],
+        [
+          11,
+          26.5
+        ],
+        [
+          12,
+          7.6
+        ]
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-p05",
+      "module": "m8",
+      "topic": "left-merge-anti-join",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "pandas",
+      "question": "Perform a left `merge` from `portfolio_companies` to `customers` on `company_id` to find companies with **no customers**. Set `result` to `[company_id, name]` sorted by `company_id`.",
+      "hint": "Use `how='left'` and filter where `customer_id.isna()`.",
+      "solutionSteps": [
+        "Merge `portfolio_companies[['company_id', 'name']]` with `customers[['company_id', 'customer_id']]` using `how='left'`.",
+        "Keep rows where `m['customer_id'].isna()`.",
+        "Sort by `company_id` and return `[int(company_id), name]` pairs."
+      ],
+      "commonMistake": "Using default `how='inner'` in `pd.merge`, which drops unmatched companies before `.isna()` can catch them.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "merge",
+        "anti-join"
+      ],
+      "answer": "m = portfolio_companies[['company_id', 'name']].merge(customers[['company_id', 'customer_id']], on='company_id', how='left')\nmissing = m[m['customer_id'].isna()][['company_id', 'name']].sort_values('company_id')\nresult = [[int(r[0]), r[1]] for r in missing.values]",
+      "expected": [
+        [
+          6,
+          "Rajdhani Freight Tech"
+        ],
+        [
+          8,
+          "Trident Solar"
+        ],
+        [
+          11,
+          "Malabar Spices Co"
+        ]
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-p06",
+      "module": "m8",
+      "topic": "pivot-table",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "pandas",
+      "question": "Deduplicate `transactions`, filter to `status == 'Success'`, and build a `pivot_table` counting `txn_id` by `product` (index) and `status` (columns). Set `result` to `[product, count]` sorted alphabetically by `product`.",
+      "hint": "Use `pivot_table(index='product', columns='status', values='txn_id', aggfunc='count')` (note: using `txn_id` instead of `amount_inr` avoids skipping the NULL `amount_inr` rows!).",
+      "solutionSteps": [
+        "Deduplicate `transactions` and filter `status == 'Success'`.",
+        "Build `pivot_table` with `values='txn_id'` and `aggfunc='count'` so rows with NULL `amount_inr` are still counted.",
+        "Reset index, sort by `product`, and return `[product, int(count)]`."
+      ],
+      "commonMistake": "Passing `values='amount_inr'` with `aggfunc='count'`, which silently skips rows where `amount_inr` is `NaN`.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "pivot_table",
+        "nulls"
+      ],
+      "answer": "t = transactions.drop_duplicates()\nt = t[t['status'] == 'Success']\npv = t.pivot_table(index='product', columns='status', values='txn_id', aggfunc='count').reset_index().sort_values('product')\nresult = [[r[0], int(r[1])] for r in pv.values]",
+      "expected": [
+        [
+          "Add-on",
+          694
+        ],
+        [
+          "Premium",
+          711
+        ],
+        [
+          "Standard",
+          724
+        ],
+        [
+          "Starter",
+          693
+        ]
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-p07",
+      "module": "m8",
+      "topic": "datetime",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "pandas",
+      "question": "Parse `customers['signup_date']` with `pd.to_datetime`, extract the `YYYY-MM` period string, and count signups per month in `2025`. Set `result` to `[ym, count]` sorted chronologically by `ym`.",
+      "hint": "Use `pd.to_datetime(...).dt.to_period('M').astype(str)` and filter `.str.startswith('2025-')`.",
+      "solutionSteps": [
+        "Convert `signup_date` to datetime with `pd.to_datetime`.",
+        "Extract year-month via `.dt.to_period('M').astype(str)`.",
+        "Filter `2025-` rows, groupby `ym`, count with `.size()`, and sort."
+      ],
+      "commonMistake": "Using `.dt.month` alone, which merges Jan 2024, Jan 2025, and Jan 2026 together.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "datetime",
+        "groupby"
+      ],
+      "answer": "c = customers.copy()\nc['ym'] = pd.to_datetime(c['signup_date']).dt.to_period('M').astype(str)\ng = c[c['ym'].str.startswith('2025-')].groupby('ym').size().reset_index(name='n').sort_values('ym')\nresult = [[r[0], int(r[1])] for r in g.values]",
+      "expected": [
+        [
+          "2025-01",
+          9
+        ],
+        [
+          "2025-02",
+          9
+        ],
+        [
+          "2025-03",
+          8
+        ],
+        [
+          "2025-04",
+          4
+        ],
+        [
+          "2025-05",
+          8
+        ],
+        [
+          "2025-06",
+          10
+        ],
+        [
+          "2025-07",
+          7
+        ],
+        [
+          "2025-08",
+          3
+        ],
+        [
+          "2025-09",
+          5
+        ],
+        [
+          "2025-10",
+          8
+        ],
+        [
+          "2025-11",
+          6
+        ],
+        [
+          "2025-12",
+          3
+        ]
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-p08",
+      "module": "m8",
+      "topic": "resample",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "pandas",
+      "question": "Deduplicate `transactions`, keep `status == 'Success'` and non-null `amount_inr`, parse `txn_date` as datetime index, and `resample('QE')['amount_inr'].sum()`. Set `result` to the **last 4 quarters** as `[date_str, total_inr]` (`YYYY-MM-DD`, rounded to 0 decimals).",
+      "hint": "Set datetime index via `.set_index('txn_dt')`, call `.resample('QE')['amount_inr'].sum().round(0)`, and slice `[-4:]`.",
+      "solutionSteps": [
+        "Deduplicate `transactions` and filter `status == 'Success'` with `amount_inr.notna()`.",
+        "Parse `txn_date` with `pd.to_datetime` and set it as index.",
+        "Call `.resample('QE')['amount_inr'].sum().round(0)` and return the last 4 `[str(idx.date()), float(val)]` entries."
+      ],
+      "commonMistake": "Using deprecated `'Q'` instead of `'QE'` in modern pandas, or forgetting to deduplicate `transactions` first.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 180,
+      "tags": [
+        "datetime",
+        "resample"
+      ],
+      "answer": "t = transactions.drop_duplicates()\nt = t[(t['status'] == 'Success') & (t['amount_inr'].notna())].copy()\nt['txn_dt'] = pd.to_datetime(t['txn_date'])\nm = t.set_index('txn_dt').resample('QE')['amount_inr'].sum().round(0)\nresult = [[str(idx.date()), float(val)] for idx, val in m.items()][-4:]",
+      "expected": [
+        [
+          "2025-09-30",
+          14624913.0
+        ],
+        [
+          "2025-12-31",
+          15441727.0
+        ],
+        [
+          "2026-03-31",
+          13379563.0
+        ],
+        [
+          "2026-06-30",
+          12171827.0
+        ]
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-p09",
+      "module": "m8",
+      "topic": "missing-data-ffill",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "pandas",
+      "question": "Deduplicate `monthly_kpis`, sort by `['company_id', 'month']`, and forward-fill missing `cash_cr` **within each company** (`groupby('company_id')['cash_cr'].ffill()`). Set `result` to the sum of the filled `cash_cr` column rounded to 2 decimals.",
+      "hint": "Sort by `['company_id', 'month']` BEFORE calling `.groupby('company_id')['cash_cr'].ffill()`.",
+      "solutionSteps": [
+        "Drop duplicates and sort `monthly_kpis` by `['company_id', 'month']`.",
+        "Group by `company_id` and apply `.ffill()` on `cash_cr` so one company's cash never leaks into the next company.",
+        "Sum the filled series and round to 2 decimals."
+      ],
+      "commonMistake": "Calling `.ffill()` directly on the ungrouped DataFrame, which fills company B's January missing value with company A's June cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "missing-data",
+        "ffill"
+      ],
+      "answer": "k = monthly_kpis.drop_duplicates().sort_values(['company_id', 'month']).copy()\nk['cash_filled'] = k.groupby('company_id')['cash_cr'].ffill()\nresult = float(round(k['cash_filled'].sum(), 2))",
+      "expected": 29808.67
+    },
+    {
+      "id": "m8-pandas-revision-p10",
+      "module": "m8",
+      "topic": "outliers-clip",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "pandas",
+      "question": "Take deduplicated `Success` transactions with non-null `amount_inr`. Winsorize (`clip`) `amount_inr` at its 5th and 95th percentiles (`quantile(0.05)` and `quantile(0.95)`), and set `result` to the clipped mean rounded to 2 decimals.",
+      "hint": "Compute `lo, hi = s.quantile(0.05), s.quantile(0.95)`, then `s.clip(lo, hi).mean()`.",
+      "solutionSteps": [
+        "Deduplicate `transactions` and select `amount_inr` where `status == 'Success'` and non-null.",
+        "Find `lo = s.quantile(0.05)` and `hi = s.quantile(0.95)`.",
+        "Apply `s.clip(lo, hi).mean()` and round to 2 decimals."
+      ],
+      "commonMistake": "Dropping outliers with boolean filtering instead of winsorizing with `.clip()`, which shrinks sample size and biases totals.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 150,
+      "tags": [
+        "outliers",
+        "clip"
+      ],
+      "answer": "t = transactions.drop_duplicates()\ns = t.loc[(t['status'] == 'Success') & (t['amount_inr'].notna()), 'amount_inr']\nlo, hi = s.quantile(0.05), s.quantile(0.95)\nresult = float(round(s.clip(lo, hi).mean(), 2))",
+      "expected": 43998.96
+    },
+    {
+      "id": "m8-pandas-revision-p11",
+      "module": "m8",
+      "topic": "melt-pivot",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "pandas",
+      "question": "Group `deals` by `['stage', 'deal_type']` count, pivot `stage` as index and `deal_type` as columns (`fillna(0)`), then `melt` back to long format (`reset_index().melt(id_vars='stage', value_name='n')`). Set `result` to the total `n` for `stage == 'Closed'` as an integer.",
+      "hint": "Use `.groupby(['stage', 'deal_type']).size().unstack(fill_value=0)` (or `.pivot(...)`), then `.reset_index().melt(...)`.",
+      "solutionSteps": [
+        "Aggregate counts by `['stage', 'deal_type']` and pivot wide with `fillna(0)`.",
+        "Reset index and `.melt(id_vars='stage', value_name='n')` back to long format.",
+        "Filter `stage == 'Closed'` and sum `n` as `int`."
+      ],
+      "commonMistake": "Forgetting `reset_index()` before `.melt()`, which loses the `stage` index column.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 180,
+      "tags": [
+        "pivot",
+        "melt"
+      ],
+      "answer": "pv = deals.groupby(['stage', 'deal_type']).size().unstack(fill_value=0).reset_index()\nmelted = pv.melt(id_vars='stage', var_name='deal_type', value_name='n')\nresult = int(melted.loc[melted['stage'] == 'Closed', 'n'].sum())",
+      "expected": 11
+    },
+    {
+      "id": "m8-pandas-revision-p12",
+      "module": "m8",
+      "topic": "dedup-subset-merge",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "pandas",
+      "question": "Deduplicate `customers` by `email` keeping the **earliest** registration (`sort_values(['signup_date', 'customer_id']).drop_duplicates(subset=['email'], keep='first')`), then inner-merge with deduplicated `'Success'` `transactions`. Set `result` to the count of unique paying `customer_id`s (`int`).",
+      "hint": "Sort `customers` before `drop_duplicates(subset=['email'], keep='first')`, then merge on `customer_id` and call `.nunique()`.",
+      "solutionSteps": [
+        "Sort `customers` by `['signup_date', 'customer_id']` and call `.drop_duplicates(subset=['email'], keep='first')`.",
+        "Deduplicate `transactions` and filter `status == 'Success'`.",
+        "Merge on `customer_id` and compute `int(m['customer_id'].nunique())`."
+      ],
+      "commonMistake": "Calling `drop_duplicates(subset=['email'])` without sorting first, or merging before deduplicating `customers`.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 180,
+      "tags": [
+        "dedup",
+        "merge"
+      ],
+      "answer": "t = transactions.drop_duplicates()\nt = t[t['status'] == 'Success']\nc = customers.sort_values(['signup_date', 'customer_id']).drop_duplicates(subset=['email'], keep='first')\nm = c.merge(t, on='customer_id', how='inner')\nresult = int(m['customer_id'].nunique())",
+      "expected": 283
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m8-pandas-revision-q01",
+      "module": "m8",
+      "topic": "fillna-value-counts",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "pandas",
+      "question": "Replace missing `city` values in `customers` with `'Unknown'`, count customers per city with `value_counts()`, and set `result` to the top 3 `[city, count]` pairs.",
+      "hint": "Chain `customers['city'].fillna('Unknown').value_counts().head(3)`.",
+      "solutionSteps": [
+        "Fill missing `city` values using `.fillna('Unknown')`.",
+        "Call `.value_counts().head(3)` and convert to `[[idx, int(val)], ...]`."
+      ],
+      "commonMistake": "Calling `.value_counts()` without `.fillna('Unknown')` or `dropna=False`, which silently drops the 18 missing-city customers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "fillna",
+        "value_counts"
+      ],
+      "answer": "vc = customers['city'].fillna('Unknown').value_counts().head(3)\nresult = [[idx, int(val)] for idx, val in vc.items()]",
+      "expected": [
+        [
+          "Pune",
+          38
+        ],
+        [
+          "Kolkata",
+          34
+        ],
+        [
+          "Hyderabad",
+          33
+        ]
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-q02",
+      "module": "m8",
+      "topic": "pct-change",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "pandas",
+      "question": "Deduplicate `monthly_kpis`, filter to `company_id == 2`, sort by `month`, and compute `pct_change() * 100` on `revenue_cr`. Set `result` to the `2026-06` MoM growth percent rounded to 2 decimals.",
+      "hint": "Sort by `month` before `.pct_change()`, then look up `month == '2026-06'`.",
+      "solutionSteps": [
+        "Filter `company_id == 2`, drop duplicates, and sort ascending by `month`.",
+        "Compute `k['revenue_cr'].pct_change() * 100`.",
+        "Extract the `2026-06` value and round to 2 decimals."
+      ],
+      "commonMistake": "Forgetting `.sort_values('month')` before `.pct_change()`, or filtering to `2026-06` before calling `.pct_change()`.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": [
+        "time-series",
+        "pct_change"
+      ],
+      "answer": "k = monthly_kpis.drop_duplicates()\nk = k[k['company_id'] == 2].sort_values('month').copy()\nk['mom_pct'] = k['revenue_cr'].pct_change() * 100\nresult = float(round(k.loc[k['month'] == '2026-06', 'mom_pct'].iloc[0], 2))",
+      "expected": 1.57
+    },
+    {
+      "id": "m8-pandas-revision-q03",
+      "module": "m8",
+      "topic": "median-filtering",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "pandas",
+      "question": "In `deals`, exclude `stage == 'Dropped'` and missing `value_cr` rows, then set `result` to the median `value_cr` rounded to 2 decimals.",
+      "hint": "Filter `deals['stage'] != 'Dropped'` and `.dropna(subset=['value_cr'])`, then call `.median()`.",
+      "solutionSteps": [
+        "Filter `deals` where `stage != 'Dropped'` and `value_cr.notna()`.",
+        "Compute `round(float(d['value_cr'].median()), 2)`."
+      ],
+      "commonMistake": "Filling missing `value_cr` with `0` before taking the median, which artificially pulls the median downward.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "filtering",
+        "median"
+      ],
+      "answer": "d = deals[(deals['stage'] != 'Dropped') & (deals['value_cr'].notna())]\nresult = float(round(d['value_cr'].median(), 2))",
+      "expected": 205.2
+    },
+    {
+      "id": "m8-pandas-revision-q04",
+      "module": "m8",
+      "topic": "groupby-cumsum",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "pandas",
+      "question": "Deduplicate `monthly_kpis`, sort by `['company_id', 'month']`, and compute cumulative `ebitda_cr` per company with `.groupby('company_id')['ebitda_cr'].cumsum()`. Filter to `2026-06`, sort by cumulative EBITDA descending, and set `result` to `[company_id, cum_ebitda]` (2 decimals) for the top 3.",
+      "hint": "Sort by `['company_id', 'month']` before `groupby('company_id')['ebitda_cr'].cumsum()`.",
+      "solutionSteps": [
+        "Deduplicate and sort `monthly_kpis` by `['company_id', 'month']`.",
+        "Compute `cum_ebitda = k.groupby('company_id')['ebitda_cr'].cumsum()`.",
+        "Filter `month == '2026-06'`, sort descending, take top 3, and return `[int(id), round(float(val), 2)]`."
+      ],
+      "commonMistake": "Calling `.cumsum()` without `.groupby('company_id')`, which adds one company's EBITDA onto the previous company.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 150,
+      "tags": [
+        "groupby",
+        "cumsum"
+      ],
+      "answer": "k = monthly_kpis.drop_duplicates().sort_values(['company_id', 'month']).copy()\nk['cum_ebitda'] = k.groupby('company_id')['ebitda_cr'].cumsum()\ntop = k[k['month'] == '2026-06'].sort_values('cum_ebitda', ascending=False).head(3)\nresult = [[int(r[0]), round(float(r[1]), 2)] for r in top[['company_id', 'cum_ebitda']].values]",
+      "expected": [
+        [
+          6,
+          322.13
+        ],
+        [
+          3,
+          211.25
+        ],
+        [
+          8,
+          182.01
+        ]
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-q05",
+      "module": "m8",
+      "topic": "groupby-size-vs-count",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In pandas, what is the difference between `df.groupby('segment').size()` and `df.groupby('segment').count()`?",
+      "options": [
+        "`.size()` returns a Series of total row counts per group including `NaN`s; `.count()` returns non-`NaN` counts for every column",
+        "`.count()` includes `NaN` values while `.size()` excludes them",
+        "`.size()` returns memory usage in bytes while `.count()` returns row counts",
+        "There is no difference; both return identical single-column Series"
+      ],
+      "correctIndex": 0,
+      "hint": "Think of `.size()` as SQL `COUNT(*)` and `.count()` as SQL `COUNT(col)` across all columns.",
+      "solutionSteps": [
+        "`.groupby('segment').size()` counts every row in each group regardless of `NaN` values and returns a single Series.",
+        "`.groupby('segment').count()` counts only non-`NaN` entries separately for each remaining column and returns a DataFrame."
+      ],
+      "commonMistake": "Using `.groupby('segment')['city'].count()` when `city` has `NaN`s, accidentally undercounting customers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "groupby",
+        "nulls"
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-q06",
+      "module": "m8",
+      "topic": "loc-vs-iloc",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "After filtering `df2 = df[df['stage'] == 'Growth']`, what is the difference between `df2.loc[0:2]` and `df2.iloc[0:2]`?",
+      "options": [
+        "`.loc[0:2]` slices by **index labels** (inclusive of 2, and may miss rows if index labels are non-contiguous); `.iloc[0:2]` slices the **first 2 positional rows** (exclusive of 2)",
+        "Both return the exact same first 2 rows",
+        "`.loc[0:2]` returns 2 rows while `.iloc[0:2]` returns 3 rows",
+        "`.iloc` works only on column names while `.loc` works only on numbers"
+      ],
+      "correctIndex": 0,
+      "hint": "`l` = label (inclusive end), `i` = integer position (Python half-open `[0, 2)`).",
+      "solutionSteps": [
+        "`.loc` selects by label and includes both endpoints (`0, 1, 2` if those labels exist in `df2.index`).",
+        "`.iloc` selects by 0-based integer position and excludes the end (`0, 1`)."
+      ],
+      "commonMistake": "Using `.loc[0]` after filtering rows, raising a `KeyError` because label `0` was filtered out.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "loc",
+        "iloc"
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-q07",
+      "module": "m8",
+      "topic": "settingwithcopy",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does `k = df[df['company_id'] == 1]; k['new_col'] = 5` trigger `SettingWithCopyWarning`, and what is the clean fix?",
+      "options": [
+        "Pandas cannot add integer columns to a filtered DataFrame; convert to list first",
+        "Chained indexing (`df[...][...]`) may return a view or copy ambiguously; add `.copy()` after filtering (`df[...].copy()`) or assign via `df.loc[mask, 'new_col'] = 5`",
+        "You must call `df.reset_index()` before assigning any column",
+        "It only happens when `new_col` already exists"
+      ],
+      "correctIndex": 1,
+      "hint": "Use explicit `.copy()` when creating an independent slice, or `.loc[row_mask, col]` when modifying in place.",
+      "solutionSteps": [
+        "Filtering `df[mask]` returns a DataFrame that may share memory with `df` or be a copy, making subsequent mutation ambiguous.",
+        "Using `.copy()` or single-step `.loc[mask, col] = ...` eliminates the ambiguity and warning."
+      ],
+      "commonMistake": "Ignoring `SettingWithCopyWarning` and finding that edits silently failed to stick on the target DataFrame.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "best-practice"
+      ]
+    },
+    {
+      "id": "m8-pandas-revision-q08",
+      "module": "m8",
+      "topic": "concat-vs-merge",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You receive `txns_q1.csv` and `txns_q2.csv` with identical columns and want to stack them vertically into one table. Which pandas function should you use?",
+      "options": [
+        "`pd.merge(txns_q1, txns_q2, how='outer')`",
+        "`pd.concat([txns_q1, txns_q2], ignore_index=True)`",
+        "`txns_q1.join(txns_q2)`",
+        "`pd.pivot_table([txns_q1, txns_q2])`"
+      ],
+      "correctIndex": 1,
+      "hint": "Stacking rows with identical columns = SQL `UNION ALL` = `pd.concat(..., ignore_index=True)`.",
+      "solutionSteps": [
+        "`pd.merge` and `.join` combine tables **horizontally** on shared key columns (like SQL `JOIN`).",
+        "`pd.concat([df1, df2], ignore_index=True)` stacks rows **vertically** (axis=0) and resets the row index cleanly."
+      ],
+      "commonMistake": "Using `pd.merge` to stack monthly files with identical schemas, or forgetting `ignore_index=True` so row indices duplicate `0..N`.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "concat",
+        "merge"
+      ]
+    }
+  ]
+}

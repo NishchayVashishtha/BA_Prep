@@ -1,0 +1,78 @@
+{
+  "lesson": "m6-seating-arrangements",
+  "module": "m6",
+  "questions": [
+    {
+      "id": "m6-seating-arrangements-i01",
+      "category": "technical",
+      "question": "You are given a 6-person mixed-facing circular arrangement with two additional attributes (department and city). Walk me through how you set up your scratch paper before solving.",
+      "whatInterviewerIsTesting": "Whether you separate spatial skeleton, facing direction, and attribute mapping systematically rather than juggling everything mentally.",
+      "modelAnswer": "I draw a 6-spoke circle numbered 0 to 5 clockwise with two blank lines per spoke—one for Name, one for Department/City—plus an inward or outward arrow slot. I jot down pure negative or pairing clues in a short margin list. Then I place the strongest anchor clue first (such as someone facing the centre opposite another person), mark arrows explicitly on every placed seat, and branch into Case 1 and Case 2 side-by-side if a clue forks.",
+      "followUps": [
+        {
+          "q": "How do you avoid flipping left and right under pressure on mixed-facing seats?",
+          "a": "I translate every arrow immediately: inward arrow = left is clockwise; outward arrow = left is anti-clockwise. Before placing any relative clue, I check the reference person's arrow first."
+        }
+      ],
+      "commonMistakes": [
+        "Starting to place relative clues before drawing a numbered skeleton.",
+        "Leaving facing directions unwritten and guessing them later."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m6-seating-arrangements-i02",
+      "category": "case",
+      "question": "Suppose your first pass on a constraint-allocation problem leaves two valid arrangements that satisfy every rule. What do you do in an OA versus in a client project?",
+      "whatInterviewerIsTesting": "Whether you distinguish genuinely underdetermined systems from solver errors, and how you communicate residual ambiguity.",
+      "modelAnswer": "First, I re-read every clue once to ensure I didn't miss a negative constraint ('not adjacent') or a 'who/and' binding. If two arrangements truly survive, in an OA I check whether the asked question has the same answer across both cases—often a shared relationship still holds uniquely. In a client engagement, I present both valid allocations, highlight the exact missing constraint that differentiates them, and ask the stakeholder to pick a tie-breaker rule.",
+      "followUps": [
+        {
+          "q": "What if one question asks 'Who sits opposite A?' and the two valid cases give different people?",
+          "a": "In an OA, that signals either 'Cannot be determined' is the right option or I misread a clue—so I re-check the wording of 'immediate' vs general adjacency."
+        }
+      ],
+      "commonMistakes": [
+        "Picking one of the two valid cases arbitrarily without checking if the question depends on the difference.",
+        "Missing subtle constraints like 'exactly two face outside'."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m6-seating-arrangements-i03",
+      "category": "technical",
+      "question": "A colleague gives you a scheduling summary: 'Priya is scheduled after Rohit, who is two slots before Meera, and sits immediately before Dev.' How do you parse the pronouns and order?",
+      "whatInterviewerIsTesting": "Precision with natural-language logic ('who' vs 'and')—critical when converting client requirements into rules or SQL/code.",
+      "modelAnswer": "In standard grammar, 'who' binds to the immediately preceding noun (Rohit), whereas 'and' binds back to the main subject (Priya). So: (1) Priya is after Rohit; (2) Rohit is two slots before Meera (one slot between Rohit and Meera); and (3) Priya sits immediately before Dev. That fixes Rohit -> _ -> Meera and Priya -> Dev, with Priya somewhere after Rohit. If a requirement in real project specs has nested clauses like this, I confirm the pronoun target explicitly in writing.",
+      "followUps": [
+        {
+          "q": "Why does this matter outside aptitude tests?",
+          "a": "Business requirements and SLA contracts often contain ambiguous 'who/which/and' clauses; misbinding them creates wrong dashboard filters or allocation rules."
+        }
+      ],
+      "commonMistakes": [
+        "Binding 'and sits immediately before Dev' to Meera instead of Priya.",
+        "Treating 'two slots before' as leaving two empty slots in between instead of step distance 2."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m6-seating-arrangements-i04",
+      "category": "fit",
+      "question": "How is solving a multi-parameter seating arrangement similar to work you would do as a Business Analyst at an advisory firm?",
+      "whatInterviewerIsTesting": "Whether you can connect structured logical reasoning to real BA tasks like resource staffing, cohort segmentation, or data reconciliation.",
+      "modelAnswer": "Every multi-parameter seating puzzle is an exercise in constraint satisfaction: combining hard rules, exclusions, and cross-table mappings without dropping edge cases. As a BA, you do the same when mapping client teams to deliverables under availability constraints, reconciling mismatched datasets across finance and ops, or verifying that an allocation model satisfies every policy rule simultaneously.",
+      "followUps": [
+        {
+          "q": "What habit from seating puzzles carries over most directly to Excel or SQL work?",
+          "a": "Checking the final table back against every single input rule—just like running reconciliation checks on row counts and totals after a join."
+        }
+      ],
+      "commonMistakes": [
+        "Saying seating puzzles are just brainteasers unrelated to consulting.",
+        "Failing to mention verification against all constraints at the end."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

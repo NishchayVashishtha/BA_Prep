@@ -1,0 +1,218 @@
+---
+id: m3-feasibility-study
+module: m3
+title: Feasibility Studies
+priority: P0
+estMinutes: 35
+prerequisites: ["m3-investment-appraisal-framework"]
+days: [7]
+jd: "Evaluate capital projects and market initiatives through structured feasibility studies, financial modelling, and risk-adjusted recommendations"
+summary: Distinguish feasibility from commercial viability across six dimensions, structure an executive feasibility report, build ramp-up and sensitivity models, and know when a positive-NPV project still gets a No-Go.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Feasibility vs Viability:** **Feasibility** asks *"Can we technically, legally, and operationally execute this?"* **Viability** asks *"Should we—does it earn above our cost of capital after risk?"* A project needs **both** for a Go.
+- **Six core dimensions (MECE):** **Market**, **Technical**, **Operational**, **Financial**, **Regulatory**, and **Timeline & Risk**—any single red-flag gate can block the project.
+- **Report structure (6 parts):** Decision Question $\rightarrow$ Approach & Scope $\rightarrow$ Dimension Findings $\rightarrow$ Strategic Options $\rightarrow$ Clear Recommendation (Go / Conditional Go / No-Go) $\rightarrow$ Conditions & Next Steps.
+- **Financial feasibility mechanics:** Model realistic **capex**, **ramp-up utilisation** (never assume 100% on Day 1), **working capital**, **break-even occupancy**, **NPV / IRR**, and **downside sensitivities** (capex overruns + commissioning delays).
+- **Positive NPV $\neq$ automatic Go:** Regulatory blocks, unmitigable execution bottlenecks, severe downside ruin, or better alternative uses of capital can still justify a **No-Go** or **Conditional Go**.
+
+</TLDR>
+
+## Learning objectives
+
+- Distinguish technical/operational feasibility from commercial and financial viability.
+- Evaluate a proposed project systematically across six MECE feasibility dimensions: market, technical, operational, financial, regulatory, and timeline/risk.
+- Structure an executive-ready feasibility study report with explicit conditions precedent.
+- Build and interpret a financial feasibility model covering capex, ramp-up curves, break-even occupancy, NPV, and sensitivity analysis (applied to a Haryana cold-chain facility).
+- Defend a "No-Go" or "Conditional Go" recommendation even when base-case NPV is positive.
+
+## Why this matters at PS
+
+Preferred Square's Business Analyst JD explicitly lists **feasibility studies**. In advisory engagements—such as a mid-market manufacturer evaluating a new greenfield plant or a growth company weighing a cold-chain or warehousing hub—the core question is: *"Should we put ₹30 crore into this expansion?"* Before raising bank debt or equity (see <L id="m3-business-plan">Business Plan Structure</L>), decision-makers need an objective **feasibility study**. Unlike a promotional pitch deck, a feasibility study pressure-tests *what breaks first*—permits, power connections, slow ramp-up, or capex inflation—so capital is only committed when both engineering and economics clear the hurdle.
+
+## L0 Intuition
+
+Imagine a food-processing promoter who wants to build a modern cold-storage warehouse near Sonipat, Haryana.
+- **Feasibility** checks the physical and legal reality: Can you buy industrial-zoned land near NH-44? Can the local substation supply 2 MW of uninterrupted power? Can you obtain FSSAI and Pollution Control Board clearances in 6 months?
+- **Viability** checks the economics: Even if you *can* build it, will local pharma and dairy clients pay ₹1,500 per pallet-month at 80% occupancy, and does that cash flow repay the ₹25 crore investment at a 12%+ hurdle rate?
+
+A feasibility study acts like a **six-lock vault**. Even if the Financial lock spins open (+₹4 crore NPV), if the Regulatory lock or Power Supply lock is jammed shut, the door does not open—the answer is **No-Go** or **Conditional Go** until that lock clears.
+
+<Callout type="hinglish" title="Feasibility vs Viability — ekdum simple">
+Feasibility poochta hai: "Kya yeh project zameen par ban sakta hai?" (Can it be built?) Viability poochta hai: "Kya isse paisa banega aur risk control mein rahega?" (Is it worth building?) Dono pass hone par hi Go bolte hain.
+</Callout>
+
+## L1 Mechanics
+
+### 1. The Six Dimensions of a Feasibility Study
+
+Before building a complex Excel sheet, screen the project across all six MECE dimensions (building on <L id="m3-investment-appraisal-framework">Investment Appraisal Framework</L>):
+
+| Dimension | Core question | Typical Indian project checks |
+|---|---|---|
+| **1. Market** | Is there verified paying demand within target catchment radius? | Catchment volume, willingness to pay, incumbent utilisation, competitor pipeline |
+| **2. Technical** | Can the asset be engineered and built to specification at site? | Land topography, load-bearing soil, grid power/water access, refrigeration/machinery tech |
+| **3. Operational** | Can the team run it at target unit cost and uptime? | Skilled plant operators, maintenance spares, inbound/outbound logistics access, cold-chain SLAs |
+| **4. Financial** | Do project cash flows clear the hurdle rate with margin of safety? | Capex + contingency, ramp-up curve, break-even occupancy, NPV, IRR, payback, DSCR |
+| **5. Regulatory & ESG** | Are all statutory licences and land approvals attainable in time? | CLU (Change of Land Use), SPCB consent to establish/operate, fire NOC, FSSAI/sector permits |
+| **6. Timeline & Risk** | What happens if construction slips 6 months or capex rises 20%? | Critical-path Gantt milestones, EPC fixed-price contracts, sensitivity & downside stress tests |
+
+### 2. Standard 6-Part Feasibility Report Structure
+
+Whether writing a 30-page lender report or presenting a 5-slide board readout, follow this structure:
+1. **Decision Question:** Exact scope, investment size, location, and decision gate (e.g., *Go/No-Go on ₹24 cr Haryana cold-chain hub*).
+2. **Approach & Methodology:** Site visits, primary customer interviews, EPC vendor quotes, regulatory checks, and financial model assumptions.
+3. **Findings by Dimension:** Traffic-light status (Green / Amber / Red) across Market, Technical, Operational, Financial, and Regulatory tracks.
+4. **Options Evaluated:** Compare at least 2–3 alternatives (e.g., *Do nothing*, *Phased Phase-1 build*, *Full greenfield build*, or *Lease vs Build*).
+5. **Answer-First Recommendation:** Explicit **Go**, **Conditional Go**, or **No-Go** backed by NPV, IRR, payback, and break-even occupancy.
+6. **Conditions & Next Steps:** Concrete gates required before releasing full capex (e.g., *sign anchor take-or-pay LOIs for 40% capacity and lock fixed-price EPC contract*).
+
+### 3. Financial Feasibility Model Mechanics
+
+In Excel (review <L id="m2-capital-budgeting">NPV, IRR & Payback</L> and <L id="m4-excel-finance-functions">Excel Finance Functions</L>), a credible feasibility model avoids three textbook shortcuts:
+- **Realistic Ramp-Up:** Plants and warehouses rarely hit 80%–90% utilisation in Year 1. Model a phased ramp (e.g., 40% Year 1 $\rightarrow$ 60% Year 2 $\rightarrow$ 80% Year 3+) and include working-capital funding during ramp-up.
+- **Operating & EBIT Break-Even:** Calculate the exact occupancy/utilisation required to cover fixed costs (cash break-even) and fixed costs + depreciation (EBIT break-even):
+  $$\text{Break-Even Occupancy (\%)} = \frac{\text{Annual Fixed Opex (+ D\&A)}}{\text{Max Annual Contribution at 100\% Occupancy}} \times 100$$
+- **Contingency & Sensitivity Testing:** Always include a 10%–15% capex contingency and test a 2-way sensitivity table of **Capex Overrun (%) vs Ramp-Up Occupancy / Tariff (%)**.
+
+### 4. Why "Positive NPV" Can Still Be a "No-Go"
+
+Interviewers frequently ask when you would reject a project with $\text{NPV} \gt 0$. Five valid reasons:
+1. **Fatal Regulatory / Land Block:** CLU conversion or environmental clearance cannot be secured on the site.
+2. **Fragile Margin of Safety:** Base NPV is barely positive (e.g., +₹1.5 cr on a ₹50 cr outlay), and a routine 10% capex overrun or 6-month delay flips NPV negative.
+3. **Capital Rationing / Higher-PI Alternative:** Limited balance-sheet capital should fund a competing project with higher Profitability Index and faster payback.
+4. **Unmitigable Operational / Key-Input Bottleneck:** Missing 3-phase substation power or acute shortage of specialised operators in the cluster.
+5. **Strategic Misalignment / Balance-Sheet Stress:** Debt-funded capex pushes DSCR below bank covenants during the Year-1 ramp-up trough.
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Steady-State EBITDA of a Haryana Cold-Chain Hub" time="3 min" difficulty="easy">
+
+**Problem:** **Haryana AgroCold Pvt Ltd** is evaluating a **10,000-pallet** temperature-controlled cold-storage hub in Sonipat, Haryana. Market checks validate steady-state occupancy of **80%**, average monthly revenue of **₹1,750 per occupied pallet** (₹1,500 storage + ₹250 blast-freezing/handling), variable power and handling cost of **₹500 per occupied pallet-month**, and annual fixed operating costs of **₹4.80 crore**. What is the facility's steady-state annual **EBITDA** (in ₹ crore)?
+
+**Solution:**
+
+1. Compute occupied pallets and unit contribution:
+   $$\text{Occupied Pallets} = 10,000 \times 80\% = 8,000\text{ pallets}$$
+   $$\text{Contribution / Pallet-Month} = 1,750 - 500 = ₹1,250$$
+2. Compute annual contribution across 12 months (note ₹1 crore = $10^7$):
+   $$\text{Annual Contribution} = \frac{8,000 \times 12 \times 1,250}{10^7} = ₹12.00\text{ crore}$$
+3. Subtract annual fixed operating costs:
+   $$\text{Steady-State EBITDA} = 12.00 - 4.80 = ₹7.20\text{ crore}$$
+
+<Result expr="round((10000*0.80*12*(1750-500))/10000000 - 4.80, 2)" value={7.2} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: EBIT Break-Even Occupancy" time="3 min" difficulty="medium">
+
+**Problem:** Suppose the Sonipat cold-chain facility requires **₹36.0 crore** of equipment and civil capex depreciated straight-line over **15 years** (zero salvage value for depreciation), alongside **₹4.80 crore** in annual fixed operating costs. Maximum contribution at 100% occupancy (10,000 pallets $\times$ 12 months $\times$ ₹1,250) is **₹15.00 crore/year**. What **occupancy rate (%)** is required for the facility to break even at the **EBIT** level ($\text{EBIT} = 0$)?
+
+**Solution:**
+
+1. Compute annual straight-line depreciation:
+   $$\text{Annual D\&A} = \frac{36.0}{15} = ₹2.40\text{ crore}$$
+2. Compute total fixed charges to cover at EBIT = 0:
+   $$\text{Required Annual Contribution} = 4.80 + 2.40 = ₹7.20\text{ crore}$$
+3. Divide by maximum contribution at 100% occupancy (₹15.00 crore):
+   $$\text{EBIT Break-Even Occupancy} = \frac{7.20}{15.00} \times 100 = 48.0\%$$
+
+<Result expr="round((4.80 + sl_depreciation(36.0, 0, 15)) / (10000 * 12 * 1250 / 10000000) * 100, 2)" value={48} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Phased Ramp-Up Feasibility NPV (Haryana Cold-Chain Variant)" time="4 min" difficulty="medium">
+
+**Problem:** To test a leaner modular Phase-1 build on leased land in Sonipat, capex at $t=0$ is **₹20.0 crore** (depreciated straight-line over 10 years at **₹2.00 crore/year**). Maximum contribution at 100% occupancy is **₹10.00 crore/year** and fixed opex is **₹2.00 crore/year** (so $\text{EBITDA} = 10.0 \times \text{Occupancy} - 2.0$). Occupancy ramps as **40%** (Year 1), **60%** (Year 2), and **80%** (Years 3–5). The corporate tax rate is **25%** (0 tax if $\text{EBIT} \le 0$), working capital is negligible, and the facility has an estimated Year-5 terminal/residual value of **₹15.00 crore**. Using a **12% hurdle rate**, calculate the 5-year project **NPV** (in ₹ crore).
+
+**Solution:**
+
+1. Compute annual after-tax free cash flows ($\text{FCF} = \text{EBITDA} - \text{Tax}$, since D&A is non-cash):
+   - **Year 1 (40% occ):** $\text{EBITDA} = 10.0(0.40) - 2.0 = ₹2.00\text{ cr}$; $\text{EBIT} = 2.00 - 2.00 = 0$; Tax = 0 $\rightarrow \text{FCF}_1 = ₹2.00\text{ cr}$.
+   - **Year 2 (60% occ):** $\text{EBITDA} = 10.0(0.60) - 2.0 = ₹4.00\text{ cr}$; $\text{EBIT} = 4.00 - 2.00 = ₹2.00\text{ cr}$; Tax $= 25\% \times 2.00 = ₹0.50\text{ cr} \rightarrow \text{FCF}_2 = ₹3.50\text{ cr}$.
+   - **Years 3–5 (80% occ):** $\text{EBITDA} = 10.0(0.80) - 2.0 = ₹6.00\text{ cr}$; $\text{EBIT} = 6.00 - 2.00 = ₹4.00\text{ cr}$; Tax $= 25\% \times 4.00 = ₹1.00\text{ cr} \rightarrow \text{Operating FCF} = ₹5.00\text{ cr/yr}$.
+   - **Year 5 total flow (including ₹15.00 cr terminal value):** $5.00 + 15.00 = ₹20.00\text{ cr}$.
+2. Discount cash flows `[-20.0, 2.0, 3.5, 5.0, 5.0, 20.0]` at 12%:
+   $$\text{NPV} = -20.0 + \frac{2.0}{1.12} + \frac{3.5}{1.12^2} + \frac{5.0}{1.12^3} + \frac{5.0}{1.12^4} + \frac{20.0}{1.12^5} = +₹2.66\text{ crore}$$
+
+<Result expr="round(npv(0.12, [-20.0, 2.0, 3.5, 5.0, 5.0, 20.0]), 2)" value={2.66} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Sensitivity Stress Test — Capex Overrun & Exit Haircut" time="3 min" difficulty="medium">
+
+**Problem:** Continuing the modular Sonipat Phase-1 model above (`[-20.0, 2.0, 3.5, 5.0, 5.0, 20.0]`, base NPV = +₹2.66 crore at 12%), your engineering feasibility review flags two realistic downside risks: steel and refrigeration-compressor inflation causes a **15% capex overrun** (raising $t=0$ capex from ₹20.0 crore to **₹23.0 crore**), and stricter Year-5 exit multiples reduce Year-5 total cash flow by **₹2.0 crore** (from ₹20.0 crore to **₹18.0 crore**, keeping Years 1–4 unchanged). Calculate the **stressed NPV** (in ₹ crore).
+
+**Solution:**
+
+1. Update the cash flow stream to `[-23.0, 2.0, 3.5, 5.0, 5.0, 18.0]`.
+2. Discount at 12%:
+   $$\text{Stressed NPV} = 2.6609 - 3.0000 - \frac{2.0000}{1.12^5} = 2.6609 - 3.0000 - 1.1349 = -₹1.47\text{ crore}$$
+3. **Decision insight:** A modest 15% capex overrun plus a ₹2 crore exit haircut flips the project negative (-₹1.47 crore). Before giving a Go, lock fixed-price turnkey EPC contracts and pre-lease 40% of capacity to anchor clients.
+
+<Result expr="round(npv(0.12, [-23.0, 2.0, 3.5, 5.0, 5.0, 18.0]), 2)" value={-1.47} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 5: Risk-Adjusted Gate — Expected NPV Under Regulatory/Power Delay" time="3 min" difficulty="hard">
+
+**Problem:** **Karnal Grain Silos** evaluates a ₹30.0 crore automated silo project. Under normal state-grid electricity, deterministic NPV is **+₹4.20 crore** (65% probability). However, technical and regulatory diligence discovers a **35% probability** that grid substation sanction is delayed by 18 months—forcing expensive diesel generation and ramp delays that push project NPV down to **-₹9.80 crore**. Compute the **probability-weighted expected NPV** (in ₹ crore).
+
+**Solution:**
+
+1. Weight both scenarios by their probabilities:
+   $$\text{Expected NPV} = (0.65 \times 4.20) + (0.35 \times -9.80) = 2.73 - 3.43 = -₹0.70\text{ crore}$$
+2. **Recommendation:** **No-Go / Defer** despite the positive +₹4.20 crore base-case NPV—revisit only after obtaining firm written grid-sanction timelines or switching to a site with existing 11 kV/33 kV capacity.
+
+<Result expr="round(expected_value([4.20, -9.80], [0.65, 0.35]), 2)" value={-0.7} unit="₹ cr" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Modelling 100% utilisation from Month 1:** Ignoring customer acquisition ramp-up and regulatory commissioning lag, which overstates Year 1–2 cash flows and hides early DSCR stress.
+- **Treating feasibility as purely financial:** Running an Excel NPV without checking CLU land zoning, pollution permits, water/power load, or skilled labour availability.
+- **Omitting capex contingency and working capital:** Assuming EPC quotes never overrun (10%–15% contingency is standard) or forgetting initial receivable/inventory cash burn.
+- **Ignoring alternatives (e.g., Lease vs Build or Phased Modular Build):** Testing only one "all-in" greenfield option instead of sizing a lower-risk Phase 1.
+- **Giving an unconditional Go on thin NPV:** Failing to attach Conditions Precedent (anchor LOIs, fixed-price EPC, statutory NOCs) when downside sensitivities turn negative.
+
+<Callout type="verify" title="Verify Haryana/state land, power, and cold-chain subsidies on the day">
+For Indian infrastructure and cold-chain feasibility studies, verify current state industrial zoning / CLU fees, SPCB consent categories, state electricity tariffs, and applicable central/state capital subsidies (such as MoFPI / MIDH cold-chain schemes) directly on official government portals before locking model assumptions.
+</Callout>
+
+## Practice questions
+
+Work through these 16 practice problems on feasibility vs viability, the six dimensions, ramp-up models, break-even occupancy, sensitivity stress tests, and Go/No-Go decisions.
+
+<PracticeSet lesson="m3-feasibility-study" />
+
+## Mini quiz
+
+Test your feasibility study skills under exam timing with these 10 quiz questions.
+
+<MiniQuiz lesson="m3-feasibility-study" />
+
+## L3 Interview angle
+
+A classic PS case/investment interview question is: *"Your financial model shows a proposed factory has a positive NPV of ₹5 crore and an IRR above WACC. Under what circumstances would you still recommend a **No-Go**?"*
+
+Give a crisp, structured 45-second answer covering four distinct gates:
+1. **Regulatory / Technical Showstopper:** Missing land-use conversion (CLU), environmental clearance, or grid power/water—meaning the project cannot legally or physically operate on schedule.
+2. **Thin Margin of Safety:** If +₹5 crore NPV on a ₹60 crore outlay turns deeply negative under a realistic 15% capex overrun or 6-month ramp-up delay, risk-adjusted NPV is negative.
+3. **Better Capital Allocation (Capital Rationing):** If capital is constrained and another initiative delivers higher Profitability Index and shorter payback.
+4. **Financing / Covenant Stress:** If Year 1–2 ramp-up losses breach existing bank DSCR covenants or expose the core business to insolvency risk before cash flows mature.
+
+<InterviewAngle lesson="m3-feasibility-study" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "cfi-resources", note: "Project finance modelling, sensitivity tables, and investment appraisal" },
+  { link: "damodaran-online", note: "Hurdle rates, cost of capital, and project risk analysis" },
+  { link: "case-interview-vc", note: "Structuring Go/No-Go investment cases and risk trade-offs" },
+  { link: "minto-pyramid", note: "Answer-first executive feasibility report structuring" }
+]} />

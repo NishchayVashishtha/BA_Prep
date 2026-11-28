@@ -2,18 +2,20 @@
 import Base from '../../layouts/Base.astro';
 import Roadmap from '../../islands/Roadmap';
 import { loadOutline } from '../../lib/content';
-import { lessonUrl, url } from '../../lib/base';
+import { lessonUrl } from '../../lib/base';
+import { refHref } from '../../lib/planlib';
 import { plan } from '../../lib/data';
 import { getCollection } from 'astro:content';
 const { readyIds, modules } = await loadOutline();
-const mocks = await getCollection('mocks');
+const mockIds = (await getCollection('mocks')).map((m) => m.id);
+const caseIds = (await getCollection('cases')).map((c) => c.id);
 const reserve = modules.flatMap((m) => [
   ...m.lessons.filter((l) => !l.days?.length).map((l) => ({ id: l.id, title: l.title, kind: 'lesson' + (l.ready ? '' : ' (planned)'), href: l.ready ? lessonUrl(l.id) : null })),
-  ...(m.extras ?? []).filter((x) => !x.days?.length).map((x) => ({ id: x.id, title: x.title, kind: x.kind, href: x.kind === 'mock' && mocks.some((k) => k.id === x.id) ? url(`mock/${x.id}/`) : null })),
+  ...(m.extras ?? []).filter((x) => !x.days?.length).map((x) => ({ id: x.id, title: x.title, kind: x.kind, href: refHref(x.id, readyIds, mockIds, caseIds) })),
 ]);
 ---
 <Base title="Roadmap" wide>
   <h1 class="h-page">13-day roadmap</h1>
   <p class="sub mb-4">Tick blocks as you finish them (timestamps are saved). Each day ends with a 30-minute test built from that day's lessons.</p>
-  <Roadmap client:load plan={plan} readyIds={readyIds} mockIds={mocks.map((m) => m.id)} reserve={reserve} />
+  <Roadmap client:load plan={plan} readyIds={readyIds} mockIds={mockIds} caseIds={caseIds} reserve={reserve} />
 </Base>

@@ -1,0 +1,655 @@
+{
+  "lesson": "m6-seating-arrangements",
+  "module": "m6",
+  "practice": [
+    {
+      "id": "m6-seating-arrangements-p01",
+      "module": "m6",
+      "topic": "linear-seating",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Six analysts A, B, C, D, E, and F sit in a single row facing North (slots 1 to 6 from left to right). C sits at the extreme left end (slot 1). A sits second to the right of C. F sits at the extreme right end (slot 6). B sits to the immediate left of F. D sits second to the right of E. Who sits immediately between A and B?",
+      "options": ["C", "D", "E", "F"],
+      "correctIndex": 1,
+      "hint": "Place the fixed ends C (1) and F (6) first, then place A and B relative to them.",
+      "solutionSteps": [
+        "Place anchors: C = 1, F = 6.",
+        "A is second to the right of C -> A = 3. B is immediate left of F -> B = 5.",
+        "Remaining slots are 2 and 4. Since D is second to the right of E, E = 2 and D = 4.",
+        "Order left to right: C, E, A, D, B, F. D sits immediately between A (3) and B (5)."
+      ],
+      "commonMistake": "Placing A two seats away from C (leaving 2 gaps -> slot 4) instead of second to the right (slot 3).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["logical-reasoning", "seating-arrangements", "linear"]
+    },
+    {
+      "id": "m6-seating-arrangements-p02",
+      "module": "m6",
+      "topic": "linear-seating",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Six analysts A, B, C, D, E, and F sit in a single row facing North (slots 1 to 6 from left to right). C sits at slot 1, A sits second to the right of C, F sits at slot 6, B sits to the immediate left of F, and D sits second to the right of E. How many people sit strictly between C and B?",
+      "answer": 3,
+      "check": "5 - 1 - 1",
+      "tolerance": 0.01,
+      "unit": "people",
+      "hint": "Find the slot numbers of C and B, then subtract 1 from their difference.",
+      "solutionSteps": [
+        "From the clues, the left-to-right order is C (1), E (2), A (3), D (4), B (5), F (6).",
+        "Strictly between C (1) and B (5) sit E, A, and D -> 3 people."
+      ],
+      "commonMistake": "Subtracting 5 - 1 = 4 without excluding the endpoint person B.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["logical-reasoning", "seating-arrangements", "linear"]
+    },
+    {
+      "id": "m6-seating-arrangements-p03",
+      "module": "m6",
+      "topic": "linear-seating",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Six analysts A, B, C, D, E, and F sit in a single row facing North. C sits at the extreme left end. A sits second to the right of C. F sits at the extreme right end. B sits to the immediate left of F. D sits second to the right of E. Who sits second to the left of D?",
+      "options": ["A", "C", "E", "B"],
+      "correctIndex": 2,
+      "hint": "Use the completed row C, E, A, D, B, F and step two places left from D.",
+      "solutionSteps": [
+        "Order left to right: C (1), E (2), A (3), D (4), B (5), F (6).",
+        "Two places to the left of D (slot 4) is slot 4 - 2 = 2, which is E."
+      ],
+      "commonMistake": "Stepping right instead of left and picking F.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "seating-arrangements", "linear"]
+    },
+    {
+      "id": "m6-seating-arrangements-p04",
+      "module": "m6",
+      "topic": "linear-seating",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Six analysts A, B, C, D, E, and F sit in a single row facing North. C sits at the extreme left end. A sits second to the right of C. F sits at the extreme right end. B sits to the immediate left of F. D sits second to the right of E. Which pair sits at the two extreme ends?",
+      "options": ["A and B", "C and F", "E and F", "C and D"],
+      "correctIndex": 1,
+      "hint": "Check the anchor clues directly.",
+      "solutionSteps": [
+        "C is explicitly at the extreme left end (slot 1) and F is at the extreme right end (slot 6).",
+        "Full order: C, E, A, D, B, F."
+      ],
+      "commonMistake": "Confusing 'immediate left of F' with sitting at an end.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 30,
+      "tags": ["logical-reasoning", "seating-arrangements", "linear"]
+    },
+    {
+      "id": "m6-seating-arrangements-p05",
+      "module": "m6",
+      "topic": "circular-seating",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Six associates G, H, I, J, K, and L sit around a circular table facing the centre. H sits opposite G. I sits to the immediate right of H. J sits to the immediate right of G. K sits second to the left of J. Who sits opposite K?",
+      "options": ["I", "J", "L", "H"],
+      "correctIndex": 2,
+      "hint": "Fix G at 0 clockwise (0..5). Facing centre: left = +1 clockwise, right = -1 anti-clockwise.",
+      "solutionSteps": [
+        "Place G = 0, so H (opposite G) = 3.",
+        "I is immediate right (-1) of H (3) -> I = 2.",
+        "J is immediate right (-1) of G (0) -> J = 5.",
+        "K is second to the left (+2) of J (5) -> K = (5 + 2) mod 6 = 1.",
+        "Remaining slot 4 goes to L. Clockwise order: G (0), K (1), I (2), H (3), L (4), J (5). Opposite K (1) is L (4)."
+      ],
+      "commonMistake": "Reversing left and right when facing the centre, which swaps K and J.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["logical-reasoning", "seating-arrangements", "circular"]
+    },
+    {
+      "id": "m6-seating-arrangements-p06",
+      "module": "m6",
+      "topic": "circular-seating",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Six associates G, H, I, J, K, and L sit around a circular table facing the centre. H sits opposite G. I sits to the immediate right of H. J sits to the immediate right of G. K sits second to the left of J. Who sits to the immediate right of I?",
+      "options": ["H", "K", "L", "G"],
+      "correctIndex": 1,
+      "hint": "Remember: facing the centre, immediate right is 1 step anti-clockwise.",
+      "solutionSteps": [
+        "Clockwise order: G (0), K (1), I (2), H (3), L (4), J (5).",
+        "Immediate right of I (2) is 1 step anti-clockwise -> slot 1, which is K."
+      ],
+      "commonMistake": "Moving clockwise for 'right' when facing the centre and answering H.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["logical-reasoning", "seating-arrangements", "circular"]
+    },
+    {
+      "id": "m6-seating-arrangements-p07",
+      "module": "m6",
+      "topic": "circular-seating",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Six associates G, H, I, J, K, and L sit around a circular table facing the centre. H sits opposite G, I sits to the immediate right of H, J sits to the immediate right of G, and K sits second to the left of J. Moving clockwise from G to H, how many people sit strictly between G and H?",
+      "answer": 2,
+      "check": "3 - 0 - 1",
+      "tolerance": 0.01,
+      "unit": "people",
+      "hint": "Opposite seats in a 6-person circle always leave the same number of people on either side.",
+      "solutionSteps": [
+        "Clockwise order: G (0), K (1), I (2), H (3), L (4), J (5).",
+        "Strictly between G (0) and H (3) clockwise sit K and I -> 2 people."
+      ],
+      "commonMistake": "Counting G or H themselves and answering 3 or 4.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "seating-arrangements", "circular"]
+    },
+    {
+      "id": "m6-seating-arrangements-p08",
+      "module": "m6",
+      "topic": "circular-seating",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Six associates G, H, I, J, K, and L sit around a circular table facing the centre. H sits opposite G. I sits to the immediate right of H. J sits to the immediate right of G. K sits second to the left of J. Who sits second to the left of L?",
+      "options": ["G", "H", "I", "K"],
+      "correctIndex": 0,
+      "hint": "Facing centre, 2nd to the left means 2 steps clockwise from L.",
+      "solutionSteps": [
+        "Clockwise order: G (0), K (1), I (2), H (3), L (4), J (5).",
+        "Two steps clockwise from L (4) is (4 + 2) mod 6 = 0, which is G."
+      ],
+      "commonMistake": "Stepping anti-clockwise and answering I.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "seating-arrangements", "circular"]
+    },
+    {
+      "id": "m6-seating-arrangements-p09",
+      "module": "m6",
+      "topic": "parallel-rows",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Eight people sit in two parallel rows of 4 facing each other. Row 1 (M, N, O, P) faces South; Row 2 (W, X, Y, Z) faces North. W sits at the extreme left end of Row 2, and X sits at the extreme right end of Row 2. Z sits second to the right of W. M faces Z. N sits second to the right of M (from N and M's South-facing perspective). P sits to the immediate left of N (from P and N's perspective). Who faces P?",
+      "options": ["W", "X", "Y", "Z"],
+      "correctIndex": 2,
+      "hint": "Label columns 0..3 left to right. Remember that for Row 1 (South), right = -1 and left = +1.",
+      "solutionSteps": [
+        "Row 2 (North): W = 0, X = 3. Z is 2nd right (+2) of W -> Z = 2, leaving Y = 1. Row 2 = W, Y, Z, X.",
+        "Row 1 (South): M faces Z -> M = 2. For South-facing, right is -1, so N is 2nd right (-2) of M -> N = 0.",
+        "P is immediate left (+1 for South) of N (0) -> P = 1, leaving O = 3. Row 1 = N, P, M, O.",
+        "Column 1 pairs P (Row 1) with Y (Row 2), so Y faces P."
+      ],
+      "commonMistake": "Forgetting to flip left/right for the South-facing row and putting N at 3 instead of 0.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["logical-reasoning", "seating-arrangements", "parallel-rows"]
+    },
+    {
+      "id": "m6-seating-arrangements-p10",
+      "module": "m6",
+      "topic": "parallel-rows",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Eight people sit in two parallel rows facing each other: Row 1 (M, N, O, P) faces South; Row 2 (W, X, Y, Z) faces North. W sits at the extreme left of Row 2, X at the extreme right of Row 2, Z second to the right of W. M faces Z, N sits second to the right of M, and P sits to the immediate left of N. Who sits to the immediate right of M?",
+      "options": ["N", "O", "P", "Y"],
+      "correctIndex": 2,
+      "hint": "M faces South, so M's right is toward column 0 (your left).",
+      "solutionSteps": [
+        "Row 1 (South) left-to-right on page: N (0), P (1), M (2), O (3).",
+        "Because M faces South, M's immediate right is column 2 - 1 = 1, which is P."
+      ],
+      "commonMistake": "Using North-facing orientation for M and answering O.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["logical-reasoning", "seating-arrangements", "parallel-rows"]
+    },
+    {
+      "id": "m6-seating-arrangements-p11",
+      "module": "m6",
+      "topic": "parallel-rows",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In the parallel two-row arrangement where Row 1 (South) is N, P, M, O (columns 0 to 3) and Row 2 (North) is W, Y, Z, X (columns 0 to 3), how many people sit strictly between N and O?",
+      "answer": 2,
+      "check": "3 - 0 - 1",
+      "tolerance": 0.01,
+      "unit": "people",
+      "hint": "Count the seats between column 0 and column 3 in Row 1.",
+      "solutionSteps": [
+        "N is at column 0 and O is at column 3 in Row 1.",
+        "Strictly between them sit P (1) and M (2) -> 2 people."
+      ],
+      "commonMistake": "Counting both rows or subtracting 3 - 0 = 3 without excluding O.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 30,
+      "tags": ["logical-reasoning", "seating-arrangements", "parallel-rows"]
+    },
+    {
+      "id": "m6-seating-arrangements-p12",
+      "module": "m6",
+      "topic": "parallel-rows",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the same two-row setup—Row 1 (M, N, O, P) facing South in viewer order N, P, M, O; Row 2 (W, X, Y, Z) facing North in viewer order W, Y, Z, X—who sits at the extreme left end of Row 1 from Row 1's own perspective?",
+      "options": ["N", "O", "P", "M"],
+      "correctIndex": 1,
+      "hint": "Someone facing South has their left hand on the viewer's right side.",
+      "solutionSteps": [
+        "Row 1 faces South, so their left side is toward column 3 (viewer's right).",
+        "Column 3 in Row 1 is O, so O sits at Row 1's extreme left end."
+      ],
+      "commonMistake": "Answering N (which is the viewer's left, actually Row 1's extreme right end).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["logical-reasoning", "seating-arrangements", "parallel-rows"]
+    },
+    {
+      "id": "m6-seating-arrangements-p13",
+      "module": "m6",
+      "topic": "mixed-facing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Six people R, S, T, U, V, and W sit around a circular table; 3 face the centre and 3 face outside. R faces the centre and sits opposite U, who faces outside. T sits second to the left of R and faces the centre. S sits to the immediate right of T and faces outside. V sits second to the right of R and faces the centre. W sits second to the right of U. Which direction does W face, and who sits opposite W?",
+      "options": [
+        "Facing outside; T sits opposite W",
+        "Facing centre; T sits opposite W",
+        "Facing outside; S sits opposite W",
+        "Facing centre; S sits opposite W"
+      ],
+      "correctIndex": 0,
+      "hint": "Count how many already face the centre (R, T, V = 3) before placing W's facing.",
+      "solutionSteps": [
+        "Fix R = 0 (In). Opposite is U = 3 (Out).",
+        "T is 2nd left (+2 for In) of R (0) -> T = 2 (In).",
+        "S is immediate right (-1 for In) of T (2) -> S = 1 (Out).",
+        "V is 2nd right (-2 for In) of R (0) -> V = 4 (In).",
+        "W is 2nd right (+2 for Out) of U (3) -> W = 5.",
+        "Since 3 already face the centre (R, T, V), W must face outside. Opposite W (5) is T (2)."
+      ],
+      "commonMistake": "Forgetting that U faces outside when applying '2nd right of U', or losing track of the 3-in / 3-out split.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 100,
+      "tags": ["logical-reasoning", "seating-arrangements", "mixed-facing"]
+    },
+    {
+      "id": "m6-seating-arrangements-p14",
+      "module": "m6",
+      "topic": "mixed-facing",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Using the same 6-person mixed-facing circle—clockwise R (0, In), S (1, Out), T (2, In), U (3, Out), V (4, In), W (5, Out)—who sits second to the left of S?",
+      "options": ["U", "V", "W", "R"],
+      "correctIndex": 2,
+      "hint": "S faces outside, so S's left is anti-clockwise (-1 per step).",
+      "solutionSteps": [
+        "S is at slot 1 and faces outside.",
+        "Facing outside, left = anti-clockwise (-1 per step). Two steps anti-clockwise from 1: 1 -> 0 -> 5, which is W."
+      ],
+      "commonMistake": "Using the centre-facing rule for S and moving clockwise to U.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["logical-reasoning", "seating-arrangements", "mixed-facing"]
+    },
+    {
+      "id": "m6-seating-arrangements-p15",
+      "module": "m6",
+      "topic": "mixed-facing",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In the 6-person mixed-facing circle—clockwise R (0, In), S (1, Out), T (2, In), U (3, Out), V (4, In), W (5, Out)—how many people sit strictly between R and V when moving clockwise from R to V?",
+      "answer": 3,
+      "check": "4 - 0 - 1",
+      "tolerance": 0.01,
+      "unit": "people",
+      "hint": "List the slots encountered moving clockwise from slot 0 to slot 4.",
+      "solutionSteps": [
+        "Moving clockwise from R (0) to V (4) passes through slots 1 (S), 2 (T), and 3 (U).",
+        "That is 3 people."
+      ],
+      "commonMistake": "Taking the anti-clockwise arc (1 person, W) instead of the stated clockwise direction.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "seating-arrangements", "mixed-facing"]
+    },
+    {
+      "id": "m6-seating-arrangements-p16",
+      "module": "m6",
+      "topic": "mixed-facing",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In the 6-person mixed-facing circle—clockwise R (0, In), S (1, Out), T (2, In), U (3, Out), V (4, In), W (5, Out)—who sits to the immediate right of V?",
+      "options": ["U", "W", "T", "R"],
+      "correctIndex": 0,
+      "hint": "Check V's facing direction (In) first; In means right = anti-clockwise.",
+      "solutionSteps": [
+        "V is at slot 4 and faces the centre.",
+        "Facing centre, immediate right is 1 step anti-clockwise: 4 - 1 = 3, which is U."
+      ],
+      "commonMistake": "Moving clockwise from V and answering W.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "seating-arrangements", "mixed-facing"]
+    },
+    {
+      "id": "m6-seating-arrangements-p17",
+      "module": "m6",
+      "topic": "multi-parameter",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Five candidates A, B, C, D, and E sit in a row facing North (slots 1 to 5 left to right), each from a different city: Delhi, Mumbai, Pune, Kochi, or Jaipur. E sits in the middle (slot 3) and is from Delhi. A is from Mumbai and sits to the immediate left of E. The person from Kochi sits at the extreme right end (slot 5). D sits to the immediate left of B and is not from Kochi. C is from Pune. Which city does D belong to?",
+      "options": ["Pune", "Jaipur", "Kochi", "Mumbai"],
+      "correctIndex": 1,
+      "hint": "Lock in slots 3 (E, Delhi) and 2 (A, Mumbai) first, then fit the adjacent pair D-B into the remaining slots.",
+      "solutionSteps": [
+        "Slot 3 = E (Delhi). Immediate left of E is slot 2 = A (Mumbai).",
+        "Slot 5 = Kochi. Since D sits immediately left of B, the only remaining adjacent empty pair is slots 4 and 5 -> D = 4, B = 5 (Kochi).",
+        "Remaining slot 1 goes to C (Pune). The remaining city for D (slot 4) is Jaipur."
+      ],
+      "commonMistake": "Trying to place C before fitting the D-B block into slots 4 and 5.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["logical-reasoning", "seating-arrangements", "multi-parameter"]
+    },
+    {
+      "id": "m6-seating-arrangements-p18",
+      "module": "m6",
+      "topic": "multi-parameter",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In the 5-city North-facing row—slots 1 to 5: C (Pune), A (Mumbai), E (Delhi), D (Jaipur), B (Kochi)—who sits second to the right of the person from Pune?",
+      "options": ["A (Mumbai)", "E (Delhi)", "D (Jaipur)", "B (Kochi)"],
+      "correctIndex": 1,
+      "hint": "Find Pune's slot (1) and step 2 places right.",
+      "solutionSteps": [
+        "C (Pune) sits at slot 1.",
+        "Second to the right of slot 1 is slot 1 + 2 = 3, which is E (Delhi)."
+      ],
+      "commonMistake": "Stepping only 1 slot to A (Mumbai) or 3 slots to D (Jaipur).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "seating-arrangements", "multi-parameter"]
+    },
+    {
+      "id": "m6-seating-arrangements-p19",
+      "module": "m6",
+      "topic": "multi-parameter",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In the 5-city North-facing row—slots 1 to 5: C (Pune), A (Mumbai), E (Delhi), D (Jaipur), B (Kochi)—how many people sit strictly between the person from Mumbai and the person from Kochi?",
+      "answer": 2,
+      "check": "5 - 2 - 1",
+      "tolerance": 0.01,
+      "unit": "people",
+      "hint": "Find the slots for Mumbai (2) and Kochi (5).",
+      "solutionSteps": [
+        "Mumbai (A) is at slot 2 and Kochi (B) is at slot 5.",
+        "Between slots 2 and 5 sit E (3) and D (4) -> 2 people."
+      ],
+      "commonMistake": "Including A or B in the count.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "seating-arrangements", "multi-parameter"]
+    },
+    {
+      "id": "m6-seating-arrangements-p20",
+      "module": "m6",
+      "topic": "multi-parameter",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In the 5-city North-facing row—slots 1 to 5: C (Pune), A (Mumbai), E (Delhi), D (Jaipur), B (Kochi)—which candidate-city pair sits at the extreme left end of the row?",
+      "options": ["A (Mumbai)", "C (Pune)", "D (Jaipur)", "B (Kochi)"],
+      "correctIndex": 1,
+      "hint": "Check slot 1 of the North-facing row.",
+      "solutionSteps": [
+        "From the clues, the full North-facing order (slots 1 to 5) is C (Pune), A (Mumbai), E (Delhi), D (Jaipur), B (Kochi).",
+        "Slot 1 (the extreme left end of the North-facing row) is occupied by C from Pune."
+      ],
+      "commonMistake": "Confusing left end (slot 1) with right end (slot 5).",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 30,
+      "tags": ["logical-reasoning", "seating-arrangements", "multi-parameter"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m6-seating-arrangements-q01",
+      "module": "m6",
+      "topic": "linear-seating",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Six people U, V, W, X, Y, and Z sit in a single row facing **South**. W sits at the extreme right end of the row (from W's own South-facing perspective). U sits second to the left of W. X sits at the extreme left end (from X's perspective). V sits to the immediate right of X. Z sits second to the right of Y. Who sits to the immediate left of Z?",
+      "options": ["W", "U", "Y", "V"],
+      "correctIndex": 1,
+      "hint": "Facing South, viewer's left-to-right (slots 1 to 6) has person's right = -1 and person's left = +1.",
+      "solutionSteps": [
+        "Label slots 1 to 6 from viewer's left to right. Facing South, person's right = -1, person's left = +1.",
+        "W is at extreme right end -> W = 1. U is 2nd left (+2) of W -> U = 3.",
+        "X is at extreme left end -> X = 6. V is immediate right (-1) of X -> V = 5.",
+        "Remaining slots are 2 and 4. Since Z is 2nd right (-2) of Y, Y = 4 and Z = 2.",
+        "Viewer order (1..6): W, Z, U, Y, V, X. Immediate left (+1 for South) of Z (2) is slot 3, which is U."
+      ],
+      "commonMistake": "Forgetting that everyone faces South and placing W at slot 6 instead of slot 1.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["logical-reasoning", "seating-arrangements", "linear"]
+    },
+    {
+      "id": "m6-seating-arrangements-q02",
+      "module": "m6",
+      "topic": "linear-seating",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Six people U, V, W, X, Y, and Z sit in a row facing South in viewer left-to-right order W, Z, U, Y, V, X (slots 1 to 6). How many people sit strictly between W and V?",
+      "answer": 3,
+      "check": "5 - 1 - 1",
+      "tolerance": 0.01,
+      "unit": "people",
+      "hint": "Count the slots strictly between W (1) and V (5).",
+      "solutionSteps": [
+        "W is at slot 1 and V is at slot 5.",
+        "Between them sit Z (2), U (3), and Y (4) -> 3 people."
+      ],
+      "commonMistake": "Counting endpoints and answering 4 or 5.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "seating-arrangements", "linear"]
+    },
+    {
+      "id": "m6-seating-arrangements-q03",
+      "module": "m6",
+      "topic": "linear-seating",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the same South-facing row—viewer left-to-right order W, Z, U, Y, V, X (slots 1 to 6)—who sits second to the right of Y?",
+      "options": ["X", "Z", "W", "V"],
+      "correctIndex": 1,
+      "hint": "Facing South, moving to Y's right moves toward slot 1 (viewer's left).",
+      "solutionSteps": [
+        "Y is at slot 4 and faces South, so right = -1 per step.",
+        "Two steps to Y's right: 4 - 2 = 2, which is Z."
+      ],
+      "commonMistake": "Moving toward slot 6 (which is Y's left) and picking X.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "seating-arrangements", "linear"]
+    },
+    {
+      "id": "m6-seating-arrangements-q04",
+      "module": "m6",
+      "topic": "circular-seating",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Eight colleagues A, B, C, D, E, F, G, and H sit around a circular table facing the centre. E sits opposite A. C sits second to the left of A. G sits opposite C. B sits to the immediate right of G. D sits to the immediate right of A. H is an immediate neighbour of E. F sits second to the right of H. Who sits opposite H?",
+      "options": ["B", "D", "F", "G"],
+      "correctIndex": 1,
+      "hint": "Fix A = 0 on an 8-slot clockwise circle (0..7). Opposite is +4 mod 8; left = +1; right = -1.",
+      "solutionSteps": [
+        "A = 0 -> E (opposite) = 4. C (2nd left = +2) = 2 -> G (opposite) = 6.",
+        "B (immediate right = -1 of G=6) = 5. D (immediate right = -1 of A=0) = 7.",
+        "Remaining slots are 1 and 3. H is adjacent to E (4), so H = 3 (slot 1 is not adjacent to 4).",
+        "Thus F = 1 (check: F=1 is 2nd right = -2 of H=3). Clockwise: A(0), F(1), C(2), H(3), E(4), B(5), G(6), D(7).",
+        "Opposite H (3) is (3 + 4) mod 8 = 7, which is D."
+      ],
+      "commonMistake": "Miscounting 8-seat opposite as +3 instead of +4.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 95,
+      "tags": ["logical-reasoning", "seating-arrangements", "circular"]
+    },
+    {
+      "id": "m6-seating-arrangements-q05",
+      "module": "m6",
+      "topic": "circular-seating",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the 8-seat centre-facing circle—clockwise A (0), F (1), C (2), H (3), E (4), B (5), G (6), D (7)—who sits second to the left of B?",
+      "options": ["H", "D", "A", "E"],
+      "correctIndex": 1,
+      "hint": "Facing centre, 2nd to the left = +2 clockwise.",
+      "solutionSteps": [
+        "B is at slot 5.",
+        "Two steps clockwise (+2): (5 + 2) mod 8 = 7, which is D."
+      ],
+      "commonMistake": "Stepping anti-clockwise and answering H (slot 3).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "seating-arrangements", "circular"]
+    },
+    {
+      "id": "m6-seating-arrangements-q06",
+      "module": "m6",
+      "topic": "circular-seating",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In the 8-seat centre-facing circle—clockwise A (0), F (1), C (2), H (3), E (4), B (5), G (6), D (7)—moving anti-clockwise from A to E, how many people sit strictly between A and E?",
+      "answer": 3,
+      "check": "8 - 4 - 1",
+      "tolerance": 0.01,
+      "unit": "people",
+      "hint": "In an 8-seat circle, opposite seats always have 3 people strictly between them on each arc.",
+      "solutionSteps": [
+        "Moving anti-clockwise from A (0) to E (4) passes slots 7 (D), 6 (G), and 5 (B).",
+        "There are 3 people strictly between A and E."
+      ],
+      "commonMistake": "Counting A or E and answering 4.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["logical-reasoning", "seating-arrangements", "circular"]
+    },
+    {
+      "id": "m6-seating-arrangements-q07",
+      "module": "m6",
+      "topic": "multi-parameter",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Six executives J, K, L, M, N, and P sit around a circular table holding roles CEO, CFO, COO, CTO, CMO, and CRO. Four face the centre and two face outside. J is the CEO and faces the centre. M is the CTO, faces the centre, and sits opposite J. K is the CFO, faces outside, and sits to the immediate left of J. N is the CMO, faces outside, and sits opposite K. L is the COO and sits to the immediate right of K. P is the CRO. Who is the CRO, and which direction does the CRO face?",
+      "options": [
+        "P, facing outside",
+        "P, facing the centre",
+        "N, facing outside",
+        "L, facing the centre"
+      ],
+      "correctIndex": 1,
+      "hint": "Track the two outside-facing seats (K and N) against the total limit of two outside-facing executives.",
+      "solutionSteps": [
+        "Fix J = 0 (In, CEO). Opposite is M = 3 (In, CTO).",
+        "K is immediate left (+1 for In) of J (0) -> K = 1 (Out, CFO).",
+        "N is opposite K (1) -> N = 4 (Out, CMO).",
+        "L is immediate right (+1 for Out) of K (1) -> L = 2 (COO).",
+        "Remaining slot 5 is P (CRO). Since K and N are the only two facing outside, L and P both face the centre."
+      ],
+      "commonMistake": "Assuming P faces outside without counting K and N as the two outside-facing seats.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 100,
+      "tags": ["logical-reasoning", "seating-arrangements", "multi-parameter"]
+    },
+    {
+      "id": "m6-seating-arrangements-q08",
+      "module": "m6",
+      "topic": "multi-parameter",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In the 6-executive mixed-facing circle—clockwise J (0, In, CEO), K (1, Out, CFO), L (2, In, COO), M (3, In, CTO), N (4, Out, CMO), P (5, In, CRO)—who sits to the immediate right of the CFO?",
+      "options": ["J (CEO)", "L (COO)", "M (CTO)", "P (CRO)"],
+      "correctIndex": 1,
+      "hint": "The CFO (K) faces outside, so right = clockwise (+1).",
+      "solutionSteps": [
+        "CFO = K at slot 1, facing outside.",
+        "Facing outside, immediate right = +1 clockwise -> slot 2, which is L (COO)."
+      ],
+      "commonMistake": "Using centre-facing rules for K and answering J (CEO).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["logical-reasoning", "seating-arrangements", "multi-parameter"]
+    },
+    {
+      "id": "m6-seating-arrangements-q09",
+      "module": "m6",
+      "topic": "multi-parameter",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "In the 6-executive mixed-facing circle—clockwise J (0, In, CEO), K (1, Out, CFO), L (2, In, COO), M (3, In, CTO), N (4, Out, CMO), P (5, In, CRO)—who sits second to the left of the CMO?",
+      "options": ["J (CEO)", "K (CFO)", "L (COO)", "M (CTO)"],
+      "correctIndex": 2,
+      "hint": "The CMO (N) faces outside, so left = anti-clockwise (-1 per step).",
+      "solutionSteps": [
+        "CMO = N at slot 4, facing outside.",
+        "Facing outside, 2nd left = 2 steps anti-clockwise: 4 - 2 = 2, which is L (COO)."
+      ],
+      "commonMistake": "Stepping clockwise and answering J (CEO).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["logical-reasoning", "seating-arrangements", "multi-parameter"]
+    },
+    {
+      "id": "m6-seating-arrangements-q10",
+      "module": "m6",
+      "topic": "multi-parameter",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In the 6-executive table where 6 people are seated and exactly 2 (K and N) face outside, how many executives face the centre?",
+      "answer": 4,
+      "check": "6 - 2",
+      "tolerance": 0.01,
+      "unit": "executives",
+      "hint": "Subtract the outside-facing executives from the total seated.",
+      "solutionSteps": [
+        "Total executives = 6.",
+        "Outside-facing = 2 (K and N), so centre-facing = 6 - 2 = 4 (J, L, M, P)."
+      ],
+      "commonMistake": "Misreading '2 face outside' as '2 face the centre'.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 25,
+      "tags": ["logical-reasoning", "seating-arrangements", "multi-parameter"]
+    }
+  ]
+}

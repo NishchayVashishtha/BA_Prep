@@ -1,0 +1,490 @@
+{
+ "lesson": "m9-prompt-library",
+ "module": "m9",
+ "practice": [
+  {
+   "id": "m9-prompt-library-p01",
+   "module": "m9",
+   "topic": "prompt-template",
+   "priority": "P1",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "In the 6-part analyst prompt template, which block directly stops an LLM from inventing unverified market sizes or mixing ₹ lakh with ₹ crore?",
+   "options": [
+    "Role",
+    "Constraints",
+    "Examples",
+    "Output Format"
+   ],
+   "correctIndex": 1,
+   "hint": "Think about which section defines negative rules ('Do NOT...') and mandatory units.",
+   "solutionSteps": [
+    "Role sets expertise and vocabulary, while Context provides background inputs.",
+    "Constraints explicitly forbid fabricated numbers, enforce currency units (₹ crore), and require [VERIFY] tags.",
+    "Output Format controls layout, and Examples provide few-shot anchors."
+   ],
+   "commonMistake": "Confusing Output Format with Constraints. Output Format tells the model how to lay out the table; Constraints tell it what rules and boundaries it must not violate.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "prompt-engineering",
+    "template"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-p02",
+   "module": "m9",
+   "topic": "prompt-patterns",
+   "priority": "P1",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Which Vanderbilt prompt pattern instructs the AI to ask 3–5 clarifying questions about missing inputs (such as tax regime, fiscal year-end, or currency) before generating a financial model structure?",
+   "options": [
+    "Persona Pattern",
+    "Few-Shot Exemplar Pattern",
+    "Cognitive Verifier / Flipped Interaction Pattern",
+    "Zero-Shot Chain Pattern"
+   ],
+   "correctIndex": 2,
+   "hint": "The model flips the turn back to you to verify missing parameters before answering.",
+   "solutionSteps": [
+    "Persona Pattern sets the Role (e.g., senior corporate finance analyst).",
+    "Cognitive Verifier / Flipped Interaction instructs the model to surface missing assumptions and ask clarifying questions first.",
+    "This prevents silent wrong defaults such as assuming US calendar years instead of Indian FY (April–March)."
+   ],
+   "commonMistake": "Using Persona alone and assuming the model knows whether your company uses Ind AS March fiscal year-end or US GAAP.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 50,
+   "tags": [
+    "vanderbilt",
+    "prompt-patterns"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-p03",
+   "module": "m9",
+   "topic": "prompt-roi",
+   "priority": "P1",
+   "difficulty": "numeric",
+   "type": "numeric",
+   "question": "Manual preparation of a peer benchmarking brief takes 50 minutes. With a structured prompt, drafting takes 5 minutes and mandatory source verification takes 15 minutes. What is the net percentage of time saved?",
+   "answer": 60,
+   "check": "pct(50 - (5 + 15), 50)",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "Subtract both prompt time and verification time from manual time before dividing by manual time.",
+   "solutionSteps": [
+    "Total AI-assisted time = 5 + 15 = 20 minutes.",
+    "Time saved = 50 - 20 = 30 minutes.",
+    "Percentage saved = (30 / 50) * 100 = 60%."
+   ],
+   "commonMistake": "Calculating (50 - 5) / 50 = 90% by ignoring the mandatory 15-minute verification step.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "productivity",
+    "verification"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-p04",
+   "module": "m9",
+   "topic": "modelling-prompts",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "You use Prompt 2 to ask AI for a clean, auditable Excel lookup and summary formula in a financial model. Which Constraint should you include?",
+   "options": [
+    "Use INDIRECT and OFFSET so sheet names can be typed as strings",
+    "Avoid volatile functions like OFFSET/INDIRECT and wrap divisions with IFERROR or explicit zero checks",
+    "Hardcode the WACC inside the NPV formula for speed",
+    "Use nested IF statements 12 levels deep instead of lookup tables"
+   ],
+   "correctIndex": 1,
+   "hint": "Volatile functions recalculate on every edit and break model auditability.",
+   "solutionSteps": [
+    "OFFSET and INDIRECT are volatile and make Ctrl+[ auditing difficult.",
+    "Good modelling prompts ban volatile functions and enforce zero/error guards.",
+    "Assumptions like WACC should live in dedicated blue-font input cells, never hardcoded inside formulas."
+   ],
+   "commonMistake": "Accepting AI-generated OFFSET/INDIRECT formulas that slow down large workbooks and hide precedent links.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 55,
+   "tags": [
+    "excel",
+    "modelling-prompts"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-p05",
+   "module": "m9",
+   "topic": "research-prompts",
+   "priority": "P1",
+   "difficulty": "numeric",
+   "type": "numeric",
+   "question": "An AI peer-screening prompt returns 5 companies with EV/EBITDA multiples of 8.2x, 9.0x, 9.4x, 10.6x, and 22.8x. How many turns (x) higher is the mean multiple compared to the median multiple?",
+   "answer": 2.6,
+   "check": "mean([8.2, 9.0, 9.4, 10.6, 22.8]) - median([8.2, 9.0, 9.4, 10.6, 22.8])",
+   "tolerance": 0.01,
+   "unit": "x",
+   "hint": "Compute the arithmetic mean of all 5 multiples and subtract the middle sorted value (median).",
+   "solutionSteps": [
+    "Sorted multiples: 8.2, 9.0, 9.4, 10.6, 22.8 -> Median = 9.4x.",
+    "Mean = (8.2 + 9.0 + 9.4 + 10.6 + 22.8) / 5 = 60.0 / 5 = 12.0x.",
+    "Spread = 12.0 - 9.4 = 2.6x."
+   ],
+   "commonMistake": "Using the AI-reported mean (12.0x) as the peer benchmark without noticing that one 22.8x outlier distorts it.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 60,
+   "tags": [
+    "benchmarking",
+    "research-prompts"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-p06",
+   "module": "m9",
+   "topic": "deck-prompts",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "When using Prompt 12 to rewrite a weak slide header ('FY26 Revenue Breakdown') into a consulting action title, which output best satisfies the Pyramid Principle?",
+   "options": [
+    "Overview of Revenue Performance Across Segments in FY26",
+    "Revenue grew 14% to ₹500 cr, led by Tier-2 cold-chain expansion",
+    "Understanding How Segment Revenue Evolved During the Year",
+    "Slide 3: Financial Summary and Key Revenue Highlights"
+   ],
+   "correctIndex": 1,
+   "hint": "An action title states the 'so-what' takeaway and anchors it with a concrete number.",
+   "solutionSteps": [
+    "Topic titles ('Overview of...', 'Understanding...') force the reader to decode the chart themselves.",
+    "An action title gives the conclusion upfront in <=15 words with a supporting figure ('grew 14% to ₹500 cr, led by Tier-2...')."
+   ],
+   "commonMistake": "Writing a longer topic label instead of a true insight sentence with a verb and a metric.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "decks",
+    "pyramid-principle"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-p07",
+   "module": "m9",
+   "topic": "data-cleaning",
+   "priority": "P1",
+   "difficulty": "numeric",
+   "type": "numeric",
+   "question": "A Prompt 18 pandas deduplication check flags 12 duplicate rows in a ₹360 lakh revenue extract. Those 12 duplicate rows sum to ₹24 lakh. By what percentage did the uncleaned extract overstate true revenue?",
+   "answer": 7.14,
+   "check": "pct(24, 360 - 24)",
+   "tolerance": 0.02,
+   "unit": "%",
+   "hint": "First subtract ₹24 lakh from ₹360 lakh to find true revenue, then divide ₹24 lakh by true revenue.",
+   "solutionSteps": [
+    "True (deduplicated) revenue = 360 - 24 = ₹336 lakh.",
+    "Overstatement % = (24 / 336) * 100 = 7.1429% ≈ 7.14%."
+   ],
+   "commonMistake": "Dividing 24 by 360 (6.67%) instead of dividing the error by the true base (336).",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 60,
+   "tags": [
+    "data-cleaning",
+    "dedup"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-p08",
+   "module": "m9",
+   "topic": "data-cleaning",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "In Prompt 19 (SQL KPI aggregation), why should the prompt explicitly constrain the model to use `NULLIF(denominator, 0)` and deduplicate `(company_id, month)` before aggregating?",
+   "options": [
+    "Because SQL automatically drops duplicate rows only inside CTEs",
+    "To prevent zero-division failures and double-counting of monthly revenues in dirty tables",
+    "Because NULLIF converts text strings into floating-point numbers",
+    "To force SQLite to sort results alphabetically"
+   ],
+   "correctIndex": 1,
+   "hint": "Dirty KPI tables like monthly_kpis often contain duplicate company-month rows and zero-revenue edge rows.",
+   "solutionSteps": [
+    "Dividing by zero throws errors or produces NULL/NaN inconsistencies unless guarded with NULLIF(denom, 0).",
+    "Duplicate (company_id, month) rows inflate SUM(revenue_cr) unless deduplicated prior to aggregation."
+   ],
+   "commonMistake": "Writing a clean-looking GROUP BY query without checking whether the grain (company_id, month) is actually unique.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "sql",
+    "data-cleaning"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-p09",
+   "module": "m9",
+   "topic": "prompt-template",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "text",
+   "question": "Write a 6-part prompt (Role, Context, Task, Constraints, Output Format, Examples) to ask an AI to create a MECE commercial due-diligence question tree for an Indian D2C packaged foods brand.",
+   "answer": "Role: Act as a commercial due-diligence consultant. Context: Evaluating a fictional Indian D2C packaged foods brand (₹180 cr FY26 revenue) claiming 25% CAGR through FY29. Task: Build a 3-level MECE question tree covering category demand, channel economics (D2C vs quick-commerce), repeat purchase retention, and pricing power. Constraints: Every leaf question must state the required primary data source; do NOT invent market growth numbers (mark external benchmarks as [VERIFY]). Output Format: Indented tree with '[Question] -> [Data Source]'. Examples: Repeat demand -> What is 6-month cohort revenue retention by channel? -> Order-level customer cohort table.",
+   "hint": "Include all six headings explicitly and use [VERIFY] / primary-source rules in Constraints.",
+   "solutionSteps": [
+    "Specify Role (commercial DD consultant) and Context (fictional ₹180 cr D2C foods firm, 25% growth claim).",
+    "State Task (3-level MECE tree) and Constraints (link each leaf to a data source, forbid invented benchmarks).",
+    "Lock Output Format and give 1 concrete Example leaf."
+   ],
+   "commonMistake": "Writing a 1-sentence request like 'Give me DD questions for a D2C food brand' without requiring primary data sources or MECE structure.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 90,
+   "tags": [
+    "research-prompts",
+    "due-diligence"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-p10",
+   "module": "m9",
+   "topic": "prompt-roi",
+   "priority": "P1",
+   "difficulty": "numeric",
+   "type": "numeric",
+   "question": "An analyst runs a Prompt 20 anomaly script on 1,200 monthly KPI rows and flags 27 rows with gross margin > 100% or <= 0%. What percentage of rows were flagged?",
+   "answer": 2.25,
+   "check": "pct(27, 1200)",
+   "tolerance": 0.01,
+   "unit": "%",
+   "hint": "Use pct(27, 1200) = (27 / 1200) * 100.",
+   "solutionSteps": [
+    "Flagged share = (27 / 1200) * 100 = 2.25%."
+   ],
+   "commonMistake": "Reporting 0.0225 instead of 2.25%.",
+   "interviewFrequency": "low",
+   "estimatedSeconds": 35,
+   "tags": [
+    "data-cleaning",
+    "qa"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "id": "m9-prompt-library-q01",
+   "module": "m9",
+   "topic": "prompt-template",
+   "priority": "P1",
+   "difficulty": "easy",
+   "type": "mcq",
+   "question": "Which combination represents all six components of the reusable analyst prompt template?",
+   "options": [
+    "Role, Context, Task, Constraints, Output Format, Examples",
+    "Persona, Tone, Length, Citations, Chart, Summary",
+    "Goal, Data, Excel, Python, Verification, Confidentiality",
+    "Topic, Audience, Word Count, Bullet Style, Formula, Deadline"
+   ],
+   "correctIndex": 0,
+   "hint": "Think of the 6-block checklist taught across all 20 prompts in this lesson.",
+   "solutionSteps": [
+    "The 6-part template is Role, Context, Task, Constraints, Output Format, Examples."
+   ],
+   "commonMistake": "Dropping Constraints or Examples, which leads to unformatted prose and hallucinated figures.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 30,
+   "tags": [
+    "prompt-template"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-q02",
+   "module": "m9",
+   "topic": "modelling-prompts",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Why should a financial analyst NEVER ask an LLM to compute the final enterprise value of a 5-year DCF inside prose without Excel or Python verification?",
+   "options": [
+    "LLMs cannot output currency symbols like ₹",
+    "LLMs generate probable token sequences rather than deterministic arithmetic, causing silent discounting and formula slips",
+    "DCFs require real-time Bloomberg API connections inside the prompt",
+    "Gordon Growth Terminal Value cannot be written in text"
+   ],
+   "correctIndex": 1,
+   "hint": "Distinguish language pattern generation from deterministic calculation engines.",
+   "solutionSteps": [
+    "LLMs are next-token predictors, not calculators; multi-step compounding and discounting frequently drift.",
+    "Use AI for driver logic, Excel formulas, or Python scripts, and compute all final numbers in Excel or Python."
+   ],
+   "commonMistake": "Copying an AI-computed EV straight into a slide without rebuilding the math in Excel.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 40,
+   "tags": [
+    "modelling-prompts",
+    "verification"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-q03",
+   "module": "m9",
+   "topic": "prompt-roi",
+   "priority": "P1",
+   "difficulty": "numeric",
+   "type": "numeric",
+   "question": "Preparing 6 client slide outlines manually takes 35 minutes each (210 minutes total). Using Prompt 11, prompting takes 5 minutes and fact-checking/editing takes 11 minutes per outline. How many total hours are saved across the 6 outlines?",
+   "answer": 1.9,
+   "check": "(35 - (5 + 11)) * 6 / 60",
+   "tolerance": 0.01,
+   "unit": "hours",
+   "hint": "Find minutes saved per outline (35 - 16), multiply by 6, and divide by 60.",
+   "solutionSteps": [
+    "AI-assisted time per outline = 5 + 11 = 16 minutes.",
+    "Minutes saved per outline = 35 - 16 = 19 minutes.",
+    "Total minutes saved = 19 * 6 = 114 minutes = 1.90 hours."
+   ],
+   "commonMistake": "Forgetting to convert total minutes (114) into hours (1.90).",
+   "interviewFrequency": "low",
+   "estimatedSeconds": 45,
+   "tags": [
+    "productivity"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-q04",
+   "module": "m9",
+   "topic": "research-prompts",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "In Prompt 9 (Annual Report / Document Summariser), which instruction best prevents the model from extrapolating unverified claims?",
+   "options": [
+    "Summarise the company's strategy in an optimistic executive tone",
+    "Cite only facts present in the excerpt; mark unquantified claims as 'Not disclosed' and add a verification question",
+    "Compare the management commentary with current stock price multiples from memory",
+    "Round all figures to the nearest ₹100 crore"
+   ],
+   "correctIndex": 1,
+   "hint": "Good extraction prompts ground every claim in the pasted text and flag missing proof.",
+   "solutionSteps": [
+    "Constraining the model to the provided excerpt and flagging 'Not disclosed' stops external hallucination.",
+    "Adding a verification question column converts qualitative management claims into audit tasks."
+   ],
+   "commonMistake": "Allowing the model to fill gaps from pretraining memory.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 45,
+   "tags": [
+    "research-prompts"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-q05",
+   "module": "m9",
+   "topic": "data-cleaning",
+   "priority": "P1",
+   "difficulty": "mcq",
+   "type": "mcq",
+   "question": "A Prompt 17 pandas cleaning pipeline converts messy INR strings (`'₹ 1,45,000'`) to numeric. Why should the prompt instruct `errors='coerce'` and log row counts before and after?",
+   "options": [
+    "So unparseable strings become NaN and get audited explicitly rather than crashing or vanishing silently",
+    "Because errors='coerce' automatically guesses the right currency exchange rate",
+    "To replace all zeros with the column mean automatically",
+    "To sort the DataFrame in descending order"
+   ],
+   "correctIndex": 0,
+   "hint": "Silent row drops hide data quality bugs; explicit NaN flagging lets you inspect malformed inputs.",
+   "solutionSteps": [
+    "errors='coerce' converts invalid strings into NaN instead of raising a ValueError.",
+    "Logging row counts and inspecting coerced NaNs ensures malformed entries (like 'N/A' or 'TBD') are reviewed, not silently lost."
+   ],
+   "commonMistake": "Calling .dropna() immediately without counting how many rows failed parsing.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "pandas",
+    "data-cleaning"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-q06",
+   "module": "m9",
+   "topic": "benchmarking",
+   "priority": "P1",
+   "difficulty": "numeric",
+   "type": "numeric",
+   "question": "An AI summary reports a 5-peer average net margin of 14.0%, but the individual peer margins are 9.5%, 10.5%, 11.0%, 12.0%, and 27.0%. By how many percentage points does the AI-reported mean exceed the median?",
+   "answer": 3.0,
+   "check": "pct_points(median([9.5, 10.5, 11.0, 12.0, 27.0]), mean([9.5, 10.5, 11.0, 12.0, 27.0]))",
+   "tolerance": 0.01,
+   "unit": "pp",
+   "hint": "Find the middle value (median) of the 5 sorted margins and subtract it from 14.0%.",
+   "solutionSteps": [
+    "Sorted margins: 9.5, 10.5, 11.0, 12.0, 27.0 -> Median = 11.0%.",
+    "Mean = (9.5 + 10.5 + 11.0 + 12.0 + 27.0) / 5 = 70.0 / 5 = 14.0%.",
+    "Difference = 14.0 - 11.0 = 3.0 percentage points."
+   ],
+   "commonMistake": "Reporting the 27.0% outlier spread instead of Mean minus Median.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 45,
+   "tags": [
+    "benchmarking",
+    "statistics"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-q07",
+   "module": "m9",
+   "topic": "deck-prompts",
+   "priority": "P1",
+   "difficulty": "medium",
+   "type": "mcq",
+   "question": "Which constraint is most effective in Prompt 13 when compressing a dense 180-word market note into slide bullets?",
+   "options": [
+    "Rewrite in academic prose with complex sentences",
+    "Max 3 bullets, <=15 words each, bold lead-in, preserve exact numbers, zero filler adjectives",
+    "Translate all INR figures into USD using an estimated rate",
+    "Expand into 6 paragraphs of speaker notes"
+   ],
+   "correctIndex": 1,
+   "hint": "Consultants scan slides in 5 seconds; dense text and ungrounded currency conversions ruin clarity.",
+   "solutionSteps": [
+    "Tight word caps (<=15 words/bullet), bold lead-ins, and exact number preservation keep slides scannable and accurate."
+   ],
+   "commonMistake": "Letting AI round or re-estimate numbers while compressing prose.",
+   "interviewFrequency": "medium",
+   "estimatedSeconds": 40,
+   "tags": [
+    "decks",
+    "communication"
+   ]
+  },
+  {
+   "id": "m9-prompt-library-q08",
+   "module": "m9",
+   "topic": "data-cleaning",
+   "priority": "P1",
+   "difficulty": "mcq",
+   "type": "mcq",
+   "question": "In Prompt 18, a transaction extract shows two rows with the same customer_id, txn_date, and amount_inr (₹1,500), but DIFFERENT txn_id values (`TXN-901` and `TXN-902`). What should the analyst do?",
+   "options": [
+    "Delete one row immediately because customer, date, and amount match",
+    "Flag as a potential duplicate for audit, rather than auto-deleting, because a customer may have made two genuine ₹1,500 purchases",
+    "Average the two rows into a single ₹750 row",
+    "Drop the customer_id column from the dataset"
+   ],
+   "correctIndex": 1,
+   "hint": "Distinct transaction IDs could represent two legitimate repeat orders on the same day.",
+   "solutionSteps": [
+    "Exact duplicates share the primary key (txn_id) or identical audit logs.",
+    "Same-day same-amount rows with different txn_ids are soft flags that need business verification (e.g., timestamp or retry log check) before removal."
+   ],
+   "commonMistake": "Deduplicating aggressively on non-unique columns and accidentally deleting real repeat revenue.",
+   "interviewFrequency": "high",
+   "estimatedSeconds": 50,
+   "tags": [
+    "dedup",
+    "data-cleaning"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+---
+id: m10-regulators-exchanges
+module: m10
+title: "SEBI, RBI, NSE & BSE"
+priority: P1
+estMinutes: 35
+prerequisites: []
+days: [8]
+jd: "Understanding of Indian financial markets, regulators and macro transmission"
+summary: Understand India's financial regulators (RBI, SEBI, IRDAI, MCA), monetary policy tools, NSE/BSE indices, market participants, and how rate moves flow to NBFC margins.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **RBI** regulates banking, NBFCs, monetary policy, currency/forex, and payment systems; **SEBI** regulates equities, corporate bonds, mutual funds, and stock exchanges; **IRDAI** regulates insurance; **MCA** administers the Companies Act and corporate filings.
+- **Monetary policy tools**: the **Repo Rate** sets the overnight cost of funds for banks borrowing from RBI; **SDF / Reverse Repo** sets the floor; **MSF** is the emergency ceiling; **CRR** locks cash with RBI earning 0% interest; **SLR** requires holding liquid government/approved securities.
+- Rate cuts lower funding costs first for entities with short-term/floating liabilities and lift fixed-rate asset spreads, whereas an NBFC's **Net Interest Margin (NIM)** depends on whether its assets or liabilities reprice faster.
+- **NSE** (Nifty 50) and **BSE** (Sensex, 30 stocks) are India's primary stock exchanges; both flagship indices use **free-float market-capitalisation weighting**.
+- **Market participants**: FPIs (foreign portfolio investors), DIIs (domestic mutual funds, insurers, banks), and retail investors; Indian equities settle on a **T+1** cycle (verify any T+0 / instant settlement rollouts on `sebi.gov.in`).
+
+</TLDR>
+
+## Learning objectives
+
+- Map India's core financial and corporate regulators (RBI, SEBI, IRDAI, MCA) to their exact mandates without mixing jurisdictions.
+- Explain how Repo, Reverse Repo/SDF, MSF, CRR, and SLR influence system liquidity, bank lending rates, and bond yields.
+- Describe how NSE and BSE operate and compute index moves using **free-float market capitalisation** rather than total market cap.
+- Distinguish FPIs, DIIs, mutual funds, and retail flows, and state India's equity settlement cycle.
+- Trace a repo rate cut step by step through an NBFC's cost of funds, asset yields, and Net Interest Margin (NIM).
+
+## Why this matters at PS
+
+Preferred Square works across corporate advisory, fundraising, valuation, and portfolio monitoring in India. When a client raises debt, evaluates an NBFC, or plans an IPO, macro and regulatory mechanics drive the numbers: a 25 bps RBI rate shift alters WACC (<L id="m2-capm-wacc">CAPM and WACC</L>) and borrowing spreads, SEBI disclosure rules govern deal timelines (<L id="m10-ipo-process">IPO Process</L>), and index multiples anchor comparable company benchmarks. Interviewers routinely ask 2–3 India-markets questions to verify you actually follow how Indian capital markets work.
+
+## L0 Intuition
+
+Think of India's financial system as a busy city with four traffic authorities:
+
+- **RBI** controls the **money supply and banks** (how much cash flows into the system and what overnight money costs).
+- **SEBI** polices the **capital markets** (stock exchanges, IPOs, mutual funds, insider trading, and investor protection).
+- **IRDAI** oversees **insurance companies** (life, health, general).
+- **MCA** (Ministry of Corporate Affairs) runs the **company registry** (incorporation, annual financial filings, Ind AS rules).
+
+When RBI changes the **Repo Rate**, it is changing the wholesale price of overnight money for banks—just as fuel price changes ripple outward into transport fares, bank funding costs ripple into corporate loans, NBFC borrowing rates, and equity valuations.
+
+## L1 Mechanics
+
+### 1. India's financial regulators at a glance
+
+| Regulator | Core domain | Key entities overseen | Primary portal |
+|---|---|---|---|
+| **RBI** (Reserve Bank of India) | Monetary policy, banking, liquidity, FX, payments | Scheduled commercial banks, NBFCs, payment aggregators, UPI oversight (via NPCI) | `rbi.org.in` |
+| **SEBI** (Securities and Exchange Board of India) | Securities markets, investor protection, disclosures | NSE, BSE, listed companies, mutual funds, FPIs, merchant bankers, AIFs | `sebi.gov.in` |
+| **IRDAI** | Insurance sector solvency & products | Life, general, and health insurers | `irdai.gov.in` (check official link) |
+| **MCA** | Corporate law & financial reporting | All Indian companies (ROC filings, Companies Act, Ind AS applicability) | `mca.gov.in` |
+
+Note also **PFRDA** (pension funds / NPS) and **IFSCA** (GIFT City international financial centre).
+
+### 2. RBI monetary policy tools (the liquidity & rate corridor)
+
+The RBI's Monetary Policy Committee (MPC) targets CPI inflation within a mandated band while supporting growth. Its core tools:
+
+- **Policy Repo Rate**: the rate at which RBI lends short-term funds to banks against eligible government securities (collateral). A **repo cut** lowers banks' marginal cost of funds; a **repo hike** tightens credit and cools inflation.
+- **Standing Deposit Facility (SDF)** / **Reverse Repo**: the floor of the Liquidity Adjustment Facility (LAF) corridor—where banks park excess overnight cash with RBI (SDF requires no collateral).
+- **Marginal Standing Facility (MSF)**: the ceiling of the corridor—an emergency overnight borrowing window for banks above normal repo limits, priced above the repo rate.
+- **Cash Reserve Ratio (CRR)**: the percentage of a bank's Net Demand and Time Liabilities (NDTL) that must be kept as **cash with RBI**, earning **zero interest**. Raising CRR immediately drains lendable liquidity from banks.
+- **Statutory Liquidity Ratio (SLR)**: the percentage of NDTL banks must invest in **safe, liquid approved assets** (primarily Government of India securities, treasury bills, or cash/gold). Unlike CRR, SLR assets earn interest, though usually less than commercial loans.
+
+<Callout type="verify" title="VERIFY ON THE DAY: Live RBI policy rates & reserve ratios">
+Never quote memorised repo, SDF, MSF, CRR, or SLR numbers as "current" in an interview—the MPC meets bi-monthly and RBI revises liquidity ratios periodically. Before your interview, check the **Current Rates** box directly on the homepage of `rbi.org.in`. All numbers in the worked examples below are **illustrative only**.
+</Callout>
+
+### 3. Stock exchanges and index construction (NSE & BSE)
+
+- **BSE (Bombay Stock Exchange)**: Asia's oldest exchange (1875); flagship index is **S&P BSE Sensex** (30 large, liquid, financially sound companies across key sectors).
+- **NSE (National Stock Exchange)**: launched in the 1990s with screen-based electronic trading and holds the dominant share of Indian equity derivatives and cash-market volumes; flagship index is **Nifty 50** (50 large-cap stocks across sectors).
+- **How Nifty 50 and Sensex are weighted**: both use **free-float market capitalisation**, NOT total market capitalisation:
+
+$$\text{Free-Float Market Cap} = \text{Share Price} \times \text{Total Shares} \times \text{Free-Float Factor}$$
+
+Only shares available for public trading (excluding locked-in promoter stakes, government holdings, or strategic cross-holdings) enter the index weight. Consequently, a company with 75% promoter holding carries less index weight than an equally sized company with 25% promoter holding.
+
+<Callout type="verify" title="VERIFY ON THE DAY: Live Nifty 50, Sensex & market stats">
+Do not state stale index levels, market-cap milestones, or 10-year G-sec yields from memory. On the morning of your interview, check live Nifty 50 levels and market P/E on `nseindia.com`, Sensex levels on `bseindia.com`, and recent regulatory circulars on `sebi.gov.in`.
+</Callout>
+
+### 4. Market participants and settlement basics
+
+- **FPIs (Foreign Portfolio Investors)**: overseas funds investing in Indian equities and debt; sensitive to US Treasury yields, USD/INR moves, and global risk appetite.
+- **DIIs (Domestic Institutional Investors)**: Indian mutual funds (fuelled by monthly SIP inflows), insurance companies (LIC and private insurers), banks, and pension funds. Strong DII SIP inflows often cushion markets during FPI selling.
+- **Retail & HNIs**: individual investors trading directly or through mutual funds.
+- **Settlement cycle**: Indian equity cash markets moved to **T+1 settlement** (trades settle one business day after trade date), with optional **T+0 / instant settlement** pilots rolling out under SEBI oversight (verify current scope on `sebi.gov.in`).
+
+<Callout type="hinglish" title="CRR vs SLR yaad rakhne ka shortcut">
+**C**RR = **C**ash RBI ke paas (0% interest, seedha liquidity khinchta hai). **S**LR = **S**ecurities/G-Secs khud ke paas (interest milta hai, par bank woh paisa private loan mein nahi baant sakta).
+</Callout>
+
+## L2 Worked examples
+
+All figures below are **illustrative scenarios** designed to build quantitative intuition on regulatory and market mechanics.
+
+<WorkedExample title="CRR & SLR lock-up on a bank's ₹10,000 crore deposit base" time="3 min" difficulty="easy">
+
+**Problem.** *(Illustrative)* Suppose a commercial bank has Net Demand and Time Liabilities (NDTL) of ₹10,000 crore. Assume an illustrative **CRR of 4.5%** and **SLR of 18.0%**. How much must sit as zero-interest cash with RBI, how much in SLR government securities, and how much remains for commercial loans (ignoring other buffers)?
+
+**Steps.**
+1. CRR requirement (zero-interest cash with RBI) = $10,000 \times 4.5\% = ₹450$ crore.
+2. SLR requirement (G-Secs/approved securities) = $10,000 \times 18.0\% = ₹1,800$ crore.
+3. Combined pre-empted funds = $450 + 1,800 = ₹2,250$ crore ($22.5\%$ of NDTL).
+4. Remaining funds available to lend commercially = $10,000 - 2,250 = ₹7,750$ crore.
+
+<Result expr="10000*(1-0.045-0.18)" value={7750} unit="₹ cr lendable" />
+
+</WorkedExample>
+
+<WorkedExample title="Free-float market cap and index weight" time="4 min" difficulty="medium">
+
+**Problem.** *(Illustrative)* Consider a two-stock mini-index. Stock A trades at ₹1,000 with 10 crore total shares and 70% promoter holding (so 30% free float). Stock B trades at ₹500 with 16 crore total shares and 25% promoter holding (75% free float). Compute each stock's free-float market cap and Stock A's index weight (%).
+
+**Steps.**
+1. Stock A total market cap = $1000 \times 10 = ₹10,000$ crore; free-float market cap = $10,000 \times 0.30 = ₹3,000$ crore.
+2. Stock B total market cap = $500 \times 16 = ₹8,000$ crore; free-float market cap = $8,000 \times 0.75 = ₹6,000$ crore.
+3. Notice that although Stock A is larger by *total* market cap (₹10,000 cr vs ₹8,000 cr), Stock B is twice as big in *free-float* cap!
+4. Total index free-float cap = $3,000 + 6,000 = ₹9,000$ crore. Stock A's index weight = $3,000 / 9,000 \times 100 = 33.33\%$.
+
+<Result expr="3000/(3000+6000)*100" value={33.33} unit="% (Stock A index weight)" />
+
+</WorkedExample>
+
+<WorkedExample title="How a 50 bps repo cut changes an NBFC's Net Interest Margin" time="4 min" difficulty="medium">
+
+**Problem.** *(Illustrative)* An auto-finance NBFC has a ₹2,000 crore loan book earning **fixed** interest at 13.0% p.a. It funds the book with ₹1,600 crore of debt (60% floating bank loans/CPs that reprice immediately with repo, 40% fixed NCDs) at an average cost of 8.5%, and ₹400 crore of equity. If RBI cuts the repo rate by 50 bps (0.50%) and floating debt passes through 100% immediately while fixed loans do not reprice yet, what is the new Net Interest Margin (NIM = Net Interest Income / Earning Assets, in %)?
+
+**Steps.**
+1. Initial interest income = $2,000 \times 13.0\% = ₹260$ crore. Initial interest expense = $1,600 \times 8.5\% = ₹136$ crore. Initial NII = $260 - 136 = ₹124$ crore (initial NIM = $124 / 2,000 = 6.20\%$).
+2. Floating debt = $1,600 \times 0.60 = ₹960$ crore. A 50 bps (0.50%) cut saves $960 \times 0.005 = ₹4.80$ crore in annual interest expense.
+3. New interest expense = $136 - 4.80 = ₹131.20$ crore. New NII = $260 - 131.20 = ₹128.80$ crore.
+4. New NIM = $128.80 / 2,000 \times 100 = 6.44\%$ (+24 bps expansion!).
+
+<Result expr="(2000*0.13 - (1600*0.085 - 1600*0.60*0.005))/2000*100" value={6.44} unit="% (new NIM)" />
+
+</WorkedExample>
+
+<WorkedExample title="Basis points conversion: bank borrowing cost pass-through" time="2 min" difficulty="easy">
+
+**Problem.** *(Illustrative)* An infrastructure firm pays an EBLR-linked (External Benchmark Lending Rate, tied to Repo) term loan rate of Repo + 2.65%. If the RBI hikes the repo rate by 75 basis points (bps) across two MPC meetings, how many percentage points does the firm's interest rate rise, assuming full pass-through?
+
+**Steps.**
+1. 1 percentage point = 100 basis points (bps), so 1 bps = $0.01\%$.
+2. 75 bps = $75 / 100 = 0.75$ percentage points.
+3. The loan rate rises by $0.75$ percentage points (75 bps).
+
+<Result expr="75/100" value={0.75} unit="percentage points" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Confusing **RBI** and **SEBI** mandates (e.g., saying SEBI sets the repo rate or RBI regulates mutual funds and IPO DRHPs).
+- Assuming **CRR** and **SLR** work the same way: CRR earns 0% cash with RBI, whereas SLR earns coupon interest in G-Secs.
+- Stating Nifty 50 or Sensex weights are based on **total market cap** instead of **free-float market cap**.
+- Claiming a repo rate cut *always* widens every NBFC's NIM—if an NBFC holds floating-rate home loans funded by fixed-rate NCDs, a rate cut actually **compresses** NIM in the short run!
+- Quoting memorised repo rates or Nifty/Sensex levels as current facts without checking `rbi.org.in` / `nseindia.com` / `bseindia.com` on the day.
+
+## Practice questions
+
+Test your understanding of Indian regulatory mandates, monetary transmission, index weighting, and NBFC margin math. All numeric scenarios use clearly marked illustrative values.
+
+<PracticeSet lesson="m10-regulators-exchanges" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m10-regulators-exchanges" />
+
+## L3 Interview angle
+
+The classic consulting and finance interview question here is: **"If RBI cuts the repo rate tomorrow, how does that affect an NBFC's margin?"** Avoid a one-word "margins go up" answer. Instead, compare the **asset side** (fixed-rate auto/gold loans vs floating-rate home/LAP loans) against the **liability side** (short-term CPs/floating bank term loans vs fixed NCDs), explain who reprices faster (short-term NIM), and then add the second-order effects (lower credit cost / lower delinquencies and faster loan growth).
+
+<InterviewAngle lesson="m10-regulators-exchanges" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "rbi-home", note: "Check live policy Repo Rate, SDF, MSF, CRR, SLR and MPC statements directly on the RBI homepage" }, { link: "sebi-home", note: "Regulatory circulars, IPO guidelines, mutual fund rules and market settlement updates" }, { link: "nse-home", note: "Live Nifty 50 index levels, free-float methodology notes and market turnover data" }, { link: "bse-home", note: "Live Sensex levels, corporate announcements and BSE market statistics" }, { link: "zerodha-varsity", note: "Accessible Indian market explainers on stock markets, regulators and macroeconomics" }]} />

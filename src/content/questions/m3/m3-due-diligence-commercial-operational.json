@@ -1,0 +1,636 @@
+{
+  "lesson": "m3-due-diligence-commercial-operational",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-due-diligence-commercial-operational-p01",
+      "module": "m3",
+      "topic": "cdd-questions",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What are the **three core questions** Commercial Due Diligence (CDD) seeks to answer about a target business?",
+      "options": [
+        "Is the market real, is historical growth sustainable, and is the competitive position defensible?",
+        "Are the tax returns filed on time, are leases capitalised, and is cash held in escrow?",
+        "What is the statutory depreciation rate, WACC, and dividend payout ratio?",
+        "Can the buyer obtain bank debt, refinance bonds, and list the company in 6 months?"
+      ],
+      "correctIndex": 0,
+      "hint": "Focus on market demand, growth durability, and competitive moat.",
+      "solutionSteps": [
+        "CDD tests the commercial drivers behind the revenue and margin forecast.",
+        "Its three pillars are: 1) Market reality & attractiveness, 2) Growth sustainability, and 3) Competitive defensibility."
+      ],
+      "commonMistake": "Mixing up CDD questions (market & customers) with FDD accounting checks (tax filings, lease capitalisation).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["cdd-pillars"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p02",
+      "module": "m3",
+      "topic": "evidence-sources",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why should a CDD team insist on **blind customer calls** (including lost customers) rather than interviewing only the five customer references supplied by the seller?",
+      "options": [
+        "Seller-supplied references are cherry-picked; blind calls with current and churned buyers reveal true switching costs, service gaps, and pricing pushback",
+        "Blind calls eliminate the need to inspect historical financial statements",
+        "Churned customers can provide audited balance sheets of the target",
+        "Seller references are prohibited under Indian competition law"
+      ],
+      "correctIndex": 0,
+      "hint": "Avoid survivorship and selection bias in primary research.",
+      "solutionSteps": [
+        "Management naturally introduces its happiest clients.",
+        "Speaking independently with a broad sample—especially lost or shrinking accounts—exposes real reasons customers defect, competitor win rates, and hidden dissatisfaction."
+      ],
+      "commonMistake": "Drawing firm market conclusions from a promoter-curated list of three friendly customers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["evidence-sources", "primary-research"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p03",
+      "module": "m3",
+      "topic": "market-growth",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Krishna Freight** grew revenue from **₹100.0 crore** in FY23 to **₹150.0 crore** in FY26. Over the same 3 years, the regional freight market grew from **₹1,000 crore** to **₹1,250 crore**. What percentage of Krishna Freight's ₹50.0 crore growth came from **market share gain** (outperforming the market)?",
+      "answer": 50.0,
+      "check": "round((150.0 - 100.0*(1250/1000)) / (150.0 - 100.0) * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "At market growth (25% over 3 years), Krishna would have reached ₹125.0 crore (+₹25.0 crore). Compare the remaining ₹25.0 crore against ₹50.0 crore total growth.",
+      "solutionSteps": [
+        "Market grew 25% over 3 years (1,250 / 1,000 = 1.25).",
+        "Market-driven revenue = ₹100.0 cr × 1.25 = ₹125.0 crore (+₹25.0 crore growth).",
+        "Share-gain growth = ₹150.0 cr - ₹125.0 cr = ₹25.0 crore.",
+        "Share of total growth from share gain = 25.0 / 50.0 × 100 = 50.0%."
+      ],
+      "commonMistake": "Subtracting 25% from 50% (getting 25%) instead of dividing share-gain growth (₹25 cr) by total rupee growth (₹50 cr).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["market-growth", "benchmarking"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p04",
+      "module": "m3",
+      "topic": "customer-concentration",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Cauvery Diagnostics** earns **₹160.0 crore** revenue with a **30.0% contribution margin** and **₹28.0 crore** fixed costs (EBITDA = ₹20.0 crore). One hospital chain contributes **25%** of revenue. If that hospital chain terminates its contract completely and fixed costs remain unchanged, what is Cauvery's **new EBITDA** (in ₹ crore)?",
+      "answer": 8.0,
+      "check": "round(20.0 - (160.0*0.25*0.30), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Lost revenue = ₹40.0 crore; lost contribution = 30% of ₹40.0 crore = ₹12.0 crore.",
+      "solutionSteps": [
+        "Lost revenue = 25% × ₹160.0 crore = ₹40.0 crore.",
+        "Contribution lost = ₹40.0 cr × 30% = ₹12.0 crore (variable costs vanish, fixed costs stay ₹28.0 cr).",
+        "New EBITDA = ₹20.0 cr - ₹12.0 cr = ₹8.0 crore (a 60% drop in EBITDA from a 25% revenue loss)."
+      ],
+      "commonMistake": "Multiplying lost revenue (₹40 cr) by the 12.5% EBITDA margin (losing ₹5 cr) instead of the 30% contribution margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["customer-concentration", "operating-leverage"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p05",
+      "module": "m3",
+      "topic": "cohort-retention",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A B2B SaaS target's FY25 cohort started with **₹20.0 crore** in Annual Recurring Revenue (ARR). In FY26, **₹1.6 crore** churned, **₹0.8 crore** down-sold, and **₹4.4 crore** was added via seat upsells. What is **Net Revenue Retention (NRR)** (%)?",
+      "answer": 110.0,
+      "check": "round((20.0 - 1.6 - 0.8 + 4.4) / 20.0 * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "NRR = (Starting - Churn - Contraction + Expansion) / Starting.",
+      "solutionSteps": [
+        "Ending cohort ARR = 20.0 - 1.6 - 0.8 + 4.4 = ₹22.0 crore.",
+        "NRR = (22.0 / 20.0) × 100 = 110.0%."
+      ],
+      "commonMistake": "Omitting upsell/expansion (computing GRR = 88.0% instead of NRR = 110.0%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["cohort-analysis", "nrr"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p06",
+      "module": "m3",
+      "topic": "cohort-retention",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same FY25 cohort (**₹20.0 crore** starting ARR, **₹1.6 crore** churn, **₹0.8 crore** contraction, **₹4.4 crore** expansion), what is **Gross Revenue Retention (GRR)** (%)?",
+      "answer": 88.0,
+      "check": "round((20.0 - 1.6 - 0.8) / 20.0 * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "GRR excludes expansion/upsell and measures how much of the starting revenue base survived.",
+      "solutionSteps": [
+        "Retained ARR before expansion = 20.0 - 1.6 - 0.8 = ₹17.6 crore.",
+        "GRR = (17.6 / 20.0) × 100 = 88.0%."
+      ],
+      "commonMistake": "Including ₹4.4 crore of expansion in GRR (GRR can never exceed 100%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["cohort-analysis", "grr"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p07",
+      "module": "m3",
+      "topic": "channel-checks",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "During channel checks for **Periyar Foods**, distributors report that the company dumped 6 weeks of extra stock at 10% extra discount in March to hit annual targets, and shelf sell-through has stalled. What risk does this uncover?",
+      "options": [
+        "Channel stuffing: FY26 revenue was pulled forward from Q1 FY27, making run-rate demand look artificially strong",
+        "Supplier concentration risk in raw-material procurement",
+        "Understated depreciation on factory ovens",
+        "Key-person dependency on the Chief Technology Officer"
+      ],
+      "correctIndex": 0,
+      "hint": "Primary sales (company to distributor) rose, while secondary sales (distributor to consumer) stalled.",
+      "solutionSteps": [
+        "When primary shipments to distributors spike via extra year-end discounts while retail sell-through stagnates, distributors sit on excess inventory.",
+        "Q1 FY27 primary orders will slump until that inventory clears—meaning FY26 growth is non-sustainable."
+      ],
+      "commonMistake": "Equating primary factory dispatches with true end-consumer demand.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["channel-checks", "red-flags"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p08",
+      "module": "m3",
+      "topic": "operational-dd",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Sabarmati Textiles** has **20** weaving looms running 10 hours/day for 300 days/year at a nameplate speed of **15 metres/hour** and **85% effective efficiency**. Current annual production is **6.12 lakh metres**. What is current **effective capacity utilisation** (%)?",
+      "answer": 80.0,
+      "check": "round(612000 / (20 * 10 * 300 * 15 * 0.85) * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "First compute effective annual capacity = 20 × 10 × 300 × 15 × 0.85 metres, then divide 6.12 lakh by effective capacity.",
+      "solutionSteps": [
+        "Nameplate annual capacity = 20 × 10 × 300 × 15 = 9,00,000 metres (9.00 lakh).",
+        "Effective annual capacity = 9.00 lakh × 0.85 = 7.65 lakh metres.",
+        "Effective utilisation = (6.12 / 7.65) × 100 = 80.0%."
+      ],
+      "commonMistake": "Dividing 6.12 lakh by 9.00 lakh nameplate capacity (68.0%), which overstates spare headroom.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 65,
+      "tags": ["operational-dd", "capacity"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p09",
+      "module": "m3",
+      "topic": "operational-dd",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In a regional logistics ODD review, a company operates **100 trucks**, each averaging **6,000 km/month** at a loaded-vs-total mileage ratio of **70%** (30% empty backhauls). Fuel + toll cost is **₹25/km** across all km driven. If a 100-day route-matching project raises the loaded ratio to **75%** while keeping total *loaded* km unchanged (so fewer total km are driven), how much annual cost (in ₹ crore) is saved?",
+      "answer": 1.2,
+      "check": "round((100*6000*12*(1 - 0.70/0.75)*25) / 10000000, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Current annual total km = 100 × 6,000 × 12 = 72 lakh km; loaded km = 70% of 72 lakh = 50.4 lakh km. At 75% loaded ratio, new total km = 50.4 / 0.75 = 67.2 lakh km.",
+      "solutionSteps": [
+        "Current total annual km = 100 × 6,000 × 12 = 72.0 lakh km.",
+        "Revenue-earning loaded km = 72.0 lakh × 0.70 = 50.4 lakh km.",
+        "At 75% loaded ratio, total km needed = 50.4 / 0.75 = 67.2 lakh km (saving 4.8 lakh empty km).",
+        "Annual saving = 4.8 lakh km × ₹25/km = ₹120 lakh = ₹1.20 crore."
+      ],
+      "commonMistake": "Taking 5% of total km (3.6 lakh km) instead of recalculating total km for the same 50.4 lakh loaded km (4.8 lakh km saved).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["operational-dd", "100-day-plan"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p10",
+      "module": "m3",
+      "topic": "key-person-risk",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "CDD shows the target's founder personally negotiates 80% of enterprise contracts and has no documented CRM or second-line sales leader. How should the buyer address this **key-person dependency**?",
+      "options": [
+        "Tie part of the purchase price to an earn-out / retention escrow, mandate a 12–24 month founder transition, and hire a professional sales head in the 100-day plan",
+        "Ignore it because enterprise contracts automatically stay forever once signed",
+        "Add ₹5 crore to the EV multiple for the founder's personal network",
+        "Replace all enterprise accounts with retail walk-in sales on Day 1"
+      ],
+      "correctIndex": 0,
+      "hint": "Combine SPA risk-sharing (earn-out/lock-in) with immediate post-close institutionalisation.",
+      "solutionSteps": [
+        "Unmitigated founder dependency creates severe post-closing revenue flight risk.",
+        "Protect value via contractual transition + earn-out structures, and institutionalise relationships into a CRM and professional sales leadership during the first 100 days."
+      ],
+      "commonMistake": "Treating key-person risk as purely an HR note rather than linking it to deal structure and the 100-day plan.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["key-person-risk", "100-day-plan"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p11",
+      "module": "m3",
+      "topic": "valuation-adjustment",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A buyer values **Mandovi Resorts** at **10.0x EBITDA** (headline EBITDA = ₹25.0 crore, so headline EV = ₹250.0 crore). ODD finds that roof waterproofing, chiller overhaul, and room refurbishment—worth **₹14.0 crore**—were deferred over the last 3 years and must be spent immediately in Year 1. What is the **ODD-adjusted Enterprise Value** (in ₹ crore)?",
+      "answer": 236.0,
+      "check": "round(10*25.0 - 14.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Catch-up deferred maintenance capex is deducted 1x (rupee-for-rupee) from Enterprise Value.",
+      "solutionSteps": [
+        "Headline EV = 10.0 × ₹25.0 crore = ₹250.0 crore.",
+        "Subtract immediate catch-up capex = ₹250.0 cr - ₹14.0 cr = ₹236.0 crore."
+      ],
+      "commonMistake": "Multiplying the one-time ₹14.0 crore catch-up capex by the 10x multiple.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["valuation-adjustment", "operational-dd"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p12",
+      "module": "m3",
+      "topic": "pricing-audit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A CDD pricing audit compares **500 units** sold at a listed MRP/list price of **₹1,000/unit**, but invoice-level checks show an average **12%** distributor discount, **3%** quarterly volume rebate, and **2%** early-payment cash discount (all off list price). What is the **realised net price per unit** (in ₹)?",
+      "answer": 830.0,
+      "check": "round(1000*(1 - 0.12 - 0.03 - 0.02), 2)",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Subtract the 12% + 3% + 2% = 17% total price leakage from the ₹1,000 list price.",
+      "solutionSteps": [
+        "Total price leakage off list price = 12% + 3% + 2% = 17%.",
+        "Realised net price = ₹1,000 × (1 - 0.17) = ₹830 per unit."
+      ],
+      "commonMistake": "Looking only at the headline ₹1,000 list price or front-end 12% discount and missing back-end rebates.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["pricing-audit", "cdd"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p13",
+      "module": "m3",
+      "topic": "contract-terms",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "While reviewing top-10 customer contracts in CDD, you spot a **change-of-control termination clause** in a client representing 22% of revenue. What does this clause mean for the buyer?",
+      "options": [
+        "The customer has the legal right to walk away or renegotiate rates the moment majority ownership changes—requiring pre-closing customer consent or deal price protection",
+        "The buyer automatically acquires 22% equity in the customer",
+        "The customer must double its purchase volume for 3 years after closing",
+        "It reduces the target's corporate income tax rate"
+      ],
+      "correctIndex": 0,
+      "hint": "Change-of-control clauses trigger upon M&A ownership transfer.",
+      "solutionSteps": [
+        "A change-of-control clause lets the counterparty exit or re-bid the contract if the vendor is acquired.",
+        "The buyer must make written waiver/consent from that key customer a **Condition Precedent (CP)** to closing or adjust valuation/escrow terms."
+      ],
+      "commonMistake": "Overlooking legal contract wording during commercial diligence and discovering post-closing that an anchor customer can walk.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["contract-terms", "cdd"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p14",
+      "module": "m3",
+      "topic": "supply-chain",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An electronics assembler imports a single-source microcontroller at **₹400/unit** (25% of total unit COGS of ₹1,600), with a 90-day sea lead time. ODD finds that port congestion forces switching 20% of annual volume (**2.0 lakh units** total volume, so **0.4 lakh units** affected) to air freight costing **₹120/unit extra**. What is the annual EBITDA hit (in ₹ lakh) from this single-source bottleneck?",
+      "answer": 48.0,
+      "check": "round(0.4 * 120, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Multiply the 0.4 lakh air-freighted units by the ₹120/unit air-freight surcharge.",
+      "solutionSteps": [
+        "Affected units = 20% × 2.0 lakh = 0.4 lakh units (40,000 units).",
+        "Extra air freight cost = 0.4 lakh × ₹120 = ₹48.0 lakh (₹0.48 crore), directly reducing EBITDA."
+      ],
+      "commonMistake": "Applying the ₹120 surcharge to all 2.0 lakh units instead of the 20% (0.4 lakh) shifted to air freight.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["supply-chain", "operational-dd"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p15",
+      "module": "m3",
+      "topic": "valuation-adjustment",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A buyer bids **9.0x EBITDA** on ₹40.0 crore headline EBITDA (headline EV = ₹360.0 crore). CDD removes **₹2.5 crore** of unsustainable EBITDA from a closing customer contract, ODD deducts **₹9.5 crore** for mandatory ERP and safety capex, and identifies **₹3.0 crore** of buyer-led procurement synergies (which the buyer refuses to pay the seller for). What is the **revised entry EV** (in ₹ crore)?",
+      "answer": 328.0,
+      "check": "round(9*(40.0 - 2.5) - 9.5, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Adjusted EBITDA = 40.0 - 2.5 = 37.5 cr; multiply by 9.0x and subtract ₹9.5 cr catch-up capex. Ignore buyer-led synergies in entry price.",
+      "solutionSteps": [
+        "Sustainable EBITDA = ₹40.0 cr - ₹2.5 cr = ₹37.5 crore.",
+        "Base EV = 9.0 × ₹37.5 crore = ₹337.5 crore.",
+        "Less mandatory catch-up ERP/safety capex = ₹337.5 cr - ₹9.5 cr = ₹328.0 crore.",
+        "Buyer-led synergies (₹3.0 cr) are excluded from entry EV and tracked in the 100-day plan."
+      ],
+      "commonMistake": "Adding ₹27 crore (9x × ₹3.0 cr) for buyer synergies into the entry price paid to the seller.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["valuation-adjustment", "100-day-plan"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-p16",
+      "module": "m3",
+      "topic": "100-day-plan",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In a post-acquisition **100-Day Plan**, which initiative should be prioritised in **Days 1–30** when ODD flags high key-person dependency and weak MIS?",
+      "options": [
+        "Jointly visit top-10 accounts with the founder to secure relationships and implement weekly cash/margin MIS dashboards",
+        "Immediately replace all regional sales managers and shut down two warehouses",
+        "Spend ₹50 crore rebranding the company logo before meeting customers",
+        "Wait 6 months until the next statutory audit before checking customer retention"
+      ],
+      "correctIndex": 0,
+      "hint": "Days 1–30 focus on stabilising revenue, locking key talent/customers, and gaining data visibility.",
+      "solutionSteps": [
+        "The first 30 days are about downside protection and visibility: lock in key accounts, align the transition leadership, and establish reliable MIS.",
+        "Structural reorganisations and major footprint changes belong later once data is verified."
+      ],
+      "commonMistake": "Recommending disruptive layoffs or rebranding in Week 1 before stabilising customers and MIS.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["100-day-plan"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-due-diligence-commercial-operational-q01",
+      "module": "m3",
+      "topic": "cdd-pillars",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which pairing matches the **primary evidence source** with the **CDD claim** it best verifies?",
+      "options": [
+        "Distributor channel checks -> Whether reported sales are genuine retail sell-through or year-end stock dumping",
+        "Statutory tax receipts -> Customer Net Promoter Score (NPS)",
+        "Machine nameplate brochures -> Change-of-control clauses in customer contracts",
+        "Office lease agreements -> Industry TAM CAGR"
+      ],
+      "correctIndex": 0,
+      "hint": "Match distributor/retail visits to sell-through vs inventory stuffing.",
+      "solutionSteps": [
+        "Distributor and retail channel checks directly measure off-take velocity, shelf presence, and excess channel stock.",
+        "That confirms whether factory dispatches reflect real end-user demand."
+      ],
+      "commonMistake": "Assuming internal P&L sales figures prove retail sell-through.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["evidence-sources", "channel-checks"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-q02",
+      "module": "m3",
+      "topic": "market-growth",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A diagnostics chain grew revenue from **₹80.0 crore** to **₹116.0 crore** over 2 years, while its regional market grew **20%** cumulatively over those 2 years. What percentage of the chain's **₹36.0 crore** growth came from **market share gain**?",
+      "answer": 55.56,
+      "check": "round((116.0 - 80.0*1.20) / (116.0 - 80.0) * 100, 2)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Market growth alone would add 20% × ₹80.0 cr = ₹16.0 cr, leaving ₹20.0 cr from share gain.",
+      "solutionSteps": [
+        "Market-driven growth = 20% × ₹80.0 crore = ₹16.0 crore (reaching ₹96.0 crore).",
+        "Share-gain growth = ₹116.0 cr - ₹96.0 cr = ₹20.0 crore.",
+        "Share of growth from outperforming market = 20.0 / 36.0 × 100 = 55.56%."
+      ],
+      "commonMistake": "Dividing ₹20.0 crore by ₹116.0 crore instead of the ₹36.0 crore total growth.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["market-growth"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-q03",
+      "module": "m3",
+      "topic": "customer-concentration",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A component maker has **₹100.0 crore** revenue, **₹14.0 crore** EBITDA, and a **30.0% contribution margin**. Its #1 customer is **40%** of sales, and CDD puts a **25% probability** on losing **half** of that customer's business next year. What is the **expected EBITDA loss** (in ₹ crore)?",
+      "answer": 1.5,
+      "check": "round(100.0 * 0.40 * 0.50 * 0.30 * 0.25, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Revenue at risk = 40 × 0.5 = ₹20 crore; contribution lost = 30% × 20 = ₹6 crore; multiply by 25% probability.",
+      "solutionSteps": [
+        "Customer revenue = 40% × ₹100.0 cr = ₹40.0 crore.",
+        "Revenue at risk (50% loss) = ₹20.0 crore.",
+        "EBITDA hit if lost = ₹20.0 cr × 30% contribution margin = ₹6.0 crore.",
+        "Expected EBITDA loss = 25% × ₹6.0 crore = ₹1.50 crore."
+      ],
+      "commonMistake": "Using the 14% EBITDA margin instead of the 30% contribution margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["customer-concentration"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-q04",
+      "module": "m3",
+      "topic": "cohort-retention",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A cohort starts Year 1 at **₹50.0 crore** revenue. In Year 2, churn is **₹4.0 crore**, down-sell contraction is **₹2.5 crore**, and upsell expansion is **₹9.0 crore**. What is **Net Revenue Retention (NRR)** (%)?",
+      "answer": 105.0,
+      "check": "round((50.0 - 4.0 - 2.5 + 9.0) / 50.0 * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Compute (50.0 - 4.0 - 2.5 + 9.0) / 50.0 × 100.",
+      "solutionSteps": [
+        "Year-2 cohort revenue = 50.0 - 4.0 - 2.5 + 9.0 = ₹52.5 crore.",
+        "NRR = (52.5 / 50.0) × 100 = 105.0%."
+      ],
+      "commonMistake": "Ignoring contraction (₹2.5 crore) and subtracting only full churn.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["cohort-analysis", "nrr"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-q05",
+      "module": "m3",
+      "topic": "operational-dd",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A bottling line runs **16 hours/day** for **250 days/year** at a nameplate speed of **2,000 bottles/hour** and **75% effective efficiency**. Current annual output is **54 lakh bottles**. What is the **remaining spare effective capacity** (in lakh bottles)?",
+      "answer": 6.0,
+      "check": "round((16*250*2000*0.75)/100000 - 54.0, 2)",
+      "tolerance": 0.01,
+      "unit": "lakh bottles",
+      "hint": "Effective capacity = 16 × 250 × 2,000 × 0.75 = 60 lakh bottles.",
+      "solutionSteps": [
+        "Nameplate annual capacity = 16 × 250 × 2,000 = 80,00,000 = 80.0 lakh bottles.",
+        "Effective annual capacity = 80.0 lakh × 75% = 60.0 lakh bottles.",
+        "Remaining spare effective capacity = 60.0 - 54.0 = 6.0 lakh bottles."
+      ],
+      "commonMistake": "Subtracting 54 lakh from nameplate capacity (80 lakh), overstating spare capacity as 26 lakh.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["operational-dd", "capacity"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-q06",
+      "module": "m3",
+      "topic": "valuation-adjustment",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "During ODD, you identify **₹5.0 crore** of annual procurement savings that the PE buyer can unlock after closing by combining the target's steel volume with an existing portfolio company. Should the buyer add `8x × ₹5.0 crore = ₹40.0 crore` to its Day-1 bid price?",
+      "options": [
+        "No—buyers should not pay the seller upfront for synergies that require the buyer's own post-deal execution and capital",
+        "Yes—all synergies belong 100% to the seller in the opening bid",
+        "Yes—add ₹40.0 crore to Net Debt",
+        "No—only because procurement savings do not affect EBITDA"
+      ],
+      "correctIndex": 0,
+      "hint": "Keep buyer-created upside in your post-deal IRR / 100-day plan, not in the seller's cheque.",
+      "solutionSteps": [
+        "Synergies created by the buyer's network, scale, or execution carry post-close execution risk.",
+        "Disciplined buyers price the standalone business on entry and capture buyer-driven synergies as IRR upside in the 100-day plan (only sharing a small fraction if forced in a competitive auction)."
+      ],
+      "commonMistake": "Giving away 100% of buyer-created operational synergies in the entry valuation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["valuation-adjustment", "100-day-plan"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-q07",
+      "module": "m3",
+      "topic": "valuation-adjustment",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using the CDD/ODD findings table below for a target bid at **8.0x EBITDA**, compute the **net downward adjustment to Enterprise Value** (in ₹ crore).",
+      "data": {
+        "kind": "table",
+        "title": "CDD & ODD Valuation Impact",
+        "columns": ["Finding", "Nature", "Amount (₹ cr)"],
+        "rows": [
+          ["Lost low-margin PSU contract (non-renewed)", "Recurring EBITDA cut", 2.0],
+          ["Deferred boiler & ETP replacement capex", "One-time Year-1 capex", 11.0],
+          ["Buyer-led IT consolidation savings (100-day plan)", "Buyer synergy (uncredited)", 3.5]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 27.0,
+      "check": "round(8.0*2.0 + 11.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Multiply the ₹2.0 cr recurring EBITDA cut by 8.0x and add the ₹11.0 cr one-time catch-up capex; do not credit buyer synergies.",
+      "solutionSteps": [
+        "Recurring EBITDA cut impact = 8.0 × ₹2.0 crore = ₹16.0 crore.",
+        "One-time deferred capex deduction = ₹11.0 crore.",
+        "Buyer-led IT savings (₹3.5 cr) are excluded from entry price.",
+        "Total downward EV adjustment = 16.0 + 11.0 = ₹27.0 crore."
+      ],
+      "commonMistake": "Subtracting the ₹3.5 crore buyer synergy or multiplying the ₹11.0 crore one-time capex by 8.0x.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["valuation-adjustment"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-q08",
+      "module": "m3",
+      "topic": "it-systems",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does Operational Due Diligence examine the target's **IT and ERP systems** even in a low-tech manufacturing or logistics business?",
+      "options": [
+        "Weak or manual spreadsheet systems hide SKU/lane-level losses, delay monthly closes, and increase post-deal integration cost and risk",
+        "ERP systems replace the need for factory machinery",
+        "Because Ind AS requires every SME to run SAP",
+        "IT audits calculate the buyer's cost of equity"
+      ],
+      "correctIndex": 0,
+      "hint": "Think data visibility, margin leakage, and upgrade capex.",
+      "solutionSteps": [
+        "If management cannot pull SKU-level or customer-level contribution margins without manual Excel workarounds, pricing leaks and inventory shrinkage go undetected.",
+        "ODD also sizes the capex and timeline required to upgrade or integrate the target's ERP after closing."
+      ],
+      "commonMistake": "Skipping IT diligence on industrial targets because the product isn't software.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["operational-dd", "it"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-q09",
+      "module": "m3",
+      "topic": "pricing-audit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A B2B chemicals firm sells **10,000 tonnes** at a list price of **₹80,000/tonne**, but invoice audits uncover **10%** distributor trade discount and **5%** volume rebate off list price. What is **net realised revenue** (in ₹ crore)?",
+      "answer": 68.0,
+      "check": "round(10000 * 80000 * (1 - 0.10 - 0.05) / 10000000, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Gross revenue = ₹80 crore; subtract 15% total discounts/rebates.",
+      "solutionSteps": [
+        "Gross list revenue = 10,000 × ₹80,000 = ₹80,00,00,000 = ₹80.0 crore.",
+        "Total price leakage = 10% + 5% = 15%.",
+        "Net realised revenue = ₹80.0 cr × 0.85 = ₹68.0 crore."
+      ],
+      "commonMistake": "Misconverting ₹80 crore (1 crore = 10^7) or forgetting the back-end 5% rebate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["pricing-audit"]
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-q10",
+      "module": "m3",
+      "topic": "cdd-sprint",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In a 2-week CDD sprint for a regional logistics company, what should you complete in **Days 1–3** before launching external customer and competitor calls?",
+      "options": [
+        "Frame key hypotheses and slice internal customer, lane, and contract data to know which accounts and corridors to probe",
+        "Write the final 80-page report and sign the Share Purchase Agreement",
+        "Hire 500 new truck drivers for the 100-day plan",
+        "Wait for the full 2 weeks to pass before looking at internal data"
+      ],
+      "correctIndex": 0,
+      "hint": "Hypothesis-driven structuring guides smarter primary interviews.",
+      "solutionSteps": [
+        "Slicing internal customer/lane data in Days 1–3 reveals concentration, margin outliers, and churned accounts.",
+        "That lets you design sharp interview guides for Weeks 1–2 rather than asking generic questions."
+      ],
+      "commonMistake": "Starting customer calls blindly without first segmenting the target's customer and lane data.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["cdd-sprint", "hypothesis-driven"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "m3-due-diligence-financial",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-due-diligence-financial-i01",
+      "category": "technical",
+      "question": "What are the first five documents you would request on Day 1 of a buy-side Financial Due Diligence engagement, and why?",
+      "whatInterviewerIsTesting": "Whether you understand how FDD pillars map to raw source evidence rather than passively trusting summary slides.",
+      "modelAnswer": "I would request five core items first. First, 3 years plus LTM monthly trial balances and P&L schedules to run Quality of Earnings and spot seasonal spikes or one-offs. Second, 12 months of bank statements and GST returns (GSTR-1/3B) to run Proof of Cash and verify reported sales actually reached the bank. Third, monthly balance sheets plus AR, Inventory, and AP ageing to set an unmanipulated NWC Peg and check collectability. Fourth, full debt, lease, off-balance-sheet guarantee, and pending tax/litigation schedules to build the Adjusted Net Debt bridge. Fifth, the related-party transaction register and promoter payroll to catch non-arm's-length rent, loans, or salary distortions.",
+      "followUps": [
+        {
+          "q": "Which of those five would you inspect first if you only had two hours?",
+          "a": "The monthly trial balance alongside bank statements and GST filings—if revenue isn't real and backed by cash, the rest of the valuation exercise is moot."
+        }
+      ],
+      "commonMistakes": [
+        "Asking only for audited annual reports without monthly schedules or bank/GST evidence",
+        "Listing requests randomly without tying each one to QoE, Net Debt, NWC, or Proof of Cash"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-due-diligence-financial-i02",
+      "category": "technical",
+      "question": "Why does a ₹1 crore Quality of Earnings adjustment hurt a seller far more than a ₹1 crore Net Debt or Working Capital adjustment?",
+      "whatInterviewerIsTesting": "Grasp of the deal-pricing bridge and the multiplier effect on Enterprise Value.",
+      "modelAnswer": "Because a QoE adjustment changes Normalised EBITDA, which gets multiplied by the deal's EV/EBITDA multiple, whereas Net Debt and NWC adjustments flow rupee-for-rupee at 1x. For example, at an 8x multiple, a ₹1 crore drop in Normalised EBITDA lowers the purchase price by ₹8 crore, while adding ₹1 crore of debt-like tax liabilities or missing ₹1 crore against the NWC Peg lowers the purchase price by only ₹1 crore.",
+      "followUps": [
+        {
+          "q": "What if the seller argues a ₹2 crore expense was one-off? How do you verify it?",
+          "a": "I check the prior 2–3 years of general-ledger detail for similar items, inspect underlying vendor invoices, and test whether the expense is likely to recur under new ownership."
+        }
+      ],
+      "commonMistakes": [
+        "Treating QoE and Net Debt as having identical 1x price impacts",
+        "Forgetting to check whether an Ind AS 116 lease adjustment affects both EBITDA and Debt"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-due-diligence-financial-i03",
+      "category": "case",
+      "question": "You are advising a PE fund buying a seasonal agricultural-inputs company. The seller wants to use the latest March 31 NWC (₹12 crore) as the NWC Peg, but you see LTM monthly NWC averaged ₹28 crore. What do you advise?",
+      "whatInterviewerIsTesting": "Ability to spot window dressing and protect the buyer using the NWC Peg mechanism.",
+      "modelAnswer": "I would reject the ₹12 crore March 31 snapshot and insist on the ₹28 crore LTM average as the NWC Peg. March is typically the seasonal trough or collection-push month in agri-inputs; if the Peg is set at ₹12 crore, the seller gets paid extra whenever normal inventory and receivables sit at ₹28 crore, or can strip ₹16 crore of liquidity right before closing without penalty. Setting the Peg at ₹28 crore ensures the buyer receives normal mid-cycle operating liquidity.",
+      "followUps": [
+        {
+          "q": "What if the deal closes in peak season when NWC is naturally ₹35 crore?",
+          "a": "Under a ₹28 crore Peg, the buyer pays an extra ₹7 crore at closing, which the buyer will recover in cash as peak-season receivables and inventory liquidate over the following months."
+        }
+      ],
+      "commonMistakes": [
+        "Accepting a year-end snapshot for a seasonal business",
+        "Confusing NWC Peg protection with changing the headline EV multiple"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-due-diligence-financial-i04",
+      "category": "technical",
+      "question": "Why should overdue trade payables (say 120+ days past due) be reclassified into Debt-Like Items, and what adjustment must you make to NWC when you do?",
+      "whatInterviewerIsTesting": "Precision on the boundary between Operating NWC and Net Debt, and avoiding double-counting.",
+      "modelAnswer": "Payables stretched well beyond normal supplier credit terms function as involuntary short-term financing—the buyer will have to inject cash immediately after closing to keep suppliers shipping, so that overdue portion is debt-like. However, when you move those overdue payables into Adjusted Net Debt, you must simultaneously remove them from both Closing NWC and the historical NWC Peg; otherwise the seller is penalised twice—once in Net Debt and once in NWC.",
+      "followUps": [
+        {
+          "q": "How does India's MSME 45-day payment rule reinforce this check?",
+          "a": "Delayed payments to registered MSME suppliers beyond contractual/statutory limits can trigger interest penalties and tax disallowances, making ageing AP analysis critical in Indian FDD."
+        }
+      ],
+      "commonMistakes": [
+        "Adding stretched payables to Debt-Like Items while leaving them inside NWC (double-counting)",
+        "Treating normal 30–60 day payables as debt-like"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

@@ -9,7 +9,7 @@ import { EodTest, EodReview } from './EodTest';
 
 interface Lsn { id: string; title: string; module: string; priority: string; estMinutes: number; ready: boolean }
 interface Mod { id: string; title: string; lessons: Lsn[] }
-interface Props { modules: Mod[]; plan: Plan; mockIds: string[]; oa: string; interview: string; base: string }
+interface Props { modules: Mod[]; plan: Plan; mockIds: string[]; caseIds?: string[]; oa: string; interview: string; base: string }
 
 function useNow() { const [n, setN] = useState<number | null>(null); useEffect(() => { setN(Date.now()); const t = setInterval(() => setN(Date.now()), 30000); return () => clearInterval(t); }, []); return n; }
 function Countdown({ label, at, now }: { label: string; at: string; now: number | null }) {
@@ -29,7 +29,7 @@ function Countdown({ label, at, now }: { label: string; at: string; now: number 
 const Bar = ({ pct, color = 'var(--accent)' }: { pct: number; color?: string }) => (
   <div className="h-2 w-full overflow-hidden rounded bg-surface2" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}><div className="h-full rounded" style={{ width: `${Math.min(100, pct)}%`, background: color }} /></div>);
 
-export default function Dashboard({ modules, plan, mockIds, oa, interview }: Props) {
+export default function Dashboard({ modules, plan, mockIds, caseIds = [], oa, interview }: Props) {
   const store = useStore();
   const cards = useCards();
   const now = useNow();
@@ -41,7 +41,7 @@ export default function Dashboard({ modules, plan, mockIds, oa, interview }: Pro
   const rp = day ? replanDay(plan, day, hours, store.plan, today, store.ext.replanBaseline) : null;
   const blocks = rp?.blocks ?? [];
   const carried = rp?.carried ?? [];
-  const href = (b: any) => blockHref(b, readyIds, mockIds);
+  const href = (b: any) => blockHref(b, readyIds, mockIds, caseIds);
   const nextBlock = blocks.find((b) => b.priority === 'P0' && !store.plan[b.id] && !['fixed', 'test'].includes(b.kind)) ?? blocks.find((b) => !store.plan[b.id] && b.kind !== 'break');
 
   // readiness

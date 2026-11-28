@@ -1,0 +1,630 @@
+{
+  "lesson": "m4-excel-shortcuts",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-excel-shortcuts-p01",
+      "module": "m4",
+      "topic": "navigation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You are on cell B2 of a contiguous 600-row table in Windows Excel. Which shortcut selects everything from B2 down to the bottom of column B without touching the mouse?",
+      "options": [
+        "Press Ctrl+Down Arrow to jump only without selecting",
+        "Press Ctrl+Shift+Down Arrow to select to the edge of the data block",
+        "Press Shift+Space to select the entire row instead",
+        "Press Ctrl+End to jump to the bottom-right corner of the worksheet"
+      ],
+      "correctIndex": 1,
+      "hint": "Combine the data-edge jump key (Ctrl+Arrow) with Shift to extend the selection.",
+      "solutionSteps": [
+        "Ctrl+Down Arrow jumps to the last contiguous cell in column B.",
+        "Adding Shift (Ctrl+Shift+Down Arrow) highlights every cell from B2 down to the last non-blank row before a gap."
+      ],
+      "commonMistake": "Using Ctrl+Down Arrow without Shift, which moves the cursor but selects nothing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["navigation", "selection"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p02",
+      "module": "m4",
+      "topic": "navigation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "After scrolling down 400 rows to check a number while editing a formula in cell C5, which Windows shortcut snaps your view right back to C5 without cancelling the formula?",
+      "options": [
+        "Press Ctrl+Home to jump to cell A1",
+        "Press Ctrl+Backspace to return the viewport to the active cell",
+        "Press Esc to exit the formula completely",
+        "Press Ctrl+End to move to the end of the used range"
+      ],
+      "correctIndex": 1,
+      "hint": "Pair Ctrl with Backspace while editing or selecting.",
+      "solutionSteps": [
+        "Ctrl+Backspace scrolls the screen directly back to the active cell (C5) while keeping your selection or open formula intact.",
+        "Pressing Esc would discard the formula edit."
+      ],
+      "commonMistake": "Pressing Ctrl+Home, which moves out of the active cell or edits the formula reference.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": ["navigation"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p03",
+      "module": "m4",
+      "topic": "editing-formulas",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You want to edit inside an active cell in Windows Excel and highlight the coloured cell references it points to. Which key do you press, and what is its Mac equivalent?",
+      "options": [
+        "Press F2 on Windows, or Ctrl+U (or Fn+F2) on Mac",
+        "Press F4 on Windows, or Cmd+T on Mac",
+        "Press F5 on Windows, or Ctrl+G on Mac",
+        "Press F9 on Windows, or Cmd+S on Mac"
+      ],
+      "correctIndex": 0,
+      "hint": "Think of the classic 'edit cell' function key.",
+      "solutionSteps": [
+        "F2 enters edit mode in the active cell and highlights referenced ranges in colour.",
+        "On Mac Excel, Ctrl+U works natively without needing the Fn key (or Fn+F2)."
+      ],
+      "commonMistake": "Confusing F2 (edit cell) with F4 (toggle $ references) or F5 (Go To).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["formulas", "mac-vs-windows"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p04",
+      "module": "m4",
+      "topic": "editing-formulas",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What two distinct jobs does the F4 key perform in Windows Excel depending on whether your cursor is inside a formula or resting on a cell?",
+      "options": [
+        "Inside a formula it toggles $ reference locks; outside edit mode it repeats the last formatting or editing action",
+        "Inside a formula it recalculates the sheet; outside edit mode it opens Format Cells",
+        "Inside a formula it inserts AutoSum; outside edit mode it fills down",
+        "Inside a formula it traces precedents; outside edit mode it saves the workbook"
+      ],
+      "correctIndex": 0,
+      "hint": "Remember F4 is both the dollar-sign cycler and the repeat-last-action shortcut.",
+      "solutionSteps": [
+        "When editing a formula (F2), F4 cycles B2 -> $B$2 -> B$2 -> $B2 -> B2.",
+        "When not editing a cell, F4 repeats the last non-navigation action (such as applying a yellow fill or inserting a row); on Mac those two jobs split into Cmd+T ($) and Cmd+Y (repeat)."
+      ],
+      "commonMistake": "Assuming F4 on Mac toggles $ signs (Mac uses Cmd+T inside a formula).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["formulas", "f4"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p05",
+      "module": "m4",
+      "topic": "editing-formulas",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You have selected cells C4:M4, typed =B4*(1+$B$2) into C4, and want to commit that formula across all 11 selected columns at once. Which Windows shortcut should you press?",
+      "options": [
+        "Press Enter to commit only to cell C4",
+        "Press Ctrl+Enter to fill the entire selected range with the formula",
+        "Press Ctrl+D to fill downward instead of rightward",
+        "Press Alt+Enter to insert a line break inside C4"
+      ],
+      "correctIndex": 1,
+      "hint": "Combine Ctrl with Enter to commit across a multi-cell selection.",
+      "solutionSteps": [
+        "Ctrl+Enter writes the entry into every cell in the active selection, adjusting relative references (B4) while keeping $B$2 fixed.",
+        "Alt+Enter adds a newline inside one cell, and Ctrl+D only fills down."
+      ],
+      "commonMistake": "Pressing plain Enter (which fills only C4) or Alt+Enter (which breaks the formula onto a second line).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["formulas", "fill"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p06",
+      "module": "m4",
+      "topic": "auditing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "During a model review you suspect an analyst typed a hardcoded number inside a row of formulas. Which single shortcut switches the entire sheet to Show Formulas mode so hardcodes stand out immediately?",
+      "options": [
+        "Press Ctrl+` (grave accent / tilde key) to toggle Show Formulas",
+        "Press Ctrl+1 to open the Format Cells dialog",
+        "Press Ctrl+Shift+L to turn on AutoFilter",
+        "Press Ctrl+T to convert the sheet to a Table"
+      ],
+      "correctIndex": 0,
+      "hint": "Use the key directly above Tab paired with Ctrl.",
+      "solutionSteps": [
+        "Ctrl+` (grave accent) toggles formula view on and off on both Windows and Mac.",
+        "Any cell showing a bare number instead of an = formula stands out immediately."
+      ],
+      "commonMistake": "Trying Ctrl+' (apostrophe), which copies the formula from the cell above instead of toggling formula view.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["auditing", "show-formulas"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p07",
+      "module": "m4",
+      "topic": "formatting",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Match the three Windows Ctrl+Shift number-row formatting shortcuts: Ctrl+Shift+1, Ctrl+Shift+4, and Ctrl+Shift+5.",
+      "options": [
+        "Number (two decimals), Currency, and Percentage",
+        "Date, Time, and Scientific notation",
+        "Currency, Percentage, and General",
+        "Borders, Bold, and Italics"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the symbols printed above 1, 4, and 5 on a standard QWERTY keyboard (!, $, %).",
+      "solutionSteps": [
+        "Ctrl+Shift+1 (!) applies standard Number format with commas and two decimals.",
+        "Ctrl+Shift+4 ($) applies Currency format, and Ctrl+Shift+5 (%) applies Percentage format."
+      ],
+      "commonMistake": "Mixing up Ctrl+Shift+3 (# Date) with Ctrl+Shift+4 ($ Currency).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": ["formatting"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p08",
+      "module": "m4",
+      "topic": "formatting",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How should you execute an Alt ribbon sequence such as Alt+H, F, C (Font Colour) or Alt+M, P (Trace Precedents) in Windows Excel?",
+      "options": [
+        "Hold Alt, H, F, and C down simultaneously like a chord",
+        "Tap and release Alt, then tap each letter key one after another in sequence",
+        "Press Ctrl+Alt+H while clicking the Formulas tab",
+        "Double-click the Formula Bar first, then press Alt+H"
+      ],
+      "correctIndex": 1,
+      "hint": "Watch how Ribbon KeyTips behave when you tap Alt once.",
+      "solutionSteps": [
+        "Alt ribbon shortcuts are sequential key taps, not simultaneous chords.",
+        "Tapping Alt lights up tab badges (H = Home, M = Formulas); releasing and tapping each subsequent letter navigates the ribbon cleanly."
+      ],
+      "commonMistake": "Holding all four keys down together, which triggers Windows system sounds or fails.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": ["ribbon", "formatting", "auditing"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p09",
+      "module": "m4",
+      "topic": "auditing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You press Ctrl+[ on cell D25 and Excel jumps to Inputs!B8. After verifying the assumption, which two-key sequence returns you straight to D25?",
+      "options": [
+        "Press Ctrl+] to jump blindly forward",
+        "Press F5 followed by Enter to return via the Go To history",
+        "Press Ctrl+Z to undo the jump",
+        "Press Ctrl+Page Down to switch to the next sheet"
+      ],
+      "correctIndex": 1,
+      "hint": "Ctrl+[ pushes D25 onto the Go To stack; use the Go To key to pop back.",
+      "solutionSteps": [
+        "Pressing F5 (Go To) automatically pre-fills the originating cell address (including sheet name) after a Ctrl+[ jump.",
+        "Pressing Enter immediately snaps you back to D25; Ctrl+] selects dependents rather than returning to your prior cell."
+      ],
+      "commonMistake": "Pressing Ctrl+Z (does nothing to cursor jumps) or clicking through sheet tabs manually.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["auditing", "navigation"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p10",
+      "module": "m4",
+      "topic": "paste-special",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You calculated a clean summary table with formulas and want to paste ONLY the calculated numbers (without formulas or borders) onto a presentation tab in Windows Excel. Which sequence works cleanly?",
+      "options": [
+        "Press Ctrl+C, move to destination, press Ctrl+Alt+V, then V, then Enter",
+        "Press Ctrl+C, move to destination, and press Ctrl+V",
+        "Press Ctrl+C, move to destination, and press Ctrl+D",
+        "Press Ctrl+X, move to destination, and press Ctrl+R"
+      ],
+      "correctIndex": 0,
+      "hint": "Use Paste Special and choose the Values option.",
+      "solutionSteps": [
+        "Ctrl+Alt+V opens the Paste Special dialog; pressing V selects Values and Enter commits.",
+        "Plain Ctrl+V pastes formulas (causing #REF! if relative references shift) and overwrites your target formatting."
+      ],
+      "commonMistake": "Using plain Ctrl+V and breaking relative formula links or ruining slide-table formatting.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["paste-special"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p11",
+      "module": "m4",
+      "topic": "tables-filters",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which pair of shortcuts converts a clean contiguous range into a dynamic Excel Table and toggles column filter dropdowns on or off on Windows?",
+      "options": [
+        "Ctrl+T creates a Table and Ctrl+Shift+L toggles AutoFilter dropdowns",
+        "Ctrl+F creates a Table and Ctrl+L toggles AutoFilter dropdowns",
+        "Alt+= creates a Table and Ctrl+Shift+T toggles AutoFilter dropdowns",
+        "Ctrl+1 creates a Table and F5 toggles AutoFilter dropdowns"
+      ],
+      "correctIndex": 0,
+      "hint": "T = Table; L = List/filter.",
+      "solutionSteps": [
+        "Ctrl+T turns the active data region into a structured Table (Cmd+T on Mac).",
+        "Ctrl+Shift+L turns AutoFilter arrows on or off (Cmd+Shift+F on Mac)."
+      ],
+      "commonMistake": "Confusing Ctrl+Shift+L (Windows filter toggle) with Cmd+Shift+F on Mac, or using Ctrl+F (Find).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["tables", "filters"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p12",
+      "module": "m4",
+      "topic": "auditing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You drew blue precedent arrows across a tab using Alt+M, P and dependent arrows using Alt+M, D. Which Windows sequence clears all audit arrows before you send the file?",
+      "options": [
+        "Press Alt+M, A, A to remove all trace arrows",
+        "Press Ctrl+Z repeatedly until every arrow vanishes",
+        "Press Ctrl+Shift+L to clear audit arrows",
+        "Press Esc twice to clear all trace arrows"
+      ],
+      "correctIndex": 0,
+      "hint": "Stay inside the Formulas tab (Alt+M) and look for Remove Arrows (A, A).",
+      "solutionSteps": [
+        "Alt+M opens the Formulas tab; A opens Remove Arrows; the second A removes all precedent and dependent arrows at once.",
+        "Ctrl+Z and Esc do not delete audit arrows."
+      ],
+      "commonMistake": "Saving and sending a workbook cluttered with blue audit arrows because Esc failed to clear them.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": ["auditing"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p13",
+      "module": "m4",
+      "topic": "mac-equivalents",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A teammate switches from a Windows laptop to a MacBook for a modelling test. Which Mac shortcut replaces Windows F4 when toggling $B$2 inside a formula, and which replaces Alt+= for AutoSum?",
+      "options": [
+        "Cmd+T toggles $ references and Cmd+Shift+T inserts AutoSum",
+        "Cmd+4 toggles $ references and Option+= inserts AutoSum",
+        "Ctrl+F4 toggles $ references and Cmd+= inserts AutoSum",
+        "Cmd+Y toggles $ references and Cmd+A inserts AutoSum"
+      ],
+      "correctIndex": 0,
+      "hint": "On Mac, T is used for both $ toggling (Cmd+T) and AutoSum (Cmd+Shift+T).",
+      "solutionSteps": [
+        "Inside edit mode on Mac Excel, Cmd+T cycles relative/absolute $ locks (whereas Cmd+Y repeats the last action).",
+        "Cmd+Shift+T inserts AutoSum on Mac (replacing Windows Alt+=)."
+      ],
+      "commonMistake": "Pressing F4 on Mac expecting $ signs—on many Macs it adjusts keyboard brightness or repeats an action instead.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["mac-vs-windows", "formulas"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p14",
+      "module": "m4",
+      "topic": "speed-math-workflow",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "You follow the 5-minute daily spaced practice routine (8 shortcuts per day for 5 days = 40 shortcuts). In a 30-minute (1,800-second) case modelling test, using those shortcuts on 24 recurring tasks saves 10 seconds per task. What percentage of the 30-minute test time do you save?",
+      "check": "(24*10)/1800*100",
+      "answer": 13.33,
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Compute total seconds saved (24 x 10) and divide by 1,800 seconds, times 100.",
+      "solutionSteps": [
+        "Total time saved = 24 x 10 = 240 seconds (4 minutes).",
+        "Percentage of 1,800-second test = (240 / 1,800) x 100 = 13.33%."
+      ],
+      "commonMistake": "Dividing 240 seconds by 30 minutes directly without converting 30 minutes to 1,800 seconds.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 45,
+      "tags": ["speed", "routine"]
+    },
+    {
+      "id": "m4-excel-shortcuts-p15",
+      "module": "m4",
+      "topic": "go-to-special",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "You receive a messy 1,000-row trial balance where category names appear only on the first row of each block with blank cells underneath. Which keyboard sequence selects ONLY the blank cells so you can type =A2 (referencing above) and press Ctrl+Enter to fill every blank?",
+      "options": [
+        "Press Ctrl+A, then F5 -> Alt+S (Special) -> K (Blanks) -> Enter, then type =cell_above and press Ctrl+Enter",
+        "Press Ctrl+Shift+L, filter for Non-Blanks, and press Ctrl+D",
+        "Press Ctrl+End, then Ctrl+R across the column",
+        "Press Ctrl+[ and then F4"
+      ],
+      "correctIndex": 0,
+      "hint": "Use Go To Special -> Blanks, then commit one relative formula across all selected blanks.",
+      "solutionSteps": [
+        "Select the column range, open Go To (F5 or Ctrl+G), choose Special -> Blanks to isolate every empty cell.",
+        "Type = followed by Up Arrow (pointing to the cell directly above the active blank) and press Ctrl+Enter to fill all blanks simultaneously, then paste values with Ctrl+Alt+V, V."
+      ],
+      "commonMistake": "Dragging a single cell down with Ctrl+D, which overwrites the real category labels with the top label.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["go-to-special", "data-cleaning"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-excel-shortcuts-q01",
+      "module": "m4",
+      "topic": "navigation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which Windows shortcut jumps to the very last cell containing data or formatting on the active worksheet (useful for spotting bloated blank rows)?",
+      "options": [
+        "Press Ctrl+End to jump to the bottom-right used cell",
+        "Press Ctrl+Home to jump to cell A1",
+        "Press Ctrl+Down Arrow to stop at the first blank row",
+        "Press Shift+Space to select the current row"
+      ],
+      "correctIndex": 0,
+      "hint": "Pair Ctrl with the End key.",
+      "solutionSteps": [
+        "Ctrl+End jumps to the intersection of the last used row and last used column on the sheet.",
+        "Ctrl+Down Arrow stops at the first empty gap rather than the sheet's last used cell."
+      ],
+      "commonMistake": "Confusing Ctrl+Down Arrow (edge of current block) with Ctrl+End (furthest used cell on the sheet).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": ["navigation"]
+    },
+    {
+      "id": "m4-excel-shortcuts-q02",
+      "module": "m4",
+      "topic": "navigation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How do you move one worksheet tab to the right or left without clicking tabs at the bottom in Windows Excel?",
+      "options": [
+        "Press Ctrl+Page Down (right) or Ctrl+Page Up (left)",
+        "Press Alt+Tab (right) or Alt+Shift+Tab (left)",
+        "Press Ctrl+Right Arrow (right) or Ctrl+Left Arrow (left)",
+        "Press F6 to switch worksheets directly"
+      ],
+      "correctIndex": 0,
+      "hint": "Combine Ctrl with Page Up / Page Down.",
+      "solutionSteps": [
+        "Ctrl+Page Down moves one sheet tab to the right; Ctrl+Page Up moves one sheet tab to the left.",
+        "Alt+Tab switches between Windows applications, not Excel sheets."
+      ],
+      "commonMistake": "Using Ctrl+Tab (switches workbooks) instead of Ctrl+Page Up/Down (switches tabs inside the same workbook).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["navigation", "sheets"]
+    },
+    {
+      "id": "m4-excel-shortcuts-q03",
+      "module": "m4",
+      "topic": "editing-formulas",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which shortcut inserts =SUM(...) immediately below a column of numbers on Windows Excel?",
+      "options": [
+        "Press Alt+= to insert AutoSum",
+        "Press Ctrl+= to insert AutoSum",
+        "Press Ctrl+Shift+S to insert AutoSum",
+        "Press F4 to insert AutoSum"
+      ],
+      "correctIndex": 0,
+      "hint": "Combine Alt with the equals key.",
+      "solutionSteps": [
+        "Alt+= inserts =SUM(...) pointing to the contiguous numbers directly above (or to the left if above is empty).",
+        "On Mac Excel, the equivalent is Cmd+Shift+T."
+      ],
+      "commonMistake": "Pressing Ctrl+= (does nothing for AutoSum) instead of Alt+=.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": ["formulas", "autosum"]
+    },
+    {
+      "id": "m4-excel-shortcuts-q04",
+      "module": "m4",
+      "topic": "editing-formulas",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You want to copy a formula from cell B5 across C5:F5. You highlight B5:F5 and want one chord to copy B5 rightward. Which chord do you press?",
+      "options": [
+        "Press Ctrl+R to fill right from the leftmost cell (B5)",
+        "Press Ctrl+D to fill right from B5",
+        "Press Ctrl+Enter to copy B5 without overwriting C5:F5",
+        "Press Ctrl+Shift+R to copy formulas right"
+      ],
+      "correctIndex": 0,
+      "hint": "R stands for Right (and D stands for Down).",
+      "solutionSteps": [
+        "With B5:F5 selected, Ctrl+R copies B5's formula and formatting into C5:F5.",
+        "Ctrl+Enter would only fill if you were actively editing the formula bar; Ctrl+D fills downward."
+      ],
+      "commonMistake": "Selecting only C5:F5 without including B5 before pressing Ctrl+R (which copies blank C5 or nothing).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": ["fill"]
+    },
+    {
+      "id": "m4-excel-shortcuts-q05",
+      "module": "m4",
+      "topic": "formatting",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which shortcut opens the full Format Cells dialog box (Number, Alignment, Font, Border, Fill) on both Windows and Mac (with Cmd)?",
+      "options": [
+        "Press Ctrl+1 on Windows (Cmd+1 on Mac)",
+        "Press Ctrl+F on Windows (Cmd+F on Mac)",
+        "Press Alt+1 on Windows (Option+1 on Mac)",
+        "Press Ctrl+Shift+1 on Windows (Cmd+Shift+1 on Mac)"
+      ],
+      "correctIndex": 0,
+      "hint": "Combine Ctrl (or Cmd) with the number 1.",
+      "solutionSteps": [
+        "Ctrl+1 (Cmd+1 on Mac) opens Format Cells so you can type custom number formats like #,##0.0\"x\".",
+        "Ctrl+Shift+1 applies the 2-decimal number format directly without opening the dialog."
+      ],
+      "commonMistake": "Confusing Ctrl+1 (Format Cells dialog) with Ctrl+Shift+1 (apply 2-decimal number format).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": ["formatting"]
+    },
+    {
+      "id": "m4-excel-shortcuts-q06",
+      "module": "m4",
+      "topic": "formatting",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under standard financial-modelling colour rules, input assumptions use blue font and cross-sheet links use green font. Which Windows ribbon sequence opens the Font Colour palette directly?",
+      "options": [
+        "Tap Alt, then H, then F, then C",
+        "Tap Alt, then H, then H",
+        "Tap Alt, then M, then C",
+        "Tap Ctrl+Shift+C"
+      ],
+      "correctIndex": 0,
+      "hint": "Home tab (H) -> Font Colour (F, C).",
+      "solutionSteps": [
+        "Alt+H, F, C opens the Font Colour picker on the Home tab.",
+        "Alt+H, H opens Fill Colour (cell background shading)."
+      ],
+      "commonMistake": "Confusing Alt+H, H (Fill Colour) with Alt+H, F, C (Font Colour).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["formatting", "ribbon"]
+    },
+    {
+      "id": "m4-excel-shortcuts-q07",
+      "module": "m4",
+      "topic": "auditing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You want to see every cell feeding a valuation formula by selecting them directly, and then draw visual blue arrows to check downstream dependents. Which shortcuts perform those two jobs?",
+      "options": [
+        "Ctrl+[ selects direct precedents, and Alt+M, D draws dependent arrows",
+        "Alt+M, A, A selects precedents, and Ctrl+` draws dependent arrows",
+        "Ctrl+G selects precedents, and Ctrl+Shift+L draws dependent arrows",
+        "F2 selects precedents, and Ctrl+T draws dependent arrows"
+      ],
+      "correctIndex": 0,
+      "hint": "Use square bracket [ for precedents and Alt+M, D (Formulas -> Dependents) for arrows.",
+      "solutionSteps": [
+        "Ctrl+[ selects the direct precedent cells; Ctrl+] selects direct dependents.",
+        "Alt+M, D draws visual dependent arrows (and Alt+M, P draws precedent arrows)."
+      ],
+      "commonMistake": "Confusing Alt+M, P (Precedents) with Alt+M, D (Dependents).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["auditing"]
+    },
+    {
+      "id": "m4-excel-shortcuts-q08",
+      "module": "m4",
+      "topic": "editing-formulas",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When typing a multi-line header or explanatory note inside a single Excel cell, which shortcut inserts a line break without leaving the cell?",
+      "options": [
+        "Press Alt+Enter on Windows (Ctrl+Option+Return on Mac)",
+        "Press Ctrl+Enter on Windows (Cmd+Return on Mac)",
+        "Press Shift+Enter on Windows (Shift+Return on Mac)",
+        "Press Ctrl+; on Windows (Cmd+; on Mac)"
+      ],
+      "correctIndex": 0,
+      "hint": "Plain Enter exits down, Shift+Enter exits up, Ctrl+Enter fills selection.",
+      "solutionSteps": [
+        "Alt+Enter (Windows) or Ctrl+Option+Return (Mac) inserts a newline inside the active cell.",
+        "Ctrl+; inserts today's date as a static value."
+      ],
+      "commonMistake": "Pressing Ctrl+Enter instead of Alt+Enter, which commits the cell prematurely.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": ["editing"]
+    },
+    {
+      "id": "m4-excel-shortcuts-q09",
+      "module": "m4",
+      "topic": "editing-formulas",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is Ctrl+; preferred over =TODAY() when recording a model review date on a cover tab?",
+      "options": [
+        "Ctrl+; inserts a fixed static date that stays constant, whereas =TODAY() is volatile and changes every day",
+        "Ctrl+; automatically recalculates every time you edit another tab",
+        "Ctrl+; stores the date as text so it never formats",
+        "=TODAY() does not work in Excel 365"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about what happens when a client opens the file next month.",
+      "solutionSteps": [
+        "Ctrl+; inserts a static date serial so your version log or sign-off date stays fixed.",
+        "=TODAY() is volatile, recalculating on every edit and updating to future dates whenever the file is reopened."
+      ],
+      "commonMistake": "Using =TODAY() for version dates, causing historical sign-off dates to drift forward.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["dates", "modelling-hygiene"]
+    },
+    {
+      "id": "m4-excel-shortcuts-q10",
+      "module": "m4",
+      "topic": "etiquette",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When sharing your screen in a live PS case walkthrough, what is the cleanest keyboard habit if you want to keep formulas visible while checking a model error?",
+      "options": [
+        "Toggle Ctrl+` briefly to spot hardcodes, trace with Ctrl+[ and return with F5+Enter, then press Ctrl+S",
+        "Hold down the trackpad to drag across 400 rows while explaining",
+        "Use Ctrl+9 and Ctrl+0 to hide broken rows so they stay off-screen",
+        "Wrap every broken cell in IFERROR and press Ctrl+Alt+V, V"
+      ],
+      "correctIndex": 0,
+      "hint": "Stay transparent, audit cleanly, and avoid hiding errors or rows.",
+      "solutionSteps": [
+        "Ctrl+` inspects formulas across the sheet, Ctrl+[ followed by F5+Enter audits inputs without losing your place, and Ctrl+S protects your work.",
+        "Hiding broken rows or pasting values over broken formulas destroys auditability."
+      ],
+      "commonMistake": "Frantic mouse scrolling during a live interview, which wastes time and loses context.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["etiquette", "auditing"]
+    }
+  ]
+}

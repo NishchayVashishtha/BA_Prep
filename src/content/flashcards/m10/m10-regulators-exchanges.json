@@ -1,0 +1,70 @@
+{
+  "lesson": "m10-regulators-exchanges",
+  "module": "m10",
+  "cards": [
+    {
+      "id": "m10-regulators-exchanges-f01",
+      "topic": "regulators",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Match India's four core regulators to their domains: RBI, SEBI, IRDAI, MCA.",
+      "back": "RBI: monetary policy, banks, NBFCs, FX, payments. SEBI: stock exchanges (NSE/BSE), IPOs, mutual funds, AIFs, FPIs. IRDAI: insurance. MCA: Companies Act, ROC filings (private & public), Ind AS."
+    },
+    {
+      "id": "m10-regulators-exchanges-f02",
+      "topic": "repo-sdf-msf",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What are Repo, SDF, and MSF in RBI's Liquidity Adjustment Facility (LAF) corridor?",
+      "back": "Repo: policy rate at which banks borrow short-term from RBI against G-Sec collateral. SDF: uncollateralised floor where banks park excess cash. MSF: emergency ceiling above Repo. (Verify live rates on rbi.org.in.)"
+    },
+    {
+      "id": "m10-regulators-exchanges-f03",
+      "topic": "crr-vs-slr",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How do CRR and SLR differ?",
+      "back": "CRR is % of NDTL kept as cash with RBI earning 0% interest (tightens cash liquidity directly). SLR is % of NDTL held in approved liquid securities like G-Secs, which earn yield. (Verify live % on rbi.org.in.)"
+    },
+    {
+      "id": "m10-regulators-exchanges-f04",
+      "topic": "indices",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How are Nifty 50 and S&P BSE Sensex weighted?",
+      "back": "By **free-float market capitalisation** (`Price * Total Shares * Free-Float Factor`), excluding locked-in promoter/government stakes. Nifty 50 holds 50 stocks (NSE); Sensex holds 30 stocks (BSE)."
+    },
+    {
+      "id": "m10-regulators-exchanges-f05",
+      "topic": "fpi-dii",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Contrast FPIs and DIIs in Indian equity markets.",
+      "back": "FPIs are Foreign Portfolio Investors (sensitive to US rates/USD). DIIs are Domestic Institutional Investors (mutual funds via SIPs, insurers, banks) who often absorb FPI selling."
+    },
+    {
+      "id": "m10-regulators-exchanges-f06",
+      "topic": "settlement",
+      "deck": "numbers",
+      "priority": "P1",
+      "front": "What is India's standard equity cash-market settlement cycle?",
+      "back": "**T+1** (one business day after trade date), with optional T+0 / instant settlement pilots under SEBI oversight (verify latest rollouts on sebi.gov.in)."
+    },
+    {
+      "id": "m10-regulators-exchanges-f07",
+      "topic": "nbfc-nim",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "When does a repo rate cut expand vs compress an NBFC's NIM?",
+      "back": "Expands NIM if assets are fixed-rate (e.g., auto/gold loans) while liabilities are floating/short-term CPs. Compresses NIM initially if assets are floating (housing loans) while liabilities are fixed-rate NCDs."
+    },
+    {
+      "id": "m10-regulators-exchanges-f08",
+      "topic": "bps",
+      "deck": "numbers",
+      "priority": "P1",
+      "front": "How many basis points (bps) equal 1 percentage point, and how much is 25 bps?",
+      "back": "100 bps = 1.00 percentage point. 25 bps = 0.25 percentage points (0.0025 in decimal)."
+    }
+  ]
+}

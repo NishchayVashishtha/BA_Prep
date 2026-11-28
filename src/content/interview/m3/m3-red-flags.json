@@ -1,0 +1,78 @@
+{
+  "lesson": "m3-red-flags",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-red-flags-i01",
+      "category": "technical",
+      "question": "You open a target's financials and see that CFO has been roughly half of PAT for three consecutive years. What do you say to the partner and what do you check first?",
+      "whatInterviewerIsTesting": "Ability to diagnose earnings-to-cash divergence systematically and formulate immediate diligence tests.",
+      "modelAnswer": "I would flag this immediately as a major earnings-quality or working-capital absorption warning—only 50% of reported accounting profit is turning into operating cash. To diagnose why, I would test three hypotheses in order: first, check DSO and receivables ageing to see if revenue is being pushed via extended credit or uncollectible/related-party sales; second, check DIO and inventory ageing for unsold or obsolete stock; third, inspect non-cash gains, deferred taxes, or aggressive capitalisation in the cash flow statement. My immediate data requests would be 3-year AR/Inventory ageing, post-year-end cash collections, and Proof of Cash against bank statements and GST returns.",
+      "followUps": [
+        {
+          "q": "Could CFO be half of PAT even if the company is completely honest?",
+          "a": "Yes—if a business is growing very rapidly (say 35%–40% a year) with stable 60-day credit terms, incremental working capital legitimately absorbs cash. You separate honest growth from a red flag by checking whether DSO and DIO days stayed stable or deteriorated."
+        }
+      ],
+      "commonMistakes": [
+        "Accusing management of fraud immediately without checking whether stable-days rapid growth absorbed NWC",
+        "Listing random ratios instead of tracing the exact indirect CFO bridge from PAT"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-red-flags-i02",
+      "category": "case",
+      "question": "Looking at Kaveri Precision Components (DSO 52 -> 98 days, CFO ₹125 cr -> ₹38 cr, ST debt ₹120 cr -> ₹390 cr), would you recommend buying it at a headline 8x PAT multiple?",
+      "whatInterviewerIsTesting": "Connecting red-flag ratio trends to real deal-pricing and risk decisions.",
+      "modelAnswer": "No—not at a headline earnings multiple without deep diligence and major price adjustments. Even though Kaveri's PAT looks stable at ₹83.4 crore in FY26, DSO nearly doubled to 98 days, trapping over ₹317 crore of cash, collapsing CFO/PAT to 45.7%, and forcing short-term debt to triple to ₹390 crore. I would audit AR ageing (>180 days), top-5 OEM customer disputes, and post-year-end collections first. Any uncollectible receivables must be written down, normalised EBITDA adjusted for doubtful debts, and the extra short-term debt deducted in the Net Debt bridge.",
+      "followUps": [
+        {
+          "q": "What if 40% of the closing receivables are overdue >180 days from a financially stressed OEM?",
+          "a": "Write down the unrecoverable balance, verify whether ongoing sales to that OEM are viable, and reset the NWC Peg and valuation downward—or walk away if concentration risk is unmitigated."
+        }
+      ],
+      "commonMistakes": [
+        "Valuing Kaveri on headline PAT or EBITDA while ignoring the ₹270 crore short-term debt build-up",
+        "Treating DSO rising from 52 to 98 days as harmless without checking AR ageing"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-red-flags-i03",
+      "category": "technical",
+      "question": "Why are promoter share pledges and Related-Party Transactions (RPTs) treated as priority red flags in Indian corporate analysis?",
+      "whatInterviewerIsTesting": "India-specific governance awareness and understanding of minority-investor downside.",
+      "modelAnswer": "Both flags signal potential divergence between promoter interests and company/minority-shareholder health. Heavy promoter share pledging creates forced-selling risk: if the share price drops below the lender's collateral-cover covenant (often 1.75x–2.0x), lenders dump pledged shares on the market, triggering a downward spiral and governance instability. High or opaque RPTs—like sales to promoter-owned distributors on loose credit, above-market rent/royalties, or interest-free advances to group entities—can artificially inflate reported revenue or quietly siphon cash out of the company.",
+      "followUps": [
+        {
+          "q": "Is every RPT automatically bad?",
+          "a": "No—arm's-length shared services or disclosed raw-material sourcing from a group entity can be legitimate, provided pricing is benchmarked, approved by the audit committee, and settled in cash on normal terms."
+        }
+      ],
+      "commonMistakes": [
+        "Saying all RPTs are illegal rather than testing arm's-length terms and cash settlement",
+        "Ignoring promoter pledge levels because the debt sits at the promoter entity rather than the listed company's balance sheet"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-red-flags-i04",
+      "category": "technical",
+      "question": "A retailer's inventory days jumped 40% in September. How do you know whether this is an obsolete-stock red flag or normal pre-Diwali seasonality?",
+      "whatInterviewerIsTesting": "Analytical rigour—avoiding false positives by testing seasonality properly.",
+      "modelAnswer": "I run three checks. First, compare September DIO year-over-year against last September (and the prior two Septembers), never against off-peak June. Second, check the self-liquidation cycle: in normal festive seasonality, inventory converts into sales and cash by December/January, returning DIO to baseline; a genuine red flag (like Vasudha Retail climbing from 58 to 98 days at year-end) ratchets up year after year without clearing. Third, benchmark against listed retail peers over the exact same quarters.",
+      "followUps": [
+        {
+          "q": "If the stock hasn't cleared by March and ageing shows >12-month SKUs, what happens next year?",
+          "a": "The retailer will be forced into deep end-of-season discounts or NRV write-downs, compressing gross margins and PAT—just as Vasudha Retail's PAT fell from ₹136 cr to ₹41 cr."
+        }
+      ],
+      "commonMistakes": [
+        "Comparing Q3 inventory sequentially to Q2 without checking YoY seasonality",
+        "Ignoring sell-through and inventory ageing by season"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

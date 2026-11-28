@@ -5,12 +5,14 @@ import { url } from '../lib/base';
 import { NAV } from '../lib/nav';
 import { loadOutline } from '../lib/content';
 import { plan } from '../lib/data';
+import { refHref } from '../lib/planlib';
 import { getCollection } from 'astro:content';
 interface Props { title: string; description?: string; current?: string; wide?: boolean; noSidebar?: boolean; keepInFocus?: boolean }
 const { title, description = 'PS Launchpad — Business Analyst interview prep', current, wide, noSidebar, keepInFocus } = Astro.props;
 const { readyIds } = await loadOutline();
 const mockIds = (await getCollection('mocks')).map((m) => m.id);
-const hrefFor = (ref?: string) => !ref ? null : mockIds.includes(ref) ? url(`mock/${ref}/`) : readyIds.includes(ref) ? url(`learn/${ref}/`) : null;
+const caseIds = (await getCollection('cases')).map((c) => c.id);
+const hrefFor = (ref?: string) => refHref(ref, readyIds, mockIds, caseIds);
 const focusData = { days: plan.days.map((d) => ({ date: d.date, day: d.day, blocks: d.blocks.filter((b) => !['break', 'event'].includes(b.kind)).map((b) => ({ id: b.id, title: b.title, p: b.priority ?? null, kind: b.kind, min: b.minutes, href: hrefFor(b.ref) })) })) };
 const nav = NAV;
 const primary = nav.filter((n) => n.primary); const more = nav.filter((n) => !n.primary);

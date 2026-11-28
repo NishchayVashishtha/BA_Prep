@@ -1,0 +1,86 @@
+{
+  "lesson": "m4-excel-functions-reference",
+  "module": "m4",
+  "cards": [
+    {
+      "id": "m4-excel-functions-reference-f01",
+      "topic": "text",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you strip both extra spaces and invisible PDF/ERP line-break characters from A2?",
+      "back": "`=TRIM(CLEAN(A2))`. CLEAN strips ASCII control codes 0–31; TRIM removes leading, trailing, and repeated spaces."
+    },
+    {
+      "id": "m4-excel-functions-reference-f02",
+      "topic": "text",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the difference between FIND and SEARCH?",
+      "back": "FIND is case-sensitive and does not support wildcards. SEARCH is case-insensitive and supports `*` and `?`."
+    },
+    {
+      "id": "m4-excel-functions-reference-f03",
+      "topic": "dates",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Formula for the last day of the current month and next month from date in A2?",
+      "back": "`=EOMONTH(A2, 0)` for current month-end; `=EOMONTH(A2, 1)` for next month-end."
+    },
+    {
+      "id": "m4-excel-functions-reference-f04",
+      "topic": "dates",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you compute the Indian financial-year quarter (Q1 = Apr–Jun) for a date in A2?",
+      "back": "`=\"Q\"&(INT(MOD(MONTH(A2)-4, 12)/3)+1)`. For November (11), it returns Q3."
+    },
+    {
+      "id": "m4-excel-functions-reference-f05",
+      "topic": "stats",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Write the one-cell weighted-average formula using SUMPRODUCT.",
+      "back": "`=SUMPRODUCT(values, weights)/SUM(weights)`. Ranges must have identical dimensions."
+    },
+    {
+      "id": "m4-excel-functions-reference-f06",
+      "topic": "rounding",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When do you use ROUNDUP vs MROUND vs MOD?",
+      "back": "ROUNDUP rounds away from zero (e.g., containers needed); MROUND rounds to the nearest lot multiple; MOD returns division remainder to flag every k-th period."
+    },
+    {
+      "id": "m4-excel-functions-reference-f07",
+      "topic": "dynamic-arrays",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you express AND vs OR criteria inside FILTER?",
+      "back": "Multiply `(cond1)*(cond2)` for AND; add `(cond1)+(cond2)` for OR. Never use AND() or OR() inside FILTER."
+    },
+    {
+      "id": "m4-excel-functions-reference-f08",
+      "topic": "dynamic-arrays",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does `#` after a cell reference (`G2#`) mean, and what causes `#SPILL!`?",
+      "back": "`G2#` refers to the entire spilled dynamic array starting at G2. `#SPILL!` occurs when non-empty cells or an Excel Table block the spill area."
+    },
+    {
+      "id": "m4-excel-functions-reference-f09",
+      "topic": "volatile",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Name the main volatile functions to avoid in large financial models and the non-volatile alternative for OFFSET.",
+      "back": "Avoid OFFSET, INDIRECT, TODAY, and NOW at scale because they recalculate on every edit. Replace OFFSET rolling ranges with `INDEX:INDEX`."
+    },
+    {
+      "id": "m4-excel-functions-reference-f10",
+      "topic": "stats",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why use SUBTOTAL(9, range) or AGGREGATE instead of SUM on a filtered list?",
+      "back": "SUM adds filtered-out rows; SUBTOTAL(9, ...) skips hidden filter rows, and AGGREGATE can skip both hidden rows and `#N/A` errors."
+    }
+  ]
+}

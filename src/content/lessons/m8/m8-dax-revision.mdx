@@ -1,0 +1,218 @@
+---
+id: m8-dax-revision
+module: m8
+title: Power BI & DAX Revision
+priority: P1
+estMinutes: 30
+prerequisites: []
+days: [8]
+jd: "Power BI data modelling and DAX measures for executive dashboards"
+summary: Master star schema modelling, row versus filter context, CALCULATE, ALL/ALLEXCEPT/VALUES, DIVIDE, time intelligence, and dashboard defence.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Build a **star schema**: central Fact tables (`FactKPIs`, `FactDeals`, `FactTransactions`) linked 1-to-many from Dimension tables (`DimCompany`, `DimDate`) with **single-direction** filtering.
+- Use **Calculated Columns** only for static row-level buckets (slicers/axes); use **Measures** for all aggregations, margins, and KPIs so ratios aggregate dynamically under filter context.
+- **Row context** = current row (`Calculated Columns`, iterators like `SUMX`). **Filter context** = active filters from visuals, slicers, and `CALCULATE`.
+- `CALCULATE(expr, filter1, ...)` is the engine of DAX: it modifies filter context and performs **context transition** when called inside a row context.
+- `ALL(col)` strips filters for share-of-total; `ALLEXCEPT(table, col)` strips all filters on a table *except* `col`; `ALLSELECTED(table)` preserves external slicers; `KEEPFILTERS` prevents `CALCULATE` from overwriting slicers.
+- Always wrap ratios in `DIVIDE(num, den, alt)` instead of `/` so zero denominators return `BLANK()` or `0`, never `Infinity`.
+- Time intelligence (`TOTALYTD`, `SAMEPERIODLASTYEAR`, `DATEADD`, `DATESINPERIOD`) requires a **continuous `DimDate` table** marked as Date Table (`"03-31"` for Indian FY).
+
+</TLDR>
+
+## Learning objectives
+
+- Design a clean star schema with 1-to-many single-direction relationships and explain why bidirectional cross-filtering is avoided.
+- Decide cleanly between Calculated Columns and Measures, and distinguish row context, filter context, and context transition.
+- Write `CALCULATE` expressions using `ALL`, `ALLEXCEPT`, `ALLSELECTED`, `VALUES`, `KEEPFILTERS`, and `DIVIDE`.
+- Implement Indian-FY `TOTALYTD`, `SAMEPERIODLASTYEAR`, `DATEADD`, and `DATESINPERIOD` measures on a proper `DimDate` table.
+- Defend a Power BI dashboard on your resume in 60 seconds: business KPIs, slicers, drill-through, and source reconciliation.
+
+## Why this matters at PS
+
+Your resume lists **Microsoft Power BI (DAX)**—which guarantees interviewers will probe beyond drag-and-drop visuals. At Preferred Square, analysts build client KPI packs and portfolio monitors where a wrong margin aggregation (`AVERAGE` of percentages instead of `DIVIDE` of sums) or a broken `CALCULATE` share-of-total destroys credibility in front of partners. Interviewers test two things: your **DAX mental model** (context + `CALCULATE`) and how you **explain a dashboard** you built in business terms.
+
+## L0 Intuition
+
+Think of a Power BI report page as an interactive Excel PivotTable backed by linked tabs:
+
+- **Dimensions** (`DimCompany`, `DimDate`) are the clean lookup tabs—slicers and chart axes always come from here.
+- **Facts** (`FactKPIs`, `FactTransactions`) are the tall transaction/metric logs—numbers you `SUM` or `COUNT` live here.
+- A **Measure** is a formula that does not live in any cell of the table; instead, it wakes up whenever a visual cell asks *"Given `Sector = Logistics` and `Year = 2026`, what is `[EBITDA Margin %]`?"* `CALCULATE` is simply your override switch when a measure needs to change that question (for example: *"Ignore `Sector` in the denominator so I can compute share of portfolio"*).
+
+## L1 Mechanics
+
+### 1. Star schema and model hygiene
+
+Keep your data model in a **star schema**:
+
+1. Separate **Facts** (events/measurements with numeric columns and foreign keys) from **Dimensions** (descriptive entities with unique primary keys).
+2. Connect `Dim[key]` (1) -> `Fact[key]` (`*`) with **single-direction** cross-filtering. Never link Fact-to-Fact directly, and avoid bidirectional filters unless explicitly invoked inside a measure via `CROSSFILTER`.
+3. Hide foreign-key columns on the Fact table from Report View so report builders slice only by Dimension columns.
+
+### 2. Measures versus calculated columns; row vs filter context
+
+| Dimension | Calculated Column | Measure |
+|---|---|---|
+| When evaluated | At data refresh (stored in RAM) | Dynamically at query time (no RAM cost) |
+| Default context | **Row context** (no filter context) | **Filter context** (from slicers/visuals) |
+| Best used for | Slicers, axis labels, static tiers (`"Small"`, `"Large"`) | Sums, counts, margins, YoY %, share of total |
+
+- **Row context** does NOT automatically filter related tables. Bare `SUM(FactKPIs[revenue_cr])` inside a `DimCompany` calculated column returns the grand total on every row unless wrapped in `CALCULATE` (or written as a measure reference `[Total Revenue]`, which implicitly wraps itself in `CALCULATE` — called **context transition**).
+- **Iterators (`SUMX`, `AVERAGEX`)** open a row context over a table to evaluate row-level math first, then aggregate: `SUMX(Fact, Fact[Qty] * Fact[Price])`. Never multiply two `SUM`s together!
+
+### 3. `CALCULATE`, filter modifiers, and `DIVIDE`
+
+```dax
+// 1. Safe ratio measure (never returns Infinity)
+EBITDA Margin % =
+DIVIDE(SUM(FactKPIs[ebitda_cr]), SUM(FactKPIs[revenue_cr]), 0)
+
+// 2. Share of all sectors (ignores Sector filter, keeps Date/Stage slicers)
+Sector Share % =
+DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALL(DimCompany[sector])))
+
+// 3. Share within each sector across companies
+Company Share in Sector % =
+DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLEXCEPT(DimCompany, DimCompany[sector])))
+
+// 4. Preserve external Stage slicer instead of overwriting it
+Growth Revenue =
+CALCULATE([Total Revenue], KEEPFILTERS(DimCompany[stage] = "Growth"))
+```
+
+- **`VALUES(col)`** returns a one-column table of visible distinct values in the current filter context (`COUNTROWS(VALUES(DimCompany[sector]))`). For card labels, `SELECTEDVALUE(DimCompany[sector], "All Sectors")` safely falls back when multiple values are selected.
+- **`ALLSELECTED(table)`** clears visual-level grouping while honouring external page/report slicers—essential when users filter a chart to `Growth` companies and expect shares to sum to 100%.
+
+### 4. Time intelligence with a Date table
+
+DAX time intelligence (`TOTALYTD`, `SAMEPERIODLASTYEAR`, `DATEADD`, `DATESINPERIOD`) requires three prerequisites:
+
+1. A dedicated **`DimDate`** table with **contiguous dates** covering complete years (no missing weekends/holidays).
+2. Marked via **Mark as Date Table** on a unique `Date`-typed key column.
+3. Connected 1-to-many to the Fact date key (with visual axes using `DimDate`, not Fact dates).
+
+```dax
+// Indian Financial Year (April 1 - March 31) YTD
+Revenue FYTD = TOTALYTD([Total Revenue], DimDate[Date], "03-31")
+
+// Year-on-Year %
+Revenue YoY % =
+VAR PriorYr = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))
+RETURN DIVIDE([Total Revenue] - PriorYr, PriorYr)
+
+// 3-Month Rolling Sum
+Revenue 3M Rolling =
+CALCULATE([Total Revenue], DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -3, MONTH))
+```
+
+### 5. Explaining a dashboard you built (resume defence)
+
+When asked *"Walk me through your Power BI project"*, structure your 60-second answer in four beats:
+
+1. **Decision & audience**: *"I built this for portfolio managers tracking monthly growth, margin compression, and deal pipeline."*
+2. **Star schema**: *"Two fact tables (`KPIs`, `Deals`) linked 1-to-many from `DimCompany` and `DimDate`, single-direction."*
+3. **Key KPIs & DAX**: *"Top cards show Revenue FYTD, YoY %, and weighted EBITDA Margin via `DIVIDE` and `CALCULATE`; slicers filter by Sector and Stage."*
+4. **Drill-through & validation**: *"Clicking any outlier sector drills through to a company-level P&L table, and I reconciled grand totals against SQL."*
+
+<Callout type="hinglish" title="Dashboard defence tip">
+Interview mein charts ke colours mat ginvao. Pehle business question batao, phir Star Schema aur 2–3 core DAX measures (`CALCULATE`, `DIVIDE`, `SAMEPERIODLASTYEAR`), aur last mein drill-through + SQL reconciliation.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Weighted margin measure vs unweighted average" time="3 min" difficulty="easy">
+
+**Problem.** Company A earned ₹100 crore revenue at 60% gross margin; Company B earned ₹300 crore at 40% gross margin. Compare `AVERAGE(Fact[gm_pct])` with the proper DAX measure `DIVIDE(SUMX(Fact, Fact[rev] * Fact[gm_pct] / 100), SUM(Fact[rev]))`.
+
+**Steps.**
+1. An unweighted `AVERAGE` averages `60%` and `40%` to give `50%`—misleading because Company B is three times larger.
+2. Proper DAX computes total gross profit via `SUMX`: $100 \times 0.60 + 300 \times 0.40 = 60 + 120 = ₹180$ crore.
+3. Total revenue = $100 + 300 = ₹400$ crore.
+4. `DIVIDE(180, 400) * 100` = `45.0%`, the true portfolio gross margin.
+
+<Result expr="(100*0.60 + 300*0.40)/(100+300)*100" value={45} unit="% (true weighted margin)" />
+
+</WorkedExample>
+
+<WorkedExample title="SUM versus SUMX on order-level revenue" time="3 min" difficulty="easy">
+
+**Problem.** Table `Orders` has two rows: Order 1 (`Qty = 2, Price = 100`) and Order 2 (`Qty = 3, Price = 200`). Contrast `SUM(Orders[Qty]) * SUM(Orders[Price])` with `SUMX(Orders, Orders[Qty] * Orders[Price])`.
+
+**Steps.**
+1. Multiplying two `SUM`s computes $(2 + 3) \times (100 + 200) = 5 \times 300 = 1500$ (wrong—cross-multiplies totals).
+2. `SUMX` iterates row by row: $(2 \times 100) + (3 \times 200) = 200 + 600 = 800$.
+3. Whenever two columns must be multiplied *before* summing, always use `SUMX`.
+
+<Result expr="2*100 + 3*200" value={800} unit="₹ (correct SUMX revenue)" />
+
+</WorkedExample>
+
+<WorkedExample title="Sector share of total with CALCULATE and ALL" time="4 min" difficulty="medium">
+
+**Problem.** Portfolio revenue across three sectors is Logistics ₹114.26 cr, Consumer ₹80.52 cr, and Energy ₹66.58 cr (subtotal ₹261.36 cr across these three). Write the `Sector Share %` measure and compute Energy's share among these three.
+
+**DAX.**
+```dax
+Sector Share % =
+DIVIDE(
+    [Total Revenue],
+    CALCULATE([Total Revenue], ALL(DimCompany[sector]))
+)
+```
+
+**Steps.**
+1. On the `Energy` row, `[Total Revenue]` evaluates to `66.58`.
+2. `CALCULATE([Total Revenue], ALL(DimCompany[sector]))` clears the `Energy` filter on `sector`, returning `261.36`.
+3. `DIVIDE(66.58, 261.36) * 100 = 25.47%`.
+
+<Result expr="round(66.58/(114.26+80.52+66.58)*100, 2)" value={25.47} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Debug a broken YoY % measure on Indian FY data" time="4 min" difficulty="hard">
+
+**Problem.** An analyst writes `YoY = ([Total Revenue] - CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(FactKPIs[date]))) / CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(FactKPIs[date]))`. Spot two bugs, fix the measure, and compute YoY growth if current-period revenue is ₹38.14 crore versus ₹30.69 crore a year earlier.
+
+**Steps.**
+1. **Bug 1 (Date column):** `SAMEPERIODLASTYEAR` points to `FactKPIs[date]` instead of `DimDate[Date]`. If any company has a missing month, time intelligence breaks or returns incorrect shifts.
+2. **Bug 2 (Division by zero / repeated work):** Using `/` returns `Infinity` in year 1 when prior-year revenue is `BLANK()`, and computes the `CALCULATE` twice.
+3. **Fix:** Store `VAR PriorYr = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(DimDate[Date]))` and return `DIVIDE([Total Revenue] - PriorYr, PriorYr)`.
+4. **Numeric check:** With ₹38.14 crore current vs ₹30.69 crore prior year, `DIVIDE(38.14 - 30.69, 30.69) * 100 = 24.28%`.
+
+<Result expr="round((38.14-30.69)/30.69*100, 2)" value={24.28} unit="% (YoY growth)" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Writing ratios (`Margin %`, `ROE`, `Conversion %`) as Calculated Columns instead of Measures, causing Power BI to sum or average percentages unweighted.
+- Using `/` instead of `DIVIDE(...)`, exposing `Infinity` or errors when a slicer selects an empty slice.
+- Pointing `TOTALYTD` or `SAMEPERIODLASTYEAR` at a Fact table's date column instead of a contiguous `DimDate[Date]` table.
+- Forgetting `"03-31"` in `TOTALYTD` for Indian April–March financial years.
+- Writing `CALCULATE([Rev], Dim[Col] = "X")` inside a visual grouped by `Dim[Col]` without `KEEPFILTERS`, causing every row to display `"X"`'s total.
+- Turning on bidirectional cross-filtering globally instead of keeping single-direction `Dim` -> `Fact` relationships.
+
+## Practice questions
+
+Complete the 17 DAX syntax and scenario drills below (combined with the 8-question Mini Quiz, this forms the 25-question DAX bank). Write valid DAX for every code drill and check evaluation context carefully on the scenario MCQs.
+
+<PracticeSet lesson="m8-dax-revision" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m8-dax-revision" />
+
+## L3 Interview angle
+
+Because **Microsoft Power BI (DAX)** is on your resume, expect two types of questions: a **walk-through of a dashboard you built** (structure, star schema, KPIs, drill-through, reconciliation) and **conceptual DAX probes** (`Measure vs Calculated Column`, `Row vs Filter Context`, `CALCULATE` + `ALL` vs `ALLEXCEPT`, and why time intelligence needs a Date table). Keep answers grounded in business decisions rather than tool jargon.
+
+<InterviewAngle lesson="m8-dax-revision" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "ms-dax-docs", note: "Official Microsoft Learn DAX function reference for CALCULATE, time intelligence and iterators" }, { link: "dax-guide", note: "Clear syntax diagrams and evaluation-context notes for every DAX function" }, { link: "ms-excel-support", note: "Power Query and Power Pivot data-modelling guides shared across Excel and Power BI" }]} />
