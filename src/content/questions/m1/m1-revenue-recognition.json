@@ -1,0 +1,491 @@
+{
+  "lesson": "m1-revenue-recognition",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-revenue-recognition-p01",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "On 15 March, Nexus Retail receives an advance cash payment of ₹12 lakh from a corporate client for a 1-year software subscription commencing on 1 April. The company's financial year ends on 31 March. Under Ind AS 115, what amount of revenue should Nexus Retail recognize in the financial year ending 31 March?",
+      "options": ["₹0 lakh", "₹1 lakh", "₹6 lakh", "₹12 lakh"],
+      "correctIndex": 0,
+      "answer": 0,
+      "check": "0",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Recall the accrual principle: cash arrival does not equal revenue. Ask whether any performance obligations have been satisfied prior to 31 March.",
+      "solutionSteps": [
+        "Identify whether any performance obligations were satisfied before 31 March: The service period begins on 1 April, meaning zero service was rendered during the financial year ending 31 March.",
+        "Determine the balance sheet entry on 15 March: Cash is debited by ₹12 lakh, and Deferred Revenue (a contract liability) is credited by ₹12 lakh.",
+        "Determine revenue recognition: Because zero performance obligations were satisfied by 31 March, recognized revenue is ₹0 lakh."
+      ],
+      "commonMistake": "Confusing cash collection with revenue recognition and booking ₹12 lakh or a fractional month immediately.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["accrual", "deferred-revenue", "cash-vs-revenue"]
+    },
+    {
+      "id": "m1-revenue-recognition-p02",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "CloudDesk Ltd signs an annual SaaS contract worth ₹48 lakh and collects the entire amount upfront in cash on 1 January. The company's financial year closes on 31 March. Assuming monthly straight-line service delivery, how much revenue (in ₹ lakh) is recognized in the financial year ending 31 March?",
+      "answer": 12,
+      "check": "48 * 3 / 12",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Calculate the monthly revenue rate across the 12-month contract, then multiply by the 3 months (January to March) of delivered service.",
+      "solutionSteps": [
+        "Calculate monthly subscription revenue: ₹48 lakh / 12 months = ₹4 lakh per month.",
+        "Identify the service months within the financial year: January, February, and March represent 3 months of elapsed performance.",
+        "Compute recognized revenue: ₹4 lakh/month × 3 months = ₹12 lakh."
+      ],
+      "commonMistake": "Recognizing the entire ₹48 lakh upon cash receipt or dividing by 4 quarters but miscounting the elapsed quarters.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["saas", "subscriptions", "over-time"]
+    },
+    {
+      "id": "m1-revenue-recognition-p03",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A enterprise software contract is signed for a bundled transaction price of ₹90 lakh. The bundle includes two distinct performance obligations: (1) a Software License with a Standalone Selling Price (SSP) of ₹75 lakh, and (2) Post-Contract Support with an SSP of ₹25 lakh. Under Step 4 of Ind AS 115, what transaction price should be allocated to the Software License?",
+      "options": ["₹67.5 lakh", "₹70.0 lakh", "₹75.0 lakh", "₹60.0 lakh"],
+      "correctIndex": 0,
+      "answer": 67.5,
+      "check": "90 * (75 / 100)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Sum the standalone selling prices to find the relative weight of the Software License, then multiply by the negotiated bundle transaction price.",
+      "solutionSteps": [
+        "Calculate the total Standalone Selling Price: ₹75 lakh + ₹25 lakh = ₹100 lakh.",
+        "Calculate the relative SSP weight of the Software License: 75 / 100 = 75.0%.",
+        "Allocate the transaction price: ₹90 lakh × 75.0% = ₹67.5 lakh."
+      ],
+      "commonMistake": "Allocating the full standalone selling price of ₹75 lakh to the license and assigning the entire ₹10 lakh contract discount to support.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ind-as-115", "five-step-model", "ssp-allocation"]
+    },
+    {
+      "id": "m1-revenue-recognition-p04",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "BharatBuild Infra secures a fixed-price construction contract for ₹80 crore. Total estimated project costs are ₹60 crore. During Year 1, the company incurs cumulative contract costs of ₹15 crore. Under the Ind AS 115 cost-to-cost input method, what cumulative revenue (in ₹ crore) should be recognized at the end of Year 1?",
+      "answer": 20,
+      "check": "80 * (15 / 60)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Determine the percentage of completion using cumulative costs incurred divided by total estimated costs, then apply this percentage to the total contract price.",
+      "solutionSteps": [
+        "Compute the percentage of completion: Cumulative Costs Incurred / Total Estimated Costs = ₹15 crore / ₹60 crore = 25.0%.",
+        "Multiply completion percentage by contract price: ₹80 crore × 25.0% = ₹20 crore cumulative revenue."
+      ],
+      "commonMistake": "Recognizing revenue equal to costs incurred (₹15 crore) rather than multiplying the progress percentage by total contract value.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["percentage-of-completion", "over-time", "construction"]
+    },
+    {
+      "id": "m1-revenue-recognition-p05",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Zenith Infotech signs a custom software development contract for ₹50 lakh. By the end of Q2, work completed satisfies 60% of the total performance obligations under the cost-to-cost method. However, the contract allows billing the client only upon milestone certification; to date, Milestone 1 certification was billed for ₹25 lakh. What is the Contract Asset (Unbilled Revenue) balance (in ₹ lakh) at the end of Q2?",
+      "answer": 5,
+      "check": "(50 * 0.6) - 25",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Unbilled revenue is the excess of cumulative revenue recognized over cumulative billings raised.",
+      "solutionSteps": [
+        "Calculate cumulative recognized revenue: ₹50 lakh × 60% = ₹30 lakh.",
+        "Identify cumulative amounts billed to the client: ₹25 lakh.",
+        "Calculate Contract Asset (Unbilled Revenue): Cumulative Revenue - Cumulative Billings = ₹30 lakh - ₹25 lakh = ₹5 lakh."
+      ],
+      "commonMistake": "Confusing unbilled revenue with accounts receivable or subtracting cash collected instead of contractual billings.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["unbilled-revenue", "contract-assets", "working-capital"]
+    },
+    {
+      "id": "m1-revenue-recognition-p06",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under Ind AS 115, a seller may recognize revenue under a 'bill-and-hold' arrangement only if specific strict conditions are met. Which of the following conditions, if present, would DISQUALIFY the seller from recognizing revenue before delivery?",
+      "options": [
+        "The customer requested the bill-and-hold arrangement for substantive business reasons (such as lack of warehouse space)",
+        "The goods are identified separately in the warehouse as belonging to the customer",
+        "The seller retains the legal right and practical ability to redirect the goods to fill other customers' orders",
+        "The goods are currently ready for physical transfer to the customer"
+      ],
+      "correctIndex": 2,
+      "hint": "For revenue to be recognized, control must have transferred. If the seller can redirect the goods to someone else, does the buyer truly control them?",
+      "solutionSteps": [
+        "Review Ind AS 115 criteria for bill-and-hold: (1) substantive reason by customer, (2) goods identified separately as customer property, (3) goods ready for physical transfer, and (4) seller cannot use or redirect the goods.",
+        "Analyze the condition: If the seller retains the ability to use or redirect the product to fulfill other orders, control has not transferred to the buyer.",
+        "Conclude: The right to redirect goods disqualifies the seller from recognizing revenue."
+      ],
+      "commonMistake": "Believing that issuing an invoice and holding goods in storage is always sufficient to record a sale.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["bill-and-hold", "red-flags", "control"]
+    },
+    {
+      "id": "m1-revenue-recognition-p07",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "On 1 July, an enterprise software vendor delivers an on-premise perpetual software license and signs a 2-year maintenance contract for a total combined fee of ₹120 lakh. The standalone selling price is ₹60 lakh for the license and ₹60 lakh for the 2-year maintenance service. The company's financial year ends on 31 March (9 months after contract start). What total revenue (in ₹ lakh) should the vendor recognize in that fiscal year?",
+      "answer": 82.5,
+      "check": "60 + 60 * 9 / 24",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Recognize the perpetual license immediately on delivery (point-in-time), and recognize the maintenance contract ratably over 24 months for the 9 elapsed months.",
+      "solutionSteps": [
+        "Allocate transaction price based on SSP: Total SSP = 60 + 60 = ₹120 lakh. License allocation = ₹60 lakh; Maintenance allocation = ₹60 lakh.",
+        "Determine point-in-time license revenue: On 1 July, control of the perpetual license transfers to the customer, so ₹60 lakh is recognized immediately.",
+        "Determine over-time maintenance revenue for 9 months: ₹60 lakh × (9 months / 24 months) = ₹22.5 lakh.",
+        "Calculate total revenue recognized in the fiscal year: ₹60 lakh + ₹22.5 lakh = ₹82.5 lakh."
+      ],
+      "commonMistake": "Recognizing the entire ₹120 lakh immediately or spreading the entire ₹120 lakh over 24 months.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["multi-element", "point-in-time", "over-time"]
+    },
+    {
+      "id": "m1-revenue-recognition-p08",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "YatraSeva Ltd operates an online travel booking platform. A customer books an airline ticket for ₹10,000 on the portal. YatraSeva collects ₹10,000 from the customer, remits ₹9,200 to the airline, and retains an ₹800 convenience commission. YatraSeva does not take inventory risk, does not set airline seat prices, and is not responsible for flight operations. Under Ind AS 115, what revenue should YatraSeva recognize for this transaction?",
+      "options": ["₹800", "₹9,200", "₹10,000", "₹10,800"],
+      "correctIndex": 0,
+      "answer": 800,
+      "check": "800",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Determine whether YatraSeva is acting as a Principal (controls the good/service before transfer) or as an Agent (arranges for goods/services to be provided by another party).",
+      "solutionSteps": [
+        "Evaluate principal vs agent indicators: YatraSeva does not control the airline seat before transfer, does not bear inventory risk, and does not have discretion in pricing or service fulfillment.",
+        "Determine role: YatraSeva is acting as an Agent arranging the service.",
+        "Apply Ind AS 115 agent accounting: An agent recognizes revenue on a net basis, equal to its fee or commission (₹800), rather than gross ticket value (₹10,000)."
+      ],
+      "commonMistake": "Recording gross revenue of ₹10,000 and ₹9,200 in COGS, which improperly inflates top-line revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["principal-vs-agent", "gross-vs-net", "ind-as-115"]
+    },
+    {
+      "id": "m1-revenue-recognition-p09",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A telecommunications contractor reports annual revenue of ₹240 crore. At year-end, its balance sheet shows Trade Receivables of ₹40 crore and Contract Assets (Unbilled Revenue) of ₹20 crore. Calculate the company's Total Days Sales Outstanding (combining Trade Receivables and Unbilled Revenue, assuming a 365-day year).",
+      "answer": 91.25,
+      "check": "dso(40 + 20, 240)",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "Combine billed trade receivables and unbilled contract assets to find total commercial claims, then apply the standard DSO formula: (Total Claims / Annual Revenue) * 365.",
+      "solutionSteps": [
+        "Calculate total trade exposure: Trade Receivables + Unbilled Revenue = ₹40 crore + ₹20 crore = ₹60 crore.",
+        "Apply DSO formula: (Total Claims / Revenue) × 365 = (₹60 crore / ₹240 crore) × 365 = 0.25 × 365 = 91.25 days."
+      ],
+      "commonMistake": "Excluding unbilled revenue from DSO calculation, which hides working capital strain and delayed cash realization.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["dso", "working-capital", "unbilled-revenue"]
+    },
+    {
+      "id": "m1-revenue-recognition-p10",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Where does Deferred Revenue (Contract Liability) appear on the Balance Sheet, and what economic reality does it reflect?",
+      "options": [
+        "A current or non-current liability representing consideration received from a customer before performance obligations are satisfied",
+        "A current asset representing money legally owed by customers for delivered goods and services",
+        "An equity reserve set aside to absorb future customer warranty claims and return allowances",
+        "An intangible asset reflecting future economic value from multi-year customer relationships"
+      ],
+      "correctIndex": 0,
+      "hint": "When cash is received before delivering the promised service, what obligation does the company owe to the customer?",
+      "solutionSteps": [
+        "Analyze the transaction: The company received cash, so Cash (Asset) increased. The company has not yet delivered the service.",
+        "Identify the claim: The company owes the customer service delivery or a cash refund. An obligation owed to an external party is a liability.",
+        "Conclude: Deferred Revenue is classified as a Current or Non-Current Liability depending on when the obligation will be satisfied."
+      ],
+      "commonMistake": "Thinking that because deferred revenue originates from customer payments, it must be an asset or equity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["balance-sheet", "deferred-revenue", "liabilities"]
+    },
+    {
+      "id": "m1-revenue-recognition-p11",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "On 1 April, CloudSetu Solutions enters into a 3-year enterprise software contract for ₹72 lakh collected upfront in cash. Services are delivered evenly across 36 months. At the end of Year 1 (31 March), what is the remaining Deferred Revenue balance (in ₹ lakh) on CloudSetu's balance sheet?",
+      "answer": 48,
+      "check": "72 - 72 * 12 / 36",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Calculate the revenue recognized during the 12 months of Year 1, and subtract it from the initial upfront cash collection.",
+      "solutionSteps": [
+        "Calculate annual revenue recognized: ₹72 lakh × (12 months / 36 months) = ₹24 lakh.",
+        "Calculate remaining Deferred Revenue at Year 1 end: Initial Cash Collected - Year 1 Recognized Revenue = ₹72 lakh - ₹24 lakh = ₹48 lakh."
+      ],
+      "commonMistake": "Reporting the revenue recognized (₹24 lakh) instead of the remaining unearned liability balance (₹48 lakh).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["deferred-revenue", "balance-sheet", "amortisation"]
+    },
+    {
+      "id": "m1-revenue-recognition-p12",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Pragati Construction undertakes a fixed-price bridge contract for ₹100 crore. Initial total estimated costs were ₹75 crore. In Year 1, actual costs incurred were ₹30 crore (progress was initially estimated at 40%). At Year 1 end, severe supply chain inflation causes total estimated contract costs to be revised upward to ₹80 crore. Under Ind AS 115 cumulative catch-up accounting, what is the revised cumulative percentage of completion at the end of Year 1?",
+      "options": ["37.5%", "40.0%", "42.5%", "35.0%"],
+      "correctIndex": 0,
+      "answer": 37.5,
+      "check": "(30 / 80) * 100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Apply the cost-to-cost formula using actual cumulative costs incurred divided by the newly revised total estimated costs.",
+      "solutionSteps": [
+        "Identify cumulative costs incurred to date: ₹30 crore.",
+        "Identify newly revised total estimated costs: ₹80 crore.",
+        "Calculate revised progress percentage: (₹30 crore / ₹80 crore) × 100 = 37.5%."
+      ],
+      "commonMistake": "Maintaining the historical 40% progress calculation despite the change in estimated total costs.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["construction", "input-method", "revisions"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-revenue-recognition-q01",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under Ind AS 115 and IFRS 15, what is the decisive condition that determines when revenue must be recognized?",
+      "options": [
+        "When control of the promised goods or services is transferred to the customer",
+        "When cash is physically received and cleared in the company's bank account",
+        "When an enforceable commercial contract is signed by both corporate officers",
+        "When manufacturing of the ordered goods is completed at the seller's production facility"
+      ],
+      "correctIndex": 0,
+      "hint": "The standard shifted accounting from the 'risks and rewards' model to the 'transfer of control' model.",
+      "solutionSteps": [
+        "State the core principle of Ind AS 115: An entity recognizes revenue when (or as) the entity satisfies a performance obligation by transferring a promised good or service to a customer.",
+        "Recognize that a good or service is transferred when the customer obtains control of that asset.",
+        "Conclude: Transfer of control triggers revenue recognition."
+      ],
+      "commonMistake": "Selecting cash receipt or contract execution date as the revenue trigger.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ind-as-115", "core-principle", "control"]
+    },
+    {
+      "id": "m1-revenue-recognition-q02",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A telecommunications company sells a bundled enterprise package for ₹48 lakh. The bundle includes Hardware Equipment (Standalone Selling Price = ₹40 lakh) and a 1-year Maintenance Service (Standalone Selling Price = ₹20 lakh). Under Step 4 of Ind AS 115, what amount of the transaction price (in ₹ lakh) must be allocated to the Hardware Equipment?",
+      "answer": 32,
+      "check": "48 * (40 / 60)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Calculate the sum of standalone selling prices, then allocate the ₹48 lakh bundle price pro-rata based on the equipment's share of total SSP.",
+      "solutionSteps": [
+        "Calculate total standalone selling prices: ₹40 lakh + ₹20 lakh = ₹60 lakh.",
+        "Determine Hardware Equipment's proportion of total SSP: 40 / 60 = 2/3.",
+        "Allocate transaction price: ₹48 lakh × (40 / 60) = ₹32 lakh."
+      ],
+      "commonMistake": "Recognizing the full standalone price of ₹40 lakh for the hardware and allocating the remaining ₹8 lakh to maintenance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["ssp-allocation", "five-step-model", "ind-as-115"]
+    },
+    {
+      "id": "m1-revenue-recognition-q03",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Ind AS 115 specifies three alternative criteria for recognizing revenue over time. Which of the following is NOT one of those three criteria?",
+      "options": [
+        "The customer simultaneously receives and consumes the benefits provided by the entity's performance as the entity performs",
+        "The entity's performance creates or enhances an asset that the customer controls as the asset is created or enhanced",
+        "The customer pays 100% of the contractual consideration upfront before performance begins",
+        "The entity's performance does not create an asset with an alternative use and the entity has an enforceable right to payment for performance completed to date"
+      ],
+      "correctIndex": 2,
+      "hint": "Remember that payment terms and cash timing never dictate the accounting method for revenue recognition.",
+      "solutionSteps": [
+        "Review paragraph 35 of Ind AS 115: Revenue is recognized over time if (a) simultaneous receipt and consumption occurs, (b) the customer controls the asset as it is created, or (c) the asset has no alternative use and an enforceable right to payment exists.",
+        "Evaluate payment terms: Upfront cash payment does not affect whether obligations are satisfied over time or at a point in time.",
+        "Conclude: Upfront payment is not an over-time recognition criterion."
+      ],
+      "commonMistake": "Assuming that collecting 100% advance cash forces or permits over-time revenue recognition.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["over-time", "criteria", "ind-as-115"]
+    },
+    {
+      "id": "m1-revenue-recognition-q04",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "On 1 October, CloudDesk signs a 2-year SaaS subscription contract for ₹24 lakh collected 100% upfront in cash. The company's financial year ends on 31 March (6 months into the contract). What is the closing Deferred Revenue (Contract Liability) balance (in ₹ lakh) on 31 March?",
+      "answer": 18,
+      "check": "24 - 24 * 6 / 24",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Determine monthly revenue across the 24-month contract, calculate 6 months of recognized revenue, and subtract it from the initial cash collected.",
+      "solutionSteps": [
+        "Calculate monthly subscription rate: ₹24 lakh / 24 months = ₹1 lakh per month.",
+        "Calculate revenue recognized in the 6 elapsed months (Oct-Mar): ₹1 lakh/month × 6 months = ₹6 lakh.",
+        "Compute closing Deferred Revenue balance: ₹24 lakh - ₹6 lakh = ₹18 lakh."
+      ],
+      "commonMistake": "Entering the revenue recognized (₹6 lakh) rather than the closing deferred liability balance (₹18 lakh).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["deferred-revenue", "saas", "balance-sheet"]
+    },
+    {
+      "id": "m1-revenue-recognition-q05",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A software company reports Net Income of ₹50 lakh for FY25. Non-cash expenses (depreciation) are zero. All working capital items remain unchanged except Deferred Revenue, which increased from an opening balance of ₹10 lakh to a closing balance of ₹35 lakh. Under the indirect method, what is the Operating Cash Flow (CFO, in ₹ lakh) for FY25?",
+      "answer": 75,
+      "check": "50 + (35 - 10)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "An increase in a current liability represents cash collected in excess of recognized revenue, which is added back to Net Income in CFO.",
+      "solutionSteps": [
+        "Calculate the change in Deferred Revenue: Closing Balance - Opening Balance = ₹35 lakh - ₹10 lakh = +₹25 lakh increase.",
+        "Apply the indirect cash flow adjustment: An increase in a liability is a cash inflow (source of cash).",
+        "Compute Operating Cash Flow (CFO): Net Income + Increase in Deferred Revenue = ₹50 lakh + ₹25 lakh = ₹75 lakh."
+      ],
+      "commonMistake": "Subtracting the increase in deferred revenue from Net Income, incorrectly treating it as a cash outflow.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["cfo", "cash-flow", "deferred-revenue"]
+    },
+    {
+      "id": "m1-revenue-recognition-q06",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following financial statement trends is the classic red flag indicating aggressive 'channel stuffing' by management at fiscal year-end?",
+      "options": [
+        "A sharp surge in fourth-quarter revenue accompanied by soaring Days Sales Outstanding (DSO) and elevated product returns in the subsequent quarter",
+        "A consistent rise in deferred revenue accompanied by expanding operating cash flow",
+        "A sharp decline in Days Sales of Inventory (DIO) alongside rising gross margins",
+        "A decrease in unbilled contract assets accompanied by accelerated customer cash collections"
+      ],
+      "correctIndex": 0,
+      "hint": "Channel stuffing involves forcing distributors to take goods they do not need before year-end, leading to delayed collections and subsequent returns.",
+      "solutionSteps": [
+        "Define channel stuffing: Shipping excessive unneeded products to distributors at quarter-end with lenient payment terms or side return agreements.",
+        "Analyze statement impact: Revenue surges in Q4, but cash is not collected, so Accounts Receivable and DSO spike. In Q1 of the following year, distributors return unsold stock, crushing revenue.",
+        "Conclude: Surging Q4 revenue paired with spiking DSO and post-year-end returns is the hallmark signature of channel stuffing."
+      ],
+      "commonMistake": "Confusing channel stuffing with healthy order backlog or rising deferred revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["channel-stuffing", "red-flags", "forensic-analysis"]
+    },
+    {
+      "id": "m1-revenue-recognition-q07",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A digital engineering consultancy reports annual revenue of ₹80 crore. On its balance sheet, Contract Assets (Unbilled Revenue) stand at ₹12 crore. What percentage of the company's annual revenue is tied up in unbilled contract assets?",
+      "answer": 15,
+      "check": "(12 / 80) * 100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Divide the unbilled contract asset balance by total annual revenue, and convert the result into a percentage.",
+      "solutionSteps": [
+        "Divide unbilled revenue by annual revenue: ₹12 crore / ₹80 crore = 0.15.",
+        "Convert to percentage: 0.15 × 100 = 15.0%."
+      ],
+      "commonMistake": "Dividing by receivables or confusing the ratio with unbilled days without multiplying by 365.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["unbilled-revenue", "ratios", "working-capital"]
+    },
+    {
+      "id": "m1-revenue-recognition-q08",
+      "module": "m1",
+      "topic": "revenue recognition",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A venture-backed SaaS startup markets its performance by announcing that it achieved ₹12 crore in Annual Recurring Revenue (ARR) at the close of FY25. During due diligence, which finding would demonstrate that its GAAP / Ind AS recognized revenue for FY25 will be significantly lower than ₹12 crore?",
+      "options": [
+        "The major enterprise subscription contracts were signed during the final month of FY25 and service delivery just started",
+        "All customers paid their annual subscriptions upfront on the first day of FY25",
+        "The startup experienced zero customer churn and achieved a 120% net revenue retention rate throughout the year",
+        "The startup recognized monthly subscriptions on a straight-line basis over 12 months"
+      ],
+      "correctIndex": 0,
+      "hint": "ARR is an annualized run-rate at a specific point in time ($MRR \\times 12$). GAAP revenue measures services delivered across the entire 12-month period.",
+      "solutionSteps": [
+        "Understand ARR: ARR reflects the annualized value of active subscriptions at year-end. If ₹10 crore of the ₹12 crore ARR was signed in March (Month 12), the company only delivers 1 month of service in FY25.",
+        "Compare with GAAP Revenue: GAAP revenue only recognizes the 1 month of delivered service (approx. ₹10 crore / 12 = ₹0.83 crore), plus whatever small revenue was earned earlier.",
+        "Conclude: Late-year contract closings inflate year-end ARR immediately while contributing almost negligible GAAP revenue to that fiscal year."
+      ],
+      "commonMistake": "Assuming ARR equals the audited historical revenue reported on the Income Statement.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["arr", "saas-metrics", "due-diligence"]
+    }
+  ]
+}

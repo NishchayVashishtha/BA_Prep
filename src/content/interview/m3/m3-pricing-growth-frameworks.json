@@ -1,0 +1,78 @@
+{
+  "lesson": "m3-pricing-growth-frameworks",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-pricing-growth-frameworks-i01",
+      "category": "case",
+      "question": "Our client is an enterprise B2B SaaS company in India generating ₹80 crore ARR with an 80% gross margin and 25% EBITDA margin. Baseline annual logo churn is 5%. The CEO wants to raise subscription prices by 20% across all enterprise tiers. How would you structure your evaluation of whether they should proceed?",
+      "whatInterviewerIsTesting": "Ability to structure a B2B pricing decision using unit economics, break-even churn math, customer segmentation, competitor positioning, and phased rollout governance.",
+      "modelAnswer": "I would evaluate this pricing decision across four structured steps:\n\n1. Quantify Break-Even Churn Tolerance: With an 80% gross margin and a 20% price hike, the break-even volume change formula is % dQ_BE = - (% dP) / (GM% + % dP) = - 20% / (80% + 20%) = -20%. The client can afford to lose up to 20% of its customer base before total gross profit falls below the current level. Given current churn is only 5%, the price increase has a wide safety buffer.\n\n2. Customer Segmentation & Willingness to Pay: Rather than a blanket price hike, segment the customer base into three tiers: (a) High-usage enterprise accounts deeply integrated into workflows (highly inelastic; can absorb 20%+), (b) Mid-tier accounts (moderate elasticity; bundle with premium support), and (c) Price-sensitive small accounts (high churn risk; keep entry pricing unchanged).\n\n3. Competitor Dynamics & Switching Costs: Evaluate competitor pricing parity and migration hurdles (data lock-in, employee retraining, compliance certifications). If switching costs are high, churn will remain well below the 20% break-even threshold.\n\n4. Phased Implementation Governance: Minimize customer backlash by (a) grandfathering existing contracts on current pricing for 12 months, (b) applying new pricing immediately to all new incoming logos, and (c) offering multi-year renewals at a 10% discount to lock in long-term enterprise cash flows.",
+      "followUps": [
+        {
+          "q": "What if the sales team reports that a key competitor just cut prices by 10%?",
+          "a": "Do not enter a price war. In enterprise software, price-matching destroys brand equity and margin. First assess whether the competitor offers comparable uptime SLAs, enterprise security certifications, and integrations. Instead of cutting prices, equip sales reps with an Economic Value to Customer (EVC) battlecard showing how our superior uptime and automation save clients ₹15 lakh annually in developer hours, dwarfing the competitor's ₹2 lakh discount."
+        }
+      ],
+      "commonMistakes": [
+        "Recommending an immediate blanket price hike without calculating break-even churn tolerance",
+        "Ignoring contract grandfathering and risking abrupt enterprise customer cancellations"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-i02",
+      "category": "case",
+      "question": "The Managing Director of a ₹200 crore regional apparel brand asks you: 'How would you grow our top-line revenue by 20% over the next 18 months?' Deliver your answer-first recommendation.",
+      "whatInterviewerIsTesting": "Structured pyramid-principle delivery, Ansoff matrix application, financial opportunity sizing, risk assessment, and immediate next steps under pressure.",
+      "modelAnswer": "To achieve 20% top-line growth on a ₹200 crore baseline, our client must generate ₹40 crore in incremental revenue. I recommend delivering this through three prioritized pillars across the Ansoff Matrix:\n\n1. Pillar 1: Existing Store Optimization / Market Penetration (₹14 crore): Boost average basket value by 7% across existing 100 stores through visual merchandising, loyalty member tiering, and staff cross-selling incentives (₹200 cr × 7% = ₹14 cr). This is a low-risk, high-feasibility quick win.\n\n2. Pillar 2: Geographic Expansion / Market Development (₹18 crore): Roll out 15 company-owned stores across high-footfall Tier-2 clusters in Gujarat and Rajasthan. Benchmarked mature store economics show ₹1.2 crore Year-1 revenue per door (15 stores × ₹1.2 cr = ₹18 cr).\n\n3. Pillar 3: Category Adjacencies / Product Development (₹8 crore): Introduce ethnic footwear and handbag kiosks in top 40 flagship doors, delivering ₹20 lakh per door (40 doors × ₹0.20 cr = ₹8 cr).\n\nTotal sized incremental revenue across these three pillars is ₹40 crore (14 + 18 + 8), fully achieving the board mandate.\n\nThe critical execution risk is store rollout delays and lease inflation. To mitigate this, our immediate 30-day priorities are: (1) audit the commercial leasing pipeline to lock the first 5 locations, (2) launch the basket-building loyalty pilot in 10 test doors, and (3) finalize supply agreements with accessories contract manufacturers.",
+      "followUps": [
+        {
+          "q": "What if the board refuses to approve capital expenditure for opening 15 new company-owned stores?",
+          "a": "If capex is constrained, we pivot from company-owned stores to a Franchise-Owned Franchise-Operated (FOFO) model, where franchise partners fund store fit-outs in exchange for a revenue share. Alternatively, we shift capital into high-velocity e-commerce and quick-commerce channels, which requires working capital inventory rather than heavy brick-and-mortar capex."
+        }
+      ],
+      "commonMistakes": [
+        "Rambling with generic marketing tactics without quantifying specific ₹ crore contributions",
+        "Failing to structure growth initiatives into MECE Ansoff buckets"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-i03",
+      "category": "technical",
+      "question": "Explain the fundamental differences between Cost-Plus, Competitor-Based, and Value-Based pricing. Why is Value-Based pricing theoretically optimal for profits, and why do companies struggle to implement it in practice?",
+      "whatInterviewerIsTesting": "Depth of pricing theory, commercial realism, understanding of customer psychology, and organizational sales execution challenges.",
+      "modelAnswer": "The three pricing methodologies serve different roles in establishing a pricing corridor:\n\n1. Cost-Plus: Adds a target markup to unit production and delivery costs. It establishes the absolute price floor, ensuring positive unit contribution if volume targets are met.\n2. Competitor-Based: Indexes prices against market substitutes (at parity, premium, or discount). It defines the competitive market band, minimizing price-war risks.\n3. Value-Based (EVC): Quantifies the financial value, operating savings, and revenue gains generated for the customer relative to the next-best alternative. It establishes the customer willingness-to-pay ceiling.\n\nWhy Value-Based is theoretically optimal: It completely decouples price from internal manufacturing costs. For differentiated software, advanced engineering equipment, or proprietary formulations, cost to produce is minimal relative to the millions in operational savings delivered to the client. Value-based pricing captures a fair portion of that surplus, unlocking superior gross margins that cost-plus could never achieve.\n\nWhy companies struggle to implement it in practice:\n1. Measurement difficulty: Quantifying the customer's exact economic savings requires deep operational data and tailored total cost of ownership (TCO) models.\n2. Procurement pushback: Enterprise procurement departments actively resist value pricing, demanding cost-plus breakdowns to commoditize vendors.\n3. Sales force capability gap: Sales reps often lack the financial acumen to pitch ROI business cases to CFOs and default to giving price discounts to close quotas quickly.",
+      "followUps": [
+        {
+          "q": "How can a company transition its sales force from cost-plus discounting to value-based selling?",
+          "a": "Implement three operational changes: (1) Provide interactive ROI and TCO calculators that translate feature improvements into rupees saved for the customer, (2) Realign sales commissions to reward gross margin percentage rather than raw transaction volume, and (3) Institute strict discount governance requiring senior executive sign-off for any concession exceeding 10%."
+        }
+      ],
+      "commonMistakes": [
+        "Defining value-based pricing as charging whatever the customer has in budget rather than quantifying Economic Value to Customer (EVC)",
+        "Ignoring sales execution and procurement barriers"
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-i04",
+      "category": "case",
+      "question": "A client in the industrial equipment space has developed a novel smart boiler sensor that saves textile processing mills ₹1.20 lakh per year in fuel costs over an 8-year useful life. The sensor costs ₹60,000 to manufacture. The incumbent mechanical sensor costs ₹80,000 and lasts 8 years but delivers zero fuel savings. How would you determine the optimal price for this new sensor?",
+      "whatInterviewerIsTesting": "End-to-end Economic Value to Customer (EVC) modeling, total cost of ownership (TCO), value-sharing ratio, and commercial launch strategy.",
+      "modelAnswer": "I would determine the optimal price using a structured 4-step EVC methodology:\n\n1. Calculate Lifecycle Differentiation Value:\n- Annual fuel savings = ₹1.20 lakh.\n- Over the 8-year asset lifetime, cumulative undiscounted fuel savings = 8 years × ₹1.20 lakh = ₹9.60 lakh.\n- Assuming zero negative differentiation (maintenance is identical), net positive differentiation value is ₹9.60 lakh.\n\n2. Establish the Pricing Corridor:\n- Floor: Unit production cost = ₹60,000 (₹0.60 lakh).\n- Reference Market Price: Competitor mechanical sensor = ₹80,000 (₹0.80 lakh).\n- Ceiling (EVC): Reference Price + Net Differentiation = ₹0.80 lakh + ₹9.60 lakh = ₹10.40 lakh.\n\n3. Value-Sharing Pricing:\n- Pricing at the ₹10.40 lakh ceiling leaves zero economic incentive for mill owners to adopt new technology and assume operational risk.\n- Consulting benchmark for B2B industrial innovations is to capture 30% to 40% of net differentiation value.\n- At a 35% capture rate: Price = Reference Price (₹0.80 lakh) + (0.35 × ₹9.60 lakh) = ₹0.80 lakh + ₹3.36 lakh = ₹4.16 lakh (₹4,16,000).\n\n4. Customer Value Proposition & Unit Economics:\n- At ₹4,16,000, the textile mill incurs an incremental cost of ₹3,36,000 over the traditional sensor.\n- With annual savings of ₹1,20,000, customer payback is achieved in 2.8 years on an 8-year asset.\n- Over the remaining 5.2 years, the customer pockets ₹6,24,000 in net profit.\n- For our client, selling at ₹4,16,000 against a ₹60,000 unit cost yields an extraordinary 85.6% gross margin.",
+      "followUps": [
+        {
+          "q": "What if conservative textile mill owners are skeptical of the claimed fuel savings and refuse to pay ₹4.16 lakh upfront?",
+          "a": "Introduce a Shared-Savings / Performance-Based Contract: sell the sensor at competitor parity (₹80,000 upfront) plus a 25% share of verified monthly fuel savings over the first 4 years. This eliminates adoption friction and perceived customer risk while securing high-margin recurring cash flows for our client."
+        }
+      ],
+      "commonMistakes": [
+        "Defaulting to cost-plus (e.g. ₹60,000 + 30% markup = ₹78,000), surrendering massive economic value",
+        "Attempting to price at the full EVC ceiling (₹10.40 lakh), leaving zero surplus for the customer and generating zero sales"
+      ],
+      "priority": "P1"
+    }
+  ]
+}

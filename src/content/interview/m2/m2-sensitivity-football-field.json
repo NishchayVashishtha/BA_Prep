@@ -1,0 +1,98 @@
+{
+  "lesson": "m2-sensitivity-football-field",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-sensitivity-football-field-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Why would an investment committee immediately challenge an analyst who presents a single DCF target price (e.g., ₹742.50 per share), and how do you use two-way sensitivity tables to defend your analysis?",
+      "whatInterviewerIsTesting": "Tests whether the candidate understands false precision in valuation, the dominance of terminal value assumptions, and how to communicate probabilistic outcomes to decision-makers.",
+      "modelAnswer": "An investment committee will challenge a single point estimate because it creates false precision. In an unlevered DCF, over 65% to 80% of Enterprise Value typically resides in the Terminal Value, which is highly sensitive to subjective inputs: WACC and the terminal growth rate (g) or exit multiple. A mere 50 bps increase in WACC or decrease in g can slash implied equity value by 15% to 25%. To defend the analysis, I present a two-way sensitivity matrix (typically 3x3 or 5x5) testing WACC against g and WACC against exit EV/EBITDA multiples. This shows the committee the entire distribution of outcomes, demonstrates where the base-case sits within reasonable economic bounds, and highlights the margin of safety under adverse macroeconomic conditions.",
+      "followUps": [
+        {
+          "q": "What step do you take if the Gordon Growth Terminal Value produces an implied exit multiple that is drastically higher than current peer trading multiples?",
+          "a": "I immediately flag that terminal growth is overly aggressive or terminal reinvestment is understated. I calculate Implied Exit Multiple = Gordon TV / Year n EBITDA. If the implied multiple sits substantially above peer trading comps (e.g., 25x vs 14x peer median), I adjust g downward or increase terminal capex to reconcile intrinsic and market reality."
+        },
+        {
+          "q": "How do you select the step size in a 5x5 sensitivity table?",
+          "a": "I center the matrix on the base-case assumptions and use realistic economic intervals: typically 50 bps increments for WACC (e.g., 10.5%, 11.0%, 11.5%, 12.0%, 12.5%) and 25 to 50 bps increments for terminal growth g, or 0.5x to 1.0x increments for exit EV/EBITDA multiples."
+        }
+      ],
+      "commonMistakes": [
+        "Defending the single point estimate as an absolute truth rather than a base-case expected value.",
+        "Failing to explain that terminal value constitutes the majority of DCF value and is the primary source of sensitivity.",
+        "Suggesting WACC and g can be chosen independently without respecting the WACC > g mathematical boundary."
+      ]
+    },
+    {
+      "id": "m2-sensitivity-football-field-i02",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Explain why senior financial modelers often avoid native Excel Data Tables ({=TABLE()}) in complex valuation models with dynamic debt schedules. How would you construct a robust alternative?",
+      "whatInterviewerIsTesting": "Tests advanced Excel architecture knowledge, understanding of circularity feedback loops, and model portability in automated data pipelines.",
+      "modelAnswer": "Native Excel Data Tables ({=TABLE()}) have two severe drawbacks: circularity bottlenecks and external incompatibility. When a model features a dynamic debt schedule, interest expense depends on average debt, which affects net income and operating cash flow, which in turn feeds debt repayments. This creates an intentional circular reference managed by Excel's iterative calculation engine. A native Data Table loops through the entire model for every cell in the grid (e.g., 25 times for a 5x5 table). Running iterative loops inside an array recalculation can cause extreme workbook lag, freeze Excel, or produce false #REF! errors. Furthermore, native Data Tables do not evaluate dynamically in Google Sheets, openpyxl, or headless Python pipelines. To build a robust alternative, I construct dynamic formula tables using explicit algebraic formulas or vector lookups (such as INDEX/MATCH) directly referencing row and column headers, eliminating iterative array locks.",
+      "followUps": [
+        {
+          "q": "If you must use native Excel Data Tables, what workbook setting should you enable?",
+          "a": "I set Excel Calculation Options to 'Automatic Except for Data Tables'. This prevents Excel from recalculating the data table on every keystroke, allowing the model to remain responsive. The table is then recalculated manually by pressing F9 or Shift+F9 when needed."
+        },
+        {
+          "q": "What is a circularity breaker and where is it placed?",
+          "a": "A circularity breaker is a binary toggle switch (1 or 0) built into the interest expense formula: Interest = IF(Circularity_Toggle=1, Average_Debt * Interest_Rate, Beginning_Debt * Interest_Rate). Setting it to 0 breaks the circular feedback loop immediately if the model encounters an error, allowing the analyst to reset balances without rebuilding schedules."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming Data Tables fail because Excel has a bug rather than understanding iterative calculation mechanics.",
+        "Not knowing how to set Excel to 'Automatic Except for Data Tables'.",
+        "Failing to recognize that automated Python or cloud viewers do not natively support Excel's proprietary TABLE function."
+      ]
+    },
+    {
+      "id": "m2-sensitivity-football-field-i03",
+      "category": "case",
+      "priority": "P1",
+      "question": "Walk me through how you construct and interpret a valuation football field chart. What does it tell you if your DCF range sits significantly above trading comps but below precedent transactions?",
+      "whatInterviewerIsTesting": "Tests multi-methodology valuation synthesis, understanding of market dynamics, control premiums, and strategic interpretation.",
+      "modelAnswer": "A valuation football field is a horizontal floating bar chart that compiles valuation ranges across multiple methodologies on a common metric—either Enterprise Value or Implied Equity Value per share. Typically, it displays 52-week trading range, public trading comps (25th to 75th percentile), precedent M&A transactions, DCF Gordon Growth, and DCF Exit Multiple. If my DCF range sits significantly above public trading comps but below precedent transactions, it tells a very specific economic story: (1) The public market is currently undervaluing the company relative to its long-term intrinsic cash-generating potential, possibly due to short-term earnings headwinds or cyclically depressed peer multiples. (2) Precedent transactions sit above DCF because past strategic acquirers paid a control premium (typically 15% to 30%) and factored in significant post-acquisition synergies that are not included in a standalone DCF. For an M&A buyer, this indicates that an acquisition offer priced near the DCF range could be highly attractive to target shareholders while leaving substantial synergy upside for the acquirer.",
+      "followUps": [
+        {
+          "q": "What is the most common visual mistake junior analysts make when building football field charts?",
+          "a": "Mixing Enterprise Value and Equity Value on the same axis. For example, plotting EV for trading comps (₹2,000 to ₹2,500 crore) alongside Equity Value per share for DCF (₹350 to ₹450). Every methodology must be converted to the same unit before plotting."
+        },
+        {
+          "q": "How do you define the 'overlap zone' or consensus valuation on the chart?",
+          "a": "The overlap zone is the range where the core fundamental DCF valuation intersects with the interquartile range of public trading comps. This band represents the most defensible valuation zone for institutional negotiation."
+        }
+      ],
+      "commonMistakes": [
+        "Failing to explain the economic rationale for why precedent transactions sit above public comps (control premium and synergies).",
+        "Believing that if DCF is higher than trading comps, the DCF model must be automatically erroneous.",
+        "Plotting different valuation metrics (EV vs Equity Value) on the same horizontal axis."
+      ]
+    },
+    {
+      "id": "m2-sensitivity-football-field-i04",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How wide a valuation range is credible when valuing an early-stage, high-growth Indian tech company versus a mature FMCG player like Dabur or Marico?",
+      "whatInterviewerIsTesting": "Tests practical valuation judgment, risk calibration, and understanding of business maturity in emerging markets.",
+      "modelAnswer": "The credible width of a valuation range reflects fundamental operational visibility and cash flow predictability. For a mature FMCG player like Dabur or Marico with decades of stable volume growth, pricing power, and predictable operating margins, a credible institutional valuation range is narrow—typically +/- 10% to 15% around the base-case target. Cash flows are stable, cost of capital is well-benchmarked, and sensitivity is primarily driven by modest shifts in raw material inflation or rural consumption trends. For an early-stage, high-growth tech company with unit economics still maturing and customer acquisition costs fluctuating, a credible range is wider—typically +/- 20% to 25% around the target. However, it should never exceed +/- 30%. Providing a range spanning +/- 60% (e.g., ₹200 to ₹800) is un-actionable and signals that the analyst does not understand the business. Instead of blowing out WACC to create a wide band, the analyst should bound the high-growth range using milestone-linked operational scenarios: Bull Case assuming successful category leadership and positive unit economics, and Bear Case assuming elevated churn and market share caps.",
+      "followUps": [
+        {
+          "q": "What primary operational driver should you sensitize for a high-growth tech startup instead of WACC?",
+          "a": "I sensitize customer acquisition cost (CAC), churn rate, and steady-state operating margin (EBITDA margin). These unit economics drivers have a far greater impact on long-term enterprise value than minor shifts in the discount rate."
+        },
+        {
+          "q": "Why is terminal value percentage of enterprise value often 85%+ in early-stage tech DCFs?",
+          "a": "Because early-stage tech companies reinvest heavily in customer acquisition, engineering, and infrastructure during the explicit forecast period, often generating low or negative free cash flows. Substantially all net cash generation occurs in the steady-state terminal period, making exit multiple cross-checks essential."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming that high-growth startups can be valued with the same tight +/- 5% range as a utility or mature FMCG firm.",
+        "Submitting an absurdly broad range (e.g., ₹100 to ₹1,000) and justifying it by saying 'startups are unpredictable'.",
+        "Failing to link scenario bounds to explicit operational milestones like unit economics break-even or market penetration."
+      ]
+    }
+  ]
+}

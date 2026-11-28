@@ -1,0 +1,116 @@
+{
+  "lesson": "m1-break-even",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-break-even-i01",
+      "category": "case",
+      "question": "A client plans to invest ₹12 crore in a new auto-components manufacturing plant in Bhiwadi. How would you evaluate whether their projected break-even volume is realistic?",
+      "whatInterviewerIsTesting": "Ability to integrate internal cost economics (capex depreciation, cash fixed overhead, unit contribution margin) with external market reality (TAM/SAM, market share, capacity utilization, and cash vs accounting break-even).",
+      "modelAnswer": "I evaluate feasibility through a two-pillar framework: operational hurdle and market absorbability.\n\nFirst, operational economics: compute total annual fixed costs by adding annual straight-line depreciation on the ₹12 crore capex (e.g. ₹1.2 crore over 10 years) to cash fixed overheads (site lease, administrative staff, maintenance). Then calculate unit contribution margin (Price minus direct materials and machining labour). Dividing total fixed costs by unit CM yields accounting break-even units. I compare this to nameplate capacity: if break-even requires over 75% to 80% utilization in Year 1, operating risk is excessive. Crucially, I also compute cash break-even by removing non-cash depreciation to determine the threshold needed to stop operating cash burn.\n\nSecond, market absorbability: benchmark break-even volume against the Total Addressable Market (TAM) and OEM procurement cycles in northern India. If breaking even requires capturing a 20% market share in year one in a tier-1 auto supplier market with multi-year qualification cycles, the target is unrealistic. Finally, I stress-test unit contribution against raw material steel/aluminium inflation and potential OEM price concessions.",
+      "followUps": [
+        {
+          "q": "What if the plant operates below accounting break-even for the first two years of ramp-up?",
+          "a": "Assess the cash burn buffer: ensure unit volume exceeds cash break-even so operating cash flow is positive, and confirm that working capital facilities or sponsor equity reserves can absorb interest and capital repayment obligations during ramp-up."
+        },
+        {
+          "q": "How would you handle stepped fixed costs if projected volume expands by 50%?",
+          "a": "Identify capacity bottlenecks. If exceeding current single-shift capacity requires adding a second shift supervisor, quality control team, or leased storage bay, fixed overhead jumps discontinuously, shifting the break-even threshold higher."
+        }
+      ],
+      "commonMistakes": [
+        "Focusing purely on the algebraic formula (FC / CM) without sanity-checking market share or addressable market size.",
+        "Failing to distinguish between cash break-even and accounting break-even during the early capital ramp-up period."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-break-even-i02",
+      "category": "technical",
+      "question": "What is the difference between Gross Margin and Contribution Margin? Why does it matter when evaluating a price cut or volume change?",
+      "whatInterviewerIsTesting": "Clarity on cost accounting classifications (absorption costing vs variable costing) and avoiding the trap of using financial accounting Gross Margin to make marginal volume decisions.",
+      "modelAnswer": "Gross Margin is Revenue minus Cost of Goods Sold (COGS), divided by Revenue. Under standard financial reporting (Schedule III / Ind AS), COGS includes both variable production costs (raw materials, direct labour) and fixed factory overheads (plant depreciation, factory supervisor salaries).\n\nContribution Margin is Revenue minus all Variable Costs (both direct manufacturing costs and variable selling, distribution, and freight expenses), divided by Revenue.\n\nThis distinction is vital for commercial decisions. When evaluating an incremental customer order or a promotional price cut, using Gross Margin is misleading because fixed factory depreciation will be incurred regardless of the order. The incremental cash flow of an additional unit depends solely on Contribution Margin. As long as selling price exceeds variable cost (positive CM), the order contributes to fixed overheads and operating profit.",
+      "followUps": [
+        {
+          "q": "Where do variable selling and distribution expenses sit in a formal Ind AS Profit and Loss statement?",
+          "a": "In the P&L, variable distribution expenses (like per-unit freight out or sales commissions) sit under Other Expenses below Gross Profit. In CVP analysis, however, they are deducted from revenue alongside raw materials to determine true Contribution Margin."
+        },
+        {
+          "q": "Can a product have a positive Contribution Margin but a negative Gross Margin?",
+          "a": "Yes. If significant fixed manufacturing overhead is allocated to a low-volume product line under absorption costing, its fully loaded unit COGS can exceed the selling price, creating a negative Gross Margin, even though selling price easily covers direct variable cash costs."
+        }
+      ],
+      "commonMistakes": [
+        "Treating COGS and variable costs as identical.",
+        "Rejecting profitable incremental volume because unit selling price falls below fully absorbed cost per unit."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-break-even-i03",
+      "category": "technical",
+      "question": "Explain Degree of Operating Leverage (DOL) and its mathematical relationship with Margin of Safety.",
+      "whatInterviewerIsTesting": "Understanding of business risk, operating cost structure sensitivity, and the exact inverse mathematical relationship connecting DOL and Margin of Safety percentage.",
+      "modelAnswer": "Degree of Operating Leverage measures the percentage change in operating income (EBIT) resulting from a 1% change in sales volume: DOL = Total Contribution Margin / EBIT. It quantifies how heavily a firm's profit relies on fixed overheads: firms with heavy fixed costs have high operating leverage, meaning small changes in sales generate dramatic swings in operating profit.\n\nCrucially, Degree of Operating Leverage is the exact mathematical reciprocal of the Margin of Safety percentage: DOL = 1 / MoS%.\n\nFor example, if a company has a 25% Margin of Safety (MoS% = 0.25), its DOL is exactly 1 / 0.25 = 4.0. If sales increase by 10%, EBIT surges by 4 * 10% = 40%. Conversely, if sales drop by 10%, EBIT drops by 40%. The closer a company is to break-even, the smaller its Margin of Safety, and the higher its DOL.",
+      "followUps": [
+        {
+          "q": "What is the Degree of Operating Leverage at the exact break-even point?",
+          "a": "At break-even, EBIT is zero, so DOL is undefined (mathematically approaching infinity). An infinitesimal percentage increase in sales from break-even generates an infinitely large percentage change in operating profit."
+        },
+        {
+          "q": "Which business model naturally has higher operating leverage: a budget airline or a grocery supermarket?",
+          "a": "A budget airline. Aircraft leases, pilot salaries, and airport slot fees are fixed costs that do not vary with passenger load. Once fixed flight costs are covered, extra tickets are nearly 100% contribution margin, but empty seats cause rapid operating losses."
+        }
+      ],
+      "commonMistakes": [
+        "Conflating operating leverage (fixed operating costs) with financial leverage (debt and interest charges).",
+        "Assuming that DOL remains constant across all volume levels, whereas it changes dynamically at every sales level."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-break-even-i04",
+      "category": "case",
+      "question": "A B2B SaaS client wants to slash subscription prices by 20% to accelerate enterprise acquisition. How do you evaluate this using contribution margin logic?",
+      "whatInterviewerIsTesting": "Applying contribution margin sensitivity to commercial pricing strategy and assessing required volume expansion.",
+      "modelAnswer": "To evaluate a 20% price cut, calculate the required volume expansion to leave total contribution margin unchanged. The required volume multiplier equals Original Unit CM divided by New Unit CM.\n\nSuppose the client current annual subscription price is ₹1,00,000 with per-customer variable onboarding and hosting costs of ₹40,000 (a 60% CM ratio, ₹60,000 unit CM). A 20% price cut lowers the price to ₹80,000, which crushes unit CM to ₹80,000 minus ₹40,000 = ₹40,000 (a 33.3% margin drop). To maintain the same total contribution, required volume is ₹60,000 / ₹40,000 = 1.5x (a 50% volume surge).\n\nAs a consultant, I would evaluate: 1) Is enterprise price elasticity high enough to generate a 50% surge in closed deals? 2) Will onboarding 50% more enterprise logos require hiring additional customer success engineers or cloud infrastructure, stepping up fixed costs? 3) Does discounting trigger brand damage or existing client renegotiations? Unless demand elasticity is exceptionally high, price cuts destroy enterprise value.",
+      "followUps": [
+        {
+          "q": "What if variable costs were zero, as in pure digital self-serve software?",
+          "a": "If variable cost is zero, unit CM equals price. A 20% price cut requires volume to increase by 1 / 0.8 - 1 = 25% to break even on contribution. The higher the gross margin, the smaller the required volume expansion to justify a price cut."
+        },
+        {
+          "q": "How would you test enterprise customer price sensitivity before rolling out a blanket price cut?",
+          "a": "Implement targeted discounting on competitive bake-offs, offer tiered feature gating rather than headline price cuts, or test pricing on a ring-fenced international market segment."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming that a 20% price cut only requires a 20% increase in unit volume.",
+        "Failing to consider capacity bottlenecks and customer onboarding friction resulting from volume expansion."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-break-even-i05",
+      "category": "technical",
+      "question": "How does multi-product break-even analysis work, and why does a shift in sales mix create financial risk?",
+      "whatInterviewerIsTesting": "Understanding product mix dynamics, weighted average contribution margin, and why management can beat revenue targets yet miss profitability targets.",
+      "modelAnswer": "In a multi-product business, each product line has distinct selling prices and variable cost structures, yielding different Contribution Margin ratios. Break-even cannot be calculated from a single unit margin; it requires determining a Weighted-Average Contribution Margin (WACM) based on a projected sales mix: Composite Break-even Units = Total Fixed Costs / sum(Volume Share_i * CM_i).\n\nSales mix shift creates severe risk because break-even is valid only for that specific mix. If customer demand shifts toward lower-margin SKUs—for example, if an electronics brand sells more entry-level budget models and fewer high-margin flagships—the composite CM ratio declines. As a result, the company could achieve or even exceed its aggregate revenue forecast and still fail to hit break-even, resulting in unexpected operating losses.",
+      "followUps": [
+        {
+          "q": "How do you calculate break-even in rupees when products cannot be combined into comparable physical units (e.g. consulting days vs software licenses)?",
+          "a": "Calculate the Weighted-Average Contribution Margin Ratio (WACMR) using revenue proportions: WACMR = sum(Revenue Share_i * CMR_i). Then divide Total Fixed Costs by WACMR to obtain total break-even revenue in rupees."
+        },
+        {
+          "q": "If a factory faces a severe constraint on CNC machine hours, how should management prioritize its product mix?",
+          "a": "Prioritize products based on Contribution Margin per machine hour (limiting constraint), not unit contribution margin or gross margin. Maximizing throughput per bottleneck hour maximizes overall operating profit."
+        }
+      ],
+      "commonMistakes": [
+        "Using a simple arithmetic average of contribution margins across products rather than weighting by sales proportions.",
+        "Assuming that break-even revenue is static regardless of which products are actually sold."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

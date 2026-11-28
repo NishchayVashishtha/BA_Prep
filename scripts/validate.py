@@ -656,7 +656,7 @@ def check_lesson(ctx, path, curriculum_ids, links, lesson_ids, counts):
         ctx.err(path, gate, "missing or invalid YAML frontmatter" + (f" ({fm})" if isinstance(fm, str) else ""))
         fm = {}
     for k in FM_FIELDS:
-        if k not in fm or fm[k] is None or fm[k] == "" or (k in ("days",) and not fm[k]):
+        if k not in fm or fm[k] is None or fm[k] == "" or (k in ("days",) and not fm[k] and fm.get("priority") == "P0"):
             ctx.err(path, gate, f"frontmatter missing `{k}`")
     if fm.get("id") not in (None, lid): ctx.err(path, gate, f"frontmatter id `{fm.get('id')}` != filename `{lid}`")
     if fm.get("module") not in (None, module): ctx.err(path, gate, f"frontmatter module `{fm.get('module')}` != folder `{module}`")

@@ -1,0 +1,272 @@
+{
+  "lesson": "m1-ind-as-ifrs",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-ind-as-ifrs-p01",
+      "module": "m1",
+      "topic": "ind-as-116",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Sahyadri Hypermarkets reported revenue of ₹800 crore and baseline operating expenses (excluding store lease payments) of ₹620 crore. Under old AS-19 rules, it paid ₹50 crore in store lease rentals. Following transition to Ind AS 116, the ₹50 crore lease rental is eliminated from operating costs and replaced by ROU depreciation and lease interest. What is the company's reported EBITDA (in ₹ crore) under Ind AS 116?",
+      "answer": 180,
+      "check": "800 - 620",
+      "unit": "₹ cr",
+      "hint": "Under Ind AS 116, lease rentals are removed from operating expenses, leaving only baseline operational costs before depreciation and interest.",
+      "solutionSteps": [
+        "Under Ind AS 116, operating lease rent is no longer charged to operating expenses.",
+        "Reported EBITDA = Revenue - Baseline Operating Expenses = 800 - 620 = ₹180 crore.",
+        "Prior to Ind AS 116, reported EBITDA was 800 - 620 - 50 = ₹130 crore."
+      ],
+      "commonMistake": "Subtracting lease rent from EBITDA as if it were still an operating expense.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ind-as-116", "ebitda", "leases"]
+    },
+    {
+      "id": "m1-ind-as-ifrs-p02",
+      "module": "m1",
+      "topic": "ind-as-116",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Prior to Ind AS 116, Nilgiri Logistics held ₹150 crore in bank term loans and ₹30 crore in cash. Upon transitioning to Ind AS 116, it capitalised warehouse leases, recognising a lease liability of ₹120 crore. What is Nilgiri Logistics' new Net Debt (in ₹ crore) under Ind AS 116?",
+      "options": ["₹120 crore", "₹240 crore", "₹270 crore", "₹150 crore"],
+      "correctIndex": 1,
+      "answer": 240,
+      "check": "150 + 120 - 30",
+      "unit": "₹ cr",
+      "hint": "Net Debt = Total Borrowings + Lease Liabilities - Cash.",
+      "solutionSteps": [
+        "Total gross debt under Ind AS 116 includes bank debt and capitalised lease obligations: 150 + 120 = ₹270 crore.",
+        "Net Debt = Total Gross Debt - Cash = 270 - 30 = ₹240 crore.",
+        "Prior to Ind AS 116, Net Debt was 150 - 30 = ₹120 crore."
+      ],
+      "commonMistake": "Omitting lease liabilities from total debt when calculating post-Ind AS 116 credit metrics.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ind-as-116", "net-debt", "balance-sheet"]
+    },
+    {
+      "id": "m1-ind-as-ifrs-p03",
+      "module": "m1",
+      "topic": "ind-as-116",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A retail apparel chain had a pre-Ind AS 116 EBITDA of ₹110 crore on ₹800 crore of revenue. After adopting Ind AS 116, ₹50 crore of store rentals were eliminated from operating expenses, increasing EBITDA to ₹160 crore. By how many percentage points did the EBITDA margin expand? Round to 2 decimal places.",
+      "answer": 6.25,
+      "check": "round(pct_points(pct(110, 800), pct(160, 800)), 2)",
+      "unit": "%",
+      "hint": "Calculate the EBITDA margin before and after the lease adjustment and take the difference in percentage points.",
+      "solutionSteps": [
+        "Pre-Ind AS 116 EBITDA Margin = (110 / 800) * 100 = 13.75%.",
+        "Post-Ind AS 116 EBITDA Margin = (160 / 800) * 100 = 20.00%.",
+        "Margin expansion = 20.00% - 13.75% = 6.25 percentage points."
+      ],
+      "commonMistake": "Dividing the change in EBITDA by original EBITDA instead of calculating percentage points of revenue margin.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["ind-as-116", "margins", "ebitda"]
+    },
+    {
+      "id": "m1-ind-as-ifrs-p04",
+      "module": "m1",
+      "topic": "carve-outs",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under IFRS (IAS 40), an entity may choose either the fair value model or the cost model to measure investment property on its balance sheet. How does India's converged standard, Ind AS 40, treat investment property measurement?",
+      "options": [
+        "It permits only the cost model on the balance sheet, requiring fair value disclosure in the notes (Carve-out).",
+        "It mandates the fair value model through profit or loss for all entities.",
+        "It adopts the exact IFRS choice, permitting either cost or fair value on the balance sheet.",
+        "It permits fair value measurement only for listed non-banking financial companies."
+      ],
+      "correctIndex": 0,
+      "hint": "Consider the key carve-outs introduced by the MCA/ICAI to prevent unearned mark-to-market real estate gains from hitting net worth.",
+      "solutionSteps": [
+        "Under IAS 40 (IFRS), companies can choose fair value accounting for investment properties, reflecting mark-to-market changes in P&L.",
+        "In Ind AS 40, a specific carve-out was made: entities must measure investment property using the cost model (less accumulated depreciation and impairment) on the balance sheet.",
+        "Fair value is required only as a disclosure in the notes to accounts."
+      ],
+      "commonMistake": "Assuming Ind AS is 100% word-for-word identical to IFRS in real estate and property accounting.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["carve-outs", "ind-as-40", "ifrs"]
+    },
+    {
+      "id": "m1-ind-as-ifrs-p05",
+      "module": "m1",
+      "topic": "ind-as-116",
+      "priority": "P2",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Before adopting Ind AS 116, Western Expressways had EBIT of ₹90 crore and bank interest expense of ₹15 crore. Under Ind AS 116, ₹50 crore of lease rent was replaced by ₹35 crore of ROU asset depreciation and ₹18 crore of lease liability finance cost. What is the company's new Interest Coverage ratio (EBIT / Total Interest) under Ind AS 116? Round to 2 decimal places.",
+      "answer": 3.18,
+      "check": "round(interest_cover(90 + 50 - 35, 15 + 18), 2)",
+      "unit": "x",
+      "hint": "Adjust EBIT by adding back rent and subtracting ROU depreciation. Add lease interest to bank interest to get total finance costs.",
+      "solutionSteps": [
+        "New EBIT = Pre-116 EBIT + Rent - ROU Depreciation = 90 + 50 - 35 = ₹105 crore.",
+        "New Total Finance Cost = Bank Interest + Lease Liability Interest = 15 + 18 = ₹33 crore.",
+        "New Interest Coverage = 105 / 33 = 3.18x (down from 90 / 15 = 6.00x prior to Ind AS 116)."
+      ],
+      "commonMistake": "Omitting lease liability interest from the denominator when computing interest coverage.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["ind-as-116", "interest-coverage", "solvency"]
+    },
+    {
+      "id": "m1-ind-as-ifrs-p06",
+      "module": "m1",
+      "topic": "ind-as-116",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under Ind AS 116, how is the cash payment for the principal portion of a lease liability presented in the Statement of Cash Flows?",
+      "options": [
+        "Financing cash outflow (CFF)",
+        "Operating cash outflow (CFO)",
+        "Investing cash outflow (CFI)",
+        "Non-cash transaction disclosed only in the notes"
+      ],
+      "correctIndex": 0,
+      "hint": "Lease liabilities are treated as financing debt; repaying debt principal belongs in financing activities.",
+      "solutionSteps": [
+        "Under Ind AS 116, lease principal repayments are classified under Financing Activities (CFF).",
+        "The interest portion of the lease payment is typically classified as operating or financing depending on company accounting policy.",
+        "Because lease rent is no longer classified as an operating cash outflow, reported Operating Cash Flow (CFO) increases."
+      ],
+      "commonMistake": "Assuming lease cash outflows remain entirely in CFO under Ind AS 116.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ind-as-116", "cfs", "cfo"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-ind-as-ifrs-q01",
+      "module": "m1",
+      "topic": "applicability",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under the MCA roadmap, which net worth threshold mandated unlisted commercial companies to transition to Ind AS in Phase I (effective 1 April 2016)?",
+      "options": [
+        "Net worth of ₹500 crore or more",
+        "Net worth of ₹250 crore or more",
+        "Net worth of ₹100 crore or more",
+        "Net worth of ₹1,000 crore or more"
+      ],
+      "correctIndex": 0,
+      "hint": "Phase I applied to the largest companies; Phase II lowered the threshold to ₹250 crore.",
+      "solutionSteps": [
+        "Phase I (effective 1 April 2016) covered all companies (listed or unlisted) with a net worth of ₹500 crore or more.",
+        "Phase II (effective 1 April 2017) covered all listed companies and unlisted companies with a net worth of ₹250 crore or more."
+      ],
+      "commonMistake": "Confusing Phase I (₹500 crore threshold) with Phase II (₹250 crore threshold).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["applicability", "mca", "thresholds"]
+    },
+    {
+      "id": "m1-ind-as-ifrs-q02",
+      "module": "m1",
+      "topic": "valuation-multiples",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Kalyan Healthcare has an equity market capitalisation of ₹900 crore, bank borrowings of ₹200 crore, cash and liquid investments of ₹50 crore, and capitalised lease liabilities of ₹150 crore. Its reported Ind AS 116 EBITDA is ₹150 crore. What is Kalyan Healthcare's correct Enterprise Value to EBITDA multiple (EV / EBITDA)? Round to 1 decimal place.",
+      "answer": 8.0,
+      "check": "round(multiple(900 + 200 + 150 - 50, 150), 1)",
+      "unit": "x",
+      "hint": "Enterprise Value must include both bank debt and lease liabilities before dividing by post-Ind AS 116 EBITDA.",
+      "solutionSteps": [
+        "Enterprise Value = Equity Value + Bank Debt + Lease Liabilities - Cash.",
+        "EV = 900 + 200 + 150 - 50 = ₹1,200 crore.",
+        "EV / EBITDA = 1200 / 150 = 8.0x."
+      ],
+      "commonMistake": "Omitting lease liabilities from Enterprise Value while keeping post-116 EBITDA in the denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["valuation-multiples", "ev-ebitda", "ind-as-116"]
+    },
+    {
+      "id": "m1-ind-as-ifrs-q03",
+      "module": "m1",
+      "topic": "ind-as-109",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How does the impairment model for financial assets under Ind AS 109 differ from the old Indian GAAP (AS 30 / AS 4) approach?",
+      "options": [
+        "Ind AS 109 uses a forward-looking Expected Credit Loss (ECL) model, whereas old Indian GAAP followed an incurred loss model.",
+        "Ind AS 109 prohibits loan impairment provisioning until a borrower is 180 days past due.",
+        "Ind AS 109 requires impairment to be recognised directly in equity without affecting P&L.",
+        "Ind AS 109 restricts credit loss provisioning solely to equity instruments."
+      ],
+      "correctIndex": 0,
+      "hint": "Ind AS 109 requires entities to estimate potential default losses from day one of an asset's life.",
+      "solutionSteps": [
+        "Old Indian GAAP used the 'incurred loss' model: an impairment loss was recognised only after an objective loss event (such as a payment default) occurred.",
+        "Ind AS 109 introduces the 'Expected Credit Loss' (ECL) model, requiring forward-looking provisioning for 12-month or lifetime credit losses on trade receivables and loan assets from origination."
+      ],
+      "commonMistake": "Thinking Ind AS 109 delays provisioning until loans become non-performing assets (NPAs).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["ind-as-109", "ecl", "financial-instruments"]
+    },
+    {
+      "id": "m1-ind-as-ifrs-q04",
+      "module": "m1",
+      "topic": "valuation-multiples",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An analyst evaluating Kalyan Healthcare (from Q2) mistakenly ignores the ₹150 crore lease liability when calculating Enterprise Value, computing EV = 900 + 200 - 50 = ₹1,050 crore. The analyst then divides this flawed EV by the post-Ind AS 116 EBITDA of ₹150 crore. What flawed multiple does the analyst obtain? Round to 1 decimal place.",
+      "answer": 7.0,
+      "check": "round(multiple(900 + 200 - 50, 150), 1)",
+      "unit": "x",
+      "hint": "Divide the mismatched EV (₹1,050 crore) by the post-116 EBITDA (₹150 crore).",
+      "solutionSteps": [
+        "Flawed EV = Equity Value (900) + Bank Debt (200) - Cash (50) = ₹1,050 crore.",
+        "Flawed multiple = 1050 / 150 = 7.0x.",
+        "The analyst concludes the firm trades at 7.0x, underestimating true leverage and real enterprise valuation of 8.0x."
+      ],
+      "commonMistake": "Failing to recognise that this mismatched multiple creates a false sense of undervaluation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["valuation-multiples", "ev-ebitda", "analyst-mistake"]
+    },
+    {
+      "id": "m1-ind-as-ifrs-q05",
+      "module": "m1",
+      "topic": "ind-as-115",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under the Ind AS 115 5-step revenue recognition model, which of the following represents Step 2?",
+      "options": [
+        "Identify the performance obligations in the contract",
+        "Identify the contract with the customer",
+        "Determine the transaction price",
+        "Allocate the transaction price to performance obligations"
+      ],
+      "correctIndex": 0,
+      "hint": "After identifying the customer contract in Step 1, the entity must determine what distinct goods or services it has promised to deliver.",
+      "solutionSteps": [
+        "Step 1: Identify the contract with a customer.",
+        "Step 2: Identify the performance obligations in the contract.",
+        "Step 3: Determine the transaction price.",
+        "Step 4: Allocate the transaction price to performance obligations.",
+        "Step 5: Recognise revenue when (or as) the entity satisfies a performance obligation."
+      ],
+      "commonMistake": "Confusing Step 2 (identify performance obligations) with Step 3 (determine transaction price).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["ind-as-115", "revenue", "5-step-model"]
+    }
+  ]
+}

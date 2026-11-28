@@ -1,0 +1,75 @@
+{
+  "lesson": "m2-cfa-l1-overview",
+  "module": "m2",
+  "questions": [
+    {
+      "id": "m2-cfa-l1-overview-i01",
+      "category": "resume",
+      "question": "You come from a computer science background and haven't registered for the CFA exam yet. Why should we believe your interest in corporate finance and valuation is genuine?",
+      "whatInterviewerIsTesting": "Testing authentic passion, self-awareness, intellectual honesty, and proof of proactive execution rather than resume buzzword dropping.",
+      "modelAnswer": "My interest is driven by a deliberate desire to apply quantitative rigor to high-impact corporate decisions. Coming from CS, I already have structured problem-solving, data manipulation in SQL/Python, and financial spreadsheet modeling. Rather than waiting for a formal course, I have used the CFA Level 1 curriculum as an independent benchmark: I have systematically built fluency in 3-statement linkages, working capital mechanics, WACC, and DCF valuation. I have not registered for Level 1 yet because my immediate priority is mastering Day 1 execution on client deliverables—financial modeling in Excel, peer benchmarking, and deck creation. Once I am settled into the analyst workflow and understand our firm's core sectors, I plan to formally register for Level 1 to deepen my fixed income and accounting expertise.",
+      "followUps": [
+        {
+          "q": "Which specific Level 1 topic did you find most challenging during your self-study, and how did you tackle it?",
+          "a": "Financial Statement Analysis nuances—specifically distinguishing between capitalized and expensed costs and their non-intuitive distortions across operating cash flow and investing cash flow. I tackled it by building dynamic 3-statement models in Excel where toggling an asset purchase between an expense and a capitalized asset immediately revealed the multi-year impact on EBITDA, taxes, and CFO."
+        },
+        {
+          "q": "Why not do an MBA in Finance instead of the CFA?",
+          "a": "An MBA provides broad managerial and networking breadth, whereas the CFA curriculum offers rigorous, uncompromised depth in investment analysis, valuation mechanics, and financial statement scrutiny. For an analytical Business Analyst role at Preferred Square, the technical precision of the CFA body of knowledge directly serves day-to-day modeling."
+        }
+      ],
+      "commonMistakes": [
+        "Falsely claiming to be a 'CFA candidate' before registering, which is an ethical violation.",
+        "Apologizing for a CS background instead of framing quantitative and coding skills as a distinct advantage.",
+        "Giving generic answers about 'loving the stock market' rather than discussing corporate financial advisory."
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "m2-cfa-l1-overview-i02",
+      "category": "fit",
+      "question": "At Preferred Square, deal flow and client deadlines can require 60+ hour work weeks. If you pursue CFA Level 1, how will you manage 300 hours of preparation without compromising client deliverables?",
+      "whatInterviewerIsTesting": "Testing operational discipline, client-first prioritization, realistic time budgeting, and mental stamina under demanding professional conditions.",
+      "modelAnswer": "Client commitments and deal deliverables will always take absolute precedence. Having 60-hour work weeks means late-night studying is impossible and counterproductive. My plan is built around two protected routines: first, a non-negotiable 90-minute early-morning study block from 6:00 AM to 7:30 AM before daily deal flow and client emails begin. Five mornings provide 7.5 hours of high-focus study. Second, I schedule 4.5 hours across Saturday and Sunday mornings. That reaches the required 12 hours per week, which hits the 300-hour benchmark over 25 weeks (about 6 months). Furthermore, I will deliberately avoid scheduling exam windows during anticipated peak transaction closes and maintain complete transparency with my engagement manager well in advance.",
+      "followUps": [
+        {
+          "q": "What happens if a live transaction goes into a critical crunch week right before your exam?",
+          "a": "The client deliverable comes first without exception. In a high-stakes advisory mandate, the firm's reputation and client trust are paramount. Because my 25-week schedule includes a 3-week buffer specifically designed for revision and deal contingencies, an unexpected crunch week will not derail my preparation."
+        },
+        {
+          "q": "Have you ever balanced a high-stress workload with independent study before?",
+          "a": "Yes. During my undergraduate studies, I maintained my CSE coursework while simultaneously completing professional certifications in Google Data Analytics and Power BI, as well as finishing an intense UI/UX internship at Rannlab. It trained me to treat mornings as protected deep-work time."
+        }
+      ],
+      "commonMistakes": [
+        "Promising to study 3 to 4 hours every night after 10 PM, which is completely unrealistic in advisory consulting.",
+        "Implying that client work might take a back seat near exam time.",
+        "Failing to articulate a specific mathematical breakdown (hours/day, weeks) of the 300-hour requirement."
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "m2-cfa-l1-overview-i03",
+      "category": "technical",
+      "question": "Walk me through how the CFA Level 1 curriculum connects directly to the tasks you would perform during a financial due diligence engagement for a prospective M&A deal.",
+      "whatInterviewerIsTesting": "Testing technical synthesis: the ability to translate formal academic topics (FSA, Corporate Issuers, Ethics) into practical transaction advisory deliverables.",
+      "modelAnswer": "Financial due diligence centers on verifying the quality of earnings and the true underlying cash-generating capacity of a target business. The CFA Level 1 curriculum directly informs three core aspects of this work: First, FSA provides the forensic toolkit to identify aggressive accounting—such as abnormal revenue recognition near period-end, premature capitalization of operating expenses, or changes in inventory valuation methods (FIFO vs. weighted average) that inflate gross margins. Second, Corporate Issuers gives the mechanics to assess working capital seasonality and normalized Capex, ensuring the buyer does not inherit hidden liquidity deficits. Third, CFA Ethics enforces professional skepticism and independence: when sellers present pro-forma adjustments that aggressively add back recurring costs to inflate adjusted EBITDA, our responsibility is to independently verify and challenge those assumptions with objective data.",
+      "followUps": [
+        {
+          "q": "How would you spot an aggressive revenue recognition practice in a target company's financial statements?",
+          "a": "I would benchmark the growth rate of accounts receivable against revenue growth. If receivables are growing significantly faster than revenue, or if Days Sales Outstanding (DSO) has spiked sharply near year-end, it suggests the company may be channel-stuffing, booking unbilled revenue prematurely, or loosening credit terms to fabricate top-line growth."
+        },
+        {
+          "q": "Where in the CFA curriculum would you look to understand whether debt covenants might be breached after an acquisition?",
+          "a": "Fixed Income and Corporate Issuers. Fixed Income covers bond covenants (affirmative and negative restrictions, leverage ratios, interest coverage thresholds), while Corporate Issuers covers financial leverage and debt capacity modeling."
+        }
+      ],
+      "commonMistakes": [
+        "Treating CFA as purely about buying public stocks rather than corporate transaction analysis.",
+        "Failing to mention EBITDA adjustments, working capital, or quality of earnings in a due diligence context.",
+        "Overlooking the role of professional skepticism and ethics in evaluating seller representations."
+      ],
+      "priority": "P2"
+    }
+  ]
+}

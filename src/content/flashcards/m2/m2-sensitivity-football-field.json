@@ -1,0 +1,70 @@
+{
+  "lesson": "m2-sensitivity-football-field",
+  "module": "m2",
+  "cards": [
+    {
+      "id": "m2-sensitivity-football-field-f01",
+      "topic": "sensitivity analysis",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why is a single-point valuation estimate misleading in financial modeling and investment decisions?",
+      "back": "A single point estimate (e.g., ₹742.35) conveys false precision. Valuation is inherently probabilistic; cash flows, discount rates, and terminal conditions are uncertain. Sensitivity tables and valuation ranges communicate the full distribution of outcomes and expose key vulnerability drivers."
+    },
+    {
+      "id": "m2-sensitivity-football-field-f02",
+      "topic": "sensitivity analysis",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the critical mathematical boundary condition for terminal growth rate (g) in a Gordon Growth DCF sensitivity table?",
+      "back": "WACC must be strictly greater than g (WACC > g). If g >= WACC, the denominator (WACC - g) becomes zero or negative, producing infinite or nonsensical negative valuations. In practice, long-run g should never exceed expected nominal GDP growth (4%–6% in India)."
+    },
+    {
+      "id": "m2-sensitivity-football-field-f03",
+      "topic": "sensitivity analysis",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How does sensitivity analysis differ conceptually from scenario analysis?",
+      "back": "Sensitivity analysis tests 1 or 2 isolated variables ceteris paribus (e.g., WACC vs g) holding everything else constant. Scenario analysis models simultaneous, correlated shifts across multiple operational drivers (revenue growth, margins, capex, and WACC) to construct coherent Bull, Base, and Bear cases."
+    },
+    {
+      "id": "m2-sensitivity-football-field-f04",
+      "topic": "sensitivity analysis",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What are the primary operational risks of using native Excel Data Tables ({=TABLE()})?",
+      "back": "(1) Incompatibility: They do not calculate dynamically in external tools (Google Sheets, Python openpyxl). (2) Performance drag: They loop through the model for every cell. In models with debt-interest circularity, this triggers severe recalculation lag or workbook crashes."
+    },
+    {
+      "id": "m2-sensitivity-football-field-f05",
+      "topic": "sensitivity analysis",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is a valuation football field chart and what is its core purpose?",
+      "back": "A horizontal floating bar chart comparing valuation ranges from DCF (Gordon growth and exit multiple), public trading comps, precedent transactions, and 52-week trading ranges. It identifies consensus overlap zones, contextualizes intrinsic value, and reveals market sentiment."
+    },
+    {
+      "id": "m2-sensitivity-football-field-f06",
+      "topic": "sensitivity analysis",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the cardinal calibration rule when creating a valuation football field chart?",
+      "back": "All methodologies must be plotted on the exact same metric—either Enterprise Value (₹ crore) or Implied Equity Value per share (₹/share). Graphing Enterprise Value on the same axis as Equity Value per share is an invalid comparison error."
+    },
+    {
+      "id": "m2-sensitivity-football-field-f07",
+      "topic": "sensitivity analysis",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How is the implied control premium calculated when comparing precedent transactions to public trading comps on a football field?",
+      "back": "Control Premium % = [(Precedent Transaction Median - Trading Comps Median) / Trading Comps Median] * 100. It measures the premium paid for 100% corporate control, voting governance, and anticipated operational synergies."
+    },
+    {
+      "id": "m2-sensitivity-football-field-f08",
+      "topic": "sensitivity analysis",
+      "deck": "numbers",
+      "priority": "P1",
+      "front": "What is the standard credible valuation range width for mature companies versus high-growth startups?",
+      "back": "Mature companies: typically +/- 10% to 15% around the base-case target. High-growth startups: typically +/- 20% to 25% around the base target, bounded by milestone-linked operational scenarios (TAM penetration, unit economics break-even) rather than arbitrary WACC swings."
+    }
+  ]
+}

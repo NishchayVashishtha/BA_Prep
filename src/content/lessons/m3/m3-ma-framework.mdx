@@ -1,0 +1,346 @@
+---
+id: m3-ma-framework
+module: m3
+title: M&A Framework
+priority: P1
+estMinutes: 30
+prerequisites: [m3-market-entry-framework, m2-valuation-multiples]
+days: []
+jd: "Structure ambiguous business problems and deliver client-ready recommendations"
+summary: A structured M&A framework evaluates strategic rationale, standalone target valuation, realistic synergy sizing with haircuts, deal financing and accretion/dilution, and post-merger integration risks.
+---
+
+## TL;DR
+
+<TLDR>
+
+- Every inorganic growth decision must pass the **Five Pillars of M&A**: (1) Strategic Fit & Rationale, (2) Standalone Valuation, (3) Synergy Sizing & Haircuts, (4) Deal Financing & Structure, and (5) Post-Merger Integration (PMI) Execution.
+- Strategic motives fall into five buckets: **Scale** (market share/pricing power), **Capability/IP** (technology/patents), **Geographic Access** (distribution corridors), **Vertical Integration** (margin capture/supply security), and **Synergies** (cost elimination and cross-selling).
+- Standalone valuation sets the floor; synergies define the ceiling. Maximum bid price = $\text{Standalone Target Value} + \text{PV of Net Synergies}$.
+- Apply the **Synergy Haircut Rule**: haircut cost synergies by 15% to 30% (for restructuring charges and severance) and revenue synergies by 50% to 70% (or exclude revenue synergies from the base bid entirely).
+- In a 100% stock deal: Acquirer P/E greater than Target Effective Acquisition P/E $\implies$ **EPS Accretive**. In a 100% debt deal: Target Earnings Yield ($E/P$) greater than Acquirer After-Tax Cost of Debt $\implies$ **EPS Accretive**.
+- In India, M&A is heavily influenced by promoter dynamics, SEBI SAST Takeover Regulations (mandatory open offers upon crossing threshold stakes), and statutory Competition Commission of India (CCI) merger clearances.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you should be able to:
+
+- Structure any M&A or acquisition target evaluation across the five core pillars without missing operational, valuation, or regulatory risks.
+- Distinguish hard cost synergies from soft revenue synergies, quantify them accurately, and apply defensible haircuts to prevent overbidding.
+- Determine value distribution between buyer and seller: who captures the synergy value, and what triggers the "winner's curse."
+- Run a 5-line EPS accretion/dilution analysis for all-stock, all-cash, and debt-financed transactions.
+- Identify critical Indian regulatory checkpoints, including promoter control dynamics, SEBI open offer triggers, and CCI combination filings.
+- Answer the classic consulting interview prompt: "Our client wants to acquire a competitor at 12x EBITDA—walk me through your Day-1 framework."
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts support corporate development teams, private equity sponsors, and management consultants during commercial due diligence (CDD) and acquisition screening. Clients frequently ask questions such as: *"A competitor is available for ₹ 450 crore—does this deal create value, and can we justify the 25% control premium?"*
+
+Answering this requires far more than calculating an EBITDA multiple. You must stress-test whether the strategic rationale is defensible, establish an objective standalone valuation (using tools from <L id="m2-valuation-multiples">Valuation Multiples</L>), apply rigorous haircuts to synergy promises, analyze pro-forma earnings per share (EPS) impact, and evaluate integration bottlenecks. A structured M&A framework ensures you deliver crisp, client-ready synthesis backed by financial math.
+
+## L0 Intuition
+
+Imagine you own a successful regional bakery chain in Delhi NCR with 20 outlets and central commercial baking hubs. A competitor operating 10 outlets in western Uttar Pradesh is put up for sale. 
+
+Before signing a cheque or agreeing to a price, you must answer five fundamental questions:
+
+1. **Strategic Fit:** Does expanding into western UP fit our core customer segment, or is it a distraction from consolidating Gurgaon and Noida?
+2. **Standalone Worth:** What is that 10-outlet business worth on its own, based strictly on its historical cash flows, assuming we do nothing new?
+3. **Synergy Reality Check:** Can we close their duplicate head office and bake their bread in our existing automated ovens (cost synergies)? Can we sell our premium cakes through their retail counters (revenue synergies)? How much of that synergy will get eaten up by delivery truck fuel or store revamp expenses?
+4. **Deal Financing & Affordability:** Can we fund the purchase using our internal cash reserves, or do we take bank debt? If we take debt, will the interest expense wipe out our quarterly profits?
+5. **Post-Merger Integration (PMI):** Will their store managers stay or quit? Will their customers accept our brand name and recipes?
+
+That five-step sequence is the entire M&A Framework. Consulting and corporate finance teams formalize the terminology, but the decision gate is identical: **Rationale $\rightarrow$ Standalone Valuation $\rightarrow$ Net Synergies $\rightarrow$ Financing/Accretion $\rightarrow$ Integration Risk**.
+
+<Callout type="hinglish" title="Ek line mein">
+Kisi rival company ko khareedne se pehle sirf unka revenue mat dekho—yeh dekho ki bina humare unki standalone value kya hai, synergies mein se kitna cut (haircut) lagana padega, deal se hamara EPS badhega ya ghatega, aur unki team ko absorb karna kitna mushkil hoga.
+</Callout>
+
+## L1 Mechanics
+
+### 1. Strategic Rationale: The "Why Buy?"
+
+Acquisitions represent significant capital commitments and execution risk. Before reviewing financial statements, establish whether the acquisition solves a legitimate strategic problem:
+
+| Strategic Driver | Core Objective | Typical Industry Example | Primary Risk |
+|---|---|---|---|
+| **Scale & Market Share** | Consolidate fragmented volume, build regional dominance, and expand gross margins via procurement scale | Consumer staples brand buying a regional competitor | Antitrust scrutiny; duplicate store overlap |
+| **Capability & IP Acquisition** | Acquire proprietary technology, patents, digital platforms, or specialised engineering talent ("acqui-hire") | Traditional bank buying a payments fintech | Cultural clash; key tech talent departs post-vesting |
+| **Geographic Expansion** | Enter an adjacent state or export market instantly, bypassing years of greenfield distribution build | North Indian dairy firm acquiring a South Indian cold-chain network | Unfamiliar local regulations, consumer taste differences |
+| **Vertical Integration** | Secure raw material supply (backward) or capture retail margins and direct customer relationships (forward) | Auto OEM acquiring a precision battery-pack manufacturer | Loss of supplier flexibility; taking on lower-margin operations |
+| **Financial / Conglomerate Diversification** | Reinvest cash flows from a mature, low-growth business into a high-growth sector | FMCG conglomerate acquiring a clean-energy distributor | Lack of sector expertise; conglomerate valuation discount |
+
+---
+
+### 2. The Five Framework Pillars of M&A
+
+Organize every M&A evaluation into five structured, MECE pillars:
+
+```
+                      Five Pillars of M&A Evaluation
+  ┌───────────────┬───────────────┬───────────────┬───────────────┬───────────────┐
+  │   Pillar 1    │   Pillar 2    │   Pillar 3    │   Pillar 4    │   Pillar 5    │
+  │ Strategic Fit │  Standalone   │    Synergy    │Deal Financing │  Post-Merger  │
+  │  & Rationale  │   Valuation   │   & Haircuts  │  & Accretion  │  Integration  │
+  └───────────────┴───────────────┴───────────────┴───────────────┴───────────────┘
+```
+
+1. **Strategic Fit & Market Attractiveness:** Does the asset support the acquirer's 3- to 5-year corporate strategy? Is the target's underlying addressable market healthy and growing? (Connect with <L id="m3-market-entry-framework">Market Entry Framework</L>).
+2. **Standalone Valuation & Pricing:** What is the target worth as an independent business without synergies? Use discounted cash flow (DCF), comparable public multiples, and precedent transaction multiples.
+3. **Synergy Sizing & Haircut Rules:** Quantify pre-tax cost and revenue synergies, model phase-in timing and one-time restructuring costs, apply risk haircuts, and determine the maximum purchase price ceiling.
+4. **Deal Structuring & Financing:** Determine the payment consideration (all-cash, all-stock, or mixed debt/equity). Model the pro-forma balance sheet leverage (Debt/EBITDA) and test whether the deal is EPS accretive or dilutive.
+5. **Post-Merger Integration (PMI) & Execution:** Evaluate IT and enterprise system compatibility, organizational and cultural alignment, salesforce compensation harmonisation, customer retention, and regulatory approvals.
+
+---
+
+### 3. Synergy Quantification & Haircut Rules
+
+Synergies represent the incremental economic value created by combining two companies that neither could achieve alone. However, academic and transaction studies consistently show that over 60% of M&A deals destroy value because buyers overestimate synergies and pay away the entire upside to the seller as an acquisition premium.
+
+#### Hard vs Soft Synergies
+
+- **Cost Synergies ("Hard Synergies"):** Identifiable duplicate operating expenses that can be eliminated post-close.
+  - *Procurement:* Greater raw material purchasing power, supplier renegotiation (typically 2% to 5% savings on combined COGS).
+  - *SG&A Rationalisation:* Eliminating redundant corporate functions (finance, legal, HR, executive board, duplicate audit/software licences).
+  - *Footprint Consolidation:* Merging overlapping warehouses, shutting down duplicate regional offices, optimizing logistics routes.
+  - *Haircut Rule:* Apply a **15% to 30% haircut** to estimated gross cost synergies. Why? Severance payments, contract termination penalties, plant closure costs, and employee morale dips consume capital in Years 1 and 2.
+- **Revenue Synergies ("Soft Synergies"):** Incremental revenue generated from cross-selling products, accessing the target's distributor relationships, or unified pricing power.
+  - *Haircut Rule:* Apply a **50% to 70% haircut** to revenue synergies, or exclude them entirely from the baseline valuation and bid price. Salesforces take time to cross-train, clients may diversify suppliers to avoid vendor lock-in, and competitors aggressively target unsettled accounts during integration.
+
+#### Who Pays for Synergies? (The Value Sharing Equation)
+
+The total potential value of a target to an acquirer is:
+
+$$\text{Maximum Justifiable Bid (EV)} = \text{Standalone Target EV} + \text{PV of Net Post-Tax Synergies}$$
+
+$$\text{Acquisition Premium Paid} = \text{Offer Price} - \text{Standalone Target Value}$$
+
+$$\text{Value Retained by Buyer} = \text{PV of Net Post-Tax Synergies} - \text{Acquisition Premium Paid}$$
+
+If the buyer pays an acquisition premium equal to 100% of the net synergy present value, the buyer takes all the operational risk while the target shareholders capture 100% of the economic gain. If the premium exceeds synergy PV, the buyer experiences the **"Winner's Curse"**—winning the auction while destroying enterprise value.
+
+---
+
+### 4. EPS Accretion / Dilution Analysis in 5 Lines
+
+Public market investors scrutinize whether an acquisition increases (accretes) or decreases (dilutes) the buyer's pro-forma Earnings Per Share (EPS) in the first 12 to 24 months post-close:
+
+- **EPS Accretive:** $\text{Pro-Forma Combined EPS} \gt \text{Standalone Acquirer EPS}$
+- **EPS Dilutive:** $\text{Pro-Forma Combined EPS} \lt \text{Standalone Acquirer EPS}$
+
+Follow this universal **5-line analysis**:
+
+$$\begin{aligned}
+\text{Line 1:} &\quad \text{Target After-Tax Net Income Contribution} \\
+\text{Line 2:} &\quad \text{Financing Cost Impact: Less After-Tax New Debt Interest (or Foregone Cash Interest)} \\
+\text{Line 3:} &\quad \text{Synergy Contribution: Plus After-Tax Net Annual Synergies} \\
+\text{Line 4:} &\quad \text{Pro-Forma Combined Net Income} = \text{Buyer Net Income} + \text{Line 1} - \text{Line 2} + \text{Line 3} \\
+\text{Line 5:} &\quad \text{Pro-Forma Shares Outstanding} = \text{Buyer Existing Shares} + \text{New Shares Issued for Target}
+\end{aligned}$$
+
+$$\text{Pro-Forma EPS} = \frac{\text{Line 4 (Pro-Forma Combined Net Income)}}{\text{Line 5 (Pro-Forma Shares Outstanding)}}$$
+
+#### Fast Accretion / Dilution Screening Rules
+
+- **In a 100% Stock Deal:**
+  - If $\text{Acquirer Standalone P/E} \gt \text{Effective Acquisition P/E of Target} \implies$ **Accretive** (even before synergies).
+  - If $\text{Acquirer Standalone P/E} \lt \text{Effective Acquisition P/E of Target} \implies$ **Dilutive** (requires substantial synergies to break even).
+- **In a 100% Cash or Debt Deal:**
+  - Compare the Target's **Earnings Yield** ($\dfrac{\text{Target Net Income}}{\text{Purchase Price}} = \dfrac{1}{\text{Acquisition P/E}}$) with the Acquirer's **After-Tax Cost of Debt** ($i \times (1 - t)$).
+  - If $\text{Target Earnings Yield} \gt \text{After-Tax Cost of Debt} \implies$ **Accretive**.
+
+<Callout type="alert" title="Accretion is not Value Creation">
+Never confuse EPS accretion with genuine economic value creation. A company can make an acquisition instantly EPS accretive by borrowing cheap debt to buy a decaying business at a low P/E. If the target's Return on Invested Capital (ROIC) is less than the transaction WACC, the deal destroys shareholder value over time despite reported short-term EPS accretion.
+</Callout>
+
+---
+
+### 5. Indian Deal Context: Regulations and Execution Realities
+
+Executing M&A in India involves distinctive structural features that analysts must integrate into diligence models:
+
+1. **Promoter-Led Shareholding Dynamics:**
+   - Most Indian listed and unlisted mid-market companies feature concentrated founding-family ("promoter") shareholding (frequently 45% to 70%+).
+   - Hostile takeovers are practically nonexistent. Transactions require bilateral promoter negotiation, managing non-compete covenants, family succession settlements, and retaining key promoter relationships.
+2. **SEBI (SAST) Takeover Regulations:**
+   - Under the Securities and Exchange Board of India (Substantial Acquisition of Shares and Takeovers) Regulations:
+   - **Mandatory Open Offer Trigger:** An acquirer agreeing to acquire 25% or more of voting rights in an Indian listed target must make an Open Offer to public shareholders for at least **26% additional voting capital**.
+   - **Creeping Acquisition:** An acquirer already holding 25% to 75% can acquire up to 5% additional voting rights per financial year without triggering an open offer.
+   - Financing an open offer requires substantial cash escrow accounts and liquidity planning.
+3. **Competition Commission of India (CCI) Approvals:**
+   - Under the Competition Act, combinations exceeding prescribed statutory thresholds (assets or turnover of the parties, or the target exemption / *de minimis* criteria) require mandatory notification and clearance from the CCI prior to closing.
+   - The *Deal Value Threshold (DVT)* requires notification for high-value transactions (over ₹ 2,000 crore) where the target has substantial business operations in India, even if target assets or revenues are modest (crucial for digital and tech acquisitions).
+
+<Callout type="verify" title="Verify statutory regulatory thresholds on the day">
+Statutory trigger thresholds under SEBI SAST Regulations, CCI combination asset/turnover limits, Deal Value Threshold (DVT) criteria, and Ministry of Corporate Affairs (MCA) *de minimis* target exemption thresholds are updated periodically via official gazette notifications. Always verify current limits directly on the official SEBI (sebi.gov.in) and CCI (cci.gov.in) portals before finalizing deal documentation.
+</Callout>
+
+## L2 Worked examples
+
+### Worked Mini-Case: Zenith Consumer Products Evaluating Nirvana Wellness
+
+**Context:** *Zenith Consumer Products Ltd.* (a fictional diversified Indian FMCG firm) is evaluating the acquisition of *Nirvana Wellness Ltd.* (a regional Ayurvedic personal-care brand with strong direct-to-consumer and retail presence in South India). Use the worked examples below to calculate standalone valuation, quantify net synergies with haircuts, run a 5-line EPS accretion model, and evaluate post-merger balance-sheet leverage.
+
+<WorkedExample title="Step 1: Standalone Target Valuation and Maximum Bid with Synergies" time="4 min" difficulty="medium">
+
+*Nirvana Wellness* reports Last Twelve Months (LTM) EBITDA of ₹ 60 crore and net debt of ₹ 60 crore. Based on peer transactions in Ayurvedic personal care, an 8.5x EV/EBITDA multiple is deemed fair for the standalone business. 
+
+Zenith's diligence team identifies ₹ 20 crore in annual pre-tax cost synergies. Following company policy, a 20% haircut is applied to gross synergies, and corporate tax is 25%. Zenith capitalizes after-tax net synergies at a conservative 6.0x multiple.
+
+Calculate:
+1. Standalone Equity Value of Nirvana Wellness (₹ crore).
+2. Present value of net post-tax synergies (₹ crore).
+3. The maximum justifiable offer price (Equity Value) Zenith can pay without destroying value (₹ crore).
+4. Value captured by Nirvana's selling shareholders if Zenith agrees to a purchase price of ₹ 486 crore.
+
+1. Standalone Enterprise Value = $60 \times 8.5 = ₹ 510\text{ crore}$.
+2. Standalone Equity Value = $\text{EV} - \text{Net Debt} = 510 - 60 = ₹ 450\text{ crore}$.
+3. Net pre-tax cost synergies = $20 \times (1 - 0.20) = ₹ 16\text{ crore}$.
+4. Net post-tax synergies = $16 \times (1 - 0.25) = ₹ 12\text{ crore}$ per year.
+5. PV of net synergies = $12 \times 6.0 = ₹ 72\text{ crore}$.
+6. Maximum justifiable equity bid = $\text{Standalone Equity} + \text{Synergy PV} = 450 + 72 = ₹ 522\text{ crore}$.
+7. At an agreed purchase price of ₹ 486 crore, the premium paid to seller = $486 - 450 = ₹ 36\text{ crore}$ (exactly 50% of total synergy value transferred to seller, leaving ₹ 36 crore for Zenith).
+
+<Result expr="60 * 8.5 - 60" value={450.0} unit="₹ crore" />
+
+<Result expr="(20 * (1 - 0.20) * (1 - 0.25)) * 6" value={72.0} unit="₹ crore" />
+
+<Result expr="(60 * 8.5 - 60) + (20 * (1 - 0.20) * (1 - 0.25)) * 6" value={522.0} unit="₹ crore" />
+
+<Result expr="486 - (60 * 8.5 - 60)" value={36.0} unit="₹ crore" />
+
+</WorkedExample>
+
+<WorkedExample title="Step 2: 5-Line EPS Accretion / Dilution Analysis (100% Stock Deal)" time="5 min" difficulty="medium">
+
+Zenith Consumer Products currently has 20.0 crore shares outstanding trading at ₹ 500 per share (Market Capitalization = ₹ 10,000 crore). Zenith's standalone net income is ₹ 800 crore (Standalone EPS = ₹ 40.00, P/E = 12.5x).
+
+Zenith agrees to acquire Nirvana Wellness for an equity purchase price of ₹ 1,500 crore in a **100% stock deal** (issuing new Zenith shares at ₹ 500 each). Nirvana delivers ₹ 150 crore in standalone net income (effective acquisition P/E = 10.0x). Post-tax net annual synergies are estimated at ₹ 20 crore.
+
+Calculate:
+1. Zenith's standalone EPS (₹/share).
+2. Pro-forma EPS and percentage accretion *before* synergies.
+3. Pro-forma EPS and percentage accretion *including* after-tax synergies.
+
+1. Standalone Acquirer EPS = $\dfrac{800}{20} = ₹ 40.00\text{ per share}$.
+2. New shares issued to seller = $\dfrac{1,500}{500} = 3.0\text{ crore shares}$.
+3. Total pro-forma shares = $20.0 + 3.0 = 23.0\text{ crore shares}$.
+4. **Pro-Forma without Synergies:**
+   - Combined Net Income = $800 + 150 = ₹ 950\text{ crore}$.
+   - Pro-Forma EPS = $\dfrac{950}{23.0} = ₹ 41.3043\text{ per share}$.
+   - Accretion = $\dfrac{41.3043 - 40.00}{40.00} \times 100 = +3.26\%$ (Accretive because Buyer P/E 12.5x is greater than Target P/E 10.0x).
+5. **Pro-Forma with Synergies:**
+   - Combined Net Income = $950 + 20 = ₹ 970\text{ crore}$.
+   - Pro-Forma EPS = $\dfrac{970}{23.0} = ₹ 42.1739\text{ per share}$.
+   - Accretion = $\dfrac{42.1739 - 40.00}{40.00} \times 100 = +5.43\%$.
+
+<Result expr="eps(800, 20)" value={40.0} unit="₹/share" />
+
+<Result expr="(800 + 150) / (20 + (1500 / 500))" value={41.3043} unit="₹/share" />
+
+<Result expr="pct_change(eps(800, 20), (800 + 150) / (20 + (1500 / 500)))" value={3.26} unit="%" />
+
+<Result expr="(800 + 150 + 20) / (20 + (1500 / 500))" value={42.1739} unit="₹/share" />
+
+<Result expr="pct_change(eps(800, 20), (800 + 150 + 20) / (20 + (1500 / 500)))" value={5.43} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Step 3: Sizing Synergy Haircuts and Allocating Synergy Value" time="5 min" difficulty="hard">
+
+In a separate transaction, *Aura Retail Brands* evaluates acquiring *Spiceland Foods* (standalone equity value ₹ 800 crore). Deal advisors present the following synergy projections:
+- Pre-tax cost synergies: ₹ 40 crore per year (procurement and warehouse consolidation). Management applies a standard 25% haircut.
+- Revenue cross-selling: ₹ 50 crore per year of incremental sales at a 20% EBITDA margin. Management applies a conservative 60% haircut.
+- Corporate tax rate is 25%, and the combined business capitalizes net post-tax synergies at an 8.0x multiple.
+
+If Spiceland's board insists on a 20% acquisition premium over standalone equity value:
+1. What is total counted net pre-tax synergy (₹ crore)?
+2. What is the total capitalized PV of net post-tax synergies (₹ crore)?
+3. What is the acquisition premium paid in rupees (₹ crore)?
+4. What percentage of total synergy present value is captured by the seller?
+
+1. Counted cost synergies = $40 \times (1 - 0.25) = ₹ 30.0\text{ crore}$.
+2. Gross operating profit from revenue synergy = $50 \times 20\% = ₹ 10.0\text{ crore}$.
+3. Counted revenue synergies = $10.0 \times (1 - 0.60) = ₹ 4.0\text{ crore}$.
+4. Total counted pre-tax synergies = $30.0 + 4.0 = ₹ 34.0\text{ crore}$.
+5. Net post-tax annual synergies = $34.0 \times (1 - 0.25) = ₹ 25.5\text{ crore}$.
+6. Present value of net synergies = $25.5 \times 8.0 = ₹ 204.0\text{ crore}$.
+7. Acquisition premium paid = $800 \times 20\% = ₹ 160.0\text{ crore}$.
+8. Seller's share of synergy value = $\dfrac{160.0}{204.0} \times 100 = 78.43\%$. (The seller captures 78.43% of the total economic synergy upside, leaving only 21.57% or ₹ 44.0 crore for Aura Retail).
+
+<Result expr="40 * (1 - 0.25) + (50 * 0.20) * (1 - 0.60)" value={34.0} unit="₹ crore" />
+
+<Result expr="(40 * (1 - 0.25) + (50 * 0.20) * (1 - 0.60)) * (1 - 0.25) * 8" value={204.0} unit="₹ crore" />
+
+<Result expr="800 * 0.20" value={160.0} unit="₹ crore" />
+
+<Result expr="pct(800 * 0.20, (40 * (1 - 0.25) + (50 * 0.20) * (1 - 0.60)) * (1 - 0.25) * 8)" value={78.43} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Step 4: Post-Merger Leverage and Debt Financing Capacity" time="4 min" difficulty="medium">
+
+*Kalyan AgriTech* (standalone EBITDA = ₹ 250 crore, gross debt = ₹ 300 crore, cash = ₹ 50 crore) plans to acquire *Delta Irrigation Systems* (standalone EBITDA = ₹ 75 crore, debt-free). Kalyan funds the entire ₹ 450 crore purchase price using a new term loan.
+
+Credit rating agencies stipulate that Kalyan must maintain Net Debt / EBITDA below 2.75x to retain its investment-grade credit rating.
+1. What is the pro-forma Net Debt / EBITDA ratio immediately post-close (pre-synergies)?
+2. What does the ratio become once ₹ 25 crore in annual EBITDA cost synergies are realized?
+3. What is Kalyan's covenant leverage headroom (in turns of EBITDA) immediately post-close?
+
+1. Initial net debt = $300 - 50 = ₹ 250\text{ crore}$.
+2. New debt incurred = ₹ 450 crore. Pro-forma net debt = $250 + 450 = ₹ 700\text{ crore}$.
+3. Combined pre-synergy EBITDA = $250 + 75 = ₹ 325\text{ crore}$.
+4. Pre-synergy Net Debt / EBITDA = $\dfrac{700}{325} = 2.1538\text{x}$ (2.15x).
+5. Post-synergy EBITDA = $325 + 25 = ₹ 350\text{ crore}$.
+6. Post-synergy Net Debt / EBITDA = $\dfrac{700}{350} = 2.00\text{x}$.
+7. Covenant headroom immediately post-close = $2.75 - 2.1538 = 0.5962\text{x}$ (approx 0.60 turns of EBITDA headroom), confirming the deal financing structure does not endanger the credit rating.
+
+<Result expr="(300 - 50 + 450) / (250 + 75)" value={2.1538} unit="x" />
+
+<Result expr="(300 - 50 + 450) / (250 + 75 + 25)" value={2.0} unit="x" />
+
+<Result expr="2.75 - (300 - 50 + 450) / (250 + 75)" value={0.5962} unit="x" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Paying for synergies upfront:** Bidding up the target's price so that the acquisition premium absorbs 100% of expected synergy PV. The buyer shoulders all execution risk with zero economic upside.
+- **Treating revenue synergies as base-case cash flows:** Counting unhaircut cross-selling revenue in the baseline valuation. Top-tier consulting teams treat revenue synergies as "upside optionality" rather than purchase-price justification.
+- **Confusing EPS accretion with economic value creation:** Celebrating an EPS-accretive stock or cheap-debt deal even when the acquisition yields a return below the corporate cost of capital ($\text{ROIC} \lt \text{WACC}$).
+- **Ignoring cultural and operational PMI friction:** Failing to model severance packages, system transition costs, and key talent attrition in technology and sales functions during post-merger integration.
+- **Overlooking Indian regulatory gating:** Assuming an acquisition can close in 30 days without factoring in SEBI mandatory open offer funding requirements, escrow deposits, or CCI merger filings.
+
+## Practice questions
+
+Work through these 10 practice questions to sharpen your M&A screening, synergy haircutting, and accretion/dilution mechanics.
+
+<PracticeSet lesson="m3-ma-framework" />
+
+## Mini quiz
+
+Test your mastery of the five M&A pillars, regulatory thresholds, and transaction math under timed conditions.
+
+<MiniQuiz lesson="m3-ma-framework" />
+
+## L3 Interview angle
+
+In Preferred Square case interviews, partners frequently test your commercial judgment with prompts like: *"A client wants to acquire their closest competitor at 12x EBITDA, while the sector trades at 9x. Walk me through your Day-1 evaluation framework."*
+
+Interviewers are not looking for passive agreement. They want you to structure the problem instantly across the 5 pillars, challenge the 3-turn multiple premium, demand standalone performance data, explain how synergies must be haircut, and outline integration red flags.
+
+<InterviewAngle lesson="m3-ma-framework" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "wall-street-prep", note: "M&A accretion/dilution modeling and purchase price allocation" },
+  { link: "cfi-resources", note: "Comprehensive guide to M&A framework, synergies, and deal structures" },
+  { link: "damodaran-online", note: "Valuing synergy, control premiums, and acquisition risk by Prof. Aswath Damodaran" },
+  { link: "case-interview-vc", note: "M&A case frameworks and commercial due diligence issue trees" },
+  { link: "preplounge", note: "Peer consulting practice cases on inorganic growth and acquisitions" },
+  { link: "sebi-home", note: "Official repository of SEBI Substantial Acquisition of Shares and Takeovers (SAST) Regulations" },
+  { link: "zerodha-varsity", note: "Corporate actions, takeover mechanics, and open offers in Indian capital markets" }
+]} />

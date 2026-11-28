@@ -111,13 +111,17 @@ Columns: status, lesson, priority, WE, practice, quiz, flashcards (have/target).
 | status | lesson | P | WE | practice | quiz | flashcards |
 |---|---|---|---|---|---|---|
 | OK | m1-accounting-equation | P0 | 6/5 | 20/15 | 10/10 | 10/10 |
+| OK | m1-break-even | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
+| OK | m1-ind-as-ifrs | P2 | 2/2 | 6/6 | 5/5 | 6/6 |
 | OK | m1-journal-entries | P0 | 5/5 | 21/15 | 10/10 | 10/10 |
 | OK | m1-ratio-analysis | P0 | 5/5 | 21/15 | 10/10 | 10/10 |
+| OK | m1-revenue-recognition | P1 | 3/3 | 12/10 | 8/8 | 9/8 |
 | OK | m1-statement-linkages | P0 | 5/5 | 20/15 | 10/10 | 10/10 |
 | OK | m1-three-statements | P0 | 5/5 | 20/15 | 10/10 | 10/10 |
 | OK | m1-working-capital-ccc | P0 | 6/5 | 21/15 | 10/10 | 10/10 |
 | OK | m11-jd-decoder | P0 | 6/5 | 17/15 | 10/10 | 10/10 |
 | OK | m2-capital-budgeting | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
+| OK | m2-cfa-l1-overview | P2 | 2/2 | 7/6 | 5/5 | 6/6 |
 | OK | m2-capm-wacc | P0 | 7/5 | 20/15 | 10/10 | 10/10 |
 | OK | m2-cash-flow-types | P0 | 8/5 | 16/15 | 10/10 | 10/10 |
 | OK | m2-dcf-step-by-step | P0 | 6/5 | 15/15 | 10/10 | 10/10 |
@@ -129,6 +133,7 @@ Columns: status, lesson, priority, WE, practice, quiz, flashcards (have/target).
 | OK | m2-trading-comps | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
 | OK | m2-tvm | P0 | 9/5 | 20/15 | 10/10 | 10/10 |
 | OK | m2-valuation-multiples | P0 | 6/5 | 16/15 | 10/10 | 10/10 |
+| OK | m3-ma-framework | P1 | 4/3 | 10/10 | 8/8 | 8/8 |
 | OK | m4-excel-core-functions | P0 | 7/5 | 18/15 | 10/10 | 10/10 |
 | OK | m4-excel-finance-functions | P0 | 7/5 | 24/15 | 10/10 | 10/10 |
 | OK | m4-excel-guided-dcf-build | P0 | 5/5 | 15/15 | 10/10 | 10/10 |

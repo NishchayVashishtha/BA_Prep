@@ -1,0 +1,435 @@
+{
+  "lesson": "m2-sensitivity-football-field",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-sensitivity-football-field-p01",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the fundamental conceptual difference between sensitivity analysis and scenario analysis in financial valuation?",
+      "options": [
+        "Sensitivity analysis varies one or two isolated variables holding all else constant, whereas scenario analysis models simultaneous changes across multiple correlated drivers.",
+        "Sensitivity analysis changes historical financial figures, whereas scenario analysis only affects forecasted revenue.",
+        "Sensitivity analysis applies exclusively to accounting statements, while scenario analysis applies only to trading comps.",
+        "Sensitivity analysis requires Monte Carlo simulation, while scenario analysis requires an Excel Data Table."
+      ],
+      "correctIndex": 0,
+      "hint": "Consider whether variables change in isolation (ceteris paribus) or together as part of an overarching economic story.",
+      "solutionSteps": [
+        "Sensitivity analysis isolates 1 or 2 specific input variables (such as WACC or terminal growth rate g) while holding all other assumptions unchanged to observe the marginal impact on valuation.",
+        "Scenario analysis defines complete alternative states of reality (such as Base, Bull, and Bear cases) where multiple operational variables—revenue growth, operating margins, working capital, capex intensity, and discount rates—change simultaneously in a correlated manner."
+      ],
+      "commonMistake": "Confusing a single-variable sensitivity test (e.g., varying WACC by 50 bps) with an operational scenario that pairs higher WACC with lower margins and reduced volume.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sensitivity-analysis", "scenario-analysis", "valuation-concepts"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-p02",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An analyst models an explicit 5-year DCF for an Indian manufacturing company. Year 5 FCFF is ₹150.0 crore, and terminal growth rate is $g = 4.5\\%$. In a sensitivity table, if WACC increases from 11.0% to 12.0%, by how much does the undiscounted Gordon Terminal Value decrease (in ₹ crore, rounded to 2 decimal places)?",
+      "answer": 321.54,
+      "check": "round(tv_gordon(150, 0.11, 0.045) - tv_gordon(150, 0.12, 0.045), 2)",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Calculate the Terminal Value at WACC = 11.0% and at WACC = 12.0% using TV = FCFF5 * (1 + g) / (WACC - g), then find the difference.",
+      "solutionSteps": [
+        "Compute Terminal Value at WACC = 11.0%: TV_1 = 150.0 * (1 + 0.045) / (0.11 - 0.045) = 156.75 / 0.065 = 2411.538 crore.",
+        "Compute Terminal Value at WACC = 12.0%: TV_2 = 150.0 * (1 + 0.045) / (0.12 - 0.045) = 156.75 / 0.075 = 2090.000 crore.",
+        "Compute decrease in Terminal Value: 2411.538 - 2090.000 = 321.54 crore."
+      ],
+      "commonMistake": "Using FCFF5 in the numerator without growing it by (1 + g) into Year 6 cash flow.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["terminal-value", "gordon-growth", "sensitivity-table"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-p03",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why do senior financial modelers frequently avoid native Excel Data Tables (`{=TABLE()}`) when distributing valuation models to external clients or automated valuation pipelines?",
+      "options": [
+        "Excel Data Tables cannot calculate outputs if the model has more than two forecast periods.",
+        "Native Data Tables do not evaluate dynamically in external tools (e.g., Python pipelines, Google Sheets) and can cause severe workbook recalculation lag in complex models.",
+        "Excel Data Tables permanently disable the undo function across all open Microsoft 365 applications.",
+        "Data Tables cannot display negative numbers or percentage metrics without corrupting the workbook."
+      ],
+      "correctIndex": 1,
+      "hint": "Think about model portability across non-Excel platforms and the performance hit from recalculating iterative loops multiple times.",
+      "solutionSteps": [
+        "Excel's native Data Table array formula {=TABLE()} relies on proprietary Excel calculation threads that re-run the entire model for every combination of row and column inputs.",
+        "In non-Excel environments like Google Sheets, openpyxl, or headless Python scripts, these array formulas fail to update or return #VALUE! errors, making models brittle for cross-platform workflows."
+      ],
+      "commonMistake": "Believing Excel Data Tables are universally supported across all spreadsheet software without compatibility penalties.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["excel-modeling", "data-tables", "financial-engineering"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-p04",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An analyst constructs a probability-weighted valuation for an Indian consumer goods company across three scenarios: Bull Case at ₹850 per share (30% probability), Base Case at ₹620 per share (50% probability), and Bear Case at ₹400 per share (20% probability). What is the expected share price (in ₹)?",
+      "answer": 645.0,
+      "check": "round(expected_value([850, 620, 400], [0.30, 0.50, 0.20]), 2)",
+      "tolerance": 0.05,
+      "unit": "₹",
+      "hint": "Multiply each scenario price by its assigned probability and sum the results.",
+      "solutionSteps": [
+        "Identify probabilities and valuations: Bull (p = 0.30, ₹850), Base (p = 0.50, ₹620), Bear (p = 0.20, ₹400).",
+        "Compute expected value: E[Price] = (850 * 0.30) + (620 * 0.50) + (400 * 0.20) = 255.0 + 310.0 + 80.0 = ₹645.0 per share."
+      ],
+      "commonMistake": "Calculating a simple unweighted average ((850 + 620 + 400) / 3 = 623.33) instead of probability-weighting.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["scenario-analysis", "probability-weighting", "expected-value"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-p05",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When constructing a valuation football field chart combining trading comps, precedent transactions, and DCF, which rule is essential for valid graphical comparison?",
+      "options": [
+        "Trading comps must always be plotted in USD while DCF must be plotted in INR.",
+        "Precedent transactions must always be plotted on a logarithmic scale relative to DCF.",
+        "Every methodology must be converted to the same unit—either Enterprise Value or Implied Equity Value per share.",
+        "The 52-week trading range must be excluded if the company is profitable."
+      ],
+      "correctIndex": 2,
+      "hint": "Compare apples to apples: what happens if you put Enterprise Value on the same axis as share price?",
+      "solutionSteps": [
+        "A valuation football field visualizes ranges from disparate methodologies along a common horizontal axis.",
+        "To make comparison meaningful, every range must be calibrated to the exact same valuation level—typically Implied Share Price (₹/share) for equity investors or Enterprise Value (₹ crore) for firm acquisitions."
+      ],
+      "commonMistake": "Graphing Enterprise Value for trading comps alongside per-share Equity Value for DCF, creating completely distorted visual bars.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["football-field", "chart-design", "valuation-synthesis"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-p06",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "On a valuation football field for an Indian packaging company, the median public trading comps valuation is ₹750 per share, while the median precedent transactions valuation is ₹900 per share. What is the implied control premium percentage reflected in precedent transactions?",
+      "answer": 20.0,
+      "check": "round(pct_change(750, 900), 2)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Control premium measures the percentage premium paid over trading market value: (Precedent - Comps) / Comps * 100.",
+      "solutionSteps": [
+        "Identify the base trading value (₹750) and the transaction acquisition value (₹900).",
+        "Compute percentage change: Control Premium = (900 - 750) / 750 * 100 = 150 / 750 * 100 = 20.0%."
+      ],
+      "commonMistake": "Dividing the difference by the precedent price (150 / 900 = 16.67%) instead of the unaffected trading price.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["control-premium", "precedent-transactions", "football-field"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-p07",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In an institutional investment pitch for a high-growth Series C tech startup, what valuation range width is generally considered credible and actionable?",
+      "options": [
+        "A range spanning +/- 1% to 2% around the target price.",
+        "A range spanning +/- 20% to 25% around the base target, bounded by milestone-linked operational scenarios.",
+        "A range spanning +/- 70% to 80% around the base target.",
+        "A range with an indefinite upper bound tied to infinite TAM growth."
+      ],
+      "correctIndex": 1,
+      "hint": "Avoid both false precision (too narrow) and useless ambiguity (too wide).",
+      "solutionSteps": [
+        "A range that is too narrow (+/- 2%) conveys false precision because high-growth companies face substantial operational and execution volatility.",
+        "A range that is too wide (+/- 75%) provides zero actionable guidance to investment committees. Standard institutional credibility balances uncertainty within +/- 20% to 25% based on explicit milestone scenarios."
+      ],
+      "commonMistake": "Believing high uncertainty justifies submitting an un-bounded range that spans hundreds of percentage points.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["interview-angle", "valuation-range", "startup-valuation"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-p08",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A DCF model uses the Exit Multiple method. Year 5 EBITDA is ₹80.0 crore, exit EV/EBITDA multiple is 12.0x, and WACC is 11.5%. The present value of Year 1–5 explicit cash flows is ₹260.0 crore. The firm has Total Debt of ₹180.0 crore, Cash of ₹40.0 crore (Net Debt ₹140.0 crore), and 4.0 crore diluted shares. What is the implied share price (in ₹, rounded to 2 decimal places)?",
+      "answer": 169.26,
+      "check": "round(implied_price(260.0 + tv_exit(80.0, 12.0)/(1.115**5), 180.0, 40.0, 4.0), 2)",
+      "tolerance": 0.05,
+      "unit": "₹",
+      "hint": "Compute Terminal Value = EBITDA * Multiple, discount TV to Year 0 at WACC, add PV of explicit cash flows to get EV, bridge to Equity Value, and divide by shares.",
+      "solutionSteps": [
+        "Compute Terminal Value at Year 5: TV = 80.0 * 12.0 = 960.0 crore.",
+        "Discount Terminal Value to present: PV(TV) = 960.0 / (1.115^5) = 960.0 / 1.72335 = 557.05 crore.",
+        "Compute Enterprise Value: EV = 260.0 + 557.05 = 817.05 crore.",
+        "Bridge to Equity Value and share price: Equity Value = 817.05 - 180.0 + 40.0 = 677.05 crore; Implied Share Price = 677.05 / 4.0 = ₹169.26 per share."
+      ],
+      "commonMistake": "Forgetting to discount the Exit Terminal Value back 5 years to Year 0.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["dcf-mechanics", "exit-multiple", "equity-bridge"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-p09",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An analyst notices that their Gordon Growth DCF implies an exit EV/EBITDA multiple of 28.0x in Year 5, whereas current peer trading multiples average 14.0x. What does this cross-check indicate?",
+      "options": [
+        "The model is flawless because DCF should always produce higher multiples than trading comps.",
+        "Working capital in Year 5 must be negative.",
+        "The discount rate must be decreased to bring the implied multiple down.",
+        "The terminal growth rate assumption is likely too aggressive relative to WACC, inflating the Terminal Value beyond market realities."
+      ],
+      "correctIndex": 3,
+      "hint": "When Gordon TV is translated into an EV/EBITDA multiple, how does it compare to peer multiples?",
+      "solutionSteps": [
+        "A standard DCF sanity check is computing Implied Exit Multiple = Gordon TV / Year n EBITDA.",
+        "If the implied multiple (28.0x) is double peer trading multiples (14.0x), it reveals that terminal growth g is set too high relative to WACC, creating unrealistic terminal cash flow assumptions."
+      ],
+      "commonMistake": "Failing to convert Gordon Growth Terminal Value into an implied multiple to check peer alignment.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["sanity-checks", "gordon-growth", "exit-multiple"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-p10",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A stock currently trades at ₹480 per share on the NSE. After synthesizing a valuation football field, an analyst determines that the defensible DCF base-case target price is ₹600 per share. What is the implied percentage upside from the current trading price to the target price?",
+      "answer": 25.0,
+      "check": "round(pct_change(480, 600), 2)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Upside percentage = (Target Price - Current Price) / Current Price * 100.",
+      "solutionSteps": [
+        "Identify current trading price (₹480) and target intrinsic value (₹600).",
+        "Compute percentage upside: (600 - 480) / 480 * 100 = 120 / 480 * 100 = 25.0%."
+      ],
+      "commonMistake": "Dividing the difference by the target price (120 / 600 = 20%) instead of the current market price.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["margin-of-safety", "upside", "target-price"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-sensitivity-football-field-q01",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why do investment committees and M&A buyers require a valuation football field rather than relying solely on an unlevered DCF point estimate?",
+      "options": [
+        "A football field replaces the need for financial statements and cash flow forecasting.",
+        "A football field tests whether intrinsic cash flow expectations align with market sentiment, public trading multiples, and transaction reality.",
+        "DCF is illegal under SEBI guidelines for public tender offers.",
+        "Trading comps always represent the maximum achievable liquidation value."
+      ],
+      "correctIndex": 1,
+      "hint": "Think about triangulation across intrinsic value and external market benchmarks.",
+      "solutionSteps": [
+        "DCF models represent intrinsic cash flow value but are sensitive to subjective discount rates and long-term forecasts.",
+        "A valuation football field displays DCF alongside public comps, transaction multiples, and trading history, providing a multi-dimensional perspective for committee decision-making."
+      ],
+      "commonMistake": "Believing DCF alone provides absolute certainty without needing market triangulation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["football-field", "investment-committee", "valuation-synthesis"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-q02",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In a DCF sensitivity table, Year 5 FCFF is ₹100.0 crore, terminal growth rate $g = 5.0\\%$, and WACC is 12.0%. What is the Gordon Terminal Value (in ₹ crore)?",
+      "answer": 1500.0,
+      "check": "round(tv_gordon(100, 0.12, 0.05), 2)",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Apply TV = FCFF5 * (1 + g) / (WACC - g).",
+      "solutionSteps": [
+        "Calculate Year 6 cash flow: FCFF6 = 100.0 * (1 + 0.05) = 105.0 crore.",
+        "Divide by discount spread: WACC - g = 0.12 - 0.05 = 0.07.",
+        "TV = 105.0 / 0.07 = 1500.0 crore."
+      ],
+      "commonMistake": "Subtracting WACC from g or forgetting to add 1 to g in the numerator.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["gordon-growth", "terminal-value", "sensitivity-table"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-q03",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the primary circularity risk when executing Excel Data Tables on a dynamic three-statement financial model?",
+      "options": [
+        "Data Tables automatically convert all balance sheet assets into liabilities.",
+        "Excel deletes tax schedules if interest expense is linked to debt balances.",
+        "Circular debt and interest schedules trigger repetitive iterative loops during table recalculation, degrading performance or freezing Excel.",
+        "The SUM function fails whenever a table is inserted on a separate worksheet."
+      ],
+      "correctIndex": 2,
+      "hint": "What happens when interest expense depends on debt, which depends on cash, which depends on net income?",
+      "solutionSteps": [
+        "When a model contains debt-interest circularity, Excel's iterative calculation engine runs each time an input shifts.",
+        "An Excel Data Table evaluates the model across every row and column cell, multiplying iterative calculations and causing workbooks to lag or fail to converge."
+      ],
+      "commonMistake": "Assuming circularity in financial modeling is solely a syntax error rather than a feedback loop between statements.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["excel-modeling", "circularity", "data-tables"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-q04",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A private equity deal team evaluates an acquisition target under three operational scenarios: Base Case Enterprise Value of ₹1,400 crore (55% probability), Upside Case of ₹1,900 crore (25% probability), and Downside Case of ₹950 crore (20% probability). What is the probability-weighted expected Enterprise Value (in ₹ crore)?",
+      "answer": 1435.0,
+      "check": "round(expected_value([1400, 1900, 950], [0.55, 0.25, 0.20]), 2)",
+      "tolerance": 0.05,
+      "unit": "₹ crore",
+      "hint": "Multiply each scenario EV by its respective probability and sum the components.",
+      "solutionSteps": [
+        "Compute weighted components: Base = 1400 * 0.55 = 770.0 cr; Upside = 1900 * 0.25 = 475.0 cr; Downside = 950 * 0.20 = 190.0 cr.",
+        "Sum weighted components: E[EV] = 770.0 + 475.0 + 190.0 = 1435.0 crore."
+      ],
+      "commonMistake": "Summing the values without multiplying by probabilities, or using unequal weights.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["scenario-analysis", "expected-value", "private-equity"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-q05",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "On a valuation football field chart, why does the Precedent Transactions bar typically sit at a higher valuation level than the Public Trading Comps bar?",
+      "options": [
+        "Precedent transactions use net income multiples rather than EV/EBITDA multiples.",
+        "Public trading comps exclude capital expenditures from enterprise value.",
+        "Precedent transactions reflect minority shareholder trading discounts.",
+        "Acquirers pay a control premium for voting control and the present value of anticipated operational synergies."
+      ],
+      "correctIndex": 3,
+      "hint": "Why does an acquirer buying 100% of a company pay more per share than an investor buying 100 shares on the exchange?",
+      "solutionSteps": [
+        "Precedent transactions reflect control deals where the buyer acquires complete operational governance and synergies.",
+        "To persuade existing shareholders to tender their shares, buyers pay a control premium (often 15% to 30% above unaffected trading prices), shifting transaction multiples higher."
+      ],
+      "commonMistake": "Assuming precedent transactions and public trading comps reflect the same minority trading level.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["control-premium", "precedent-transactions", "football-field"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-q06",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a DCF sensitivity matrix, holding terminal growth constant, an increase in WACC from 11.0% to 13.0% causes the implied share price to decline from ₹320.00 to ₹260.00. What is the percentage change in implied share price (rounded to 2 decimal places)?",
+      "answer": -18.75,
+      "check": "round(pct_change(320, 260), 2)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Percentage change = (New Price - Old Price) / Old Price * 100. Be sure to include the negative sign.",
+      "solutionSteps": [
+        "Identify old price (₹320.00) and new price (₹260.00).",
+        "Compute percentage change: (260 - 320) / 320 * 100 = -60 / 320 * 100 = -18.75%."
+      ],
+      "commonMistake": "Omitting the negative sign or dividing by 260 instead of the original 320.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["percentage-change", "sensitivity-table", "wacc"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-q07",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If a company's current stock price trades well below both the 25th percentile of public trading comps and the lower bound of conservative DCF sensitivity, how should an analyst interpret this divergence?",
+      "options": [
+        "The market is pricing in specific company risks (e.g., governance concerns, leverage distress) or presents an undervalued buying opportunity with an attractive margin of safety.",
+        "The DCF model must be deleted because market price is always equal to fundamental value.",
+        "Trading comps must be adjusted upward by 50% to force alignment.",
+        "The company has zero equity value."
+      ],
+      "correctIndex": 0,
+      "hint": "Consider both market mispricing (margin of safety) and fundamental company-specific distress.",
+      "solutionSteps": [
+        "When market price trades significantly below all valuation methodologies, an analyst investigates whether idiosyncratic risks (governance, debt covenants, client concentration) justify the discount.",
+        "If these risks are already reflected or overblown, the divergence signals an attractive buying opportunity with substantial margin of safety."
+      ],
+      "commonMistake": "Assuming that whenever market price diverges from DCF, the DCF is automatically wrong.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["margin-of-safety", "market-divergence", "valuation-synthesis"]
+    },
+    {
+      "id": "m2-sensitivity-football-field-q08",
+      "module": "m2",
+      "topic": "sensitivity analysis",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An analyst calculates a Gordon Growth Terminal Value of ₹1,440.0 crore for Year 5. In Year 5, the projected EBITDA is ₹120.0 crore. What is the implied exit EV/EBITDA multiple?",
+      "answer": 12.0,
+      "check": "round(multiple(1440, 120), 2)",
+      "tolerance": 0.05,
+      "unit": "x",
+      "hint": "Implied Multiple = Terminal Value / Year 5 EBITDA.",
+      "solutionSteps": [
+        "Identify Year 5 Terminal Value (₹1,440.0 cr) and Year 5 EBITDA (₹120.0 cr).",
+        "Compute implied multiple: 1440.0 / 120.0 = 12.0x."
+      ],
+      "commonMistake": "Discounting the Terminal Value before dividing by Year 5 EBITDA (both metrics must sit at Year 5).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["sanity-checks", "implied-multiple", "terminal-value"]
+    }
+  ]
+}

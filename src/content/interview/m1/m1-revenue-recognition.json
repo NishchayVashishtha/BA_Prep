@@ -1,0 +1,90 @@
+{
+  "lesson": "m1-revenue-recognition",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-revenue-recognition-i01",
+      "category": "technical",
+      "question": "How does Ind AS 115 / IFRS 15 govern revenue recognition for a SaaS company compared to when cash is collected?",
+      "whatInterviewerIsTesting": "Understanding of the accrual principle versus cash flow, the 5-step framework, distinct performance obligations, and contract liabilities (deferred revenue).",
+      "modelAnswer": "Under Ind AS 115, revenue is recognized only when control of promised goods or services is transferred to the customer, completely independent of cash collection timing. For a SaaS company, contracts typically bundle multiple components: software access, implementation, and ongoing customer support.\n\nThe company must apply the 5-step model:\n1. Identify the enforceable contract.\n2. Separate distinct performance obligations. Upfront implementation is distinct only if the customer can benefit from it on its own or with other readily available resources. If it merely configures the proprietary SaaS, it is combined with the subscription.\n3. Determine transaction price, factoring in discounts, service level agreement (SLA) penalties, or variable consideration.\n4. Allocate transaction price using relative Standalone Selling Prices (SSP).\n5. Recognize revenue as obligations are satisfied. SaaS platform access and support provide simultaneous consumption, so they are recognized ratably 'over time' (straight-line across the contract period).\n\nWhen the customer pays 100% upfront, Cash increases and Deferred Revenue (a contract liability) increases on the Balance Sheet. No revenue hits the Income Statement on day one. Each month, as service is delivered, one-twelfth of the subscription value is debited from Deferred Revenue and credited to Revenue.",
+      "followUps": [
+        {
+          "q": "What happens if a customer cancels halfway through an annual contract and receives a 50% refund?",
+          "a": "The 50% of the contract already delivered was recognized as revenue and remains untouched. The remaining 50% sitting in Deferred Revenue is debited and Cash is credited by the refund amount. There is no retrospective restatement of past revenue."
+        },
+        {
+          "q": "If implementation takes 2 months before the customer can log in, when does subscription recognition start?",
+          "a": "Subscription recognition begins only when the customer gains access to the live platform. Recognizing subscription revenue during the implementation blackout period violates Ind AS 115 because no service benefit is being transferred to the customer."
+        }
+      ],
+      "commonMistakes": [
+        "Confusing cash collections with revenue on day one.",
+        "Assuming all upfront setup fees can be recognized immediately upon signing.",
+        "Failing to mention that SaaS subscriptions require straight-line recognition over the service term."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m1-revenue-recognition-i02",
+      "category": "case",
+      "question": "During due diligence on a target company, you observe that revenue grew by 35% year-on-year, but Operating Cash Flow (CFO) turned negative, and Unbilled Revenue grew 180%. How would you diagnose this?",
+      "whatInterviewerIsTesting": "Ability to link the Three Statements, identify aggressive revenue recognition and earnings management, and trace working capital anomalies.",
+      "modelAnswer": "This pattern is a classic red flag indicating aggressive revenue recognition, uncollectible billings, or severe execution delays. I would structure my investigation across three layers:\n\n1. Deconstruct the Working Capital Disconnect:\nRevenue grew 35%, yet CFO went negative. This means earnings are not converting into cash. The 180% surge in Unbilled Revenue (Contract Assets) means the company is recognizing revenue on work that it cannot contractually invoice yet.\n\n2. Assess Contract Asset Quality & Percentage-of-Completion Abuse:\nUnder Ind AS 115, unbilled revenue arises when revenue is recognized over time using the cost-to-cost input method before milestone billing criteria are met. I would examine whether management is underestimating 'Total Estimated Costs to Complete'. If estimated completion costs are kept artificially low, the formula (Costs Incurred / Total Costs) produces an artificially inflated completion percentage and overstates revenue. When projects suffer cost overruns, this unbilled revenue eventually has to be written off as a painful impairment loss.\n\n3. Verification Checklist:\n- Audit contract terms: are there dispute clauses or missed customer acceptance tests blocking invoice issuance?\n- Ageing of unbilled revenue: how much of the unbilled balance is older than 90 or 180 days?\n- Customer confirmation: contact top 10 enterprise clients to confirm whether work delivered meets contractual milestones.\n- Compare with peer DSO: benchmark Days Sales Outstanding and Unbilled Days against industry standards.",
+      "followUps": [
+        {
+          "q": "How does an increase in Unbilled Revenue affect the Cash Flow Statement under the indirect method?",
+          "a": "Unbilled Revenue is a current asset. An increase in an asset represents a cash outflow (use of cash), so the increase in Unbilled Revenue is subtracted from Net Income in the Operating Activities section of the Cash Flow Statement."
+        },
+        {
+          "q": "What is the difference between Unbilled Revenue and Trade Receivables in terms of legal claims?",
+          "a": "Trade Receivables represent an unconditional legal right to cash where only the passage of time is required before payment is due. Unbilled Revenue is a conditional right—the company must satisfy further contractual obligations (such as reaching a formal milestone or passing customer audit) before it has the legal right to demand payment."
+        }
+      ],
+      "commonMistakes": [
+        "Viewing 35% revenue growth in isolation as a sign of financial health.",
+        "Not knowing that an increase in current assets is deducted from CFO in the indirect cash flow statement.",
+        "Failing to explain how underestimating project completion costs artificially boosts percentage-of-completion revenue."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m1-revenue-recognition-i03",
+      "category": "technical",
+      "question": "A client signs a ₹120 lakh, 1-year software subscription on 1 April and pays 100% cash upfront. Walk me through how this impacts the Income Statement, Balance Sheet, and Cash Flow Statement on 1 April and at the end of Q1 (30 June).",
+      "whatInterviewerIsTesting": "Three-statement financial modeling mechanics, balance sheet balancing, and deferred revenue amortisation.",
+      "modelAnswer": "Let us walk through the two dates sequentially, assuming zero taxes and other expenses for clarity:\n\n1. On 1 April (Signing & Upfront Cash Collection):\n- Income Statement: Zero revenue recognized because zero performance obligations have been satisfied. Net Income change = ₹0.\n- Cash Flow Statement: Cash from Operations (CFO) increases by ₹120 lakh due to a ₹120 lakh increase in working capital liabilities (Deferred Revenue). Net change in cash = +₹120 lakh.\n- Balance Sheet: Cash (Asset) increases by ₹120 lakh. Deferred Revenue (Contract Liability) increases by ₹120 lakh. Equity is unchanged. The Balance Sheet balances.\n\n2. On 30 June (End of Q1, 3 months elapsed):\n- Income Statement: 3 of 12 months of service delivered. Revenue recognized = ₹120 × (3 / 12) = ₹30 lakh. Net Income increases by ₹30 lakh.\n- Cash Flow Statement: Net Income starts at +₹30 lakh. Under operating activities, the reduction in Deferred Revenue (-₹30 lakh) is subtracted. Net CFO change for Q1 = ₹0. Cash remains unchanged during Q1 because all cash was collected on 1 April.\n- Balance Sheet: Deferred Revenue decreases by ₹30 lakh (from ₹120 lakh to ₹90 lakh). Retained Earnings (Equity) increases by +₹30 lakh via Net Income. Assets (Cash at ₹120 lakh) equal Liabilities (₹90 lakh) plus Equity (₹30 lakh). The Balance Sheet balances perfectly.",
+      "followUps": [
+        {
+          "q": "What happens if corporate tax is 25%? How does that change the 30 June entry?",
+          "a": "At 30 June, PBT is ₹30 lakh, tax expense is ₹7.5 lakh (25%), leaving Net Income of ₹22.5 lakh. On the CFS, Net Income starts at ₹22.5 lakh, deferred revenue release is -₹30 lakh, but tax payable or cash paid is -₹7.5 lakh, giving CFO of -₹7.5 lakh. Cash decreases by ₹7.5 lakh to ₹112.5 lakh. On the Balance Sheet, Assets (Cash ₹112.5 lakh) equal Liabilities (Deferred Revenue ₹90 lakh) plus Equity (Retained Earnings ₹22.5 lakh)."
+        }
+      ],
+      "commonMistakes": [
+        "Recognizing ₹120 lakh revenue immediately on 1 April.",
+        "Saying that cash increases on 30 June when revenue is recognized.",
+        "Forgetting to subtract the reduction in deferred revenue from Net Income on the Q1 Cash Flow Statement."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m1-revenue-recognition-i04",
+      "category": "technical",
+      "question": "A venture capital-backed SaaS startup reports ₹24 crore in Annual Recurring Revenue (ARR). As a Business Analyst evaluating a private equity investment or venture debt, how would you verify whether this ARR reflects true economic revenue?",
+      "whatInterviewerIsTesting": "Commercial due diligence acumen, understanding non-GAAP operational metrics versus Ind AS / GAAP accounting, churn, contract durability, and revenue quality.",
+      "modelAnswer": "ARR is an annualized non-GAAP management metric, typically calculated as the exiting Monthly Recurring Revenue (MRR) multiplied by 12, or the contracted annualized run-rate. It is prone to inflation. To verify whether it represents genuine, collectible economic revenue, I would execute a four-part verification framework:\n\n1. Reconcile ARR to Audited Ind AS Revenue and Bank Statements:\n- Compare reported ARR to trailing twelve-month (TTM) GAAP revenue. If ARR is ₹24 crore but TTM revenue is only ₹8 crore, determine whether this is due to hypergrowth in the final quarter or backdated, non-binding letters of intent (LOIs).\n- Tie cash collections from the bank statement to the subscription billing register. If invoices are recorded but cash never arrives, the ARR is fictional.\n\n2. Scrutinize Contract Terms & Committment Quality:\n- Exclude non-recurring revenue: Strip out one-off setup, consulting, onboarding, and custom development fees that management may have improperly annualized into ARR.\n- Verify termination clauses: Check if customers have 'out clauses' (cancellation for convenience with 30 days notice) or conditional pilot periods without penalties. Uncommitted pilots are not ARR.\n- Check multi-year discounts and prepayment: Did management book ₹24 crore ARR by giving a 40% discount for a 3-year contract billed upfront?\n\n3. Audit Cohort Retention & Churn:\n- Measure Net Revenue Retention (NRR) and Gross Revenue Retention (GRR). A ₹24 crore ARR figure with 30% annual logo churn requires massive customer acquisition just to stand still, indicating poor product-market fit.\n- Examine aged receivables and credit notes. High post-year-end credit notes indicate uncollectible ARR written off after securing funding.\n\n4. Inspect Related-Party and Round-Tripping Deals:\n- Confirm that enterprise customers are independent third parties and not portfolio companies of the same venture fund cross-buying software to cosmetically inflate ARR.",
+      "followUps": [
+        {
+          "q": "What is the difference between Bookings, Billings, ARR, and Revenue in SaaS?",
+          "a": "Bookings is the total contract value (TCV) signed by customers over the contract life. Billings is the actual invoice value raised to the customer. ARR is the annualized value of recurring subscription components active at a specific point in time. Revenue is the GAAP/Ind AS recognized income earned by delivering service over that period."
+        }
+      ],
+      "commonMistakes": [
+        "Treating ARR as an audited accounting metric governed by accounting standards.",
+        "Failing to check whether one-time implementation fees were bundled into recurring ARR.",
+        "Ignoring contract cancellation terms and customer churn rates."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

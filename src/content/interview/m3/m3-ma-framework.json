@@ -1,0 +1,82 @@
+{
+  "lesson": "m3-ma-framework",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-ma-framework-i01",
+      "category": "case",
+      "question": "Our client, a leading Indian consumer goods company, wants to acquire its closest domestic rival at 12x EBITDA, while peers trade at 9x. Walk me through your Day-1 evaluation framework.",
+      "whatInterviewerIsTesting": "Whether you can structure an ambiguous M&A prompt across the 5 pillars, immediately challenge the 3-turn multiple premium, and separate standalone value from synergy justification.",
+      "modelAnswer": "I would structure my Day-1 evaluation across the Five Pillars of M&A:\n\n1. Strategic Rationale: Why acquire this specific rival? Is it scale consolidation, geographic expansion, or IP? If the answer is just 'growth', organic expansion might be cheaper.\n\n2. Standalone Valuation: The client is offering 12x EBITDA against a 9x peer benchmark—a 33% (3-turn) control premium. I would benchmark the target's standalone historical margins, organic growth, and asset quality. Unless the target has significantly higher margins or proprietary moat, 9x is the standalone valuation floor.\n\n3. Synergy Sizing & Haircut: The 3-turn premium (₹ 3 per rupee of EBITDA) can only be justified if the present value of net synergies exceeds the premium paid. I would model hard cost synergies (SG&A consolidation, procurement volume discounts) with a 20% haircut, and revenue synergies (cross-selling) with a 60% haircut. If counted net synergies capitalized don't cover the premium, the deal destroys value.\n\n4. Deal Financing & EPS Accretion: How is the 12x funded? Cash, new debt, or stock? If stock, does our client trade above 12x P/E? If not, the transaction is EPS dilutive. If debt, will pro-forma Net Debt/EBITDA breach credit rating covenants?\n\n5. Post-Merger Integration (PMI) & Regulatory: In India, will combining the top two rivals trigger Competition Commission of India (CCI) scrutiny for anti-competitive concentration? Furthermore, how difficult will it be to consolidate sales teams and warehouse IT without customer attrition?",
+      "followUps": [
+        {
+          "q": "What if the client CEO insists that revenue cross-selling will easily generate ₹ 100 crore in EBITDA?",
+          "a": "I would diplomatically separate the base-case valuation from the upside scenario. I'd recommend funding the purchase price and standalone multiple based strictly on standalone cash flows and haircut cost synergies. For the ₹ 100 crore revenue synergy, I would propose an earn-out or contingent consideration structure so the seller is paid for those synergies only if they actually materialize."
+        },
+        {
+          "q": "What Indian regulatory checkpoint would you verify on Day 1?",
+          "a": "I would immediately check combined market share and revenue thresholds under CCI combination regulations to determine if prior merger approval is required, and whether an open offer is triggered under SEBI SAST if either firm is listed."
+        }
+      ],
+      "commonMistakes": [
+        "Accepting the 12x multiple as given without benchmarking against the 9x sector multiple or questioning the control premium.",
+        "Jumping straight to financial modeling without asking about the strategic rationale or integration risks."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-ma-framework-i02",
+      "category": "technical",
+      "question": "Company A has a P/E of 15x and acquires Company B with a P/E of 10x using 100% newly issued stock. Is the deal accretive or dilutive? What if Company A instead funds the deal with 100% debt at 8% interest and a 25% tax rate?",
+      "whatInterviewerIsTesting": "Fast mental math and technical mastery of EPS accretion/dilution mechanics across equity vs debt financing structures.",
+      "modelAnswer": "In the 100% stock scenario, the deal is mathematically EPS accretive. When an acquirer with a P/E of 15x buys a target at 10x using stock, the acquirer issues fewer shares per rupee of target earnings than its own current shares represent (Target earnings yield of 10% is greater than Acquirer earnings yield of 6.67%).\n\nIn the 100% debt scenario, we compare the Target's earnings yield with the Acquirer's after-tax cost of debt. The Target's earnings yield is 1 / 10 = 10.0%. The Acquirer's after-tax cost of debt is 8% × (1 - 0.25) = 6.0%. Since 10.0% is greater than 6.0%, the debt-financed deal is also EPS accretive, and significantly more accretive than the stock deal because 6.0% after-tax interest is cheaper than issuing stock at a 6.67% earnings yield.",
+      "followUps": [
+        {
+          "q": "If the debt deal is more EPS accretive, why wouldn't Company A always use 100% debt?",
+          "a": "Because EPS accretion does not equal balance sheet health or risk management. Adding debt increases interest burden, pushes up Net Debt/EBITDA, risks credit rating downgrades, reduces future borrowing flexibility, and increases bankruptcy risk during an industry downturn."
+        }
+      ],
+      "commonMistakes": [
+        "Comparing pre-tax debt interest (8%) directly to the earnings yield (10%) without adjusting for the tax shield.",
+        "Confusing P/E directionality and concluding that high P/E buying low P/E is dilutive."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-ma-framework-i03",
+      "category": "case",
+      "question": "A private equity firm is buying a mid-sized Indian logistics company. The management deck claims ₹ 50 crore in procurement synergies and ₹ 70 crore in cross-selling revenue synergies. How would you haircut and model these numbers in your investment memo?",
+      "whatInterviewerIsTesting": "Commercial realism in due diligence, skepticism toward seller projections, and ability to construct an underwriting base case.",
+      "modelAnswer": "I would advise the PE investment committee to treat these two numbers very differently in the underwriting model.\n\nFor the ₹ 50 crore procurement cost synergies, I would verify how they are derived (e.g., fleet tire bulk purchasing, fuel cards, software consolidation). These are within management control, but integration takes time and incurs severance. I would apply a 20% to 25% haircut, modeling ₹ 37.5 crore to ₹ 40 crore pre-tax, phase it in over 24 months (say 30% Year 1, 70% Year 2, 100% Year 3), and include upfront integration capex/restructuring costs of ₹ 10–15 crore.\n\nFor the ₹ 70 crore revenue synergies, this is top-line revenue, not EBITDA. If the logistics firm has a 15% EBITDA margin, ₹ 70 crore revenue is only ₹ 10.5 crore EBITDA. Furthermore, cross-selling logistics contracts requires lengthy RFP tender cycles, and corporate clients rarely put all freight with a single merged carrier to avoid supply risk. I would haircut the revenue synergy by 60% to 70%, giving ₹ 3 to ₹ 4 crore EBITDA, and exclude it entirely from the base-case return model (IRR/MOIC) required for deal approval, keeping it as pure upside.",
+      "followUps": [
+        {
+          "q": "What due diligence workstream would give you high confidence in the procurement savings?",
+          "a": "A vendor contract SKU-level overlap analysis: comparing the top 20 supplier contracts of both firms on standardized SKUs (e.g., diesel rates, fleet leasing) to verify if volume discount tiers are already contractually available."
+        }
+      ],
+      "commonMistakes": [
+        "Accepting the ₹ 70 crore revenue figure directly as an EBITDA addition.",
+        "Assuming synergies start on Day 1 without modeling a 2–3 year phase-in curve or one-time restructuring charges."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-ma-framework-i04",
+      "category": "case",
+      "question": "A global conglomerate wants to acquire a 60% controlling stake in an Indian listed manufacturing company with 52% promoter holding. What structural Indian deal challenges will they face?",
+      "whatInterviewerIsTesting": "Knowledge of Indian promoter dynamics, SEBI SAST takeover rules, public float requirements, and negotiation complexity.",
+      "modelAnswer": "This transaction triggers several Indian regulatory and structural gating items:\n\nFirst, Promoter Negotiation & Board Control: Since the promoter holds 52%, the deal cannot happen without negotiating a bilateral Share Purchase Agreement (SPA) directly with the promoter family. Key issues will include founder non-compete covenants, board transition, and employment terms for family executives.\n\nSecond, SEBI SAST Mandatory Open Offer: Acquiring the promoter's 52% stake (or any stake above 25%) legally triggers a mandatory open offer to public shareholders for at least 26% of the target's total voting capital. The acquirer must deposit 100% of the consideration in an escrow account, meaning the acquirer must be capitalized to buy up to 52% + 26% = 78% of the company.\n\nThird, Minimum Public Shareholding (MPS) Rule: Under SEBI listing regulations, listed companies must maintain at least 25% public float (promoter + acquirer holding capped at 75%). If the open offer is fully subscribed and the acquirer ends up with 78%, they must either sell down 3% to public shareholders within statutory grace periods or proceed with a formal delisting offer.\n\nFourth, Competition Commission of India (CCI): An acquisition of this scale will almost certainly cross statutory turnover/asset thresholds or the Deal Value Threshold, requiring prior CCI notification and approval.",
+      "followUps": [
+        {
+          "q": "What happens if public shareholders refuse to tender their shares in the open offer?",
+          "a": "The acquirer still completes the acquisition of the promoter's 52% stake, which confers statutory majority control, and the escrow cash for untendered open offer shares is released back to the acquirer."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming the acquirer only needs enough cash to buy the promoter's 52% stake, forgetting the mandatory 26% open offer funding requirement.",
+        "Ignoring the SEBI 25% minimum public shareholding requirement."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

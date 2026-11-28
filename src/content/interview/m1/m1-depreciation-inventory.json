@@ -1,0 +1,102 @@
+{
+  "lesson": "m1-depreciation-inventory",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-depreciation-inventory-i01",
+      "category": "technical",
+      "question": "You are comparing two identical Indian manufacturing companies, Alpha Ltd and Beta Ltd, in the same industry. Both purchase identical machinery for ₹100 crore on the same day and have identical operational performance. Alpha depreciates the asset using Straight-Line Method over 10 years (zero salvage), while Beta uses Written-Down Value at 25% per annum. How do their EBITDA, EBIT, Net Income, and Cash Flows compare in Year 1?",
+      "whatInterviewerIsTesting": "Whether you understand that EBITDA is completely immune to non-cash depreciation policy, how accelerated depreciation front-loads expenses into EBIT/PAT, and how cash flow behaves under both statutory books and tax laws.",
+      "modelAnswer": "In Year 1:\n1. EBITDA: Identical for both companies. EBITDA measures operational profitability before deducting depreciation and amortisation, so the choice between SLM and WDV has zero impact.\n2. Depreciation Expense: Alpha records ₹10 crore (₹100 cr / 10). Beta records ₹25 crore (₹100 cr × 25%).\n3. EBIT and Net Income: Beta's depreciation is ₹15 crore higher, so Beta's EBIT is ₹15 crore lower. Assuming a 25% corporate tax rate, Beta's Net Income (PAT) is ₹11.25 crore lower than Alpha's.\n4. Cash Flow from Operations (CFO): In financial reporting under Indian GAAP / Ind AS, tax expense in the P&L includes both current and deferred tax. If both companies file corporate tax returns under Section 32 of the Income Tax Act using the same statutory block-of-assets WDV rate (e.g. 15%), their actual cash tax paid is identical. Therefore, their true pre-tax and post-tax operating cash flows are identical, even though Alpha appears more profitable on paper. If tax regulations followed book depreciation, Beta would pay ₹3.75 crore less cash tax, yielding higher CFO.",
+      "followUps": [
+        {
+          "q": "What happens to the comparison in Year 8 or Year 9?",
+          "a": "In later years, the relationship flips. Alpha's SLM depreciation remains constant at ₹10 crore, while Beta's WDV depreciation on the depleted net book value drops well below ₹10 crore. Beta will report higher EBIT and Net Income than Alpha in those later years."
+        },
+        {
+          "q": "Which multiple would you use to benchmark these two firms?",
+          "a": "Enterprise Value to EBITDA (EV/EBITDA). It strips away the accounting distortion created by the disparate depreciation policies, allowing an apples-to-apples operational comparison."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming that Beta has lower EBITDA because of higher depreciation.",
+        "Assuming that higher accounting depreciation automatically lowers cash tax paid without acknowledging the separate tax block-of-assets rules under the Indian Income Tax Act.",
+        "Forgetting to calculate the deferred tax impact."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-depreciation-inventory-i02",
+      "category": "technical",
+      "question": "Why is the LIFO (Last-In, First-Out) method banned under Ind AS 2, Indian AS 2, and IFRS, and what adjustments must an analyst make when comparing a US GAAP company using LIFO to an Indian peer using FIFO?",
+      "whatInterviewerIsTesting": "Awareness of international accounting standards differences, understanding of inventory balance sheet distortions, and technical ability to perform LIFO-to-FIFO adjustments using the LIFO Reserve.",
+      "modelAnswer": "LIFO is prohibited under Ind AS 2 (and IFRS IAS 2) because it fails to represent the actual physical flow of inventories in modern commerce and distorts the balance sheet. Under persistent inflation, LIFO leaves decades-old historical costs on the balance sheet, substantially understating inventory asset values and working capital. Furthermore, it creates opportunities for earnings manipulation through 'LIFO liquidation'—where management delays inventory purchases at year-end to artificially boost reported profits by matching current revenues against ancient low-cost inventory layers.\n\nWhen comparing a US company on LIFO to an Indian peer on FIFO, an analyst must:\n1. Adjust the Balance Sheet: Add the disclosed 'LIFO Reserve' to LIFO inventory to reflect current replacement cost (FIFO Inventory = LIFO Inventory + LIFO Reserve), and adjust retained earnings (net of tax).\n2. Adjust the Income Statement: Adjust COGS by subtracting the change in LIFO Reserve (FIFO COGS = LIFO COGS − ΔLIFO Reserve), which normalises gross profit and operating margins for peer comparability.",
+      "followUps": [
+        {
+          "q": "What is a LIFO liquidation and why is it dangerous for an analyst relying on historical trends?",
+          "a": "A LIFO liquidation occurs when sales exceed purchases during the period, forcing the company to dip into older, cheaper inventory layers. This causes an artificial, non-repeatable surge in gross margins and net profit that obscures underlying operational deterioration."
+        }
+      ],
+      "commonMistakes": [
+        "Believing LIFO is permitted under Indian accounting standards.",
+        "Forgetting to adjust both the balance sheet (cumulative LIFO reserve) and the income statement (change in LIFO reserve)."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-depreciation-inventory-i03",
+      "category": "case",
+      "question": "During financial due diligence on an Indian industrial components manufacturer, you discover that two years ago the company extended the estimated useful lives of its plant machinery from 7 years to 14 years. What is the impact on reported earnings, and how would you adjust your financial model?",
+      "whatInterviewerIsTesting": "Practical quality-of-earnings evaluation, forensic accounting skepticism, and ability to normalise historical EBITDA and EBIT in a transaction advisory setting.",
+      "modelAnswer": "1. Impact on Reported Financials:\nDoubling the useful life from 7 to 14 years cuts annual straight-line depreciation roughly in half. In the year of the change, EBIT, PBT, and PAT experienced an artificial upward surge without any increase in revenue, operational efficiency, or cash flow. Because depreciation is added back, EBITDA and Cash Flow from Operations were unaffected.\n\n2. Analytical and Modelling Adjustments:\n- Quality of Earnings: Flag this accounting change as an aggressive earnings-enhancement measure. It is a classic red flag where management uses accounting discretion to meet earnings targets.\n- Normalising EBIT/PAT: Recompute depreciation for the target using industry-standard benchmark useful lives (or Schedule II guidelines under the Companies Act). Normalise historical EBIT and Net Income downward to reflect realistic asset wear-and-tear.\n- Capex Projections in DCF: An asset life of 14 years might understate the replacement capex needed in the financial forecast. Verify actual maintenance logs and machine specifications to ensure projected maintenance and replacement capex in the DCF reflects true economic reality rather than artificial accounting lifespans.",
+      "followUps": [
+        {
+          "q": "Under Ind AS, is a change in useful life accounted for retrospectively or prospectively?",
+          "a": "It is treated as a change in accounting estimate under Ind AS 8, meaning it is applied prospectively. Past financial statements are not restated, which makes identifying and adjusting for the discontinuity in historical trends critical for an M&A analyst."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming past financial statements must be restated for an estimate change (confusing change in estimate with change in accounting policy or error correction).",
+        "Failing to recognize the disconnect between reported asset life and actual required replacement capital expenditures."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-depreciation-inventory-i04",
+      "category": "technical",
+      "question": "A company sells a delivery truck for ₹8 lakh in cash. The truck originally cost ₹20 lakh and had accumulated depreciation of ₹15 lakh at the date of sale. Walk through the journal entry and trace the effect across the Balance Sheet, Income Statement, and Cash Flow Statement.",
+      "whatInterviewerIsTesting": "End-to-end mastery of asset derecognition, P&L gain/loss calculation, and the indirect cash flow statement reconciliation.",
+      "modelAnswer": "1. Key Values:\n- Original Cost = ₹20 lakh\n- Accumulated Depreciation = ₹15 lakh\n- Net Book Value (NBV) = ₹20 lakh − ₹15 lakh = ₹5 lakh\n- Cash Proceeds = ₹8 lakh\n- Gain on Disposal = ₹8 lakh − ₹5 lakh = ₹3 lakh\n\n2. Journal Entry:\n- Debit Cash: ₹8 lakh (asset increases)\n- Debit Accumulated Depreciation: ₹15 lakh (clears the contra-asset)\n- Credit Vehicles (Gross Asset): ₹20 lakh (derecognises original cost)\n- Credit Gain on Sale of Assets (Other Income): ₹3 lakh (balancing credit to P&L)\n\n3. Financial Statements Impact:\n- Income Statement: Other Income increases by ₹3 lakh (pre-tax gain), raising PBT and Net Income.\n- Cash Flow Statement:\n  * Operating Activities (CFO): Net Income includes the ₹3 lakh gain. Since the entire ₹8 lakh is an investing cash flow, ₹3 lakh is subtracted from Net Income in CFO to avoid double-counting.\n  * Investing Activities (CFI): Gross cash proceeds of ₹8 lakh are reported as a positive cash inflow under 'Proceeds from Sale of Fixed Assets'.\n  * Net change in cash = +₹8 lakh.\n- Balance Sheet: Cash increases by ₹8 lakh. Net fixed assets decrease by ₹5 lakh (gross asset −₹20 lakh, accumulated depreciation +₹15 lakh). Net assets increase by ₹3 lakh, which balances with the ₹3 lakh increase in Retained Earnings via Net Income.",
+      "followUps": [
+        {
+          "q": "What happens if the truck was sold for ₹4 lakh instead?",
+          "a": "NBV is ₹5 lakh, so selling for ₹4 lakh produces a Loss on Disposal of ₹1 lakh (Debit in P&L). In the CFS indirect method, the ₹1 lakh loss is added back to Net Income in CFO, and the ₹4 lakh cash proceeds appear as an inflow in CFI."
+        }
+      ],
+      "commonMistakes": [
+        "Reporting only the ₹3 lakh gain in the Cash Flow Statement under CFI instead of the full ₹8 lakh gross proceeds.",
+        "Adding the gain in CFO instead of subtracting it.",
+        "Leaving the gross asset or accumulated depreciation on the balance sheet."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m1-depreciation-inventory-i05",
+      "category": "case",
+      "question": "An apparel retail client has ₹50 crore of inventory on its balance sheet. An inventory ageing report reveals that ₹15 crore of stock is older than 180 days. What steps would you take to test for an inventory write-down under Ind AS 2, and what are the analytical implications?",
+      "whatInterviewerIsTesting": "Analytical due diligence rigor, understanding of Ind AS 2 Net Realisable Value testing, and how working capital metrics are impacted by inventory write-offs.",
+      "modelAnswer": "1. Steps to Test for NRV Write-Down:\n- Ageing & Sell-Through Analysis: Segregate inventory into ageing buckets (0–60, 61–180, 180+ days) and review historical discount markdown trends for older seasonal fashion lines.\n- NRV Determination: For the ₹15 crore aged stock, determine estimated discounted selling prices based on recent promotional clearance rates or liquidation bids from discount liquidators. Deduct all incremental selling and distribution expenses (logistics, packaging, commission) to compute unit NRV.\n- Item-by-Item Comparison: Ind AS 2 requires comparing cost to NRV item-by-item (or group of similar items), not on an aggregate portfolio basis. If an item's NRV is less than its carrying cost, quantify the write-down requirement.\n\n2. Financial and Analytical Implications:\n- Profitability Hit: The write-down is charged immediately to P&L (usually within COGS or as an exceptional operating charge), depressing gross margin and EBITDA/EBIT in the current period.\n- Balance Sheet & Working Capital: Inventory is written down to NRV, reducing current assets and working capital.\n- Inventory Turnover & DIO: A write-down mechanically reduces the inventory balance. In subsequent quarters, Days Inventory Outstanding (DIO) will appear artificially faster unless the analyst normalises for the one-off write-down.\n- Quality of Working Capital: Highlights aggressive past purchasing or defective demand forecasting, indicating working capital risk for prospective lenders or acquirers.",
+      "followUps": [
+        {
+          "q": "Why can't the client offset underwater inventory against other inventory items that can be sold well above cost?",
+          "a": "Ind AS 2 strictly prohibits broad portfolio aggregation for NRV testing. Inventories are evaluated individually or by specific item lines because netting off overvalued stock against profitable stock would mask inventory impairments and violate accounting conservatism."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming NRV can be tested at the aggregate total company inventory level.",
+        "Forgetting to deduct incremental selling costs from gross clearance prices when determining NRV."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

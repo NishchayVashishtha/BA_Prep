@@ -1,0 +1,720 @@
+{
+  "lesson": "m1-break-even",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-break-even-p01",
+      "module": "m1",
+      "topic": "break-even-point",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Vardhan Industrial Filters sells fluid cartridges for ₹800 each. The variable cost per unit is ₹500, and annual fixed operating costs are ₹24 lakh. What is the annual break-even sales volume in units?",
+      "answer": 8000,
+      "check": "break_even_units(2400000, 800, 500)",
+      "unit": "units",
+      "hint": "Contribution margin per unit is Selling Price minus Variable Cost. Divide total fixed costs by this unit contribution margin.",
+      "solutionSteps": [
+        "Unit Contribution Margin = P minus VC = ₹800 minus ₹500 = ₹300 per unit.",
+        "Break-even Volume = Fixed Costs / Unit Contribution Margin = ₹24,00,000 / ₹300 = 8,000 units."
+      ],
+      "commonMistake": "Dividing fixed costs by selling price rather than unit contribution margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "break-even",
+        "units",
+        "core-formula"
+      ]
+    },
+    {
+      "id": "m1-break-even-p02",
+      "module": "m1",
+      "topic": "contribution-margin",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Aarav Precision Tools sells specialized fittings at ₹1,200 per unit. Direct materials, direct labour, and variable packaging total ₹720 per unit. What is the contribution margin ratio in percent?",
+      "answer": 40,
+      "check": "contribution_margin(1200, 720) / 1200 * 100",
+      "unit": "%",
+      "hint": "Calculate contribution margin per unit, then divide by selling price and multiply by 100.",
+      "solutionSteps": [
+        "Unit Contribution Margin = ₹1,200 minus ₹720 = ₹480.",
+        "Contribution Margin Ratio = (₹480 / ₹1,200) * 100 = 40%."
+      ],
+      "commonMistake": "Dividing variable costs by price instead of contribution margin by price.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "contribution-margin",
+        "cm-ratio"
+      ]
+    },
+    {
+      "id": "m1-break-even-p03",
+      "module": "m1",
+      "topic": "break-even-point",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Zenith Packwell operates with an annual fixed overhead of ₹18 lakh and achieves a contribution margin ratio of 30%. What is its annual break-even sales revenue in rupees?",
+      "answer": 6000000,
+      "check": "break_even_revenue(1800000, 0.30)",
+      "unit": "₹",
+      "hint": "Break-even revenue equals Total Fixed Costs divided by the Contribution Margin Ratio.",
+      "solutionSteps": [
+        "Break-even Revenue = Fixed Costs / CM Ratio.",
+        "Break-even Revenue = ₹18,00,000 / 0.30 = ₹60,00,000 (₹60 lakh)."
+      ],
+      "commonMistake": "Multiplying fixed costs by the CM ratio instead of dividing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "break-even",
+        "revenue",
+        "cm-ratio"
+      ]
+    },
+    {
+      "id": "m1-break-even-p04",
+      "module": "m1",
+      "topic": "cost-behaviour",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Malabar Agro Processors observes that at an activity level of 10,000 units, its total factory electricity cost is ₹1,80,000. At 16,000 units, the electricity cost rises to ₹2,52,000. Using the High-Low method, what is the fixed electricity cost per period?",
+      "options": [
+        "₹50,000",
+        "₹60,000",
+        "₹72,000",
+        "₹84,000"
+      ],
+      "correctIndex": 1,
+      "answer": 60000,
+      "check": "180000 - 10000 * ((252000 - 180000) / (16000 - 10000))",
+      "unit": "₹",
+      "hint": "First find variable cost per unit: change in total cost divided by change in activity. Then subtract total variable cost from total cost at either point.",
+      "solutionSteps": [
+        "Variable Cost per Unit = (₹2,52,000 - ₹1,80,000) / (16,000 - 10,000) = ₹72,000 / 6,000 = ₹12 per unit.",
+        "Fixed Cost = Total Cost at 10,000 units minus (10,000 * ₹12) = ₹1,80,000 minus ₹1,20,000 = ₹60,000."
+      ],
+      "commonMistake": "Confusing the variable rate per unit with the fixed cost component.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "high-low",
+        "mixed-costs",
+        "cost-behaviour"
+      ]
+    },
+    {
+      "id": "m1-break-even-p05",
+      "module": "m1",
+      "topic": "target-profit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Bhiwadi Polymers manufactures synthetic gaskets priced at ₹2,000 per unit, with variable manufacturing costs of ₹1,400 per unit. Annual fixed overheads are ₹36 lakh. How many units must the company sell to achieve an annual operating profit (EBIT) of ₹18 lakh?",
+      "answer": 9000,
+      "check": "(3600000 + 1800000) / contribution_margin(2000, 1400)",
+      "unit": "units",
+      "hint": "Required units equal (Fixed Costs + Target EBIT) divided by Unit Contribution Margin.",
+      "solutionSteps": [
+        "Unit Contribution Margin = ₹2,000 minus ₹1,400 = ₹600.",
+        "Total Required Contribution = Fixed Costs + Target EBIT = ₹36,00,000 + ₹18,00,000 = ₹54,00,000.",
+        "Required Volume = ₹54,00,000 / ₹600 = 9,000 units."
+      ],
+      "commonMistake": "Subtracting target profit from fixed costs instead of adding it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "target-profit",
+        "ebit",
+        "cvp"
+      ]
+    },
+    {
+      "id": "m1-break-even-p06",
+      "module": "m1",
+      "topic": "target-profit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Kalinga Electric sells power connectors for ₹1,600 each with variable costs of ₹1,000 per unit. Fixed overheads are ₹30 lakh per year. If the company targets a net profit after tax (PAT) of ₹18 lakh and faces a corporate tax rate of 25%, how many units must it sell?",
+      "answer": 9000,
+      "check": "(3000000 + 1800000 / 0.75) / contribution_margin(1600, 1000)",
+      "unit": "units",
+      "hint": "Gross up after-tax profit to pre-tax operating profit: Target EBIT = PAT / (1 - Tax Rate). Then apply the standard target profit formula.",
+      "solutionSteps": [
+        "Target EBIT = Target PAT / (1 - 0.25) = ₹18,00,000 / 0.75 = ₹24,00,000.",
+        "Unit Contribution Margin = ₹1,600 minus ₹1,000 = ₹600.",
+        "Required Units = (₹30,00,000 + ₹24,00,000) / ₹600 = ₹54,00,000 / ₹600 = 9,000 units."
+      ],
+      "commonMistake": "Adding the after-tax profit directly to fixed costs without grossing up for tax.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "after-tax",
+        "target-profit",
+        "taxation"
+      ]
+    },
+    {
+      "id": "m1-break-even-p07",
+      "module": "m1",
+      "topic": "margin-of-safety",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A precision fabrication company sells 25,000 units annually. Its break-even sales volume is 15,000 units. What is its Margin of Safety expressed as a percentage of actual sales volume?",
+      "answer": 40,
+      "check": "pct(25000 - 15000, 25000)",
+      "unit": "%",
+      "hint": "Margin of Safety percentage = (Actual Sales minus Break-even Sales) divided by Actual Sales, multiplied by 100.",
+      "solutionSteps": [
+        "Margin of Safety in Units = Actual Sales - Break-even Sales = 25,000 - 15,000 = 10,000 units.",
+        "Margin of Safety % = (10,000 / 25,000) * 100 = 40%."
+      ],
+      "commonMistake": "Dividing margin of safety units by break-even volume rather than actual sales volume.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "margin-of-safety",
+        "percentage"
+      ]
+    },
+    {
+      "id": "m1-break-even-p08",
+      "module": "m1",
+      "topic": "operating-leverage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Zenith Packwell sells 20,000 units at ₹1,000 per unit. Variable costs are ₹600 per unit, and annual fixed costs are ₹60 lakh. What is the company Degree of Operating Leverage (DOL) at this sales volume?",
+      "answer": 4,
+      "check": "operating_leverage(20000 * (1000 - 600), 20000 * (1000 - 600) - 6000000)",
+      "unit": "x",
+      "hint": "DOL = Total Contribution Margin divided by EBIT.",
+      "solutionSteps": [
+        "Total Contribution Margin = 20,000 * (₹1,000 - ₹600) = 20,000 * ₹400 = ₹80,00,000.",
+        "EBIT = Total Contribution - Fixed Costs = ₹80,00,000 - ₹60,00,000 = ₹20,00,000.",
+        "DOL = Total Contribution / EBIT = ₹80,00,000 / ₹20,00,000 = 4.0x."
+      ],
+      "commonMistake": "Dividing total revenue by EBIT instead of total contribution margin by EBIT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "operating-leverage",
+        "dol",
+        "risk"
+      ]
+    },
+    {
+      "id": "m1-break-even-p09",
+      "module": "m1",
+      "topic": "operating-leverage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An industrial pump manufacturer currently operates with a Degree of Operating Leverage (DOL) of 3.5. If industry demand expands and the company sales volume increases by 8%, by what percentage will its operating profit (EBIT) increase?",
+      "options": [
+        "24.5%",
+        "28.0%",
+        "31.5%",
+        "35.0%"
+      ],
+      "correctIndex": 1,
+      "answer": 28,
+      "check": "3.5 * 8",
+      "unit": "%",
+      "hint": "Percentage change in EBIT equals DOL multiplied by the percentage change in sales volume.",
+      "solutionSteps": [
+        "Percentage Change in EBIT = DOL * Percentage Change in Volume.",
+        "Percentage Change in EBIT = 3.5 * 8% = 28.0%."
+      ],
+      "commonMistake": "Dividing volume change by DOL or adding DOL to the volume change.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "operating-leverage",
+        "elasticity",
+        "ebit"
+      ]
+    },
+    {
+      "id": "m1-break-even-p10",
+      "module": "m1",
+      "topic": "multi-product",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Vardhan Industrial Filters produces two cartridge models: Standard (P = ₹100, VC = ₹60, 70% of unit volume) and Premium (P = ₹250, VC = ₹150, 30% of unit volume). Total annual fixed overhead is ₹17.40 lakh. What is the composite break-even sales volume in total units?",
+      "answer": 30000,
+      "check": "1740000 / (0.70 * (100 - 60) + 0.30 * (250 - 150))",
+      "unit": "units",
+      "hint": "Calculate the Weighted-Average Contribution Margin (WACM) using the volume weights, then divide fixed costs by WACM.",
+      "solutionSteps": [
+        "Standard Unit CM = ₹100 minus ₹60 = ₹40. Premium Unit CM = ₹250 minus ₹150 = ₹100.",
+        "Weighted-Average Contribution Margin (WACM) = (0.70 * ₹40) + (0.30 * ₹100) = ₹28 + ₹30 = ₹58 per unit.",
+        "Composite Break-even Units = ₹17,40,000 / ₹58 = 30,000 units."
+      ],
+      "commonMistake": "Taking a simple unweighted average of the two contribution margins ((40 + 100) / 2 = 70).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "multi-product",
+        "sales-mix",
+        "wacm"
+      ]
+    },
+    {
+      "id": "m1-break-even-p11",
+      "module": "m1",
+      "topic": "multi-product",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If a multi-product company shifts its sales mix toward products with higher contribution margin ratios while its total rupee revenue and fixed overhead remain constant, what happens to its break-even revenue and operating profit?",
+      "options": [
+        "Break-even revenue decreases and operating profit increases",
+        "Break-even revenue increases and operating profit increases",
+        "Break-even revenue decreases and operating profit decreases",
+        "Break-even revenue remains unchanged and operating profit increases"
+      ],
+      "correctIndex": 0,
+      "hint": "A richer product mix increases the overall weighted contribution margin ratio.",
+      "solutionSteps": [
+        "When the sales mix tilts toward higher-CMR products, the composite CM ratio increases.",
+        "Since Break-even Revenue = Fixed Costs / Composite CM Ratio, a higher denominator causes break-even revenue to decrease.",
+        "At the same total revenue, a higher composite CM ratio produces greater total contribution margin, which directly increases operating profit."
+      ],
+      "commonMistake": "Believing that break-even revenue remains unchanged when total revenue is fixed, forgetting that product mix governs the composite margin.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "sales-mix",
+        "conceptual",
+        "strategy"
+      ]
+    },
+    {
+      "id": "m1-break-even-p12",
+      "module": "m1",
+      "topic": "make-vs-buy",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Aarav Precision Tools can purchase an alloy valve externally for ₹650 per unit. Alternatively, it can manufacture the valve internally by leasing specialized machinery for ₹14 lakh per year, which lowers variable production costs to ₹300 per unit. What is the annual volume indifference point in units?",
+      "answer": 4000,
+      "check": "1400000 / (650 - 300)",
+      "unit": "units",
+      "hint": "Set total cost of buying equal to total cost of making: P_buy * Q = Fixed Cost_make + VC_make * Q.",
+      "solutionSteps": [
+        "Cost to Buy = ₹650 * Q. Cost to Make = ₹14,00,000 + (₹300 * Q).",
+        "At Indifference: 650 Q = 14,00,000 + 300 Q => 350 Q = 14,00,000.",
+        "Q_indifference = ₹14,00,000 / (₹650 - ₹300) = ₹14,00,000 / ₹350 = 4,000 units."
+      ],
+      "commonMistake": "Dividing the fixed cost by the purchase price rather than the differential variable cost (₹650 - ₹300).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "make-vs-buy",
+        "indifference",
+        "decision-analysis"
+      ]
+    },
+    {
+      "id": "m1-break-even-p13",
+      "module": "m1",
+      "topic": "price-cut",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Malabar Agro Processors sells 20,000 packaged spice tins per month at ₹400 each, with variable costs of ₹200 per unit. To counter aggressive competitor entry, marketing proposes a 10% price cut to ₹360 per tin. If variable costs and fixed costs remain unchanged, how many tins must be sold per month to maintain the original total contribution margin?",
+      "answer": 25000,
+      "check": "(20000 * 200) / (360 - 200)",
+      "unit": "units",
+      "hint": "Find current total contribution margin. Then divide by the new unit contribution margin after the price cut.",
+      "solutionSteps": [
+        "Current Unit CM = ₹400 minus ₹200 = ₹200. Current Total Contribution = 20,000 * ₹200 = ₹40,00,000.",
+        "New Unit CM after 10% price cut = ₹360 minus ₹200 = ₹160.",
+        "Required Volume = ₹40,00,000 / ₹160 = 25,000 units (a 25% surge in volume needed for a 10% price cut)."
+      ],
+      "commonMistake": "Assuming a 10% price cut only requires a 10% volume increase, ignoring that contribution margin falls much more steeply (from ₹200 to ₹160, a 20% drop).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "pricing",
+        "sensitivity",
+        "elasticity"
+      ]
+    },
+    {
+      "id": "m1-break-even-p14",
+      "module": "m1",
+      "topic": "cash-break-even",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Bhiwadi Polymers reports total annual fixed costs of ₹48 lakh, which includes ₹18 lakh of non-cash factory building and equipment depreciation. The unit selling price is ₹1,000 and variable cost is ₹600. What is the company annual cash break-even volume?",
+      "options": [
+        "6,000 units",
+        "7,500 units",
+        "9,000 units",
+        "12,000 units"
+      ],
+      "correctIndex": 1,
+      "answer": 7500,
+      "check": "(4800000 - 1800000) / 400",
+      "unit": "units",
+      "hint": "Cash break-even excludes non-cash expenses like depreciation from fixed costs.",
+      "solutionSteps": [
+        "Cash Fixed Costs = Total Fixed Costs minus Non-cash Depreciation = ₹48,00,000 minus ₹18,00,000 = ₹30,00,000.",
+        "Unit Contribution Margin = ₹1,000 minus ₹600 = ₹400.",
+        "Cash Break-even Units = ₹30,00,000 / ₹400 = 7,500 units."
+      ],
+      "commonMistake": "Using total accounting fixed costs (₹48 lakh), which gives 12,000 units.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "cash-break-even",
+        "depreciation",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "m1-break-even-p15",
+      "module": "m1",
+      "topic": "stepped-costs",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Kalinga Electric operates a regional distribution center where one warehouse bay can handle up to 50,000 units at a fixed lease cost of ₹15 lakh per year. Exceeding 50,000 units requires leasing a second identical bay at an additional ₹15 lakh per year. Selling price is ₹120 and variable cost is ₹70. If projected annual demand is 65,000 units, what is the relevant break-even volume for this operating tier?",
+      "options": [
+        "30,000 units",
+        "45,000 units",
+        "60,000 units",
+        "65,000 units"
+      ],
+      "correctIndex": 2,
+      "answer": 60000,
+      "check": "(1500000 * 2) / (120 - 70)",
+      "unit": "units",
+      "hint": "At 65,000 units, the company must lease two bays, doubling total fixed costs to ₹30 lakh.",
+      "solutionSteps": [
+        "For demand between 50,001 and 100,000 units, two warehouse bays are mandatory, so total fixed cost = ₹15,00,000 * 2 = ₹30,00,000.",
+        "Unit Contribution Margin = ₹120 minus ₹70 = ₹50.",
+        "Relevant Break-even Volume = ₹30,00,000 / ₹50 = 60,000 units."
+      ],
+      "commonMistake": "Calculating break-even with single-bay fixed costs (₹15 lakh / 50 = 30,000 units), which is invalid for the 65,000 unit operating tier.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": [
+        "stepped-fixed-costs",
+        "capacity",
+        "relevant-range"
+      ]
+    },
+    {
+      "id": "m1-break-even-p16",
+      "module": "m1",
+      "topic": "margin-of-safety",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A manufacturing client reports revenue of ₹80 lakh, variable costs of ₹48 lakh, and fixed costs of ₹24 lakh. What is its Margin of Safety percentage?",
+      "answer": 25,
+      "check": "((80 - 48) - 24) / (80 - 48) * 100",
+      "unit": "%",
+      "hint": "Margin of Safety % can be derived directly as Operating Profit (EBIT) divided by Total Contribution Margin.",
+      "solutionSteps": [
+        "Total Contribution Margin = ₹80 lakh minus ₹48 lakh = ₹32 lakh.",
+        "EBIT = Total Contribution minus Fixed Costs = ₹32 lakh minus ₹24 lakh = ₹8 lakh.",
+        "Margin of Safety % = EBIT / Total Contribution Margin = (₹8 lakh / ₹32 lakh) * 100 = 25.0%."
+      ],
+      "commonMistake": "Dividing EBIT by total revenue (which gives operating profit margin of 10%) instead of dividing by total contribution margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "margin-of-safety",
+        "ebit-ratio",
+        "shortcuts"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-break-even-q01",
+      "module": "m1",
+      "topic": "contribution-margin",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does Contribution Margin per unit fundamentally represent in Cost-Volume-Profit analysis?",
+      "options": [
+        "Amount remaining from sales price after covering variable costs to cover fixed costs and profit",
+        "Operating profit remaining after subtracting both fixed and variable costs",
+        "Gross profit before deducting selling and administrative overhead",
+        "Net income after interest and corporate income taxes"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about what each incremental unit sold contributes toward the company overall pool of costs.",
+      "solutionSteps": [
+        "Unit Contribution Margin is Selling Price minus Variable Cost per unit.",
+        "It represents the incremental cash flow generated by each unit sold that first covers fixed overheads, and once fixed costs are extinguished, contributes dollar-for-dollar to operating profit."
+      ],
+      "commonMistake": "Equating contribution margin with gross profit or net profit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "contribution-margin",
+        "conceptual"
+      ]
+    },
+    {
+      "id": "m1-break-even-q02",
+      "module": "m1",
+      "topic": "break-even-point",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Zenith Packwell manufactures mailer boxes priced at ₹250 each. Variable costs are ₹150 per unit, and annual fixed costs are ₹12 lakh. What is the annual break-even volume in units?",
+      "answer": 12000,
+      "check": "break_even_units(1200000, 250, 150)",
+      "unit": "units",
+      "hint": "BEP in units = Fixed Costs divided by (Price minus Variable Cost).",
+      "solutionSteps": [
+        "Unit Contribution Margin = ₹250 minus ₹150 = ₹100.",
+        "Break-even Volume = ₹12,00,000 / ₹100 = 12,000 units."
+      ],
+      "commonMistake": "Dividing fixed costs by variable cost per unit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "break-even",
+        "units",
+        "core-formula"
+      ]
+    },
+    {
+      "id": "m1-break-even-q03",
+      "module": "m1",
+      "topic": "break-even-point",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Vardhan Industrial Filters incurs annual fixed operating expenses of ₹27 lakh and generates a contribution margin ratio of 45%. What is the annual break-even revenue in rupees?",
+      "answer": 6000000,
+      "check": "break_even_revenue(2700000, 0.45)",
+      "unit": "₹",
+      "hint": "Divide total fixed costs by the contribution margin ratio.",
+      "solutionSteps": [
+        "Break-even Revenue = Fixed Costs / Contribution Margin Ratio.",
+        "Break-even Revenue = ₹27,00,000 / 0.45 = ₹60,00,000 (₹60 lakh)."
+      ],
+      "commonMistake": "Multiplying fixed costs by 0.45 instead of dividing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "break-even",
+        "revenue",
+        "cm-ratio"
+      ]
+    },
+    {
+      "id": "m1-break-even-q04",
+      "module": "m1",
+      "topic": "operating-leverage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A manufacturing company operates with a Degree of Operating Leverage (DOL) of 2.5 at its current sales volume. If a sector downturn causes its sales volume to contract by 6%, by what percentage will its operating profit (EBIT) drop?",
+      "options": [
+        "2.4%",
+        "8.5%",
+        "15.0%",
+        "21.0%"
+      ],
+      "correctIndex": 2,
+      "answer": 15,
+      "check": "2.5 * 6",
+      "unit": "%",
+      "hint": "Percentage change in EBIT = DOL * Percentage change in sales volume.",
+      "solutionSteps": [
+        "Percentage Change in EBIT = DOL * % Change in Volume.",
+        "Percentage Change in EBIT = 2.5 * (-6%) = -15.0%."
+      ],
+      "commonMistake": "Subtracting DOL from the percentage change in volume.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "operating-leverage",
+        "dol",
+        "downturn"
+      ]
+    },
+    {
+      "id": "m1-break-even-q05",
+      "module": "m1",
+      "topic": "target-profit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Aarav Precision Tools sells specialized components for ₹500 with variable costs of ₹350 per unit. Annual fixed costs are ₹21 lakh. How many units must be sold to generate an operating profit (EBIT) of ₹9 lakh?",
+      "answer": 20000,
+      "check": "(2100000 + 900000) / contribution_margin(500, 350)",
+      "unit": "units",
+      "hint": "Required units = (Fixed Costs + Target EBIT) divided by Unit Contribution Margin.",
+      "solutionSteps": [
+        "Unit Contribution Margin = ₹500 minus ₹350 = ₹150.",
+        "Required Contribution = ₹21,00,000 + ₹9,00,000 = ₹30,00,000.",
+        "Required Volume = ₹30,00,000 / ₹150 = 20,000 units."
+      ],
+      "commonMistake": "Dividing target EBIT alone by unit contribution margin, forgetting that fixed overhead must also be covered.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "target-profit",
+        "units",
+        "cvp"
+      ]
+    },
+    {
+      "id": "m1-break-even-q06",
+      "module": "m1",
+      "topic": "multi-product",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Malabar Agro Processors sells Premium Spices (CM ratio 50%) and Economy Spices (CM ratio 20%). If the revenue share of Premium Spices increases from 40% to 60% while total rupee sales remain constant, what happens to the overall weighted break-even revenue?",
+      "options": [
+        "Decreases because the composite CM ratio increases",
+        "Increases because Premium Spices require more fixed overhead",
+        "Remains unchanged because individual product CM ratios did not change",
+        "Decreases only if total fixed costs fall simultaneously"
+      ],
+      "correctIndex": 0,
+      "hint": "Weighted CM ratio = sum of (Revenue Share * Product CM Ratio). Break-even revenue = Fixed Costs / Weighted CM Ratio.",
+      "solutionSteps": [
+        "Original WACMR = (0.40 * 50%) + (0.60 * 20%) = 20% + 12% = 32%.",
+        "New WACMR = (0.60 * 50%) + (0.40 * 20%) = 30% + 8% = 38%.",
+        "Since WACMR rises from 32% to 38%, Break-even Revenue (FC / WACMR) decreases."
+      ],
+      "commonMistake": "Assuming break-even revenue is independent of sales mix.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "multi-product",
+        "sales-mix",
+        "wacmr"
+      ]
+    },
+    {
+      "id": "m1-break-even-q07",
+      "module": "m1",
+      "topic": "margin-of-safety",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Bhiwadi Polymers projects annual revenue of ₹1.2 crore (₹1,20,00,000). The company calculates its break-even revenue as ₹75 lakh (₹75,00,000). What is its Margin of Safety in rupees?",
+      "answer": 4500000,
+      "check": "12000000 - 7500000",
+      "unit": "₹",
+      "hint": "Margin of Safety in rupees = Actual/Budgeted Revenue minus Break-even Revenue.",
+      "solutionSteps": [
+        "Margin of Safety (₹) = Projected Revenue minus Break-even Revenue.",
+        "Margin of Safety = ₹1,20,00,000 minus ₹75,00,000 = ₹45,00,000 (₹45 lakh)."
+      ],
+      "commonMistake": "Dividing break-even revenue by projected revenue.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "margin-of-safety",
+        "revenue-buffer"
+      ]
+    },
+    {
+      "id": "m1-break-even-q08",
+      "module": "m1",
+      "topic": "target-profit",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Kalinga Electric sells surge arrestors at ₹800 each with variable costs of ₹480 per unit. Fixed overheads total ₹32 lakh per year. To achieve an annual net profit after tax of ₹14 lakh at a corporate tax rate of 30%, how many units must be sold?",
+      "answer": 16250,
+      "check": "(3200000 + 1400000 / (1 - 0.30)) / contribution_margin(800, 480)",
+      "unit": "units",
+      "hint": "Pre-tax profit needed = Target PAT / (1 - 0.30) = ₹14 lakh / 0.70 = ₹20 lakh.",
+      "solutionSteps": [
+        "Target EBIT = ₹14,00,000 / (1 - 0.30) = ₹14,00,000 / 0.70 = ₹20,00,000.",
+        "Unit Contribution Margin = ₹800 minus ₹480 = ₹320.",
+        "Required Units = (₹32,00,000 + ₹20,00,000) / ₹320 = ₹52,00,000 / ₹320 = 16,250 units."
+      ],
+      "commonMistake": "Multiplying after-tax profit by (1 - 0.30) instead of dividing by (1 - 0.30).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "after-tax",
+        "target-profit",
+        "taxation"
+      ]
+    },
+    {
+      "id": "m1-break-even-q09",
+      "module": "m1",
+      "topic": "operating-leverage",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Company Alpha operates with high fixed automation costs and low variable costs. Company Beta relies on outsourced manual labour with low fixed costs and high variable costs. Both companies report identical total revenue and identical EBIT at their current production volume. Which statement correctly characterizes their risk-return profile?",
+      "options": [
+        "Alpha has higher DOL, enjoying higher profit growth in a boom but greater loss risk in a downturn",
+        "Beta has higher DOL because variable costs scale directly with production",
+        "Alpha has higher Margin of Safety because its unit contribution is higher",
+        "Both companies experience identical percentage changes in EBIT for any change in sales"
+      ],
+      "correctIndex": 0,
+      "hint": "DOL = Total Contribution / EBIT. Higher fixed costs mean higher contribution at the same EBIT.",
+      "solutionSteps": [
+        "Since EBIT = Contribution - Fixed Costs, at the same EBIT, the firm with higher fixed costs (Alpha) must have higher total contribution margin.",
+        "DOL = Contribution / EBIT. Because Alpha has higher contribution for the same EBIT, Alpha has a significantly higher DOL.",
+        "Higher DOL amplifies percentage swings in EBIT in both directions: dramatic profit expansion during growth, and severe loss exposure during demand declines."
+      ],
+      "commonMistake": "Confusing operating leverage with financial leverage or assuming identical EBIT implies identical cost risk.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "operating-leverage",
+        "cost-structure",
+        "risk-analysis"
+      ]
+    },
+    {
+      "id": "m1-break-even-q10",
+      "module": "m1",
+      "topic": "make-vs-buy",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An industrial facility is evaluating two manufacturing configurations. Line A (semi-automated) has annual fixed costs of ₹8 lakh and variable costs of ₹400 per unit. Line B (fully automated) has annual fixed costs of ₹26 lakh and variable costs of ₹175 per unit. At what annual production volume are total operating costs identical between the two lines?",
+      "answer": 8000,
+      "check": "(2600000 - 800000) / (400 - 175)",
+      "unit": "units",
+      "hint": "Cost indifference volume = Difference in Fixed Costs divided by Difference in Unit Variable Costs.",
+      "solutionSteps": [
+        "Cost Line A = ₹8,00,000 + 400 Q. Cost Line B = ₹26,00,000 + 175 Q.",
+        "Set them equal: 8,00,000 + 400 Q = 26,00,000 + 175 Q => 225 Q = 18,00,000.",
+        "Indifference Volume = ₹18,00,000 / ₹225 = 8,000 units."
+      ],
+      "commonMistake": "Subtracting fixed costs incorrectly or dividing by total variable cost rather than the difference.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "indifference-point",
+        "automation",
+        "capex"
+      ]
+    }
+  ]
+}

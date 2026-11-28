@@ -1,0 +1,86 @@
+{
+  "lesson": "m1-depreciation-inventory",
+  "module": "m1",
+  "cards": [
+    {
+      "id": "m1-depreciation-inventory-f01",
+      "topic": "depreciation-purpose",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the core accounting rationale for recording depreciation?",
+      "back": "Cost allocation under the matching principle: systematically allocating the historical cost of a tangible asset over the periods that benefit from its use. Depreciation does NOT reflect market resale value, nor does it accumulate cash."
+    },
+    {
+      "id": "m1-depreciation-inventory-f02",
+      "topic": "slm-formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for annual depreciation under the Straight-Line Method (SLM)?",
+      "back": "Annual Depreciation = (Cost - Residual Salvage Value) / Useful Economic Life. It produces an equal non-cash expense every period."
+    },
+    {
+      "id": "m1-depreciation-inventory-f03",
+      "topic": "wdv-formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for periodic depreciation under the Written Down Value (WDV) method?",
+      "back": "Depreciation in Year t = Opening Net Book Value * Depreciation Rate = Cost * (1 - r)^(t-1) * r. It front-loads depreciation into earlier years of the asset's life."
+    },
+    {
+      "id": "m1-depreciation-inventory-f04",
+      "topic": "companies-act-vs-it-act",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do the Companies Act 2013 and the Income Tax Act 1961 differ regarding depreciation for Indian companies?",
+      "back": "Companies Act (Schedule II) sets useful lives and component accounting for financial reporting. Income Tax Act (Section 32) mandates tax depreciation on 'Blocks of Assets' using statutory WDV rates. The difference creates Deferred Tax Assets (DTA) or Liabilities (DTL)."
+    },
+    {
+      "id": "m1-depreciation-inventory-f05",
+      "topic": "units-of-production",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for depreciation under the Units-of-Production (UOP) method?",
+      "back": "Depreciation = Actual Units Produced * [(Cost - Salvage Value) / Total Expected Lifetime Units]. Expense varies directly with operational throughput."
+    },
+    {
+      "id": "m1-depreciation-inventory-f06",
+      "topic": "asset-disposal-cfs",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How is a gain or loss on fixed asset disposal treated under the indirect Cash Flow Statement?",
+      "back": "Gain/Loss = Sale Proceeds - Net Book Value. Net profit includes this gain/loss. Under CFO, subtract gain (or add back loss) to avoid double counting; classify full cash sale proceeds as an investing cash inflow in CFI."
+    },
+    {
+      "id": "m1-depreciation-inventory-f07",
+      "topic": "ind-as-2-allowed-methods",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Which inventory cost flow formulas are permitted under Ind AS 2 / AS 2, and which is banned?",
+      "back": "Permitted: FIFO (First-In, First-Out) and Weighted Average Cost (WAC). Banned: LIFO (Last-In, First-Out) is strictly prohibited under Ind AS 2, Indian AS 2, and IFRS (IAS 2)."
+    },
+    {
+      "id": "m1-depreciation-inventory-f08",
+      "topic": "fifo-vs-wac-inflation",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "During periods of rising purchase prices (inflation), how does FIFO compare to Weighted Average on COGS, Net Income, and Ending Inventory?",
+      "back": "Under FIFO: COGS is lower (oldest, cheapest goods charged), Ending Inventory is higher (recent expensive goods retained), reported Net Income is higher, and income tax liability is higher."
+    },
+    {
+      "id": "m1-depreciation-inventory-f09",
+      "topic": "lower-of-cost-and-nrv",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is Net Realisable Value (NRV) under Ind AS 2 and how is inventory valued?",
+      "back": "NRV = Estimated Selling Price - Estimated Costs of Completion - Estimated Costs Necessary to Make the Sale. Inventory is valued on the Balance Sheet at min(Cost, NRV). Any excess of Cost over NRV is written off to P&L."
+    },
+    {
+      "id": "m1-depreciation-inventory-f10",
+      "topic": "ebitda-depreciation-neutrality",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why does switching from SLM to WDV have zero effect on EBITDA, but significant effect on EBIT, PAT, and ROA?",
+      "back": "EBITDA is calculated before subtracting depreciation and amortisation. EBIT and PAT decline in early years under WDV due to higher initial depreciation charges; ROA drops initially because PAT drops faster than the asset base."
+    }
+  ]
+}

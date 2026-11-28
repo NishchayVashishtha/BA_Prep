@@ -1,0 +1,336 @@
+---
+id: m2-sensitivity-football-field
+module: m2
+title: Sensitivity Tables & Football Field
+priority: P1
+estMinutes: 40
+prerequisites: ["m2-dcf-step-by-step", "m2-trading-comps"]
+days: []
+jd: "Build financial models and valuation analyses (DCF, comps)"
+summary: Master two-way sensitivity tables, probability-weighted scenarios, and the valuation football field to present robust, defended valuation ranges to investment committees.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Point estimates mislead**: A single target price (such as ₹742.35 per share) creates false precision; enterprise valuation is fundamentally probabilistic and sensitive to WACC and terminal assumptions.
+- **Two-way sensitivity tables**: The standard institutional format tests WACC against terminal growth rate $g$ (Gordon growth) or WACC against exit EV/EBITDA multiple, typically in a $3 \times 3$ or $5 \times 5$ matrix centered on the base case.
+- **Excel Data Tables vs formulas**: Excel's native Data Tables rely on the array function `TABLE(row_input, col_input)`. They freeze external viewers, fail to update in automated Python pipelines, and trigger severe recalculation lag when debt-interest circularity loops are present. Seasoned modelers often prefer dynamic formula grids.
+- **Sensitivity vs scenario analysis**: Sensitivity varies 1 or 2 isolated variables ceteris paribus; scenario analysis simultaneously alters multiple correlated operational drivers (revenue growth, EBITDA margin, capex, working capital) to model coherent Bull, Base, and Bear economic outcomes.
+- **Football field chart**: A floating horizontal bar chart synthesizing DCF (Gordon growth and exit multiple), public trading comps, precedent transactions, and 52-week trading ranges on a unified metric (Implied Equity Value per share or Enterprise Value).
+- **Core alignment rule**: Never mix Enterprise Value and Equity Value on the same football field axis; bridge all methodologies to the exact same unit.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson, you will be able to:
+
+- Construct two-way sensitivity tables for WACC versus terminal growth rate $g$ and WACC versus exit EV/EBITDA multiple.
+- Explain the technical limitations of Excel Data Tables in external viewers and manage the circularity risks created by dynamic interest schedules.
+- Structure three-point scenario analyses (Bull, Base, Bear) and compute probability-weighted expected share prices.
+- Synthesize intrinsic DCF valuations, trading comps, precedent transactions, and market benchmarks into an investment-grade football field visual.
+- Quantify implied control premiums from precedent transaction ranges relative to trading comps.
+- Defend a valuation range and justify a point recommendation in an investment committee or client pitch.
+- Articulate the appropriate valuation range width for high-growth startups versus mature cash-generative firms.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts prepare valuation memorandums and pitch decks for private equity sponsors, investment banking advisory engagements, and corporate boards. No sophisticated investment committee ever accepts a financial model that ends with a single point valuation. Managing directors and clients immediately ask: "What happens if cost of debt rises by 75 bps?", "How dependent is this valuation on the terminal exit multiple?", and "Where does our fundamental DCF sit relative to current market trading multiples and recent precedent deals?"
+
+Mastering two-way sensitivity grids and the valuation football field allows you to move from an Excel mechanic to a strategic advisor who can defend a valuation range, highlight the margin of safety, and pinpoint valuation consensus across competing methodologies.
+
+## L0 Intuition
+
+Imagine you are pricing an independent commercial property on Golf Course Road in Gurugram. 
+
+If an appraiser tells you, "This property is worth exactly ₹42,18,50,210", you should immediately distrust the number. Why? Because the property value depends on three volatile future variables: the rental escalation rate over the next ten years, the tenant renewal probability, and the prevailing commercial capitalization (cap) rate when you decide to sell.
+
+If market cap rates drift up from 7.5% to 8.5%, the building value drops by crores overnight. If prime office demand surges and rents grow at 8% rather than 5%, value increases substantially.
+
+A competent real estate analyst gives you a **two-way grid**:
+- On the vertical axis: capitalization rates (7.0%, 7.5%, 8.0%, 8.5%).
+- On the horizontal axis: rental growth rates (4.0%, 5.0%, 6.0%, 7.0%).
+
+This grid shows you the entire surface of potential outcomes. Next, the analyst draws a **football field chart** showing how that cash-flow range compares to what recent buildings sold for nearby (precedent transactions) and what REIT units are trading for on the NSE (public comps). You now see the full landscape, the margin of safety, and where the consensus valuation sits.
+
+<Callout type="hinglish" title="Ek line mein">
+Ek single valuation number hamesha galat hota hai; sensitivity table aur football field dikhate hain ki assumptions badalne par value ki range kahan se kahan tak swing karti hai.
+</Callout>
+
+## L1 Mechanics
+
+### 1. Two-way sensitivity tables: design and drivers
+
+In an unlevered DCF model, over 65% to 80% of total Enterprise Value typically resides in the Terminal Value (TV). Consequently, small shifts in WACC or terminal assumptions cause dramatic valuation swings.
+
+A standard two-way sensitivity table tests two primary inputs while keeping all explicit forecast cash flows constant:
+
+#### Table A: WACC vs Terminal Growth Rate ($g$)
+- **Row header**: WACC values centered on the base case (e.g., $10.0\%$, $11.0\%$, $12.0\%$).
+- **Column header**: Terminal growth rates ($g$) centered on the base case (e.g., $4.0\%$, $5.0\%$, $6.0\%$).
+- **Formula inside cell $(i, j)$**:
+  $$\text{TV}_n(i, j) = \frac{\text{FCFF}_n \times (1 + g_j)}{\text{WACC}_i - g_j}$$
+  $$\text{EV}(i, j) = \sum_{t=1}^n \frac{\text{FCFF}_t}{(1 + \text{WACC}_i)^t} + \frac{\text{TV}_n(i, j)}{(1 + \text{WACC}_i)^n}$$
+  $$\text{Implied Share Price}(i, j) = \frac{\text{EV}(i, j) - \text{Total Debt} + \text{Cash}}{\text{Diluted Shares}}$$
+
+<Callout type="alert" title="Mathematical boundary">
+In the Gordon Growth formula, WACC must be strictly greater than $g$. If $g \ge \text{WACC}$, the denominator becomes zero or negative, yielding nonsensical infinite or negative valuations. In Indian rupee models, long-run $g$ should not exceed long-run nominal GDP growth (typically 4% to 6%).
+</Callout>
+
+#### Table B: WACC vs Exit EV/EBITDA Multiple
+- **Row header**: WACC values centered on base case.
+- **Column header**: Exit EV/EBITDA multiples (e.g., 10.0x, 12.0x, 14.0x).
+- **Formula inside cell $(i, j)$**:
+  $$\text{TV}_n(i, j) = \text{EBITDA}_n \times \text{Multiple}_j$$
+  $$\text{EV}(i, j) = \sum_{t=1}^n \frac{\text{FCFF}_t}{(1 + \text{WACC}_i)^t} + \frac{\text{EBITDA}_n \times \text{Multiple}_j}{(1 + \text{WACC}_i)^n}$$
+
+### 2. Excel Data Tables vs formula equivalents and circularity pitfalls
+
+#### How Excel Data Tables work
+In Excel, an analyst selects a grid, clicks `Data -> What-If Analysis -> Data Table`, and inputs the row variable cell and column variable cell. Excel inserts an array formula:
+`TABLE(row_input, column_input)`
+
+#### The three major limitations
+1. **Recalculation lag**: Excel recalculates Data Tables by silently looping through the model once for every cell in the table. A $5 \times 5$ table recalculates the model 25 times. In complex models with dynamic debt schedules, this freezes the workbook. To mitigate this, analysts set Excel calculation to `Automatic except for data tables` (`F9` to update).
+2. **External viewer incompatibility**: Non-Excel environments (such as web viewers, Google Sheets, openpyxl, or custom Python analytics stacks) do not natively recalculate `{=TABLE()}` arrays. When sent to external clients or automated review systems, the table cells often display `#VALUE!` or outdated static numbers.
+3. **Circularity traps**: If your model features debt-interest circularity (where average debt determines interest expense, which determines net income, which determines cash generation, which in turn determines debt repayment), Excel's iterative calculation engine runs during table execution. If iterative settings are loose, the table can blow up into `#REF!` errors or converge on false circular balances.
+
+#### The dynamic formula alternative
+To build bulletproof, portable valuation models, experienced analysts replace the native `TABLE` feature with explicit cell formulas. By writing:
+`= ($B$10 * (1 + C$4)) / ($A5 - C$4)`
+or indexing explicit cash flow vectors directly, the sensitivity table evaluates instantaneously without triggering iterative loops and remains fully functional across all spreadsheet engines.
+
+### 3. Scenario analysis: multi-variable probability weighting
+
+While sensitivity analysis isolates individual variables ceteris paribus, real economic environments involve correlated shifts across multiple drivers. Scenario analysis evaluates distinct operational states:
+
+| Driver | Downside (Bear) Case | Base Case | Upside (Bull) Case |
+|---|---|---|---|
+| Revenue CAGR | Low (e.g., 8%) | Expected (e.g., 15%) | High (e.g., 22%) |
+| EBITDA Margin | Depressed (e.g., 14%) | Normal (e.g., 18%) | Expanded (e.g., 22%) |
+| Capex Intensity | High maintenance (6% of rev) | Planned (4% of rev) | Efficient (3% of rev) |
+| WACC | Higher risk spread (12.5%) | Standard (11.5%) | Lower risk spread (10.5%) |
+| Exit Multiple | De-rating (10.0x) | Baseline (13.0x) | Re-rating (16.0x) |
+| Assigned Probability | $p_{\text{bear}} = 20\%$ | $p_{\text{base}} = 55\%$ | $p_{\text{bull}} = 25\%$ |
+
+The **Expected Valuation** is the probability-weighted sum:
+$$\mathbb{E}[\text{Value}] = \sum_{k} p_k \times \text{Value}_k, \quad \text{where } \sum_k p_k = 100\%$$
+
+Scenario analysis provides the investment committee with concrete boundaries: "Under severe market competition, our downside share price is ₹340. Under anticipated market execution, our target is ₹595. With successful overseas expansion, value reaches ₹885."
+
+### 4. The Football Field chart: anatomy and synthesis
+
+A valuation football field is a horizontal floating bar chart that plots valuation ranges derived from multiple independent valuation methodologies side by side.
+
+```
+Valuation Football Field (₹ per share)
+Methodology                 [Min ------------- Max]           Median / Base
+-----------------------------------------------------------------------------
+52-Week Trading Range       |======[   Current: ₹440   ]======|   ₹465
+Public Trading Comps        |           |=====[ ₹500 ]=====|  |   ₹500
+Precedent Transactions      |                 |=====[ ₹575 ]==|   ₹575
+DCF - Exit Multiple         |        |=====[ ₹530 ]=====|     |   ₹530
+DCF - Gordon Growth         |       |======[ ₹530 ]======|    |   ₹530
+-----------------------------------------------------------------------------
+₹ / share                   400    450    500    550    600    650
+```
+
+#### Core methodologies plotted
+1. **52-Week Trading Range**: Shows where public equity markets have traded over the past year. Provides historical context and market sentiment anchors.
+2. **Public Trading Comps**: Derived from peer median multiples (EV/EBITDA, P/E). The bar typically spans the 25th percentile to the 75th percentile of peer multiples.
+3. **Precedent Transactions (M&A)**: Derived from multiples paid in past acquisitions of comparable businesses. This bar almost always sits higher than public trading comps because it includes a **control premium** and transaction synergies.
+4. **DCF (Exit Multiple)**: Intrinsic valuation range based on sensitivity across WACC (+/- 50 to 100 bps) and Exit Multiple (+/- 1.0x to 2.0x).
+5. **DCF (Gordon Growth)**: Intrinsic valuation range based on sensitivity across WACC (+/- 50 to 100 bps) and Terminal Growth Rate $g$ (+/- 50 bps).
+
+#### The cardinal rule of football fields
+**All bars must be plotted on the exact same metric.**
+A common junior mistake is plotting Enterprise Value for trading comps on the same axis as Equity Value per share for DCF. The entire chart must be calibrated to either:
+- **Implied Equity Value per Share (₹/share)**: Preferred for listed equity research, public M&A, and board presentations.
+- **Enterprise Value (₹ crore)**: Preferred for private equity acquisitions and debt financing assessments.
+
+### 5. Interpreting and pitching the valuation range
+
+When presenting to an investment committee or M&A client:
+- **Identify the overlap zone ("Sweet Spot")**: Look at where the fundamental DCF ranges and the public trading comps intersect (e.g., ₹490 to ₹540). This represents the defensible valuation band.
+- **Quantify the control premium**:
+  $$\text{Control Premium \%} = \frac{\text{Precedent Multiple Median} - \text{Trading Multiple Median}}{\text{Trading Multiple Median}} \times 100$$
+- **Determine the Margin of Safety**: If the company trades at ₹440 while the conservative lower bound of the DCF is ₹480 and the base case is ₹530, the stock offers an attractive 20% upside with downside protection.
+- **Provide a defended point recommendation**: Never stop at "the range is ₹480 to ₹580". Formulate an answer-first thesis: *"We recommend bidding at ₹515 per share, anchored to the intersection of peer EV/EBITDA multiples and our base-case DCF, leaving a 15% synergy buffer below precedent transaction levels."*
+
+## L2 Worked examples
+
+### Worked Example 1: Two-way DCF sensitivity table (WACC vs Gordon Growth $g$)
+
+<WorkedExample title="Two-way sensitivity table for an Indian solar IPP" time="4 min" difficulty="medium">
+
+**Problem**:
+Vayu Clean Energy Ltd operates 250 MW of solar capacity in Rajasthan with long-term Power Purchase Agreements (PPAs). An analyst models 5 years of explicit unlevered free cash flows (FCFF in ₹ crore):
+- Year 1: ₹50.0 cr
+- Year 2: ₹60.0 cr
+- Year 3: ₹70.0 cr
+- Year 4: ₹80.0 cr
+- Year 5: ₹90.0 cr
+
+Balance sheet inputs:
+- Total Debt = ₹450.0 cr, Cash = ₹100.0 cr (Net Debt = ₹350.0 cr).
+- Diluted Shares = 5.0 cr shares.
+
+Base case assumptions: $\text{WACC} = 11.0\%$ ($0.11$), Terminal Growth Rate $g = 5.0\%$ ($0.05$).
+
+1. Compute Base Case Terminal Value ($\text{TV}_5$), Enterprise Value (EV), and Implied Share Price (₹/share).
+2. Construct a $3 \times 3$ sensitivity table for Implied Share Price across WACC of 10.0%, 11.0%, and 12.0%, and $g$ of 4.0%, 5.0%, and 6.0%.
+
+**Step-by-step solution**:
+
+**Step 1: Compute Base Case Terminal Value**:
+$$\text{TV}_5 = \frac{\text{FCFF}_5 \times (1 + g)}{\text{WACC} - g} = \frac{90.0 \times (1 + 0.05)}{0.11 - 0.05} = \frac{94.50}{0.06} = 1575.00\text{ crore}$$
+
+**Step 2: Discount cash flows to Enterprise Value**:
+$$\text{PV}(\text{Explicit FCFF}) = \frac{50}{1.11^1} + \frac{60}{1.11^2} + \frac{70}{1.11^3} + \frac{80}{1.11^4} + \frac{90}{1.11^5}$$
+$$= 45.05 + 48.70 + 51.18 + 52.69 + 53.41 = 251.03\text{ crore}$$
+$$\text{PV}(\text{TV}_5) = \frac{1575.00}{1.11^5} = \frac{1575.00}{1.685058} = 934.69\text{ crore}$$
+$$\text{EV} = 251.03 + 934.69 = 1185.72\text{ crore}$$
+
+**Step 3: Bridge EV to Implied Share Price**:
+$$\text{Equity Value} = \text{EV} - \text{Debt} + \text{Cash} = 1185.72 - 450.0 + 100.0 = 835.72\text{ crore}$$
+$$\text{Implied Share Price} = \frac{835.72}{5.0} = ₹167.14\text{ per share}$$
+
+**Step 4: Compute the Two-Way Sensitivity Grid**:
+Applying the same formulas across WACC and $g$:
+
+| WACC \ $g$ | 4.0% | 5.0% (Base) | 6.0% |
+|---|---|---|---|
+| **10.0%** | ₹175.36 | ₹216.34 | ₹277.81 |
+| **11.0% (Base)** | ₹138.91 | **₹167.14** | ₹206.67 |
+| **12.0%** | ₹111.62 | ₹132.05 | ₹159.28 |
+
+Notice that moving from the conservative corner (WACC 12%, $g$ 4%) to the aggressive corner (WACC 10%, $g$ 6%) causes the implied share price to jump from ₹111.62 to ₹277.81—a 149% increase.
+
+<Result expr="round(implied_price(dcf_ev(0.11, [50, 60, 70, 80, 90], tv_gordon(90, 0.11, 0.05)), 450, 100, 5), 2)" value={167.14} unit="₹" />
+
+<Result expr="round(implied_price(dcf_ev(0.10, [50, 60, 70, 80, 90], tv_gordon(90, 0.10, 0.06)), 450, 100, 5), 2)" value={277.81} unit="₹" />
+
+</WorkedExample>
+
+### Worked Example 2: Probability-weighted scenario analysis
+
+<WorkedExample title="Scenario analysis for an Indian enterprise SaaS company" time="3 min" difficulty="medium">
+
+**Problem**:
+Aakash Infotech Ltd is an enterprise cloud software provider with 2.0 crore diluted shares. An analyst establishes three comprehensive operating scenarios for Year 5:
+
+- **Base Case (50% probability)**:
+  - PV of 5-year explicit FCFF: ₹420.0 cr
+  - Year 5 EBITDA: ₹110.0 cr, Exit EV/EBITDA multiple: 14.0x
+  - WACC: 11.5%, Net Debt: ₹120.0 cr
+- **Upside / Bull Case (25% probability)**:
+  - PV of 5-year explicit FCFF: ₹540.0 cr
+  - Year 5 EBITDA: ₹135.0 cr, Exit EV/EBITDA multiple: 16.0x
+  - WACC: 10.5%, Net Debt: ₹80.0 cr (higher operational cash generation)
+- **Downside / Bear Case (25% probability)**:
+  - PV of 5-year explicit FCFF: ₹310.0 cr
+  - Year 5 EBITDA: ₹85.0 cr, Exit EV/EBITDA multiple: 11.0x
+  - WACC: 12.5%, Net Debt: ₹150.0 cr (working capital strain)
+
+Compute the implied share price under each scenario and the probability-weighted expected share price.
+
+**Step-by-step solution**:
+
+**Step 1: Compute Base Case Share Price**:
+$$\text{TV}_5 = 110.0 \times 14.0 = 1540.0\text{ cr}$$
+$$\text{PV}(\text{TV}_5) = \frac{1540.0}{(1 + 0.115)^5} = \frac{1540.0}{1.72335} = 893.61\text{ cr}$$
+$$\text{EV} = 420.0 + 893.61 = 1313.61\text{ cr}$$
+$$\text{Implied Price}_{\text{base}} = \frac{1313.61 - 120.0}{2.0} = \frac{1193.61}{2.0} = ₹596.80\text{ per share}$$
+
+**Step 2: Compute Bull Case Share Price**:
+$$\text{TV}_5 = 135.0 \times 16.0 = 2160.0\text{ cr}$$
+$$\text{PV}(\text{TV}_5) = \frac{2160.0}{(1 + 0.105)^5} = \frac{2160.0}{1.64745} = 1311.12\text{ cr}$$
+$$\text{EV} = 540.0 + 1311.12 = 1851.12\text{ cr}$$
+$$\text{Implied Price}_{\text{bull}} = \frac{1851.12 - 80.0}{2.0} = \frac{1771.12}{2.0} = ₹885.56\text{ per share}$$
+
+**Step 3: Compute Bear Case Share Price**:
+$$\text{TV}_5 = 85.0 \times 11.0 = 935.0\text{ cr}$$
+$$\text{PV}(\text{TV}_5) = \frac{935.0}{(1 + 0.125)^5} = \frac{935.0}{1.80203} = 518.86\text{ cr}$$
+$$\text{EV} = 310.0 + 518.86 = 828.86\text{ cr}$$
+$$\text{Implied Price}_{\text{bear}} = \frac{828.86 - 150.0}{2.0} = \frac{678.86}{2.0} = ₹339.43\text{ per share}$$
+
+**Step 4: Compute Probability-Weighted Expected Share Price**:
+$$\mathbb{E}[\text{Price}] = (0.50 \times 596.80) + (0.25 \times 885.56) + (0.25 \times 339.43)$$
+$$= 298.40 + 221.39 + 84.86 = ₹604.65\text{ per share}$$
+
+<Result expr="round(expected_value([(420 + 110*14/(1.115**5) - 120)/2, (540 + 135*16/(1.105**5) - 80)/2, (310 + 85*11/(1.125**5) - 150)/2], [0.50, 0.25, 0.25]), 2)" value={604.65} unit="₹" />
+
+</WorkedExample>
+
+### Worked Example 3: Synthesizing a football field chart and control premium
+
+<WorkedExample title="Valuation synthesis and control premium for Tarun Logistics" time="3 min" difficulty="easy">
+
+**Problem**:
+Tarun Logistics Ltd is preparing for an institutional investment round. An analyst summarizes five valuation ranges on an Implied Equity Value per share basis:
+1. 52-Week Trading Range: ₹420 – ₹510 per share (Current market price: ₹440)
+2. Public Trading Comps (EV/EBITDA 25th to 75th percentile): ₹460 – ₹540 per share (Median: ₹500)
+3. Precedent M&A Transactions: ₹530 – ₹620 per share (Median: ₹575)
+4. DCF - Exit Multiple: ₹490 – ₹570 per share (Base case: ₹530)
+5. DCF - Gordon Growth: ₹480 – ₹580 per share (Base case: ₹530)
+
+Calculate:
+1. The implied control premium percentage reflected in precedent transactions relative to public trading comps.
+2. The implied upside percentage from the current trading price (₹440) to the DCF base case (₹530).
+
+**Step-by-step solution**:
+
+**Step 1: Compute the implied control premium**:
+$$\text{Control Premium \%} = \frac{\text{Precedent Median} - \text{Trading Comps Median}}{\text{Trading Comps Median}} \times 100$$
+$$= \frac{575 - 500}{500} \times 100 = \frac{75}{500} \times 100 = 15.0\%$$
+
+**Step 2: Compute upside from current price to DCF base target**:
+$$\text{Upside \%} = \frac{\text{DCF Base Target} - \text{Current Price}}{\text{Current Price}} \times 100$$
+$$= \frac{530 - 440}{440} \times 100 = \frac{90}{440} \times 100 = 20.45\%$$
+
+The consensus overlap between public comps (₹460–₹540) and intrinsic DCF (₹490–₹570) forms an institutional target zone of ₹490 to ₹540 per share.
+
+<Result expr="round(pct_change(500, 575), 2)" value={15} unit="%" />
+
+<Result expr="round(pct_change(440, 530), 2)" value={20.45} unit="%" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Mixing Enterprise Value and Equity Value on the football field**: Plotting an EV range (e.g., ₹2,500 cr to ₹3,200 cr) on the same horizontal axis as an Equity Value per share range (e.g., ₹450 to ₹600) makes the chart meaningless. Bridge every methodology to the exact same metric before graphing.
+- **Treating sensitivity analysis as scenario analysis**: Changing WACC from 11% to 12% in isolation is a sensitivity test. It is not a scenario. A true scenario analysis pairs a higher discount rate with lower revenue growth, margin compression, and multiple de-rating.
+- **Setting terminal growth $g$ greater than or equal to WACC**: This produces mathematical singularities (zero or negative denominators). In Indian valuations, always verify that $g$ sits comfortably below WACC and at or below long-run nominal GDP growth (4%–6%).
+- **Hardcoding Data Table headers disconnected from model cells**: If the top-left cell of an Excel Data Table references a static number rather than the model's output formula, the entire table generates flat, erroneous duplicates across all rows.
+- **Neglecting the impact of circularity on Data Table calculation**: Running native Data Tables in models with dynamic interest circularities without setting Excel to `Automatic except Data Tables` can crash Excel or lock models into slow, non-convergent calculation loops.
+- **Delivering un-actionable valuation bands**: Giving an investment committee a range of ₹200 to ₹900 per share (+/- 65%) signals that the analyst does not understand the business. Institutional ranges should typically span +/- 10% to 15% for mature companies and +/- 20% to 25% for high-growth firms.
+
+## Practice questions
+
+<PracticeSet lesson="m2-sensitivity-football-field" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m2-sensitivity-football-field" />
+
+## L3 Interview angle
+
+In valuation and financial modeling interviews, senior bankers and consultants test whether you understand valuation as a decision-making framework rather than a mechanical spreadsheet exercise.
+
+Typical interview prompts include:
+- *"Walk me through the football field chart you prepared for your deal. Why did your precedent transactions bar sit above trading comps?"*
+- *"If your DCF valuation gives ₹500 to ₹750, how do you pitch a concrete offer to the client board?"*
+- *"What happens to an Excel Data Table if the user opens the file in Google Sheets or Python, and how would you build a formula equivalent?"*
+
+<InterviewAngle lesson="m2-sensitivity-football-field" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "damodaran-online", note: "Valuation Inputs, Terminal Value Mechanics, and Probabilistic Approaches" },
+  { link: "wall-street-prep", note: "Financial Modeling and Sensitivity Table Design" },
+  { link: "macabacus", note: "Valuation Football Field Chart Architecture and Presentation" },
+  { link: "cfi-resources", note: "Scenario and Sensitivity Analysis Best Practices in Financial Modeling" }
+]} />

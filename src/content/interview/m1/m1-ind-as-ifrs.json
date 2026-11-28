@@ -1,0 +1,68 @@
+{
+  "lesson": "m1-ind-as-ifrs",
+  "module": "m1",
+  "questions": [
+    {
+      "id": "m1-ind-as-ifrs-i01",
+      "category": "technical",
+      "question": "Walk me through how the transition to Ind AS 116 affects a company's Income Statement, Balance Sheet, and Statement of Cash Flows. Does it create real cash value?",
+      "whatInterviewerIsTesting": "Tests whether you understand the mechanical linkages across all three statements and recognize that accounting changes do not alter underlying economic cash generation.",
+      "modelAnswer": "Ind AS 116 brings all operating leases onto the balance sheet for lessees. On the Balance Sheet, a Right-of-Use (ROU) Asset and a Lease Liability are recognised, increasing gross debt and net debt. On the Income Statement, operating lease rent is eliminated from operating expenses and replaced with ROU depreciation and lease interest. Consequently, reported EBITDA expands by the full rental expense, EBIT increases slightly or remains similar, but Profit Before Tax is lower in early years because lease interest is front-loaded. On the Cash Flow Statement, total net cash flow is unchanged, but reported Operating Cash Flow (CFO) increases because the principal repayment portion moves to Financing Cash Flow (CFF). It creates zero incremental economic cash flow—it is purely a classification and balance-sheet recognition change.",
+      "followUps": [
+        {
+          "q": "Why is Profit Before Tax (PBT) lower in the initial years of a lease under Ind AS 116 compared to straight-line rent?",
+          "a": "Depreciation is straight-line, but lease interest is calculated on a high opening lease liability. In early years, Interest plus Depreciation exceeds the flat contractual rent payment. In later years, interest declines, reversing this effect."
+        },
+        {
+          "q": "What happens to the company's Interest Coverage ratio post-Ind AS 116?",
+          "a": "Interest coverage (EBIT / Finance Costs) declines significantly. While EBIT rises slightly because only ROU depreciation is deducted above EBIT, total finance costs jump due to the inclusion of lease liability interest."
+        }
+      ],
+      "commonMistakes": [
+        "Believing Ind AS 116 creates operational cash generation or improves liquidity.",
+        "Forgetting that lease principal cash outflows move to Financing Activities (CFF)."
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "m1-ind-as-ifrs-i02",
+      "category": "technical",
+      "question": "Why does Ind AS 116 make EV/EBITDA peer benchmarking dangerous when comparing pre-2019 data or international peers? How do consulting analysts normalize for this?",
+      "whatInterviewerIsTesting": "Tests your ability to spot valuation traps created by differing accounting regimes and adjust multiples to maintain like-for-like comparability in M&A comps.",
+      "modelAnswer": "Post-Ind AS 116, EBITDA is inflated because rental expense is removed. If an analyst compares a post-Ind AS 116 company with an unadjusted peer or historical pre-FY20 data using standard EV/EBITDA, the comparison is distorted. In particular, if an analyst uses post-116 EBITDA in the denominator but forgets to include lease liabilities in Enterprise Value (EV = Market Cap + Bank Debt + Lease Liabilities - Cash), the post-116 company appears artificially cheap. To normalize for this, analysts use one of two methods: either convert both companies to an EBITDAR basis (EBITDA before Rent) and compare EV / EBITDAR, or capitalise the peer's operating leases onto its balance sheet using discounted lease commitments to align both EV and EBITDA on a post-116 basis.",
+      "followUps": [
+        {
+          "q": "What is EBITDAR and in which industries is it most commonly used?",
+          "a": "EBITDAR stands for Earnings Before Interest, Taxes, Depreciation, Amortisation, and Rent. It is standard in retail, airlines, restaurants, and hotels to neutralise the capital decision between leasing and owning property."
+        },
+        {
+          "q": "If two identical retail companies both have ₹100 cr EBITDA under old rules, but Company A leases all stores while Company B owns all stores, what happens post-Ind AS 116?",
+          "a": "Company A's EBITDA jumps because its store rent is removed, while Company B's EBITDA remains ₹100 cr. Without adding lease liabilities to Company A's EV, an analyst would mistakenly conclude Company A is trading at a cheaper valuation multiple."
+        }
+      ],
+      "commonMistakes": [
+        "Dividing pre-Ind AS 116 EV by post-Ind AS 116 EBITDA, which understates valuation.",
+        "Not knowing how EBITDAR is defined or applied in peer benchmarking."
+      ],
+      "priority": "P2"
+    },
+    {
+      "id": "m1-ind-as-ifrs-i03",
+      "category": "case",
+      "question": "During financial due diligence on an Indian retail chain, you observe that EBITDA margin expanded from 12% to 19% between FY19 and FY20, while revenue grew only 6%. The deal team suspects massive operating leverage. How would you test this?",
+      "whatInterviewerIsTesting": "Assesses commercial due diligence instincts and the ability to isolate accounting changes from genuine operational performance.",
+      "modelAnswer": "My primary hypothesis is that the 700 bps EBITDA margin expansion was driven by the statutory transition to Ind AS 116 (effective FY20 for Phase II entities) rather than organic operating leverage. For a retail chain with heavy store leases, capitalising leases removes rent from opex and shifts it to D&A and finance costs. To test this: 1. Review the transition notes in the FY20 annual report and quantify the exact lease rent eliminated from operating expenses. 2. Calculate pre-Ind AS 116 like-for-like EBITDA by subtracting store rent, or evaluate the EBITDAR margin across both years. 3. Check the balance sheet for the appearance of ROU assets and lease liabilities. 4. Verify store-level operating metrics (same-store sales growth, sales per square foot, gross margin). If store metrics are flat, the margin expansion is entirely an accounting illusion.",
+      "followUps": [
+        {
+          "q": "What pattern would you expect to see on the Cash Flow Statement across FY19 and FY20 to confirm this hypothesis?",
+          "a": "Operating cash flow (CFO) will show a sudden increase in FY20, accompanied by a new financing cash outflow (CFF) for lease liability principal repayment."
+        }
+      ],
+      "commonMistakes": [
+        "Crediting management with operational turnaround without checking accounting transition timelines.",
+        "Failing to review unit economics (sales per sq ft, gross margin) alongside headline financial statements."
+      ],
+      "priority": "P2"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "lesson": "m3-ma-framework",
+  "module": "m3",
+  "cards": [
+    {
+      "id": "m3-ma-framework-f01",
+      "topic": "five-pillars",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What are the 5 core pillars of an end-to-end M&A evaluation framework?",
+      "back": "1) Strategic Fit & Rationale, 2) Standalone Valuation, 3) Synergy Sizing & Haircuts, 4) Deal Financing & EPS Accretion/Dilution, and 5) Post-Merger Integration (PMI) Execution."
+    },
+    {
+      "id": "m3-ma-framework-f02",
+      "topic": "maximum-bid",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the formula for the maximum justifiable bid in an acquisition?",
+      "back": "Maximum Justifiable Bid = Standalone Target Value + PV of Net Post-Tax Synergies. Paying more than this triggers the Winner's Curse and destroys shareholder value."
+    },
+    {
+      "id": "m3-ma-framework-f03",
+      "topic": "synergy-haircuts",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What are the standard haircut rules for cost synergies vs revenue synergies?",
+      "back": "Cost synergies: 15% to 30% haircut (to cover restructuring, severance, and operational friction). Revenue synergies: 50% to 70% haircut (or excluded completely from base valuation due to customer churn and execution uncertainty)."
+    },
+    {
+      "id": "m3-ma-framework-f04",
+      "topic": "accretion-stock-rule",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the fast screening rule for EPS accretion in a 100% stock deal?",
+      "back": "Acquirer Standalone P/E > Target Effective Acquisition P/E implies immediately EPS accretive (pre-synergies). If Acquirer P/E < Target P/E, the deal is dilutive unless bridged by synergies."
+    },
+    {
+      "id": "m3-ma-framework-f05",
+      "topic": "accretion-debt-rule",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the fast screening rule for EPS accretion in a 100% debt-financed deal?",
+      "back": "Target Earnings Yield (1 / Acquisition P/E) > Acquirer After-Tax Cost of Debt [i × (1 - t)] implies immediately EPS accretive."
+    },
+    {
+      "id": "m3-ma-framework-f06",
+      "topic": "accretion-vs-value",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why is short-term EPS accretion not equivalent to shareholder value creation?",
+      "back": "A deal can be EPS accretive via cheap debt or an inflated stock price, but true economic value is created only if Return on Invested Capital (ROIC) exceeds the transaction cost of capital (WACC)."
+    },
+    {
+      "id": "m3-ma-framework-f07",
+      "topic": "sebi-open-offer",
+      "deck": "numbers",
+      "priority": "P1",
+      "front": "Under SEBI SAST Regulations, what stake triggers a mandatory open offer, and for what minimum percentage?",
+      "back": "Acquiring 25% or more of voting rights triggers a mandatory Open Offer to public shareholders for at least 26% of the target company's total voting capital."
+    },
+    {
+      "id": "m3-ma-framework-f08",
+      "topic": "winner-curse",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the 'Winner's Curse' in M&A, and how is it prevented?",
+      "back": "Winning an auction by paying an acquisition premium greater than the PV of net synergies, transferring 100%+ of value to the seller. Prevented by establishing a strict bid ceiling and applying conservative synergy haircuts."
+    }
+  ]
+}

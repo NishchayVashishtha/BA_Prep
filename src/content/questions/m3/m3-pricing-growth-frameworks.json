@@ -1,0 +1,510 @@
+{
+  "lesson": "m3-pricing-growth-frameworks",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-pricing-growth-frameworks-p01",
+      "module": "m3",
+      "topic": "pricing-approaches",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which pricing methodology establishes price primarily based on the quantifiable financial gains and operational cost savings delivered to the customer relative to the next-best alternative?",
+      "options": [
+        "Cost-plus pricing",
+        "Competitor-parity pricing",
+        "Value-based pricing (Economic Value to Customer)",
+        "Penetration volume discounting"
+      ],
+      "correctIndex": 2,
+      "hint": "Consider which method evaluates the customer's total cost of ownership and economic utility ceiling.",
+      "solutionSteps": [
+        "Cost-plus sets a price floor based on internal costs and markup.",
+        "Competitor-based pricing indexes against prevailing market prices.",
+        "Value-based pricing (EVC) prices products based on the economic value, operating cost savings, and revenue enhancement delivered to the customer relative to alternatives."
+      ],
+      "commonMistake": "Confusing competitor-based pricing with value-based pricing; competitor pricing uses peer prices as a benchmark, whereas value-based pricing quantifies the customer's incremental surplus.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["pricing-logics", "evc", "value-based"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p02",
+      "module": "m3",
+      "topic": "cost-plus",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A contract packaging manufacturer incurs total unit production costs (raw materials, packaging, direct labour, and allocated factory overhead) of **₹400** per unit. Management requires a **25% markup on cost**. What should the unit selling price be (in ₹)?",
+      "answer": 500,
+      "check": "400 * (1 + 0.25)",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Markup on cost multiplies unit cost by (1 + markup percentage).",
+      "solutionSteps": [
+        "Identify unit cost = ₹400.",
+        "Markup amount = 25% of ₹400 = ₹100.",
+        "Unit selling price = ₹400 + ₹100 = ₹500."
+      ],
+      "commonMistake": "Confusing markup on cost with gross margin on sales (a 25% margin on selling price would yield ₹400 / 0.75 = ₹533.33).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["cost-plus", "markup", "unit-economics"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p03",
+      "module": "m3",
+      "topic": "evc-pricing",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A B2B enterprise software company is pricing an automated compliance platform against the market incumbent. The incumbent software costs **₹5.0 lakh** over a 3-year licence. The new platform provides **₹12.0 lakh** in staff productivity savings and **₹3.0 lakh** in avoided audit penalty risks over 3 years, but requires **₹2.0 lakh** in one-time employee onboarding and training. If the company prices its platform to capture **30%** of net differentiation value, what is the 3-year licence price (in ₹ lakh)?",
+      "answer": 8.9,
+      "check": "5.0 + 0.30 * (12.0 + 3.0 - 2.0)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Compute net differentiation value first: positive savings minus negative onboarding costs. Then add 30% of that to the reference price.",
+      "solutionSteps": [
+        "Positive differentiation = ₹12.0 lakh (productivity) + ₹3.0 lakh (penalty savings) = ₹15.0 lakh.",
+        "Negative differentiation = ₹2.0 lakh (training cost).",
+        "Net differentiation value = ₹15.0 lakh - ₹2.0 lakh = ₹13.0 lakh.",
+        "Value captured by vendor = 30% of ₹13.0 lakh = ₹3.9 lakh.",
+        "Final price = Reference price (₹5.0 lakh) + ₹3.9 lakh = ₹8.9 lakh."
+      ],
+      "commonMistake": "Adding 30% of total EVC (₹18.0 lakh) instead of 30% of incremental net differentiation value, or forgetting to subtract negative onboarding costs.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["evc", "value-based", "b2b-pricing"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p04",
+      "module": "m3",
+      "topic": "break-even-volume",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A specialty chemicals firm sells an industrial solvent for **₹200** per litre with unit variable costs of **₹120** per litre. The firm is considering increasing the price by **15%** to **₹230** per litre. What is the break-even percentage volume change (% $\\Delta Q_{BE}$)? Enter your answer as a negative percentage rounded to two decimal places.",
+      "answer": -27.27,
+      "check": "round(- (30.0 / (80.0 + 30.0)) * 100, 2)",
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "Use the formula: % dQ_BE = - dP / (New Unit Contribution). Initial contribution is ₹200 - ₹120 = ₹80.",
+      "solutionSteps": [
+        "Initial unit contribution: CM_0 = ₹200 - ₹120 = ₹80.",
+        "Price change: dP = ₹230 - ₹200 = ₹30 (a 15% increase).",
+        "New unit contribution: CM_new = ₹80 + ₹30 = ₹110.",
+        "Break-even volume change: % dQ_BE = - (dP / CM_new) = - (30 / 110) * 100 = -27.27%."
+      ],
+      "commonMistake": "Dividing the price change by the old contribution margin (₹80) rather than the new contribution margin (₹110), yielding -37.5% instead of -27.27%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["break-even", "volume-change", "elasticity"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p05",
+      "module": "m3",
+      "topic": "break-even-volume",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A consumer goods brand sells a premium shampoo for **₹100** per pack with unit variable costs of **₹60** per pack. To boost retail market share, the sales director proposes a **10% price discount** (reducing price to ₹90). What percentage volume increase is required just to break even on total contribution? Enter your answer as a positive percentage rounded to two decimal places.",
+      "answer": 33.33,
+      "check": "round(- (-10.0 / (40.0 - 10.0)) * 100, 2)",
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "Unit contribution drops from ₹40 to ₹30. Use % dQ_BE = - dP / (CM_new).",
+      "solutionSteps": [
+        "Initial unit contribution: CM_0 = ₹100 - ₹60 = ₹40.",
+        "Price change: dP = -₹10 (a 10% cut).",
+        "New unit contribution: CM_new = ₹40 - ₹10 = ₹30.",
+        "Break-even volume change: % dQ_BE = - (-10 / 30) * 100 = +33.33%."
+      ],
+      "commonMistake": "Assuming a 10% price cut only requires a 10% volume increase. Because contribution margin is 40%, unit margin drops by 25%, requiring a 33.33% volume jump.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["break-even", "discounting", "contribution-margin"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p06",
+      "module": "m3",
+      "topic": "ansoff-matrix",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A successful Bangalore-based quick-service cloud kitchen chain decides to expand its existing menu of regional biryanis and rolls into Tier-2 cities such as Indore, Bhopal, and Lucknow. Under the Ansoff Matrix, which growth strategy does this represent?",
+      "options": [
+        "Market Penetration",
+        "Market Development",
+        "Product Development",
+        "Unrelated Diversification"
+      ],
+      "correctIndex": 1,
+      "hint": "The product remains the same, but the geographic customer base is entirely new.",
+      "solutionSteps": [
+        "Ansoff Matrix categorizes growth along two dimensions: Product (existing vs new) and Market (existing vs new).",
+        "The food menu is existing.",
+        "The geographic customer market (Tier-2 cities) is new.",
+        "Existing Product + New Market = Market Development."
+      ],
+      "commonMistake": "Selecting Market Penetration, which would involve growing market share within existing Bangalore locations rather than entering new cities.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["ansoff-matrix", "growth-strategy", "geographic-expansion"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p07",
+      "module": "m3",
+      "topic": "price-elasticity",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An analyst models the demand for an FMCG snack brand with an estimated price elasticity of demand of **-1.5**. If the brand raises its retail price by **8%**, what is the projected percentage change in unit sales volume?",
+      "options": [
+        "-12.0%",
+        "-8.0%",
+        "-5.33%",
+        "+12.0%"
+      ],
+      "correctIndex": 0,
+      "check": "-1.5 * 8.0",
+      "hint": "Price elasticity of demand equals percentage change in quantity divided by percentage change in price.",
+      "solutionSteps": [
+        "Formula: Elasticity = % dQ / % dP.",
+        "Rearranging: % dQ = Elasticity * % dP.",
+        "% dQ = -1.5 * 8% = -12.0%."
+      ],
+      "commonMistake": "Dividing the price change by elasticity (8 / -1.5 = -5.33%) instead of multiplying.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["elasticity", "pricing-sensitivity", "demand"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p08",
+      "module": "m3",
+      "topic": "saas-pricing",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A B2B SaaS company has **500 enterprise customers** paying an annual subscription of **₹10.0 lakh** each (ARR = ₹50.0 crore). Direct variable customer serving costs are **₹2.0 lakh** per customer (80% gross margin). Annual fixed overheads are **₹20.0 crore**, yielding current EBITDA of ₹20.0 crore. The management executes a **20% price increase** to **₹12.0 lakh**. Annual customer churn rises from 4% to **9%** (meaning 45 customers leave and 455 remain). Calculate the new annual EBITDA (in ₹ crore).",
+      "answer": 25.5,
+      "check": "round((455 * (12.0 - 2.0) / 100) - 20.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Compute new revenue from 455 customers at ₹12.0 lakh, subtract variable costs (455 × ₹2.0 lakh), and then subtract fixed costs of ₹20.0 crore.",
+      "solutionSteps": [
+        "Remaining customers = 500 * (1 - 0.09) = 455 customers.",
+        "New unit contribution per customer = ₹12.0 lakh - ₹2.0 lakh = ₹10.0 lakh.",
+        "Total gross contribution = 455 * ₹10.0 lakh = ₹4,550 lakh = ₹45.5 crore.",
+        "New EBITDA = Total contribution - Fixed overheads = ₹45.5 crore - ₹20.0 crore = ₹25.5 crore."
+      ],
+      "commonMistake": "Applying variable costs to all 500 original customers rather than the 455 active customers, or forgetting to subtract fixed overheads.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["saas-pricing", "churn", "ebitda-impact"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p09",
+      "module": "m3",
+      "topic": "prioritization-matrix",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a growth opportunity prioritization workshop, a proposed digital transformation initiative is sized to have **high top-line potential** but faces **low feasibility** due to complex legacy IT architecture and uncertain regulatory approvals. According to the 2x2 Impact vs Feasibility matrix, how should management treat this initiative?",
+      "options": [
+        "Execute immediately in Month 1 as a quick win",
+        "Deprioritise and discard permanently as an operational distraction",
+        "Treat as a strategic bet: stage-gate with a proof-of-concept pilot to de-risk before committing full capital",
+        "Delegate entirely to junior staff as a low-touch fill-in"
+      ],
+      "correctIndex": 2,
+      "hint": "High impact makes it too valuable to abandon, but low feasibility requires risk mitigation before full-scale investment.",
+      "solutionSteps": [
+        "The 2x2 Impact vs Feasibility matrix categorizes initiatives into Quick Wins (High/High), Strategic Bets (High Impact/Low Feasibility), Fill-ins (Low Impact/High Feasibility), and Distractions (Low/Low).",
+        "High Impact / Low Feasibility initiatives are 'Strategic Bets'.",
+        "They should not be deployed with full capital immediately, nor should they be discarded. Best practice is to stage-gate them with discovery sprints and proof-of-concept pilots to systematically resolve feasibility bottlenecks."
+      ],
+      "commonMistake": "Discarding high-impact ideas simply because current feasibility is low, rather than designing stage-gated pilots to de-risk them.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["prioritization", "2x2-matrix", "feasibility"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p10",
+      "module": "m3",
+      "topic": "growth-roadmap",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A regional lifestyle retailer generates **₹150.0 crore** in baseline revenue. The CEO mandates a **20% top-line growth target** (+₹30.0 crore). An analyst evaluates three growth initiatives: (1) Same-store sales growth (SSSG) of **6%** across the existing ₹150.0 crore store base, (2) Opening **10 new stores** each delivering **₹1.50 crore** in Year 1, and (3) Introducing a new accessories line projected to generate **₹4.0 crore**. How much incremental revenue (in ₹ crore) is still required to bridge the remaining gap to the ₹30.0 crore target?",
+      "answer": 2.0,
+      "check": "round(30.0 - (150.0 * 0.06 + 10 * 1.5 + 4.0), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Calculate the revenue delivered by each of the three initiatives, sum them, and subtract from the ₹30.0 crore gap.",
+      "solutionSteps": [
+        "Target incremental revenue = 20% of ₹150.0 crore = ₹30.0 crore.",
+        "Initiative 1 (SSSG) = ₹150.0 cr * 6% = ₹9.0 crore.",
+        "Initiative 2 (New stores) = 10 stores * ₹1.50 cr = ₹15.0 crore.",
+        "Initiative 3 (Accessories) = ₹4.0 crore.",
+        "Total sized revenue = ₹9.0 + ₹15.0 + ₹4.0 = ₹28.0 crore.",
+        "Remaining gap = ₹30.0 cr - ₹28.0 cr = ₹2.0 crore."
+      ],
+      "commonMistake": "Forgetting to multiply new store count by per-store revenue or subtracting from total revenue (₹180 cr) rather than incremental target (₹30 cr).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["growth-roadmap", "opportunity-sizing", "retail-case"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p11",
+      "module": "m3",
+      "topic": "organic-vs-inorganic",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When evaluating organic expansion versus inorganic M&A for a corporate growth mandate, which of the following is typically a key operational advantage of organic growth?",
+      "options": [
+        "Immediate overnight top-line revenue addition",
+        "Preservation of company culture, operational standards, and lower post-merger integration risks",
+        "Instant elimination of key market competitors",
+        "Acquisition of proprietary patented technologies without R&D lead time"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider what makes acquisitions difficult and prone to failure (cultural friction, integration challenges).",
+      "solutionSteps": [
+        "Inorganic growth (M&A) provides speed, instant market share, and acquired IP, but carries severe risks of cultural friction, customer attrition, and systems integration failure.",
+        "Organic growth builds internally, preserving corporate culture, customer experience standards, and avoiding expensive control premiums and integration failures."
+      ],
+      "commonMistake": "Believing organic growth is faster than M&A; M&A is faster but significantly riskier from an execution perspective.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["organic-growth", "inorganic-m-and-a", "strategic-fit"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-p12",
+      "module": "m3",
+      "topic": "evc-pricing",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A renewable energy equipment company manufactures solar agricultural water pumps to replace conventional diesel pumps. The competitor's diesel pump sells for **₹1,50,000**. Over a 6-year operating lifetime, the solar pump saves the farmer **₹80,000 per year** in diesel fuel, but requires **₹10,000 per year** in additional battery and inverter servicing costs. What is the total Economic Value to Customer (EVC) of the solar pump (in ₹)?",
+      "answer": 570000,
+      "check": "150000 + 6 * (80000 - 10000)",
+      "tolerance": 1.0,
+      "unit": "₹",
+      "hint": "EVC = Reference Price + Net Lifecycle Differentiation. Multiply annual net savings by 6 years.",
+      "solutionSteps": [
+        "Reference price of diesel pump = ₹1,50,000.",
+        "Annual net fuel and maintenance savings = ₹80,000 - ₹10,000 = ₹70,000 per year.",
+        "6-year cumulative net differentiation value = 6 * ₹70,000 = ₹4,20,000.",
+        "Total EVC = Reference Price + Net Differentiation = ₹1,50,000 + ₹4,20,000 = ₹5,70,000."
+      ],
+      "commonMistake": "Omitting the reference price of the diesel pump (reporting only ₹4,20,000) or failing to net out annual maintenance costs.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["evc", "total-cost-of-ownership", "pricing-ceiling"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-pricing-growth-frameworks-q01",
+      "module": "m3",
+      "topic": "pricing-approaches",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the theoretical maximum price that a customer is rationally willing to pay for a differentiated B2B product?",
+      "options": [
+        "The total cost to manufacture the product plus standard industry markup",
+        "The price of the next-best competitor alternative plus the net positive differentiation value delivered (EVC)",
+        "The average selling price across all competitors in the market",
+        "The capital expenditure budget allocated by the customer's procurement department"
+      ],
+      "correctIndex": 1,
+      "hint": "Consider the Economic Value to Customer (EVC) formula.",
+      "solutionSteps": [
+        "The customer's willingness-to-pay ceiling is their Economic Value to Customer (EVC).",
+        "EVC equals the reference price of the next-best alternative plus the net monetary value of positive differentiation (cost savings, uptime, revenue enhancement) minus negative differentiation."
+      ],
+      "commonMistake": "Confusing standard competitor market price with the customer's maximum willingness to pay.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["evc", "wtp", "pricing-theory"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-q02",
+      "module": "m3",
+      "topic": "break-even-volume",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A branded consumer packaged goods company operates with a baseline **40% contribution margin**. The marketing director plans an across-the-board **12% price increase**. What is the maximum percentage volume decline the product can absorb before total contribution drops below the baseline? Enter as a negative percentage rounded to two decimal places.",
+      "answer": -23.08,
+      "check": "round(- (12.0 / (40.0 + 12.0)) * 100, 2)",
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "Apply % dQ_BE = - (% dP) / (CM%_0 + % dP).",
+      "solutionSteps": [
+        "Initial contribution margin ratio CM%_0 = 40% (or 0.40).",
+        "Price increase % dP = 12% (or 0.12).",
+        "Formula: % dQ_BE = - 12 / (40 + 12) = - 12 / 52 = -23.0769%.",
+        "Rounded to two decimal places: -23.08%."
+      ],
+      "commonMistake": "Dividing by 40% alone (giving -30.0%) instead of dividing by the new margin ratio (40% + 12% = 52%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["break-even", "volume-elasticity", "pricing-math"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-q03",
+      "module": "m3",
+      "topic": "ansoff-matrix",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A major Indian passenger car manufacturer with an established nationwide dealer network launches a new premium line of electric sports utility vehicles (EV SUVs) targeted at its existing showroom customer base. Under the Ansoff Matrix, which quadrant does this initiative represent?",
+      "options": [
+        "Market Penetration",
+        "Market Development",
+        "Product Development",
+        "Unrelated Diversification"
+      ],
+      "correctIndex": 2,
+      "hint": "The product line is new (electric SUVs), but sold to existing automotive dealership customers.",
+      "solutionSteps": [
+        "The customer market (existing automobile buyers in current dealership territories) is existing.",
+        "The product line (new premium EV SUVs) is a new product category.",
+        "Existing Market + New Product = Product Development."
+      ],
+      "commonMistake": "Classifying new vehicle categories as Market Penetration (penetration means selling more of current models).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["ansoff", "product-development", "automotive-case"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-q04",
+      "module": "m3",
+      "topic": "pricing-pilot",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A consumer brand tested an **8% price increase** on its flagship culinary sauce across a 20-store pilot cluster, raising retail price from **₹250** to **₹270** per bottle. Unit variable cost is **₹150** per bottle. During the 4-week pilot, sales volume declined from **1,000 units** to **940 units**. What was the percentage change in total gross contribution generated by the pilot? Enter as a positive percentage rounded to one decimal place.",
+      "answer": 12.8,
+      "check": "round(((940 * (270 - 150) - 1000 * (250 - 150)) / (1000 * (250 - 150))) * 100, 2)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Compute initial total contribution (1,000 × ₹100), new total contribution (940 × ₹120), and calculate percentage growth.",
+      "solutionSteps": [
+        "Initial unit contribution = ₹250 - ₹150 = ₹100.",
+        "Initial total contribution = 1,000 units * ₹100 = ₹1,00,000.",
+        "New unit contribution = ₹270 - ₹150 = ₹120.",
+        "New total contribution = 940 units * ₹120 = ₹1,12,800.",
+        "Percentage change = (₹1,12,800 - ₹1,00,000) / ₹1,00,000 * 100 = +12.8%."
+      ],
+      "commonMistake": "Focusing only on volume drop (-6%) without accounting for the +20% jump in unit contribution (from ₹100 to ₹120).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["pricing-pilot", "contribution-growth", "elasticity-test"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-q05",
+      "module": "m3",
+      "topic": "pricing-implementation",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A B2B SaaS platform is planning a 20% price increase for all upcoming contract renewals. To minimize customer churn and brand backlash while protecting cash flow, which implementation tactic is most recommended?",
+      "options": [
+        "Announce an immediate overnight retroactive price hike with zero advance notice",
+        "Grandfather existing accounts on current pricing for 12 months while applying the new pricing immediately to all new logos and upsells",
+        "Discontinue all customer support for accounts that question the price increase",
+        "Match competitor prices by cutting prices 15% across all segments"
+      ],
+      "correctIndex": 1,
+      "hint": "Look for a phased, customer-centric transition strategy that locks in new revenue while honoring existing relationships.",
+      "solutionSteps": [
+        "Abrupt price increases on enterprise B2B accounts trigger immediate procurement audits and aggressive RFP requests to competitors.",
+        "Best practice implementation involves 'grandfathering' legacy customers for a defined grace period (e.g. 12 months) or locking multi-year renewal commitments, while introducing the new price tier immediately to new prospects and adding premium unbundled features to justify the renewal step-up."
+      ],
+      "commonMistake": "Assuming enterprise price increases must be applied simultaneously to legacy and new customers without grandfathering.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["b2b-saas", "grandfathering", "pricing-governance"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-q06",
+      "module": "m3",
+      "topic": "growth-roadmap",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An Indian quick-service restaurant chain with **₹250.0 crore** annual revenue targets a **20% top-line expansion** (+₹50.0 crore). The corporate strategy team models three growth initiatives: (1) Pricing and menu engineering yielding a net **+4% revenue uplift** across the existing base with zero volume loss, (2) Organic rollout of new franchise express counters delivering **₹25.0 crore**, and (3) Inorganic acquisition of a regional competitor adding **₹18.0 crore**. What is the total projected incremental revenue (in ₹ crore) from these three initiatives combined?",
+      "answer": 53.0,
+      "check": "round(250.0 * 0.04 + 25.0 + 18.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Calculate the pricing uplift on ₹250.0 crore, then add the organic and inorganic expansion values.",
+      "solutionSteps": [
+        "Initiative 1 (Pricing uplift) = ₹250.0 cr * 4% = ₹10.0 crore.",
+        "Initiative 2 (Organic express counters) = ₹25.0 crore.",
+        "Initiative 3 (Inorganic acquisition) = ₹18.0 crore.",
+        "Total projected incremental revenue = ₹10.0 + ₹25.0 + ₹18.0 = ₹53.0 crore (exceeding the ₹50.0 crore target by ₹3.0 crore)."
+      ],
+      "commonMistake": "Calculating pricing uplift on the ₹50.0 crore target rather than the ₹250.0 crore revenue base.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["growth-roadmap", "opportunity-sizing", "qsr-case"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-q07",
+      "module": "m3",
+      "topic": "ansoff-matrix",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the Ansoff Product-Market Matrix, which quadrant carries the highest operational, commercial, and capital failure risk?",
+      "options": [
+        "Market Penetration",
+        "Product Development",
+        "Market Development",
+        "Diversification"
+      ],
+      "correctIndex": 3,
+      "hint": "This quadrant involves simultaneously introducing unfamiliar products to unfamiliar customer markets.",
+      "solutionSteps": [
+        "Market Penetration leverages existing products and existing customer relationships (lowest risk).",
+        "Product Development leverages known customers.",
+        "Market Development leverages known products and manufacturing capabilities.",
+        "Diversification (New Products in New Markets) lacks both existing product expertise and customer relationships, carrying the highest rate of failure."
+      ],
+      "commonMistake": "Confusing Market Development with Diversification.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["ansoff", "risk-assessment", "diversification"]
+    },
+    {
+      "id": "m3-pricing-growth-frameworks-q08",
+      "module": "m3",
+      "topic": "evc-pricing",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An industrial automation provider sells robotic welding arms. The incumbent competitor arm costs **₹8.0 lakh**. The new robotic arm generates **₹14.0 lakh** in shop-floor labour savings and **₹2.0 lakh** in reduced scrap metal over a 5-year operating life, but incurs **₹4.0 lakh** higher routine maintenance expenses. If the provider sets its price to capture **35%** of the net differentiation value, what is the selling price (in ₹ lakh)?",
+      "answer": 12.2,
+      "check": "round(8.0 + 0.35 * (14.0 + 2.0 - 4.0), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ lakh",
+      "hint": "Calculate net differentiation value (positive minus negative savings). Price = Reference Price + 35% of net differentiation.",
+      "solutionSteps": [
+        "Positive differentiation = ₹14.0 lakh (labour) + ₹2.0 lakh (scrap) = ₹16.0 lakh.",
+        "Negative differentiation = ₹4.0 lakh (maintenance).",
+        "Net differentiation value = ₹16.0 lakh - ₹4.0 lakh = ₹12.0 lakh.",
+        "Value captured by provider = 35% of ₹12.0 lakh = ₹4.2 lakh.",
+        "Selling price = Reference price (₹8.0 lakh) + ₹4.2 lakh = ₹12.2 lakh."
+      ],
+      "commonMistake": "Omitting the maintenance deduction or applying 35% to the full EVC (₹20.0 lakh) rather than the incremental net differentiation value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["evc", "b2b-pricing", "value-sharing"]
+    }
+  ]
+}

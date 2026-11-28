@@ -1,0 +1,437 @@
+{
+  "lesson": "m3-ma-framework",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-ma-framework-p01",
+      "module": "m3",
+      "topic": "five-pillars",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following outlines the 5 MECE pillars of an end-to-end M&A evaluation framework?",
+      "options": [
+        "TAM, SAM, SOM, unit economics, and break-even analysis",
+        "Discounted cash flow, precedent transactions, LBO returns, book value, and replacement cost",
+        "Strategic fit & rationale, standalone valuation, synergy sizing & haircuts, deal financing & accretion, and post-merger integration (PMI)",
+        "Supply chain, tax structuring, HR payroll, marketing campaigns, and brand rebranding"
+      ],
+      "correctIndex": 2,
+      "hint": "Consider the five logical questions: Why buy? What is it worth? What extra value is created? How do we pay? How do we run it?",
+      "solutionSteps": [
+        "An end-to-end M&A issue tree moves through five sequential phases: strategic fit (rationale), standalone pricing (valuation floor), synergy estimation (ceiling), transaction structuring & EPS accretion/dilution (financing), and execution/governance (post-merger integration).",
+        "These five pillars cover the entire transaction lifecycle without gaps or conceptual overlap, providing a comprehensive, MECE framework for evaluating acquisitions."
+      ],
+      "commonMistake": "Focusing solely on financial valuation metrics like DCF or LBO multiples while ignoring post-merger integration and strategic fit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ma-framework", "five-pillars", "consulting-frameworks"]
+    },
+    {
+      "id": "m3-ma-framework-p02",
+      "module": "m3",
+      "topic": "standalone-valuation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A target company reports LTM EBITDA of ₹ 80 crore. Precedent transactions in the sector trade at an average EV/EBITDA multiple of 7.5x. The target holds ₹ 140 crore in gross debt and ₹ 20 crore in cash reserves. What is the target's standalone Equity Value in ₹ crore?",
+      "answer": 480,
+      "check": "80.0 * 7.5 - (140.0 - 20.0)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "First calculate Enterprise Value (EV = EBITDA x Multiple), calculate Net Debt (Gross Debt - Cash), then subtract Net Debt from EV.",
+      "solutionSteps": [
+        "Calculate Standalone Enterprise Value (EV): EV = EBITDA x Multiple = 80 x 7.5 = ₹ 600 crore.",
+        "Calculate Net Debt: Net Debt = Gross Debt - Cash = 140 - 20 = ₹ 120 crore.",
+        "Calculate Standalone Equity Value: Equity Value = EV - Net Debt = 600 - 120 = ₹ 480 crore."
+      ],
+      "commonMistake": "Adding net debt to EV instead of subtracting it to reach Equity Value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["valuation", "ev-ebitda", "equity-value"]
+    },
+    {
+      "id": "m3-ma-framework-p03",
+      "module": "m3",
+      "topic": "synergy-haircuts",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why do private equity and consulting deal teams apply a heavier haircut to revenue synergies (typically 50% to 70%) compared to cost synergies (typically 15% to 30%)?",
+      "options": [
+        "Cost synergies incur higher statutory GST rates than cross-selling revenues in Indian commercial law",
+        "Revenue synergies depend on external customer adoption and competitor reactions, whereas cost synergies stem from internal duplications directly under management control",
+        "Revenue synergies cannot be legally incorporated into an acquisition agreement under SEBI takeover regulations",
+        "Cost synergies require shareholder approval under MCA guidelines, making them risk-free once cleared"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about which synergies can be executed by internal executive decisions (like cutting duplicate software licenses) versus external market forces (convincing clients to buy a new product).",
+      "solutionSteps": [
+        "Cost synergies involve internal operations (shutting duplicate warehouses, consolidating procurement, streamlining SG&A) that management directly controls.",
+        "Revenue synergies rely on external customer purchasing decisions, sales team cross-selling execution, and unpredictable competitor retaliation, making them far riskier."
+      ],
+      "commonMistake": "Assuming revenue synergies are just as reliable as cost synergies, which often leads to paying an excessive acquisition premium.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["synergies", "haircuts", "risk-assessment"]
+    },
+    {
+      "id": "m3-ma-framework-p04",
+      "module": "m3",
+      "topic": "synergy-sizing",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An acquirer identifies ₹ 36 crore in gross pre-tax annual cost synergies from shutting overlapping warehouses and consolidating procurement. The investment committee mandates a 25% haircut for severance and implementation costs. If the effective corporate tax rate is 25%, what is the net annual after-tax synergy contribution in ₹ crore?",
+      "answer": 20.25,
+      "check": "36.0 * (1 - 0.25) * (1 - 0.25)",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Apply the 25% haircut to gross pre-tax synergies first, then multiply by (1 - 0.25) to account for corporate taxes.",
+      "solutionSteps": [
+        "Apply the 25% haircut to gross pre-tax cost synergies: Net Pre-Tax Synergies = 36 x (1 - 0.25) = ₹ 27.0 crore.",
+        "Deduct corporate taxes at 25%: After-Tax Synergies = 27.0 x (1 - 0.25) = ₹ 20.25 crore."
+      ],
+      "commonMistake": "Forgetting to apply corporate taxes to pre-tax synergies when evaluating after-tax cash flows.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["synergy-sizing", "haircuts", "corporate-tax"]
+    },
+    {
+      "id": "m3-ma-framework-p05",
+      "module": "m3",
+      "topic": "maximum-bid",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A target company has a standalone equity value of ₹ 480 crore. The buyer expects ₹ 20.25 crore in net after-tax annual synergies, which it capitalizes at an 8.0x multiple. What is the maximum justifiable equity purchase price (in ₹ crore) the acquirer can pay without destroying shareholder value?",
+      "answer": 642,
+      "check": "480.0 + 20.25 * 8.0",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "The maximum price equals Standalone Equity Value plus the Present Value of net post-tax synergies.",
+      "solutionSteps": [
+        "Calculate the present value of net post-tax synergies: Synergy PV = 20.25 x 8.0 = ₹ 162.0 crore.",
+        "Calculate the maximum justifiable bid: Max Bid = Standalone Equity Value + Synergy PV = 480.0 + 162.0 = ₹ 642.0 crore."
+      ],
+      "commonMistake": "Adding synergies directly to EBITDA rather than capitalizing them before adding to equity value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["maximum-bid", "valuation-ceiling", "synergies"]
+    },
+    {
+      "id": "m3-ma-framework-p06",
+      "module": "m3",
+      "topic": "accretion-dilution",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In an all-stock acquisition (100% stock deal) with zero synergies modeled, what is the mathematical condition for the transaction to be immediately EPS accretive to the acquirer?",
+      "options": [
+        "Acquirer standalone P/E must be higher than the target's effective acquisition P/E",
+        "Target standalone P/E must be higher than the acquirer's standalone P/E",
+        "Acquirer return on equity (ROE) must exceed the risk-free rate",
+        "Target enterprise value must exceed the acquirer's net debt"
+      ],
+      "correctIndex": 0,
+      "hint": "When an acquirer with a high P/E issues relatively few shares to buy a large amount of target net income (low P/E), pro-forma EPS increases.",
+      "solutionSteps": [
+        "In a 100% stock transaction, the acquirer issues new shares equal to (Purchase Price / Acquirer Share Price).",
+        "If Acquirer P/E > Target Acquisition P/E, the acquirer pays fewer shares per rupee of target earnings than its own current shares represent, making pro-forma EPS rise."
+      ],
+      "commonMistake": "Inverting the relationship and thinking the target must have a higher P/E than the acquirer.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["accretion-dilution", "pe-ratio", "stock-deal"]
+    },
+    {
+      "id": "m3-ma-framework-p07",
+      "module": "m3",
+      "topic": "accretion-dilution",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Acquirer A has ₹ 500 crore Net Income and 20 crore shares outstanding (share price = ₹ 300). It acquires Target T (Net Income = ₹ 100 crore) for an agreed equity price of ₹ 900 crore paid 100% in newly issued stock (at ₹ 300 per share). Post-merger annual after-tax synergies are ₹ 21 crore. What is the pro-forma EPS in ₹/share?",
+      "answer": 27,
+      "check": "(500.0 + 100.0 + 21.0) / (20.0 + (900.0 / 300.0))",
+      "tolerance": 0.01,
+      "unit": "₹/share",
+      "hint": "Find new shares issued (900 / 300), pro-forma total shares (20 + new shares), pro-forma Net Income (500 + 100 + 21), and divide Net Income by total shares.",
+      "solutionSteps": [
+        "Calculate new shares issued: New Shares = ₹ 900 crore / ₹ 300 = 3.0 crore shares.",
+        "Calculate total pro-forma shares: Total Shares = 20.0 + 3.0 = 23.0 crore shares.",
+        "Calculate pro-forma combined Net Income: Combined NI = 500 (Buyer) + 100 (Target) + 21 (Synergies) = ₹ 621 crore.",
+        "Calculate pro-forma EPS: EPS = ₹ 621 crore / 23.0 crore shares = ₹ 27.00 per share."
+      ],
+      "commonMistake": "Forgetting to add target net income or synergies to the buyer's net income before dividing by total shares.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["pro-forma-eps", "accretion-dilution", "stock-financing"]
+    },
+    {
+      "id": "m3-ma-framework-p08",
+      "module": "m3",
+      "topic": "accretion-dilution",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Following the transaction in the previous question, Acquirer A had a standalone EPS of ₹ 25.00 (₹ 500 cr / 20 cr shares) and achieved a pro-forma EPS of ₹ 27.00. What is the percentage EPS accretion for Acquirer A?",
+      "answer": 8,
+      "check": "((27.0 - 25.0) / 25.0) * 100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Calculate the percentage change from standalone EPS (₹ 25.00) to pro-forma EPS (₹ 27.00).",
+      "solutionSteps": [
+        "Standalone EPS = 500 / 20 = ₹ 25.00 per share.",
+        "Pro-forma EPS = ₹ 27.00 per share.",
+        "Percentage EPS accretion = ((27.00 - 25.00) / 25.00) x 100 = 8.0%."
+      ],
+      "commonMistake": "Dividing the ₹ 2.00 increase by the new EPS (₹ 27.00) instead of the original standalone EPS (₹ 25.00).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["accretion-percentage", "eps-math"]
+    },
+    {
+      "id": "m3-ma-framework-p09",
+      "module": "m3",
+      "topic": "winner-curse",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What does the term 'Winner's Curse' specifically mean in competitive corporate M&A bidding auctions?",
+      "options": [
+        "The target company's board rejects the winning bid due to hostile takeover defences under SEBI regulations",
+        "The winning bidder faces higher tax brackets because the combined enterprise crosses corporate tax exemption limits",
+        "Minority shareholders in the winning firm block the acquisition through a National Company Law Tribunal (NCLT) filing",
+        "The winning bidder overestimates synergies and pays an acquisition premium that exceeds the present value of all synergies, destroying shareholder value upon winning"
+      ],
+      "correctIndex": 3,
+      "hint": "Why might 'winning' an auction actually hurt the acquirer's shareholders?",
+      "solutionSteps": [
+        "In a competitive bidding process, aggressive bidders frequently bid up the acquisition premium to win the deal.",
+        "The Winner's Curse occurs when the premium paid exceeds the true capitalized value of post-deal synergies, transferring all value to the seller and leaving the buyer with negative economic returns."
+      ],
+      "commonMistake": "Thinking the winner's curse relates to legal disputes or regulatory blocks rather than economic overpayment.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["winners-curse", "deal-pricing", "valuation-discipline"]
+    },
+    {
+      "id": "m3-ma-framework-p10",
+      "module": "m3",
+      "topic": "leverage-capacity",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Acquirer EBITDA is ₹ 400 crore with ₹ 300 crore existing net debt. Target EBITDA is ₹ 100 crore with ₹ 50 crore net debt. The acquirer funds the deal by taking ₹ 450 crore in new term debt. What is the pro-forma Net Debt / EBITDA ratio immediately post-acquisition (before synergies)?",
+      "answer": 1.6,
+      "check": "(300.0 + 50.0 + 450.0) / (400.0 + 100.0)",
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Calculate pro-forma total net debt (acquirer net debt + target net debt + new debt issued) and divide by combined pre-synergy EBITDA.",
+      "solutionSteps": [
+        "Pro-forma Net Debt = Acquirer Net Debt (₹ 300 cr) + Target Net Debt assumed (₹ 50 cr) + New Debt incurred (₹ 450 cr) = ₹ 800 crore.",
+        "Combined Pre-Synergy EBITDA = 400 + 100 = ₹ 500 crore.",
+        "Pro-forma Net Debt / EBITDA = 800 / 500 = 1.60x."
+      ],
+      "commonMistake": "Ignoring the target's existing net debt when computing the combined pro-forma balance sheet.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["debt-capacity", "leverage", "covenants"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-ma-framework-q01",
+      "module": "m3",
+      "topic": "strategic-rationale",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "An automotive original equipment manufacturer (OEM) acquires a specialized lithium-ion battery pack producer. Which strategic M&A driver best classifies this transaction?",
+      "options": [
+        "Horizontal scale consolidation to eliminate duplicate car dealership showrooms",
+        "Backward vertical integration to secure critical EV supply chain components and capture component margins",
+        "Conglomerate financial diversification into unrelated retail sectors",
+        "Brand licensing to avoid capital expenditure"
+      ],
+      "correctIndex": 1,
+      "hint": "An automaker buying an upstream supplier of critical components is moving upstream in the value chain.",
+      "solutionSteps": [
+        "Buying an upstream supplier who provides raw materials or critical components is backward vertical integration.",
+        "This secures proprietary battery supply, reduces reliance on external vendors, and captures supplier margin."
+      ],
+      "commonMistake": "Confusing vertical integration (buying suppliers or distributors) with horizontal consolidation (buying direct rivals selling cars).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["strategic-rationale", "vertical-integration"]
+    },
+    {
+      "id": "m3-ma-framework-q02",
+      "module": "m3",
+      "topic": "standalone-valuation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A target software-as-a-service company reports ₹ 45 crore in LTM EBITDA. Precedent transactions in the vertical trade at an average EV/EBITDA multiple of 8.0x. What is the standalone Enterprise Value of the target in ₹ crore?",
+      "answer": 360,
+      "check": "45.0 * 8.0",
+      "tolerance": 0.01,
+      "unit": "₹ crore",
+      "hint": "Enterprise Value equals EBITDA multiplied by the EV/EBITDA multiple.",
+      "solutionSteps": [
+        "Enterprise Value = EBITDA x EV/EBITDA Multiple.",
+        "EV = 45 x 8.0 = ₹ 360.0 crore."
+      ],
+      "commonMistake": "Subtracting debt before finding EV; debt is deducted from EV to get Equity Value, not Enterprise Value.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["valuation-multiples", "ev-ebitda"]
+    },
+    {
+      "id": "m3-ma-framework-q03",
+      "module": "m3",
+      "topic": "synergy-haircuts",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following describes standard industry practice regarding synergy valuation in an acquisition business case?",
+      "options": [
+        "Revenue synergies are capitalized at twice the multiple of cost synergies because top-line growth is compounding",
+        "Both cost and revenue synergies are fully capitalized without haircuts if confirmed by seller management",
+        "Cost synergies receive a 15% to 30% haircut; revenue synergies receive a 50% to 70% haircut or are omitted from the baseline purchase price",
+        "Cost synergies are ignored because severance payments always equal headcount savings"
+      ],
+      "correctIndex": 2,
+      "hint": "Professional advisory firms apply conservative haircuts to costs and treat cross-selling revenue as unbankable upside.",
+      "solutionSteps": [
+        "Prudent M&A underwriting applies a 15% to 30% haircut on cost synergies to reflect restructuring friction and one-time severance.",
+        "Revenue synergies are heavily discounted (50% to 70%) or excluded entirely from the baseline bid because customer switching and sales execution are uncertain."
+      ],
+      "commonMistake": "Capitalizing revenue synergies at face value, which leads to overbidding.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["synergy-haircuts", "valuation-underwriting"]
+    },
+    {
+      "id": "m3-ma-framework-q04",
+      "module": "m3",
+      "topic": "synergy-allocation",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "The present value of net post-tax synergies from an acquisition is ₹ 120 crore. The target's standalone equity value is ₹ 500 crore. If the acquirer pays ₹ 536 crore to complete the purchase (a ₹ 36 crore premium), what percentage of total synergy present value is captured by the selling shareholders?",
+      "answer": 30,
+      "check": "(36.0 / 120.0) * 100",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Find the premium paid over standalone equity value and divide it by the total PV of net synergies.",
+      "solutionSteps": [
+        "Acquisition premium paid to seller = 536 - 500 = ₹ 36 crore.",
+        "Percentage of synergy PV captured by seller = (36 / 120) x 100 = 30.0%.",
+        "The buyer retains the remaining 70.0% (₹ 84 crore) as economic value creation."
+      ],
+      "commonMistake": "Dividing the ₹ 36 crore premium by the total purchase price (₹ 536 crore) rather than by the synergy present value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["synergy-allocation", "premium-sharing"]
+    },
+    {
+      "id": "m3-ma-framework-q05",
+      "module": "m3",
+      "topic": "debt-deal-accretion",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In an all-debt acquisition (100% debt financed), what condition ensures that the acquisition is immediately EPS accretive (pre-synergies)?",
+      "options": [
+        "Target earnings yield (Target Net Income / Purchase Price) must exceed the acquirer's after-tax cost of debt",
+        "Acquirer debt-to-equity ratio must be lower than 1.0x",
+        "Target EBITDA margin must be higher than the acquirer's gross profit margin",
+        "Target P/E ratio must be higher than the acquirer's P/E ratio"
+      ],
+      "correctIndex": 0,
+      "hint": "Compare the earnings generated per rupee of purchase price (Earnings Yield = 1 / PE) against the after-tax interest cost of borrowing that rupee.",
+      "solutionSteps": [
+        "In a 100% debt deal, the incremental net income is Target Net Income minus After-Tax Interest Expense.",
+        "Since share count remains unchanged, EPS increases if Target Net Income / Purchase Price > After-Tax Cost of Debt."
+      ],
+      "commonMistake": "Using the pre-tax interest rate instead of the after-tax interest rate (i x (1 - t)).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["accretion-dilution", "debt-financing", "earnings-yield"]
+    },
+    {
+      "id": "m3-ma-framework-q06",
+      "module": "m3",
+      "topic": "deal-structuring",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An acquirer agrees to purchase a target for an equity value of ₹ 750 crore in an all-stock deal. If the acquirer's stock trades at ₹ 250 per share, how many crore new shares must the acquirer issue to target shareholders?",
+      "answer": 3,
+      "check": "750.0 / 250.0",
+      "tolerance": 0.01,
+      "unit": "crore shares",
+      "hint": "Divide the agreed equity purchase price by the acquirer's share price.",
+      "solutionSteps": [
+        "New shares issued = Equity Purchase Price / Acquirer Share Price.",
+        "New shares = ₹ 750 crore / ₹ 250 = 3.0 crore shares."
+      ],
+      "commonMistake": "Dividing target equity value by target share price instead of acquirer share price.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["stock-deal", "shares-issued"]
+    },
+    {
+      "id": "m3-ma-framework-q07",
+      "module": "m3",
+      "topic": "indian-regulation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under SEBI (SAST) Takeover Regulations, what voting-rights threshold triggers an obligation for an acquirer to launch a mandatory Open Offer to public shareholders of an Indian listed company?",
+      "options": [
+        "Acquiring 10% or more of voting rights in a single quarter",
+        "Acquiring 51% or more of voting rights to gain majority board control",
+        "Acquiring shares or voting rights entitling the acquirer to 25% or more of voting rights",
+        "Acquiring any stake valued above ₹ 100 crore regardless of percentage"
+      ],
+      "correctIndex": 2,
+      "hint": "Recall the initial trigger percentage in the SAST regulations that prompts a mandatory offer for at least 26% additional voting capital.",
+      "solutionSteps": [
+        "Regulation 3(1) of SEBI SAST Regulations mandates that reaching or crossing 25% voting rights triggers an open offer.",
+        "The mandatory open offer must be for at least 26% of the target's total voting capital."
+      ],
+      "commonMistake": "Confusing the trigger threshold (25%) with the minimum open offer size (26%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sebi-sast", "takeover-code", "indian-markets"]
+    },
+    {
+      "id": "m3-ma-framework-q08",
+      "module": "m3",
+      "topic": "accretion-vs-value",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is EPS accretion alone an insufficient test of whether an M&A transaction creates economic value for shareholders?",
+      "options": [
+        "EPS accretion ignores corporate tax liabilities entirely in pro-forma income statements",
+        "SEBI regulations prohibit companies from announcing deals that show pro-forma EPS dilution",
+        "EPS accretion only applies to cash acquisitions and cannot be measured in stock mergers",
+        "A deal can be EPS accretive by using low-cost debt or issuing highly priced stock even if the return on invested capital (ROIC) is below the cost of capital (WACC)"
+      ],
+      "correctIndex": 3,
+      "hint": "Does short-term accounting earnings per share guarantee that the return on capital exceeds the hurdle rate?",
+      "solutionSteps": [
+        "EPS is an accounting metric vulnerable to capital structure distortion (e.g., funding a deal with 100% cheap short-term debt).",
+        "True shareholder value creation requires economic returns: Return on Invested Capital (ROIC) must exceed the weighted average cost of capital (WACC)."
+      ],
+      "commonMistake": "Assuming that any deal which boosts next year's EPS must automatically increase the company's long-term intrinsic value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["accretion-dilution", "value-creation", "roic-wacc"]
+    }
+  ]
+}

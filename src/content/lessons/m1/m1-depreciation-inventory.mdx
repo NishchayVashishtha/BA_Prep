@@ -1,0 +1,511 @@
+---
+id: m1-depreciation-inventory
+module: m1
+title: Depreciation & Inventory Methods
+priority: P0
+estMinutes: 45
+prerequisites: ["m1-journal-entries"]
+days: [12]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Master depreciation methods (SLM, WDV, UOP, disposal gain/loss) and inventory cost flows (FIFO, Weighted Average, NRV test) to normalise earnings and uncover accounting distortions.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Depreciation is cost allocation, not cash accumulation**: It matches the capitalized acquisition cost of a long-term tangible asset to the accounting periods that benefit from its use. It does not measure second-hand liquidation value, nor does it set aside bank deposits.
+- **Straight-Line Method (SLM)** spreads the depreciable base evenly over time: $\text{Annual Depreciation} = \frac{\text{Cost} - \text{Salvage Value}}{\text{Useful Life}}$.
+- **Written-Down Value (WDV)** front-loads expense into early operating years: $\text{Depreciation}_t = \text{Opening NBV}_t \times r = \text{Cost} \times (1 - r)^{t-1} \times r$.
+- **Dual regulatory framework in India**: Financial reporting follows Companies Act 2013 (Schedule II useful lives and componentisation), while corporate tax returns follow Income Tax Act 1961 (Section 32 block-of-assets WDV rates). The timing difference creates Deferred Tax Assets (DTA) or Liabilities (DTL).
+- **Units-of-Production (UOP)** ties depreciation directly to actual output: $\text{Depreciation} = \text{Units Produced} \times \frac{\text{Cost} - \text{Salvage Value}}{\text{Total Expected Units}}$.
+- **Asset disposal**: $\text{Gain or Loss} = \text{Gross Cash Proceeds} - \text{Net Book Value (NBV)}$. In the Cash Flow Statement under the indirect method, subtract gain (or add loss) from Net Profit in CFO, and report full gross sale proceeds in CFI.
+- **Inventory valuation under Ind AS 2 / AS 2**: Valued at the **lower of cost and Net Realisable Value (NRV)**. LIFO is **strictly banned** under Indian GAAP and IFRS.
+- **Inflation impact**: In rising prices, FIFO yields lower COGS, higher ending inventory, higher reported Net Income, and higher cash tax payments than the Weighted Average Cost (WAC) method.
+- **EBITDA neutrality**: EBITDA is immune to changes in depreciation method or useful life estimates. It is therefore the premier metric for benchmarking capital-intensive peers before accounting policy distortions.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson, you should be able to:
+
+- Compute periodic depreciation using Straight-Line (SLM), Written-Down Value (WDV), and Units-of-Production (UOP) methods.
+- Distinguish between Companies Act 2013 useful lives for financial statements and Income Tax Act 1961 Section 32 block depreciation for tax computations.
+- Draft journal entries for asset acquisition, periodic depreciation, asset disposal with gain or loss, and inventory write-downs.
+- Reconcile fixed asset sale proceeds across the Income Statement, Balance Sheet, and Cash Flow Statement (indirect method).
+- Compare FIFO and Weighted Average Cost methods under inflation and deflation, and articulate why LIFO is prohibited under Ind AS 2.
+- Perform the lower of cost and Net Realisable Value (NRV) test and record required inventory write-downs.
+- Normalise operating metrics (EBITDA, EBIT, PAT, ROA, ROE) when benchmarking peer companies that use divergent accounting policies.
+
+## Why this matters at PS
+
+A Business Analyst at Preferred Square is hired to analyse financial and operating data for trends and risks, build DCF and LBO financial models, and perform financial due diligence on acquisition targets.
+
+Company management enjoys substantial discretion under accounting standards:
+1. They choose between Straight-Line and accelerated (WDV) depreciation.
+2. They select estimated useful lives and terminal salvage values.
+3. They choose between FIFO and Weighted Average inventory costing.
+
+A target company's management can artificially flatter reported EBIT and PAT simply by lengthening asset useful lives from 7 to 14 years or by switching from WDV to SLM. An inexperienced analyst reading only the reported P&L will mistake an accounting estimate change for genuine operational turnaround. 
+
+By mastering the mechanics in this lesson, you will know how to adjust for depreciation distortions, normalise EBITDA and EBIT, verify inventory carrying values against realisable market prices, and evaluate underlying cash generation.
+
+## L0 Intuition
+
+### Why we depreciate
+
+Imagine a precision engineering firm, "Aakash Precision Engineering", buys a high-tech CNC milling machine for ₹50 lakh. The machine is built from hardened steel and will manufacture components for the next 10 years, generating ₹20 lakh of gross profit annually.
+
+If the accountant recorded the entire ₹50 lakh purchase as an operating expense on Day 1:
+- Year 1 would report an artificial loss of ₹30 lakh.
+- Years 2 through 10 would report unearned, inflated profits of ₹20 lakh each year with zero machinery cost charged against them.
+
+This violates the **matching principle** of accrual accounting: expenses incurred to generate revenues must be recognized in the exact same periods as those revenues. Depreciation capitalizes the machine as a non-current asset on Day 1 and gradually expels its cost onto the Income Statement as the machine undergoes physical wear-and-tear and technical obsolescence over its 10-year service life.
+
+<Callout type="tip" title="Depreciation is not a bank vault">
+
+Writing off ₹5 lakh of annual depreciation does **not** deposit ₹5 lakh into a bank account. Depreciation is an internal, non-cash accounting allocation. It reduces the book carrying value of the asset and reduces reported taxable profit, but zero cash leaves the company's bank accounts when depreciation is booked.
+
+</Callout>
+
+### Inventory cost flows: the warehouse bin
+
+When a distributor buys 1,000 components in January at ₹50, and 1,000 identical components in February at ₹70, both batches sit mixed together on warehouse shelves. When a customer buys 1,200 components in March, which cost leaves the warehouse?
+
+Because tracking individual serial numbers on low-cost identical goods is commercially impractical, accounting standards permit systematic cost-flow assumptions:
+- **FIFO (First-In, First-Out)** assumes the oldest components purchased are the first ones shipped to customers.
+- **Weighted Average Cost (WAC)** calculates a blended average unit cost across all available stock.
+
+Under inflation, the choice between FIFO and WAC directly dictates how much profit is reported and how much corporate income tax is remitted to the government.
+
+<Callout type="hinglish" title="Hinglish note">
+
+Jab raw material ke daam lagatar badh rahe hote hain (inflation), tab FIFO purana aur sasta stock COGS mein bhejta hai. Result? COGS kam dikhta hai, profit zyada dikhta hai, aur tax bhi zyada lagta hai. WAC beech ka rasta nikalta hai.
+
+</Callout>
+
+## L1 Mechanics
+
+### 1. Straight-Line Method (SLM)
+
+Under the Straight-Line Method, an equal amount of depreciation is allocated to each accounting period throughout the asset's useful economic life.
+
+$$\text{Depreciable Base} = \text{Historical Cost} - \text{Estimated Residual (Salvage) Value}$$
+
+$$\text{Annual Depreciation Expense} = \frac{\text{Cost} - \text{Salvage Value}}{\text{Useful Life in Years}}$$
+
+$$\text{Straight-Line Rate } (r) = \frac{1}{\text{Useful Life in Years}}$$
+
+SLM is widely used for assets whose utility is consumed uniformly over time, such as commercial office buildings, standard furniture, and warehouse storage structures.
+
+### 2. Written-Down Value (WDV) / Reducing Balance Method
+
+Under the Written-Down Value method (also called diminishing balance), a constant percentage depreciation rate is applied to the **opening Net Book Value (NBV)** of the asset at the beginning of each period.
+
+$$\text{Depreciation}_t = \text{Opening NBV}_t \times r$$
+
+$$\text{Opening NBV}_t = \text{Cost} \times (1 - r)^{t-1}$$
+
+$$\text{Depreciation}_t = \text{Cost} \times (1 - r)^{t-1} \times r$$
+
+$$\text{Closing NBV}_t = \text{Cost} \times (1 - r)^t$$
+
+Characteristics of WDV:
+- **Front-loaded expense**: Depreciation is highest in Year 1 and declines exponentially over time.
+- **Matching asset performance**: Many machines exhibit maximum operational efficiency, highest productivity, and lowest maintenance expenses in their early years. In later years, maintenance and repair bills escalate. WDV balances high initial depreciation with low initial repair costs, smoothing total machinery costs over time.
+- **Mathematical property**: WDV never reduces book value to absolute zero unless a specific terminal write-off is executed.
+
+```
+Annual Charge Comparison (₹50 lakh asset over 5 years)
+SLM: [ ₹9L ]  [ ₹9L ]  [ ₹9L ]  [ ₹9L ]  [ ₹9L ]  (Constant)
+WDV: [ ₹10L]  [ ₹8L ]  [ ₹6.4L] [ ₹5.1L] [ ₹4.1L]  (Declining)
+```
+
+### 3. Indian Regulatory Framework: Companies Act vs Income Tax Act
+
+One of the most frequent technical questions in Indian corporate finance interviews centers on the difference between statutory book depreciation and tax depreciation.
+
+| Dimension | Companies Act 2013 (Financial Reporting) | Income Tax Act 1961 (Tax Filing) |
+|---|---|---|
+| **Governing Section** | Section 123 read with Schedule II | Section 32 read with Rule 5 |
+| **Objective** | Present a true and fair view of economic performance to shareholders | Compute taxable corporate income and tax liability |
+| **Asset Grouping** | Asset-by-asset or component-by-component | **Block of Assets** (grouped by class and tax rate) |
+| **Method** | SLM or WDV based on economic useful life | Mandatorily **WDV** on the block (SLM permitted only for power generating units) |
+| **Useful Life / Rates** | Prescribes indicative useful lives (companies may deviate with technical justification) | Statutory fixed percentage rates prescribed for each block |
+| **Salvage Value** | Capped at up to 5% of original cost unless justified | Ignored in block depreciation calculations |
+
+<Callout type="verify" title="Verify on the day: Tax depreciation block rates">
+
+Under the Income Tax Act 1961, Section 32 prescribes depreciation on the written-down value of each "Block of Assets". Always check current Finance Act amendments:
+- **General Plant & Machinery**: 15%
+- **Computers and Computer Software**: 40% (previously 60% before FY 2017–18)
+- **Commercial Vehicles (buses, lorries, taxis)**: 30% (special stimulus windows have historically provided 45%)
+- **Factory Buildings**: 10%; **Residential Buildings**: 5%
+- **Intangible Assets (patents, trademarks, know-how)**: 25%
+
+*Rule of Half*: Under the Income Tax Act, if an asset is acquired and put to use for less than 180 days in the financial year, only 50% of the normal depreciation rate is allowable for that financial year.
+
+</Callout>
+
+Because book depreciation under the Companies Act differs from tax depreciation under Section 32, a temporary timing difference arises. When tax depreciation exceeds book depreciation in early years, taxable income is lower than accounting PBT, creating a **Deferred Tax Liability (DTL)**.
+
+### 4. Units-of-Production (UOP) Method
+
+When asset wear-and-tear is driven by physical throughput rather than the passage of calendar days, the Units-of-Production method is appropriate (e.g., commercial aircraft flight hours, mining excavators, heavy printing presses):
+
+$$\text{Depreciation Rate per Unit} = \frac{\text{Historical Cost} - \text{Salvage Value}}{\text{Total Estimated Lifetime Output Units}}$$
+
+$$\text{Depreciation Expense} = \text{Actual Units Produced in Period} \times \text{Depreciation Rate per Unit}$$
+
+### 5. Journal Entries and Asset Disposal
+
+#### Periodic Depreciation Entry
+At the end of each accounting period:
+- **Debit**: Depreciation Expense (Income Statement — Operating Expense)
+- **Credit**: Accumulated Depreciation (Balance Sheet — Contra-Asset Account)
+
+#### Asset Disposal Entry
+When an asset is retired, scrapped, or sold:
+1. Remove original gross historical cost from the asset account (Credit Asset).
+2. Remove all cumulative depreciation recorded against it to date (Debit Accumulated Depreciation).
+3. Record cash received from the buyer (Debit Cash).
+4. Balance the entry by recognizing a Gain on Disposal (Credit P&L Other Income) or Loss on Disposal (Debit P&L Other Operating/Non-Operating Expense).
+
+$$\text{Net Book Value (NBV)} = \text{Historical Cost} - \text{Accumulated Depreciation}$$
+
+$$\text{Gain or Loss on Disposal} = \text{Cash Proceeds} - \text{Net Book Value}$$
+
+#### Cash Flow Statement (CFS) Indirect Method Treatment
+This is a standard technical interview gate:
+- **Income Statement**: The net gain or loss is embedded inside Net Profit.
+- **Operating Activities (CFO)**: Because the full gross cash proceeds of the sale are classified as an investing cash flow, any non-operating gain on disposal must be **subtracted** from Net Profit (and any loss **added back**) to remove non-operating items and prevent double-counting.
+- **Investing Activities (CFI)**: The entire **gross cash proceeds** received are reported as a positive cash inflow under "Proceeds from Sale of Property, Plant & Equipment".
+
+### 6. Inventory Cost Flow: FIFO vs Weighted Average
+
+Under Ind AS 2 (and Indian GAAP AS 2), inventory must be tracked using either:
+1. **FIFO (First-In, First-Out)**: Assumes items purchased first are sold first.
+2. **Weighted Average Cost (WAC)**: Calculates a weighted average unit cost across all goods available for sale:
+
+$$\text{Weighted Average Cost per Unit} = \frac{\text{Cost of Opening Inventory} + \text{Cost of Purchases}}{\text{Units in Opening Inventory} + \text{Units Purchased}}$$
+
+<Callout type="alert" title="LIFO is strictly prohibited under Ind AS 2">
+
+Under Ind AS 2 paragraph 25, the Last-In, First-Out (LIFO) method is **prohibited**. LIFO is also banned under IFRS (IAS 2) and Indian AS 2. Only US GAAP allows LIFO (primarily because US tax law requires companies using LIFO for tax deductions to also report under LIFO in public financial reports—the "LIFO Conformity Rule").
+
+</Callout>
+
+#### Impact of Inflation on Inventory Methods
+
+When supplier purchase prices are steadily rising:
+
+| Financial Metric | FIFO Method | Weighted Average (WAC) | Analytical Rationale |
+|---|---|---|---|
+| **Cost of Goods Sold (COGS)** | **Lower** | Moderate | FIFO assigns older, cheaper purchase costs to COGS |
+| **Gross Profit & EBIT** | **Higher** | Moderate | Lower COGS directly increases gross and operating profit |
+| **Ending Inventory (Balance Sheet)** | **Higher** | Moderate | Remaining inventory reflects recent, higher-cost purchases |
+| **Tax Outflow** | **Higher** | Moderate | Higher taxable profit increases cash tax liability |
+| **Operating Cash Flow (CFO)** | **Lower** | Moderate | Higher income tax paid reduces actual net operating cash |
+| **Current Ratio & Working Capital** | **Higher** | Moderate | Inventory on the balance sheet is valued at higher, recent costs |
+
+### 7. Lower of Cost and Net Realisable Value (NRV)
+
+Under Ind AS 2, inventories must be valued at the **lower of cost and Net Realisable Value (NRV)**:
+
+$$\text{Balance Sheet Inventory Carrying Value} = \min(\text{Cost}, \text{NRV})$$
+
+$$\text{NRV} = \text{Estimated Selling Price} - \text{Estimated Costs of Completion} - \text{Estimated Costs to Make the Sale}$$
+
+Key rules for NRV testing:
+- **Item-by-item basis**: NRV testing is applied line-by-line or group-by-group of similar products. A company cannot net off an overvalued inventory line against an undervalued, high-margin inventory line.
+- **Accounting treatment of write-down**: When cost exceeds NRV, the difference is written off immediately to the Income Statement (Debit: Inventory Write-Down Expense or COGS; Credit: Inventory).
+- **Reversal under Ind AS 2**: If market conditions improve in a subsequent period, Ind AS 2 allows the write-down to be **reversed** (credited to P&L) up to the limit of the original historical cost. (Note: US GAAP prohibits write-down reversals).
+
+### 8. Impact of Depreciation Policy on Financial Ratios
+
+| Financial Metric | Effect of Accelerated (WDV) vs SLM in Early Years | Explanation |
+|---|---|---|
+| **EBITDA** | **No Effect (Identical)** | EBITDA is computed before depreciation and amortisation |
+| **EBIT & Operating Margin** | **Lower under WDV** | Higher initial depreciation charges depress operating profit |
+| **Net Profit Margin (PAT)** | **Lower under WDV** | Depressed EBIT carries through to lower Net Profit |
+| **Net Fixed Assets & Total Assets** | **Lower under WDV** | Faster accumulation of contra-asset lowers net carrying value |
+| **Return on Assets (ROA)** | **Lower under WDV in early years** | Net Income drops by a larger percentage than total assets |
+| **Asset Turnover** | **Higher under WDV** | Net sales divided by lower net asset denominator |
+| **Cash Flow from Operations (CFO)** | **Identical (or higher if tax books follow WDV)** | Non-cash depreciation is added back; tax shield benefits cash |
+
+## L2 Worked examples
+
+<WorkedExample title="Straight-Line vs WDV on Factory Machinery" time="6 min" difficulty="easy">
+
+Aakash Precision Engineering buys a CNC milling machine on 1 April 2024 for ₹50 lakh. The company estimates a 5-year useful life and a terminal salvage value of ₹5 lakh.
+
+Part A: Calculate the annual depreciation charge and Year 3 ending Net Book Value under the Straight-Line Method (SLM).
+
+Part B: Management also models an alternative Written-Down Value (WDV) schedule using a 20% annual rate. Calculate depreciation for Year 1, Year 2, and Year 3, along with the Year 3 ending Net Book Value.
+
+**Solution**
+
+Part A: Straight-Line Method
+- Depreciable base = Cost − Salvage value = ₹50 lakh − ₹5 lakh = ₹45 lakh.
+- Annual depreciation = ₹45 lakh / 5 = ₹9 lakh per year.
+- Accumulated depreciation after 3 years = 3 × ₹9 lakh = ₹27 lakh.
+- Year 3 ending NBV = ₹50 lakh − ₹27 lakh = ₹23 lakh.
+
+Part B: Written-Down Value at 20%
+- Year 1 Depreciation = ₹50 lakh × 20% = ₹10 lakh.
+  - Year 1 ending NBV = ₹50 lakh − ₹10 lakh = ₹40 lakh.
+- Year 2 Depreciation = ₹40 lakh × 20% = ₹8 lakh.
+  - Year 2 ending NBV = ₹40 lakh − ₹8 lakh = ₹32 lakh.
+- Year 3 Depreciation = ₹32 lakh × 20% = ₹6.4 lakh.
+  - Year 3 ending NBV = ₹32 lakh − ₹6.4 lakh = ₹25.6 lakh.
+
+<Result expr="sl_depreciation(50, 5, 5)" value={9} unit="lakh" />
+
+<Result expr="wdv_depreciation(50, 0.20, 1)" value={10} unit="lakh" />
+
+<Result expr="wdv_depreciation(50, 0.20, 2)" value={8} unit="lakh" />
+
+<Result expr="wdv_depreciation(50, 0.20, 3)" value={6.4} unit="lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Units-of-Production Method for Heavy Machinery" time="5 min" difficulty="medium">
+
+Himadri Mining & Earthmovers acquires an open-pit hydraulic excavator for ₹80 lakh. The engineering team projects an operating scrap value of ₹8 lakh and a total rated lifespan of 24,000 engine operating hours.
+
+In Year 1, the excavator runs for 4,200 operating hours. In Year 2, it runs for 5,800 operating hours.
+
+Calculate the hourly depreciation rate, depreciation expense for Year 1 and Year 2, and the Net Book Value at the end of Year 2.
+
+**Solution**
+
+1. Depreciable base = ₹80 lakh − ₹8 lakh = ₹72 lakh (₹72,00,000).
+2. Rate per engine hour = ₹72,00,000 / 24,000 hours = ₹300 per hour.
+3. Year 1 Depreciation = 4,200 hours × ₹300 = ₹12,60,000 = ₹12.60 lakh.
+4. Year 2 Depreciation = 5,800 hours × ₹300 = ₹17,40,000 = ₹17.40 lakh.
+5. Cumulative Depreciation = ₹12.60 lakh + ₹17.40 lakh = ₹30.00 lakh.
+6. Year 2 ending Net Book Value = ₹80 lakh − ₹30 lakh = ₹50.00 lakh.
+
+<Result expr="(80 - 8) / 24000 * 100000" value={300} unit="₹/hr" />
+
+<Result expr="4200 * 300 / 100000" value={12.6} unit="lakh" />
+
+<Result expr="5800 * 300 / 100000" value={17.4} unit="lakh" />
+
+<Result expr="80 - 12.6 - 17.4" value={50} unit="lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Equipment Disposal, Gain/Loss, and CFS Indirect Reconciliation" time="7 min" difficulty="medium">
+
+Vayu Robotics purchased specialized testing rigs on 1 April 2021 for ₹30 lakh. The asset was depreciated on a straight-line basis over an expected life of 5 years with zero residual salvage value (annual depreciation of ₹6 lakh).
+
+On 1 October 2023 (after exactly 2.5 years of service), Vayu Robotics upgrades its testing laboratory and sells the rigs to a local automation firm for ₹18 lakh in cash.
+
+Part A: Calculate the accumulated depreciation, Net Book Value at the disposal date, and the Gain or Loss on disposal.
+Part B: Formulate the journal entry to derecognise the asset.
+Part C: Outline the adjustments required in the Cash Flow Statement under the indirect method.
+
+**Solution**
+
+Part A:
+- Annual SLM depreciation = ₹30 lakh / 5 = ₹6 lakh per year.
+- Service period = 2.5 years.
+- Accumulated depreciation = 2.5 × ₹6 lakh = ₹15 lakh.
+- Net Book Value (NBV) at date of sale = ₹30 lakh − ₹15 lakh = ₹15 lakh.
+- Cash proceeds = ₹18 lakh.
+- Gain on disposal = Cash proceeds − NBV = ₹18 lakh − ₹15 lakh = ₹3 lakh (recorded in P&L as Other Income).
+
+Part B: Journal Entry
+- Debit Cash: ₹18 lakh
+- Debit Accumulated Depreciation: ₹15 lakh
+- Credit Testing Equipment (Gross Asset): ₹30 lakh
+- Credit Gain on Disposal of Fixed Assets (P&L): ₹3 lakh
+
+Part C: Cash Flow Statement Reconciliations
+- **Operating Activities (CFO)**: Net profit already includes the ₹3 lakh gain. Because the entire cash generation from the transaction is captured in investing activities, subtract the ₹3 lakh non-operating gain from Net Profit in the operating section.
+- **Investing Activities (CFI)**: Inflow of the full gross cash proceeds of ₹18 lakh under "Proceeds from Sale of Plant & Equipment".
+- Net impact on total company cash balance = +₹18 lakh.
+
+<Result expr="sl_depreciation(30, 0, 5)" value={6} unit="lakh" />
+
+<Result expr="6 * 2.5" value={15} unit="lakh" />
+
+<Result expr="30 - 15" value={15} unit="lakh" />
+
+<Result expr="18 - 15" value={3} unit="lakh" />
+
+</WorkedExample>
+
+<WorkedExample title="Inventory Cost Flows: FIFO vs Weighted Average under Price Inflation" time="8 min" difficulty="medium">
+
+Pragati Fasteners manufactures high-tensile steel bolts. During Q1, it recorded the following transactions:
+- Opening Inventory: 1,000 units @ ₹20 each = ₹20,000.
+- Purchase Batch 1 (15 Jan): 2,000 units @ ₹24 each = ₹48,000.
+- Purchase Batch 2 (20 Feb): 2,000 units @ ₹28 each = ₹56,000.
+- Total Goods Available for Sale: 5,000 units costing ₹1,24,000.
+- Sales in March: 3,500 units at an invoice price of ₹40 each (Total Sales Revenue = ₹1,40,000).
+- Ending Inventory: 5,000 − 3,500 = 1,500 units.
+
+Compute the Cost of Goods Sold (COGS), Ending Inventory, and Gross Profit under:
+1. The FIFO method.
+2. The Weighted Average Cost (WAC) method.
+
+**Solution**
+
+1. Under FIFO:
+- Oldest inventory is sold first:
+  - 1,000 units from opening stock @ ₹20 = ₹20,000.
+  - 2,000 units from Batch 1 @ ₹24 = ₹48,000.
+  - Remaining 500 units needed from Batch 2 @ ₹28 = ₹14,000.
+- Total FIFO COGS = ₹20,000 + ₹48,000 + ₹14,000 = ₹82,000.
+- Ending Inventory (1,500 units from Batch 2 @ ₹28) = ₹42,000.
+  - Verification: COGS + Ending Inventory = ₹82,000 + ₹42,000 = ₹1,24,000.
+- Gross Profit = Revenue − COGS = ₹1,40,000 − ₹82,000 = ₹58,000.
+
+2. Under Weighted Average Cost:
+- Weighted Average Cost per unit = ₹1,24,000 / 5,000 units = ₹24.80 per unit.
+- WAC COGS = 3,500 units × ₹24.80 = ₹86,800.
+- Ending Inventory = 1,500 units × ₹24.80 = ₹37,200.
+  - Verification: ₹86,800 + ₹37,200 = ₹1,24,000.
+- Gross Profit = ₹1,40,000 − ₹86,800 = ₹53,200.
+
+Analytical takeaway: Under inflation, FIFO produces ₹4,800 higher gross profit than WAC (₹58,000 vs ₹53,200) and carries ₹4,800 more inventory on the balance sheet.
+
+<Result expr="1000*20 + 2000*24 + 2000*28" value={124000} unit="₹" />
+
+<Result expr="1000*20 + 2000*24 + 500*28" value={82000} unit="₹" />
+
+<Result expr="1500*28" value={42000} unit="₹" />
+
+<Result expr="124000 / 5000" value={24.8} unit="₹" />
+
+<Result expr="3500 * 24.8" value={86800} unit="₹" />
+
+<Result expr="1500 * 24.8" value={37200} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Lower of Cost and Net Realisable Value (NRV) Write-Down" time="6 min" difficulty="medium">
+
+Surya Agrochem holds 10,000 kg of a specialty agricultural chemical in its warehouse at year-end. The product has a recorded manufacturing cost of ₹180 per kg (total book value ₹18,00,000).
+
+Due to recent market deregulation and imports of cheaper alternatives, the estimated selling price has fallen to ₹160 per kg. Furthermore, Surya Agrochem must incur specialized chemical repackaging and freight costs of ₹15 per kg to deliver the goods to agricultural distributors.
+
+Part A: Calculate the unit NRV, total NRV, and the required inventory write-down under Ind AS 2.
+Part B: State the journal entry and explain the impact on the Balance Sheet and Income Statement.
+
+**Solution**
+
+Part A:
+- Estimated Selling Price = ₹160 per kg.
+- Estimated Selling and Delivery Costs = ₹15 per kg.
+- Unit Net Realisable Value (NRV) = ₹160 − ₹15 = ₹145 per kg.
+- Total NRV = 10,000 kg × ₹145 = ₹14,50,000 (₹14.50 lakh).
+- Total Historical Cost = 10,000 kg × ₹180 = ₹18,00,000 (₹18.00 lakh).
+- Because NRV (₹14.50 lakh) is less than Cost (₹18.00 lakh), inventory must be written down to NRV.
+- Inventory Write-Down Amount = ₹18,00,000 − ₹14,50,000 = ₹3,50,000 (₹3.50 lakh).
+
+Part B:
+- Journal Entry:
+  - Debit: Loss on Inventory Write-Down (Income Statement — COGS) ₹3,50,000
+  - Credit: Inventory (Balance Sheet Asset) ₹3,50,000
+- Financial Statements Impact:
+  - Income Statement: Operating expenses/COGS increases by ₹3.50 lakh, reducing Gross Profit, EBITDA, and PBT by ₹3.50 lakh.
+  - Balance Sheet: Current assets decrease by ₹3.50 lakh as inventory drops from ₹18 lakh to ₹14.50 lakh.
+
+<Result expr="160 - 15" value={145} unit="₹" />
+
+<Result expr="10000 * 180" value={1800000} unit="₹" />
+
+<Result expr="10000 * 145" value={1450000} unit="₹" />
+
+<Result expr="1800000 - 1450000" value={350000} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Comparing Two Identical Firms with Different Depreciation Policies" time="8 min" difficulty="hard">
+
+Two newly formed peer companies, Alpha Tools and Beta Tools, commence business on 1 April 2024. Both companies purchase an identical automated plant for ₹100 lakh in cash.
+- Both companies generate ₹60 lakh of revenue and incur ₹35 lakh of operating cash expenses (excluding depreciation) in Year 1.
+- Alpha Tools depreciates the plant using Straight-Line Method over 10 years with zero salvage value.
+- Beta Tools depreciates the plant using Written-Down Value (WDV) at 20% per annum.
+- Assume an effective corporate income tax rate of 25%.
+
+Calculate and compare Year 1 EBITDA, EBIT, and Net Profit (PAT) for both companies.
+
+**Solution**
+
+1. EBITDA Calculation:
+- Revenue = ₹60 lakh
+- Cash Operating Expenses = ₹35 lakh
+- EBITDA = ₹60 lakh − ₹35 lakh = ₹25 lakh for **both** companies.
+
+2. Depreciation:
+- Alpha Tools (SLM) = ₹100 lakh / 10 = ₹10 lakh.
+- Beta Tools (WDV) = ₹100 lakh × 20% = ₹20 lakh.
+
+3. EBIT:
+- Alpha Tools EBIT = EBITDA (₹25 lakh) − Depreciation (₹10 lakh) = ₹15 lakh.
+- Beta Tools EBIT = EBITDA (₹25 lakh) − Depreciation (₹20 lakh) = ₹5 lakh.
+
+4. Profit After Tax (PAT at 25% tax):
+- Alpha Tools PAT = ₹15 lakh × (1 − 0.25) = ₹11.25 lakh.
+- Beta Tools PAT = ₹5 lakh × (1 − 0.25) = ₹3.75 lakh.
+
+Analytical summary:
+- Although both companies operate with identical physical plant and customer demand, Alpha's reported PAT is three times higher than Beta's (₹11.25 lakh vs ₹3.75 lakh).
+- EBITDA is identical at ₹25 lakh, proving why analysts rely on EBITDA to evaluate core operating performance without accounting bias.
+
+<Result expr="60 - 35" value={25} unit="lakh" />
+
+<Result expr="25 - 10" value={15} unit="lakh" />
+
+<Result expr="25 - 20" value={5} unit="lakh" />
+
+<Result expr="(25 - 10) * (1 - 0.25)" value={11.25} unit="lakh" />
+
+<Result expr="(25 - 20) * (1 - 0.25)" value={3.75} unit="lakh" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Assuming depreciation creates a cash fund**: Depreciation is a non-cash allocation of sunk capital expenditure; it does not set aside cash for future machine replacement.
+- **Applying salvage value incorrectly under WDV**: In SLM, salvage value is subtracted immediately from gross cost to get the depreciable base. In WDV, the depreciation rate is applied to the full opening net book value each year.
+- **Mishandling fixed asset disposal in the Cash Flow Statement**: Forgetting that under the indirect method, a gain on asset sale must be deducted from Net Profit in Operating Cash Flow, while the full gross cash proceeds appear in Investing Cash Flow.
+- **Assuming LIFO is acceptable under Indian standards**: LIFO is explicitly banned under Ind AS 2 and Indian AS 2.
+- **Evaluating NRV at the aggregate company portfolio level**: Ind AS 2 requires testing inventory item-by-item or by product line. High-margin items cannot cross-subsidize impaired underwater stock.
+- **Believing EBITDA changes when depreciation changes**: EBITDA is calculated before depreciation; changing depreciation rates or useful lives has zero impact on EBITDA.
+- **Ignoring the dual Indian depreciation framework**: Confusing Companies Act Schedule II financial reporting useful lives with Income Tax Act Section 32 block depreciation rates.
+
+## Practice questions
+
+Work through these practice questions to master depreciation calculations, asset disposal mechanics, and inventory valuation under Ind AS 2.
+
+<PracticeSet lesson="m1-depreciation-inventory" />
+
+## Mini quiz
+
+Test your speed and precision on core depreciation formulas, inventory cost flows, and regulatory rules.
+
+<MiniQuiz lesson="m1-depreciation-inventory" />
+
+## L3 Interview angle
+
+In valuation and consulting interviews at Preferred Square, interviewers use depreciation and inventory methods to test whether you look past surface accounting numbers. They test three core competencies:
+1. Explaining why EBITDA remains identical across peer companies with divergent depreciation policies.
+2. Tracing asset disposals and impairment write-downs across all three statements.
+3. Quantifying how inventory cost flow assumptions alter reported margins and cash taxes during inflationary cycles.
+
+<InterviewAngle lesson="m1-depreciation-inventory" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "zerodha-varsity", note: "Fundamental Analysis module: how depreciation policies and inventory adjustments affect operating margins and reported earnings" },
+  { link: "cfi-resources", note: "Financial accounting library: deep dives into straight-line depreciation, declining balance, and inventory cost flow models" },
+  { link: "icai-home", note: "Ind AS 2 (Inventories) and Ind AS 16 (Property, Plant and Equipment) full text and official implementation guidance" },
+  { link: "cfa-institute", note: "Financial Statement Analysis curriculum: quality of earnings, long-lived assets, and inventory cost flow analysis" }
+]} />

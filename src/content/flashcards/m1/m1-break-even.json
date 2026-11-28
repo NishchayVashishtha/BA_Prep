@@ -1,0 +1,86 @@
+{
+  "lesson": "m1-break-even",
+  "module": "m1",
+  "cards": [
+    {
+      "id": "m1-break-even-f01",
+      "topic": "cost-behaviour",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the key difference between fixed and variable costs in cost accounting?",
+      "back": "Fixed costs remain constant in total within a relevant activity range (decreasing per unit as volume expands). Variable costs vary in direct linear proportion to volume in total (remaining constant per unit)."
+    },
+    {
+      "id": "m1-break-even-f02",
+      "topic": "contribution-margin",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What are the formulas for Contribution Margin per unit and Contribution Margin Ratio?",
+      "back": "Unit Contribution Margin = Selling Price - Variable Cost per unit (P - VC). Contribution Margin Ratio (CMR) = Unit CM / Selling Price = (P - VC) / P."
+    },
+    {
+      "id": "m1-break-even-f03",
+      "topic": "break-even-point",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you calculate break-even point in units and in rupees?",
+      "back": "Break-even units = Total Fixed Costs / Unit Contribution Margin = FC / (P - VC). Break-even rupees = Total Fixed Costs / Contribution Margin Ratio = FC / CMR."
+    },
+    {
+      "id": "m1-break-even-f04",
+      "topic": "target-profit",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for unit sales required to hit a target net profit after tax (PAT)?",
+      "back": "Required Units = [Fixed Costs + (Target PAT / (1 - Tax Rate))] / Unit CM. Pre-tax operating profit must cover tax before generating the target after-tax profit."
+    },
+    {
+      "id": "m1-break-even-f05",
+      "topic": "margin-of-safety",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is Margin of Safety (MoS) and how is it calculated?",
+      "back": "Margin of Safety is the cushion by which sales exceed the break-even threshold. In units: Actual Units - BEP Units. In %: (Actual Sales - Break-even Sales) / Actual Sales = EBIT / Total Contribution Margin."
+    },
+    {
+      "id": "m1-break-even-f06",
+      "topic": "operating-leverage",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for Degree of Operating Leverage (DOL) and its link to Margin of Safety?",
+      "back": "DOL = Total Contribution Margin / EBIT = % Change in EBIT / % Change in Volume. DOL is the exact mathematical reciprocal of Margin of Safety: DOL = 1 / MoS%."
+    },
+    {
+      "id": "m1-break-even-f07",
+      "topic": "cash-break-even",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is Cash Break-even and how does it differ from Accounting Break-even?",
+      "back": "Cash Break-even removes non-cash fixed overheads (like depreciation and amortisation): Cash BEP Units = (Total Fixed Costs - Depreciation) / Unit CM. It marks the volume needed to avoid operational cash burn."
+    },
+    {
+      "id": "m1-break-even-f08",
+      "topic": "indifference-point",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the cost indifference point in a Make-versus-Buy or automation decision?",
+      "back": "The activity volume where total costs of two options are identical: Indifference Volume = (Fixed Cost Option B - Fixed Cost Option A) / (Variable Cost Option A - Variable Cost Option B). Beyond this volume, the higher-fixed-cost option is more profitable."
+    },
+    {
+      "id": "m1-break-even-f09",
+      "topic": "stepped-costs",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is a stepped fixed cost and why is it dangerous to ignore in capacity planning?",
+      "back": "A fixed cost that remains flat over a defined range of activity, then jumps abruptly when capacity is breached (e.g. leasing a second warehouse or adding a shift supervisor). Calculating break-even using the wrong tier understates required volume."
+    },
+    {
+      "id": "m1-break-even-f10",
+      "topic": "multi-product",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you calculate multi-product break-even volume and what is the sales mix risk?",
+      "back": "Composite Break-even Units = Total Fixed Costs / Weighted-Average Contribution Margin (WACM). If the actual sales mix shifts toward lower-margin SKUs, WACM drops and overall break-even units increase."
+    }
+  ]
+}

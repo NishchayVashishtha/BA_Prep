@@ -1,0 +1,325 @@
+{
+  "lesson": "m2-cfa-l1-overview",
+  "module": "m2",
+  "practice": [
+    {
+      "id": "m2-cfa-l1-overview-p01",
+      "module": "m2",
+      "topic": "ethics",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under CFA Institute Standard VII(B) (*Reference to CFA Institute, the CFA Designation, and the CFA Program*), which of the following is an ethically permissible statement for a student who intends to take the CFA exam in the future but has not yet registered?",
+      "options": [
+        "I am currently an active CFA Level 1 Candidate.",
+        "I am a CFA Level 1 applicant.",
+        "I plan to enroll in the CFA Program and sit for Level 1 after joining.",
+        "I have passed the preliminary CFA Level 1 knowledge requirements."
+      ],
+      "correctIndex": 2,
+      "answer": "I plan to enroll in the CFA Program and sit for Level 1 after joining.",
+      "hint": "CFA Institute strictly regulates candidate status: you can only call yourself a candidate if you are officially registered for a specific upcoming exam window.",
+      "solutionSteps": [
+        "Candidate status under Standard VII(B) requires official, paid registration for an active exam window.",
+        "Stating 'CFA Candidate' or 'CFA applicant' without active registration is a misrepresentation and ethical violation.",
+        "Stating a forward learning goal or intention (e.g., 'I plan to enroll...') is factually honest and fully compliant."
+      ],
+      "commonMistake": "Claiming candidate status while merely studying the curriculum without active exam registration.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ethics", "cfa-rules", "professional-conduct"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-p02",
+      "module": "m2",
+      "topic": "study-planning",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An analyst targets the benchmark 300 hours of study over a 20-week preparation period. If the analyst completes 2 hours of study every weekday morning (Monday through Friday, 5 days per week), how many hours must they study on each weekend day (assuming equal hours on Saturday and Sunday) to achieve the target?",
+      "answer": 2.5,
+      "check": "(300 / 20 - 5 * 2) / 2",
+      "tolerance": 0.01,
+      "unit": "hours",
+      "hint": "Find the total hours needed per week first (300 / 20), subtract the weekday total (5 * 2), and divide the remainder equally across Saturday and Sunday.",
+      "solutionSteps": [
+        "Weekly study requirement = 300 total hours / 20 weeks = 15.0 hours/week.",
+        "Weekday hours completed = 5 days * 2.0 hours/day = 10.0 hours/week.",
+        "Remaining weekend hours = 15.0 - 10.0 = 5.0 hours for the entire weekend.",
+        "Hours per weekend day = 5.0 hours / 2 days = 2.5 hours/day."
+      ],
+      "commonMistake": "Forgetting to divide the total remaining weekend hours by 2 to get the per-day commitment.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["study-planning", "time-management", "work-life-balance"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-p03",
+      "module": "m2",
+      "topic": "curriculum-topics",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which CFA Level 1 topic area covers revenue recognition, inventory accounting methods (FIFO vs. weighted average), capitalized vs. expensed costs, and deferred taxes?",
+      "options": [
+        "Corporate Issuers",
+        "Financial Statement Analysis (FSA)",
+        "Alternative Investments",
+        "Quantitative Methods"
+      ],
+      "correctIndex": 1,
+      "answer": "Financial Statement Analysis (FSA)",
+      "hint": "This topic area accounts for 11–14% of Level 1 and focuses on how transactions flow through the financial statements.",
+      "solutionSteps": [
+        "Financial Statement Analysis (FSA) is the study of financial reporting standards (IFRS and US GAAP), 3-statement mechanics, and balance sheet/income statement quality.",
+        "Inventory costing, capitalized costs, and revenue recognition are core sub-topics of FSA.",
+        "Corporate Issuers covers governance, capital structure, and WACC; Quantitative Methods covers math/statistics."
+      ],
+      "commonMistake": "Confusing Financial Statement Analysis (reporting mechanics) with Corporate Issuers (corporate finance decisions).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["fsa", "accounting", "curriculum"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-p04",
+      "module": "m2",
+      "topic": "cbt-exam-structure",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "The CFA Level 1 Computer-Based Testing (CBT) exam consists of two 135-minute sessions containing 90 questions each. What is the average time available per question in minutes?",
+      "options": [
+        "1.0 minutes",
+        "1.25 minutes",
+        "1.5 minutes",
+        "2.0 minutes"
+      ],
+      "correctIndex": 2,
+      "answer": 1.5,
+      "check": "135 / 90",
+      "tolerance": 0.01,
+      "unit": "minutes",
+      "hint": "Divide the session duration in minutes (135) by the number of questions in that session (90).",
+      "solutionSteps": [
+        "A single testing session contains 90 multiple-choice questions.",
+        "The allocated time for the session is 135 minutes.",
+        "Time per question = 135 minutes / 90 questions = 1.5 minutes (90 seconds)."
+      ],
+      "commonMistake": "Using total exam minutes (270) divided by one session's questions (90), giving 3.0 minutes.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 45,
+      "tags": ["cbt-structure", "time-management", "pacing"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-p05",
+      "module": "m2",
+      "topic": "analyst-relevance",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In financial advisory engagements at Preferred Square, how does mastering the CFA Level 1 Corporate Issuers topic directly assist a Business Analyst?",
+      "options": [
+        "It replaces the need to run Excel shortcuts or create PowerPoint pitch decks.",
+        "It provides formal frameworks for capital budgeting (NPV/IRR), cost of capital (WACC), and working capital management.",
+        "It teaches high-frequency trading algorithms and options execution mechanics.",
+        "It certifies the analyst to provide retail investment advice in India without SEBI registration."
+      ],
+      "correctIndex": 1,
+      "answer": "It provides formal frameworks for capital budgeting (NPV/IRR), cost of capital (WACC), and working capital management.",
+      "hint": "Corporate Issuers evaluates how firms finance operations, invest in long-term projects, and optimize their balance sheets.",
+      "solutionSteps": [
+        "Corporate Issuers (formerly Corporate Finance) covers capital budgeting (NPV, IRR), WACC estimation, capital structure, and liquidity management.",
+        "These frameworks are identical to the tasks Business Analysts perform on live valuation, feasibility, and due diligence projects.",
+        "It does not teach trading algorithms (which belong to quantitative trading) nor does it bypass statutory regulatory licensing."
+      ],
+      "commonMistake": "Assuming CFA Level 1 is only for equity research or portfolio managers rather than corporate advisory analysts.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["corporate-issuers", "advisory-skills", "business-analyst"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-p06",
+      "module": "m2",
+      "topic": "ethics-independence",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under CFA Standard I(B) (*Independence and Objectivity*), if a client engagement lead pressures an analyst to raise a target company's projected EBITDA margin from 14% to 22% solely to justify an aggressive valuation multiple without operational evidence, what is the analyst's professional obligation?",
+      "options": [
+        "Comply immediately because the lead engagement manager assumes all fiduciary liability.",
+        "Split the difference and adopt an 18% margin without documenting the change.",
+        "Maintain objective independence by documenting empirical peer margins, presenting sensitivity analysis, and refusing unsupported adjustments.",
+        "Publicly report the firm to SEBI without discussing the assumption with the engagement team."
+      ],
+      "correctIndex": 2,
+      "answer": "Maintain objective independence by documenting empirical peer margins, presenting sensitivity analysis, and refusing unsupported adjustments.",
+      "hint": "Standard I(B) requires members and candidates to maintain independence and objectivity in all professional analysis, grounding numbers in facts.",
+      "solutionSteps": [
+        "Standard I(B) mandates that analysts exercise independent judgment and not succumb to internal or client pressure to skew valuations.",
+        "The professional response is constructive and objective: ground projections in verified historical/peer data and provide sensitivity ranges showing the impact of varying margin scenarios.",
+        "Blind compliance breaches ethics, while immediate external whistleblowing is inappropriate when internal objective discussion has not occurred."
+      ],
+      "commonMistake": "Believing junior analysts have no ethical responsibility because senior managers sign off on final client deliverables.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ethics", "independence", "valuation-integrity"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-p07",
+      "module": "m2",
+      "topic": "exam-weighting",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "On the 180-question CFA Level 1 exam, Ethical and Professional Standards has a topic weight range of 15% to 20%. Exactly how many questions will cover Ethics if it is tested at its minimum weight of 15%?",
+      "answer": 27,
+      "check": "180 * 0.15",
+      "tolerance": 0.01,
+      "unit": "questions",
+      "hint": "Multiply total questions (180) by the minimum decimal weight (0.15).",
+      "solutionSteps": [
+        "Total questions on the CBT Level 1 exam = 180 questions.",
+        "Minimum weight for Ethical and Professional Standards = 15% = 0.15.",
+        "Questions = 180 * 0.15 = 27 questions."
+      ],
+      "commonMistake": "Calculating 15% of 90 (one session) instead of 180 (the total exam).",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 40,
+      "tags": ["ethics", "question-weights", "exam-structure"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m2-cfa-l1-overview-q01",
+      "module": "m2",
+      "topic": "cfa-designation-rules",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Candidate Rahul passed the CFA Level 1 exam in February and plans to sit for Level 2 next year, but has not yet paid the registration fee or registered for a specific exam window. Rahul updates his resume to read: 'CFA Level 2 Candidate'. Is this permissible under CFA Institute Standards?",
+      "options": [
+        "Yes, because passing Level 1 automatically confers Level 2 candidate status permanently.",
+        "No, candidate status only exists when an applicant is officially registered for a specific upcoming exam window.",
+        "Yes, provided Rahul adds his candidate ID number to his resume.",
+        "Yes, because anyone who intends to take the exam is considered a candidate."
+      ],
+      "correctIndex": 1,
+      "answer": "No, candidate status only exists when an applicant is officially registered for a specific upcoming exam window.",
+      "hint": "Look up CFA Institute Standard VII(B): candidate status requires active registration, not merely passing the previous level.",
+      "solutionSteps": [
+        "Under Standard VII(B), an individual is a candidate only from the time exam registration is officially confirmed until exam results are released.",
+        "Between passing Level 1 and officially registering for Level 2, an individual is NOT a Level 2 candidate.",
+        "The accurate statement is: 'Passed CFA Level 1'."
+      ],
+      "commonMistake": "Assuming passing Level 1 entitles one to claim Level 2 candidate status before registering.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ethics", "resume-integrity", "cfa-standards"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-q02",
+      "module": "m2",
+      "topic": "module-mapping",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which PS Launchpad module provides the primary conceptual foundation for the CFA Level 1 Quantitative Methods topic (Time Value of Money, compounding, and statistics)?",
+      "options": [
+        "Module 3 (Consulting Skills & Frameworks)",
+        "Module 5 (Quantitative Aptitude & Data Interpretation) and Module 2 (Corporate Finance)",
+        "Module 7 (Verbal & Business Communication)",
+        "Module 9 (AI for Finance & Prompt Engineering)"
+      ],
+      "correctIndex": 1,
+      "answer": "Module 5 (Quantitative Aptitude & Data Interpretation) and Module 2 (Corporate Finance)",
+      "hint": "CFA Quant Methods covers TVM, compounding, discounting, probabilities, and distributions.",
+      "solutionSteps": [
+        "Module 5 covers percentages, interest (SI/CI), ratio, and probability math.",
+        "Module 2 covers TVM (PV, FV, annuities, perpetuities) and discount rates.",
+        "Together, Modules 5 and 2 cover the mathematical foundations of CFA Quantitative Methods."
+      ],
+      "commonMistake": "Thinking quantitative finance requires specialized derivatives programming rather than arithmetic and discounting mechanics.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 40,
+      "tags": ["curriculum-mapping", "quant-methods", "ps-launchpad"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-q03",
+      "module": "m2",
+      "topic": "cbt-time-management",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a 135-minute morning session of 90 questions, an analyst spends 100 seconds on each of the first 45 questions. How many minutes remain for the analyst to complete the remaining 45 questions?",
+      "answer": 60,
+      "check": "(135 * 60 - 45 * 100) / 60",
+      "tolerance": 0.01,
+      "unit": "minutes",
+      "hint": "Convert session time to seconds (135 * 60 = 8,100), subtract the seconds spent (45 * 100 = 4,500), then convert remaining seconds back to minutes.",
+      "solutionSteps": [
+        "Total session time = 135 minutes * 60 seconds/minute = 8,100 seconds.",
+        "Time spent on first 45 questions = 45 * 100 seconds = 4,500 seconds.",
+        "Time remaining = 8,100 - 4,500 = 3,600 seconds.",
+        "Remaining time in minutes = 3,600 seconds / 60 seconds/minute = 60 minutes."
+      ],
+      "commonMistake": "Subtracting seconds from minutes without unit conversion (e.g., 135 - 4500).",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 60,
+      "tags": ["time-management", "cbt-pacing", "arithmetic"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-q04",
+      "module": "m2",
+      "topic": "interview-strategy",
+      "priority": "P2",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a Business Analyst interview at Preferred Square, an interviewer asks: 'Why have you not registered for CFA Level 1 yet if you want to make a long-term career in finance?' Which response demonstrates the highest maturity?",
+      "options": [
+        "CFA is too expensive, so I wanted Preferred Square to pay for my registration fee first.",
+        "I have focused intensively on mastering immediate practical modeling and analyst deliverables (Excel, financial statements, valuation), and I plan to register once established in the team's project workflow.",
+        "I actually know everything in Level 1 already, so taking the exam is not necessary for me.",
+        "I attempted to register, but the CFA Institute website was down."
+      ],
+      "correctIndex": 1,
+      "answer": "I have focused intensively on mastering immediate practical modeling and analyst deliverables (Excel, financial statements, valuation), and I plan to register once established in the team's project workflow.",
+      "hint": "The best answer demonstrates prioritization of Day 1 job performance paired with a structured forward development roadmap.",
+      "solutionSteps": [
+        "Asking an employer to fund an exam before hiring shows entitlement.",
+        "Claiming you already know everything signals arrogance and lack of self-awareness.",
+        "Framing your current phase around Day 1 practical contribution (Excel, 3-statement modeling, presentations) while laying out a realistic forward plan for credentials proves maturity."
+      ],
+      "commonMistake": "Sounding defensive about not having the credential rather than owning your current focus on practical analyst skills.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["interview-fit", "maturity", "honest-plan"]
+    },
+    {
+      "id": "m2-cfa-l1-overview-q05",
+      "module": "m2",
+      "topic": "curriculum-topics",
+      "priority": "P2",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which CFA Level 1 topic area introduces private equity, venture capital fund structures, real estate valuation methods, and commodity investments?",
+      "options": [
+        "Portfolio Management",
+        "Fixed Income",
+        "Alternative Investments",
+        "Derivatives"
+      ],
+      "correctIndex": 2,
+      "answer": "Alternative Investments",
+      "hint": "This topic covers non-traditional asset classes outside public equity and debt.",
+      "solutionSteps": [
+        "Alternative Investments covers private equity, hedge funds, real estate, infrastructure, and commodities.",
+        "In advisory consulting, this knowledge is critical when working with private equity sponsors or evaluating growth investments.",
+        "Portfolio Management covers asset allocation and IPS; Derivatives covers options, swaps, and futures."
+      ],
+      "commonMistake": "Classifying private equity under Equity Investments (which covers publicly traded securities).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["alternatives", "private-equity", "curriculum"]
+    }
+  ]
+}

@@ -1,0 +1,706 @@
+{
+  "lesson": "m1-depreciation-inventory",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-depreciation-inventory-p01",
+      "module": "m1",
+      "topic": "depreciation-concept",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why do companies recognize depreciation on fixed assets in their financial statements?",
+      "options": [
+        "To allocate the historical cost of the asset systematically over the periods that benefit from its use",
+        "To reflect the exact current market resale value of the asset on the balance sheet",
+        "To set aside liquid cash reserves in a bank account for future equipment replacement",
+        "To reduce the company's liability balance owed to equipment suppliers"
+      ],
+      "correctIndex": 0,
+      "hint": "Think of the matching principle: expenses should be matched with the revenues they generate.",
+      "solutionSteps": [
+        "Depreciation is an accounting process of cost allocation, not asset valuation.",
+        "It systematically matches the historical cost of a capital asset against the revenues it helps generate over its estimated useful economic life."
+      ],
+      "commonMistake": "Believing depreciation reflects market valuation or that it sets aside actual liquid cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "depreciation-concept",
+        "matching-principle"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p02",
+      "module": "m1",
+      "topic": "slm-depreciation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Aakash Precision Engineering buys a high-precision CNC machine for ₹12,00,000. It estimates a useful life of 5 years and a residual salvage value of ₹2,00,000 at the end of Year 5. Using the straight-line method (SLM), what is the annual depreciation expense in ₹?",
+      "answer": 200000,
+      "check": "sl_depreciation(1200000, 200000, 5)",
+      "unit": "₹",
+      "hint": "SLM annual depreciation = (Cost - Salvage Value) / Useful Life.",
+      "solutionSteps": [
+        "Depreciable base = Cost − Salvage value = ₹12,00,000 − ₹2,00,000 = ₹10,00,000.",
+        "Annual depreciation = Depreciable base / Useful life = ₹10,00,000 / 5 = ₹2,00,000."
+      ],
+      "commonMistake": "Forgetting to subtract salvage value before dividing by useful life.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "slm",
+        "depreciation-calculation"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p03",
+      "module": "m1",
+      "topic": "wdv-depreciation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Vayu Robotics purchases testing equipment for ₹20,00,000. It adopts the written-down value (WDV) method at a 20% annual rate. What is the depreciation expense in ₹ for Year 2?",
+      "answer": 320000,
+      "check": "wdv_depreciation(2000000, 0.20, 2)",
+      "unit": "₹",
+      "hint": "Year 1 depreciation is 20% of ₹20,00,000. Year 2 depreciation is 20% of the Year 1 closing book value.",
+      "solutionSteps": [
+        "Year 1 depreciation = ₹20,00,000 × 20% = ₹4,00,000.",
+        "Year 1 closing book value (Year 2 opening NBV) = ₹20,00,000 − ₹4,00,000 = ₹16,00,000.",
+        "Year 2 depreciation = ₹16,00,000 × 20% = ₹3,20,000."
+      ],
+      "commonMistake": "Calculating Year 2 depreciation on the initial gross cost of ₹20,00,000 instead of the written-down book value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "wdv",
+        "depreciation-calculation"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p04",
+      "module": "m1",
+      "topic": "ebitda-depreciation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If a company switches its financial reporting depreciation method from Straight-Line to Written-Down Value (accelerated) for newly acquired equipment, which of the following metrics remains completely unchanged in Year 1?",
+      "options": [
+        "EBITDA",
+        "EBIT",
+        "Net Profit After Tax (PAT)",
+        "Return on Assets (ROA)"
+      ],
+      "correctIndex": 0,
+      "hint": "Remember the acronym EBITDA: Earnings Before Interest, Tax, Depreciation, and Amortisation.",
+      "solutionSteps": [
+        "EBITDA measures operating earnings before any deduction for depreciation and amortisation.",
+        "Therefore, changing the depreciation schedule, useful life, or depreciation method has zero impact on EBITDA, though it directly changes EBIT, PAT, and asset balances."
+      ],
+      "commonMistake": "Thinking that higher depreciation reduces EBITDA; EBITDA is computed before depreciation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "ebitda",
+        "accounting-policy"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p05",
+      "module": "m1",
+      "topic": "units-of-production",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Himadri Mining purchases a commercial transport vehicle for ₹15,00,000 with an estimated scrap value of ₹1,50,000. The vehicle has an expected lifetime operating distance of 300,000 km. During Year 1, the vehicle covers 45,000 km. Using the units-of-production method, what is the Year 1 depreciation in ₹?",
+      "answer": 202500,
+      "check": "45000 * (1500000 - 150000) / 300000",
+      "unit": "₹",
+      "hint": "Depreciation per km = (Cost - Salvage Value) / Total Expected km. Multiply by km driven in Year 1.",
+      "solutionSteps": [
+        "Depreciable base = ₹15,00,000 − ₹1,50,000 = ₹13,50,000.",
+        "Depreciation per km = ₹13,50,000 / 300,000 km = ₹4.50 per km.",
+        "Year 1 depreciation = 45,000 km × ₹4.50 = ₹2,02,500."
+      ],
+      "commonMistake": "Neglecting to subtract the scrap value from the vehicle cost before calculating the per-km rate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "units-of-production",
+        "depreciation"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p06",
+      "module": "m1",
+      "topic": "asset-disposal",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Pragati Fasteners sells an old industrial lathe machine for ₹5,50,000 cash. The machine originally cost ₹10,00,000 and had accumulated depreciation of ₹6,00,000 up to the date of disposal. What is the gain on disposal in ₹ to be reported in the income statement?",
+      "answer": 150000,
+      "check": "550000 - (1000000 - 600000)",
+      "unit": "₹",
+      "hint": "Gain or loss = Sale Proceeds - Net Book Value (NBV).",
+      "solutionSteps": [
+        "Net Book Value (NBV) = Original Cost − Accumulated Depreciation = ₹10,00,000 − ₹6,00,000 = ₹4,00,000.",
+        "Gain on disposal = Cash proceeds − NBV = ₹5,50,000 − ₹4,00,000 = ₹1,50,000."
+      ],
+      "commonMistake": "Comparing cash proceeds directly to original cost instead of net book value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": [
+        "disposal",
+        "gain-loss"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p07",
+      "module": "m1",
+      "topic": "cfs-treatment",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under the indirect method of preparing the Cash Flow Statement, how is a gain on the sale of plant and machinery treated in Cash Flows from Operating Activities (CFO)?",
+      "options": [
+        "It is subtracted from Net Profit in CFO because the full cash proceeds are classified under Cash Flows from Investing Activities (CFI)",
+        "It is added to Net Profit in CFO because it represents a cash inflow from operations",
+        "It is classified under Cash Flows from Financing Activities (CFF) as capital returned",
+        "No adjustment is made in CFO because it is already an operating item in net profit"
+      ],
+      "correctIndex": 0,
+      "hint": "Where do the entire sale proceeds appear in the CFS? Investing. To prevent double counting in CFO and CFI, what must be done to the gain inside Net Profit?",
+      "solutionSteps": [
+        "The full cash proceeds from selling a fixed asset appear as an investing cash inflow in CFI.",
+        "Net profit already includes the non-operating gain on disposal. To avoid double-counting and remove non-operating items from operations, the gain is subtracted from Net Profit in the CFO reconciliation."
+      ],
+      "commonMistake": "Adding the gain in CFO assuming that all gains are cash inflows from operations.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "cash-flow-statement",
+        "indirect-method",
+        "disposal"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p08",
+      "module": "m1",
+      "topic": "inventory-standards",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which inventory cost flow method is strictly prohibited under Ind AS 2 (and Indian AS 2) as well as IFRS (IAS 2)?",
+      "options": [
+        "LIFO (Last-In, First-Out)",
+        "FIFO (First-In, First-Out)",
+        "Weighted Average Cost (WAC)",
+        "Specific Identification Method"
+      ],
+      "correctIndex": 0,
+      "hint": "This method was banned because it leaves outdated historical costs on the balance sheet and allows artificial earnings management.",
+      "solutionSteps": [
+        "Ind AS 2 paragraph 25 states that the cost of inventories shall be assigned by using the FIFO or weighted average cost formula.",
+        "LIFO is explicitly prohibited under Ind AS 2, Indian AS 2, and IFRS IAS 2 (it is only permitted under US GAAP)."
+      ],
+      "commonMistake": "Thinking LIFO is universally allowed because it is commonly discussed in US finance textbooks.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "ind-as-2",
+        "lifo-ban",
+        "accounting-standards"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p09",
+      "module": "m1",
+      "topic": "fifo-cogs",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Surya Agrochem has an opening inventory of 200 units of raw chemical at ₹50 per unit. During the month, it purchases 300 units at ₹60 per unit. If it sells 350 units during the month, what is the Cost of Goods Sold (COGS) in ₹ under the FIFO method?",
+      "answer": 19000,
+      "check": "200*50 + 150*60",
+      "unit": "₹",
+      "hint": "Under FIFO, first sell all 200 units from opening inventory, then 150 units from the new purchase.",
+      "solutionSteps": [
+        "Total units sold = 350 units.",
+        "Under FIFO, oldest units are sold first: 200 units @ ₹50 = ₹10,000.",
+        "Remaining units to satisfy sale = 350 − 200 = 150 units, drawn from the ₹60 batch: 150 units @ ₹60 = ₹9,000.",
+        "Total COGS = ₹10,000 + ₹9,000 = ₹19,000."
+      ],
+      "commonMistake": "Multiplying all 350 units by the latest purchase price of ₹60 (which is LIFO, not FIFO).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "fifo",
+        "cogs",
+        "inventory-valuation"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p10",
+      "module": "m1",
+      "topic": "weighted-average-cogs",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same data for Surya Agrochem (opening inventory of 200 units @ ₹50 and purchase of 300 units @ ₹60; 350 units sold), what is the Cost of Goods Sold (COGS) in ₹ under the Weighted Average Cost method?",
+      "answer": 19600,
+      "check": "350 * (200*50 + 300*60) / 500",
+      "unit": "₹",
+      "hint": "Calculate total cost of available goods, divide by total available units to find weighted average cost per unit, then multiply by units sold.",
+      "solutionSteps": [
+        "Total cost of goods available for sale = (200 × ₹50) + (300 × ₹60) = ₹10,000 + ₹18,000 = ₹28,000.",
+        "Total available units = 200 + 300 = 500 units.",
+        "Weighted average cost per unit = ₹28,000 / 500 = ₹56 per unit.",
+        "COGS = 350 units × ₹56 = ₹19,600."
+      ],
+      "commonMistake": "Taking the simple average of unit prices ((₹50 + ₹60) / 2 = ₹55) instead of the weighted average.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "weighted-average",
+        "cogs"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p11",
+      "module": "m1",
+      "topic": "inflation-inventory-impact",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In an environment of consistently rising purchase prices (inflation), how does the FIFO method compare to the Weighted Average Cost method?",
+      "options": [
+        "FIFO produces lower COGS, higher ending inventory, and higher reported net income",
+        "FIFO produces higher COGS, lower ending inventory, and lower reported net income",
+        "FIFO produces identical COGS and net income, but lower ending inventory",
+        "FIFO produces higher COGS and higher cash flow from operations"
+      ],
+      "correctIndex": 0,
+      "hint": "In inflation, oldest inventory is cheapest. FIFO sends the oldest, cheapest inventory to COGS.",
+      "solutionSteps": [
+        "During price inflation, earlier inventory costs are lower than current replacement costs.",
+        "FIFO assigns older (cheaper) costs to COGS, resulting in lower COGS and higher gross and net profit.",
+        "The remaining balance sheet inventory consists of recent (higher) purchase costs, resulting in higher reported inventory."
+      ],
+      "commonMistake": "Assuming FIFO results in lower profit during inflation because it uses older inventory.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": [
+        "fifo",
+        "inflation",
+        "financial-impact"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p12",
+      "module": "m1",
+      "topic": "nrv-writedown",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Nirav Solar holds 500 units of custom solar charge controllers recorded at a manufacturing cost of ₹400 each (total cost ₹2,00,000). Due to technology obsolescence, their estimated selling price drops to ₹360 each. Nirav Solar will incur packaging and delivery costs of ₹30 per unit to complete the sales. Under the lower of cost and NRV rule, what is the total inventory write-down in ₹?",
+      "answer": 35000,
+      "check": "500 * 400 - 500 * (360 - 30)",
+      "unit": "₹",
+      "hint": "Net Realisable Value (NRV) per unit = Estimated Selling Price - Costs to Complete & Sell. Write-down = Total Cost - Total NRV.",
+      "solutionSteps": [
+        "NRV per unit = Estimated selling price − Selling costs = ₹360 − ₹30 = ₹330 per unit.",
+        "Total NRV = 500 units × ₹330 = ₹1,65,000.",
+        "Total cost = 500 units × ₹400 = ₹2,00,000.",
+        "Because NRV (₹1,65,000) is less than Cost (₹2,00,000), inventory must be written down by ₹2,00,000 − ₹1,65,000 = ₹35,000."
+      ],
+      "commonMistake": "Comparing cost to gross selling price (₹360) without deducting the ₹30 selling costs to get NRV.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "nrv",
+        "inventory-writedown",
+        "ind-as-2"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p13",
+      "module": "m1",
+      "topic": "nrv-accounting",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When an inventory write-down to Net Realisable Value (NRV) is recognized under Ind AS 2, how is it presented in the financial statements?",
+      "options": [
+        "As an expense in the Income Statement (often within COGS or other operating expenses) and as a reduction in Inventory on the Balance Sheet",
+        "Directly as an equity deduction in Other Comprehensive Income (OCI) without hitting the Income Statement",
+        "As an investing cash outflow in the Cash Flow Statement",
+        "As a contingent liability footnote only, with no adjustment to balance sheet numbers"
+      ],
+      "correctIndex": 0,
+      "hint": "An inventory write-down is an operating expense reflecting asset impairment.",
+      "solutionSteps": [
+        "Under Ind AS 2 paragraph 34, the amount of any write-down of inventories to NRV shall be recognised as an expense in the period the write-down occurs.",
+        "On the balance sheet, the carrying amount of inventory is directly credited (or credited via an allowance account), reducing current assets."
+      ],
+      "commonMistake": "Thinking inventory impairments bypass P&L through OCI.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "nrv",
+        "pnl-treatment",
+        "ind-as-2"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p14",
+      "module": "m1",
+      "topic": "tax-depreciation-shield",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Company A and Company B both have EBITDA of ₹100 lakh. For tax purposes, Company A claims ₹40 lakh of tax depreciation, while Company B claims ₹25 lakh of tax depreciation. Assuming taxable income equals EBITDA minus tax depreciation and the corporate tax rate is 25%, how much less cash tax in ₹ lakh does Company A pay than Company B?",
+      "answer": 3.75,
+      "check": "(40 - 25) * 0.25",
+      "unit": "₹ lakh",
+      "hint": "Tax saving = Difference in depreciation × Tax rate.",
+      "solutionSteps": [
+        "Depreciation difference = ₹40 lakh − ₹25 lakh = ₹15 lakh.",
+        "Company A's taxable income is ₹15 lakh lower than Company B's.",
+        "Tax shield difference = ₹15 lakh × 25% = ₹3.75 lakh lower tax paid."
+      ],
+      "commonMistake": "Confusing the depreciation difference (₹15 lakh) with the actual cash tax shield (₹15 lakh × 25%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": [
+        "tax-shield",
+        "depreciation",
+        "cash-flow"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p15",
+      "module": "m1",
+      "topic": "wdv-net-book-value",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Aakash Precision Engineering buys factory tooling for ₹8,00,000. It applies a 25% annual WDV depreciation rate. What is the Net Book Value (carrying amount) in ₹ at the end of Year 3?",
+      "answer": 337500,
+      "check": "800000 * (1 - 0.25)**3",
+      "unit": "₹",
+      "hint": "At the end of year n, Net Book Value = Cost × (1 - r)^n.",
+      "solutionSteps": [
+        "End of Year 1 NBV = ₹8,00,000 × (1 − 0.25) = ₹6,00,000.",
+        "End of Year 2 NBV = ₹6,00,000 × 0.75 = ₹4,50,000.",
+        "End of Year 3 NBV = ₹4,50,000 × 0.75 = ₹3,37,500.",
+        "Equivalently, NBV = ₹8,00,000 × (0.75)^3 = ₹8,00,000 × 0.421875 = ₹3,37,500."
+      ],
+      "commonMistake": "Multiplying ₹8,00,000 by (1 - 3 × 0.25) = 25% (which is SLM, not WDV).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "wdv",
+        "net-book-value"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-p16",
+      "module": "m1",
+      "topic": "companies-act-vs-income-tax",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which statement accurately describes the regulatory framework for depreciation for Indian companies?",
+      "options": [
+        "Companies Act 2013 (Schedule II) governs useful lives for financial reporting, while Income Tax Act 1961 (Section 32) mandates block-of-assets WDV for tax returns",
+        "Indian companies must use the identical depreciation rate and method in their published annual reports and their income tax filings",
+        "The Income Tax Act mandates the Straight-Line Method for all manufacturing plant and machinery",
+        "Companies Act 2013 strictly bans the Written-Down Value method in published balance sheets"
+      ],
+      "correctIndex": 0,
+      "hint": "Financial reporting (Companies Act) focuses on true economic useful life; tax reporting (Income Tax Act) focuses on statutory block rates.",
+      "solutionSteps": [
+        "Under Indian law, financial reporting follows the Companies Act 2013 (Schedule II) which prescribes indicative useful lives and componentisation.",
+        "Tax returns follow Section 32 of the Income Tax Act 1961, which groups assets into 'Blocks of Assets' and applies statutory WDV rates.",
+        "Because the two methods differ, timing differences arise, giving rise to Deferred Tax Assets (DTA) or Deferred Tax Liabilities (DTL)."
+      ],
+      "commonMistake": "Assuming companies file tax returns using the same depreciation numbers shown on their audited P&L.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": [
+        "companies-act",
+        "income-tax-act",
+        "deferred-tax"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-depreciation-inventory-q01",
+      "module": "m1",
+      "topic": "depreciation-nature",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which statement best captures the accounting purpose of depreciation?",
+      "options": [
+        "It allocates the acquisition cost of a long-term tangible asset across the periods expected to benefit from its usage",
+        "It measures the reduction in an asset's liquidation market price during the period",
+        "It generates liquid cash to fund the eventual replacement of worn-out capital assets",
+        "It adjusts historical cost to account for general macroeconomic price inflation"
+      ],
+      "correctIndex": 0,
+      "hint": "Depreciation is about cost allocation and the accrual matching principle.",
+      "solutionSteps": [
+        "Depreciation is an allocation of cost, not a measure of current market valuation or replacement cost.",
+        "It spreads the capitalized expenditure across the useful life during which the asset generates revenue."
+      ],
+      "commonMistake": "Confusing depreciation with a cash accumulation fund.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "depreciation-concept"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-q02",
+      "module": "m1",
+      "topic": "slm-calculation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Nirav Solar installs a commercial solar inverter system for ₹25,00,000. It expects a useful life of 8 years and an estimated salvage value of ₹1,00,000. What is the annual straight-line depreciation charge in ₹?",
+      "answer": 300000,
+      "check": "sl_depreciation(2500000, 100000, 8)",
+      "unit": "₹",
+      "hint": "(Cost - Salvage Value) / Useful Life.",
+      "solutionSteps": [
+        "Depreciable base = ₹25,00,000 − ₹1,00,000 = ₹24,00,000.",
+        "Annual depreciation = ₹24,00,000 / 8 = ₹3,00,000."
+      ],
+      "commonMistake": "Dividing ₹25,00,000 directly by 8 without deducting the ₹1,00,000 salvage value.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "slm"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-q03",
+      "module": "m1",
+      "topic": "wdv-pattern",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A manufacturing unit purchases equipment for ₹10,00,000 and depreciates it at a 30% WDV rate. By how much in ₹ is the Year 1 depreciation expense higher than the Year 2 depreciation expense?",
+      "answer": 90000,
+      "check": "1000000 * 0.30 - (1000000 * 0.70 * 0.30)",
+      "unit": "₹",
+      "hint": "Calculate Year 1 dep (30% of ₹10,00,000) and Year 2 dep (30% of ₹7,00,000), then subtract.",
+      "solutionSteps": [
+        "Year 1 depreciation = ₹10,00,000 × 30% = ₹3,00,000.",
+        "Year 1 closing book value = ₹10,00,000 − ₹3,00,000 = ₹7,00,000.",
+        "Year 2 depreciation = ₹7,00,000 × 30% = ₹2,10,000.",
+        "Difference = ₹3,00,000 − ₹2,10,000 = ₹90,000."
+      ],
+      "commonMistake": "Assuming WDV depreciation remains constant each year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "wdv",
+        "depreciation-pattern"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-q04",
+      "module": "m1",
+      "topic": "ebitda-valuation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why do private equity analysts and M&A bankers prefer EBITDA over EBIT when benchmarking capital-intensive companies across an industry?",
+      "options": [
+        "EBITDA eliminates differences caused by varied depreciation methods, useful life assumptions, and asset age",
+        "EBITDA reflects the exact free cash flow available to equity shareholders after capital expenditures",
+        "EBITDA includes non-operating investment gains and losses that provide a complete picture",
+        "EBITDA is an audited GAAP metric that legally guarantees dividend distribution capacity"
+      ],
+      "correctIndex": 0,
+      "hint": "Depreciation estimates involve managerial discretion regarding useful life and method.",
+      "solutionSteps": [
+        "Different companies in the same sector may choose different depreciation methods (SLM vs WDV) or different useful lives (e.g. 10 vs 15 years).",
+        "By comparing EBITDA, analysts evaluate core operating profitability before these subjective non-cash accounting choices distort the comparison."
+      ],
+      "commonMistake": "Thinking EBITDA represents free cash flow after capex.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "ebitda",
+        "benchmarking",
+        "valuation"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-q05",
+      "module": "m1",
+      "topic": "units-of-production",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Pragati Fasteners purchases a high-speed metal press for ₹50,00,000, with an estimated scrap value of ₹2,00,000. It is rated for an engineering lifetime output of 1,600,000 stamped components. In the current year, it produces 240,000 components. What is the depreciation charge in ₹ for the year under the units-of-production method?",
+      "answer": 720000,
+      "check": "240000 * (5000000 - 200000) / 1600000",
+      "unit": "₹",
+      "hint": "(Cost - Scrap) / Total Expected Units * Units Produced.",
+      "solutionSteps": [
+        "Depreciable base = ₹50,00,000 − ₹2,00,000 = ₹48,00,000.",
+        "Depreciation per unit = ₹48,00,000 / 1,600,000 components = ₹3.00 per component.",
+        "Annual depreciation = 240,000 components × ₹3.00 = ₹7,20,000."
+      ],
+      "commonMistake": "Using gross cost without deducting scrap value.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "units-of-production"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-q06",
+      "module": "m1",
+      "topic": "asset-disposal-loss",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A server rack acquired for ₹12,00,000 has accumulated depreciation of ₹8,50,000. The company retires and sells the server for ₹2,00,000 cash. What is the loss on disposal in ₹ recognized in the income statement?",
+      "answer": 150000,
+      "check": "(1200000 - 850000) - 200000",
+      "unit": "₹",
+      "hint": "Net Book Value (NBV) = Cost - Accumulated Depreciation. Loss = NBV - Sale Proceeds.",
+      "solutionSteps": [
+        "Net Book Value = ₹12,00,000 − ₹8,50,000 = ₹3,50,000.",
+        "Loss on disposal = Carrying value − Sale proceeds = ₹3,50,000 − ₹2,00,000 = ₹1,50,000."
+      ],
+      "commonMistake": "Calculating loss as Original Cost − Proceeds (₹12,00,000 − ₹2,00,000 = ₹10,00,000), ignoring accumulated depreciation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": [
+        "asset-disposal",
+        "loss-on-sale"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-q07",
+      "module": "m1",
+      "topic": "fifo-deflation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a deflationary environment where raw material purchase prices are falling over successive months, how does FIFO compare to the Weighted Average Cost method?",
+      "options": [
+        "FIFO produces higher COGS, lower ending inventory, and lower net profit",
+        "FIFO produces lower COGS, higher ending inventory, and higher net profit",
+        "FIFO produces higher COGS and higher ending inventory simultaneously",
+        "FIFO produces lower COGS and lower operating cash flow"
+      ],
+      "correctIndex": 0,
+      "hint": "Under falling prices, earlier batches are more expensive. FIFO charges earlier batches to COGS.",
+      "solutionSteps": [
+        "When purchase prices fall, the oldest inventory items carry the highest purchase costs.",
+        "FIFO charges these older, higher-cost goods to COGS first, resulting in higher COGS and lower net profit.",
+        "Ending inventory reflects recent, lower-cost purchases, resulting in lower ending inventory on the balance sheet."
+      ],
+      "commonMistake": "Assuming FIFO always yields higher profit, forgetting that during deflation the relationship reverses.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": [
+        "fifo",
+        "deflation",
+        "cogs"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-q08",
+      "module": "m1",
+      "topic": "nrv-valuation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Surya Agrochem holds 1,000 units of chemical fertilizer with an actual manufacturing cost of ₹250 per unit. Due to market conditions, the expected selling price is ₹260 per unit, but sales commissions and mandatory environmental shipping fees will cost ₹25 per unit. Under Ind AS 2 (lower of cost and NRV), what is the total balance sheet valuation of this inventory in ₹?",
+      "answer": 235000,
+      "check": "1000 * (260 - 25)",
+      "unit": "₹",
+      "hint": "Compare cost per unit (₹250) with NRV per unit (Selling price - selling fees). The balance sheet carries the lower of the two.",
+      "solutionSteps": [
+        "Cost per unit = ₹250 (Total cost = ₹2,50,000).",
+        "NRV per unit = Estimated selling price − Selling costs = ₹260 − ₹25 = ₹235 per unit (Total NRV = ₹2,35,000).",
+        "Under Ind AS 2, inventory is carried at min(Cost, NRV) = min(₹250, ₹235) = ₹235 per unit.",
+        "Total inventory valuation = 1,000 × ₹235 = ₹2,35,000."
+      ],
+      "commonMistake": "Carrying inventory at cost (₹2,50,000) because the selling price (₹260) exceeds cost, ignoring the ₹25 selling expenses.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "nrv",
+        "inventory-valuation",
+        "ind-as-2"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-q09",
+      "module": "m1",
+      "topic": "nrv-reversal",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under Ind AS 2, suppose an inventory write-down of ₹50,000 was recognized last year due to a temporary price slump. This year, market selling prices recover completely. How should this recovery be accounted for?",
+      "options": [
+        "The write-down is reversed up to the original cost, recognized as a reduction of COGS / credit to the Income Statement",
+        "The recovery is credited directly to revaluation surplus in equity and cannot touch the Income Statement",
+        "No reversal is ever permitted once an inventory write-down is recognized",
+        "The inventory is revalued up to its new market price even if it exceeds the original historical cost"
+      ],
+      "correctIndex": 0,
+      "hint": "Ind AS 2 allows write-down reversals up to the original cost when the circumstances that caused the write-down cease to exist.",
+      "solutionSteps": [
+        "Under Ind AS 2 paragraph 33, when circumstances that previously caused inventories to be written down below cost no longer exist, the amount of the write-down is reversed.",
+        "The reversal is limited to the amount of the original write-down (it cannot exceed original cost) and is recognized as a reduction in the inventory expense (COGS) in the P&L."
+      ],
+      "commonMistake": "Confusing Ind AS 2 with US GAAP (which prohibits reversals of inventory write-downs).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "nrv-reversal",
+        "ind-as-2",
+        "accounting-rules"
+      ]
+    },
+    {
+      "id": "m1-depreciation-inventory-q10",
+      "module": "m1",
+      "topic": "ratio-impact",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Company X currently reports Net Income of ₹15 lakh on Ending Total Assets of ₹100 lakh (Return on Assets = 15%). Management evaluates an accelerated depreciation policy that increases pre-tax depreciation by ₹4 lakh. Assuming an effective tax rate of 25% (Net Income falls by ₹3 lakh, and Ending Total Assets decrease by ₹3 lakh — reflecting ₹4 lakh higher accumulated depreciation partially offset by ₹1 lakh in cash tax savings), what is the new ROA in percent (rounded to two decimal places)?",
+      "answer": 12.37,
+      "check": "round((15 - 3) / (100 - 3) * 100, 2)",
+      "unit": "%",
+      "hint": "New Net Income = 15 - 3 = ₹12 lakh. New Assets = 100 - 3 = ₹97 lakh. ROA = New Net Income / New Assets * 100.",
+      "solutionSteps": [
+        "New Net Income = ₹15 lakh − (₹4 lakh × (1 − 0.25)) = ₹15 lakh − ₹3 lakh = ₹12 lakh.",
+        "New Ending Total Assets = ₹100 lakh − ₹3 lakh = ₹97 lakh (₹4 lakh increase in accumulated depreciation partially offset by ₹1 lakh cash tax savings).",
+        "New ROA = (₹12 lakh / ₹97 lakh) × 100 = 12.3711...% ≈ 12.37%."
+      ],
+      "commonMistake": "Forgetting that accumulated depreciation reduces total assets in the denominator as well as net income in the numerator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": [
+        "roa",
+        "depreciation-impact",
+        "ratio-analysis"
+      ]
+    }
+  ]
+}

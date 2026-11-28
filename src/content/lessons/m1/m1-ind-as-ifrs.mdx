@@ -1,0 +1,236 @@
+---
+id: m1-ind-as-ifrs
+module: m1
+title: "Ind AS vs IFRS Overview"
+priority: P2
+estMinutes: 25
+prerequisites: ["m1-three-statements"]
+days: []
+jd: "Analyse financial and operating data for trends and risks"
+summary: "Understand India's converged accounting standards (Ind AS), roadmap thresholds, headline standards (Ind AS 115, 116, 109), and how lease capitalisation shifts EBITDA, net debt, and valuation multiples."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Ind AS is converged with IFRS, not adopted wholesale.** The Ministry of Corporate Affairs (MCA) aligned Indian accounting with International Financial Reporting Standards (IFRS) while incorporating specific legal, tax, and economic modifications known as **carve-outs** and **carve-ins**.
+- **Roadmap thresholds:** Phased implementation began in FY 2016-17 for companies with net worth $\ge$ ₹500 crore (Phase I), extending to all listed entities and unlisted firms with net worth $\ge$ ₹250 crore in Phase II. Scheduled commercial banks and insurance companies operate under deferred roadmaps driven by RBI and IRDAI.
+- **Headline standards:**
+  - **Ind AS 115 (Revenue):** Unified 5-step model replacing risk-and-reward recognition with transfer of control.
+  - **Ind AS 116 (Leases):** Eliminates off-balance-sheet operating leases for lessees. Every lease brings a Right-of-Use (ROU) Asset and a Lease Liability onto the balance sheet.
+  - **Ind AS 109 (Financial Instruments):** Replaces the backward-looking incurred loss model with a forward-looking Expected Credit Loss (ECL) framework.
+- **Lease accounting impact:** Replacing operating lease rent with ROU asset depreciation and lease liability interest expands **EBITDA** and increases **net debt**. Reported **operating cash flow (CFO)** rises because lease principal payments move to financing cash flows (CFF).
+- **Valuation trap:** Comparing pre- and post-Ind AS 116 peer multiples without adjustments distorts EV/EBITDA. If you capitalise the denominator (higher post-116 EBITDA) but forget to add lease liabilities to enterprise value in the numerator, the target appears artificially cheap.
+
+</TLDR>
+
+## Learning objectives
+
+By the end of this lesson you will be able to:
+
+- Explain the difference between accounting convergence and wholesale adoption in the Indian context.
+- Identify the net worth thresholds governing mandatory Ind AS compliance and outline the regulatory carve-outs.
+- Detail the mechanics of the Ind AS 115 5-step revenue recognition model and Ind AS 109 Expected Credit Loss framework.
+- Calculate the precise adjustments to EBITDA, EBIT, net debt, and interest coverage triggered by Ind AS 116 lease capitalisation.
+- Adjust valuation multiples (EV/EBITDA and EV/EBITDAR) to ensure like-for-like comparability across historical periods and international peers.
+
+## Why this matters at PS
+
+As a Business Analyst at Preferred Square, you will frequently review audited financial statements of Indian companies for private equity clients, M&A due diligence, and industry benchmarking.
+
+When evaluating an Indian retail, logistics, aviation, or hospital business, reported EBITDA figures post-FY20 look substantially higher than historical numbers. If you do not recognise that this jump stems from Ind AS 116 rather than organic operational improvement, your trend analysis, credit assessment, and valuation bridge will be fundamentally flawed. Senior consultants expect analysts to immediately identify whether financial data is pre- or post-Ind AS 116 and adjust peer comparisons accordingly.
+
+## L0 Intuition
+
+Imagine you manage a cloud kitchen chain called **Deccan Spices**. Under traditional Indian GAAP, whenever you rented five commercial kitchens across Bengaluru for ₹10 lakh each per month (₹60 lakh annual rent total), the entire ₹60 lakh was treated as a standard operating rental expense on your P&L, just like raw spices or utility bills. The kitchens never appeared on your balance sheet.
+
+Under **Ind AS 116**, accounting rules treat a long-term lease as if you purchased the right to use that kitchen space by taking out a loan. 
+
+Instead of recording ₹60 lakh of rent:
+1. You recognise a **Right-of-Use (ROU) Asset** on your balance sheet representing the property access you control.
+2. You recognise a **Lease Liability** representing your contractual obligation to pay future rent.
+3. Your P&L stops showing "Rent expense" inside operating costs. Instead, you record **Depreciation** on the ROU Asset and an **Interest (Finance Cost)** on the Lease Liability.
+
+Because rental expense vanishes from operating expenses, your **EBITDA automatically jumps** by ₹60 lakh. Did the business generate more cash from selling biryani? Not a single rupee more. The cash out the door is identical, but the accounting classification has shifted across operating, depreciation, and financing categories.
+
+## L1 Mechanics
+
+### 1. Applicability Roadmap and Thresholds
+
+The Ministry of Corporate Affairs (MCA) notified the Companies (Indian Accounting Standards) Rules, 2015, mandating a phased rollout based on net worth:
+
+| Phase | Effective Date | Qualifying Entities |
+|---|---|---|
+| **Phase I** | 1 April 2016 | Listed and unlisted companies with Net Worth $\ge$ ₹500 crore |
+| **Phase II** | 1 April 2017 | All listed companies (or in the process of listing) and unlisted companies with Net Worth $\ge$ ₹250 crore |
+| **Phase III / IV** | 1 April 2018 / 2019 | Non-Banking Financial Companies (NBFCs) with Net Worth $\ge$ ₹500 crore, followed by NBFCs $\ge$ ₹250 crore |
+| **Banks & Insurance** | Deferred | Scheduled commercial banks and insurers prepare pro-forma statements under RBI/IRDAI guidelines |
+
+<Callout type="verify" title="Verify on the day: MCA Ind AS Applicability & Bank Roadmap">
+Always check the latest MCA notifications, SEBI circulars, and RBI financial reporting guidelines. While NBFCs transitioned under Phased roadmaps, the Reserve Bank of India (RBI) and Insurance Regulatory and Development Authority of India (IRDAI) have periodically deferred formal statutory implementation of Ind AS for scheduled commercial banks and insurance companies pending legislative amendments.
+</Callout>
+
+### 2. Convergence vs. Adoption (Carve-outs & Carve-ins)
+
+India chose **convergence** rather than straight **adoption**. Under convergence, Ind AS standards are largely word-for-word identical to IFRS, but the Institute of Chartered Accountants of India (ICAI) and MCA inserted specific differences:
+
+- **Carve-outs (Deviations from IFRS):**
+  - **Ind AS 101 (First-time Adoption):** Allows entities to use previous GAAP carrying values of property, plant, and equipment (PPE) as "deemed cost" on the transition date.
+  - **Ind AS 40 (Investment Property):** Under IFRS (IAS 40), companies can measure investment property at fair value through P&L. Under Ind AS 40, entities are restricted to the **cost model** on the balance sheet, disclosing fair value only in the footnote disclosures.
+  - **Ind AS 21 / Ind AS 101 (Foreign Exchange Differences):** Option to capitalise exchange differences arising on long-term foreign currency monetary items to the carrying cost of depreciable capital assets.
+- **Carve-ins (Additions not in IFRS):**
+  - Additional disclosures mandated by Indian regulatory statutes (e.g., Schedule III of the Companies Act, 2013).
+
+### 3. Headline Standards Every Analyst Must Know
+
+#### Ind AS 115: Revenue from Contracts with Customers
+Ind AS 115 replaced earlier standards (Ind AS 18 and Ind AS 11) with a strict **5-Step Model**:
+1. **Identify the contract** with a customer.
+2. **Identify performance obligations** (distinct promises to transfer goods or services).
+3. **Determine the transaction price** (factoring in discounts, rebates, variable consideration, and financing components).
+4. **Allocate the transaction price** to performance obligations based on relative standalone selling prices.
+5. **Recognise revenue** when (or as) the entity satisfies a performance obligation (transfer of control).
+
+#### Ind AS 109: Financial Instruments
+Ind AS 109 establishes classification and measurement rules:
+- **Financial Assets:** Classified into Amortised Cost, Fair Value through Other Comprehensive Income (FVTOCI), or Fair Value through Profit or Loss (FVTPL) based on business model and contractual cash flow characteristics.
+- **Expected Credit Loss (ECL):** Shifts from the old "incurred loss" model (waiting for default) to a forward-looking provision based on probability of default (PD) and loss given default (LGD) across trade receivables and loans.
+
+#### Ind AS 116: Leases
+Ind AS 116 mandates that lessees recognise all leases on-balance sheet, eliminating off-balance-sheet operating lease classification.
+
+| Statement | Pre-Ind AS 116 (Operating Lease) | Post-Ind AS 116 | Analytical Impact |
+|---|---|---|---|
+| **P&L: EBITDA** | Reduced by full lease rent | **Higher** (rent removed from opex) | EBITDA margin expands |
+| **P&L: D&A** | Only owned PPE depreciation | **Higher** (includes ROU Asset amortisation) | Operating profit shifts |
+| **P&L: Finance Cost** | Only bank / debt interest | **Higher** (includes lease liability interest) | Interest coverage falls |
+| **Balance Sheet: Debt** | Only bank loans / bonds | **Higher** (lease liability added to debt) | Net debt expands |
+| **Cash Flows: CFO** | Reduced by full rental payment | **Higher** (rent excluded from operating cash) | Artificially inflates CFO |
+| **Cash Flows: CFF** | No lease impact | **Lower** (lease principal repayment in CFF) | Financing outflows rise |
+
+<Callout type="tip" title="Hinglish intuition: Lease ka impact">
+Operating lease ka rent pehle operational expense tha. Ind AS 116 ne us rent ko do hisson mein tod diya: Depreciation aur Interest. Isliye EBITDA badh gaya, par company ke jeb se nikalne wala cash bilkul nahi badla!
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Ind AS 116 Financial Statement and Ratio Shift" time="4 min" difficulty="medium">
+
+**Zest Retailers Ltd** operates a chain of 45 departmental stores across Western India. For FY24, the company reports the following baseline operational figures before lease adjustments:
+- Total Revenue from operations: ₹1,200 crore
+- Operating expenses (excluding store rent): ₹950 crore
+- Store operating lease rental payments: ₹60 crore
+- Depreciation on owned assets: ₹40 crore
+- Bank interest expense: ₹25 crore
+- Existing bank borrowings: ₹250 crore; Cash & equivalents: ₹50 crore
+
+Under Ind AS 116, the ₹60 crore lease rental is eliminated from operating costs. Instead:
+- Right-of-Use (ROU) Asset depreciation is ₹45 crore.
+- Lease liability interest expense is ₹18 crore.
+- Discounted lease liabilities on the balance sheet stand at ₹300 crore.
+
+Calculate:
+1. Post-Ind AS 116 EBITDA (in ₹ crore)
+2. Post-Ind AS 116 EBITDA Margin (%)
+3. Post-Ind AS 116 Net Debt (in ₹ crore)
+4. Post-Ind AS 116 Interest Coverage Ratio
+
+**Step-by-step solution:**
+
+1. **Post-Ind AS 116 EBITDA:**
+   Eliminating store rent from operating expenses leaves only baseline opex:
+   $$\text{EBITDA} = \text{Revenue} - \text{Baseline Opex} = 1200 - 950 = ₹250\text{ crore}$$
+   *(Pre-Ind AS 116 EBITDA was $1200 - 950 - 60 = ₹190$ crore).*
+
+2. **Post-Ind AS 116 EBITDA Margin:**
+   $$\text{EBITDA Margin} = \frac{250}{1200} \times 100 = 20.83\%$$
+
+3. **Post-Ind AS 116 Net Debt:**
+   Total debt now includes both funded bank debt and the lease liability:
+   $$\text{Total Debt} = \text{Bank Debt} + \text{Lease Liability} = 250 + 300 = ₹550\text{ crore}$$
+   $$\text{Net Debt} = \text{Total Debt} - \text{Cash} = 550 - 50 = ₹500\text{ crore}$$
+   *(Pre-Ind AS 116 Net Debt was $250 - 50 = ₹200$ crore).*
+
+4. **Post-Ind AS 116 Interest Coverage:**
+   $$\text{EBIT} = \text{EBITDA} - \text{Total D&A} = 250 - (40 + 45) = 250 - 85 = ₹165\text{ crore}$$
+   $$\text{Total Finance Cost} = \text{Bank Interest} + \text{Lease Interest} = 25 + 18 = ₹43\text{ crore}$$
+   $$\text{Interest Coverage} = \frac{\text{EBIT}}{\text{Finance Cost}} = \frac{165}{43} = 3.84\times$$
+   *(Pre-Ind AS 116 Interest Coverage was $150 / 25 = 6.00\times$).*
+
+<Result expr="1200 - 950" value={250} unit="₹ cr" />
+<Result expr="round(pct(250, 1200), 2)" value={20.83} unit="%" />
+<Result expr="250 + 300 - 50" value={500} unit="₹ cr" />
+<Result expr="round(interest_cover(165, 43), 2)" value={3.84} unit="x" />
+
+</WorkedExample>
+
+<WorkedExample title="The EV/EBITDA Multiple Trap in Peer Benchmarking" time="3 min" difficulty="medium">
+
+**Barista Bloom Cafes Ltd** is an Indian coffee chain with:
+- Market Capitalisation (Equity Value): ₹1,600 crore
+- Bank Debt: ₹300 crore; Cash: ₹100 crore
+- Capitalised Lease Liabilities on Balance Sheet: ₹400 crore
+- Reported EBITDA under Ind AS 116: ₹230 crore (which excludes ₹80 crore of store rentals)
+- Pre-Ind AS 116 EBITDA (reflecting ₹80 crore rental opex): ₹150 crore
+
+An analyst at Preferred Square is comparing Barista Bloom against an international unlisted peer whose accounts still reflect operating leases as rental opex.
+
+Calculate:
+1. True Post-Ind AS 116 Enterprise Value including lease liabilities (in ₹ crore)
+2. Correct Post-Ind AS 116 EV / EBITDA multiple
+3. The mismatched multiple if the analyst takes post-116 EBITDA but mistakenly ignores lease liabilities in Enterprise Value
+
+**Step-by-step solution:**
+
+1. **Consistent Post-Ind AS 116 Enterprise Value:**
+   $$\text{EV}_{\text{Post}} = \text{Market Cap} + \text{Bank Debt} + \text{Lease Liabilities} - \text{Cash}$$
+   $$\text{EV}_{\text{Post}} = 1600 + 300 + 400 - 100 = ₹2,200\text{ crore}$$
+
+2. **Correct Post-Ind AS 116 Multiple:**
+   $$\text{EV} / \text{EBITDA}_{\text{Post}} = \frac{2200}{230} = 9.57\times$$
+
+3. **The Mismatched Analyst's Multiple:**
+   If the analyst omits lease debt:
+   $$\text{EV}_{\text{Mismatched}} = 1600 + 300 - 100 = ₹1,800\text{ crore}$$
+   $$\text{Multiple} = \frac{1800}{230} = 7.83\times$$
+   The target appears artificially cheap at $7.83\times$ compared to its true capitalised multiple of $9.57\times$ (and pre-116 multiple of $1800 / 150 = 12.00\times$).
+
+<Result expr="1600 + 300 + 400 - 100" value={2200} unit="₹ cr" />
+<Result expr="round(multiple(2200, 230), 2)" value={9.57} unit="x" />
+<Result expr="round(multiple(1800, 230), 2)" value={7.83} unit="x" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Assuming Ind AS is identical to IFRS.** Forgetting Indian carve-outs (such as Ind AS 40 forbidding fair value measurement of investment property on the balance sheet, or Ind AS 101 deemed cost exemptions for PPE) leads to errors in cross-border restatements.
+- **Confusing accounting EBITDA expansion with operational gains.** Under Ind AS 116, EBITDA increases simply because rent is reclassified into depreciation and interest. If an analyst praises management for "expanding EBITDA margins by 500 bps" without checking lease additions, the analysis loses credibility.
+- **Mismatched EV/EBITDA calculations.** Using post-Ind AS 116 EBITDA in the denominator while excluding lease liabilities from Enterprise Value in the numerator creates an apples-to-oranges multiple that severely understates valuation.
+- **Believing Indian commercial banks report under Ind AS.** Scheduled commercial banks in India continue to publish statutory accounts under RBI prudential norms and Indian GAAP, preparing Ind AS statements only as pro-forma disclosures.
+- **Overlooking the front-loaded P&L drag.** Because lease interest is calculated on a declining lease liability balance while ROU depreciation is straight-line, total lease expense ($\text{D&A} + \text{Interest}$) is higher in the early years of a lease than straight-line rent, temporarily depressing Profit Before Tax (PBT).
+
+## Practice questions
+
+Test your understanding of Ind AS applicability, headline standards, and lease adjustments.
+
+<PracticeSet lesson="m1-ind-as-ifrs" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m1-ind-as-ifrs" />
+
+## L3 Interview angle
+
+In technical interviews at Preferred Square, interviewers use Ind AS 116 as a litmus test for whether you understand the financial statements as an integrated system rather than isolated formulas. They will present a retail or aviation company, point to a sudden surge in EBITDA and CFO alongside a spike in leverage, and ask you to diagnose the cause. Always link the accounting treatment back to cash flow reality and valuation comparability.
+
+<InterviewAngle lesson="m1-ind-as-ifrs" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "icai-home", note: "ICAI Educational Material on Ind AS 115 (Revenue) and Ind AS 116 (Leases)" },
+  { link: "cfi-resources", note: "IFRS 16 and Lease Accounting Mechanics Guide" },
+  { link: "wall-street-prep", note: "Lease Accounting and Valuation Impact on EV/EBITDA Multiples" },
+  { link: "zerodha-varsity", note: "Fundamental Analysis: Reading Corporate Balance Sheets and Annual Reports" }
+]} />
