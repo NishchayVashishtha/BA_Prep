@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { useStore } from '../lib/useStore';
-import { exportJSON, importJSON, resetAll, setProfile, setSettings, applyTheme } from '../lib/storage';
+import { exportJSON, importJSON, load, resetAll, setProfile, setSettings, applyTheme } from '../lib/storage';
 
 const lines = (v: unknown) => (Array.isArray(v) ? v.join('\n') : String(v ?? ''));
 export default function Profile({ defaults }: { defaults: Record<string, any> }) {
@@ -20,7 +20,7 @@ export default function Profile({ defaults }: { defaults: Record<string, any> })
     const blob = new Blob([exportJSON()], { type: 'application/json' }); const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = `ps-launchpad-progress-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href);
   };
-  const doImport = async (f?: File) => { if (!f) return; try { importJSON(await f.text()); setMsg('Imported successfully.'); applyTheme(store.settings.theme); } catch (e: any) { setMsg('Import failed: ' + e.message); } };
+  const doImport = async (f?: File) => { if (!f) return; try { importJSON(await f.text()); setMsg('Imported successfully.'); applyTheme(load().settings.theme); } catch (e: any) { setMsg('Import failed: ' + e.message); } };
 
   return (
     <div className="space-y-5">

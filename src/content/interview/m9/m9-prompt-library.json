@@ -1,0 +1,64 @@
+{
+ "lesson": "m9-prompt-library",
+ "module": "m9",
+ "questions": [
+  {
+   "id": "m9-prompt-library-i01",
+   "category": "technical",
+   "question": "You list Vanderbilt Prompt Engineering on your resume. Walk me through a structured prompt you would write for an actual Business Analyst task.",
+   "whatInterviewerIsTesting": "Whether your prompt engineering skill goes beyond casual ChatGPT usage into repeatable, verifiable analytical workflows.",
+   "modelAnswer": "I use a 6-part structure: Role, Context, Task, Constraints, Output Format, and Examples. For example, when building a commercial due-diligence question tree for a mid-cap Indian firm, I set the Role as a DD lead, give Context on revenue scale and claimed growth, ask for a 3-level MECE tree, constrain the model not to invent benchmarks and to link every leaf to a primary data source like an AR ageing or customer cohort table, lock the Output Format as an indented tree, and provide one sample leaf. That turns a vague brainstorm into an audit-ready checklist.",
+   "followUps": [
+    {
+     "q": "Which of those six parts do analysts skip most often, and what goes wrong?",
+     "a": "Constraints and Examples. Without Constraints, the model invents market sizes or mixes ₹ lakh and ₹ crore; without Examples, it writes long paragraphs instead of crisp table rows."
+    },
+    {
+     "q": "How would you use AI for Excel modelling without introducing errors?",
+     "a": "I ask for non-volatile formulas like SUMIFS or XLOOKUP with error guards and edge cases to test, then rebuild and audit the precedents inside Excel rather than trusting prose calculations."
+    }
+   ],
+   "commonMistakes": [
+    "Reciting buzzwords like 'zero-shot' without giving a concrete finance or consulting example.",
+    "Claiming AI can build and verify an entire valuation model autonomously."
+   ],
+   "priority": "P1"
+  },
+  {
+   "id": "m9-prompt-library-i02",
+   "category": "technical",
+   "question": "Suppose you prompt an AI to write a pandas script to clean and deduplicate a client's sales table. What could go wrong if you run its first output blindly?",
+   "whatInterviewerIsTesting": "Data-engineering judgment: whether you understand silent data loss, regex edge cases, and business-key deduplication.",
+   "modelAnswer": "Three things can break. First, `pd.to_numeric(..., errors='coerce')` followed immediately by `.dropna()` can silently drop legitimate rows that just had a stray currency symbol or comma. Second, calling `.drop_duplicates(subset=['customer_id', 'date', 'amount'])` without checking `txn_id` can delete genuine repeat purchases on the same day. Third, regex currency cleaning can misread parenthetical negatives like `(1,200)` as positive `1200`. That is why my prompt always requires logging row counts before and after each step and outputting flagged anomalies before dropping anything.",
+   "followUps": [
+    {
+     "q": "How do you validate the cleaned output quickly?",
+     "a": "I run reconciliation checks: compare total revenue and row count before vs after cleaning, inspect the coerced NaNs, and verify the duplicate subset manually."
+    }
+   ],
+   "commonMistakes": [
+    "Saying 'I would just ask AI to fix the bug' without knowing which business rules to check.",
+    "Using `inplace=True` or ignoring Indian comma/parenthetical formatting."
+   ],
+   "priority": "P1"
+  },
+  {
+   "id": "m9-prompt-library-i03",
+   "category": "fit",
+   "question": "How much time does AI actually save in analyst work, and where does it NOT save time?",
+   "whatInterviewerIsTesting": "Realistic productivity expectations and ownership of analytical accuracy.",
+   "modelAnswer": "AI saves substantial time—often 50% to 65% net—on first-draft structure: turning messy notes into Pyramid-Principle slide outlines, generating boilerplate SQL/pandas cleaning pipelines, or building MECE research checklists. It does not save time when you skip verification, because debugging a subtle hallucinated number or a wrong WACC sign takes longer than building it from scratch. The rule I follow is simple: AI accelerates the draft, and I spend the saved time on verification and judgment.",
+   "followUps": [
+    {
+     "q": "When would you choose NOT to use AI at all?",
+     "a": "When working with unredacted client NDA documents on unapproved public tools, or for quick arithmetic where Excel or Python is faster and deterministic."
+    }
+   ],
+   "commonMistakes": [
+    "Claiming AI saves 95% of time by ignoring manual source checks.",
+    "Failing to mention data confidentiality boundaries."
+   ],
+   "priority": "P1"
+  }
+ ]
+}

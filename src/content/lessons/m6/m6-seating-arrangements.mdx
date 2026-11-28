@@ -1,0 +1,252 @@
+---
+id: m6-seating-arrangements
+module: m6
+title: Seating Arrangements
+priority: P0
+estMinutes: 35
+prerequisites: ["m6-blood-relations-direction"]
+days: [7]
+jd: "Analyse financial and operating data for trends and risks"
+summary: Solve linear, parallel-row, circular, mixed-facing, and multi-parameter seating puzzles accurately in under 4 minutes per set using anchor clues and case branching.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Draw the skeleton first:** Sketch numbered slots ($1$ to $N$) for linear rows or clock positions for circular tables before reading the second half of the clues.
+- **Anchor clues first:** Place absolute or fixed clues ("at an extreme end", "opposite P", "facing centre") before touching relative or negative clues ("not adjacent", "2 places away").
+- **Inside vs outside facing trap:** Around a circular table, facing the **centre** makes **left = clockwise** and **right = anti-clockwise**. Facing **outside** flips both: **left = anti-clockwise** and **right = clockwise**.
+- **Parallel rows:** When Row 1 faces South and Row 2 faces North, the South-facing row's left and right are inverted relative to your page.
+- **Branch cleanly:** If an anchor clue allows 2 valid placements, draw Case 1 and Case 2 side by side and eliminate the contradictory branch immediately.
+- **Multi-parameter grids:** Pair the seat map with a compact Person–Attribute table whenever clues add teams, cities, or roles.
+
+</TLDR>
+
+## Learning objectives
+
+- Build clean spatial diagrams for single-row, parallel-row, and circular seating problems without re-reading paragraphs.
+- Apply the left-right inversion rule accurately for South-facing rows and mixed inside/outside circular tables.
+- Distinguish "who" (immediately preceding noun) from "and" (sentence subject) in multi-clause clues.
+- Branch into at most two parallel cases when clues fork, and prune invalid branches systematically.
+- Solve multi-parameter seating puzzles using a unified diagram and attribute grid within a 4-minute per-set budget.
+
+## Why this matters at PS
+
+Consulting and Business Analyst work constantly requires reconciling overlapping constraints—assigning workstreams across analysts, scheduling client workshops across time zones, or cross-checking board and committee memberships during due diligence. Seating arrangement sets test the exact habit interviewers look for: converting messy prose into a structured visual grid, locking in hard constraints first, and checking every condition before stating an answer.
+
+## L0 Intuition
+
+Think of a seating puzzle like assembling a jigsaw puzzle: you never start with a random sky piece in the middle—you lay down the **frame and corners** first. In seating sets, **definite clues** ("Chirag sits at an extreme end", "M sits opposite K") are your corners. Once the frame is down, every relative clue ("Bhavna is immediately right of Aarav") snaps into a fixed slot, and **negative clues** ("not adjacent to") act as filters that kill wrong branches immediately.
+
+## L1 Mechanics
+
+### 1. Linear and parallel-row rules
+
+- **Facing North (standard page view):** Your left is the person's left; your right is the person's right.
+- **Facing South (inverted view):** Left and right swap relative to your page. A person at the viewer's leftmost slot is actually at the **extreme right end** of a South-facing row.
+- **"Between" vs "Immediately between":** "A sits between B and C" means A is somewhere in the span from B to C (there could be other people in between). "A sits immediately between B and C" means B–A–C (or C–A–B) with no gaps.
+- **"Nth to the left/right":** "Second to the left of A" means leaving **1** person in between (step distance $2$), not $2$ people in between.
+
+### 2. Circular tables: facing centre vs facing outside
+
+Imagine looking down at a 6-seat clock face (positions $12, 2, 4, 6, 8, 10$ o'clock):
+
+| Facing direction | Immediate Left | Immediate Right | Opposite seat (in $N$-seat even circle) |
+|---|---|---|---|
+| **Facing centre (In)** | **Clockwise** ($+1$ step) | **Anti-clockwise** ($-1$ step) | $(i + N/2) \bmod N$ |
+| **Facing outside (Out)** | **Anti-clockwise** ($-1$ step) | **Clockwise** ($+1$ step) | $(i + N/2) \bmod N$ |
+
+A fast self-check on paper: point your pen toward the **centre** (or **away** from the centre) at the seat you are testing, then ask which hand is on which side. That 1-second check prevents the most common OA error.
+
+### 3. Wording traps: "who" vs "and"
+
+In compound clues, pronoun binding decides who gets placed:
+
+- **"A sits second to the left of B, who sits opposite C"** $\implies$ **B** sits opposite C (`who` binds to the immediately preceding person, B).
+- **"A sits second to the left of B and sits opposite C"** $\implies$ **A** sits opposite C (`and` binds back to the subject of the first clause, A).
+
+### 4. Branching and negative clues
+
+When an anchor clue allows two symmetric or dual placements (for example, "Chirag sits at one of the extreme ends"), draw **Case 1** and **Case 2** in parallel immediately. Never erase and overwrite one diagram repeatedly—keeping two small sketches side by side lets you cross out the dead case the moment a later clue breaks it.
+
+### 5. Multi-parameter grid method
+
+When each seated person also carries attributes (such as team, city, or role):
+
+1. Write the seat numbers on the diagram.
+2. Put **Person** and **Attribute** in two stacked rings (or two rows in a linear table).
+3. Link pure-attribute clues ("Chetan is from Tax") directly in a side margin list so you plug them in together once either Chetan or Tax is placed.
+
+<Callout type="hinglish" title="Clock-hand shortcut">
+
+Gol table mein agar sab **andar (centre)** dekh rahe hain, toh **Left = Clockwise** aur **Right = Anti-clockwise**. Agar koi **baahar (outside)** dekh raha hai, toh bas ulta kar do: **Left = Anti-clockwise**, **Right = Clockwise**! Aur **"who"** hamesha pichhle naam ko pakadta hai, jabki **"and"** pehle naam ko.
+
+</Callout>
+
+<Callout type="tip" title="4-minute set discipline">
+
+In a timed OA, one seating set usually carries 3 to 5 questions. Spend up to 2.5 minutes building and verifying the full diagram; once the diagram is locked, answering all 4 questions takes under 60 seconds total. If a complex set shows no anchor clue after 60 seconds, mark it for review and return after quick singletons.
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Linear row facing North with case branching" time="2 min" difficulty="easy">
+
+**Problem.** Six analysts—Aarav, Bhavna, Chirag, Divya, Eshan, and Farah—sit in a single row facing North.
+1. Chirag sits at one of the extreme ends.
+2. Exactly two people sit between Chirag and Aarav.
+3. Bhavna sits to the immediate right of Aarav.
+4. Divya sits to the immediate left of Farah.
+5. Eshan sits at one of the extreme ends.
+
+How many people sit strictly between Divya and Bhavna?
+
+**Solution.** Number slots $1$ to $6$ from left to right.
+- From (1) and (5), Chirag and Eshan occupy the two extreme ends ($1$ and $6$).
+- **Case 1:** Chirag $= 1$, Eshan $= 6$. By (2), Aarav $= 4$ (two seats, $2$ and $3$, between Chirag and Aarav). By (3), Bhavna $= 5$. Remaining empty slots are $2$ and $3$, which fit (4) cleanly as Divya $= 2$, Farah $= 3$.
+- **Case 2:** Chirag $= 6$, Eshan $= 1$. By (2), Aarav $= 3$, and by (3), Bhavna $= 4$. Remaining slots are $2$ and $5$, which are not adjacent, violating (4). Case 2 is eliminated!
+
+Final order (left to right): **Chirag (1), Divya (2), Farah (3), Aarav (4), Bhavna (5), Eshan (6)**. Between Divya ($2$) and Bhavna ($5$) sit Farah ($3$) and Aarav ($4$), which is $2$ people.
+
+<Result expr="5 - 2 - 1" value={2} unit="people" />
+
+</WorkedExample>
+
+<WorkedExample title="Circular table facing centre with the 'who' clue" time="2 min 30 s" difficulty="medium">
+
+**Problem.** Six associates—P, Q, R, S, T, and U—sit around a circular table facing the centre.
+1. P sits second to the right of Q.
+2. R sits to the immediate left of Q.
+3. S sits third to the right of Q (opposite Q).
+4. T is not an immediate neighbour of P.
+
+Counting clockwise from P to T, how many people sit strictly between P and T?
+
+**Solution.** Fix P at 12 o'clock (slot $0$), numbering clockwise $0, 1, 2, 3, 4, 5$. Facing the centre, **left = clockwise ($+1$)** and **right = anti-clockwise ($-1$)**.
+- Clue (1): P ($0$) is second to the right of Q, so moving $2$ clockwise from P gives Q $= 2$.
+- Clue (2): R is immediate left ($+1$) of Q ($2$), so R $= 3$.
+- Clue (3): S is opposite Q ($2$), so S $= (2 + 3) \bmod 6 = 5$.
+- Remaining slots are $1$ and $4$. Clue (4) says T is not adjacent to P ($0$), ruling out slot $1$, so T $= 4$ and U $= 1$.
+
+Clockwise order from $0$: **P (0), U (1), Q (2), R (3), T (4), S (5)**. Moving clockwise from P ($0$) to T ($4$), slots $1, 2, 3$ (U, Q, R) sit strictly between them: $3$ people.
+
+<Result expr="4 - 0 - 1" value={3} unit="people" />
+
+</WorkedExample>
+
+<WorkedExample title="Parallel two rows facing each other" time="3 min" difficulty="medium">
+
+**Problem.** Eight colleagues sit in two parallel rows of 4 each, facing one another. Row 1 (A, B, C, D) faces South; Row 2 (P, Q, R, S) faces North.
+1. P sits second to the left of Q.
+2. A faces an immediate neighbour of Q.
+3. B sits at the extreme right end of Row 1 (from B's own perspective).
+4. C sits to the immediate left of A (from C and A's perspective).
+5. R faces D.
+
+Who faces C, and how many people sit to the right of C in Row 1?
+
+**Solution.** Label columns $0, 1, 2, 3$ from your left to right.
+- In Row 2 (North), left $= -1$, right $= +1$. Clue (1) allows $(P=0, Q=2)$ or $(P=1, Q=3)$.
+- In Row 1 (South), **right $= -1$** and **left $= +1$**. Clue (3) places B at Row 1's extreme right end, which is **column $0$**.
+- Clue (4) puts A and C as adjacent pair `A C` (since C is $+1$ to A's left). Remaining Row 1 slots $\{1, 2, 3\}$ allow `(A=1, C=2, D=3)` or `(D=1, A=2, C=3)`.
+- Check Clue (5) `R faces D` together with Clue (1):
+  - If `(P=1, Q=3)`, R must sit at $0$ or $2$. If `D=1`, R cannot be $1$ (occupied by P). If `D=3`, R cannot be $3$ (occupied by Q). Contradiction!
+  - Thus `(P=0, Q=2)`.
+- Now check Clue (2): A faces an immediate neighbour of Q ($2$), i.e., column $1$ or $3$. Since `A` must sit immediately right of `C`, `A` cannot be $3$, so **A $= 1$, C $= 2$, D $= 3$**.
+- By Clue (5), **R $= 3$** (facing D), leaving **S $= 1$** (facing A).
+
+Final rows (columns $0$ to $3$): Row 1 (South) = **B, A, C, D**; Row 2 (North) = **P, S, Q, R**. Therefore **Q** faces C, and to C's right (columns $0$ and $1$ when facing South) sit **2** people (B and A).
+
+<Result expr="2" value={2} unit="people" />
+
+</WorkedExample>
+
+<WorkedExample title="Circular table with mixed inside and outside facing" time="3 min 30 s" difficulty="hard">
+
+**Problem.** Six directors—K, L, M, N, O, and V—sit around a circular table. Exactly four face the centre and two face outside.
+1. K faces the centre and sits second to the left of L, who faces outside.
+2. M sits opposite K and faces the centre.
+3. N sits to the immediate left of M.
+4. O sits to the immediate right of K and faces outside.
+5. V sits second to the right of O.
+
+Who sits opposite V, and how many directors face the centre?
+
+**Solution.** Place K at slot $0$ (facing centre), numbering clockwise $0$ to $5$. Facing the centre, **left $= +1$ (clockwise)** and **right $= -1$ (anti-clockwise)**; facing outside flips both (**left $= -1$**, **right $= +1$**).
+- Clue (1): L faces outside, so L's left is **anti-clockwise ($-1$)**. For K ($0$) to be second to the left of L, L must sit at slot **$2$** (check: from $2$ facing outside, 1st left $= 1$, 2nd left $= 0 = \text{K}$).
+- Clue (2): M sits opposite K ($0$), so **M $= 3$** (facing centre).
+- Clue (3): M ($3$) faces the centre, so M's immediate left is **clockwise ($+1$)**, placing **N $= 4$**.
+- Clue (4): K ($0$) faces the centre, so K's immediate right is **anti-clockwise ($-1$)**, placing **O $= 5$** (facing outside).
+- Clue (5): O ($5$) faces outside, so O's right is **clockwise ($+1$)**, placing **V $= (5 + 2) \bmod 6 = 1$**.
+- Facing directions: Exactly $2$ directors face outside, and both L and O already face outside, so K, M, N, and V (all $4$) must face the centre.
+
+Clockwise ring: **K (0, In), V (1, In), L (2, Out), M (3, In), N (4, In), O (5, Out)**. Opposite V ($1$) sits **N ($4$)**, and $4$ directors face the centre.
+
+<Result expr="6 - 2" value={4} unit="directors" />
+
+</WorkedExample>
+
+<WorkedExample title="Multi-parameter circular table with team attributes" time="4 min" difficulty="hard">
+
+**Problem.** Six analysts—Anil, Bina, Chetan, Deepa, Esha, and Farhan—sit around a circular table facing the centre, representing six teams: Audit, Tax, Deals, Risk, Strategy, and Treasury.
+1. The Deals analyst sits opposite Anil.
+2. Chetan is from Tax and sits to the immediate left of Anil.
+3. Esha sits opposite Chetan.
+4. Bina sits to the immediate right of Esha.
+5. Deepa sits immediately between the Tax and Deals analysts.
+6. The Treasury analyst sits to the immediate left of Bina.
+7. The Audit analyst sits opposite Farhan.
+8. The Strategy analyst sits to the immediate left of the Risk analyst.
+
+How many people sit strictly between Tax and Deals (along the shorter arc)?
+
+**Solution.** Place Anil at slot $0$ (facing centre; left $= +1$ clockwise, right $= -1$ anti-clockwise).
+- Clue (1): Deals is at slot $3$.
+- Clue (2): Chetan (Tax) is immediate left ($+1$) of Anil ($0$), so **Chetan $= 1$ (Tax)**.
+- Clue (3): Esha is opposite Chetan ($1$), so **Esha $= 4$**.
+- Clue (4): Bina is immediate right ($-1$) of Esha ($4$), so **Bina $= 3$**, meaning **Bina = Deals**.
+- Clue (5): Between Tax ($1$) and Deals ($3$) lies slot $2$, so **Deepa $= 2$**.
+- Remaining person **Farhan** must take slot **$5$**.
+- Clue (6): Treasury is immediate left ($+1$) of Bina ($3$), so **Esha ($4$) = Treasury**.
+- Clue (7): Audit sits opposite Farhan ($5$), so **Deepa ($2$) = Audit**.
+- Clue (8): Remaining slots are $5$ (Farhan) and $0$ (Anil), and Strategy sits immediate left ($+1$) of Risk, so **Farhan ($5$) = Risk** and **Anil ($0$) = Strategy**.
+
+Final clockwise table: **Anil (Strategy), Chetan (Tax), Deepa (Audit), Bina (Deals), Esha (Treasury), Farhan (Risk)**. Between Tax ($1$) and Deals ($3$) on the shorter arc sits $1$ person (Deepa).
+
+<Result expr="3 - 1 - 1" value={1} unit="person" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Forgetting left-right inversion:** Facing South in a row or facing outside on a circle flips both left and right relative to your page. Always mark arrows on every seat.
+- **Misreading "who" vs "and":** In "A is left of B, who is opposite C", `who` refers to B, not A.
+- **Confusing "second to the left" with "two people between":** Second to the left means step distance $2$, so there is only **one** person in between.
+- **Treating "between A and B" as adjacent:** Unless the clue says *immediately* between, other people may sit between A and B.
+- **Guessing instead of branching:** Overwriting one diagram when two cases exist leads to tangled errors; keep Case 1 and Case 2 separate.
+
+## Practice questions
+
+Work through these 20 questions organized across 5 progressive sets (from 6-person linear rows to mixed-facing and multi-parameter tables). Target under 4 minutes per 4-question set.
+
+<PracticeSet lesson="m6-seating-arrangements" />
+
+## Mini quiz
+
+Ten timed questions across three seating sets (South-facing linear, 8-seat circle, and mixed-facing C-suite table).
+
+<MiniQuiz lesson="m6-seating-arrangements" />
+
+## L3 Interview angle
+
+In consulting and BA interviews, seating-style constraint problems test whether you structure ambiguity calmly out loud. Rather than jumping straight to a name, tell the interviewer how many slots you are drawing, which clue you are using as your anchor, and why you are splitting into two branches when a clue has symmetry.
+
+<InterviewAngle lesson="m6-seating-arrangements" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "preplounge", note: "timed logical reasoning and case-structuring drills" }, { link: "minto-pyramid", note: "organising multi-constraint information clearly" }]} />
+
+Related: <L id="m6-blood-relations-direction">Blood Relations & Direction Sense</L> (uses the same step-by-step diagramming and left-right discipline).

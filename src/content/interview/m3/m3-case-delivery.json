@@ -1,0 +1,96 @@
+{
+  "lesson": "m3-case-delivery",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-case-delivery-i01",
+      "category": "case",
+      "question": "Walk me through how you pace and deliver a 25-minute consulting case from start to finish.",
+      "whatInterviewerIsTesting": "Whether you have a repeatable, disciplined operating system for live cases rather than improvising.",
+      "modelAnswer": "I split a 25-minute case into four timed phases. First, **Clarify (2–3 min)**: confirm the exact objective/metric, timeline, business model, and scope without data-fishing. Second, **Structure (3–4 min)**: take 90 seconds of silence to build a 3–4 bucket MECE issue tree, walk through it top-down, state an initial hypothesis, and propose where to start. Third, **Analyse (14–16 min)**: pull exhibits, read them insight-first and numbers-second, narrate formulas aloud before calculating, verify units (lakh vs crore), and update my hypothesis cleanly when disproven. Fourth, **Synthesise (2 min)**: ask for 15 seconds to organise notes, then deliver a 30-second answer-first recommendation with the decision, three quantified pillars, two risks/mitigations, and immediate next steps.",
+      "followUps": [
+        {
+          "q": "What happens if you spend 10 minutes on Clarify and Structure?",
+          "a": "You run out of time for the core quantitative exhibits and rush the recommendation, hurting Quantitative, Insight, and Communication scores simultaneously."
+        }
+      ],
+      "commonMistakes": [
+        "Skipping the 90-second silent structuring pause and rambling.",
+        "Spending 15 seconds on a vague recommendation without quantified pillars or risks."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-case-delivery-i02",
+      "category": "case",
+      "question": "Suppose the interviewer challenges your structure ('Wait, you didn't include regulatory approvals') OR catches an arithmetic error mid-case. How do you react?",
+      "whatInterviewerIsTesting": "Coachability, poise under pressure, and intellectual honesty.",
+      "modelAnswer": "In both situations, I acknowledge immediately without getting defensive. If my structure is challenged, I say: 'Good catch—let me add regulatory approvals under my Market Attractiveness / Feasibility bucket and check licensing lead times right after market size.' If the interviewer catches a maths slip (such as a decimal or lakh-to-crore error), I thank them, write both numbers in the same unit, re-compute aloud in 5 seconds, and immediately update the business implication—for instance, noting that a 30-month payback instead of 3 months fails our 24-month hurdle unless capex drops 20%.",
+      "followUps": [
+        {
+          "q": "Why do interviewers intentionally challenge a candidate's structure or numbers?",
+          "a": "To simulate real client meetings where partners and CFOs push back—they want to see if you stay calm, integrate feedback fast, and keep driving toward the answer."
+        }
+      ],
+      "commonMistakes": [
+        "Arguing that your original structure already 'implicitly' covered the missing bucket.",
+        "Freezing up for 30 seconds after making a small arithmetic mistake."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-case-delivery-i03",
+      "category": "case",
+      "question": "When I hand you a 4-column profitability table in a case, what do you say in your first 15 seconds?",
+      "whatInterviewerIsTesting": "Synthesis skill—whether you follow 'insight first, number second' instead of reading cells mechanically.",
+      "modelAnswer": "First I take 5–10 seconds to scan the title, units, and largest deltas. Then I state the **headline insight first**, followed by the **2–3 numbers** that prove it, and finish with the **next question**: for example, 'This table shows blended gross margin fell 3 percentage points from 34% to 31%, even though channel margins stayed flat—the entire squeeze comes from mix shifting toward lower-margin B2B wholesale (40% to 60% of revenue). Next, I would like to check why Direct Retail revenue declined by ₹20 crore.'",
+      "followUps": [
+        {
+          "q": "Why should you state the insight before the numbers?",
+          "a": "Because executives and partners want the takeaway first (Pyramid Principle); numbers only serve as proof for the headline claim."
+        }
+      ],
+      "commonMistakes": [
+        "Reading every row and column from top left to bottom right.",
+        "Reporting a number without connecting it to the next branch of the case."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-case-delivery-i04",
+      "category": "technical",
+      "question": "How do you prevent decimal and lakh-to-crore mistakes during live mental maths?",
+      "whatInterviewerIsTesting": "Quantitative hygiene and error-proofing habits under interview stress.",
+      "modelAnswer": "I use four habits on every calculation: (1) state the equation in words before plugging in numbers, (2) convert numerator and denominator into the exact same unit on my scratchpad (explicitly remembering 1 crore = 100 lakh = 10^7), (3) ask permission before rounding messy figures, and (4) run an order-of-magnitude sanity check before speaking the final answer—checking whether 1 lakh × ₹100 should be ₹1 crore, not ₹10 crore—followed immediately by the 'so what' for the client.",
+      "followUps": [
+        {
+          "q": "What if a calculation gets messy, like dividing 480 by 19?",
+          "a": "Ask the interviewer: 'May I approximate 19 as 20 for a quick directional estimate of 24, noting the true figure is ~5% higher at ~25.3?' Interviewers appreciate speed plus transparent error bounds."
+        }
+      ],
+      "commonMistakes": [
+        "Mixing ₹ lakh in the numerator with ₹ crore in the denominator.",
+        "Doing multi-step arithmetic silently in your head instead of writing clean labels."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-case-delivery-i05",
+      "category": "hr",
+      "question": "Deliver a sample 30-second recommendation for a fictional plant investment case where NPV is positive at ₹12 crore, payback is 30 months, and the main risk is raw-material price swings.",
+      "whatInterviewerIsTesting": "Brevity, answer-first discipline, and balanced commercial judgement in the closing pitch.",
+      "modelAnswer": "'I recommend **proceeding** with the ₹40 crore plant expansion. First, it generates a positive **₹12 crore NPV** at our 12% hurdle rate with a **30-month payback**. Second, regional demand data confirms an immediate capacity shortfall of 15,000 tonnes/year. Third, the automated line lowers unit conversion cost by 14%. Two key risks are edible-oil price volatility and a 3-month commissioning delay—which we can mitigate via 6-month forward supplier contracts and penalty-backed EPC milestones. As an immediate next step, I recommend locking the supplier term sheets before releasing the first capex tranche.'",
+      "followUps": [
+        {
+          "q": "How long did that take, and what would you cut if interrupted at 20 seconds?",
+          "a": "It takes about 25–30 seconds. If cut short at 20 seconds, the interviewer has already heard the 'Yes' decision and the three quantified pillars because the answer was in Sentence 1."
+        }
+      ],
+      "commonMistakes": [
+        "Burying the 'proceed' recommendation at the very end after listing risks.",
+        "Giving qualitative pillars without a single rupee, month, or percentage."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

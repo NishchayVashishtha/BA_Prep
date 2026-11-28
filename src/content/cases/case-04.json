@@ -1,0 +1,235 @@
+{
+  "id": "case-04",
+  "title": "Growth options for a regional pharmacy chain",
+  "type": "growth",
+  "priority": "P0",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "days": [8],
+  "prompt": "## Client situation\n\nNiramaya MedMart Pvt Ltd (fictional) is a regional pharmacy chain operating **85 company-owned stores** across Pune, Nashik and Kolhapur in Maharashtra. In FY26, it generated **₹200.0 crore in revenue** and **₹15.0 crore in company EBITDA** (7.5% margin after ₹5.0 crore of corporate overhead).\n\nSame-store sales growth has slowed to 4% a year. The promoter-CEO wants to **double company EBITDA—adding ₹15.0 crore of incremental annual EBITDA within 3 years—with total 3-year capex capped at ₹30.0 crore**.\n\n## The question\n\n**Which growth options should Niramaya MedMart pursue to hit its ₹15.0 crore incremental EBITDA target within the ₹30.0 crore capex budget?**\n\nAssume all figures are steady-state Year-3 incremental numbers unless marked otherwise, and ignore inflation.\n\n- Exhibit 1: FY26 baseline store economics (85 stores)\n- Exhibit 2: Four growth options evaluated by management\n- Exhibit 3: FY26 revenue and gross margin mix by product category\n- Exhibit 4: Tier-2 expansion rollout pipeline and execution constraints\n\nAsk the interviewer for exhibits as you structure your analysis.",
+  "data": [
+    {
+      "title": "Exhibit 1: FY26 baseline economics (85 stores, ₹ cr)",
+      "columns": ["Metric", "Neighbourhood stores (60)", "Hospital-adjacent stores (25)", "Total / Blended"],
+      "rows": [
+        ["Store count", 60, 25, 85],
+        ["Revenue per store (₹ cr)", 2.0, 3.2, 2.35],
+        ["Total revenue (₹ cr)", 120.0, 80.0, 200.0],
+        ["Gross margin (%)", 20.0, 22.5, 21.0],
+        ["Gross profit (₹ cr)", 24.0, 18.0, 42.0],
+        ["Store operating cost (₹ cr)", 12.0, 10.0, 22.0],
+        ["Store EBITDA (₹ cr)", 12.0, 8.0, 20.0],
+        ["Corporate & warehouse overhead (₹ cr)", "-", "-", 5.0],
+        ["Company EBITDA (₹ cr)", "-", "-", 15.0]
+      ],
+      "unit": "₹ cr"
+    },
+    {
+      "title": "Exhibit 2: Four growth options evaluated by management",
+      "columns": ["Growth option", "3-year capex / outlay (₹ cr)", "Key operating assumptions (Year-3 steady state)", "Incremental annual opex (₹ cr)"],
+      "rows": [
+        ["A. Open new Tier-2 Neighbourhood stores (up to 50 stores)", "0.50 per store (25.0 max)", "₹2.00 cr revenue/store; 12.0% store EBITDA margin", "0.02 per store (central logistics)"],
+        ["B. Launch Private-Label OTC & Wellness range in 85 stores", "4.0", "Converts ₹25.0 cr of Branded OTC sales (31.2% GM) to Private-Label (51.2% GM); zero total revenue loss", "1.00 (QC, regulatory & brand marketing)"],
+        ["C. Hyperlocal 30-minute delivery across top 50 stores", "6.0", "20 incremental orders/store/day × 360 days; ₹400 AOV; 22.0% GM; ₹75 delivery & aggregator cost/order", "0.90 (app support & dark-hub staff)"],
+        ["D. Acquire 20-store Marathwada Medicos chain (Aurangabad)", "24.0 (22.0 EV + 2.0 integration)", "₹44.0 cr revenue; ₹3.2 cr standalone EBITDA; +₹1.2 cr procurement synergy", "Included in standalone EBITDA"]
+      ],
+      "unit": "mixed (₹ cr unless noted)"
+    },
+    {
+      "title": "Exhibit 3: FY26 revenue and gross margin mix by product category",
+      "columns": ["Product category", "Share of revenue (%)", "FY26 revenue (₹ cr)", "Gross margin (%)", "Gross profit (₹ cr)"],
+      "rows": [
+        ["Chronic prescriptions (diabetes, cardiac, BP)", 45, 90.0, 16.0, 14.4],
+        ["Acute prescriptions (antibiotics, pain, seasonal)", 30, 60.0, 20.0, 12.0],
+        ["Branded OTC & Wellness (vitamins, derma, personal care)", 25, 50.0, 31.2, 15.6],
+        ["Total", 100, 200.0, 21.0, 42.0]
+      ],
+      "unit": "₹ cr / %"
+    },
+    {
+      "title": "Exhibit 4: Tier-2 store rollout pipeline and operational constraints",
+      "columns": ["Tier-2 cluster", "Viable sites (3-yr max)", "Pharmacist supply risk", "Payback sensitivity if Year-3 revenue is 80% of target"],
+      "rows": [
+        ["Satara & Sangli", 16, "Low (local pharmacy colleges)", "Net incremental EBITDA drops from ₹0.22 cr to ₹0.172 cr/store (12% store margin on ₹1.60 cr minus ₹0.02 cr central opex)"],
+        ["Jalgaon & Dhule", 14, "Medium", "Requires hub warehouse expansion in Year 2"],
+        ["Pune & Nashik outer suburbs", 20, "Low", "5% cannibalisation risk on 6 existing fringe stores"]
+      ],
+      "unit": "stores / qualitative"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "Niramaya MedMart wants to double its ₹15 crore EBITDA within 3 years without spending more than ₹30 crore in capex. How would you structure your analysis?",
+      "expect": "Clarifies the baseline EBITDA (₹15 cr after ₹5 cr corporate overhead), the goal (+₹15 cr incremental EBITDA), and the constraint (capex ≤ ₹30 cr, implying at least 50% incremental EBITDA-to-capex return). Sets up a MECE growth framework: organic same-store levers (mix, pricing, delivery) vs inorganic/footprint levers (new stores, M&A), ranked by capital efficiency (ROIC), EBITDA contribution, and execution risk.",
+      "hint": "Start from the goal and the budget constraint: what minimum return on capex does ₹15 cr EBITDA on ₹30 cr capex require?"
+    },
+    {
+      "say": "Let's check the baseline first before looking at growth options. Here is Exhibit 1.",
+      "reveal": "Exhibit 1: FY26 baseline economics (85 stores, ₹ cr)",
+      "expect": "Verifies the baseline: ₹120 cr from 60 neighbourhood stores (₹12 cr store EBITDA, 10% margin) and ₹80 cr from 25 hospital-adjacent stores (₹8 cr store EBITDA, 10% margin), total ₹20 cr store EBITDA minus ₹5 cr corporate overhead = ₹15 cr company EBITDA (7.5% margin). Notes that corporate overhead is 2.5% of sales and any expansion must scale overhead slower than revenue.",
+      "hint": "Check store-level vs company-level EBITDA and note how much gross margin and store opex each format has."
+    },
+    {
+      "say": "Here are the four growth options management has put on the table. Walk through the incremental EBITDA and capital efficiency (ROIC = incremental EBITDA / capex) of each.",
+      "reveal": "Exhibit 2: Four growth options evaluated by management",
+      "expect": "Calculates each option cleanly. Option A: ₹0.24 cr store EBITDA minus ₹0.02 cr central opex = ₹0.22 cr/store; at 50 stores, ₹11.0 cr EBITDA on ₹25.0 cr capex (44.0% ROIC). Option B: converts ₹25 cr by +20 pp GM = ₹5.0 cr GP minus ₹1.0 cr opex = ₹4.0 cr EBITDA on ₹4.0 cr capex (100% ROIC). Option C: 360,000 orders × ₹400 = ₹14.4 cr revenue; GP ₹3.168 cr minus ₹2.70 cr delivery cost minus ₹0.90 cr fixed opex = -₹0.432 cr (loss-making). Option D: ₹3.2 + ₹1.2 = ₹4.4 cr EBITDA on ₹24.0 cr outlay (18.3% ROIC).",
+      "hint": "Compute incremental EBITDA and ROIC (EBITDA / capex) for every option before picking any combination. Watch the unit conversion in Option C."
+    },
+    {
+      "say": "Wait—management was very excited about Option C (hyperlocal 30-minute delivery) because it adds ₹14.4 crore in revenue. Why is it losing money, and can it be fixed?",
+      "reveal": "Exhibit 3: FY26 revenue and gross margin mix by product category",
+      "expect": "Breaks down unit economics per order: ₹400 AOV at 22% GM gives ₹88 gross profit, minus ₹75 delivery/aggregator fee leaves only ₹13 contribution per order (₹0.468 cr total), which fails to cover the ₹0.90 cr fixed tech/hub cost (-₹0.432 cr EBITDA). Notes that Chronic Rx is 45% of revenue (₹90 cr) with monthly repeat baskets; if delivery is restricted to scheduled Chronic refills with ≥₹900 AOV (no 30-min aggregator surcharge), unit contribution jumps above ₹120/order.",
+      "hint": "Calculate gross profit per order minus delivery cost per order. Compare ₹400 AOV against chronic prescription basket sizes."
+    },
+    {
+      "say": "Which options should we combine to hit the ₹15.0 crore EBITDA target within ₹30.0 crore capex?",
+      "expect": "Selects Option B (Private-Label OTC: ₹4.0 cr capex, ₹4.0 cr EBITDA) + Option A (50 new Tier-2 stores: ₹25.0 cr capex, ₹11.0 cr EBITDA). Total capex = ₹29.0 cr (within ₹30 cr budget), total incremental EBITDA = ₹15.0 cr (exact 100% of goal, blended ROIC 51.7%). Explains why Option D (Marathwada Medicos) is rejected: at ₹24 cr outlay, it leaves only ₹6 cr for A/B and earns just 18.3% ROIC (5.45-year payback vs 2.27 years for Option A and 1.0 year for Option B).",
+      "hint": "Rank the options from highest ROIC to lowest, then stack them until you hit ₹15 cr EBITDA or ₹30 cr capex."
+    },
+    {
+      "say": "Here is the rollout pipeline for those 50 Tier-2 stores. What happens to our target if new-store revenue only hits 80% of plan in Year 3, and how do you mitigate the risks?",
+      "reveal": "Exhibit 4: Tier-2 store rollout pipeline and operational constraints",
+      "expect": "Calculates the downside using Exhibit 4: at 80% Year-3 revenue (₹1.60 cr/store) with a 12% store EBITDA margin (₹0.192 cr) minus ₹0.02 cr central opex, net incremental EBITDA drops from ₹0.22 cr to ₹0.172 cr/store; across 50 stores, Option A yields ₹8.60 cr instead of ₹11.0 cr, leaving a ₹2.40 cr shortfall (total ₹12.6 cr vs ₹15.0 cr). Recommends front-loading low-risk Satara/Sangli and outer-suburb sites, piloting Private-Label OTC in Year 1 to fund store capex, and tightening pharmacist hiring & cannibalisation checks.",
+      "hint": "Multiply the downside ₹0.172 cr per store across 50 stores and compare with the ₹15.0 cr goal."
+    },
+    {
+      "say": "Give the CEO your 30-second answer-first recommendation.",
+      "expect": "Answer first: pursue Option B (Private-Label OTC) plus Option A (50 Tier-2 stores) for ₹29.0 crore capex to deliver ₹15.0 crore incremental EBITDA (51.7% ROIC), doubling company EBITDA to ₹30.0 crore. Skip Option D (too expensive at 18.3% ROIC) and reject Option C at ₹400 AOV (loses ₹43 lakh/year). Flag ramp-up risk (₹2.4 cr shortfall if new stores hit 80%) and launch Private-Label first in Q1.",
+      "hint": "Lead with the decision, cite the ₹29 cr capex and ₹15 cr EBITDA numbers, explain what you cut, and name one execution priority."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** How can Niramaya MedMart add ₹15.0 crore of incremental annual EBITDA within 3 years on ≤ ₹30.0 crore capex (minimum implied hurdle: 50% blended EBITDA-to-capex ROIC)?\n\n1. **Baseline health check (85 stores)**\n   - ₹200.0 cr revenue, ₹42.0 cr gross profit (21.0% GM), ₹20.0 cr store EBITDA, ₹5.0 cr corporate overhead → ₹15.0 cr company EBITDA (7.5%).\n   - Chronic Rx (45% of sales, 16% GM) drives footfall; Branded OTC (25% of sales, 31.2% GM) drives margin.\n2. **Capital efficiency ranking across the 4 options (ROIC = Incremental EBITDA / Capex)**\n   - **Option B (Private-Label OTC):** +₹4.0 cr EBITDA on ₹4.0 cr capex → **100.0% ROIC** (1.0 yr payback).\n   - **Option A (50 Tier-2 stores):** +₹11.0 cr EBITDA on ₹25.0 cr capex → **44.0% ROIC** (2.27 yr payback).\n   - **Option D (Aurangabad M&A):** +₹4.4 cr EBITDA on ₹24.0 cr outlay → **18.3% ROIC** (5.45 yr payback).\n   - **Option C (Hyperlocal 30-min delivery):** -₹0.43 cr EBITDA on ₹6.0 cr capex → **Value-destructive** at ₹400 AOV.\n3. **Portfolio selection & sensitivity**\n   - Stack highest-ROIC levers: Option B + Option A = **₹29.0 cr capex** and **₹15.0 cr incremental EBITDA**.\n   - Stress test: 80% ramp on new stores cuts Option A from ₹11.0 cr to ₹8.6 cr (total ₹12.6 cr), requiring disciplined site selection and early Private-Label launch.",
+    "math": [
+      {
+        "step": "Baseline total revenue across 60 neighbourhood + 25 hospital-adjacent stores",
+        "expr": "60*2.0 + 25*3.2",
+        "value": 200.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Baseline blended gross margin (%)",
+        "expr": "pct(60*2.0*0.20 + 25*3.2*0.225, 200.0)",
+        "value": 21.0,
+        "unit": "%"
+      },
+      {
+        "step": "Baseline company EBITDA = Store EBITDA (₹20 cr) minus corporate overhead (₹5 cr)",
+        "expr": "(60*2.0*0.20 - 12.0) + (25*3.2*0.225 - 10.0) - 5.0",
+        "value": 15.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Option A net incremental EBITDA per store = ₹2.00 cr × 12% store EBITDA minus ₹0.02 cr central opex",
+        "expr": "2.0*0.12 - 0.02",
+        "value": 0.22,
+        "unit": "₹ cr/store"
+      },
+      {
+        "step": "Option A total incremental EBITDA at 50 stores",
+        "expr": "50*(2.0*0.12 - 0.02)",
+        "value": 11.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Option A ROIC = incremental EBITDA / ₹25.0 cr capex",
+        "expr": "pct(50*(2.0*0.12 - 0.02), 25.0)",
+        "value": 44.0,
+        "unit": "%"
+      },
+      {
+        "step": "Option B incremental EBITDA = ₹25.0 cr × (51.2% − 31.2%) margin uplift − ₹1.0 cr opex",
+        "expr": "25.0*(0.512 - 0.312) - 1.0",
+        "value": 4.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Option B ROIC = ₹4.0 cr EBITDA / ₹4.0 cr capex",
+        "expr": "pct(25.0*(0.512 - 0.312) - 1.0, 4.0)",
+        "value": 100.0,
+        "unit": "%"
+      },
+      {
+        "step": "Option C annual revenue = 50 stores × 20 orders/day × 360 days × ₹400 AOV (in ₹ cr)",
+        "expr": "50*20*360*400/1e7",
+        "value": 14.4,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Option C annual incremental EBITDA = GP (22%) − delivery cost (₹75/order) − ₹0.90 cr fixed opex",
+        "expr": "(50*20*360*400/1e7)*0.22 - (50*20*360*75/1e7) - 0.90",
+        "value": -0.432,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Option D post-synergy EBITDA = ₹3.2 cr standalone + ₹1.2 cr procurement synergy",
+        "expr": "3.2 + 1.2",
+        "value": 4.4,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Option D ROIC = ₹4.4 cr / ₹24.0 cr total outlay",
+        "expr": "pct(3.2 + 1.2, 24.0)",
+        "value": 18.33,
+        "unit": "%"
+      },
+      {
+        "step": "Recommended portfolio (Option B + Option A) total capex",
+        "expr": "4.0 + 25.0",
+        "value": 29.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Recommended portfolio (Option B + Option A) total incremental EBITDA",
+        "expr": "4.0 + 11.0",
+        "value": 15.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Blended portfolio ROIC = ₹15.0 cr / ₹29.0 cr",
+        "expr": "pct(15.0, 29.0)",
+        "value": 51.72,
+        "unit": "%"
+      },
+      {
+        "step": "Downside sensitivity (80% revenue on new stores): total incremental EBITDA = 50 × 0.172 + 4.0",
+        "expr": "50*0.172 + 4.0",
+        "value": 12.6,
+        "unit": "₹ cr"
+      }
+    ],
+    "recommendation": "**Answer first: Pursue Option B (Private-Label OTC & Wellness) and Option A (50 new Tier-2 stores). Together they require ₹29.0 crore capex (within the ₹30.0 crore budget) and generate ₹15.0 crore incremental EBITDA (51.7% blended ROIC), doubling company EBITDA from ₹15.0 crore to ₹30.0 crore.**\n\n- **Why Option B goes first (Year 1):** Converts ₹25.0 crore of branded OTC into private label (+20 percentage points gross margin) to deliver **₹4.0 crore EBITDA on just ₹4.0 crore capex (100% ROIC)**. Cash flow from Option B helps self-fund store rollouts.\n- **Why Option A completes the target:** Adding 50 Tier-2 stores adds **₹11.0 crore net EBITDA on ₹25.0 crore capex (44.0% ROIC, 2.3-year payback)**.\n- **What to reject:**\n  - **Reject Option C (30-min hyperlocal delivery):** At ₹400 AOV and ₹75 delivery cost per order, it generates only ₹13 contribution per order and loses **₹0.43 crore/year** after ₹0.90 crore hub opex. Only revisit delivery later for scheduled Chronic Rx monthly refills (₹900+ AOV).\n  - **Skip Option D (Marathwada Medicos M&A):** Consumes ₹24.0 crore (80% of the capex budget) for only ₹4.4 crore EBITDA (18.3% ROIC, 5.5-year payback).\n- **Key risks & next steps:** If new stores ramp to only 80% of target revenue by Year 3, total incremental EBITDA falls to ₹12.6 crore. Sequence rollout in Satara/Sangli first, tie pharmacist hiring to local colleges, and verify outer-suburb cannibalisation before signing leases."
+  },
+  "scorecard": [
+    {
+      "criterion": "Structure and prioritisation",
+      "weight": 20,
+      "excellent": "Frames the doubling target (+₹15 cr) against the ₹30 cr capex cap (50% implied ROIC hurdle) and builds a MECE comparison across organic and inorganic levers.",
+      "poor": "Lists growth ideas without connecting them to the ₹15 cr EBITDA target or ₹30 cr capex constraint."
+    },
+    {
+      "criterion": "Quantitative accuracy",
+      "weight": 30,
+      "excellent": "Accurately computes incremental EBITDA and ROIC for all four options (B: 100%, A: 44%, D: 18.3%, C: -₹0.43 cr), catches the ₹75/order delivery trap in Option C, and confirms B + A = ₹29 cr capex and ₹15 cr EBITDA.",
+      "poor": "Makes unit errors on Option C orders/rupees, ignores central opex on Option A, or fails to rank by ROIC."
+    },
+    {
+      "criterion": "Commercial and operational insight",
+      "weight": 20,
+      "excellent": "Recognises why revenue growth in Option C destroys profit, links Chronic Rx vs OTC mix to private-label and delivery economics, and flags the 80% ramp-up sensitivity.",
+      "poor": "Treats ₹14.4 cr revenue in Option C as good news or ignores pharmacist/cannibalisation constraints."
+    },
+    {
+      "criterion": "Communication (answer-first)",
+      "weight": 15,
+      "excellent": "Leads with the Option B + A portfolio decision in 30 seconds, backed by exact capex, EBITDA, and ROIC figures.",
+      "poor": "Buries the recommendation after walking through every exhibit linearly."
+    },
+    {
+      "criterion": "Execution and risk judgement",
+      "weight": 15,
+      "excellent": "Sequences Private-Label first to generate cash, phases Tier-2 stores by pharmacist availability and cannibalisation risk, and sets clear go/no-go checks.",
+      "poor": "Assumes all 50 stores open smoothly on Day 1 with zero ramp or execution risk."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "lesson": "m6-syllogisms",
+  "module": "m6",
+  "cards": [
+    {
+      "id": "m6-syllogisms-f01",
+      "topic": "Four statements",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the four standard categorical statements and their Venn meanings?",
+      "back": "All A are B (A subset of B); Some A are B (A intersects B); No A is B (A and B disjoint); Some A are not B (part of A is outside B)."
+    },
+    {
+      "id": "m6-syllogisms-f02",
+      "topic": "Valid conversions",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Which categorical statements convert cleanly when you swap A and B, and which one does NOT?",
+      "back": "All A are B -> Some B are A; Some A are B <-> Some B are A; No A is B <-> No B is A. 'Some A are not B' does NOT convert to 'Some B are not A'."
+    },
+    {
+      "id": "m6-syllogisms-f03",
+      "topic": "Meaning of Some",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "In logic, does 'Some A are B' imply 'Some A are not B'?",
+      "back": "No! 'Some' means 'at least one'. Under 'Some A are B', 'All A are B' is still completely valid—unless the premise says 'Only a few'."
+    },
+    {
+      "id": "m6-syllogisms-f04",
+      "topic": "Definite vs possibility",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you test a Definite conclusion vs a Possibility conclusion?",
+      "back": "Definite: must be true in EVERY valid Venn diagram (one counter-diagram kills it). Possibility: true if AT LEAST ONE valid Venn diagram allows it."
+    },
+    {
+      "id": "m6-syllogisms-f05",
+      "topic": "Either-Or conditions",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What three conditions must ALL hold for 'Either I or II follows'?",
+      "back": "1. Both I and II fail individually (both possible, neither definite). 2. Both refer to the same two terms. 3. They form a complementary pair (Some + No, or All + Some not)."
+    },
+    {
+      "id": "m6-syllogisms-f06",
+      "topic": "Either-Or trap",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why is 'All A are B' + 'No A is B' NEVER an Either-Or pair?",
+      "back": "When A and B partially overlap (Some A are B and Some A are not B), BOTH 'All A are B' and 'No A is B' are false simultaneously."
+    },
+    {
+      "id": "m6-syllogisms-f07",
+      "topic": "Term order in All + Some not",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Does 'All A are B' + 'Some B are not A' qualify for Either-Or?",
+      "back": "No! When A is a strict subset of B, BOTH 'All A are B' and 'Some B are not A' can be true together. For All + Some not, subject and predicate order must match."
+    },
+    {
+      "id": "m6-syllogisms-f08",
+      "topic": "Only a few",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you decode 'Only a few A are B' in modern OAs?",
+      "back": "It states TWO facts simultaneously: 'Some A are B' AND 'Some A are not B'. Therefore, 'All A are B' is strictly impossible."
+    },
+    {
+      "id": "m6-syllogisms-f09",
+      "topic": "Only A are B",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you translate 'Only A are B' into standard form?",
+      "back": "'All B are A' (and B cannot overlap any category outside A). Example: 'Only analysts are Excel leads' means 'All Excel leads are analysts'."
+    },
+    {
+      "id": "m6-syllogisms-f10",
+      "topic": "No implies Some not",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "If 'No A is B' is true (and A is non-empty), is 'Some A are not B' definitely true?",
+      "back": "Yes. If zero elements of A are in B, then every element of A is outside B, so 'Some A are not B' holds in every valid diagram."
+    }
+  ]
+}

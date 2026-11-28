@@ -1,0 +1,78 @@
+{
+  "lesson": "m3-due-diligence-commercial-operational",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-due-diligence-commercial-operational-i01",
+      "category": "case",
+      "question": "How would you run Commercial Due Diligence for a regional logistics company in North India if you only have two weeks?",
+      "whatInterviewerIsTesting": "Ability to build a hypothesis-driven, time-boxed primary and secondary diligence plan focused on deal-critical risks.",
+      "modelAnswer": "I would structure the 2-week sprint around three questions: is corridor demand sustainable, how sticky are top customers, and can the company defend rates without losing margin. In Days 1–3, I would slice internal data by customer, corridor, and vehicle type to measure top-5 concentration, churn, and lane profitability. Across Days 3–10, I would run 15–20 blind interviews with current and lost shippers plus 5–8 competitor/fleet-broker expert calls to test SLA reliability, switching costs, and pricing vs rivals. In Days 10–14, I would benchmark lane rates, coordinate with ODD on hub utilisation and fleet age, quantify at-risk EBITDA for our valuation model, and build a 100-day commercial plan.",
+      "followUps": [
+        {
+          "q": "Your customer calls reveal the #1 e-commerce client (30% of revenue) plans to dual-source half its volume next year. What do you recommend?",
+          "a": "I would quantify the expected EBITDA hit using the lane's contribution margin (not blended EBITDA margin), lower the entry bid or structure an earn-out around contract renewal, and make securing a volume commitment a Day-1 priority."
+        }
+      ],
+      "commonMistakes": [
+        "Spending a week on macro GDP slides instead of testing specific corridors and customers",
+        "Interviewing only seller-selected reference clients"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-i02",
+      "category": "technical",
+      "question": "A target's revenue grew 20% CAGR over 3 years while its industry grew 10% CAGR. Is that good news or a warning sign in CDD?",
+      "whatInterviewerIsTesting": "Nuanced commercial judgement—recognising that outperformance must be explained before it is extrapolated.",
+      "modelAnswer": "It is a prompt to investigate, not automatic good news. First, I decompose the growth into market tailwinds vs share gain. Then I test *how* the target won share: if blind customer calls and pricing audits show superior delivery SLAs, proprietary formulations, or sticky cohort NRR above 105%, the outperformance is durable. If channel checks show it bought share through unsustainably deep discounts, extended 120-day credit, or temporary competitor plant shutdowns, that growth rate cannot be extrapolated in the valuation model.",
+      "followUps": [
+        {
+          "q": "What financial ratio in the target's accounts would warn you that share gain was bought on credit?",
+          "a": "Rising DSO (receivable days outpacing revenue growth) combined with falling cash conversion (CFO/PAT) and rising short-term borrowings."
+        }
+      ],
+      "commonMistakes": [
+        "Blindly extrapolating historical 20% growth into a 5-year DCF",
+        "Assuming all market-share gains reflect permanent competitive advantage"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-i03",
+      "category": "technical",
+      "question": "How do Operational Due Diligence (ODD) findings translate into hard numbers inside a deal model?",
+      "whatInterviewerIsTesting": "Connecting operational observations (capacity, capex, unit costs, IT) directly to valuation and post-deal plans.",
+      "modelAnswer": "ODD findings impact three specific places in the deal model. First, deferred maintenance or catch-up capex (such as ageing trucks or missing ERP upgrades) is deducted rupee-for-rupee from Enterprise Value, just like a debt-like item. Second, capacity bottlenecks or under-budgeted shift/maintenance opex adjust the 5-year DCF forecast—either raising growth capex or trimming future EBITDA margins. Third, verified cost savings like route consolidation or scrap reduction enter our 100-day plan and internal IRR upside, rather than inflating the entry price we pay the seller.",
+      "followUps": [
+        {
+          "q": "Why not include ₹5 crore of procurement synergies in the Day-1 bid if we are confident we can achieve them?",
+          "a": "Because buyer-created synergies require our capital, scale, and execution risk post-close; paying the seller for them upfront transfers our execution upside to the seller."
+        }
+      ],
+      "commonMistakes": [
+        "Leaving ODD as qualitative bullet points with no link to capex, opex, or EV",
+        "Multiplying one-time catch-up capex by an EV/EBITDA multiple"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-due-diligence-commercial-operational-i04",
+      "category": "case",
+      "question": "During ODD of a mid-market Indian manufacturer, you learn the plant runs at 85% of nameplate capacity, the ERP is Tally plus manual Excel sheets, and the founder personally handles all top-5 buyers. What are your top three risks and mitigations?",
+      "whatInterviewerIsTesting": "Synthesis across capacity, systems, and key-person dependency with practical mid-market Indian deal remedies.",
+      "modelAnswer": "First, capacity risk: 85% of nameplate capacity usually means effective capacity is already near 95%–100% after downtime, leaving zero headroom for forecast growth—mitigate by budgeting expansion capex or second-shift opex in the model. Second, systems risk: manual Excel MIS hides SKU-level losses and delays close—mitigate by budgeting an ERP upgrade in the 100-day plan and running SKU-margin sampling pre-close. Third, key-person risk: if the founder leaves, top-5 accounts could churn—mitigate with a 12–24 month founder transition, an earn-out linked to top-5 retention, and hiring a professional sales head.",
+      "followUps": [
+        {
+          "q": "Which of those three would you tackle first in Week 1 post-closing?",
+          "a": "Jointly visiting the top-5 customers with the founder and installing a weekly cash/margin MIS tracker—protecting existing revenue and visibility comes first."
+        }
+      ],
+      "commonMistakes": [
+        "Treating 85% nameplate utilisation as plenty of spare room without checking effective capacity",
+        "Proposing an overnight ERP rip-and-replace without fixing customer handover first"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

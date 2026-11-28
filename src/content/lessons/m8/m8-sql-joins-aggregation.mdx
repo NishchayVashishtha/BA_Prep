@@ -1,0 +1,281 @@
+---
+id: m8-sql-joins-aggregation
+module: m8
+title: "SQL: Joins, Filtering & Aggregation"
+priority: P1
+estMinutes: 35
+prerequisites: []
+days: [8]
+jd: "SQL and database querying for business and portfolio analysis"
+summary: Master SQL query execution order, INNER versus LEFT JOINs, anti-joins, CASE aggregations, and GROUP BY/HAVING traps on relational business data.
+---
+
+## TL;DR
+
+<TLDR>
+
+- SQL executes in a fixed logical order: `FROM / JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `DISTINCT` -> `ORDER BY` -> `LIMIT`.
+- `WHERE` filters individual rows before grouping; `HAVING` filters whole groups after `GROUP BY`.
+- An `INNER JOIN` drops unmatched rows from both tables; a `LEFT JOIN` keeps every row from the left table and fills unmatched right-table columns with `NULL`.
+- To find missing relationships (e.g., companies with zero customers), use the **anti-join** pattern: `LEFT JOIN ... WHERE right.key IS NULL`.
+- In a `LEFT JOIN`, putting a right-table filter in `WHERE` (instead of `ON`) silently converts your `LEFT JOIN` into an `INNER JOIN`.
+- `COUNT(*)` counts all rows including `NULL`s; `COUNT(col)` and `AVG(col)` ignore `NULL`s; `COUNT(DISTINCT col)` protects against 1-to-many join overcounting.
+- Pivot-style summaries use conditional aggregation: `SUM(CASE WHEN condition THEN 1 ELSE 0 END)`.
+
+</TLDR>
+
+## Learning objectives
+
+- Trace any `SELECT` query through SQL's logical execution order and explain why `SELECT` aliases fail in `WHERE`.
+- Choose accurately between `INNER JOIN`, `LEFT JOIN`, and the `LEFT JOIN ... IS NULL` anti-join across multi-table schemas.
+- Separate row-level filtering (`WHERE`), join-matching filters (`ON`), and group-level filtering (`HAVING`) without dropping zero-match rows.
+- Write `CASE WHEN` conditional aggregations and `COUNT(DISTINCT ...)` expressions to summarise messy relational tables safely.
+- Spot and prevent 1-to-many join fan-out and `NULL` arithmetic traps before presenting numbers to stakeholders.
+
+## Why this matters at PS
+
+On an advisory mandate at Preferred Square, raw client exports rarely arrive in a single clean spreadsheet. Portfolio metrics sit in one table (`monthly_kpis`), customer master data in another (`customers`), payment logs in a third (`transactions`), and pipeline activity in a fourth (`deals`). A Business Analyst must join those tables at the right grain, filter out failed or dropped records, check which entities have missing data, and aggregate cleanly in SQL without double-counting capital or dropping zero-activity accounts. Every SQL technical screen tests these exact fundamentals first.
+
+## L0 Intuition
+
+Think of a relational database as a set of Excel tabs linked by ID columns:
+
+- **`portfolio_companies`** is the master company sheet (12 rows, 1 row per company).
+- **`deals`** is the deal-pipeline log (40 rows, 0 to many deals per company).
+- **`customers`** is the customer roster (314 rows, 0 to many customers per company).
+- **`transactions`** is the payment ledger (3,127 rows, 0 to many payments per customer).
+
+Joining tables is like doing an `XLOOKUP`, except one lookup key can match **multiple** rows in the other table. If Surya Agritech has 1 company row and 23 customer rows, joining them produces 23 rows—every company-level column is repeated 23 times. Understanding that **grain expansion** is the secret to never mis-summing a join.
+
+## L1 Mechanics
+
+### 1. Logical query execution order
+
+You write `SELECT` first, but the database engine runs clauses in a completely different sequence:
+
+| Step | Clause | What it does |
+|---|---|---|
+| 1 | `FROM` / `JOIN` | Combines source tables and applies `ON` conditions |
+| 2 | `WHERE` | Discards individual rows that fail the predicate |
+| 3 | `GROUP BY` | Collapses rows into one bucket per unique group key |
+| 4 | `HAVING` | Discards entire group buckets that fail the aggregate filter |
+| 5 | `SELECT` | Computes expressions, window functions, and column aliases |
+| 6 | `DISTINCT` | Removes duplicate output rows |
+| 7 | `ORDER BY` | Sorts the final result set |
+| 8 | `LIMIT` | Keeps only the top N rows |
+
+Two immediate rules follow from this table:
+
+1. You **cannot** use a `SELECT` alias inside `WHERE` (step 2 runs before step 5), nor use `COUNT(*)` inside `WHERE` (step 2 runs before `GROUP BY` in step 3).
+2. You **can** use a `SELECT` alias inside `ORDER BY` (step 7 runs after step 5). In portable SQL, repeat the full aggregate expression in `HAVING` rather than relying on a `SELECT` alias.
+
+### 2. Join types and the anti-join pattern
+
+Suppose you join `portfolio_companies` (left, `p`) to `customers` (right, `c`) on `p.company_id = c.company_id`:
+
+- **`INNER JOIN`**: returns only rows where `company_id` exists in **both** tables. Three portfolio companies (`Rajdhani Freight Tech`, `Trident Solar`, `Malabar Spices Co`) have zero rows in `customers`, so `INNER JOIN` silently drops them.
+- **`LEFT JOIN`**: returns all rows from `portfolio_companies`, matching `customers` where present and setting all `c.*` columns to `NULL` where no customer exists.
+- **Anti-join (`LEFT JOIN ... WHERE right.key IS NULL`)**: keeps only left rows that had **no** match on the right:
+
+```sql
+SELECT p.company_id, p.name
+FROM portfolio_companies p
+LEFT JOIN customers c ON c.company_id = p.company_id
+WHERE c.customer_id IS NULL
+ORDER BY p.company_id;
+```
+
+<Callout type="tip" title="Why anti-join beats NOT IN">
+Always prefer `LEFT JOIN ... WHERE right.key IS NULL` (or `NOT EXISTS`) over `WHERE id NOT IN (SELECT ...)`. If the subquery returns even a single `NULL`, `NOT IN` evaluates to `UNKNOWN` for every row and returns an empty result set.
+</Callout>
+
+### 3. The ON vs WHERE trap in a LEFT JOIN
+
+Suppose a manager asks: *"Show all 12 portfolio companies and how many Enterprise customers each has (including 0)."*
+
+- **Wrong (`WHERE` filter):**
+
+```sql
+SELECT p.name, COUNT(c.customer_id) AS n_enterprise
+FROM portfolio_companies p
+LEFT JOIN customers c ON c.company_id = p.company_id
+WHERE c.segment = 'Enterprise'
+GROUP BY p.company_id, p.name;
+```
+
+Because `WHERE` runs **after** the `LEFT JOIN`, companies with zero Enterprise customers have `c.segment IS NULL`, fail `c.segment = 'Enterprise'`, and disappear. Your `LEFT JOIN` just turned into an `INNER JOIN`.
+
+- **Right (`ON` filter):**
+
+```sql
+SELECT p.name, COUNT(c.customer_id) AS n_enterprise
+FROM portfolio_companies p
+LEFT JOIN customers c
+  ON c.company_id = p.company_id
+ AND c.segment = 'Enterprise'
+GROUP BY p.company_id, p.name;
+```
+
+Now all 12 companies remain, and `COUNT(c.customer_id)` returns `0` for unmatched companies. Note that `COUNT(*)` would wrongly return `1` for those unmatched rows because the preserved left-hand row itself counts as one row!
+
+### 4. Aggregations, NULLs, and conditional CASE pivots
+
+SQL handles `NULL` using three-valued logic (`TRUE`, `FALSE`, `UNKNOWN`):
+
+- Never write `col = NULL` or `col != NULL` — both return `UNKNOWN`. Always write `col IS NULL` or `col IS NOT NULL`.
+- `COUNT(*)` counts every row in the group; `COUNT(col)` and `AVG(col)` skip `NULL` values.
+- In SQLite and PostgreSQL, `integer / integer` performs integer division (`21 / 70 = 0`). Always multiply the numerator by `100.0` or `1.0` when computing percentages or ratios.
+
+To build pivot-style columns in one pass without multiple queries, nest `CASE WHEN` inside `SUM` or `COUNT`:
+
+```sql
+SELECT
+  product,
+  COUNT(*) AS total_txns,
+  SUM(CASE WHEN status = 'Success' THEN 1 ELSE 0 END) AS success_txns,
+  SUM(CASE WHEN status = 'Failed'  THEN 1 ELSE 0 END) AS failed_txns,
+  SUM(CASE WHEN status = 'Refunded' THEN 1 ELSE 0 END) AS refunded_txns
+FROM transactions
+GROUP BY product;
+```
+
+### 5. The 1-to-many join fan-out trap
+
+If `portfolio_companies` has `invested_cr` (company grain) and `customers` has 78 rows in Bengaluru across 2 companies, joining them repeats `p.company_id` and `p.invested_cr` 78 times.
+
+- Running `COUNT(p.company_id)` returns `78` instead of `2`. Use `COUNT(DISTINCT p.company_id)` for counts.
+- Running `SUM(p.invested_cr)` inflates invested capital by the customer count! To sum parent metrics alongside child metrics, pre-aggregate the child table in a CTE first (covered in <L id="m8-sql-ctes-windows-cohorts">CTEs, Window Functions, Cohorts & Dedup</L>).
+
+<Callout type="hinglish" title="Quick check before hitting Run">
+Har join ke baad khud se poocho: "Is join ke baad ek row kis cheez ko represent karti hai?" Agar 1 company ke 20 customers hain, toh `SUM(invested_cr)` 20 guna ho jayega. Pehle grain samjho, phir aggregate karo.
+</Callout>
+
+## L2 Worked examples
+
+All four examples run directly on the project SQLite database (`public/data/ps.db`).
+
+<WorkedExample title="Stage-wise invested capital using GROUP BY" time="3 min" difficulty="easy">
+
+**Problem.** Find the number of portfolio companies and total `invested_cr` by investment `stage` in `portfolio_companies`, ordered from highest capital to lowest.
+
+**Query.**
+```sql
+SELECT
+  stage,
+  COUNT(*) AS n_companies,
+  ROUND(SUM(invested_cr), 1) AS total_invested_cr
+FROM portfolio_companies
+GROUP BY stage
+ORDER BY total_invested_cr DESC;
+```
+
+**Steps.**
+1. `FROM portfolio_companies` reads all 12 companies.
+2. `GROUP BY stage` forms 4 buckets: `Buyout` (3 companies: Kaveri Cold Chain 340, Rajdhani Freight Tech 280, Trident Solar 410), `Growth` (6 companies), `Early` (2 companies), `Mature` (1 company).
+3. `SUM(invested_cr)` sums capital per bucket. For `Buyout`: $340 + 280 + 410 = 1030.0$ crore.
+
+<Result expr="340+280+410" value={1030} unit="₹ cr (Buyout)" />
+
+</WorkedExample>
+
+<WorkedExample title="Finding companies without customer records (anti-join)" time="4 min" difficulty="medium">
+
+**Problem.** Which portfolio companies in `portfolio_companies` have zero rows in `customers`?
+
+**Query.**
+```sql
+SELECT p.company_id, p.name
+FROM portfolio_companies p
+LEFT JOIN customers c ON c.company_id = p.company_id
+WHERE c.customer_id IS NULL
+ORDER BY p.company_id;
+```
+
+**Steps.**
+1. `LEFT JOIN` matches each of the 12 companies against `customers`.
+2. Nine companies match one or more customers; three B2B/industrial companies (`6: Rajdhani Freight Tech`, `8: Trident Solar`, `11: Malabar Spices Co`) have no rows in `customers`, so `c.customer_id` is `NULL`.
+3. `WHERE c.customer_id IS NULL` isolates exactly those 3 companies.
+
+<Result expr="12-9" value={3} unit="companies" />
+
+</WorkedExample>
+
+<WorkedExample title="Channel churn rate with NULL-aware COUNT and float division" time="4 min" difficulty="medium">
+
+**Problem.** In `customers`, an active customer has `churn_date IS NULL`, while a churned customer has a non-NULL `churn_date`. Compute total customers, churned customers, and churn percentage (`churn_pct`) for the `Partner` channel.
+
+**Query.**
+```sql
+SELECT
+  acquisition_channel,
+  COUNT(*) AS n_customers,
+  COUNT(churn_date) AS churned_customers,
+  ROUND(COUNT(churn_date) * 100.0 / COUNT(*), 1) AS churn_pct
+FROM customers
+GROUP BY acquisition_channel
+ORDER BY churn_pct DESC;
+```
+
+**Steps.**
+1. For `Partner`, `COUNT(*)` finds 70 customer rows.
+2. `COUNT(churn_date)` ignores the 49 `NULL` rows and counts 21 non-NULL churn dates.
+3. Multiplying by `100.0` gives $21 \times 100.0 / 70 = 30.0\%$. Without `.0`, SQLite integer division `21 * 100 / 70` still gives 30 here, but for `Organic` (`14 / 59`) integer division truncates `23.7` down to `23`!
+
+<Result expr="21*100/70" value={30} unit="% (Partner churn)" />
+
+</WorkedExample>
+
+<WorkedExample title="LEFT JOIN ON-clause filter for Enterprise customer count" time="4 min" difficulty="hard">
+
+**Problem.** Count `Enterprise` customers for every portfolio company, keeping companies with zero Enterprise customers. What does `Orion SaaS` return?
+
+**Query.**
+```sql
+SELECT
+  p.name,
+  COUNT(c.customer_id) AS n_customers
+FROM portfolio_companies p
+LEFT JOIN customers c
+  ON c.company_id = p.company_id
+ AND c.segment = 'Enterprise'
+GROUP BY p.company_id, p.name
+ORDER BY n_customers DESC, p.name;
+```
+
+**Steps.**
+1. Putting `c.segment = 'Enterprise'` inside the `ON` clause prevents the join from dropping companies with zero Enterprise customers.
+2. Counting `c.customer_id` (not `*`) ensures unmatched companies show `0` instead of `1`.
+3. `Orion SaaS` leads the portfolio with 10 Enterprise customers, while `Arogya Labs`, `Deccan MedDevices`, `Malabar Spices Co`, `Rajdhani Freight Tech`, and `Trident Solar` cleanly show `0`.
+
+<Result expr="10" value={10} unit="Enterprise customers (Orion SaaS)" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Filtering `SELECT` aliases or aggregate functions inside `WHERE` instead of `HAVING`.
+- Writing `WHERE col = NULL` or `WHERE col != NULL` instead of `IS NULL` / `IS NOT NULL`.
+- Placing a right-table filter inside `WHERE` after a `LEFT JOIN`, silently converting it into an `INNER JOIN`.
+- Using `COUNT(*)` instead of `COUNT(right.id)` after a `LEFT JOIN`, reporting `1` instead of `0` for unmatched left rows.
+- Forgetting `100.0` (float literal) in ratios, causing integer division truncation in SQLite/Postgres.
+- Summing parent-table amounts after joining a 1-to-many child table without pre-aggregating the child table first.
+
+## Practice questions
+
+Run these 10 SQL queries against the project database (`public/data/ps.db`). Use the in-browser SQL Playground to test each query before checking the solution.
+
+<PracticeSet lesson="m8-sql-joins-aggregation" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m8-sql-joins-aggregation" />
+
+## L3 Interview angle
+
+In Business Analyst technical rounds, SQL interviewers rarely stop at syntax—they test edge cases. Expect questions on `WHERE` vs `HAVING`, `LEFT JOIN` `ON` vs `WHERE` filters, `NULL` behaviour inside `COUNT` / `AVG` / `INNER JOIN` / `NOT IN`, and how to detect and prevent 1-to-many join fan-out. Always state the **grain** of each table first before writing the `JOIN`.
+
+<InterviewAngle lesson="m8-sql-joins-aggregation" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "mode-sql", note: "Interactive SQL tutorials covering joins, aggregations, CASE and filtering" }, { link: "sqlite-docs", note: "Official SQLite documentation for SELECT syntax, expressions and aggregate functions" }]} />

@@ -1,0 +1,465 @@
+{
+  "lesson": "m3-investor-types",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-investor-types-p01",
+      "module": "m3",
+      "topic": "investor-matching",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which investor type typically underwrites early-stage, high-mortality technology startups seeking 5x–15x+ MOIC on winning bets over a 6–10 year horizon?",
+      "options": [
+        "Buyout Private Equity",
+        "Venture Capital (VC)",
+        "Private Credit / Term Lender",
+        "Public-market Dividend Fund"
+      ],
+      "correctIndex": 1,
+      "answer": "Venture Capital (VC)",
+      "hint": "Think about power-law portfolio math where winners must compensate for high startup failure rates.",
+      "solutionSteps": [
+        "VC funds accept high failure risk across early-stage companies in exchange for asymmetric 5x–15x+ upside on breakout winners.",
+        "Buyout PE and private credit require predictable cash flows and low failure rates."
+      ],
+      "commonMistake": "Pitching a steady 12%-growth SME to a VC fund that requires 10x breakout scale.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["vc", "mandate"]
+    },
+    {
+      "id": "m3-investor-types-p02",
+      "module": "m3",
+      "topic": "sebi-aif-categories",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under SEBI (Alternative Investment Funds) Regulations, 2012, into which AIF category do mainstream Indian Private Equity, Growth Equity, and Private Debt funds fall?",
+      "options": [
+        "Category I AIF",
+        "Category II AIF",
+        "Category III AIF",
+        "Mutual Fund Liquid Scheme"
+      ],
+      "correctIndex": 1,
+      "answer": "Category II AIF",
+      "hint": "Category I covers VC/angel/social/infra; Category III covers leveraged/hedge/PIPE funds.",
+      "solutionSteps": [
+        "Category II AIFs are residual private pooled funds (PE, growth equity, real estate, debt funds) that do not receive Category I incentives and do not use structural leverage.",
+        "Always check sebi.gov.in for current circular thresholds on minimum commitment and corpus."
+      ],
+      "commonMistake": "Assuming Private Equity funds belong to Category I because they invest in unlisted companies.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sebi", "aif"]
+    },
+    {
+      "id": "m3-investor-types-p03",
+      "module": "m3",
+      "topic": "vc-return-math",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A Venture Capital fund exits a winning investment at an 8.0x MOIC after exactly 5 years. What is the annualised IRR (CAGR) on that investment?",
+      "options": [
+        "32.00%",
+        "51.57%",
+        "60.00%",
+        "140.00%"
+      ],
+      "correctIndex": 1,
+      "answer": "51.57%",
+      "check": "cagr(1, 8, 5) * 100",
+      "tolerance": 0.05,
+      "hint": "Compute (8.0)^(1/5) − 1 and express in percent.",
+      "solutionSteps": [
+        "Implied IRR = (MOIC)^(1 / holding years) − 1 = (8.0)^(1/5) − 1.",
+        "(8.0)^(0.20) = 1.5157, giving an annualised IRR of 51.57%."
+      ],
+      "commonMistake": "Dividing 700% gain by 5 years (140%) instead of compounding.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["irr", "moic"]
+    },
+    {
+      "id": "m3-investor-types-p04",
+      "module": "m3",
+      "topic": "sebi-aif-categories",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which SEBI AIF category is permitted to employ leverage (such as derivatives) for trading or hedge/PIPE strategies?",
+      "options": [
+        "Category I AIF only",
+        "Category II AIF only",
+        "Category III AIF",
+        "None of the AIF categories"
+      ],
+      "correctIndex": 2,
+      "answer": "Category III AIF",
+      "hint": "Hedge funds and complex trading funds sit in the third SEBI AIF bucket.",
+      "solutionSteps": [
+        "Category I and Category II AIFs cannot employ leverage except for short-term operational funding needs.",
+        "Category III AIFs (hedge/PIPE strategies) are allowed to use leverage within SEBI-prescribed limits."
+      ],
+      "commonMistake": "Confusing portfolio-company debt in a Category II PE buyout with fund-level leverage in Category III.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["sebi", "aif"]
+    },
+    {
+      "id": "m3-investor-types-p05",
+      "module": "m3",
+      "topic": "buyout-math",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A Buyout PE sponsor acquires a company using ₹150 crore of sponsor equity and ₹200 crore of debt. Over 5 years, free cash flow reduces debt to ₹110 crore and the company is sold for ₹500 crore Enterprise Value. What is the sponsor's Equity MOIC (rounded to 2 decimals)?",
+      "data": {
+        "kind": "table",
+        "title": "Buyout Entry & Exit",
+        "columns": ["Metric", "Value (₹ crore)"],
+        "rows": [
+          ["Entry Sponsor Equity", 150],
+          ["Entry Debt", 200],
+          ["Exit Enterprise Value", 500],
+          ["Exit Remaining Debt", 110]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 2.6,
+      "check": "(500 - 110) / 150",
+      "unit": "x",
+      "hint": "Exit Equity Value = Exit EV − Exit Debt; MOIC = Exit Equity / Entry Sponsor Equity.",
+      "solutionSteps": [
+        "Exit Equity Value = 500 − 110 = ₹390 crore.",
+        "Equity MOIC = 390 / 150 = 2.60x."
+      ],
+      "commonMistake": "Dividing Exit EV (₹500 crore) by Entry Equity (₹150 crore) without subtracting remaining debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["buyout", "moic"]
+    },
+    {
+      "id": "m3-investor-types-p06",
+      "module": "m3",
+      "topic": "strategic-vs-financial",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why can a Strategic Acquirer often outbid a Buyout PE fund for the same Indian manufacturing target?",
+      "options": [
+        "Strategic acquirers never run financial due diligence.",
+        "Strategic acquirers do not face a 5-year exit clock and can underwrite real procurement, distribution, or overhead synergies.",
+        "Strategic acquirers are prohibited from owning majority stakes.",
+        "Strategic acquirers require a higher IRR than VC funds."
+      ],
+      "correctIndex": 1,
+      "answer": "Strategic acquirers do not face a 5-year exit clock and can underwrite real procurement, distribution, or overhead synergies.",
+      "hint": "Compare standalone LBO cash-flow economics vs corporate synergy economics.",
+      "solutionSteps": [
+        "A corporate buyer can add post-merger cost savings and cross-sell cash flows on top of standalone EBITDA, raising its reservation price.",
+        "Financial buyers must generate their target IRR strictly from standalone operations and an eventual exit."
+      ],
+      "commonMistake": "Assuming PE funds always pay higher multiples than strategic buyers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["strategic", "mna"]
+    },
+    {
+      "id": "m3-investor-types-p07",
+      "module": "m3",
+      "topic": "dilution-comparison",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A Growth Equity fund offers ₹50 crore primary capital at a ₹200 crore pre-money equity valuation. What percentage stake will the fund hold post-money?",
+      "answer": 20,
+      "check": "pct(50, 200 + 50)",
+      "unit": "%",
+      "hint": "Post-money valuation = Pre-money + Investment; Stake % = Investment / Post-money × 100.",
+      "solutionSteps": [
+        "Post-money valuation = 200 + 50 = ₹250 crore.",
+        "Investor stake = (50 / 250) × 100 = 20.0%."
+      ],
+      "commonMistake": "Dividing ₹50 crore by pre-money ₹200 crore (25%) instead of post-money ₹250 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["dilution", "growth-equity"]
+    },
+    {
+      "id": "m3-investor-types-p08",
+      "module": "m3",
+      "topic": "dilution-comparison",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In the previous deal (₹50 crore primary raise), a Family Office offers ₹150 crore pre-money valuation (with flexible 10-year hold) versus the Growth Equity fund's ₹200 crore pre-money valuation. By how many percentage points higher is the founder's dilution under the Family Office offer?",
+      "answer": 5,
+      "check": "pct(50, 150 + 50) - pct(50, 200 + 50)",
+      "unit": "percentage points",
+      "hint": "Compute post-money stake for both offers and take the difference.",
+      "solutionSteps": [
+        "Family Office stake = 50 / (150 + 50) = 25.0%.",
+        "Growth Equity stake = 50 / (200 + 50) = 20.0%.",
+        "Additional dilution = 25.0 − 20.0 = 5.0 percentage points."
+      ],
+      "commonMistake": "Taking the difference on pre-money bases (33.3% − 25.0% = 8.33 pp).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["family-office", "dilution"]
+    },
+    {
+      "id": "m3-investor-types-p09",
+      "module": "m3",
+      "topic": "family-office-tradeoff",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A founder running a profitable ₹25 crore EBITDA industrial business wants patient capital with NO forced 5-year IPO or sale deadline. Which investor profile fits this priority best?",
+      "options": [
+        "Early-stage Seed VC Fund",
+        "Category III Leveraged Hedge Fund",
+        "Family Office (or permanent-capital evergreen partner)",
+        "100% Strategic Buyout Acquirer"
+      ],
+      "correctIndex": 2,
+      "answer": "Family Office (or permanent-capital evergreen partner)",
+      "hint": "Which investor deploys proprietary wealth without a fixed 8–10 year closed-end LP fund life?",
+      "solutionSteps": [
+        "Institutional closed-end VC and PE funds must return cash to their LPs within a fixed fund life, forcing a 4–6 year liquidity event.",
+        "Family offices invest proprietary capital and can hold comfortably for 7–15+ years."
+      ],
+      "commonMistake": "Assuming closed-end PE funds will happily hold a minority stake indefinitely for dividends.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["family-office", "exit-horizon"]
+    },
+    {
+      "id": "m3-investor-types-p10",
+      "module": "m3",
+      "topic": "aif-net-lp-return",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A ₹400 crore Category II AIF generates ₹850 crore in gross exit proceeds (easily clearing its preferred hurdle). Under a 20% carried-interest split on net profit above the ₹400 crore LP commitment, what is the Net MOIC returned to LPs (rounded to 2 decimals)?",
+      "answer": 1.9,
+      "check": "(850 - 0.20 * (850 - 400)) / 400",
+      "unit": "x",
+      "hint": "Compute total profit above ₹400 crore, take 20% as GP carry, subtract carry from ₹850 crore, then divide by ₹400 crore.",
+      "solutionSteps": [
+        "Net profit above contributed capital = 850 − 400 = ₹450 crore.",
+        "GP carry (20%) = 0.20 × 450 = ₹90 crore.",
+        "Net LP proceeds = 850 − 90 = ₹760 crore.",
+        "Net LP MOIC = 760 / 400 = 1.90x."
+      ],
+      "commonMistake": "Taking 20% carry on the entire ₹850 crore exit proceeds instead of only the ₹450 crore profit.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 70,
+      "tags": ["aif", "carry"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-investor-types-q01",
+      "module": "m3",
+      "topic": "sebi-aif-categories",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under SEBI AIF Regulations, which fund type belongs to Category I AIF?",
+      "options": [
+        "Leveraged long-short hedge fund",
+        "Venture Capital Fund or Angel Fund investing in early-stage startups",
+        "Corporate treasury overnight money-market scheme",
+        "Control buyout fund using acquisition debt"
+      ],
+      "correctIndex": 1,
+      "answer": "Venture Capital Fund or Angel Fund investing in early-stage startups",
+      "hint": "Category I covers startups/early-stage VC, angel, social, SME, and infrastructure funds.",
+      "solutionSteps": [
+        "SEBI places Venture Capital, Angel, SME, Social Venture, and Infrastructure funds under Category I AIFs.",
+        "Hedge funds sit in Category III; mainstream PE/buyout funds sit in Category II."
+      ],
+      "commonMistake": "Putting hedge funds in Category I or VC funds in Category III.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["sebi", "aif"]
+    },
+    {
+      "id": "m3-investor-types-q02",
+      "module": "m3",
+      "topic": "investor-matching",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An Indian specialty-chemicals company has ₹150 crore revenue, ₹30 crore EBITDA, 20% annual growth, and needs ₹75 crore for a new export plant while the founder keeps majority control. Which investor fits best?",
+      "options": [
+        "Growth Equity Fund (Category II AIF)",
+        "Pre-Seed Angel Syndicate",
+        "100% Strategic Trade Buyer",
+        "Category III Short-Term Trading Hedge Fund"
+      ],
+      "correctIndex": 0,
+      "answer": "Growth Equity Fund (Category II AIF)",
+      "hint": "Profitable mid-market scale-up + minority primary capital + founder keeps control.",
+      "solutionSteps": [
+        "Growth Equity targets proven, profitable mid-market businesses needing primary expansion capital in exchange for a 15–35% minority stake.",
+        "A 100% strategic buyer removes founder control; angel syndicates write much smaller early-stage cheques."
+      ],
+      "commonMistake": "Suggesting a control buyout or strategic sale when the founder explicitly requires majority control.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["growth-equity", "matching"]
+    },
+    {
+      "id": "m3-investor-types-q03",
+      "module": "m3",
+      "topic": "growth-return-math",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A Growth Equity fund invests ₹60 crore and exits at 2.5x MOIC (₹150 crore) after 4 years. What is the implied annualised IRR?",
+      "options": [
+        "22.50%",
+        "25.74%",
+        "37.50%",
+        "62.50%"
+      ],
+      "correctIndex": 1,
+      "answer": "25.74%",
+      "check": "cagr(1, 2.5, 4) * 100",
+      "tolerance": 0.05,
+      "hint": "IRR = (2.5)^(1/4) − 1.",
+      "solutionSteps": [
+        "(2.5)^(0.25) = 1.2574.",
+        "Implied IRR = 25.74%."
+      ],
+      "commonMistake": "Dividing 150% cumulative gain by 4 years (= 37.5%).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["irr", "growth-equity"]
+    },
+    {
+      "id": "m3-investor-types-q04",
+      "module": "m3",
+      "topic": "aif-thresholds-verify",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why should an analyst check sebi.gov.in before quoting AIF minimum investment or scheme corpus rules in an interview or client memo?",
+      "options": [
+        "Because SEBI does not publish AIF regulations publicly",
+        "Because SEBI amends circulars periodically (including Accredited Investor, Angel Fund, and skin-in-the-game thresholds)",
+        "Because AIF rules change daily with NIFTY 50 movements",
+        "Because minimum investment depends on the company's EBITDA"
+      ],
+      "correctIndex": 1,
+      "answer": "Because SEBI amends circulars periodically (including Accredited Investor, Angel Fund, and skin-in-the-game thresholds)",
+      "hint": "Regulatory thresholds are time-sensitive facts that must be verified against official circulars.",
+      "solutionSteps": [
+        "Historical anchors (such as ₹1 crore general minimum investment and ₹20 crore scheme corpus) are updated via SEBI circulars from time to time.",
+        "Verifying live rules on sebi.gov.in avoids citing outdated statutory figures."
+      ],
+      "commonMistake": "Quoting old regulatory limits from memory as permanent unchangeable law.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["sebi", "verify"]
+    },
+    {
+      "id": "m3-investor-types-q05",
+      "module": "m3",
+      "topic": "buyout-math",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A PE-backed company is sold at Year 5 for an Enterprise Value of ₹380 crore with ₹95 crore of remaining debt (and zero excess cash). What is the Exit Equity Value in ₹ crore?",
+      "answer": 285,
+      "check": "380 - 95",
+      "unit": "₹ crore",
+      "hint": "Equity Value = Enterprise Value − Net Debt.",
+      "solutionSteps": [
+        "Equity Value = Enterprise Value − Net Debt (remaining debt minus excess cash).",
+        "Exit Equity Value = 380 − 95 = ₹285 crore."
+      ],
+      "commonMistake": "Ignoring remaining debt at exit and treating Enterprise Value as equity proceeds.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["buyout", "ev-bridge"]
+    },
+    {
+      "id": "m3-investor-types-q06",
+      "module": "m3",
+      "topic": "deal-terms",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When evaluating two term sheets from different investors, why should a founder look beyond the headline pre-money valuation?",
+      "options": [
+        "Because SHA terms such as liquidation preference, anti-dilution, board vetoes, and drag-along exit deadlines govern actual payout and control",
+        "Because pre-money valuation is unrelated to dilution",
+        "Because investors ignore the Shareholders' Agreement after signing",
+        "Because debt and cash do not affect Enterprise Value"
+      ],
+      "correctIndex": 0,
+      "answer": "Because SHA terms such as liquidation preference, anti-dilution, board vetoes, and drag-along exit deadlines govern actual payout and control",
+      "hint": "Headline valuation means little if downside preference or exit rights skew waterfall proceeds.",
+      "solutionSteps": [
+        "SHA clauses such as liquidation preference, anti-dilution, board vetoes, and drag-along timelines determine real payout and control.",
+        "A slightly lower valuation with standard 1x non-participating preference can leave founders with higher proceeds than a higher headline valuation with aggressive terms."
+      ],
+      "commonMistake": "Optimising solely for headline pre-money valuation while ignoring SHA structure.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["term-sheet", "governance"]
+    },
+    {
+      "id": "m3-investor-types-q07",
+      "module": "m3",
+      "topic": "aif-fees",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A ₹600 crore Category II AIF charges an annual 2.0% management fee on committed capital over a 5-year period. How much total cash (in ₹ crore) goes to management fees over the 5 years?",
+      "answer": 60,
+      "check": "600 * 0.02 * 5",
+      "unit": "₹ crore",
+      "hint": "Annual fee = 2.0% of ₹600 crore; multiply by 5 years.",
+      "solutionSteps": [
+        "Annual fee = 600 × 0.02 = ₹12 crore/year.",
+        "5-year cumulative fee = 12 × 5 = ₹60 crore, leaving ₹540 crore investable."
+      ],
+      "commonMistake": "Computing 2% of ₹600 crore once (₹12 crore) instead of across 5 years.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["aif", "fees"]
+    },
+    {
+      "id": "m3-investor-types-q08",
+      "module": "m3",
+      "topic": "pitch-tailoring",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How should you adjust a fundraising pitch when moving from a Growth Equity fund to a Buyout PE sponsor?",
+      "options": [
+        "Remove all EBITDA and cash-flow tables and focus on unmonetised user signups",
+        "Emphasise predictable cash conversion, debt-service capacity, margin levers, and path to control",
+        "Ask the Buyout fund to accept a 5% minority stake with zero board seats",
+        "Claim the company will never generate positive EBITDA"
+      ],
+      "correctIndex": 1,
+      "answer": "Emphasise predictable cash conversion, debt-service capacity, margin levers, and path to control",
+      "hint": "Buyout PE funds underwrite control, leverage paydown, and steady cash flow.",
+      "solutionSteps": [
+        "Buyout sponsors rely on debt paydown and operational EBITDA expansion over 4–6 years rather than high cash burn.",
+        "Therefore, pitch predictable cash conversion, debt-service capacity, margin levers, and a clear path to majority control."
+      ],
+      "commonMistake": "Using a high-burn VC narrative for a buyout fund.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["buyout", "pitch-tailoring"]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "m6-syllogisms",
+  "module": "m6",
+  "questions": [
+    {
+      "id": "m6-syllogisms-i01",
+      "category": "technical",
+      "question": "A credit report states: 'All Tier-1 NBFCs pass our liquidity test; some NBFCs have high unsecured exposure.' A junior analyst concludes that some Tier-1 NBFCs have high unsecured exposure. Explain cleanly why that inference fails.",
+      "whatInterviewerIsTesting": "Whether you spot the undistributed middle term / non-forced overlap in a real finance setting and articulate the counterexample concisely.",
+      "modelAnswer": "The conclusion fails because the two subsets inside NBFCs—Tier-1 NBFCs and NBFCs with high unsecured exposure—are never forced to overlap. Tier-1 NBFCs could sit completely inside the low-unsecured-exposure segment of NBFCs. All we know is that Tier-1 NBFCs pass the liquidity test; high unsecured exposure could belong exclusively to non-Tier-1 NBFCs.",
+      "followUps": [
+        {
+          "q": "What extra premise would make the analyst's conclusion valid?",
+          "a": "Knowing either that 'All NBFCs with high unsecured exposure are Tier-1' or 'Most NBFCs are Tier-1 and most have high unsecured exposure' (pigeonhole overlap > 100%)."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'it might be true' without showing the clean counterexample where Tier-1 and high-unsecured are disjoint.",
+        "Confusing real-world industry intuition with what the stated evidence actually proves."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m6-syllogisms-i02",
+      "category": "case",
+      "question": "In a commercial due diligence interview, how do you distinguish between a finding that 'must be true', one that 'could be true', and one that is 'ruled out'?",
+      "whatInterviewerIsTesting": "Epistemic rigour—whether you overstate findings in an investment memo or calibrate certainty accurately.",
+      "modelAnswer": "I test conclusions like Venn models: a claim 'must be true' only if no realistic counter-scenario fits the known facts; it 'could be true' if at least one valid scenario allows it; and it is 'ruled out' if it contradicts an established constraint. In an executive summary, I state must-be-true facts as conclusions, put could-be-true items in the hypothesis/risk bucket to test next, and kill ruled-out branches immediately.",
+      "followUps": [
+        {
+          "q": "Give an example from profitability analysis.",
+          "a": "If revenue rose 10% and total costs rose 15%, profit margin definitely fell (must be true), while absolute rupee profit could still have risen or fallen depending on starting margin (hypothesis to check)."
+        }
+      ],
+      "commonMistakes": [
+        "Presenting hypotheses ('could be true') with the same confidence as proven facts.",
+        "Dropping a possibility just because your initial mental picture didn't show it."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m6-syllogisms-i03",
+      "category": "technical",
+      "question": "Why is 'Some A are B' consistent with 'All A are B' in formal logic, even though in everyday speech saying 'some' often hints 'not all'?",
+      "whatInterviewerIsTesting": "Precision in reading policy rules, SQL filters, and contract clauses without injecting unstated conversational assumptions.",
+      "modelAnswer": "In formal logic and data rules, 'Some A are B' means only 'at least one A is B' (non-empty intersection). Saying 'at least one client renewed' does not rule out 100% renewal unless a second rule states 'some did not renew' (or 'only a few'). In business specs, assuming 'some' excludes 'all' leads to missed edge cases when a cohort actually hits 100%.",
+      "followUps": [
+        {
+          "q": "How does SQL treat 'some' vs 'all' in a subquery?",
+          "a": "EXISTS / ANY checks whether at least one matching row exists (even if all rows match), whereas NOT EXISTS checks the universal negative."
+        }
+      ],
+      "commonMistakes": [
+        "Treating 'Some' as 'Some but not all' by default.",
+        "Forgetting that 'Only a few' is the explicit phrase that adds the 'Some not' constraint."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m6-syllogisms-i04",
+      "category": "fit",
+      "question": "Why do consulting and BA online assessments include syllogisms alongside quant and DI?",
+      "whatInterviewerIsTesting": "Understanding of how deductive logic protects analysts from false causality and invalid generalisations in client deliverables.",
+      "modelAnswer": "Quant and DI test whether you can calculate correctly; syllogisms test whether you can reason validly without jumping past the evidence. On client engagements, the costliest errors come from invalid leaps—like assuming every profitable segment grows fast, or assuming correlation in one cohort applies to the whole portfolio. Deductive discipline catches those leaps before they reach a client slide.",
+      "followUps": [
+        {
+          "q": "What is your personal rule to avoid jumping to conclusions in a timed test?",
+          "a": "Draw the minimal-overlap picture first to reject false positives, then actively try to break any remaining negative claim with one counter-diagram."
+        }
+      ],
+      "commonMistakes": [
+        "Dismissing syllogisms as abstract puzzles unrelated to business analysis.",
+        "Not explaining how counterexamples prevent faulty business conclusions."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "m3-investor-types",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-investor-types-i01",
+      "category": "case",
+      "question": "A profitable Indian mid-market founder growing 18% a year asks whether to raise ₹40 crore from an institutional VC/PE fund or a Family Office. How do you advise them?",
+      "whatInterviewerIsTesting": "Ability to weigh cost of capital, holding horizon, governance, and value-add across investor types.",
+      "modelAnswer": "First, rule out early-stage VC—an 18% steady grower rarely fits a 10x VC power-law mandate, whereas Growth Equity (Category II AIF) and a Family Office both fit. I would compare the two options across four criteria: (1) **Exit timeline**: institutional PE funds have a finite fund life and will push for an IPO or secondary exit in 4–6 years, whereas a Family Office offers patient 7–15+ year capital with no forced exit clock. (2) **Valuation & dilution**: check the pre-money multiple and liquidation preference—a slightly lower headline valuation from a Family Office with plain equity can beat a higher valuation loaded with aggressive preference terms. (3) **Value-add & signalling**: institutional PE brings CXO hiring networks, M&A support, and IPO credibility; Family Offices bring lighter reporting and local commercial networks. Recommend PE if the founder wants rapid scale toward a 5-year IPO, or a Family Office if long-term promoter control is the priority.",
+      "followUps": [
+        {
+          "q": "When would a Strategic Acquirer enter this conversation?",
+          "a": "Only if the founder is willing to sell majority or 100% control—a strategic buyer can often pay a higher multiple due to synergies, but the founder gives up independence."
+        }
+      ],
+      "commonMistakes": [
+        "Recommending VC to a steady 18%-growth business without checking return expectations.",
+        "Comparing only headline valuation while ignoring exit horizon and SHA veto rights."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-investor-types-i02",
+      "category": "technical",
+      "question": "Explain SEBI's three Alternative Investment Fund (AIF) categories in plain English and give an example of each.",
+      "whatInterviewerIsTesting": "India-specific private capital literacy and regulatory caution.",
+      "modelAnswer": "Under the SEBI (Alternative Investment Funds) Regulations, 2012, private pooled funds in India fall into three categories. **Category I AIFs** invest in startups, early-stage ventures, social ventures, SMEs, or infrastructure—sectors treated as having positive economic spillover (for example, Venture Capital Funds and Angel Funds)—and cannot use leverage. **Category II AIFs** cover funds that do not qualify for Category I incentives and do not employ leverage except for temporary operational needs; most Indian **Private Equity, Growth Equity, and Private Debt funds** are Category II. **Category III AIFs** use complex or trading strategies, including **hedge funds and PIPE funds**, and are permitted to use leverage subject to SEBI limits. Exact minimum commitment and corpus thresholds (such as the ₹1 crore general investor floor and ₹20 crore scheme corpus) are updated by SEBI circulars, so I verify live numbers on sebi.gov.in before quoting them in client memos.",
+      "followUps": [
+        {
+          "q": "Where would a typical ₹500 crore Indian mid-market buyout fund register?",
+          "a": "As a Category II AIF, because buyout equity and growth equity funds do not fall into Category I early-stage/infra buckets and do not run leveraged hedge-fund trading strategies at the fund level."
+        }
+      ],
+      "commonMistakes": [
+        "Classifying mainstream Private Equity funds as Category I instead of Category II.",
+        "Quoting regulatory thresholds from memory without flagging that SEBI updates circulars periodically."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-investor-types-i03",
+      "category": "technical",
+      "question": "Why does a Buyout PE fund often generate a 20%+ IRR even when the underlying business grows EBITDA modestly, whereas a Growth Equity fund relies less on debt?",
+      "whatInterviewerIsTesting": "Understanding of capital-structure mechanics, deleveraging, and value-creation bridges.",
+      "modelAnswer": "A Buyout PE fund acquires a mature, cash-generative business using a mix of sponsor equity and acquisition debt. Over a 4–6 year hold, the target's steady free cash flow pays down debt—so even if Enterprise Value grows modestly (say from ₹300 crore to ₹420 crore), reducing debt by ₹100 crore shifts ₹100 crore of value directly into the equity slice, lifting equity MOIC toward 2.8x and IRR above 23%. Growth Equity funds usually take minority stakes in faster-growing companies that reinvest cash into expansion rather than servicing heavy debt, so their returns rely predominantly on revenue/EBITDA scaling and multiple expansion.",
+      "followUps": [
+        {
+          "q": "What breaks a buyout's return bridge fastest?",
+          "a": "Margin compression paired with high interest costs, or buying at a peak cycle multiple and exiting at a lower multiple (multiple contraction)."
+        }
+      ],
+      "commonMistakes": [
+        "Saying PE buyouts create value 'only by cutting jobs' and ignoring the debt-paydown math.",
+        "Confusing EV growth with Equity Value growth when debt changes."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-investor-types-i04",
+      "category": "technical",
+      "question": "If a Category II AIF portfolio generates 2.2x Gross MOIC on invested capital over 5 years, why does the LP receive a much lower Net MOIC and IRR?",
+      "whatInterviewerIsTesting": "Practical understanding of private-fund fee and carry waterfall drag.",
+      "modelAnswer": "Two deductions stand between Gross Deal MOIC and Net LP returns. First, annual management fees (typically ~2% p.a. on committed capital) are drawn from the ₹500 crore fund commitment, leaving only ~₹450 crore actually deployed into deals. Second, once LP returns clear the preferred hurdle (e.g., 8% p.a.), the General Partner takes ~20% carried interest on net profits above contributed capital. As a result, a 2.22x gross return on invested ₹450 crore (₹1,000 crore exit) nets ₹900 crore to LPs after ₹100 crore carry—a 1.80x Net MOIC and ~12.5% Net IRR.",
+      "followUps": [
+        {
+          "q": "What is the purpose of the hurdle rate in a fund waterfall?",
+          "a": "It ensures LPs earn a baseline minimum return (such as 8% p.a.) before the fund manager begins collecting carried interest."
+        }
+      ],
+      "commonMistakes": [
+        "Calculating management fees on invested capital instead of committed capital during the investment period.",
+        "Forgetting to subtract carry before computing Net LP MOIC."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "case-11",
+  "title": "EV charging network: enter or not",
+  "type": "market-entry",
+  "priority": "P0",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "days": [10],
+  "prompt": "## Client situation\n\n**UrjaGrid Mobility Pvt Ltd** (fictional) is a Bengaluru-based commercial solar and electrical EPC contractor with ₹180 crore annual revenue. Its Board is evaluating whether to **enter the public EV fast-charging network business** across Bengaluru metro hubs and the Bengaluru–Mysuru highway corridor.\n\nManagement's initial proposal is to deploy **50 public 60 kW DC fast chargers** (total capex ₹14.0 crore, or ₹28.0 lakh per charger) and requires new capital investments to clear a **15.0% after-tax project IRR** (at a **12.0% WACC**) and a **< 4.0-year payback** over a 7-year charger life.\n\n## The question\n\n**Should UrjaGrid enter the EV fast-charging market, and if so, should it pursue the Public Retail model or pivot to a B2B Fleet-Depot model?**\n\n- Exhibit 1: Bengaluru catchment 4W EV demand sizing\n- Exhibit 2: Public Retail 60 kW DC fast-charger unit economics (7-year life)\n- Exhibit 3: Alternative entry mode — Dedicated B2B Fleet-Depot charging\n- Exhibit 4: Competitive landscape and grid execution risks\n\nAsk for exhibits as you structure your market-entry evaluation.",
+  "data": [
+    {
+      "title": "Exhibit 1: Catchment 4W EV demand sizing (Bengaluru metro & Mysuru corridor)",
+      "columns": ["Segment", "Active 4W EVs in catchment", "Daily distance (km)", "Energy use (kWh/km)", "% charged at public fast chargers", "Daily public fast-charging demand (kWh/day)"],
+      "rows": [
+        ["Personal 4W EVs", 16000, 35, 0.15, "15%", 12600],
+        ["Ride-hailing & corporate e-cabs", 4000, 180, 0.16, "60%", 69120],
+        ["Total 4W EV public demand", 20000, "-", "-", "-", 81720]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 2: Public Retail 60 kW DC charger unit economics (per charger, 7-year life)",
+      "columns": ["Parameter", "Value", "Notes"],
+      "rows": [
+        ["All-in capex per 60 kW dual-gun charger", "₹28.0 lakh", "Charger hardware + HT transformer + civil/canopy; 7-yr SL depreciation = ₹4.0L/yr, zero salvage"],
+        ["Net selling tariff (ex-GST)", "₹19.0 / kWh", "Capped by PSU oilco & OEM competition"],
+        ["DISCOM EV power cost + losses", "₹7.5 / kWh", "Verify BESCOM/Karnataka EV tariff on day"],
+        ["Site host revenue share (mall/highway)", "₹2.5 / kWh", "Paid to parking landlord"],
+        ["Net contribution margin", "₹9.0 / kWh", "19.0 − 7.5 − 2.5"],
+        ["Fixed O&M, cloud CMS & insurance", "₹2.92 lakh / year", "Independent of utilisation"],
+        ["Utilisation ramp (kWh dispensed/charger/day)", "Y1: 200 | Y2: 260 | Y3: 320 | Y4–Y7: 360", "Theoretical max = 1,440 kWh/day (60 kW × 24h); Y4 = 25% utilisation"],
+        ["Corporate tax rate", "25.0%", "Tax on EBIT = max(0, EBITDA − ₹4.0L depr) × 25%"]
+      ],
+      "unit": "₹ lakh / ₹ per kWh"
+    },
+    {
+      "title": "Exhibit 3: Alternative entry mode — Dedicated B2B Fleet-Depot model",
+      "columns": ["Parameter (per 60 kW charger)", "Public Retail Model", "B2B Fleet-Depot Model"],
+      "rows": [
+        ["All-in capex per charger (7-yr life)", "₹28.0 lakh", "₹21.0 lakh (client provides yard & transformer hookup; SL depr = ₹3.0L/yr)"],
+        ["Net tariff / Power cost / Site share", "₹19.0 / ₹7.5 / ₹2.5", "₹14.5 / ₹8.0 / ₹0.0 (zero landlord share)"],
+        ["Net contribution margin (₹/kWh)", "₹9.0 / kWh", "₹6.5 / kWh"],
+        ["Fixed O&M + software (₹ lakh/year)", "₹2.92 lakh", "₹1.80 lakh (gated yard, lower vandalism/support)"],
+        ["Volume profile (kWh/charger/day)", "Ramps 200 → 360 (uncontracted)", "450 kWh/day Years 1–7 (5-year take-or-pay floor)"]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 4: Competitive landscape and execution risks",
+      "columns": ["Factor", "Observation", "Strategic implication"],
+      "rows": [
+        ["Public retail competition", "3 PSU oilcos + 2 OEM networks already operate 420 public DC chargers in Bengaluru", "New standalone public sites face sluggish 12%–18% early utilisation"],
+        ["Grid connection delays", "DISCOM transformer sanction takes 4–7 months on public retail sites", "Delays Year-1 cash flows unless EPC team pre-permits or uses client HT lines"],
+        ["UrjaGrid capability fit", "Core strength = industrial solar + HT electrical EPC for factories/warehouses", "Natural fit with B2B fleet operators; weak consumer app/brand presence"]
+      ],
+      "unit": "qualitative"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "UrjaGrid is considering entering the public EV fast-charging business with 50 chargers at ₹14 crore total capex. How would you structure your market-entry decision?",
+      "expect": "Lays out a 4-pillar market-entry framework: (1) Market sizing & demand depth (personal vs fleet EVs); (2) Unit economics, NPV, IRR and payback against the 15% IRR / 4-year payback hurdles; (3) Competitive dynamics & entry mode alternatives (Public Retail vs B2B Fleet Depot); (4) Capability fit and grid execution risks.",
+      "hint": "Check demand headroom first, then test unit economics against the 15% IRR and 4-year payback hurdles before choosing an entry mode."
+    },
+    {
+      "say": "Let's size the market demand first. Here is Exhibit 1—if 50 chargers dispense ~360 kWh/day at maturity, is there enough demand?",
+      "reveal": "Exhibit 1: Catchment 4W EV demand sizing (Bengaluru metro & Mysuru corridor)",
+      "expect": "Verifies catchment demand: Personal EVs = 16,000 × 35 × 0.15 × 15% = 12,600 kWh/day; Fleet e-cabs = 4,000 × 180 × 0.16 × 60% = 69,120 kWh/day; Total = 81,720 kWh/day (84.6% from e-cabs!). Fifty chargers at 360 kWh/day need 18,000 kWh/day (~22% of total catchment demand), which is plausible long term—but notes that 85% of real public demand sits in B2B fleets, not retail commuters.",
+      "hint": "Notice the split between personal EVs (15% public share) and fleet e-cabs (85% of total public kWh demand!)."
+    },
+    {
+      "say": "Now evaluate the Public Retail unit economics in Exhibit 2. What is the breakeven daily kWh, and does the 7-year project clear UrjaGrid's 15% IRR and 4-year payback hurdles?",
+      "reveal": "Exhibit 2: Public Retail 60 kW DC charger unit economics (per charger, 7-year life)",
+      "expect": "Computes EBITDA breakeven: ₹2.92L / (₹9.0/kWh × 365) = 88.89 kWh/day (32,444 kWh/yr). Builds 7-year after-tax FCFs (₹ lakh): Y1 (200 kWh/d) = 3.65L; Y2 (260) = 5.22L; Y3 (320) = 6.69L; Y4–Y7 (360) = 7.68L/yr. Evaluates against ₹28.0L capex: NPV at 12% WACC is just +₹0.78L, IRR is only 12.78% (FAILS the 15.0% hurdle!), and Payback is 4.62 years (FAILS the <4.0-year hurdle!). Zero margin of safety if utilisation ramps slower or tariff compresses.",
+      "hint": "Compute EBITDA = kWh/day × 365 × ₹9/kWh − ₹2.92L, subtract tax above ₹4.0L depreciation, and check NPV/IRR/payback."
+    },
+    {
+      "say": "Before rejecting EV charging altogether, check Exhibit 3 and 4. How does the B2B Fleet-Depot model compare?",
+      "reveal": "Exhibit 3: Alternative entry mode — Dedicated B2B Fleet-Depot charging",
+      "expect": "Runs the B2B Fleet-Depot economics (₹21.0L capex, ₹6.5/kWh contribution, ₹1.80L fixed O&M, 450 kWh/day): Annual EBITDA = 450 × 365 × 6.5 / 1e5 - 1.80 = ₹8.88L/yr; after tax above ₹3.0L depr (₹1.47L), annual FCF = ₹7.41L/yr for 7 years. On ₹21.0L capex: NPV at 12% = +₹12.80L/charger (+₹6.40 cr across 50 chargers!), IRR = 29.50% (nearly 2x the 15% hurdle!), and Payback = 2.84 years (<4.0 years!). Plus Exhibit 4 confirms UrjaGrid's HT electrical EPC DNA fits B2B fleets directly and avoids PSU price wars.",
+      "hint": "Compute the steady annual FCF for a B2B Fleet-Depot charger and compare its IRR (29.5%) and payback (2.8 yrs) against Public Retail."
+    },
+    {
+      "say": "Give UrjaGrid's Board your 30-second answer-first recommendation.",
+      "expect": "Answer first: **Enter EV charging via the B2B Fleet-Depot model—do NOT enter Pure Public Retail.** Public Retail yields only 12.78% IRR and 4.62-year payback (missing both hurdles), whereas B2B Fleet-Depot delivers **29.50% IRR, 2.84-year payback, and +₹12.8 lakh NPV per charger** (+₹6.40 crore across 50 chargers for ₹10.5 crore capex). Pilot 15–20 chargers with 2–3 Bengaluru e-cab fleets backed by 5-year take-or-pay floors.",
+      "hint": "Lead with the entry mode pivot, cite both IRRs and paybacks, and name the key contract protection (take-or-pay + fleet credit check)."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** Should UrjaGrid deploy ₹14.0 crore into 50 public EV fast chargers (hurdles: ≥15.0% IRR, <4.0-year payback)?\n\n1. **Market demand insight (81,720 kWh/day catchment)**\n   - **84.6% of public fast-charging demand comes from fleet e-cabs** (69,120 kWh/day vs 12,600 kWh/day personal EVs).\n2. **Public Retail model fails both financial hurdles**\n   - EBITDA breakeven = **88.9 kWh/day**, but slow ramp (200 → 360 kWh/day) + ₹28.0L capex + ₹2.5/kWh landlord share yields only **₹0.78L NPV@12%**, **12.78% IRR** (<15% hurdle), and **4.62-year payback** (>4.0 yr limit).\n3. **B2B Fleet-Depot model clears hurdles by 2x & fits UrjaGrid's EPC strengths**\n   - Lower capex (**₹21.0L/charger** using client yard/HT hookup), zero landlord share, and **450 kWh/day** contracted volume yield **₹7.41L/yr FCF**, **29.50% IRR**, **2.84-year payback**, and **+₹12.80L NPV/charger** (**+₹6.40 cr** for 50 chargers on ₹10.50 cr capex).",
+    "math": [
+      {
+        "step": "Total catchment public 4W EV demand (kWh/day)",
+        "expr": "(16000 * 35 * 0.15 * 0.15) + (4000 * 180 * 0.16 * 0.60)",
+        "value": 81720.0,
+        "unit": "kWh/day"
+      },
+      {
+        "step": "Share of catchment public charging demand coming from fleet e-cabs (%)",
+        "expr": "pct(4000 * 180 * 0.16 * 0.60, (16000 * 35 * 0.15 * 0.15) + (4000 * 180 * 0.16 * 0.60))",
+        "value": 84.58,
+        "unit": "%"
+      },
+      {
+        "step": "Public Retail EBITDA breakeven volume per charger (kWh/day)",
+        "expr": "292000 / (9.0 * 365)",
+        "value": 88.89,
+        "unit": "kWh/day"
+      },
+      {
+        "step": "Public Retail Year-1 after-tax FCF per charger (200 kWh/day, below ₹4L depr so zero tax)",
+        "expr": "200 * 365 * 9.0 / 1e5 - 2.92",
+        "value": 3.65,
+        "unit": "₹ lakh"
+      },
+      {
+        "step": "Public Retail Year-4+ steady after-tax FCF per charger (360 kWh/day, 25% tax above ₹4L depr)",
+        "expr": "(360 * 365 * 9.0 / 1e5 - 2.92) - ((360 * 365 * 9.0 / 1e5 - 2.92) - 4.0) * 0.25",
+        "value": 7.68,
+        "unit": "₹ lakh"
+      },
+      {
+        "step": "Public Retail 7-year NPV per charger at 12.0% WACC",
+        "expr": "npv(0.12, [-28.0, 3.65, (260*365*9/1e5-2.92)-((260*365*9/1e5-2.92)-4)*0.25, (320*365*9/1e5-2.92)-((320*365*9/1e5-2.92)-4)*0.25, 7.6795, 7.6795, 7.6795, 7.6795])",
+        "value": 0.78,
+        "unit": "₹ lakh"
+      },
+      {
+        "step": "Public Retail 7-year project IRR (%)",
+        "expr": "irr([-28.0, 3.65, (260*365*9/1e5-2.92)-((260*365*9/1e5-2.92)-4)*0.25, (320*365*9/1e5-2.92)-((320*365*9/1e5-2.92)-4)*0.25, 7.6795, 7.6795, 7.6795, 7.6795]) * 100",
+        "value": 12.78,
+        "unit": "%"
+      },
+      {
+        "step": "Public Retail payback period (years)",
+        "expr": "payback([-28.0, 3.65, (260*365*9/1e5-2.92)-((260*365*9/1e5-2.92)-4)*0.25, (320*365*9/1e5-2.92)-((320*365*9/1e5-2.92)-4)*0.25, 7.6795, 7.6795, 7.6795, 7.6795])",
+        "value": 4.62,
+        "unit": "years"
+      },
+      {
+        "step": "B2B Fleet-Depot annual EBITDA per charger (450 kWh/day, ₹6.5/kWh, ₹1.80L O&M)",
+        "expr": "450 * 365 * 6.5 / 1e5 - 1.80",
+        "value": 8.88,
+        "unit": "₹ lakh"
+      },
+      {
+        "step": "B2B Fleet-Depot annual after-tax FCF per charger (25% tax above ₹3.0L depr)",
+        "expr": "(450 * 365 * 6.5 / 1e5 - 1.80) - ((450 * 365 * 6.5 / 1e5 - 1.80) - 3.0) * 0.25",
+        "value": 7.41,
+        "unit": "₹ lakh"
+      },
+      {
+        "step": "B2B Fleet-Depot 7-year NPV per charger at 12.0% WACC",
+        "expr": "npv(0.12, [-21.0] + [(450*365*6.5/1e5-1.80) - ((450*365*6.5/1e5-1.80)-3.0)*0.25]*7)",
+        "value": 12.8,
+        "unit": "₹ lakh"
+      },
+      {
+        "step": "B2B Fleet-Depot 7-year project IRR (%)",
+        "expr": "irr([-21.0] + [(450*365*6.5/1e5-1.80) - ((450*365*6.5/1e5-1.80)-3.0)*0.25]*7) * 100",
+        "value": 29.5,
+        "unit": "%"
+      },
+      {
+        "step": "B2B Fleet-Depot payback period (years)",
+        "expr": "payback([-21.0] + [(450*365*6.5/1e5-1.80) - ((450*365*6.5/1e5-1.80)-3.0)*0.25]*7)",
+        "value": 2.84,
+        "unit": "years"
+      },
+      {
+        "step": "Total 50-charger B2B Fleet-Depot NPV across ₹10.50 cr capex (₹ cr)",
+        "expr": "50 * npv(0.12, [-21.0] + [(450*365*6.5/1e5-1.80) - ((450*365*6.5/1e5-1.80)-3.0)*0.25]*7) / 100",
+        "value": 6.4,
+        "unit": "₹ cr"
+      }
+    ],
+    "recommendation": "**Answer first: Enter EV charging ONLY through the B2B Fleet-Depot model and reject the proposed 50-site Public Retail rollout.**\n\n- **Public Retail misses both hurdles:** Even with a benign ramp to 360 kWh/day, high site capex (₹28.0 lakh) and ₹2.5/kWh landlord revenue-share cap Public Retail at **12.78% IRR** (below the 15.0% hurdle) and **4.62-year payback** (exceeding the 4.0-year limit), with negligible **₹0.78 lakh/charger NPV**.\n- **B2B Fleet-Depot captures 85% of real demand:** E-cab fleets drive **84.6%** of Bengaluru's public fast-charging energy demand (69,120 kWh/day). By co-locating at fleet yards (₹21.0 lakh capex, zero landlord share, contracted 450 kWh/day), each charger earns **29.50% IRR, 2.84-year payback, and +₹12.80 lakh NPV** (**+₹6.40 crore total NPV** on ₹10.50 crore capex for 50 chargers).\n- **Phased execution:**\n  1. Pilot 15–20 chargers (₹3.15–₹4.20 crore) across 2–3 ride-hailing/e-logistics depots under **5-year take-or-pay minimums** (≥350 kWh/day) and solar-rooftop bundling (leveraging UrjaGrid's core EPC edge).\n  2. Vet fleet-operator counterparty credit risk and lock in BESCOM HT EV tariffs before scaling to 50 chargers."
+  },
+  "scorecard": [
+    {
+      "criterion": "Market-entry framework",
+      "weight": 20,
+      "excellent": "Covers demand sizing, unit economics/IRR/payback, competitive landscape, entry-mode comparison, and execution risks in a MECE structure.",
+      "poor": "Jumps straight to unit economics without sizing catchment demand or comparing entry modes."
+    },
+    {
+      "criterion": "Financial & unit-economics math",
+      "weight": 30,
+      "excellent": "Computes 81,720 kWh/day demand (84.6% fleet), 88.9 kWh/day breakeven, and exact 7-year NPV/IRR/payback for both Public Retail (12.78% IRR, 4.62 yrs) and B2B Fleet-Depot (29.50% IRR, 2.84 yrs).",
+      "poor": "Omits tax/depreciation shield, miscalculates annual kWh from daily kWh, or fails to compare IRR/payback against stated hurdles."
+    },
+    {
+      "criterion": "Strategic & capability insight",
+      "weight": 20,
+      "excellent": "Spots that 85% of public kWh demand is B2B fleets and links UrjaGrid's electrical/solar EPC DNA to fleet depots while avoiding PSU oilco retail price wars.",
+      "poor": "Treats all EVs as identical retail commuters or ignores UrjaGrid's lack of B2C brand/app scale."
+    },
+    {
+      "criterion": "Answer-first recommendation",
+      "weight": 15,
+      "excellent": "Leads decisively with 'Enter B2B Fleet-Depot, reject Public Retail' backed by exact IRR, payback, and +₹6.40 cr NPV.",
+      "poor": "Recommends Public Retail despite missing the 15% IRR hurdle or hedges between the two models."
+    },
+    {
+      "criterion": "Risk & pilot design",
+      "weight": 15,
+      "excellent": "Specifies a 15–20 charger pilot, 5-year take-or-pay floors, fleet credit underwriting, and DISCOM transformer lead-time mitigation.",
+      "poor": "Assumes 50 sites go live immediately with zero counterparty or grid-sanction risk."
+    }
+  ]
+}

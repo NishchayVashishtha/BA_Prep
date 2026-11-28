@@ -1,0 +1,631 @@
+{
+  "lesson": "m3-red-flags",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-red-flags-p01",
+      "module": "m3",
+      "topic": "cash-conversion",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In FY25, **Kaveri Precision Components Ltd** reported PAT of **₹86.01 crore** and CFO of **₹36.59 crore**. What was Kaveri's FY25 **CFO-to-PAT cash conversion ratio** (%)?",
+      "answer": 42.54,
+      "check": "round(36.59 / 86.01 * 100, 2)",
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "Divide CFO (₹36.59 cr) by PAT (₹86.01 cr) and multiply by 100.",
+      "solutionSteps": [
+        "CFO / PAT = 36.59 / 86.01 = 0.425416.",
+        "Expressed as a percentage = 42.54% (well below healthy 80%–100%+ manufacturing norms)."
+      ],
+      "commonMistake": "Dividing PAT by CFO instead of CFO by PAT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["cash-conversion", "kaveri-precision"]
+    },
+    {
+      "id": "m3-red-flags-p02",
+      "module": "m3",
+      "topic": "receivables-flag",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Over FY22–FY26, **Kaveri Precision Components Ltd** saw trade receivables grow from **₹255.97 crore** to **₹677.24 crore** while revenue grew from **₹1,796.72 crore** to **₹2,522.39 crore**. By how many **percentage points** did cumulative receivables growth exceed cumulative revenue growth?",
+      "answer": 124.19,
+      "check": "round(pct_change(255.97, 677.24) - pct_change(1796.72, 2522.39), 2)",
+      "tolerance": 0.05,
+      "unit": "percentage points",
+      "hint": "Compute % growth in receivables and subtract % growth in revenue.",
+      "solutionSteps": [
+        "Receivables growth = (677.24 - 255.97) / 255.97 × 100 = 164.58%.",
+        "Revenue growth = (2,522.39 - 1,796.72) / 1,796.72 × 100 = 40.39%.",
+        "Difference = 164.58 - 40.39 = 124.19 percentage points."
+      ],
+      "commonMistake": "Dividing 164.58% by 40.39% instead of taking the percentage-point spread.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["receivables-flag", "kaveri-precision"]
+    },
+    {
+      "id": "m3-red-flags-p03",
+      "module": "m3",
+      "topic": "inventory-flag",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using `vasudha-retail.json`, **Vasudha Retail Ltd** reported FY26 COGS of **₹2,360.50 crore** and closing inventory of **₹633.78 crore** (DIO = 98 days vs 58 days in FY22). How much cash (in ₹ crore) would Vasudha release if it reduced DIO from **98 days** back to **58 days**?",
+      "answer": 258.68,
+      "check": "round(2360.50 * (98 - 58) / 365, 2)",
+      "tolerance": 0.05,
+      "unit": "₹ cr",
+      "hint": "Use COGS (not revenue) as the base for DIO: COGS × (98 - 58) / 365.",
+      "solutionSteps": [
+        "DIO reduction target = 98 - 58 = 40 days.",
+        "Cash released = ₹2,360.50 crore × (40 / 365) = ₹258.68 crore."
+      ],
+      "commonMistake": "Using Revenue (₹3,851.00 cr) instead of COGS (₹2,360.50 cr) when converting DIO days to rupees.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["inventory-flag", "vasudha-retail"]
+    },
+    {
+      "id": "m3-red-flags-p04",
+      "module": "m3",
+      "topic": "cash-conversion",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In FY26, **Vasudha Retail Ltd** generated **₹150.04 crore** of CFO, spent **₹231.06 crore** on capex, and paid **₹16.37 crore** in dividends (40% of PAT). What was Vasudha's **post-dividend cash deficit** (in ₹ crore, enter as a positive deficit number) that had to be funded by new borrowings or cash drawdown?",
+      "answer": 97.39,
+      "check": "round(231.06 + 16.37 - 150.04, 2)",
+      "tolerance": 0.02,
+      "unit": "₹ cr",
+      "hint": "Total cash outflow for capex + dividends minus CFO.",
+      "solutionSteps": [
+        "Free Cash Flow before financing = ₹150.04 cr - ₹231.06 cr = -₹81.02 crore.",
+        "Plus dividends paid = ₹16.37 crore.",
+        "Total cash shortfall = 81.02 + 16.37 = ₹97.39 crore (funded by ₹70 cr new short-term debt and ₹27.39 cr cash drawdown)."
+      ],
+      "commonMistake": "Looking only at the ₹40.92 crore PAT and assuming the ₹16.37 crore dividend was comfortably covered by internal cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["cash-conversion", "vasudha-retail"]
+    },
+    {
+      "id": "m3-red-flags-p05",
+      "module": "m3",
+      "topic": "red-flags-checklist",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which combination of financial symptoms most strongly suggests **channel stuffing or aggressive credit sales**?",
+      "options": [
+        "DSO spikes from 50 to 95 days, revenue growth slows, and CFO drops sharply below PAT",
+        "Gross margin expands 200 bps while DSO stays flat at 35 days and CFO exceeds PAT",
+        "Short-term debt drops to zero while cash balance doubles from customer advances",
+        "Depreciation rises because the company commissioned a brand-new factory"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for sales booked on credit without matching cash collection.",
+      "solutionSteps": [
+        "When goods are pushed to dealers at period-end or sold on extended credit to questionable buyers, revenue and receivables rise together.",
+        "Because cash isn't collected, DSO balloons and CFO lags far behind reported PAT."
+      ],
+      "commonMistake": "Assuming rising receivables alongside rising revenue is always harmless business growth.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["receivables-flag", "cash-conversion"]
+    },
+    {
+      "id": "m3-red-flags-p06",
+      "module": "m3",
+      "topic": "governance-rpt",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A listed mid-cap textile firm reports ₹200 crore of revenue and ₹20 crore of EBITDA, but footnotes show ₹65 crore of sales went to a private distributor owned by the promoter's brother at 150-day credit, alongside ₹18 crore of interest-free advances to another group firm. What is the **primary red flag**?",
+      "options": [
+        "Material Related-Party Transactions (RPTs) creating circular-revenue and cash-siphoning risk",
+        "Excessive dividend payout ratio",
+        "Understated depreciation expense",
+        "Over-hedging of foreign currency exports"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at transactions with entities controlled by the promoter's family.",
+      "solutionSteps": [
+        "Selling 32.5% of turnover on loose credit to a promoter-owned entity raises severe revenue-inflation risk.",
+        "Interest-free advances to group companies further indicate governance leakage of minority shareholders' cash."
+      ],
+      "commonMistake": "Treating related-party sales as equivalent in quality to independent third-party revenue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["governance", "rpt"]
+    },
+    {
+      "id": "m3-red-flags-p07",
+      "module": "m3",
+      "topic": "governance-pledge",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Promoters of **Penna Chemicals** hold **5.0 crore** shares currently trading at **₹300/share** and have pledged **80%** of their stake (**4.0 crore shares**) against a **₹480 crore** loan with a **2.0x collateral cover covenant**. At what **share price (in ₹)** will lenders trigger a margin call?",
+      "answer": 240.0,
+      "check": "round((480 * 2.0) / 4.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Minimum required collateral value = 2.0 × ₹480 cr = ₹960 cr; divide by 4.0 crore pledged shares.",
+      "solutionSteps": [
+        "Minimum collateral value required = 2.0 × ₹480 crore = ₹960 crore.",
+        "Pledged share count = 80% × 5.0 crore = 4.0 crore shares.",
+        "Margin-call trigger share price = ₹960 crore / 4.0 crore = ₹240 per share."
+      ],
+      "commonMistake": "Dividing ₹960 crore by all 5.0 crore promoter shares instead of the 4.0 crore pledged shares.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["governance", "promoter-pledge"]
+    },
+    {
+      "id": "m3-red-flags-p08",
+      "module": "m3",
+      "topic": "capitalisation-flag",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Subarnarekha Steel** reports EBITDA of **₹48.0 crore** and capitalises **₹9.0 crore** of routine annual furnace relining and IT support salaries into Capital Work-in-Progress (CWIP). If peers expense these items directly in opex, what is Subarnarekha's **adjusted peer-comparable EBITDA** (in ₹ crore)?",
+      "answer": 39.0,
+      "check": "round(48.0 - 9.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Reclassifying improperly capitalised routine costs back to opex reduces EBITDA rupee-for-rupee.",
+      "solutionSteps": [
+        "Capitalising routine repairs/salaries keeps them off the P&L (boosting EBITDA artificially).",
+        "Moving ₹9.0 crore back into opex gives comparable EBITDA = ₹48.0 cr - ₹9.0 cr = ₹39.0 crore."
+      ],
+      "commonMistake": "Adding ₹9.0 crore to EBITDA or assuming capitalisation only affects depreciation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["capitalisation-flag", "qoe"]
+    },
+    {
+      "id": "m3-red-flags-p09",
+      "module": "m3",
+      "topic": "other-income-flag",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A manufacturing firm reports PBT of **₹25.0 crore** (up from ₹22.0 crore last year). However, footnotes show Other Income jumped from ₹2.0 crore to **₹13.0 crore** due to mutual-fund redemption gains and scrap-land sales. What is **core operating PBT** (PBT excluding Other Income, in ₹ crore)?",
+      "answer": 12.0,
+      "check": "round(25.0 - 13.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Subtract the ₹13.0 crore Other Income from ₹25.0 crore reported PBT.",
+      "solutionSteps": [
+        "Core operating PBT = Reported PBT (₹25.0 cr) - Other Income (₹13.0 cr) = ₹12.0 crore.",
+        "Core operating profit actually fell from ₹20.0 cr last year to ₹12.0 cr (-40%), masked by non-core gains."
+      ],
+      "commonMistake": "Looking only at headline PBT growth (+13.6%) without stripping out non-operating Other Income.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["other-income-flag", "earnings-quality"]
+    },
+    {
+      "id": "m3-red-flags-p10",
+      "module": "m3",
+      "topic": "auditor-flag",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A company's statutory auditor resigns abruptly two months before FY26 results, citing 'preoccupation with other assignments,' right after issuing an Emphasis of Matter on inter-corporate deposits. How should a diligence analyst react?",
+      "options": [
+        "Treat it as a Tier-1 governance red flag, inspect the exact resignation filing (Form ADT-3) and past audit qualifications, and request direct access to the outgoing auditor",
+        "Accept 'preoccupation' at face value since auditor rotation is routine",
+        "Increase the company's valuation multiple because a new auditor will be cheaper",
+        "Ignore it as long as Q4 revenue grew 15%"
+      ],
+      "correctIndex": 0,
+      "hint": "Mid-term auditor exits rarely happen merely because of workload.",
+      "solutionSteps": [
+        "Mid-stream auditor resignations—especially following Emphasis of Matter remarks on related-party loans—frequently signal unresolved disagreements over accounting or governance.",
+        "Inspect Form ADT-3/exchange disclosures and probe the underlying deposits directly."
+      ],
+      "commonMistake": "Dismissing boilerplate 'preoccupation' resignation language without checking prior audit notes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["auditor-flag", "governance"]
+    },
+    {
+      "id": "m3-red-flags-p11",
+      "module": "m3",
+      "topic": "seasonality",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An ethnic-apparel retailer's DIO spikes from 60 days in June to 95 days in September ahead of Diwali, then drops back to 58 days by December every year for four straight years. How should you classify the September DIO spike?",
+      "options": [
+        "Normal seasonal inventory build that self-liquidates in Q3, not a structural red flag",
+        "Clear evidence of inventory fabrication",
+        "A debt-like item requiring a permanent valuation haircut",
+        "Proof of channel stuffing"
+      ],
+      "correctIndex": 0,
+      "hint": "Check whether the working-capital build consistently liquidates in the peak selling season.",
+      "solutionSteps": [
+        "Comparing September against June compares off-peak against pre-festival build.",
+        "Because DIO reliably returns to ~58–60 days by December every year, it is normal seasonality—unlike Vasudha Retail's year-after-year climb from 58 to 98 days at year-end."
+      ],
+      "commonMistake": "Comparing peak-season inventory against off-peak inventory and mistaking seasonality for obsolescence.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["seasonality", "inventory-flag"]
+    },
+    {
+      "id": "m3-red-flags-p12",
+      "module": "m3",
+      "topic": "interest-cover",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In `vasudha-retail.json`, FY26 EBIT collapsed to **₹73.06 crore** while interest expense climbed to **₹40.50 crore** (down from 6.21x interest cover in FY22). What is Vasudha's FY26 **interest coverage ratio**?",
+      "answer": 1.8,
+      "check": "round(interest_cover(73.06, 40.50), 2)",
+      "tolerance": 0.02,
+      "unit": "x",
+      "hint": "Interest cover = EBIT / Interest.",
+      "solutionSteps": [
+        "Interest cover = ₹73.06 crore / ₹40.50 crore = 1.80x.",
+        "A drop from 6.21x (FY22) to 1.80x (FY26) signals severe debt-service stress if margins dip further."
+      ],
+      "commonMistake": "Using EBITDA instead of EBIT in the standard interest cover definition (or forgetting that 1.8x leaves very thin debt-service cushion).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["leverage-flag", "vasudha-retail"]
+    },
+    {
+      "id": "m3-red-flags-p13",
+      "module": "m3",
+      "topic": "hypothesis-linking",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You observe that a target's **DPO jumped from 44 days to 72 days** at the same time its **short-term debt nearly tripled**. Which diligence hypothesis best connects these two flags?",
+      "options": [
+        "Liquidity squeeze: the company is stretching suppliers and borrowing short-term bank lines to fund trapped inventory or receivables",
+        "Exceptional bargaining power: suppliers voluntarily gave longer credit because cash was overflowing",
+        "Zero-debt expansion: the company is using excess CFO to retire all borrowings",
+        "Tax optimisation: stretching payables permanently reduces corporate tax rates"
+      ],
+      "correctIndex": 0,
+      "hint": "Rising DPO paired with *falling* cash and *rising* short-term debt is distress, not supplier bargaining power.",
+      "solutionSteps": [
+        "Strong companies with high supplier power (like negative-CCC retailers) accumulate cash and avoid short-term debt.",
+        "When DPO stretches *alongside* surging short-term borrowings and shrinking cash (as in Vasudha Retail), the firm is struggling to pay bills on time."
+      ],
+      "commonMistake": "Praising every increase in DPO as 'efficient working-capital management' without checking cash and debt trends.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["payables-flag", "hypothesis-linking"]
+    },
+    {
+      "id": "m3-red-flags-p14",
+      "module": "m3",
+      "topic": "deferred-revenue",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An engineering contractor reported FY26 revenue of **₹180.0 crore**. Balance sheet shows **Unbilled Revenue** (contract assets billed later) jumped from **₹10.0 crore** to **₹37.0 crore** in one year while cash collections lagged. What percentage (%) of FY26 reported revenue sits uncollected in incremental Unbilled Revenue?",
+      "answer": 15.0,
+      "check": "round((37.0 - 10.0) / 180.0 * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Compute the increase in Unbilled Revenue (₹27.0 cr) as a % of ₹180.0 cr FY26 revenue.",
+      "solutionSteps": [
+        "Incremental Unbilled Revenue = ₹37.0 cr - ₹10.0 cr = ₹27.0 crore.",
+        "Share of FY26 revenue = (27.0 / 180.0) × 100 = 15.0%.",
+        "Rapid growth in unbilled revenue signals aggressive percentage-of-completion estimates or disputed customer milestones."
+      ],
+      "commonMistake": "Dividing closing Unbilled Revenue (₹37.0 cr) instead of the *change* (₹27.0 cr) by FY26 revenue.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["revenue-recognition", "red-flags"]
+    },
+    {
+      "id": "m3-red-flags-p15",
+      "module": "m3",
+      "topic": "cash-conversion",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using `kaveri-precision.json` 5-year totals (FY22–FY26): PAT = `[78.24, 88.33, 103.67, 86.01, 83.44]` ₹ cr and CFO = `[125.20, 86.32, 79.70, 36.59, 38.15]` ₹ cr. What is Kaveri's **5-year cumulative CFO / PAT ratio** (%)?",
+      "answer": 83.23,
+      "check": "round(sum([125.20, 86.32, 79.70, 36.59, 38.15]) / sum([78.24, 88.33, 103.67, 86.01, 83.44]) * 100, 2)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Sum all 5 years of CFO (₹365.96 cr) and divide by the sum of all 5 years of PAT (₹439.69 cr).",
+      "solutionSteps": [
+        "5-year cumulative CFO = 125.20 + 86.32 + 79.70 + 36.59 + 38.15 = ₹365.96 crore.",
+        "5-year cumulative PAT = 78.24 + 88.33 + 103.67 + 86.01 + 83.44 = ₹439.69 crore.",
+        "Cumulative CFO / PAT = (365.96 / 439.69) × 100 = 83.23% (and note how the trend collapsed from 160% in FY22 to 45.7% in FY26)."
+      ],
+      "commonMistake": "Averaging annual ratios instead of taking cumulative CFO divided by cumulative PAT, or ignoring the sharp downward trajectory.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["cash-conversion", "kaveri-precision"]
+    },
+    {
+      "id": "m3-red-flags-p16",
+      "module": "m3",
+      "topic": "exceptional-items",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A company presents 'Adjusted EBITDA' excluding ₹4 crore of inventory write-offs in FY24, ₹5 crore in FY25, and ₹6 crore in FY26 as 'exceptional restructuring losses.' How should you treat these items?",
+      "options": [
+        "Treat them as recurring operating expenses and include them in core EBITDA",
+        "Add all ₹15 crore back because management labelled them exceptional",
+        "Ignore them completely because inventory write-offs are non-cash",
+        "Add them to Cash Flow from Operations"
+      ],
+      "correctIndex": 0,
+      "hint": "If an 'exceptional' loss happens three years in a row, it is not exceptional.",
+      "solutionSteps": [
+        "Recurring annual inventory write-offs reflect structural forecasting or obsolescence issues.",
+        "Analysts must reverse management's 'exceptional' label and charge them against core operating profit."
+      ],
+      "commonMistake": "Accepting management's Adjusted EBITDA presentation without inspecting multi-year footnote patterns.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["exceptional-items", "earnings-quality"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-red-flags-q01",
+      "module": "m3",
+      "topic": "cash-conversion",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A company reports FY26 PAT of **₹100.0 crore** and CFO of **₹48.0 crore**, down from ₹110.0 crore CFO on ₹90.0 crore PAT two years ago. What is FY26 **CFO-to-PAT (%)**?",
+      "answer": 48.0,
+      "check": "round(48.0 / 100.0 * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Divide FY26 CFO by FY26 PAT.",
+      "solutionSteps": [
+        "CFO / PAT = 48.0 / 100.0 × 100 = 48.0%.",
+        "Sustained conversion below 50% alongside falling cash warrants an immediate Proof of Cash and AR/Inventory ageing review."
+      ],
+      "commonMistake": "Confusing CFO/PAT with net profit margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["cash-conversion"]
+    },
+    {
+      "id": "m3-red-flags-q02",
+      "module": "m3",
+      "topic": "receivables-flag",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Based on the 3-year table below, what is the firm's **FY26 DSO** (in days, using a 365-day convention)?",
+      "data": {
+        "kind": "table",
+        "title": "Target Working Capital Trend (₹ cr)",
+        "columns": ["Metric", "FY24", "FY25", "FY26"],
+        "rows": [
+          ["Revenue", 400, 440, 480],
+          ["Trade Receivables", 55, 84, 120],
+          ["CFO", 48, 30, 18]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 91.25,
+      "check": "round(dso(120, 480), 2)",
+      "tolerance": 0.05,
+      "unit": "days",
+      "hint": "DSO = (Trade Receivables / Revenue) × 365.",
+      "solutionSteps": [
+        "Use the 365-day DSO formula: DSO = (Trade Receivables / Revenue) × 365.",
+        "FY26 DSO = (120 / 480) × 365 = 0.25 × 365 = 91.25 days (up from 50.19 days in FY24 while CFO fell from ₹48 cr to ₹18 cr)."
+      ],
+      "commonMistake": "Using 360 days instead of 365 days, or dividing Revenue by Receivables.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["receivables-flag", "dso"]
+    },
+    {
+      "id": "m3-red-flags-q03",
+      "module": "m3",
+      "topic": "inventory-flag",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A retailer holds **₹400.0 crore** of closing inventory (DIO jumped from 55 to 95 days). Diligence finds **20%** of inventory is slow-moving stock needing a **35% write-down**. What is the **pre-tax write-down hit** (in ₹ crore)?",
+      "answer": 28.0,
+      "check": "round(400.0 * 0.20 * 0.35, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Multiply ₹400.0 cr × 20% slow-moving share × 35% markdown.",
+      "solutionSteps": [
+        "Slow-moving stock = 20% × ₹400.0 crore = ₹80.0 crore.",
+        "Pre-tax NRV write-down = 35% × ₹80.0 crore = ₹28.0 crore."
+      ],
+      "commonMistake": "Applying 35% to all ₹400.0 crore of inventory.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["inventory-flag"]
+    },
+    {
+      "id": "m3-red-flags-q04",
+      "module": "m3",
+      "topic": "governance-pledge",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Promoters hold **10.0 crore** shares at **₹200/share** and pledge **50%** (**5.0 crore shares**) against a **₹400 crore** loan with a **1.75x collateral cover covenant**. Minimum collateral value = ₹700 crore. By what **percentage (%)** can the share price fall before triggering a margin call?",
+      "answer": 30.0,
+      "check": "round((200 - (400*1.75)/5.0)/200 * 100, 2)",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "Trigger price = ₹700 cr / 5.0 cr shares = ₹140/share. Compute % drop from ₹200.",
+      "solutionSteps": [
+        "Minimum collateral value = 1.75 × ₹400 crore = ₹700 crore.",
+        "Trigger share price = ₹700 crore / 5.0 crore pledged shares = ₹140/share.",
+        "Allowable drop = (200 - 140) / 200 × 100 = 30.0%."
+      ],
+      "commonMistake": "Dividing ₹700 crore by total promoter shares (10.0 cr) instead of pledged shares (5.0 cr).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["governance", "promoter-pledge"]
+    },
+    {
+      "id": "m3-red-flags-q05",
+      "module": "m3",
+      "topic": "governance-rpt",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which Related-Party Transaction (RPT) pattern is a classic **profit-extraction** flag in Indian promoter-led companies?",
+      "options": [
+        "Paying above-market brand royalties or warehouse rent to a private trust owned by the promoter's family",
+        "Paying statutory GST monthly via the government portal",
+        "Purchasing raw steel through competitive e-auctions from unrelated listed mills",
+        "Distributing equal per-share dividends to all public and promoter shareholders"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for cash flowing selectively to promoter-controlled entities outside the company.",
+      "solutionSteps": [
+        "Check whether the transaction transfers cash selectively to promoter-controlled entities outside the company.",
+        "Above-market royalties, rent, or consulting fees paid to promoter entities siphon cash out of the target to the promoter alone, depressing minority shareholders' earnings."
+      ],
+      "commonMistake": "Confusing pro-rata dividends (shared equally with all investors) with selective RPT extraction.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["governance", "rpt"]
+    },
+    {
+      "id": "m3-red-flags-q06",
+      "module": "m3",
+      "topic": "capitalisation-flag",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A software firm's EBITDA margin suddenly jumps by 500 bps even though revenue growth slowed and headcount grew 15%. Footnotes show 'capitalised internal software development' tripled from ₹4 crore to ₹22 crore. What happened?",
+      "options": [
+        "Operating payroll costs were shifted onto the balance sheet as intangible assets, inflating EBITDA without creating new cash flow",
+        "Free cash flow tripled because payroll is no longer paid in cash",
+        "The firm reduced corporate tax rates via depreciation",
+        "Customer churn dropped to zero"
+      ],
+      "correctIndex": 0,
+      "hint": "Capitalised salaries leave the P&L (boosting EBITDA) and sit under investing capex on the CFS.",
+      "solutionSteps": [
+        "Moving ₹18 crore of developer payroll from opex to capex lifts EBITDA and CFO by ₹18 crore, while CFI becomes ₹18 crore more negative.",
+        "Total free cash flow (CFO - Capex) is completely unchanged, exposing the accounting boost."
+      ],
+      "commonMistake": "Celebrating EBITDA margin expansion without checking capitalised development costs in CFI.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["capitalisation-flag", "earnings-quality"]
+    },
+    {
+      "id": "m3-red-flags-q07",
+      "module": "m3",
+      "topic": "seasonality",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How can you best confirm whether a sharp jump in Q3 inventory and receivables is **normal seasonality** rather than a **red flag**?",
+      "options": [
+        "Check whether Q3 DIO/DSO matches prior-year Q3 levels AND self-liquidates back to baseline cash in Q4",
+        "Compare Q3 against Q1 of the same year",
+        "Ignore working capital and look only at full-year PAT",
+        "Check if the company switched auditors in Q3"
+      ],
+      "correctIndex": 0,
+      "hint": "YoY same-quarter comparison + post-peak cash liquidation.",
+      "solutionSteps": [
+        "Comparing Q3 YoY (this Q3 vs last Q3) controls for predictable festive timing.",
+        "Tracking Q4 cash conversion proves whether peak stock and debtors actually liquidated into cash rather than ratcheting upward."
+      ],
+      "commonMistake": "Comparing Q3 peak balances sequentially against Q2 off-peak balances.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["seasonality"]
+    },
+    {
+      "id": "m3-red-flags-q08",
+      "module": "m3",
+      "topic": "kaveri-precision",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In `kaveri-precision.json`, short-term debt jumped from **₹120 crore** (FY22) to **₹390 crore** (FY26) while cash dropped from **₹95.87 crore** to **₹26.66 crore** (long-term debt stayed ₹300 crore). By how many ₹ crore did Kaveri's **Net Debt** increase from FY22 to FY26?",
+      "answer": 339.21,
+      "check": "round((390 + 300 - 26.66) - (120 + 300 - 95.87), 2)",
+      "tolerance": 0.05,
+      "unit": "₹ cr",
+      "hint": "Net Debt = Short-term debt + Long-term debt - Cash; compute FY26 Net Debt minus FY22 Net Debt.",
+      "solutionSteps": [
+        "FY22 Net Debt = 120 + 300 - 95.87 = ₹324.13 crore.",
+        "FY26 Net Debt = 390 + 300 - 26.66 = ₹663.34 crore.",
+        "Net Debt increase = 663.34 - 324.13 = ₹339.21 crore (driven primarily by the ₹318+ crore receivable bloat)."
+      ],
+      "commonMistake": "Looking only at the ₹270 crore rise in short-term debt and forgetting the ₹69.21 crore cash drain.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["leverage-flag", "kaveri-precision"]
+    },
+    {
+      "id": "m3-red-flags-q09",
+      "module": "m3",
+      "topic": "auditor-flag",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which footnote or audit-report phrase should trigger **immediate** follow-up diligence on cash recoverability?",
+      "options": [
+        "Emphasis of Matter noting ₹45 crore of unsecured inter-corporate deposits overdue from promoter group entities",
+        "Standard disclosure of straight-line depreciation useful lives under Schedule II",
+        "Disclosure of foreign currency translation on an export invoice settled in 15 days",
+        "Note confirming 100% of statutory PF and GST dues were paid on time"
+      ],
+      "correctIndex": 0,
+      "hint": "Watch for Emphasis of Matter paragraphs flagging overdue related-party loans.",
+      "solutionSteps": [
+        "Auditor Emphasis of Matter notes highlight material uncertainties even when the overall audit opinion is unmodified.",
+        "Overdue unsecured loans to promoter entities signal severe credit-loss risk and potential cash diversion."
+      ],
+      "commonMistake": "Skimming past auditor Emphasis of Matter paragraphs because the audit opinion is 'unmodified'.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["auditor-flag", "rpt"]
+    },
+    {
+      "id": "m3-red-flags-q10",
+      "module": "m3",
+      "topic": "hypothesis-linking",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "You see **CFO is roughly half of PAT for three consecutive years** in a fast-growing B2B distributor, while **Gross Margin is flat** and **DSO rose from 45 to 85 days**. What is the sharpest next question to ask the CFO?",
+      "options": [
+        "Show us the AR ageing (>90 and >180 days), post-year-end cash collections, and whether credit terms were relaxed to hit sales growth",
+        "Why did your depreciation method change from WDV to straight-line?",
+        "Why didn't you pay higher dividends this year?",
+        "Can we switch from FIFO to LIFO under Ind AS to improve CFO?"
+      ],
+      "correctIndex": 0,
+      "hint": "DSO nearly doubled while gross margin stayed flat—point directly at customer collections and credit quality.",
+      "solutionSteps": [
+        "Rising DSO from 45 to 85 days explains why cash isn't following PAT.",
+        "Inspecting AR ageing and subsequent cash collections tests whether receivables are slow-paying good customers (growth absorption) or uncollectible/disputed balances (earnings quality failure)."
+      ],
+      "commonMistake": "Giving generic answers like 'maybe tax rates changed' instead of linking CFO-PAT divergence directly to the DSO jump.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["cash-conversion", "hypothesis-linking"]
+    }
+  ]
+}

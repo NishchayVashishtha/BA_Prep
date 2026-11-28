@@ -1,0 +1,626 @@
+{
+  "lesson": "m4-ppt-consulting-slides",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-ppt-consulting-slides-p01",
+      "module": "m4",
+      "topic": "slide-test",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does 'passing the Slide Test' mean in consulting deck design?",
+      "options": [
+        "A busy reader can understand the full storyline by reading only the slide titles in sequence",
+        "Every slide contains at least one chart and one summary table",
+        "All text on the slide fits inside a single 10 pt font size",
+        "Each slide uses animations to reveal bullets one by one"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about what happens if you cover the body of every slide and read only the top banner.",
+      "solutionSteps": [
+        "In a consulting deck, action titles must chain together into a coherent executive narrative.",
+        "If reading only Slide 1 through Slide N titles conveys the argument, the deck passes the Slide Test."
+      ],
+      "commonMistake": "Thinking the Slide Test checks spellcheck, alignment, or animation timing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["slide-test", "action-titles"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p02",
+      "module": "m4",
+      "topic": "action-titles",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which title is a true **action title** for a slide showing that North hub delivery costs rose 18% due to diesel inflation?",
+      "options": [
+        "\"Diesel inflation pushed North hub delivery cost up 18%, eroding ₹6.4 cr of operating profit\"",
+        "\"North Hub Delivery Cost Analysis (FY26)\"",
+        "\"Logistics & Fuel Cost Breakdown by Region\"",
+        "\"Why Are Delivery Costs Rising?\""
+      ],
+      "correctIndex": 0,
+      "hint": "An action title is a complete sentence stating the 'so what' with a number—not a topic label or a question.",
+      "solutionSteps": [
+        "Option 1 states the cause (diesel inflation), metric (+18%), and business impact (-₹6.4 cr profit) in one active sentence.",
+        "Options 2 and 3 are topic labels; Option 4 is an unanswered question."
+      ],
+      "commonMistake": "Writing a descriptive noun phrase ('Analysis', 'Overview', 'Breakdown') or a rhetorical question as a slide title.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["action-titles", "so-what"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p03",
+      "module": "m4",
+      "topic": "action-titles",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the maximum number of lines an action title should occupy on a standard consulting slide before it needs tightening?",
+      "check": "2",
+      "answer": 2,
+      "unit": "lines",
+      "hint": "At 20–22 pt bold on a 16:9 slide, roughly 12–18 words fit cleanly without squeezing body space.",
+      "solutionSteps": [
+        "Action titles are capped at 2 lines maximum.",
+        "Three or more lines steal vertical space from the chart and signal an unfocused message."
+      ],
+      "commonMistake": "Shrinking title font from 22 pt to 14 pt to cram a 35-word paragraph into the header.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": ["action-titles", "visual-hygiene"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p04",
+      "module": "m4",
+      "topic": "layout-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A 16:9 slide is `33.867 cm` wide. With `1.5 cm` left and right margins and `0.6 cm` gutters between 4 equal columns, what is the width of each column (cm, rounded to 2 decimal places)?",
+      "check": "round((33.867 - 2*1.5 - 3*0.6)/4, 2)",
+      "answer": 7.27,
+      "unit": "cm",
+      "hint": "Four columns have three interior gutters between them. Subtract both margins and 3 gutters, then divide by 4.",
+      "solutionSteps": [
+        "Usable width = 33.867 - 2 * 1.5 = 30.867 cm.",
+        "Subtract 3 gutters of 0.6 cm = 30.867 - 1.8 = 29.067 cm.",
+        "Width per column = 29.067 / 4 = 7.26675 cm -> 7.27 cm."
+      ],
+      "commonMistake": "Subtracting 4 gutters instead of 3 gutters between 4 columns.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 75,
+      "tags": ["layout", "grid-math", "whitespace"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p05",
+      "module": "m4",
+      "topic": "layouts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You want to present 1 revenue-bridge waterfall chart alongside 3 concise operational takeaways on a single slide. Which standard layout and width split works best?",
+      "options": [
+        "Chart + Takeaway split: roughly 65% chart on the left, 35% takeaway panel on the right",
+        "Full-bleed 100% chart with takeaways buried in the 8 pt footnote",
+        "2×2 matrix with the chart placed in the top-left quadrant",
+        "Four horizontal chevrons with numbers typed inside each arrow"
+      ],
+      "correctIndex": 0,
+      "hint": "Give the analytical visual roughly two-thirds of the horizontal span and the interpretation one-third.",
+      "solutionSteps": [
+        "A 65/35 Chart + Takeaway split leaves enough room for clear chart labels while keeping 3 bullets readable on the right.",
+        "Hiding takeaways in an 8 pt footnote ensures executives miss them."
+      ],
+      "commonMistake": "Making the bullet panel 50% or wider, which squishes the chart labels.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["layouts", "chart-plus-takeaway"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p06",
+      "module": "m4",
+      "topic": "layout-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using a `30.867 cm` usable slide width and a `0.8 cm` gap between the Chart box (65% of net content width) and Takeaway box (35%), what is the width of the Chart box in cm (rounded to 2 decimals)?",
+      "check": "round((30.867 - 0.8)*0.65, 2)",
+      "answer": 19.54,
+      "unit": "cm",
+      "hint": "Subtract the 0.8 cm middle gap from 30.867 cm first, then multiply by 0.65.",
+      "solutionSteps": [
+        "Net content width = 30.867 - 0.8 = 30.067 cm.",
+        "Chart width (65%) = 30.067 * 0.65 = 19.54355 -> 19.54 cm."
+      ],
+      "commonMistake": "Forgetting to subtract the 0.8 cm gap before taking 65%.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 75,
+      "tags": ["layout", "chart-plus-takeaway", "grid-math"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p07",
+      "module": "m4",
+      "topic": "visual-hygiene",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which colour scheme follows consulting visual hygiene best for a 5-bar competitor margin chart where your client is Bar #3?",
+      "options": [
+        "Neutral grey for the 4 peers and 1 bold accent colour (navy or teal) solely for the client bar",
+        "Five distinct bright rainbow colours matched to a legend box below",
+        "Red for peers below 10%, yellow for 10–15%, and green for above 15%",
+        "3D gradient bars in matching neon shades"
+      ],
+      "correctIndex": 0,
+      "hint": "Colour should draw the eye instantly to the insight, not decorate every bar.",
+      "solutionSteps": [
+        "Muting context bars to neutral grey and highlighting only the client in 1 accent colour creates instant visual focus.",
+        "Rainbow bars and 3D gradients add noise without information."
+      ],
+      "commonMistake": "Letting Excel/PowerPoint default multi-colour palettes paint every bar a different hue.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["colour", "visual-hygiene", "charts"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p08",
+      "module": "m4",
+      "topic": "visual-hygiene",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A 16:9 slide (`33.867 cm × 19.05 cm`, total area `645.17 cm²`) has 3 content cards each measuring `9.76 cm × 13.85 cm` plus a `30.87 cm × 2.5 cm` title banner. Roughly what percentage of the slide remains clean whitespace (rounded to 1 decimal place)?",
+      "check": "round((1 - (3*9.76*13.85 + 30.87*2.5)/(33.867*19.05))*100, 1)",
+      "answer": 25.2,
+      "unit": "%",
+      "hint": "Compute total filled area (3 cards + title banner), divide by total slide area, subtract from 1, and multiply by 100.",
+      "solutionSteps": [
+        "Total slide area = 33.867 * 19.05 = 645.166 cm².",
+        "3 cards area = 3 * 9.76 * 13.85 = 405.528 cm²; banner = 30.87 * 2.5 = 77.175 cm²; filled = 482.703 cm².",
+        "Whitespace % = (1 - 482.703 / 645.166) * 100 = 25.18% -> 25.2%."
+      ],
+      "commonMistake": "Forgetting to include the title banner area in the occupied area.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 120,
+      "tags": ["whitespace", "visual-hygiene"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p09",
+      "module": "m4",
+      "topic": "tables",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A weak slide dumps 4 business units alphabetically with Revenue `[200, 150, 90, 60]` (₹ cr) and Operating Margin `[6%, 12%, 20%, 10%]`. If you sort the rewritten table descending by Operating Profit (₹ cr), what is the profit (₹ cr) of the top-ranked row?",
+      "check": "max(r*m for r,m in zip([200,150,90,60],[0.06,0.12,0.20,0.10]))",
+      "answer": 18,
+      "unit": "₹ cr",
+      "hint": "Multiply each unit's Revenue by its Operating Margin to get Operating Profit (₹ cr), then find the highest profit.",
+      "solutionSteps": [
+        "Unit 1: 200 * 6% = 12.0 ₹ cr.",
+        "Unit 2: 150 * 12% = 18.0 ₹ cr; Unit 3: 90 * 20% = 18.0 ₹ cr; Unit 4: 60 * 10% = 6.0 ₹ cr.",
+        "Highest operating profit row = 18 ₹ cr (Notice Unit 1 had the highest revenue but ranks 3rd in profit!)."
+      ],
+      "commonMistake": "Sorting by raw revenue (200 cr -> 12 cr profit) instead of calculated operating profit.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["tables", "before-after", "highlights"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p10",
+      "module": "m4",
+      "topic": "layouts",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which layout is best suited to show a 4-stage loan underwriting workflow where Stage 2 (Document Verification) causes most of the turnaround delay?",
+      "options": [
+        "Process Chevrons left-to-right, highlighting Stage 2 in the deck's accent colour with SLA metrics underneath",
+        "A 4-slice pie chart showing each stage as 25%",
+        "A 2×2 matrix comparing Stage 1 vs Stage 4",
+        "A four-paragraph numbered prose block"
+      ],
+      "correctIndex": 0,
+      "hint": "Sequential stages with a highlighted bottleneck map naturally to left-to-right directional arrows.",
+      "solutionSteps": [
+        "Process chevrons communicate sequence instantly from left to right.",
+        "Shading Stage 2 in the accent colour and listing turnaround hours below each chevron pins the bottleneck visually."
+      ],
+      "commonMistake": "Using numbered paragraphs or a pie chart for a sequential process.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["chevrons", "layouts"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p11",
+      "module": "m4",
+      "topic": "speed-tools",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You styled one summary card with exact navy border, 11 pt font, and custom padding, and want to apply the exact same formatting to 5 other cards without touching the mouse. Which shortcut pair do you press?",
+      "options": [
+        "`Ctrl+Shift+C` on the styled card, then `Ctrl+Shift+V` on each target card",
+        "`Ctrl+C` then `Ctrl+V`",
+        "`Ctrl+D` then `Ctrl+G`",
+        "`Alt+F4` then `Ctrl+Z`"
+      ],
+      "correctIndex": 0,
+      "hint": "Standard Ctrl+C copies the whole object; adding Shift copies only its formatting.",
+      "solutionSteps": [
+        "Ctrl+Shift+C copies formatting (PowerPoint's keyboard Format Painter); Ctrl+Shift+V pastes formatting onto selected shapes.",
+        "You can select all 5 target shapes at once (Shift+Click) and press Ctrl+Shift+V once."
+      ],
+      "commonMistake": "Pressing Ctrl+C / Ctrl+V, which duplicates the text and shape instead of styling existing shapes.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["shortcuts", "format-painter", "speed"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p12",
+      "module": "m4",
+      "topic": "speed-tools",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Several overlapping callout boxes and icons sit on a complex slide, and clicking with the mouse keeps grabbing the background container. Which tool opens a layer list where you can select, rename, or hide individual objects?",
+      "options": [
+        "Selection Pane (`Alt+F10`)",
+        "Slide Sorter view",
+        "Format Background",
+        "Notes Page view"
+      ],
+      "correctIndex": 0,
+      "hint": "Think of a Photoshop-style layers panel built into PowerPoint.",
+      "solutionSteps": [
+        "Alt+F10 opens the Selection Pane on the right side of PowerPoint.",
+        "It lists every shape in stacking order so you can select buried items or toggle visibility."
+      ],
+      "commonMistake": "Dragging background shapes out of the way and risking misalignment when moving them back.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["selection-pane", "speed-tools"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p13",
+      "module": "m4",
+      "topic": "speed-tools",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Where should you edit the position of the slide title box, page-number footer, and brand logo so every new slide inherits them automatically and cannot be nudged accidentally?",
+      "options": [
+        "Slide Master (`View → Slide Master`)",
+        "On Slide 1, then copy-paste Slide 1 twenty times",
+        "Inside the Quick Access Toolbar",
+        "In Speaker Notes"
+      ],
+      "correctIndex": 0,
+      "hint": "There is a dedicated master template view in PowerPoint that governs all layouts.",
+      "solutionSteps": [
+        "Editing the Slide Master updates title boxes, margins, fonts, and footers globally across all linked layouts.",
+        "Static master elements (logos, footers) stay locked on normal slides so they never shift."
+      ],
+      "commonMistake": "Pasting static logos and footers onto Slide 1 and duplicating them manually across 30 slides.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["slide-master", "speed-tools"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p14",
+      "module": "m4",
+      "topic": "visual-hygiene",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A slide shows a 2026 forecast chart with numbers `120, 145, 178`, no unit label, and no citation at the bottom. What two audit items are missing?",
+      "options": [
+        "Units (e.g., ₹ crore or units) and a bottom-left `Source:` + date line",
+        "Slide transitions and presenter animations",
+        "A 3D shadow and a legend box",
+        "Bold italics on the subtitle"
+      ],
+      "correctIndex": 0,
+      "hint": "Think like a sceptical CFO checking whether a chart is verifiable.",
+      "solutionSteps": [
+        "Every number needs explicit units (₹ cr, %, '000 units) in the title, subtitle, or axis header.",
+        "Every data slide needs a bottom-left `Source:` line citing the report, filing, or database and its date."
+      ],
+      "commonMistake": "Assuming the audience remembers the currency and unit from three slides earlier.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["source-line", "units", "visual-hygiene"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p15",
+      "module": "m4",
+      "topic": "before-after",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An analyst condenses a bloated 24-slide draft into a crisp 10-slide main deck (moving 6 backup slides to the Appendix and deleting 8 redundant slides). If an executive reads a clean deck at 45 seconds per main slide instead of 75 seconds per bloated slide, how many minutes of executive reading time are saved on the main deck?",
+      "check": "(24*75 - 10*45)/60",
+      "answer": 22.5,
+      "unit": "minutes",
+      "hint": "Compute bloated reading time (24 * 75 sec) minus clean main-deck reading time (10 * 45 sec), then convert seconds to minutes.",
+      "solutionSteps": [
+        "Bloated deck: 24 * 75 = 1,800 seconds = 30.0 minutes.",
+        "Clean main deck: 10 * 45 = 450 seconds = 7.5 minutes.",
+        "Time saved = 30.0 - 7.5 = 22.5 minutes."
+      ],
+      "commonMistake": "Forgetting to convert seconds to minutes or keeping the 6 appendix slides in the main reading time.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 75,
+      "tags": ["deck-pruning", "executive-time"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-p16",
+      "module": "m4",
+      "topic": "before-after",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Coromandel Ceramics sells tiles at ₹1,200/box list price, offers a ₹108 distributor rebate, ₹60 freight allowance, and ₹36 seasonal scheme discount. In rewriting the pricing slide's action title (`\"Allowances erode __% of list price\"`), what percentage goes in the blank?",
+      "check": "pct(108+60+36, 1200)",
+      "answer": 17,
+      "unit": "%",
+      "hint": "Sum the three deductions (108 + 60 + 36) and divide by the ₹1,200 list price.",
+      "solutionSteps": [
+        "Total price leakage = 108 + 60 + 36 = ₹204 per box.",
+        "Leakage % = (204 / 1200) * 100 = 17% (net realisation = ₹996/box)."
+      ],
+      "commonMistake": "Dividing ₹204 by net realisation ₹996 (20.48%) instead of list price ₹1,200.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["action-titles", "before-after", "pricing"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-ppt-consulting-slides-q01",
+      "module": "m4",
+      "topic": "action-titles",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which rewrite best converts the weak title `\"Customer Churn FY26\"` into a consulting action title?",
+      "options": [
+        "\"SMB churn doubled to 14% in H2 FY26 due to onboarding delays, costing ₹9.2 cr ARR\"",
+        "\"Analysis of Customer Churn Across Segments in FY26\"",
+        "\"SMB vs Enterprise Churn Comparison\"",
+        "\"Customer Retention Deep Dive\""
+      ],
+      "correctIndex": 0,
+      "hint": "Look for the option that gives a complete sentence, a metric, a driver, and the financial consequence.",
+      "solutionSteps": [
+        "Option 1 states what moved (SMB churn doubled to 14%), why (onboarding delays), and the impact (₹9.2 cr ARR).",
+        "The other three options are passive topic headings."
+      ],
+      "commonMistake": "Choosing a slightly longer topic label ('Analysis of...') instead of an insight sentence.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["action-titles", "so-what"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-q02",
+      "module": "m4",
+      "topic": "visual-hygiene",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the minimum recommended clean whitespace share on a consulting slide to keep it scannable?",
+      "options": [
+        "At least 20–25% of the slide canvas",
+        "Less than 5% so no space is wasted",
+        "Exactly 75% blank area on every slide",
+        "0% — boxes should touch edge to edge"
+      ],
+      "correctIndex": 0,
+      "hint": "Margins, gutters, and breathing room around charts usually take up roughly one-quarter of the slide.",
+      "solutionSteps": [
+        "Consistent margins, gutters, and padding keep 20–25%+ of the canvas open.",
+        "Filling 95%+ of the slide creates visual fatigue and hides the key message."
+      ],
+      "commonMistake": "Cramming boxes edge to edge to fit extra data onto a single slide.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["whitespace", "visual-hygiene"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-q03",
+      "module": "m4",
+      "topic": "layout-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A 16:9 slide is `19.05 cm` tall. If the top title zone uses `3.85 cm` and the bottom source footer plus margin uses `1.20 cm`, how many cm of usable vertical height remain for the body layout?",
+      "check": "19.05 - 3.85 - 1.20",
+      "answer": 14,
+      "unit": "cm",
+      "hint": "Subtract both vertical reservations from 19.05 cm.",
+      "solutionSteps": [
+        "Total slide height is 19.05 cm on a standard 16:9 canvas.",
+        "Usable vertical height = 19.05 - 3.85 - 1.20 = 14.00 cm."
+      ],
+      "commonMistake": "Subtracting from 33.867 cm (slide width) instead of 19.05 cm (slide height).",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 45,
+      "tags": ["layout", "grid-math"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-q04",
+      "module": "m4",
+      "topic": "tables",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When formatting a 6-row × 5-column financial comparison table on a slide, which practice is standard?",
+      "options": [
+        "Right-align numbers, sort by the primary metric, remove heavy vertical gridlines, and tint only the focal row",
+        "Centre-align all text and numbers and colour every second row bright blue",
+        "Use thick black borders around every single cell",
+        "List rows alphabetically regardless of performance"
+      ],
+      "correctIndex": 0,
+      "hint": "Numbers should align on decimal/units places vertically, and visual styling should guide attention.",
+      "solutionSteps": [
+        "Right-aligning numbers lets eyes compare magnitudes down a column; left-align text labels.",
+        "Sorting by the decision metric and using light horizontal rules keeps the table clean."
+      ],
+      "commonMistake": "Centre-aligning multi-digit currency figures, which misaligns thousands and decimal places.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["tables", "visual-hygiene"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-q05",
+      "module": "m4",
+      "topic": "speed-tools",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which keyboard shortcut opens PowerPoint's Selection Pane to inspect overlapping shapes and z-order?",
+      "options": [
+        "`Alt+F10`",
+        "`Ctrl+Shift+C`",
+        "`Ctrl+G`",
+        "`F12`"
+      ],
+      "correctIndex": 0,
+      "hint": "It uses an Alt + Function key combination.",
+      "solutionSteps": [
+        "Alt+F10 toggles the Selection Pane.",
+        "Ctrl+Shift+C copies formatting, Ctrl+G groups objects, and F12 opens Save As."
+      ],
+      "commonMistake": "Confusing Alt+F10 (Selection Pane) with Alt+F4 (close window).",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 35,
+      "tags": ["shortcuts", "selection-pane"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-q06",
+      "module": "m4",
+      "topic": "layouts",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which layout is most appropriate for breaking down a client's declining ROE into Profit Margin, Asset Turnover, and Financial Leverage with quantified impacts?",
+      "options": [
+        "Issue Tree / Driver Tree flowing left-to-right",
+        "Process Chevrons",
+        "A 3D Pie Chart",
+        "A 150-word narrative box"
+      ],
+      "correctIndex": 0,
+      "hint": "DuPont decomposition splits one root metric into multiplicative MECE drivers.",
+      "solutionSteps": [
+        "An Issue Tree / Driver Tree displays the root metric (ROE) on the left and its MECE drivers branching to the right.",
+        "Process chevrons are for time-ordered workflows, not algebraic decomposition."
+      ],
+      "commonMistake": "Using Process Chevrons for a static mathematical breakdown rather than a chronological workflow.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["issue-tree", "layouts"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-q07",
+      "module": "m4",
+      "topic": "visual-hygiene",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What font size range is recommended for body bullet text and bottom-left source lines on a consulting slide?",
+      "options": [
+        "11–12 pt for body bullets and 8–9 pt for source/footnotes",
+        "8 pt for body bullets and 14 pt for source lines",
+        "18 pt for body bullets and 16 pt for source lines",
+        "24 pt for body bullets and 12 pt for action titles"
+      ],
+      "correctIndex": 0,
+      "hint": "Hierarchy drops smoothly from Action Title (20–24 pt) -> Headers (12–14 pt) -> Body -> Source.",
+      "solutionSteps": [
+        "Keeping body text at 11–12 pt ensures readability in a conference room while preventing walls of prose.",
+        "Source and footnotes sit discreetly at 8–9 pt at the bottom left."
+      ],
+      "commonMistake": "Dropping body text to 8–9 pt to cram extra bullets onto an overloaded slide.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["typography", "visual-hygiene"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-q08",
+      "module": "m4",
+      "topic": "speed-tools",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You select 4 boxes of unequal horizontal spacing and want equal gaps between the leftmost and rightmost boxes in one command. Which PowerPoint alignment command do you run?",
+      "options": [
+        "Distribute Horizontally",
+        "Align Top",
+        "Align Center",
+        "Group (`Ctrl+G`)"
+      ],
+      "correctIndex": 0,
+      "hint": "Align Top lines up y-coordinates; another command equalises horizontal gaps.",
+      "solutionSteps": [
+        "Distribute Horizontally equalises the horizontal spacing between the leftmost and rightmost selected shapes.",
+        "Pair it with Align Top so all 4 boxes sit on the same baseline."
+      ],
+      "commonMistake": "Clicking Align Center, which stacks all 4 boxes on top of each other.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["alignment", "speed-tools"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-q09",
+      "module": "m4",
+      "topic": "before-after",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Four regional warehouses post capacity utilisation of `92%, 78%, 54%, 44%`. If you rewrite the slide's action title to state the percentage-point spread between the highest and lowest regions, what number goes in the title?",
+      "check": "92-44",
+      "answer": 48,
+      "unit": "pp",
+      "hint": "Subtract the lowest utilisation (44%) from the highest utilisation (92%).",
+      "solutionSteps": [
+        "Highest = 92%, lowest = 44%.",
+        "Spread = 92 - 44 = 48 percentage points."
+      ],
+      "commonMistake": "Reporting percentage change ((92-44)/44 = 109%) instead of the percentage-point gap.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["before-after", "action-titles"]
+    },
+    {
+      "id": "m4-ppt-consulting-slides-q10",
+      "module": "m4",
+      "topic": "interview-critique",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a 90-second live interview slide critique, what should you address **first**?",
+      "options": [
+        "Whether the action title passes the Slide Test and whether the slide has a single clear takeaway",
+        "Whether a single box border is 0.5 pt or 0.75 pt thick",
+        "Which animation transition connects Slide 1 to Slide 2",
+        "The brand history of the font chosen"
+      ],
+      "correctIndex": 0,
+      "hint": "Critique top-down: story and message clarity first, layout choice second, visual hygiene third.",
+      "solutionSteps": [
+        "Interviewers look for structured, top-down critique: (1) Action title & 'so what', (2) Right layout/chart for the message, (3) Visual hygiene & source trail.",
+        "Nitpicking border thickness first misses the forest for the trees."
+      ],
+      "commonMistake": "Spending 60 seconds on minor font or colour tweaks while ignoring a meaningless topic title.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["interview-critique", "slide-test"]
+    }
+  ]
+}

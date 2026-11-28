@@ -1,0 +1,70 @@
+{
+  "lesson": "m8-pandas-revision",
+  "module": "m8",
+  "cards": [
+    {
+      "id": "m8-pandas-revision-f01",
+      "topic": "selection",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the difference between `.loc` and `.iloc` in pandas?",
+      "back": "`.loc[row_labels, col_names]` selects by index/column labels (slices are inclusive of both ends). `.iloc[row_pos, col_pos]` selects by 0-based integer position (end-exclusive)."
+    },
+    {
+      "id": "m8-pandas-revision-f02",
+      "topic": "groupby",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How do `.groupby().size()` and `.groupby().count()` differ?",
+      "back": "`.size()` counts all rows per group including `NaN` (like SQL `COUNT(*)`). `.count()` counts non-`NaN` values per column (like SQL `COUNT(col)`)."
+    },
+    {
+      "id": "m8-pandas-revision-f03",
+      "topic": "merge-concat",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "When do you use `pd.merge` vs `pd.concat`?",
+      "back": "`pd.merge(left, right, on='key', how='left')` joins tables horizontally on keys (like SQL JOIN). `pd.concat([df1, df2], ignore_index=True)` stacks DataFrames vertically (like SQL UNION ALL)."
+    },
+    {
+      "id": "m8-pandas-revision-f04",
+      "topic": "reshape",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do `pivot_table` and `melt` reverse each other?",
+      "back": "`pivot_table(index=..., columns=..., values=..., aggfunc=...)` converts long data to wide summary tables. `melt(id_vars=..., var_name=..., value_name=...)` unpivots wide columns back to long tidy rows."
+    },
+    {
+      "id": "m8-pandas-revision-f05",
+      "topic": "time-series",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do you compute a 3-month rolling average per company in pandas?",
+      "back": "Sort by `['company_id', 'month']`, then `df.groupby('company_id')['revenue_cr'].transform(lambda s: s.rolling(3).mean())` (or filter one company, sort by `month`, and call `.rolling(3).mean()`)."
+    },
+    {
+      "id": "m8-pandas-revision-f06",
+      "topic": "missing-data",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do you forward-fill missing monthly cash within each company without leaking across companies?",
+      "back": "`df.sort_values(['company_id', 'month']).groupby('company_id')['cash_cr'].ffill()`. Never call `.ffill()` on an unsorted or ungrouped multi-company table."
+    },
+    {
+      "id": "m8-pandas-revision-f07",
+      "topic": "outliers",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What does `s.clip(lower, upper)` do compared to filtering out outliers?",
+      "back": "`clip()` winsorizes extreme values by capping them at the chosen thresholds (e.g., 5th and 95th percentiles) while preserving row count and totals, whereas filtering drops rows."
+    },
+    {
+      "id": "m8-pandas-revision-f08",
+      "topic": "vectorization",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why prefer vectorized pandas column math (`df['a'] / df['b']`) or `np.where` over `.iterrows()` or `.apply(axis=1)`?",
+      "back": "Vectorized operations run in compiled C/NumPy loops (10x–100x faster on large tables) and express intent cleanly; reserve `.apply` for logic that cannot be vectorized."
+    }
+  ]
+}

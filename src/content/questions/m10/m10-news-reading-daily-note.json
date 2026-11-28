@@ -1,0 +1,429 @@
+{
+  "lesson": "m10-news-reading-daily-note",
+  "module": "m10",
+  "practice": [
+    {
+      "id": "m10-news-reading-daily-note-p01",
+      "module": "m10",
+      "topic": "news-routine",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the 20-minute morning business-news routine across ET, Mint, and Business Standard, how should you allocate your time?",
+      "options": [
+        "5 min headline sweep, 9 min on 3 deep reads, 3 min on 1 chart, 3 min writing 1 daily note/log entry",
+        "20 min reading every article on the front page of all three newspapers",
+        "15 min on intraday stock-tip columns and 5 min on sports/lifestyle",
+        "10 min memorising exact Nifty 50 constituent prices and 10 min on social media"
+      ],
+      "correctIndex": 0,
+      "hint": "Think funnel: sweep, three focused reads, one chart, and one written output.",
+      "solutionSteps": [
+        "Allocate 5 minutes to filter out noise and pick 3 high-signal stories (macro/policy, sector, deal).",
+        "Spend 9 minutes reading those 3 deeply, 3 minutes on 1 data chart, and 3 minutes capturing the 3-line daily note."
+      ],
+      "commonMistake": "Trying to read all three papers end to end, which causes burnout and poor retention.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["news-routine", "time-management"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-p02",
+      "module": "m10",
+      "topic": "daily-note",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What are the three required lines of the 3-line daily note template?",
+      "options": [
+        "What happened, Why it matters (transmission mechanism), What I would ask (diligence question)",
+        "Newspaper name, Journalist name, Word count",
+        "Stock ticker, Today's target price, Stop-loss level",
+        "Headline copy-paste, Personal opinion, Tomorrow's weather"
+      ],
+      "correctIndex": 0,
+      "hint": "Fact -> Financial/Operating Mechanism -> Analyst Question.",
+      "solutionSteps": [
+        "Line 1 captures the verified fact, date, and anchor metric.",
+        "Line 2 explains the business/valuation impact and Line 3 frames an analyst follow-up question."
+      ],
+      "commonMistake": "Stopping at Line 1 (summary) without explaining why the event changes cash flows, margins, or multiples.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["daily-note", "framework"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-p03",
+      "module": "m10",
+      "topic": "noise-filter",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which morning headline is **highest signal** for a Business Analyst interview at an advisory firm?",
+      "options": [
+        "\"Four momentum small-cap stocks that could rally 10% this week\"",
+        "\"Sensex opens 95 points higher in cautious early trade\"",
+        "\"Auto component suppliers cut FY capex guidance as OEM export orders soften\"",
+        "\"Celebrity investor attends luxury brand launch in Mumbai\""
+      ],
+      "correctIndex": 2,
+      "hint": "Look for a headline that moves revenues, capex, capacity utilisation, or margins.",
+      "solutionSteps": [
+        "Auto component capex cuts tied to OEM export demand directly affect growth, utilisation, and DCF capex assumptions.",
+        "Stock tips, routine intraday ticks, and social events carry no analytical signal."
+      ],
+      "commonMistake": "Spending interview prep time tracking daily index point movements instead of industry fundamentals.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["noise-filter", "signal"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-p04",
+      "module": "m10",
+      "topic": "verify-discipline",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "On the morning of 10 December, before quoting India's latest CPI inflation or GDP print in an interview, where should you verify the official release?",
+      "options": [
+        "MoSPI (`mospi.gov.in`) for CPI/GDP and RBI (`rbi.org.in`) for policy rates",
+        "An undated screenshot from a three-month-old prep PDF",
+        "A WhatsApp forward summarising market rumours",
+        "Guessing the number from last year's textbook example"
+      ],
+      "correctIndex": 0,
+      "hint": "Official statistics come from the Ministry of Statistics and Programme Implementation and the central bank.",
+      "solutionSteps": [
+        "MoSPI publishes CPI, IIP, and GDP data on `mospi.gov.in`.",
+        "RBI publishes the policy repo rate, CRR, SLR, and monetary policy statements on `rbi.org.in`."
+      ],
+      "commonMistake": "Quoting stale macro numbers from static study notes without checking current official releases.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["verify", "macro"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-p05",
+      "module": "m10",
+      "topic": "deal-arithmetic",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "*(Illustrative)* A Mint deal brief reports that a fictional logistics acquirer buys a target for an equity value of ₹180 crore, assumes ₹40 crore of debt, and inherits ₹20 crore of cash. If the target's EBITDA is ₹25 crore, what is the implied EV/EBITDA multiple?",
+      "answer": 8.0,
+      "check": "(180+40-20)/25",
+      "unit": "x",
+      "hint": "First find Enterprise Value = Equity Value + Debt - Cash, then divide by EBITDA.",
+      "solutionSteps": [
+        "Enterprise Value = `180 + 40 - 20 = ₹200` crore.",
+        "Implied EV/EBITDA = `200 / 25 = 8.0x`."
+      ],
+      "commonMistake": "Adding cash instead of subtracting cash, or dividing Equity Value directly by EBITDA.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ev-ebitda", "deals", "arithmetic"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-p06",
+      "module": "m10",
+      "topic": "real-vs-nominal",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "*(Illustrative)* An ET industry report states that a fictional consumer-goods company grew nominal revenue by 14.0% YoY while product prices increased by 6.0% YoY. Using the exact ratio `(1 + nominal) / (1 + inflation) - 1`, what is the implied real (volume) growth in percent (rounded to 2 decimal places)?",
+      "answer": 7.55,
+      "check": "((1.14/1.06)-1)*100",
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "Compute `(1.14 / 1.06 - 1) * 100` rather than simply subtracting `14 - 6`.",
+      "solutionSteps": [
+        "Divide `1.14` by `1.06` to get `1.075472`.",
+        "Subtract 1 and multiply by 100: `7.5472%`, which rounds to `7.55%`."
+      ],
+      "commonMistake": "Simply subtracting 6% from 14% (= 8%), which slightly overstates real growth when price increases are sizeable.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["inflation", "volume-growth", "arithmetic"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-p07",
+      "module": "m10",
+      "topic": "macro-transmission",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "*(Illustrative)* You read in Business Standard that crude oil jumped from $75/bbl to $92/bbl over one quarter. Which combination of Indian sectors faces the most **immediate margin headwind** if they cannot instantly pass higher input costs to customers?",
+      "options": [
+        "Paints, aviation, and tyres (petroleum/bitumen/ATF-linked inputs)",
+        "Pure-play domestic IT services exporters with zero physical inventory",
+        "Upstream domestic oil producers with fixed extraction costs",
+        "Debt-free regional software training institutes"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for sectors where crude derivatives (solvents, ATF, synthetic rubber) form a large share of COGS.",
+      "solutionSteps": [
+        "Paints (crude-derived monomers/solvents), aviation (ATF), and tyres (synthetic rubber/carbon black) are directly exposed to crude prices.",
+        "If competitive pressure delays price hikes, gross margins compress before selling prices adjust."
+      ],
+      "commonMistake": "Claiming crude spikes hurt IT exporters' raw-material COGS directly rather than watching indirect macro/currency effects.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["crude-oil", "margins", "sector-impact"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-p08",
+      "module": "m10",
+      "topic": "headline-to-point",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "text",
+      "question": "Convert this fictional headline into a 3-line daily note: *'Mint (Illustrative): Fictional apparel exporter Nilgiri Knits sees receivable days (DSO) climb from 52 to 78 days as European buyers stretch payment terms.'*",
+      "answer": "Line 1 (What happened): Fictional apparel exporter Nilgiri Knits reported DSO rising from 52 to 78 days (+26 days) as overseas buyers delayed payments. Line 2 (Why it matters): Longer receivables tie up cash in working capital, expanding the cash conversion cycle and raising short-term working-capital debt and interest expense. Line 3 (What I would ask): Is the DSO spike concentrated in one or two distressed European buyers, and are bad-debt provisions or export credit insurance sufficient?",
+      "hint": "Connect DSO -> Cash Conversion Cycle -> Cash flow & borrowing cost, then end with a customer-concentration/provision check.",
+      "solutionSteps": [
+        "State the exact factual shift (52 to 78 days) in Line 1.",
+        "Link higher DSO to working capital cash drain and higher financing cost in Line 2, and ask about buyer concentration/ageing in Line 3."
+      ],
+      "commonMistake": "Focusing only on revenue and ignoring that rising DSO consumes cash even when reported sales look stable.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["daily-note", "working-capital", "dso"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-p09",
+      "module": "m10",
+      "topic": "chart-reading",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "*(Illustrative)* A chart in Mint shows a fictional fintech's quarterly UPI transaction value rising from ₹120 crore in Q1 to ₹165 crore in Q4 three years later. What is the 3-year CAGR in percent (rounded to 2 decimal places)?",
+      "answer": 11.20,
+      "check": "cagr(120, 165, 3)*100",
+      "tolerance": 0.03,
+      "unit": "%",
+      "hint": "Use `(165 / 120) ** (1 / 3) - 1` and express as a percentage.",
+      "solutionSteps": [
+        "`165 / 120 = 1.375`.",
+        "`1.375 ** (1/3) - 1 = 0.11199`, which is `11.20%` annualised."
+      ],
+      "commonMistake": "Dividing total growth `37.5%` by `3` (= `12.5%`), ignoring compounding.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["cagr", "chart-reading"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-p10",
+      "module": "m10",
+      "topic": "60-sec-pitch",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "text",
+      "question": "Write a 60-second interview talking point (5 beats: Hook, Mechanism, Number check, Winners/Losers, Analyst caveat) on this fictional headline: *'ET (Illustrative): DII monthly equity mutual-fund inflows hit a record high, offsetting FPI net selling triggered by rising US Treasury yields.'*",
+      "answer": "Hook: A key market theme I tracked is steady domestic mutual-fund SIP inflows absorbing foreign investor selling when US yields rise. Mechanism: Higher US bond yields raise global risk-free hurdle rates, prompting FPIs to trim emerging-market equity exposure; meanwhile, recurring domestic SIPs supply sticky rupee liquidity to DIIs. Number check: In illustrative stress months, domestic inflows matching or exceeding foreign outflows keep headline indices range-bound rather than crashing. Winners/Losers: Large liquid domestic-focused businesses and asset managers with recurring retail books hold up better, while FPI-heavy mega-caps see higher near-term volatility. Caveat: I would ask how much of that domestic flow is chasing frothy mid/small-cap valuations where earnings growth may not justify current multiples.",
+      "hint": "Follow all 5 beats: Hook -> Mechanism (US yields vs SIPs) -> Number/Direction -> Contrast -> Valuation caveat.",
+      "solutionSteps": [
+        "Explain why US yields move FPI capital while SIPs drive DII stability.",
+        "Contrast resilient vs volatile segments and end with a valuation/sustainability question."
+      ],
+      "commonMistake": "Saying 'FPIs sold so the market crashed' without examining domestic DII absorption or valuation risk in small caps.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["fpi", "dii", "60-sec-pitch"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m10-news-reading-daily-note-q01",
+      "module": "m10",
+      "topic": "news-routine",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which combination best reflects the **4 blocks** of the 20-minute daily news routine?",
+      "options": [
+        "Headline sweep (5m) -> 3 deep reads (9m) -> 1 chart (3m) -> 1 daily note/log entry (3m)",
+        "Editorial reading (10m) -> Stock tips (5m) -> Social feed (5m)",
+        "All front pages (15m) -> Memorise Nifty 50 list (5m)",
+        "Podcast (10m) -> Copy-paste headlines (10m)"
+      ],
+      "correctIndex": 0,
+      "hint": "Sweep, read 3 focused pieces, read 1 chart, write 1 structured note.",
+      "solutionSteps": [
+        "The 5-9-3-3 split keeps total reading to 20 minutes while forcing written synthesis.",
+        "Writing the 3-line daily note converts passive reading into interview recall."
+      ],
+      "commonMistake": "Skipping the 3-minute writing step, which causes quick forgetting.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["news-routine"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-q02",
+      "module": "m10",
+      "topic": "daily-note",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the 3-line daily note template, what belongs in **Line 2 ('Why it matters')**?",
+      "options": [
+        "How the news transmits to margins, WACC, working capital, demand, or valuation multiples",
+        "The full biography of the company's founder",
+        "A copy of the article's sub-headline",
+        "Whether the stock price rose in the first 10 minutes of trading"
+      ],
+      "correctIndex": 0,
+      "hint": "Connect the event to financial statements or valuation levers.",
+      "solutionSteps": [
+        "Line 2 translates a news event into P&L, balance-sheet, cash-flow, or valuation-multiple mechanics.",
+        "This bridges raw news and Business Analyst client work."
+      ],
+      "commonMistake": "Repeating the headline in slightly different words instead of explaining the financial transmission.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["daily-note"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-q03",
+      "module": "m10",
+      "topic": "60-sec-pitch",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the 60-second headline-to-interview-point framework, what should come **last** (the final 10 seconds)?",
+      "options": [
+        "An analyst caveat or diligence question showing what could break the thesis",
+        "Reading out the full newspaper URL",
+        "Apologising for not reading more articles",
+        "Listing five unrelated stock prices"
+      ],
+      "correctIndex": 0,
+      "hint": "Advisory interviewers value balanced judgement — end by showing what you would check next.",
+      "solutionSteps": [
+        "Ending with a caveat or diligence question shows consulting maturity and avoids one-sided claims.",
+        "It naturally invites a thoughtful follow-up discussion with the interviewer."
+      ],
+      "commonMistake": "Making a sweeping 'this is purely good/bad' statement with no nuance or risk check.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["60-sec-pitch"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-q04",
+      "module": "m10",
+      "topic": "deal-arithmetic",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "*(Illustrative)* A Business Standard deal table shows a fictional SaaS target acquired at an Equity Value of ₹600 crore, with Debt of ₹150 crore and Cash of ₹40 crore. If its EBITDA is ₹71 crore, what is the implied EV/EBITDA multiple?",
+      "answer": 10.0,
+      "check": "ev_from_equity(600, 150, 40)/71",
+      "unit": "x",
+      "hint": "Compute `EV = 600 + 150 - 40`, then divide by `71`.",
+      "solutionSteps": [
+        "Enterprise Value = `600 + 150 - 40 = ₹710` crore.",
+        "`710 / 71 = 10.0x`."
+      ],
+      "commonMistake": "Forgetting to subtract cash (`₹40` crore), which inflates EV to `₹750` crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ev-ebitda", "arithmetic"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-q05",
+      "module": "m10",
+      "topic": "verify-discipline",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why should live numbers such as RBI repo rate, CPI, Nifty 50, or USD/INR never be treated as static facts in your study notes?",
+      "options": [
+        "They change across MPC meetings, monthly statistical releases, and daily trading, so stale numbers hurt credibility — always verify on the day",
+        "Because newspapers invent all numbers randomly",
+        "Because interviewers prefer candidates to make up approximate rates",
+        "Because RBI rates are fixed once every ten years"
+      ],
+      "correctIndex": 0,
+      "hint": "Distinguish timeless mechanisms from live numbers that move weekly or monthly.",
+      "solutionSteps": [
+        "Policy rates, inflation prints, and market indices move frequently.",
+        "Always check official portals (`rbi.org.in`, `mospi.gov.in`, `nseindia.com`) on the morning of the interview."
+      ],
+      "commonMistake": "Quoting a months-old repo rate or CPI figure as current truth.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["verify"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-q06",
+      "module": "m10",
+      "topic": "macro-arithmetic",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "*(Illustrative)* A Mint chart shows an index rising from 85 to 92 over a quarter. What is the percentage increase (rounded to 2 decimal places)?",
+      "answer": 8.24,
+      "check": "pct_change(85, 92)",
+      "tolerance": 0.02,
+      "unit": "%",
+      "hint": "Use `(92 - 85) / 85 * 100`.",
+      "solutionSteps": [
+        "Change = `92 - 85 = 7`.",
+        "Percentage change = `(7 / 85) * 100 = 8.235%`, rounded to `8.24%`."
+      ],
+      "commonMistake": "Dividing by the new value `92` instead of the base value `85`.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["percentages", "chart-reading"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-q07",
+      "module": "m10",
+      "topic": "macro-transmission",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "*(Illustrative)* If a headline reports that WPI (wholesale) inflation dropped sharply while CPI (consumer) food inflation remained sticky, what is the most likely analytical implication for a packaged-foods manufacturer?",
+      "options": [
+        "Non-food packaging/industrial costs may ease, but agricultural raw-material pressure and RBI rate-cut caution could persist",
+        "Every input cost is guaranteed to fall to zero immediately",
+        "The company's equity beta immediately becomes negative",
+        "GST rates automatically halve next quarter"
+      ],
+      "correctIndex": 0,
+      "hint": "Recall what WPI tracks (producer/manufactured inputs) vs CPI (retail basket heavily weighted to food).",
+      "solutionSteps": [
+        "Lower WPI suggests easing industrial/commodity prices, while sticky CPI food keeps food-input costs elevated and delays RBI easing.",
+        "An analyst checks the specific COGS split between agri inputs and packaging."
+      ],
+      "commonMistake": "Treating CPI and WPI as identical indices.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["inflation", "cpi", "wpi"]
+    },
+    {
+      "id": "m10-news-reading-daily-note-q08",
+      "module": "m10",
+      "topic": "noise-filter",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which item belongs in your **Deal & Policy Log** rather than the 'ignore' pile?",
+      "options": [
+        "Confirmed acquisition announcement with deal value, target EBITDA, and strategic rationale",
+        "An anonymous social-media thread predicting tomorrow's Nifty close",
+        "A list of 10 stocks that hit upper circuit in morning trade",
+        "A generic motivational quote from a conference panel"
+      ],
+      "correctIndex": 0,
+      "hint": "Log items that give verifiable valuation, regulatory, or operating insight.",
+      "solutionSteps": [
+        "Confirmed deals with financial metrics teach valuation multiples and consolidation logic.",
+        "Unverified predictions and intraday momentum lists have no interview value."
+      ],
+      "commonMistake": "Filling notes with too many low-signal stories instead of 3–5 verified, well-analysed entries.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["deal-log", "noise-filter"]
+    }
+  ]
+}

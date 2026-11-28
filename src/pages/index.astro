@@ -6,11 +6,12 @@ import { plan, profile } from '../lib/data';
 import { getCollection } from 'astro:content';
 const { modules } = await loadOutline();
 const mocks = await getCollection('mocks');
+const cases = await getCollection('cases');
 const mods = modules.map((m) => ({ id: m.id, title: m.title, lessons: m.lessons.map((l) => ({ id: l.id, title: l.title, module: m.id, priority: l.priority, estMinutes: l.estMinutes, ready: l.ready })) }));
 ---
 <Base title="Dashboard" wide>
   <h1 class="h-page">Dashboard</h1>
   <p class="sub mb-4">Business Analyst · Preferred Square, Gurugram</p>
-  <Dashboard client:load modules={mods} plan={plan} mockIds={mocks.map((m) => m.id)}
+  <Dashboard client:load modules={mods} plan={plan} mockIds={mocks.map((m) => m.id)} caseIds={cases.map((c) => c.id)}
     oa={profile.oaDate ?? '2026-12-09T11:30:00+05:30'} interview={profile.interviewDate ?? '2026-12-10T09:30:00+05:30'} base={import.meta.env.BASE_URL} />
 </Base>

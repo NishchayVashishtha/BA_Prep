@@ -1,0 +1,610 @@
+{
+  "lesson": "m4-excel-functions-reference",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-excel-functions-reference-p01",
+      "module": "m4",
+      "topic": "text-cleaning",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Cell A2 holds the messy export `\"  VND-09  \"` (two leading spaces, two trailing spaces). After running `=LEN(TRIM(A2))`, what number does Excel return?",
+      "check": "len('VND-09')",
+      "answer": 6,
+      "unit": "chars",
+      "hint": "TRIM removes leading and trailing spaces, leaving only the characters of VND-09.",
+      "solutionSteps": [
+        "TRIM(\"  VND-09  \") returns \"VND-09\".",
+        "LEN(\"VND-09\") counts 6 characters."
+      ],
+      "commonMistake": "Counting the original leading or trailing spaces, or thinking TRIM removes internal hyphens.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["trim", "len", "text"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p02",
+      "module": "m4",
+      "topic": "text-cleaning",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A PDF export leaves invisible line-break and ASCII control characters (codes 10 and 13) inside customer names so `XLOOKUP` fails even after `TRIM`. Which function strips those non-printable characters?",
+      "options": [
+        "CLEAN",
+        "PROPER",
+        "EXACT",
+        "LEN"
+      ],
+      "correctIndex": 0,
+      "hint": "TRIM only removes standard space characters (ASCII 32); another function strips codes 0 to 31.",
+      "solutionSteps": [
+        "CLEAN(text) removes non-printable ASCII control characters (codes 0 to 31).",
+        "Pair it as `=TRIM(CLEAN(A2))` before running lookups."
+      ],
+      "commonMistake": "Assuming TRIM removes line breaks and control characters.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["clean", "trim", "erp-cleanup"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p03",
+      "module": "m4",
+      "topic": "text-parsing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Cell A2 holds the string `\"INV-2026-4850\"`. You run `=VALUE(MID(A2, 5, 4)) + 1`. What number does Excel return?",
+      "check": "2026+1",
+      "answer": 2027,
+      "unit": "year",
+      "hint": "Count from character 1: I(1), N(2), V(3), -(4), 2(5).",
+      "solutionSteps": [
+        "MID(\"INV-2026-4850\", 5, 4) starts at character 5 and extracts 4 characters: \"2026\".",
+        "VALUE(\"2026\") converts the text to the number 2026, and 2026 + 1 = 2027."
+      ],
+      "commonMistake": "Starting at position 4 (the hyphen) instead of position 5.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["mid", "value", "text"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p04",
+      "module": "m4",
+      "topic": "text-joining",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You want to join cells `A2:A5` into a single comma-separated string `\"Pune, Nashik, Nagpur\"` while automatically skipping any blank cell in the range. Which formula is cleanest?",
+      "options": [
+        "`=TEXTJOIN(\", \", TRUE, A2:A5)`",
+        "`=CONCAT(A2:A5, \", \")`",
+        "`=TEXTSPLIT(A2:A5, \", \")`",
+        "`=SUBSTITUTE(A2:A5, \"\", \", \")`"
+      ],
+      "correctIndex": 0,
+      "hint": "One text function accepts a delimiter and an ignore_empty flag.",
+      "solutionSteps": [
+        "TEXTJOIN takes (delimiter, ignore_empty, range).",
+        "Setting ignore_empty to TRUE skips blank cells without leaving double commas."
+      ],
+      "commonMistake": "Using CONCAT, which jams all cells together without a delimiter or blank skipping.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["textjoin", "text"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p05",
+      "module": "m4",
+      "topic": "dates",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A contract starts on 15 January 2026 (serial `46037`). You use `=EOMONTH(A2, 2)` to set the first quarterly close date. What is the Excel serial number of that date (31 March 2026)?",
+      "check": "46037 + (31-15) + 28 + 31",
+      "answer": 46112,
+      "unit": "serial",
+      "hint": "2026 is not a leap year, so February has 28 days. Count days from 15 Jan to 31 Mar.",
+      "solutionSteps": [
+        "EOMONTH(15-Jan-2026, 2) jumps 2 months ahead to March 2026 and returns 31-Mar-2026.",
+        "Days from 15 Jan to 31 Mar in non-leap 2026: 16 (Jan) + 28 (Feb) + 31 (Mar) = 75 days.",
+        "Serial = 46037 + 75 = 46112."
+      ],
+      "commonMistake": "Treating 2026 as a leap year (adding 29 days for Feb) or adding 2 months to 15 Jan to get 15 Mar instead of month-end.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["eomonth", "dates", "serial"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p06",
+      "module": "m4",
+      "topic": "dates",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A client commits to a 10-working-day turnaround starting Monday, 2 November 2026 (`=WORKDAY(DATE(2026,11,2), 10)`), with no holidays in the period. How many calendar days elapse from 2 November 2026 to the resulting due date (16 November 2026)?",
+      "check": "16-2",
+      "answer": 14,
+      "unit": "days",
+      "hint": "10 working days = 2 full five-day workweeks, which adds 2 weekends (4 weekend days).",
+      "solutionSteps": [
+        "WORKDAY skips Saturday and Sunday automatically.",
+        "From Monday 2 Nov, 5 working days reaches Monday 9 Nov; 10 working days reaches Monday 16 Nov.",
+        "Calendar gap = 16 - 2 = 14 days."
+      ],
+      "commonMistake": "Adding 10 calendar days and forgetting the two weekends skipped by WORKDAY.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["workday", "networkdays", "dates"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p07",
+      "module": "m4",
+      "topic": "stats-sumproduct",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A portfolio has 3 debt tranches: ₹40 cr at 9.0%, ₹60 cr at 10.5%, and ₹100 cr at 11.4%. Using `=SUMPRODUCT(amounts, rates)/SUM(amounts)`, what is the weighted-average interest rate (%)?",
+      "check": "weighted_avg([9.0, 10.5, 11.4], [40, 60, 100])",
+      "answer": 10.65,
+      "unit": "%",
+      "hint": "Multiply each tranche amount by its rate, sum those products, and divide by total debt ₹200 cr.",
+      "solutionSteps": [
+        "SUMPRODUCT numerator = 40*9.0 + 60*10.5 + 100*11.4 = 360 + 630 + 1140 = 2130.",
+        "Total debt = 40 + 60 + 100 = 200.",
+        "Weighted average = 2130 / 200 = 10.65%."
+      ],
+      "commonMistake": "Taking a simple AVERAGE of 9.0%, 10.5%, and 11.4% (10.30%), ignoring tranche size.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["sumproduct", "weighted-average", "stats"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p08",
+      "module": "m4",
+      "topic": "stats-ranking",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Six peer companies trade at EV/EBITDA multiples of `8.2, 11.4, 9.5, 14.0, 10.1, 12.6`. What does `=LARGE(A2:A7, 2) - SMALL(A2:A7, 2)` return?",
+      "check": "sorted([8.2,11.4,9.5,14.0,10.1,12.6])[-2] - sorted([8.2,11.4,9.5,14.0,10.1,12.6])[1]",
+      "answer": 3.1,
+      "unit": "x",
+      "hint": "Sort the list: 8.2, 9.5, 10.1, 11.4, 12.6, 14.0. Find the 2nd largest and 2nd smallest.",
+      "solutionSteps": [
+        "Sorted multiples: 8.2, 9.5, 10.1, 11.4, 12.6, 14.0.",
+        "LARGE(..., 2) = 12.6 (second highest); SMALL(..., 2) = 9.5 (second lowest).",
+        "Difference = 12.6 - 9.5 = 3.1x."
+      ],
+      "commonMistake": "Taking the highest minus lowest (14.0 - 8.2 = 5.8x) instead of the 2nd-largest minus 2nd-smallest.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["large", "small", "comps"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p09",
+      "module": "m4",
+      "topic": "rounding-mod",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A shipment weighs `1,420 kg` and each pallet holds at most `300 kg`. You compute required pallets with `=ROUNDUP(1420/300, 0)` and also check excess lot size with `=MROUND(1420, 300)`. What is the difference between the `MROUND` capacity (`MROUND(1420, 300)`) and `ROUNDUP(1420/300, 0)*300` (kg)?",
+      "check": "round(1420/300)*300 - math.ceil(1420/300)*300",
+      "answer": 0,
+      "unit": "kg",
+      "hint": "1420/300 is 4.733. Check both ROUNDUP to 0 decimals and MROUND to nearest 300.",
+      "solutionSteps": [
+        "ROUNDUP(1420/300, 0) = ROUNDUP(4.733, 0) = 5 pallets -> 5 * 300 = 1,500 kg.",
+        "MROUND(1420, 300) rounds 1420 to the nearest multiple of 300 (1200 vs 1500; distance is 220 vs 80), giving 1,500 kg.",
+        "Difference = 1500 - 1500 = 0 kg (though for 1,300 kg, MROUND would wrongly round down to 1,200!)."
+      ],
+      "commonMistake": "Using MROUND for physical container capacity when values just above a multiple (like 1,250 kg) would round down.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["roundup", "mround", "math"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p10",
+      "module": "m4",
+      "topic": "rounding-mod",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A 12-quarter lease model has quarter numbers `1` through `12` in `B2:M2`. Maintenance overhaul of ₹4.5 cr is paid whenever `=MOD(qtr, 3)=0`. How much total overhaul cost (₹ cr) is incurred across all 12 quarters?",
+      "check": "sum(4.5 for q in range(1,13) if q % 3 == 0)",
+      "answer": 18,
+      "unit": "₹ cr",
+      "hint": "Which quarter numbers from 1 to 12 leave remainder 0 when divided by 3?",
+      "solutionSteps": [
+        "MOD(qtr, 3) = 0 holds for quarters 3, 6, 9, and 12 (4 quarters).",
+        "Total overhaul cost = 4 * 4.5 = 18 ₹ cr."
+      ],
+      "commonMistake": "Using MOD(qtr, 4) or miscounting 12/3 as 3 occurrences.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["mod", "modelling", "flags"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p11",
+      "module": "m4",
+      "topic": "dynamic-arrays",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You write `=UNIQUE(A2:A100)` in cell `D2` and Excel displays `#SPILL!`. What is the most common cause?",
+      "options": [
+        "One or more cells below D2 already contain data or the formula was entered inside an Excel Table",
+        "The source range A2:A100 contains duplicate text values",
+        "UNIQUE requires the source range to be sorted alphabetically first",
+        "D2 is formatted as Percentage instead of General"
+      ],
+      "correctIndex": 0,
+      "hint": "Spill formulas need unobstructed empty cells below/right, and Excel Tables cannot hold spilled arrays.",
+      "solutionSteps": [
+        "A dynamic array spills from D2 downward (or rightward) into adjacent cells.",
+        "If anything blocks the target cells—or if D2 sits inside a Ctrl+T Table—Excel returns #SPILL!."
+      ],
+      "commonMistake": "Thinking #SPILL! means the formula syntax is wrong or duplicates exist.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["dynamic-arrays", "unique", "spill"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p12",
+      "module": "m4",
+      "topic": "dynamic-arrays",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using the table below (`A2:C6`), you enter `=FILTER(C2:C6, (A2:A6=\"South\")+(B2:B6=\"SaaS\"))` in `E2`, then `=SUM(E2#)` in `F2`. What does `F2` return?",
+      "data": {
+        "kind": "table",
+        "title": "Pipeline deals (₹ lakh)",
+        "columns": ["Region", "Segment", "Deal Value (₹ lakh)"],
+        "rows": [
+          ["South", "Retail", 12],
+          ["North", "SaaS", 18],
+          ["South", "SaaS", 25],
+          ["West", "Retail", 30],
+          ["East", "SaaS", 15]
+        ]
+      },
+      "check": "12+18+25+15",
+      "answer": 70,
+      "unit": "₹ lakh",
+      "hint": "In FILTER, `+` means logical OR (either condition holds), whereas `*` means logical AND.",
+      "solutionSteps": [
+        "`+` in FILTER implements OR: rows where Region is South OR Segment is SaaS.",
+        "Kept rows: South-Retail (12), North-SaaS (18), South-SaaS (25), East-SaaS (15). West-Retail (30) fails both.",
+        "SUM(E2#) = 12 + 18 + 25 + 15 = 70 ₹ lakh."
+      ],
+      "commonMistake": "Reading `+` as AND and summing only South-SaaS (25), or double-counting South-SaaS.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["filter", "dynamic-arrays", "boolean-logic"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p13",
+      "module": "m4",
+      "topic": "stats-subtotal",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A table (`A2:B6`) lists 5 regions' revenues: North 20, South 35, East 15, West 40, Central 10 (₹ cr). You apply an AutoFilter to hide East and Central. Cell `B8` has `=SUBTOTAL(9, B2:B6)` and cell `B9` has `=SUM(B2:B6)`. What is `B9 - B8` (₹ cr)?",
+      "check": "(20+35+15+40+10)-(20+35+40)",
+      "answer": 25,
+      "unit": "₹ cr",
+      "hint": "SUM includes hidden rows; SUBTOTAL(9, ...) ignores rows hidden by AutoFilter.",
+      "solutionSteps": [
+        "B9 (`SUM`) sums all 5 rows: 20 + 35 + 15 + 40 + 10 = 120 ₹ cr.",
+        "B8 (`SUBTOTAL(9, ...)`) sums only visible rows (North, South, West): 20 + 35 + 40 = 95 ₹ cr.",
+        "Difference B9 - B8 = 120 - 95 = 25 ₹ cr (the filtered-out rows)."
+      ],
+      "commonMistake": "Assuming SUBTOTAL(9, ...) adds hidden filter rows just like SUM.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["subtotal", "filter", "audit"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p14",
+      "module": "m4",
+      "topic": "volatile",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why do financial-modelling teams discourage building dynamic ranges with `OFFSET` or `INDIRECT` in large workbooks?",
+      "options": [
+        "They are volatile functions that force Excel to recalculate them and all dependents on every edit",
+        "They only work on Excel 365 and break in Excel 2019",
+        "They cannot reference cells on another worksheet",
+        "They round numbers to the nearest integer automatically"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about recalculation speed and dependency trees in a multi-tab DCF model.",
+      "solutionSteps": [
+        "OFFSET and INDIRECT are volatile: Excel cannot determine their precedent cells statically until runtime.",
+        "Every worksheet edit triggers a full recalculation of volatile cells and downstream formulas; use INDEX:INDEX instead."
+      ],
+      "commonMistake": "Thinking OFFSET is deprecated or unsupported in older Excel versions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["offset", "indirect", "volatile"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p15",
+      "module": "m4",
+      "topic": "dynamic-arrays",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "You type `=SEQUENCE(4, 1, 2026, 1)` in `A2` to build a forecast header row, then write `=SUM(A2#)` in `B2`. What value does `B2` display?",
+      "check": "sum(range(2026, 2030))",
+      "answer": 8110,
+      "unit": "sum",
+      "hint": "SEQUENCE(4, 1, 2026, 1) generates 4 rows, 1 column, starting at 2026 and stepping by 1.",
+      "solutionSteps": [
+        "SEQUENCE generates 2026, 2027, 2028, 2029 in A2:A5.",
+        "SUM(A2#) = 2026 + 2027 + 2028 + 2029 = 8110."
+      ],
+      "commonMistake": "Treating the step argument as the end year or stopping at 3 items.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 60,
+      "tags": ["sequence", "dynamic-arrays"]
+    },
+    {
+      "id": "m4-excel-functions-reference-p16",
+      "module": "m4",
+      "topic": "lookup-choose",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A model uses `=LET(rev, 120, gm, 0.35, opex, 28, rev*gm - opex)` in `C4`, and a scenario selector `=CHOOSE(2, 0.9, 1.0, 1.15)` in `C5`. What is `C4 * C5`?",
+      "check": "(120*0.35 - 28) * 1.0",
+      "answer": 14,
+      "unit": "₹ cr",
+      "hint": "Evaluate LET step by step: gross profit = 120*0.35, subtract opex 28, then multiply by the 2nd option in CHOOSE.",
+      "solutionSteps": [
+        "LET computes rev*gm - opex = 120*0.35 - 28 = 42 - 28 = 14.",
+        "CHOOSE(2, 0.9, 1.0, 1.15) selects the 2nd value, 1.0.",
+        "Product = 14 * 1.0 = 14 ₹ cr."
+      ],
+      "commonMistake": "Picking the 1st value in CHOOSE (0.9) or forgetting LET computes the final expression.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["let", "choose", "modelling"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-excel-functions-reference-q01",
+      "module": "m4",
+      "topic": "text-cleaning",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Cell A2 contains `\"1,45,000\"` formatted as text. Which formula converts it cleanly into a numeric value?",
+      "options": [
+        "`=VALUE(SUBSTITUTE(A2, \",\", \"\"))`",
+        "`=TRIM(SUBSTITUTE(A2, \",\", \"\"))`",
+        "`=TEXT(A2, \"#,##0\")`",
+        "`=CLEAN(A2)`"
+      ],
+      "correctIndex": 0,
+      "hint": "First strip commas with SUBSTITUTE, then turn the numeric string into a real number.",
+      "solutionSteps": [
+        "SUBSTITUTE removes the commas to produce \"145000\" (still text).",
+        "VALUE converts \"145000\" into the number 145000."
+      ],
+      "commonMistake": "Using TEXT, which converts numbers to strings rather than strings to numbers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["value", "substitute", "text"]
+    },
+    {
+      "id": "m4-excel-functions-reference-q02",
+      "module": "m4",
+      "topic": "dates",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "For a date in August (month `8`), what quarter number (1 to 4) does the Indian FY quarter formula `=INT(MOD(MONTH(A2)-4, 12)/3)+1` return?",
+      "check": "int(((8-4)%12)/3)+1",
+      "answer": 2,
+      "unit": "quarter",
+      "hint": "Indian FY starts in April (Q1 = Apr–Jun, Q2 = Jul–Sep).",
+      "solutionSteps": [
+        "MONTH(A2) - 4 = 8 - 4 = 4.",
+        "MOD(4, 12) = 4; INT(4/3) = 1; 1 + 1 = 2 (Q2: Jul–Sep)."
+      ],
+      "commonMistake": "Using calendar quarters where August is Q3.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["dates", "mod", "indian-fy"]
+    },
+    {
+      "id": "m4-excel-functions-reference-q03",
+      "module": "m4",
+      "topic": "stats-percentile",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A comps set has 5 EV/EBITDA multiples: `8, 10, 12, 16, 24`. What does `=MEDIAN(A2:A6)` return?",
+      "check": "median([8,10,12,16,24])",
+      "answer": 12,
+      "unit": "x",
+      "hint": "Sort the 5 numbers and take the middle (3rd) value.",
+      "solutionSteps": [
+        "Sorted values: 8, 10, 12, 16, 24.",
+        "Middle value (MEDIAN) = 12x (less skewed by the 24x outlier than the mean of 14x)."
+      ],
+      "commonMistake": "Computing the arithmetic mean (14x) instead of the median.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["median", "comps", "stats"]
+    },
+    {
+      "id": "m4-excel-functions-reference-q04",
+      "module": "m4",
+      "topic": "dynamic-arrays",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You enter `=SORT(UNIQUE(A2:A50))` in cell `G2`, and it spills down to `G14`. Which reference passes the full dynamic list into another formula?",
+      "options": [
+        "`G2#`",
+        "`G2:G14`",
+        "`$G$2`",
+        "`SPILL(G2)`"
+      ],
+      "correctIndex": 0,
+      "hint": "Dynamic arrays use a single-character spill-range operator after the top-left cell.",
+      "solutionSteps": [
+        "`G2#` is the spill-range operator: it automatically expands or shrinks if UNIQUE returns more or fewer rows later.",
+        "Hard-coding G2:G14 misses new unique items added below row 14."
+      ],
+      "commonMistake": "Typing G2:G14 statically or using $G$2, which reads only the first cell.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["dynamic-arrays", "spill", "unique"]
+    },
+    {
+      "id": "m4-excel-functions-reference-q05",
+      "module": "m4",
+      "topic": "lookup-xmatch",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Column A (`A2:A6`) holds repeated product codes in order: `P1, P2, P1, P3, P1`. You run `=XMATCH(\"P1\", A2:A6, 0, -1)` (search_mode `-1` = last-to-first). What position does it return?",
+      "check": "5",
+      "answer": 5,
+      "unit": "position",
+      "hint": "search_mode = -1 scans from the bottom of A2:A6 upward.",
+      "solutionSteps": [
+        "A2:A6 positions are 1:P1, 2:P2, 3:P1, 4:P3, 5:P1.",
+        "With search_mode = -1, XMATCH finds the last occurrence at position 5."
+      ],
+      "commonMistake": "Returning 1 (the top-down MATCH default) and overlooking search_mode = -1.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["xmatch", "lookup"]
+    },
+    {
+      "id": "m4-excel-functions-reference-q06",
+      "module": "m4",
+      "topic": "text-search",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Cell A2 holds `\"Gurugram-HQ\"`. What does `=SEARCH(\"hq\", A2)` return?",
+      "check": "len('Gurugram-')+1",
+      "answer": 10,
+      "unit": "position",
+      "hint": "SEARCH is case-insensitive, unlike FIND. Count characters up to the H in HQ.",
+      "solutionSteps": [
+        "G(1) u(2) r(3) u(4) g(5) r(6) a(7) m(8) -(9) H(10).",
+        "SEARCH ignores case, so \"hq\" matches \"HQ\" at position 10."
+      ],
+      "commonMistake": "Expecting #VALUE! because of lowercase \"hq\" (that happens with FIND, not SEARCH).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["search", "find", "text"]
+    },
+    {
+      "id": "m4-excel-functions-reference-q07",
+      "module": "m4",
+      "topic": "stats-rank",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Four branches post EBITDA margins `18%, 22%, 14%, 22%`. What does `=RANK.EQ(18%, B2:B5, 0)` return?",
+      "check": "3",
+      "answer": 3,
+      "unit": "rank",
+      "hint": "Order `0` ranks largest = 1. Two branches tie at 22%, taking ranks 1 and 1.",
+      "solutionSteps": [
+        "Descending order: 22% (rank 1), 22% (rank 1), 18% (rank 3), 14% (rank 4).",
+        "Because two branches tie for 1st, 18% receives rank 3."
+      ],
+      "commonMistake": "Giving 18% rank 2 instead of rank 3 when a tie occurs above it.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 60,
+      "tags": ["rank", "stats"]
+    },
+    {
+      "id": "m4-excel-functions-reference-q08",
+      "module": "m4",
+      "topic": "finance-dates",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A PE fund receives cash flows on 14 Feb 2024, 19 Sep 2024, and 03 May 2026. Which Excel function computes the annualised return accurately?",
+      "options": [
+        "`XIRR`",
+        "`IRR`",
+        "`NPV`",
+        "`RATE`"
+      ],
+      "correctIndex": 0,
+      "hint": "The cash flows fall on irregular calendar dates rather than equal annual intervals.",
+      "solutionSteps": [
+        "XIRR pairs each cash flow with its exact date and discounts using actual/365.",
+        "Plain IRR assumes equal spacing between every entry."
+      ],
+      "commonMistake": "Using IRR on irregular dates, which misstates the annualised return.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["xirr", "finance", "dates"]
+    },
+    {
+      "id": "m4-excel-functions-reference-q09",
+      "module": "m4",
+      "topic": "aggregate-errors",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You want the median of a 200-row column that contains a few `#N/A` cells and has AutoFilter rows hidden, without adding a helper column. Which function handles both in one call?",
+      "options": [
+        "`AGGREGATE` (with option 7: ignore hidden rows and error values)",
+        "`SUBTOTAL` (function_num 9)",
+        "`MEDIAN`",
+        "`SUMPRODUCT`"
+      ],
+      "correctIndex": 0,
+      "hint": "SUBTOTAL skips hidden rows only and fails if an #N/A sits in the range.",
+      "solutionSteps": [
+        "AGGREGATE supports 19 functions including MEDIAN (12) and allows ignoring both hidden rows and errors (option 7).",
+        "Plain MEDIAN and SUBTOTAL propagate #N/A errors."
+      ],
+      "commonMistake": "Picking SUBTOTAL, which cannot compute a median and breaks on #N/A errors.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["aggregate", "subtotal", "errors"]
+    },
+    {
+      "id": "m4-excel-functions-reference-q10",
+      "module": "m4",
+      "topic": "volatile",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which trio of functions is completely **non-volatile** (does not recalculate on unrelated sheet edits)?",
+      "options": [
+        "`INDEX`, `XLOOKUP`, `SUMIFS`",
+        "`OFFSET`, `INDIRECT`, `TODAY`",
+        "`INDEX`, `OFFSET`, `SUMPRODUCT`",
+        "`INDIRECT`, `XLOOKUP`, `NOW`"
+      ],
+      "correctIndex": 0,
+      "hint": "Avoid OFFSET, INDIRECT, TODAY, NOW, and RAND.",
+      "solutionSteps": [
+        "INDEX, XLOOKUP, and SUMIFS only recalculate when their explicit precedent cells change.",
+        "OFFSET, INDIRECT, TODAY, and NOW are volatile."
+      ],
+      "commonMistake": "Thinking INDEX is volatile because it is paired with dynamic lookups.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["volatile", "index", "performance"]
+    }
+  ]
+}

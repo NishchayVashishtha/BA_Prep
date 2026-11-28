@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { PlanDay } from '../lib/types';
 import { useBank } from '../lib/useBank';
 import { eodQuestions } from '../lib/planlib';
@@ -26,6 +26,9 @@ export function EodReview({ date }: { date: string }) {
   const cur = store.eod.find((e) => e.date === date);
   const [f, setF] = useState({ learned: cur?.learned ?? '', formulas: cur?.formulas ?? '', fix: cur?.fix ?? '' });
   const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    if (cur) setF({ learned: cur.learned, formulas: cur.formulas, fix: cur.fix });
+  }, [cur?.ts]);
   return (
     <details className="mt-3 rounded-lg border border-line">
       <summary className="px-3 py-2 text-sm font-semibold">End-of-day review {cur ? '✓ saved' : ''}</summary>

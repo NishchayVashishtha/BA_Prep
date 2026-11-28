@@ -1,0 +1,206 @@
+{
+  "id": "case-10",
+  "title": "Falling profits at a two-wheeler dealer group",
+  "type": "profitability",
+  "priority": "P0",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "days": [10],
+  "prompt": "## Client situation\n\n**SuryaMoto Auto Group** (fictional) operates **12 authorised two-wheeler dealerships and attached service workshops** across Gurugram, Faridabad, Rewari, and Sonipat in NCR/Haryana.\n\nBetween FY24 and FY26, total vehicle unit sales edged up **4.5%** (from 22,000 to 23,000 units) and total revenue held steady around ₹271–₹286 crore. Yet **Net Profit (PAT) plunged 62.5%, from ₹14.40 crore in FY24 to ₹5.40 crore in FY26**.\n\n## The question\n\n**Why did SuryaMoto's net profit fall from ₹14.40 crore to ₹5.40 crore despite higher unit volumes, and what concrete actions can restore PAT above ₹13.5 crore within 12 months?**\n\n- Exhibit 1: P&L and revenue-stream summary (FY24 vs FY26, ₹ cr)\n- Exhibit 2: Vehicle sales volume, ICE vs EV mix, and per-unit gross margin\n- Exhibit 3: Workshop service throughput and after-sales KPIs\n- Exhibit 4: Inventory ageing and floorplan working-capital debt\n\nAsk for exhibits as you test your hypotheses.",
+  "data": [
+    {
+      "title": "Exhibit 1: SuryaMoto Group P&L summary (FY24 vs FY26, ₹ cr)",
+      "columns": ["Line item", "FY24", "FY26", "Change (₹ cr)"],
+      "rows": [
+        ["New vehicle sales revenue", 224.0, 248.5, 24.5],
+        ["Service & spare parts revenue", 36.0, 29.0, -7.0],
+        ["Finance, Insurance (F&I) & accessories revenue", 11.0, 8.0, -3.0],
+        ["Total Revenue", 271.0, 285.5, 14.5],
+        ["New vehicle gross profit", 12.8, 10.55, -2.25],
+        ["Service & spare parts gross profit (45% GM)", 16.2, 13.05, -3.15],
+        ["F&I & accessories gross profit (80% GM)", 8.8, 6.4, -2.4],
+        ["Total Gross Profit", 37.8, 30.0, -7.8],
+        ["Operating expenses (showroom + workshop payroll & rent)", 14.6, 15.8, 1.2],
+        ["EBITDA", 23.2, 14.2, -9.0],
+        ["Depreciation", 2.0, 2.0, 0.0],
+        ["EBIT", 21.2, 12.2, -9.0],
+        ["Floorplan & working-capital interest expense", 2.0, 5.0, 3.0],
+        ["Profit Before Tax (PBT)", 19.2, 7.2, -12.0],
+        ["PAT (25% effective tax rate)", 14.4, 5.4, -9.0]
+      ],
+      "unit": "₹ cr"
+    },
+    {
+      "title": "Exhibit 2: New vehicle volume, ICE vs EV mix and unit margin",
+      "columns": ["Segment", "FY24 units", "FY24 GP/unit (₹)", "FY26 units", "FY26 GP/unit (₹)"],
+      "rows": [
+        ["ICE motorcycles & scooters", 20000, 6000, 16000, 5500],
+        ["Electric two-wheelers (EV)", 2000, 4000, 7000, 2500],
+        ["Total / Blended", 22000, 5818, 23000, 4587]
+      ],
+      "unit": "units / ₹ per unit"
+    },
+    {
+      "title": "Exhibit 3: Workshop & F&I attachment KPIs (12 workshops)",
+      "columns": ["Operational KPI", "FY24", "FY26", "Industry benchmark"],
+      "rows": [
+        ["Paid service throughput per bay per day (6 bays/workshop)", 9.5, 6.8, 9.2],
+        ["Post-warranty customer retention (Year 2+ ICE)", "68%", "52%", "70%"],
+        ["EV annual service visits per vehicle", 1.2, 1.0, "1.8 (with AMC/battery checks)"],
+        ["F&I + accessories attachment on ICE sales", "75%", "72%", "78%"],
+        ["F&I + accessories attachment on EV sales", "65%", "35%", "65%"]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 4: Inventory ageing and floorplan debt (FY24 vs FY26)",
+      "columns": ["Working capital metric", "FY24", "FY26", "Notes"],
+      "rows": [
+        ["Average vehicle inventory days (DIO)", 24, 54, "OEM forced slow-moving 110cc ICE + pre-facelift EV stock"],
+        ["Average floorplan / CC borrowing (₹ cr)", 20.0, 50.0, "10.0% annual interest rate"],
+        ["Stock aged > 45 days (% of closing inventory)", "12%", "44%", "Triggers ₹1,500–₹2,500 retail cash discounts to clear"]
+      ],
+      "unit": "mixed"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "SuryaMoto Auto Group's unit sales grew 4.5% over two years, yet PAT fell 62.5% from ₹14.4 crore to ₹5.4 crore. How will you structure your diagnosis?",
+      "expect": "Uses an auto-dealership profitability tree: Net Profit = Operating Profit across three distinct streams (New Vehicles [low margin], Service & Spares [high margin], F&I/Accessories [highest margin]) minus Showroom/Workshop Opex minus Below-EBITDA Floorplan Interest. States hypothesis that either mix shifted toward lower-margin vehicles/EVs, high-margin after-sales/F&I fell, or inventory financing cost spiked.",
+      "hint": "Don't stop at EBITDA—auto dealers live on after-sales & F&I margins and carry heavy floorplan debt interest."
+    },
+    {
+      "say": "Let's check the P&L by stream first. Here is Exhibit 1.",
+      "reveal": "Exhibit 1: SuryaMoto Group P&L summary (FY24 vs FY26, ₹ cr)",
+      "expect": "Quantifies the exact ₹12.0 cr PBT drop (₹9.0 cr PAT drop): (1) New vehicle GP fell -₹2.25 cr despite +₹24.5 cr revenue; (2) Service & Spares GP dropped -₹3.15 cr (45% GM business shrunk); (3) F&I GP dropped -₹2.40 cr (80% GM); (4) Opex rose +₹1.20 cr; (5) Below-EBITDA floorplan interest surged +₹3.00 cr (from ₹2.0 cr to ₹5.0 cr)! Notes that 46% of the PBT drop comes from after-sales/F&I (-₹5.55 cr) and 25% from interest alone (+₹3.00 cr).",
+      "hint": "Bridge PBT from ₹19.20 cr to ₹7.20 cr across all five lines, noting both gross profit streams and the interest jump below EBIT."
+    },
+    {
+      "say": "Why did New Vehicle gross profit drop ₹2.25 crore while unit sales rose by 1,000 units? Here is Exhibit 2.",
+      "reveal": "Exhibit 2: New vehicle volume, ICE vs EV mix and unit margin",
+      "expect": "Separates mix effect vs margin compression: EV share jumped from 9.1% (2,000 units) to 30.4% (7,000 units), while ICE fell by 4,000 units. Because EVs earn much lower margin (₹2,500 vs ₹5,500 on ICE) and both segments suffered discounting (ICE down ₹500/unit, EV down ₹1,500/unit), blended GP/unit fell 21.2% from ₹5,818 to ₹4,587! Even holding FY24 margins, the shift of 4,000 ICE units to EVs cost margin, plus discounting added the rest.",
+      "hint": "Compute blended GP per unit in FY24 vs FY26 and separate the EV mix shift from the per-unit margin drop."
+    },
+    {
+      "say": "Now examine why Service & Spares and F&I collapsed. Here are Exhibits 3 and 4.",
+      "reveal": "Exhibit 3: Workshop & F&I attachment KPIs (12 workshops)",
+      "expect": "Connects EV transition and operational leakage across Exhibits 3 and 4: (1) EVs visit workshops far less often (1.0 vs 1.8 target) AND Year-2+ ICE retention fell from 68% to 52% due to local multi-brand garages, dropping bay throughput from 9.5 to 6.8/day (-28.4%); (2) EV buyers booked online via OEM portal, slashing F&I/accessories attach from 65% to 35% (-₹2.40 cr GP); (3) DIO jumped from 24 to 54 days (44% stock >45 days), forcing floorplan debt from ₹20 cr to ₹50 cr (+₹3.0 cr interest) and driving heavy distress discounting on aged bikes.",
+      "hint": "Link Exhibit 4's 54-day inventory bloat to BOTH the +₹3.0 cr interest surge AND the ₹500–₹1,500/unit distress discounts in Exhibit 2."
+    },
+    {
+      "say": "Reveal Exhibit 4 as well if not discussed in full, then size a 12-month turnaround plan to bring PAT back above ₹13.5 crore.",
+      "reveal": "Exhibit 4: Inventory ageing and floorplan working-capital debt (FY24 vs FY26)",
+      "expect": "Builds a realistic 12-month PBT bridge from ₹7.20 cr toward ₹18.0+ cr (PAT ₹13.5+ cr): (1) Cut DIO from 54 days back to 27 days by liquidating aged stock and enforcing strict OEM order caps → halves floorplan debt from ₹50 cr to ₹25 cr, saving **₹2.50 cr interest** AND recovering ~₹500/unit less distress discounting on 16k ICE/7k EV (**~₹1.15 cr GP**); (2) Restore workshop bay throughput from 6.8 to 8.8/day via paid-service tele-calling & EV annual battery/AMC packages → **+₹2.70 cr GP**; (3) Raise EV F&I/accessories attach from 35% to 60% via in-showroom insurance/helmet bundles → **+₹1.80 cr GP**; (4) Freeze hiring/renegotiate underperforming showroom leases → **+₹0.80 cr opex**. Total PBT uplift ~₹9–₹11 cr (PBT ~₹16.5–₹18.5 cr, PAT ₹12.4–₹13.9 cr).",
+      "hint": "Quantify at least three levers: inventory/interest reduction, workshop bay recovery, and EV F&I attach recovery."
+    },
+    {
+      "say": "Deliver your 30-second answer-first summary to the promoter.",
+      "expect": "Answer first: SuryaMoto's PAT fell ₹9.0 crore (62.5%) not from weak demand, but from three operational leaks: (1) EV mix shift & aged-stock discounting (-₹2.25 cr vehicle GP), (2) high-margin service & F&I erosion (-₹5.55 cr GP), and (3) a 54-day inventory bloat that added ₹3.0 crore in floorplan interest. Cutting inventory days back to 27, recovering workshop retention, and bundling EV F&I/AMC can restore PAT toward ₹13.5+ crore within 12 months.",
+      "hint": "Lead with the three root causes in ₹ crore, then give the top three turnaround actions."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** Why did SuryaMoto's PAT drop 62.5% (₹14.40 cr → ₹5.40 cr) despite +4.5% unit growth, and how can it recover?\n\n1. **PBT bridge (₹19.20 cr → ₹7.20 cr, -₹12.00 cr total)**\n   - **After-sales & F&I erosion (-₹5.55 cr, 46% of drop):** Service & Spares GP fell **-₹3.15 cr** (45% GM) and F&I/Accessories GP fell **-₹2.40 cr** (80% GM).\n   - **Floorplan interest surge (-₹3.00 cr, 25% of drop):** DIO rose from 24 → 54 days, lifting floorplan debt from ₹20 cr to ₹50 cr at 10% interest.\n   - **New-vehicle margin squeeze (-₹2.25 cr, 19% of drop):** Blended GP/unit dropped 21.2% (₹5,818 → ₹4,587) as EV share tripled (9.1% → 30.4%) and >45-day aged stock triggered discounts.\n   - **Opex creep (-₹1.20 cr, 10% of drop):** Showroom/workshop payroll + rent rose 8.2%.\n2. **12-month turnaround levers (target PBT ≥ ₹18.0 cr / PAT ≥ ₹13.5 cr)**\n   - **Working-capital reset (DIO 54 → 27 days):** Frees ₹25 cr cash, saving **₹2.50 cr/yr interest** and eliminating distress discounting (**+₹1.15 cr GP**).\n   - **Workshop retention & EV AMC:** Recover bay throughput (6.8 → 9.0/day) via Year-2+ ICE outreach and EV battery-health AMCs (**+₹2.90 cr GP**).\n   - **EV F&I + accessories bundling:** Lift EV attach rate from 35% → 65% (**+₹2.10 cr GP**) plus **₹0.80 cr** opex rationalisation.",
+    "math": [
+      {
+        "step": "FY24 vs FY26 unit sales growth (%)",
+        "expr": "pct_change(22000, 23000)",
+        "value": 4.55,
+        "unit": "%"
+      },
+      {
+        "step": "FY24 PAT = (Gross Profit 37.8 − Opex 14.6 − Depr 2.0 − Interest 2.0) × (1 − 25%)",
+        "expr": "(37.8 - 14.6 - 2.0 - 2.0) * 0.75",
+        "value": 14.4,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "FY26 PAT = (Gross Profit 30.0 − Opex 15.8 − Depr 2.0 − Interest 5.0) × (1 − 25%)",
+        "expr": "(30.0 - 15.8 - 2.0 - 5.0) * 0.75",
+        "value": 5.4,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "PAT percentage decline FY24 to FY26",
+        "expr": "pct_change(14.4, 5.4)",
+        "value": -62.5,
+        "unit": "%"
+      },
+      {
+        "step": "FY24 blended new-vehicle gross profit per unit (₹)",
+        "expr": "(20000 * 6000 + 2000 * 4000) / 22000",
+        "value": 5818.18,
+        "unit": "₹/unit"
+      },
+      {
+        "step": "FY26 blended new-vehicle gross profit per unit (₹)",
+        "expr": "(16000 * 5500 + 7000 * 2500) / 23000",
+        "value": 4586.96,
+        "unit": "₹/unit"
+      },
+      {
+        "step": "Share of total ₹12.0 cr PBT decline driven by Service & F&I GP loss (-₹5.55 cr)",
+        "expr": "pct(3.15 + 2.40, 12.0)",
+        "value": 46.25,
+        "unit": "%"
+      },
+      {
+        "step": "Share of total ₹12.0 cr PBT decline driven by higher floorplan interest (+₹3.00 cr)",
+        "expr": "pct(50.0 * 0.10 - 20.0 * 0.10, 12.0)",
+        "value": 25.0,
+        "unit": "%"
+      },
+      {
+        "step": "Workshop throughput drop per bay per day (%)",
+        "expr": "pct_change(9.5, 6.8)",
+        "value": -28.42,
+        "unit": "%"
+      },
+      {
+        "step": "Annual interest saved by cutting floorplan debt from ₹50.0 cr to ₹25.0 cr at 10%",
+        "expr": "(50.0 - 25.0) * 0.10",
+        "value": 2.5,
+        "unit": "₹ cr/yr"
+      },
+      {
+        "step": "Turnaround PAT if PBT recovers by ₹10.80 cr (from ₹7.20 cr to ₹18.00 cr)",
+        "expr": "(7.20 + 2.50 + 1.15 + 2.90 + 2.10 + 0.80 + 1.35) * 0.75",
+        "value": 13.5,
+        "unit": "₹ cr"
+      }
+    ],
+    "recommendation": "**Answer first: SuryaMoto's profit collapse stems from high-margin service/F&I erosion (-₹5.55 crore GP), floorplan interest surging on bloated inventory (+₹3.00 crore), and EV mix/discounting (-₹2.25 crore vehicle GP). Execute a 4-point working-capital and after-sales reset to restore PAT toward ₹13.5 crore.**\n\n- **1. Liquidate aged stock & cap floorplan debt (DIO 54 → 27 days):** Clear the 44% stock aged >45 days, reject slow-moving OEM push allocations, and halve floorplan borrowing from ₹50 crore to ₹25 crore—releasing ₹25 crore cash, saving **₹2.50 crore/year in interest**, and stopping distress discounting (+₹1.15 crore GP).\n- **2. Rebuild workshop bay utilisation (6.8 → 9.0 bikes/bay/day):** Launch Year-2+ ICE service-retention reminders and mandatory EV Annual Maintenance Contracts (battery diagnostics, software, brake/tyre care) to recover ~₹2.90 crore high-margin (45% GM) service GP.\n- **3. Fix EV F&I attachment (35% → 65%):** Train showroom staff to bundle in-house insurance, extended warranty, and helmets on online-booked EV deliveries (+₹2.10 crore GP at 80% GM).\n- **4. Discipline fixed costs:** Pause new showroom expansion and link sales-team incentives to per-unit contribution + F&I attach rather than raw volume."
+  },
+  "scorecard": [
+    {
+      "criterion": "Profitability structuring",
+      "weight": 20,
+      "excellent": "Decomposes dealership economics into 3 distinct revenue/GP streams (Vehicles, Service/Spares, F&I) plus Opex and Floorplan Interest.",
+      "poor": "Treats revenue as homogeneous or ignores below-EBITDA floorplan interest."
+    },
+    {
+      "criterion": "Quantitative root-cause attribution",
+      "weight": 30,
+      "excellent": "Builds the full ₹12.0 cr PBT bridge (-₹5.55 cr Service/F&I, -₹3.00 cr interest, -₹2.25 cr vehicle mix/discounting, -₹1.20 cr opex) and computes blended GP/unit decline (-21.2%).",
+      "poor": "Blames only vehicle margins or misses that Service + F&I + Interest explain 71% of the PBT drop."
+    },
+    {
+      "criterion": "Commercial & operational insight",
+      "weight": 20,
+      "excellent": "Connects EV transition to BOTH lower front-end GP and lower service frequency/online F&I leakage, and links 54-day DIO to both interest and distress discounts.",
+      "poor": "Assumes higher EV sales simply mean 'EVs are bad' without diagnosing F&I attach and inventory ageing."
+    },
+    {
+      "criterion": "Turnaround sizing & practicality",
+      "weight": 15,
+      "excellent": "Quantifies realistic ₹ cr PBT/PAT recovery from DIO reduction, workshop retention/EV AMCs, and F&I bundling.",
+      "poor": "Gives vague advice ('cut costs', 'raise prices') without sizing ₹ impact."
+    },
+    {
+      "criterion": "Communication (answer-first)",
+      "weight": 15,
+      "excellent": "Leads with the three root causes in ₹ crore and a clear 12-month action plan to reach ₹13.5+ cr PAT.",
+      "poor": "Walks chronologically through exhibits without synthesising the core diagnosis upfront."
+    }
+  ]
+}

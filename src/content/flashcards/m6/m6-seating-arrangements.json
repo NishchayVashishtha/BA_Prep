@@ -1,0 +1,86 @@
+{
+  "lesson": "m6-seating-arrangements",
+  "module": "m6",
+  "cards": [
+    {
+      "id": "m6-seating-arrangements-f01",
+      "topic": "Inside vs outside facing",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "In a circular seating arrangement, how do Left and Right map to Clockwise / Anti-clockwise when facing Centre vs Outside?",
+      "back": "Facing Centre (In): Left = Clockwise (+1), Right = Anti-clockwise (-1). Facing Outside (Out): Left = Anti-clockwise (-1), Right = Clockwise (+1)."
+    },
+    {
+      "id": "m6-seating-arrangements-f02",
+      "topic": "Wording traps",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "In 'A sits 2nd to the left of B, who sits opposite C' vs 'A sits 2nd to the left of B and sits opposite C', who sits opposite C?",
+      "back": "'who' binds to the immediately preceding person (B sits opposite C). 'and' binds back to the first subject (A sits opposite C)."
+    },
+    {
+      "id": "m6-seating-arrangements-f03",
+      "topic": "Parallel rows",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When Row 1 faces South and Row 2 faces North on your page, where is Row 1's extreme right end?",
+      "back": "At the viewer's LEFTMOST slot! Facing South flips left and right relative to your page (right = -1 toward column 0, left = +1 toward column N-1)."
+    },
+    {
+      "id": "m6-seating-arrangements-f04",
+      "topic": "Anchor-first workflow",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the right order for placing clues in any seating arrangement puzzle?",
+      "back": "1. Draw the empty skeleton (slots/clock). 2. Place definite anchor clues (ends, exact seats, opposites). 3. Place relative clues linked to anchors. 4. Apply negative clues ('not adjacent') to eliminate branches."
+    },
+    {
+      "id": "m6-seating-arrangements-f05",
+      "topic": "Step distance",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "If A sits '3rd to the right of B', how many people sit strictly between A and B?",
+      "back": "2 people. 'Nth to the left/right' means step distance N, so there are (N - 1) people strictly between them."
+    },
+    {
+      "id": "m6-seating-arrangements-f06",
+      "topic": "Opposite seat formula",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "In an even-numbered circle of N seats numbered 0 to N-1, what slot is opposite slot i, and how many sit between them?",
+      "back": "Opposite slot = (i + N/2) mod N. Strictly between opposite seats lie (N/2 - 1) people on each side (2 for 6 seats, 3 for 8 seats)."
+    },
+    {
+      "id": "m6-seating-arrangements-f07",
+      "topic": "Between vs immediately between",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Does 'A sits between B and C' force A, B, and C to be immediate neighbours?",
+      "back": "No! Unless the clue says 'immediately between' (or 'immediate neighbour of both'), other people may sit between A and B or between A and C."
+    },
+    {
+      "id": "m6-seating-arrangements-f08",
+      "topic": "Case branching",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What should you do when an anchor clue allows two symmetric placements (e.g., an extreme end)?",
+      "back": "Draw Case 1 and Case 2 side by side immediately rather than erasing one sketch repeatedly. Drop the branch that hits a contradiction."
+    },
+    {
+      "id": "m6-seating-arrangements-f09",
+      "topic": "Multi-parameter grids",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you organise clues when a seating puzzle also assigns cities, roles, or teams?",
+      "back": "Attach two stacked rings/rows (Person + Attribute) to the seat map AND keep a small side margin list of pure Person-Attribute links (e.g., 'Chetan = Tax') to snap in together."
+    },
+    {
+      "id": "m6-seating-arrangements-f10",
+      "topic": "Time budget",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What is the target time budget for a 4-question seating arrangement set in an OA?",
+      "back": "About 4 minutes total: ~2.5 minutes to build and verify the diagram, and under 90 seconds to read off all 4 answers."
+    }
+  ]
+}

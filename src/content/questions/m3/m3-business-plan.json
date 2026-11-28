@@ -1,0 +1,456 @@
+{
+  "lesson": "m3-business-plan",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-business-plan-p01",
+      "module": "m3",
+      "topic": "feasibility-vs-plan",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How does a business plan primarily differ from a feasibility study?",
+      "options": [
+        "A feasibility study tests whether a project can and should be done (go/no-go), while a business plan details how to execute it, the operating drivers, and the funding ask.",
+        "A feasibility study covers only marketing, while a business plan covers only legal compliance.",
+        "A business plan is written before any market research, while a feasibility study is written after raising equity.",
+        "They are identical documents with different cover pages."
+      ],
+      "correctIndex": 0,
+      "answer": "A feasibility study tests whether a project can and should be done (go/no-go), while a business plan details how to execute it, the operating drivers, and the funding ask.",
+      "hint": "Think about the sequence: first decide 'whether to proceed', then plan 'how to execute and fund'.",
+      "solutionSteps": [
+        "A feasibility study evaluates technical, market, regulatory, and financial viability to reach a go/no-go verdict.",
+        "Once 'go' is approved, the business plan translates that decision into an operational roadmap, 3-statement projections, and a lender- or investor-facing capital ask."
+      ],
+      "commonMistake": "Treating a feasibility study and a business plan as interchangeable, or writing an execution plan before proving viability.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["business-plan", "feasibility"]
+    },
+    {
+      "id": "m3-business-plan-p02",
+      "module": "m3",
+      "topic": "executive-summary",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which four elements must appear in a strong one-page business plan Executive Summary?",
+      "options": [
+        "Company history, office photos, full tax returns, and competitor bios",
+        "The Ask, the Opportunity, the Proof, and the Headline Numbers",
+        "Legal disclaimers, HR leave policies, vendor invoices, and logo guidelines",
+        "Only a 5-year revenue bar chart without cost or funding details"
+      ],
+      "correctIndex": 1,
+      "answer": "The Ask, the Opportunity, the Proof, and the Headline Numbers",
+      "hint": "Recall the four-block Executive Summary formula that answers why the business deserves capital today.",
+      "solutionSteps": [
+        "A decision-maker needs to see immediately how much capital is sought (the Ask), the problem/market gap (the Opportunity), traction/unit proof (the Proof), and 3–5 year financial outcomes (the Numbers).",
+        "Supporting policies, tax schedules, and lengthy histories belong in later sections or appendices."
+      ],
+      "commonMistake": "Opening the Executive Summary with two paragraphs of generic industry history and hiding the funding ask on page 18.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["executive-summary", "structuring"]
+    },
+    {
+      "id": "m3-business-plan-p03",
+      "module": "m3",
+      "topic": "lender-dscr",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A manufacturing expansion business plan projects Year-1 EBITDA of ₹6.0 crore and cash tax of ₹0.9 crore. Scheduled Year-1 term-loan principal repayment is ₹2.0 crore and interest is ₹1.4 crore. What is the Year-1 Debt Service Coverage Ratio (DSCR)?",
+      "answer": 1.5,
+      "check": "(6.0 - 0.9) / (2.0 + 1.4)",
+      "unit": "x",
+      "hint": "DSCR = (EBITDA − Cash Tax) / (Principal Repayment + Interest Expense).",
+      "solutionSteps": [
+        "Cash flow available for debt service (CFADS) = 6.0 − 0.9 = ₹5.1 crore.",
+        "Total Year-1 debt service = 2.0 + 1.4 = ₹3.4 crore.",
+        "DSCR = 5.1 / 3.4 = 1.50x."
+      ],
+      "commonMistake": "Dividing EBITDA directly by interest only (interest cover) instead of subtracting tax and including principal repayment in the denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["dscr", "lender-plan"]
+    },
+    {
+      "id": "m3-business-plan-p04",
+      "module": "m3",
+      "topic": "audience-framing",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When presenting the same expansion business plan to an Indian commercial bank vs a growth-equity investor, what should you emphasise most for the bank?",
+      "options": [
+        "Five-year unicorn valuation upside and brand-awareness spend",
+        "Downside DSCR resilience, promoter equity contribution, collateral, and working-capital cycle",
+        "Founder vision statements and social-media follower growth",
+        "Ignoring debt repayment schedules to focus on TAM"
+      ],
+      "correctIndex": 1,
+      "answer": "Downside DSCR resilience, promoter equity contribution, collateral, and working-capital cycle",
+      "hint": "Banks have capped upside (interest spread) and care primarily about principal recovery under downside stress.",
+      "solutionSteps": [
+        "Lenders do not share in equity upside; their credit committee tests whether CFADS covers principal and interest even if revenue ramps slower than expected.",
+        "Showing promoter skin-in-the-game, asset coverage, and funded working capital directly addresses lender risk."
+      ],
+      "commonMistake": "Handing a growth-equity hockey-stick pitch focused on TAM to a bank credit committee.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["audience", "credit-analysis"]
+    },
+    {
+      "id": "m3-business-plan-p05",
+      "module": "m3",
+      "topic": "working-capital-trap",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A packaged-foods business plan projects revenue rising by ₹20 crore (from ₹20 crore to ₹40 crore) over 3 years. COGS stays at 60% of revenue, DSO is 54 days, DIO is 40 days, and DPO is 25 days (365-day year). How much incremental Net Working Capital (in ₹ crore, rounded to 2 decimals) is tied up by this ₹20 crore growth?",
+      "data": {
+        "kind": "table",
+        "title": "Working Capital Assumptions",
+        "columns": ["Metric", "Assumption"],
+        "rows": [
+          ["Incremental Revenue", "₹20 crore"],
+          ["COGS % of Revenue", "60%"],
+          ["DSO (on Revenue)", "54 days"],
+          ["DIO (on COGS)", "40 days"],
+          ["DPO (on COGS)", "25 days"]
+        ],
+        "unit": "days / ₹ cr"
+      },
+      "answer": 3.45,
+      "check": "20 * (54/365 + 0.60*(40-25)/365)",
+      "tolerance": 0.02,
+      "unit": "₹ crore",
+      "hint": "Incremental NWC = ΔRevenue × (DSO/365) + ΔCOGS × ((DIO − DPO)/365), where ΔCOGS = 0.60 × 20 = ₹12 crore.",
+      "solutionSteps": [
+        "Incremental Receivables = 20 × (54 / 365) = ₹2.959 crore.",
+        "Incremental Inventory minus Payables = (20 × 0.60) × ((40 − 25) / 365) = 12 × (15 / 365) = ₹0.493 crore.",
+        "Total incremental NWC tied up = 2.959 + 0.493 = ₹3.45 crore."
+      ],
+      "commonMistake": "Applying DIO and DPO to Revenue instead of COGS, or assuming working capital stays flat while revenue doubles.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["working-capital", "cash-flow"]
+    },
+    {
+      "id": "m3-business-plan-p06",
+      "module": "m3",
+      "topic": "gtm-drivers",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A B2B industrial supplier's business plan targets ₹45.0 crore in Year-3 revenue. Historical GTM metrics show each field sales rep handles 25 qualified pitches/year, converts 20% into contracts, and closes an average annual order of ₹30 lakh (₹0.30 crore). How many fully ramped sales reps are required to support ₹45.0 crore?",
+      "answer": 30,
+      "check": "45 / (25 * 0.20 * 0.30)",
+      "unit": "reps",
+      "hint": "First calculate annual revenue closed per rep (pitches × win rate × order size), then divide ₹45.0 crore by that figure.",
+      "solutionSteps": [
+        "Deals closed per rep per year = 25 × 20% = 5 deals.",
+        "Revenue per rep per year = 5 × ₹0.30 crore = ₹1.50 crore.",
+        "Reps required = 45.0 / 1.50 = 30 reps."
+      ],
+      "commonMistake": "Forgetting to convert ₹30 lakh to ₹0.30 crore before dividing into ₹45.0 crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["gtm", "capacity-check"]
+    },
+    {
+      "id": "m3-business-plan-p07",
+      "module": "m3",
+      "topic": "evidence-vs-adjectives",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which Go-To-Market statement meets consulting standards for a business plan?",
+      "options": [
+        "'We will capture 1% of India's massive ₹50,000 crore B2B packaging market via aggressive digital marketing.'",
+        "'Our world-class sales team will build strong partnerships with leading distributors nationwide.'",
+        "'Twenty field reps across four industrial clusters will onboard 4 SME plants per quarter at ₹18 lakh annual contract value, backed by 6-month pilot conversion of 22%.'",
+        "'Revenue will grow exponentially once brand awareness improves.'"
+      ],
+      "correctIndex": 2,
+      "answer": "'Twenty field reps across four industrial clusters will onboard 4 SME plants per quarter at ₹18 lakh annual contract value, backed by 6-month pilot conversion of 22%.'",
+      "hint": "Look for specific unit drivers, geography, throughput, and empirical pilot proof rather than top-down percentages or adjectives.",
+      "solutionSteps": [
+        "Options 1, 2, and 4 rely on top-down wishes ('1% of ₹50,000 cr') or adjectives ('world-class', 'aggressive').",
+        "Option 3 states concrete rep count, quarterly onboarding rate, contract size, and historical pilot conversion."
+      ],
+      "commonMistake": "Using top-down 'we only need 1% of the market' logic instead of bottom-up customer acquisition capacity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["gtm", "evidence"]
+    },
+    {
+      "id": "m3-business-plan-p08",
+      "module": "m3",
+      "topic": "revenue-cagr",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A draft business plan projects revenue growing from ₹15.0 crore in Year 0 to ₹37.5 crore in Year 3. What is the implied 3-year revenue CAGR?",
+      "options": [
+        "25.00%",
+        "35.72%",
+        "50.00%",
+        "83.33%"
+      ],
+      "correctIndex": 1,
+      "answer": "35.72%",
+      "check": "cagr(15, 37.5, 3) * 100",
+      "tolerance": 0.05,
+      "hint": "Use CAGR = (Ending / Beginning)^(1/3) − 1, i.e., (2.5)^(1/3) − 1.",
+      "solutionSteps": [
+        "Ending / Beginning = 37.5 / 15.0 = 2.50.",
+        "CAGR = (2.50)^(1/3) − 1 ≈ 1.3572 − 1 = 35.72%."
+      ],
+      "commonMistake": "Dividing total growth (150%) by 3 years to get 50%, which ignores compounding.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["cagr", "projections"]
+    },
+    {
+      "id": "m3-business-plan-p09",
+      "module": "m3",
+      "topic": "three-statement-flow",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a three-statement business plan model, how should the total equity and debt funding ask be sized?",
+      "options": [
+        "Equal to machinery capex only",
+        "Equal to Year-1 projected revenue",
+        "Equal to the peak cumulative negative cash balance across all forecast months (covering capex, ramp-up losses, and NWC) plus a minimum cash buffer",
+        "Equal to 10% of total addressable market"
+      ],
+      "correctIndex": 2,
+      "answer": "Equal to the peak cumulative negative cash balance across all forecast months (covering capex, ramp-up losses, and NWC) plus a minimum cash buffer",
+      "hint": "The business must survive the deepest point of its cash trough before positive cash flows turn it cash-generative.",
+      "solutionSteps": [
+        "Monthly cash modelling captures upfront capex, operating losses during ramp-up, and working-capital absorption.",
+        "Sizing the ask to cover the peak cumulative cash trough plus an operating buffer prevents mid-project insolvency."
+      ],
+      "commonMistake": "Raising only enough capital for fixed-asset capex and forgetting initial operating losses and working capital.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["funding-ask", "cash-trough"]
+    },
+    {
+      "id": "m3-business-plan-p10",
+      "module": "m3",
+      "topic": "driver-math",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A retail-distribution business plan assumes 1,200 active outlets in Year 2 with average monthly sales of ₹30,000 per outlet. What is the projected Year-2 annual revenue in ₹ crore?",
+      "answer": 43.2,
+      "check": "1200 * 30000 * 12 / 1e7",
+      "unit": "₹ crore",
+      "hint": "Multiply 1,200 outlets × ₹30,000/month × 12 months, then divide by 10^7 (1 crore).",
+      "solutionSteps": [
+        "Monthly revenue = 1,200 × ₹30,000 = ₹3,60,00,000 (₹3.6 crore/month).",
+        "Annual revenue = 3.6 × 12 = ₹43.2 crore."
+      ],
+      "commonMistake": "Forgetting to multiply monthly throughput by 12 months, or miscounting zeroes when converting to ₹ crore.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["driver-model", "units"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-business-plan-q01",
+      "module": "m3",
+      "topic": "executive-summary",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When should you write the Executive Summary of a business plan?",
+      "options": [
+        "First, before building the Excel model, so the model is forced to match your story",
+        "Last, after the operational drivers and 3-statement model are locked, so every number reconciles",
+        "Only if a lender requests an appendix",
+        "Without mentioning the rupee funding ask"
+      ],
+      "correctIndex": 1,
+      "answer": "Last, after the operational drivers and 3-statement model are locked, so every number reconciles",
+      "hint": "Think about preventing cross-document contradictions between Section 1 and the Financial Model.",
+      "solutionSteps": [
+        "Although the Executive Summary sits on page 1, writing it last ensures the ask, revenue targets, EBITDA, and cash breakeven match the final locked Excel model.",
+        "Drafting it first often leaves stale targets in the summary after model assumptions are refined."
+      ],
+      "commonMistake": "Writing the summary first and forgetting to update it after financial projections change.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["executive-summary", "workflow"]
+    },
+    {
+      "id": "m3-business-plan-q02",
+      "module": "m3",
+      "topic": "lender-dscr",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a downside scenario for a plant business plan, Year-1 EBITDA is ₹5.4 crore, cash tax is ₹0.6 crore, term-loan principal due is ₹2.4 crore, and interest is ₹1.6 crore. What is the downside DSCR?",
+      "answer": 1.2,
+      "check": "(5.4 - 0.6) / (2.4 + 1.6)",
+      "unit": "x",
+      "hint": "DSCR = (EBITDA − Cash Tax) / (Principal + Interest).",
+      "solutionSteps": [
+        "CFADS = 5.4 − 0.6 = ₹4.8 crore.",
+        "Total debt service = 2.4 + 1.6 = ₹4.0 crore.",
+        "DSCR = 4.8 / 4.0 = 1.20x."
+      ],
+      "commonMistake": "Omitting scheduled principal repayment from the denominator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["dscr", "downside"]
+    },
+    {
+      "id": "m3-business-plan-q03",
+      "module": "m3",
+      "topic": "hockey-stick-error",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which symptom is the clearest sign of an unsupported 'hockey-stick' business plan?",
+      "options": [
+        "Revenue grows 18% p.a. with matching capex and sales-rep additions",
+        "Gross margin expands slightly due to automated packaging",
+        "Year-3 revenue jumps 4x with flat sales headcount, zero capacity capex, and zero working-capital increase",
+        "The plan includes a 25% downside sensitivity table"
+      ],
+      "correctIndex": 2,
+      "answer": "Year-3 revenue jumps 4x with flat sales headcount, zero capacity capex, and zero working-capital increase",
+      "hint": "Real growth consumes capacity, sales headcount, and working capital.",
+      "solutionSteps": [
+        "A 4x revenue jump requires physical capacity, customer-acquisition resources, and working capital to support higher receivables/inventory.",
+        "Leaving headcount, capex, and NWC flat exposes a disconnected top-down guess."
+      ],
+      "commonMistake": "Looking only at the P&L growth curve without checking the balance sheet and headcount tabs.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["red-flags", "projections"]
+    },
+    {
+      "id": "m3-business-plan-q04",
+      "module": "m3",
+      "topic": "operations-section",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What belongs in the Operations & Team sections of an institutional business plan?",
+      "options": [
+        "Personality adjectives like 'visionary' and 'dynamic'",
+        "Installed plant capacity, shift utilisation, yield loss %, supplier contracts, and headcount linked directly to payroll opex",
+        "Generic motivational quotes on teamwork",
+        "Only the CEO's college degree without middle-management hiring plans"
+      ],
+      "correctIndex": 1,
+      "answer": "Installed plant capacity, shift utilisation, yield loss %, supplier contracts, and headcount linked directly to payroll opex",
+      "hint": "Operations and Team must connect physical delivery limits and hiring directly to the financial model.",
+      "solutionSteps": [
+        "Investors test whether plant capacity and staffing can actually deliver the projected output.",
+        "Linking headcount and shift schedules to the P&L proves operational realism."
+      ],
+      "commonMistake": "Treating the Team section as a resume collage disconnected from the hiring budget.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["operations", "team"]
+    },
+    {
+      "id": "m3-business-plan-q05",
+      "module": "m3",
+      "topic": "working-capital-trap",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A business plan assumes DSO = 45 days, DIO = 35 days, and DPO = 25 days. What is the Cash Conversion Cycle (CCC) in days?",
+      "answer": 55,
+      "check": "ccc(45, 35, 25)",
+      "unit": "days",
+      "hint": "CCC = DSO + DIO − DPO.",
+      "solutionSteps": [
+        "CCC = 45 + 35 − 25 = 55 days.",
+        "Every rupee of sales sits tied up in working capital for 55 days on average."
+      ],
+      "commonMistake": "Adding DPO instead of subtracting DPO.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["ccc", "working-capital"]
+    },
+    {
+      "id": "m3-business-plan-q06",
+      "module": "m3",
+      "topic": "three-statement-flow",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a three-statement business plan, if a new factory is commissioned on April 1 and takes 6 months to reach 70% utilisation, which mistake should you avoid?",
+      "options": [
+        "Modelling a gradual monthly ramp-up curve for volume and fixed overhead absorption",
+        "Modelling 100% capacity utilisation from Day 1 of operations",
+        "Including working-capital build during the first two quarters",
+        "Checking whether cash covers initial operating losses"
+      ],
+      "correctIndex": 1,
+      "answer": "Modelling 100% capacity utilisation from Day 1 of operations",
+      "hint": "New plants face commissioning trials, customer audits, and shift stabilisation.",
+      "solutionSteps": [
+        "Assuming instant 100% utilisation overstates Year-1 EBITDA and hides the early-month cash trough.",
+        "Modelling a realistic ramp-up curve protects credibility with lenders and equity investors."
+      ],
+      "commonMistake": "Using annual averages that ignore Year-1 commissioning lag.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["ramp-up", "modelling"]
+    },
+    {
+      "id": "m3-business-plan-q07",
+      "module": "m3",
+      "topic": "funding-ask",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A new venture requires ₹4.0 crore upfront capex in Month 0, incurs ₹2.5 crore of cumulative operating and working-capital cash burn across Months 1–9 before turning cash-positive, and already holds ₹1.5 crore cash on its opening balance sheet. How much net external funding (in ₹ crore) must be raised to cover the Month-9 cash trough?",
+      "answer": 5,
+      "check": "4.0 + 2.5 - 1.5",
+      "unit": "₹ crore",
+      "hint": "Peak cash outflow = Capex + Operating/NWC deficit; subtract existing cash on hand.",
+      "solutionSteps": [
+        "Total cash needed through Month 9 trough = 4.0 + 2.5 = ₹6.5 crore.",
+        "Less existing cash on hand = 6.5 − 1.5 = ₹5.0 crore net external funding ask."
+      ],
+      "commonMistake": "Raising only ₹4.0 crore for capex (or forgetting to net off existing cash).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["funding-ask", "cash-trough"]
+    },
+    {
+      "id": "m3-business-plan-q08",
+      "module": "m3",
+      "topic": "operations-section",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An existing plant has an installed capacity of 10,000 tonnes/year and currently produces 7,800 tonnes/year. What is its current capacity utilisation (%)?",
+      "answer": 78,
+      "check": "pct(7800, 10000)",
+      "unit": "%",
+      "hint": "Utilisation (%) = (Actual Output / Installed Capacity) × 100.",
+      "solutionSteps": [
+        "Utilisation = (7,800 / 10,000) × 100 = 78.0%.",
+        "Before pitching expansion capex, a business plan should explain how the remaining 22% headroom will be filled."
+      ],
+      "commonMistake": "Projecting 12,000 tonnes of output from a 10,000-tonne plant without scheduling new capex.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 35,
+      "tags": ["operations", "capacity"]
+    }
+  ]
+}

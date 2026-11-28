@@ -1,0 +1,100 @@
+{
+  "lesson": "m4-excel-functions-reference",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-excel-functions-reference-i01",
+      "category": "technical",
+      "question": "Give the exact Excel function you would pick in 10 seconds for each of these five jobs: (1) count distinct customers, (2) weighted average margin, (3) working days between two dates, (4) sum only visible filtered rows, and (5) extract top 3 deals dynamically.",
+      "whatInterviewerIsTesting": "Instant pattern recognition across Excel's 5 functional toolkits without overthinking.",
+      "modelAnswer": "For (1) distinct customers, I use COUNTA wrapping UNIQUE in Excel 365, or a PivotTable Distinct Count in older Excel. For (2) weighted average margin, SUMPRODUCT(sales, margin) divided by SUM(sales). For (3) working days, NETWORKDAYS(start, end, holidays). For (4) visible filtered rows, SUBTOTAL(9, range), or AGGREGATE if the column may hold errors. For (5) top 3 deals dynamically, SORT wrapping FILTER descending, or LARGE(range, 1..3) if only the values are needed.",
+      "followUps": [
+        {
+          "q": "What if the client runs Excel 2016 and does not have UNIQUE?",
+          "a": "I would either insert a PivotTable checking 'Add this data to the Data Model' for Distinct Count, or remove duplicates on a staging tab."
+        },
+        {
+          "q": "Why does SUMPRODUCT fail with #VALUE! sometimes?",
+          "a": "Either the two arrays have different row counts, or one cell inside a multiplied range contains text. Using comma syntax instead of `*` handles text safely when both arrays are numeric."
+        }
+      ],
+      "commonMistakes": [
+        "Saying COUNTIF or SUM when asked for distinct counts or filtered-only sums.",
+        "Forgetting to mention holidays in NETWORKDAYS or version limits for UNIQUE."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-functions-reference-i02",
+      "category": "technical",
+      "question": "Why should you avoid OFFSET and INDIRECT in a multi-tab valuation model, and how do you replace OFFSET?",
+      "whatInterviewerIsTesting": "Understanding of volatile functions, calculation dependency graphs, and clean model engineering.",
+      "modelAnswer": "OFFSET and INDIRECT are volatile functions: Excel cannot determine their precedent cells until calculation runs, so it recalculates them and every downstream cell on every single edit anywhere in the workbook. In a large DCF or comps workbook, that creates lag and makes auditing harder because Trace Precedents cannot see through an INDIRECT string. To replace a dynamic rolling sum built with OFFSET, I use INDEX:INDEX—for example SUM(INDEX(row, col-2):INDEX(row, col))—which is non-volatile and transparent to auditors.",
+      "followUps": [
+        {
+          "q": "Is INDEX itself volatile?",
+          "a": "No. INDEX is non-volatile, though Excel recalculates it on file open when paired inside a range colon expression, which is harmless during normal edits."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming OFFSET gives wrong answers rather than explaining volatility and auditability.",
+        "Being unable to name INDEX:INDEX as the non-volatile substitute."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-functions-reference-i03",
+      "category": "technical",
+      "question": "How do dynamic arrays (FILTER, SORT, UNIQUE) change the way you build a reporting summary, and what breaks them?",
+      "whatInterviewerIsTesting": "Practical Excel 365 fluency and awareness of `#SPILL!` and compatibility pitfalls.",
+      "modelAnswer": "Dynamic arrays let one formula in the top-left cell spill a complete sorted, filtered, or deduplicated list automatically, and downstream formulas reference the full output with the spill operator such as G2#. That eliminates dragging formulas down and forgetting to extend them when new rows arrive. Two things break them: first, any value or Excel Table boundary sitting in the spill path triggers `#SPILL!`; second, older Excel 2016/2019 users see `_xlfn.` errors, so I always confirm the recipient's Excel version first.",
+      "followUps": [
+        {
+          "q": "How do you write an AND condition vs an OR condition inside FILTER?",
+          "a": "Multiply boolean arrays `(cond1)*(cond2)` for AND, and add `(cond1)+(cond2)` for OR—never use the AND() or OR() functions because they collapse the array to one scalar."
+        }
+      ],
+      "commonMistakes": [
+        "Putting a FILTER formula inside a Ctrl+T Excel Table.",
+        "Using AND() instead of `*` inside FILTER."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-functions-reference-i04",
+      "category": "technical",
+      "question": "You inherit an ERP CSV where invoice amounts look like `\" Rs. 1,45,000 \"` and lookups keep returning `#N/A`. Walk me through the exact formula chain to fix it.",
+      "whatInterviewerIsTesting": "Hands-on text-cleaning sequence and why numbers stored as text fail maths and lookups.",
+      "modelAnswer": "First I keep the raw column untouched and build a clean helper column. I strip non-printable characters and spaces with TRIM(CLEAN(cell)), remove `\"Rs.\"` and commas using nested SUBSTITUTE, and wrap the result in VALUE so Excel stores a true numeric value rather than text. If it is a recurring monthly dump, I put these exact steps into Power Query once so future refreshes are one click.",
+      "followUps": [
+        {
+          "q": "How can you tell immediately on screen if a cleaned number is still text?",
+          "a": "Unless alignment was manually forced, text aligns left and numbers align right; `=ISNUMBER(cell)` also returns FALSE for text."
+        }
+      ],
+      "commonMistakes": [
+        "Using TRIM alone without SUBSTITUTE for currency symbols and commas.",
+        "Forgetting VALUE, leaving a numeric string that SUM ignores."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-functions-reference-i05",
+      "category": "case",
+      "question": "A manager asks for a dynamic model that switches between Base, Upside, and Downside assumptions and triggers a ₹15 crore plant overhaul every 4th quarter. Which two functions do you use?",
+      "whatInterviewerIsTesting": "Translating business rules into clean, non-nested Excel building blocks (`CHOOSE` and `MOD`).",
+      "modelAnswer": "For the scenario switch, I put a single scenario flag (1, 2, or 3) on the Assumptions tab and pull the active row with `=CHOOSE($C$2, base_val, upside_val, downside_val)`, which is cleaner and faster to audit than nested IFs. For the periodic overhaul every 4th quarter, I put a numeric period counter 1, 2, 3, ... in the timeline header and write `=IF(MOD(period, 4)=0, overhaul_cost, 0)` so it fires cleanly in Q4, Q8, Q12 without manual hard-coding.",
+      "followUps": [
+        {
+          "q": "What if the overhaul needs to start in Q2 and repeat every 4 quarters (Q2, Q6, Q10)?",
+          "a": "Use `=IF(MOD(period-2, 4)=0, overhaul_cost, 0)` (and guard `period>=2`), which shifts the remainder check cleanly."
+        }
+      ],
+      "commonMistakes": [
+        "Hard-coding the ₹15 crore overhaul manually in Q4, Q8, and Q12 columns.",
+        "Nesting multiple IFs instead of using CHOOSE."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

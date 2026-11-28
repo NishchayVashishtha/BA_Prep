@@ -1,0 +1,94 @@
+{
+  "lesson": "m11-resume-skill-defence",
+  "module": "m11",
+  "questions": [
+    {
+      "id": "m11-resume-skill-defence-i01",
+      "category": "resume",
+      "question": "You list SQL (CTEs, window functions), Python (pandas, NumPy, SciPy), and Power BI (DAX). Walk me through how you would actually use them on a portfolio mandate—and tell me honestly where you used them so far.",
+      "whatInterviewerIsTesting": "Whether your data-tool skills are genuinely understood beyond certificate titles, and whether you state your actual scope honestly without inventing client deployments.",
+      "modelAnswer": "My hands-on exposure so far comes from B.Tech CSE coursework, my Google Data Analytics and Microsoft Power BI certificates, and practice advisory datasets—not live client mandates yet. On a portfolio mandate, I would use SQL with CTEs and window functions (`DENSE_RANK`, `LAG`) to pull clean monthly cohort and revenue series from the warehouse; Python `pandas` and `SciPy` to deduplicate messy transaction logs and run outlier or hypothesis checks; and Power BI with explicit `CALCULATE` measures in a star schema to give Consultants an interactive KPI dashboard.",
+      "followUps": [
+        {
+          "q": "Suppose a SQL LEFT JOIN suddenly dropped companies that had no deals. What probably happened?",
+          "a": "A filter on the right-hand `deals` table was placed in the `WHERE` clause instead of the `ON` clause, filtering out `NULL` rows and effectively turning the query into an `INNER JOIN`."
+        },
+        {
+          "q": "In Power BI, why write explicit DAX measures instead of dragging numeric columns onto visuals?",
+          "a": "Explicit measures guarantee consistent aggregation logic (like gross margin percentages computed as SUM(GP)/SUM(Rev) rather than summing row-level percentages) and support proper filter-context control via `CALCULATE`."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming you ran live client portfolio dashboards when you haven't.",
+        "Failing to separate SQL, Python, and Power BI into distinct analytical steps."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m11-resume-skill-defence-i02",
+      "category": "technical",
+      "question": "You have Working Capital, Unit Economics, and Customer LTV on your resume. Suppose a fictional firm grows revenue 30% YoY, yet cash falls sharply. How do those three concepts help diagnose it?",
+      "whatInterviewerIsTesting": "Whether you connect accounting/unit-economic definitions into a practical commercial diagnosis rather than reciting isolated formulas.",
+      "modelAnswer": "I would test two paths immediately. First, **working capital**: if DSO (receivables days) or DIO (inventory days) expanded faster than DPO, cash is trapped in unpaid invoices or unsold stock even though P&L revenue looks strong—so I check the Cash Conversion Cycle ($DIO + DSO - DPO$). Second, **unit economics and LTV**: if the firm bought that 30% growth via heavy discounts or high CAC with negative contribution margin or slow CAC payback, each new customer drains cash upfront while churning before LTV covers CAC.",
+      "followUps": [
+        {
+          "q": "If a subscription company's LTV is calculated as ARPU divided by churn, what is wrong?",
+          "a": "It omits Gross Margin percentage. Using raw revenue instead of gross profit ignores variable delivery costs and overstates how much cash is actually available to recover CAC."
+        },
+        {
+          "q": "What is one flaw in CCC if you only look at March 31 balance-sheet numbers?",
+          "a": "Year-end snapshots can be skewed by seasonality or window dressing. Using average inventory, receivables, and payables across the period gives a truer picture."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to multiply ARPU by gross margin in LTV.",
+        "Only checking P&L expenses and ignoring balance-sheet receivables/inventory."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m11-resume-skill-defence-i03",
+      "category": "resume",
+      "question": "You list Excel (modelling, pivots, lookups) and PowerPoint (executive decks). How do you ensure a Consultant can trust your Excel model and your deck under tight deadlines?",
+      "whatInterviewerIsTesting": "Modelling discipline, error-checking habits, and executive communication maturity—specifically tied to JD requirements.",
+      "modelAnswer": "In Excel, I separate hardcoded inputs from formulas, use `XLOOKUP` or `INDEX-MATCH` instead of `VLOOKUP` so column inserts cannot break references, and build explicit reconciliation checks such as `Assets - (Liabilities + Equity) = 0`. In PowerPoint—building on stakeholder communication from my Rannlab UI/UX internship and consulting slide practice—I lead every slide with a one-line Pyramid action title, keep one clean chart or compact table per slide, and verify every chart label against the underlying Excel tab before sending.",
+      "followUps": [
+        {
+          "q": "What is the first thing you check if a balance sheet model is out of balance by ₹12 crore?",
+          "a": "Check whether the difference equals a single line item (like depreciation, dividends, or change in working capital), verify signs in the cash flow statement, and check that no formula was overwritten by a hardcode."
+        },
+        {
+          "q": "Why avoid descriptive titles like 'Quarterly Margin Overview'?",
+          "a": "Descriptive titles force a busy Consultant or client to figure out the conclusion themselves. An action title like 'Gross margin fell 220 bps in Q3 driven by North region discounting' gives the answer first."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'I double-check by eyeballing the numbers' instead of naming structural reconciliation checks.",
+        "Writing topic titles instead of takeaway titles on PowerPoint slides."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m11-resume-skill-defence-i04",
+      "category": "technical",
+      "question": "How do you defend Prompt Engineering, Peer Benchmarking, Feasibility & RCA, and KPI Monitoring together without sounding like you just copied keywords from the JD?",
+      "whatInterviewerIsTesting": "Coherence across consulting/advisory concepts and responsible AI judgement.",
+      "modelAnswer": "They form one logical workflow. **KPI monitoring** and **financial/operating data analysis** spot an anomaly early—for example, rising churn or falling margin. **Peer benchmarking** checks median-adjusted comparables to see if it is sector-wide or internal. If internal, **root-cause analysis (RCA)** isolates the driver via a MECE tree, and a **feasibility study** tests the NPV, demand, and operational viability of the proposed fix. Across that workflow, **prompt engineering**—from my Vanderbilt certificate—helps me draft research outlines, cleaning scripts, or slide structures faster, while keeping confidential data out of public tools and verifying every number manually.",
+      "followUps": [
+        {
+          "q": "Give a concrete guardrail you follow when using AI for financial research.",
+          "a": "Never accept an AI-quoted figure or ratio without tracing it back to a primary filing or testing a formula on a small hand-computed numeric check."
+        },
+        {
+          "q": "Why not just use the peer average in benchmarking?",
+          "a": "One extreme outlier distorts the arithmetic mean; the median and interquartile range show where the typical comparable peer actually sits."
+        }
+      ],
+      "commonMistakes": [
+        "Explaining each term in isolation without showing how they support client decisions.",
+        "Failing to mention confidentiality or manual verification for AI."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

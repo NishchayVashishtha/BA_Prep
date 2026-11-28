@@ -1,0 +1,86 @@
+{
+  "lesson": "m3-due-diligence-financial",
+  "module": "m3",
+  "cards": [
+    {
+      "id": "m3-due-diligence-financial-f01",
+      "topic": "fdd-purpose",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the 3 core objectives of Financial Due Diligence (FDD)?",
+      "back": "1) Confirm what you are buying (earnings and cash quality), 2) Price it accurately (QoE, Net Debt, NWC Peg), and 3) Identify deal-breakers before signing."
+    },
+    {
+      "id": "m3-due-diligence-financial-f02",
+      "topic": "deal-pricing",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Write the Cash-Free Debt-Free (CFDF) Equity Purchase Price equation.",
+      "back": "Equity Purchase Price = (Normalised EBITDA × Multiple) - Adjusted Net Debt + (Closing NWC - NWC Peg)."
+    },
+    {
+      "id": "m3-due-diligence-financial-f03",
+      "topic": "qoe",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the 4 main categories of Quality of Earnings (QoE) adjustments?",
+      "back": "1) Non-recurring gains (-), 2) Non-recurring expenses (+), 3) Owner/related-party distortions (+/-), and 4) Run-rate/annualisation or accounting policy corrections (+/-)."
+    },
+    {
+      "id": "m3-due-diligence-financial-f04",
+      "topic": "qoe",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When should you reject a management 'one-off' expense add-back?",
+      "back": "When similar expenses (such as bad-debt write-offs, legal settlements, or restructuring) recur across multiple consecutive years—making them a normal cost of business."
+    },
+    {
+      "id": "m3-due-diligence-financial-f05",
+      "topic": "net-debt",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Name 5 common debt-like items and 1 cash-like trap in Indian FDD.",
+      "back": "Debt-like: 1) Ind AS 116 lease liabilities, 2) Unfunded gratuity/leave encashment, 3) Crystallised GST/income-tax/PF demands, 4) Stretched overdue trade payables, 5) Unpaid earn-outs or declared dividends. Cash trap: margin-money escrow or store till cash (not unrestricted)."
+    },
+    {
+      "id": "m3-due-diligence-financial-f06",
+      "topic": "nwc-peg",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How is Operating NWC defined for an FDD Peg, and what happens if Closing NWC < Peg?",
+      "back": "Operating NWC = (AR + Inventory + Other Operating CA) - (AP + Other Operating CL), excluding cash and debt. If Closing NWC < Peg, the Equity Purchase Price is reduced rupee-for-rupee."
+    },
+    {
+      "id": "m3-due-diligence-financial-f07",
+      "topic": "closing-mechanisms",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Compare Completion Accounts vs Locked Box pricing mechanisms.",
+      "back": "Completion Accounts true up Net Debt and NWC after closing; Locked Box fixes equity price at signing using an earlier historical balance sheet protected by strict anti-leakage covenants."
+    },
+    {
+      "id": "m3-due-diligence-financial-f08",
+      "topic": "proof-of-cash",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you compute Implied Cash Collections in a Proof of Revenue check?",
+      "back": "Implied Cash Collections = Opening Trade Receivables + Reported Sales - Closing Trade Receivables. Any large shortfall vs verified bank receipts signals uncollectible, cut-off, or fictitious sales."
+    },
+    {
+      "id": "m3-due-diligence-financial-f09",
+      "topic": "deal-pricing",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "At a 9x EV/EBITDA multiple, compare the Equity Price impact of a ₹2 cr QoE cut vs a ₹2 cr NWC shortfall.",
+      "back": "A ₹2 cr QoE EBITDA cut reduces Equity Price by ₹18 cr (9x multiple), whereas a ₹2 cr NWC shortfall reduces Equity Price by ₹2 cr (1x rupee-for-rupee)."
+    },
+    {
+      "id": "m3-due-diligence-financial-f10",
+      "topic": "data-room",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are your first 5 data-room requests on Day 1 of an FDD engagement?",
+      "back": "1) 3-yr + LTM monthly trial balance & P&L, 2) Bank statements + GSTR-1/3B filings, 3) Monthly NWC & AR/Inventory/AP ageing, 4) Debt, lease & tax/litigation schedules, 5) Related-party & promoter compensation register."
+    }
+  ]
+}

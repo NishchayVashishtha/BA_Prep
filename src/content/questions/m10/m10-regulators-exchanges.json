@@ -1,0 +1,437 @@
+{
+  "lesson": "m10-regulators-exchanges",
+  "module": "m10",
+  "practice": [
+    {
+      "id": "m10-regulators-exchanges-p01",
+      "module": "m10",
+      "topic": "regulators",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A fintech startup wants to launch an equity mutual fund scheme and list an Alternative Investment Fund (AIF) in India. Which regulator oversees both?",
+      "options": [
+        "RBI",
+        "SEBI",
+        "IRDAI",
+        "MCA"
+      ],
+      "correctIndex": 1,
+      "hint": "Mutual funds, AIFs, stock exchanges, and listed equity offerings are securities markets.",
+      "solutionSteps": [
+        "SEBI (Securities and Exchange Board of India) regulates capital markets, including mutual funds, AIFs, brokers, and stock exchanges.",
+        "RBI regulates banks, NBFCs, and payment systems; IRDAI regulates insurance; MCA administers company law."
+      ],
+      "commonMistake": "Confusing RBI's oversight of NBFCs/payments with SEBI's oversight of mutual funds and capital-market intermediaries.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["sebi", "regulators"]
+    },
+    {
+      "id": "m10-regulators-exchanges-p02",
+      "module": "m10",
+      "topic": "crr-vs-slr",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the key financial difference between Cash Reserve Ratio (CRR) and Statutory Liquidity Ratio (SLR) for an Indian commercial bank?",
+      "options": [
+        "CRR is parked as cash with RBI earning **0% interest**, whereas SLR is held in approved liquid securities (such as G-Secs) that **earn interest**",
+        "SLR earns 0% interest while CRR earns the Repo rate",
+        "Both CRR and SLR are paid directly to SEBI",
+        "SLR applies only to NBFCs while CRR applies only to stockbrokers"
+      ],
+      "correctIndex": 0,
+      "hint": "Remember the C in CRR stands for Cash (with RBI, zero return), while S in SLR stands for Statutory Liquidity (government bonds).",
+      "solutionSteps": [
+        "Under CRR, banks hold a share of NDTL in cash balances with RBI, earning no interest.",
+        "Under SLR, banks hold a share of NDTL in cash, gold, or unencumbered approved securities (mostly Government of India bonds), which earn coupon/yield."
+      ],
+      "commonMistake": "Assuming banks earn the repo rate on CRR balances.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["rbi", "crr", "slr"]
+    },
+    {
+      "id": "m10-regulators-exchanges-p03",
+      "module": "m10",
+      "topic": "crr-slr-math",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "*(Illustrative)* A bank holds ₹25,000 crore in Net Demand and Time Liabilities (NDTL). Assuming an illustrative CRR of 4.0% and SLR of 18.0%, how much money (in ₹ crore) is pre-empted by CRR + SLR combined?",
+      "answer": 5500,
+      "check": "25000*(0.04+0.18)",
+      "unit": "₹ cr",
+      "hint": "Add the two percentages `(4% + 18%)` and multiply by ₹25,000 crore.",
+      "solutionSteps": [
+        "CRR = `25000 * 0.04 = 1000` crore; SLR = `25000 * 0.18 = 4500` crore.",
+        "Total pre-empted = `1000 + 4500 = 5500` crore (22% of NDTL)."
+      ],
+      "commonMistake": "Applying SLR sequentially on `(NDTL - CRR)` instead of applying both percentages to total NDTL.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["crr", "slr", "arithmetic"]
+    },
+    {
+      "id": "m10-regulators-exchanges-p04",
+      "module": "m10",
+      "topic": "free-float-index",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "*(Illustrative)* An index has only two stocks. Stock X has total market cap ₹40,000 crore and 40% free float. Stock Y has total market cap ₹30,000 crore and 80% free float. Using free-float market-cap weighting, what is Stock Y's index weight (in %, rounded to 2 decimals)?",
+      "answer": 60,
+      "check": "(30000*0.8)/(40000*0.4+30000*0.8)*100",
+      "unit": "%",
+      "hint": "Free-float cap = `Total Cap * Free-Float %`. Divide Stock Y's free-float cap by total index free-float cap.",
+      "solutionSteps": [
+        "Stock X free-float cap = `40000 * 0.40 = 16000` crore.",
+        "Stock Y free-float cap = `30000 * 0.80 = 24000` crore.",
+        "Total free-float cap = `16000 + 24000 = 40000` crore; Stock Y weight = `24000 / 40000 * 100 = 60.0%`."
+      ],
+      "commonMistake": "Using total market cap (`30000 / 70000 = 42.86%`) instead of free-float market cap.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["nifty", "sensex", "free-float"]
+    },
+    {
+      "id": "m10-regulators-exchanges-p05",
+      "module": "m10",
+      "topic": "laf-corridor",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the RBI's Liquidity Adjustment Facility (LAF) corridor, which facility acts as the **ceiling** (emergency overnight borrowing rate for banks) and which acts as the **floor** (rate at which banks park surplus funds without collateral)?",
+      "options": [
+        "Ceiling: **MSF** (Marginal Standing Facility); Floor: **SDF** (Standing Deposit Facility)",
+        "Ceiling: **SDF**; Floor: **MSF**",
+        "Ceiling: **CRR**; Floor: **SLR**",
+        "Ceiling: **Repo Rate**; Floor: **MSF**"
+      ],
+      "correctIndex": 0,
+      "hint": "Banks pay a penalty rate above Repo to borrow in emergencies (MSF), and earn slightly below Repo to park excess cash (SDF).",
+      "solutionSteps": [
+        "MSF sits above the Policy Repo Rate as the upper bound (ceiling) of the overnight corridor.",
+        "SDF sits below the Policy Repo Rate as the uncollateralised floor for absorbing excess bank liquidity."
+      ],
+      "commonMistake": "Swapping MSF and SDF, or forgetting that SDF replaced fixed-rate reverse repo as the effective corridor floor.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["rbi", "laf", "msf", "sdf"]
+    },
+    {
+      "id": "m10-regulators-exchanges-p06",
+      "module": "m10",
+      "topic": "nbfc-nim-transmission",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "*(Illustrative)* A vehicle-finance NBFC holds ₹1,000 crore of **fixed-rate** loans earning 14.0%, funded by ₹800 crore of debt (50% floating bank loans, 50% fixed bonds) at 9.0% average cost and ₹200 crore of equity. If RBI cuts the repo rate by 50 bps (`0.50%`) and floating debt cost drops by the full 50 bps while asset yields stay fixed, what is the new Net Interest Margin (NIM = NII / ₹1,000 cr loans, in %)?",
+      "answer": 7,
+      "check": "(1000*0.14 - (800*0.09 - 800*0.5*0.005))/1000*100",
+      "unit": "%",
+      "hint": "Floating debt = `₹400 cr`; 50 bps savings = `₹2 cr`. Subtract ₹2 cr from initial interest expense (`₹72 cr`), then compute `(140 - 70) / 1000 * 100`.",
+      "solutionSteps": [
+        "Interest income = `1000 * 14.0% = 140` crore; initial interest expense = `800 * 9.0% = 72` crore.",
+        "Floating debt = `800 * 50% = 400` crore. Rate cut saves `400 * 0.005 = 2.0` crore, lowering expense to `70` crore.",
+        "New NII = `140 - 70 = 70` crore; new NIM = `70 / 1000 * 100 = 7.0%`."
+      ],
+      "commonMistake": "Applying the 50 bps cut to all ₹800 crore of debt instead of only the 50% floating portion, or forgetting fixed loans do not reprice down immediately.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["nbfc", "nim", "repo"]
+    },
+    {
+      "id": "m10-regulators-exchanges-p07",
+      "module": "m10",
+      "topic": "nbfc-floating-assets",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Suppose an affordable housing finance company (HFC) lends mostly at **floating** rates linked to an external benchmark, while 70% of its borrowings are **fixed-rate** 3-year NCDs. What happens to its NIM immediately after a 50 bps RBI repo rate cut?",
+      "options": [
+        "NIM **expands** immediately because liabilities drop faster than assets",
+        "NIM **compresses** in the short run because floating loan yields reset downward faster than fixed-rate NCD liabilities",
+        "NIM never changes when an HFC has fixed-rate NCDs",
+        "Debt automatically converts to equity"
+      ],
+      "correctIndex": 1,
+      "hint": "Ask: which side of the balance sheet reprices first—assets or liabilities?",
+      "solutionSteps": [
+        "Floating-rate loans reprice downward quickly after a repo cut, reducing interest income.",
+        "Fixed-rate 3-year NCDs remain locked at the old higher coupon until maturity, so interest expense does not drop right away—compressing NIM in the near term."
+      ],
+      "commonMistake": "Blindly reciting 'rate cut = higher margins for all NBFCs' without checking the fixed/floating mix on both sides.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["nbfc", "nim", "repricing"]
+    },
+    {
+      "id": "m10-regulators-exchanges-p08",
+      "module": "m10",
+      "topic": "nse-bse",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which statement accurately compares India's two main stock exchanges, NSE and BSE?",
+      "options": [
+        "BSE's flagship Sensex tracks **30** stocks while NSE's Nifty 50 tracks **50** stocks; NSE handles the dominant share of Indian equity derivatives and cash-market turnover",
+        "NSE tracks 30 stocks while BSE tracks 50 stocks",
+        "BSE is regulated by RBI while NSE is regulated by SEBI",
+        "Sensex is price-weighted like the Dow Jones while Nifty 50 is equal-weighted"
+      ],
+      "correctIndex": 0,
+      "hint": "Both Sensex (30) and Nifty 50 (50) use free-float market-cap weighting and are regulated by SEBI.",
+      "solutionSteps": [
+        "BSE (founded 1875) has the 30-stock Sensex; NSE has the 50-stock Nifty 50.",
+        "Both indices use free-float market-cap weighting, and both exchanges operate under SEBI regulation."
+      ],
+      "commonMistake": "Thinking Sensex is price-weighted or that NSE and BSE fall under different regulators.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["nse", "bse", "indices"]
+    },
+    {
+      "id": "m10-regulators-exchanges-p09",
+      "module": "m10",
+      "topic": "market-participants",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "During a month when US bond yields spike and FPIs sell ₹35,000 crore of Indian equities, Nifty 50 stays flat because Indian mutual funds and insurers buy ₹38,000 crore. Which group represents those domestic buyers?",
+      "options": [
+        "DIIs (Domestic Institutional Investors)",
+        "FPIs (Foreign Portfolio Investors)",
+        "Only RBI open-market operations",
+        "Sovereign Wealth Funds"
+      ],
+      "correctIndex": 0,
+      "hint": "Mutual funds (SIPs), domestic insurers, and Indian banks investing in equities are grouped under DIIs.",
+      "solutionSteps": [
+        "DIIs encompass domestic mutual funds, insurance companies, banks, and pension funds.",
+        "Steady monthly retail SIP inflows into mutual funds have made DIIs a major counterweight to FPI outflows."
+      ],
+      "commonMistake": "Confusing FPIs (foreign portfolio investors buying listed shares) with FDI (long-term foreign direct investment into operating control).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["fpi", "dii"]
+    },
+    {
+      "id": "m10-regulators-exchanges-p10",
+      "module": "m10",
+      "topic": "settlement-and-crr-impact",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "*(Illustrative)* If the RBI cuts CRR by 50 bps (`0.50%`) across a banking system with ₹200 lakh crore of NDTL, how much primary liquidity (in ₹ lakh crore) is released immediately into the banking system?",
+      "answer": 1,
+      "check": "200*0.005",
+      "unit": "₹ lakh cr",
+      "hint": "50 bps = `0.005`. Multiply `200 * 0.005`.",
+      "solutionSteps": [
+        "A 50 bps (`0.50%`) reduction in CRR frees `0.005` of NDTL from zero-interest RBI reserves.",
+        "`200 * 0.005 = 1.0` lakh crore of primary liquidity released."
+      ],
+      "commonMistake": "Multiplying by `0.05` (5%) instead of `0.005` (0.50%), overstating the liquidity release by 10x.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["crr", "liquidity"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m10-regulators-exchanges-q01",
+      "module": "m10",
+      "topic": "regulators-mapping",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which Indian authority regulates Non-Banking Financial Companies (NBFCs) and payment systems such as UPI oversight?",
+      "options": [
+        "SEBI",
+        "RBI",
+        "MCA",
+        "IRDAI"
+      ],
+      "correctIndex": 1,
+      "hint": "Credit intermediation (banks, NBFCs) and payment/settlement systems fall under the central bank.",
+      "solutionSteps": [
+        "RBI regulates scheduled commercial banks, NBFCs, and payment systems (overseeing NPCI/UPI).",
+        "SEBI regulates securities and listed capital markets."
+      ],
+      "commonMistake": "Assuming NBFCs are regulated by MCA alone (MCA handles corporate registration, while RBI licenses and regulates financial operations of NBFCs).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["rbi", "nbfc"]
+    },
+    {
+      "id": "m10-regulators-exchanges-q02",
+      "module": "m10",
+      "topic": "repo-definition",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does the **Policy Repo Rate** directly measure?",
+      "options": [
+        "The rate at which commercial banks borrow short-term funds from the RBI against eligible government securities",
+        "The fixed deposit rate RBI pays to retail citizens",
+        "The corporate income tax rate on Indian banks",
+        "The dividend yield on the Nifty 50 index"
+      ],
+      "correctIndex": 0,
+      "hint": "Repo = Repurchase Agreement (banks sell G-Secs to RBI with an agreement to buy them back overnight/short-term).",
+      "solutionSteps": [
+        "Under a repo transaction, banks pledge eligible securities to borrow short-term liquidity from the RBI at the Policy Repo Rate.",
+        "It serves as the primary anchor for interest rates across the Indian economy."
+      ],
+      "commonMistake": "Confusing the Repo Rate (RBI lending to banks) with the Reverse Repo / SDF rate (RBI absorbing cash from banks).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["repo", "rbi"]
+    },
+    {
+      "id": "m10-regulators-exchanges-q03",
+      "module": "m10",
+      "topic": "free-float-logic",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Company A and Company B both have a total market cap of ₹50,000 crore. Company A has 75% promoter holding; Company B has 20% promoter holding. Why does Company B carry a **much larger weight** in Nifty 50?",
+      "options": [
+        "Nifty 50 is weighted by **free-float market cap** (excluding locked-in promoter/strategic shares), so B's 80% free float gives ₹40,000 cr vs A's ₹12,500 cr",
+        "Nifty 50 weights companies by annual revenue",
+        "Promoter shares count double in Sensex and zero in Nifty",
+        "Company B has a lower share price"
+      ],
+      "correctIndex": 0,
+      "hint": "Free float = `100% - non-public/promoter locked-in holdings`.",
+      "solutionSteps": [
+        "Company A's free float is `25%` -> `₹12,500 cr`.",
+        "Company B's free float is `80%` -> `₹40,000 cr`—more than 3x Company A's index weight."
+      ],
+      "commonMistake": "Assuming two companies with identical total market caps have identical Nifty 50 weights.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["nifty", "free-float"]
+    },
+    {
+      "id": "m10-regulators-exchanges-q04",
+      "module": "m10",
+      "topic": "settlement-cycle",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "You buy 100 shares of a listed company on NSE/BSE on Monday (a normal trading day). Under India's standard equity cash-market settlement cycle, when do the shares and funds settle?",
+      "options": [
+        "T+1 (Tuesday — one business day after the trade)",
+        "T+3 (Thursday)",
+        "T+5 (the next Monday)",
+        "Only at calendar month-end"
+      ],
+      "correctIndex": 0,
+      "hint": "India transitioned all listed equities to one-business-day settlement ahead of most global markets (and SEBI has also piloted T+0 for select stocks).",
+      "solutionSteps": [
+        "India's standard equity cash-market settlement cycle is **T+1** (trade date plus one business day).",
+        "Always check `sebi.gov.in` for updates on optional T+0 / instant settlement rollouts."
+      ],
+      "commonMistake": "Quoting the legacy T+2 cycle that was phased out in 2023.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["settlement", "sebi"]
+    },
+    {
+      "id": "m10-regulators-exchanges-q05",
+      "module": "m10",
+      "topic": "bps-arithmetic",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "*(Illustrative)* An Indian corporate bond yield moves from 7.45% to 7.80%. By how many **basis points (bps)** did the yield rise?",
+      "answer": 35,
+      "check": "round((7.80-7.45)*100, 4)",
+      "unit": "bps",
+      "hint": "1 percentage point = 100 bps, so multiply the percentage-point change by 100.",
+      "solutionSteps": [
+        "Yield change = `7.80% - 7.45% = 0.35%`.",
+        "In basis points: `0.35 * 100 = 35` bps."
+      ],
+      "commonMistake": "Confusing 0.35% with 3.5 bps instead of 35 bps.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["bps", "yields"]
+    },
+    {
+      "id": "m10-regulators-exchanges-q06",
+      "module": "m10",
+      "topic": "nbfc-nim-math",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "*(Illustrative)* An MSME NBFC has ₹500 crore of **fixed-rate** loans earning 16.0%, funded by ₹400 crore of debt (75% floating, 25% fixed) at 10.0% average cost. If RBI cuts rates by 100 bps (`1.00%`) with 100% pass-through on floating debt and zero immediate change on fixed loans, what is the new Net Interest Income (NII, in ₹ crore)?",
+      "answer": 43,
+      "check": "500*0.16 - (400*0.10 - 400*0.75*0.01)",
+      "unit": "₹ cr",
+      "hint": "Floating debt = `₹300 cr`; 100 bps cut saves `₹3 cr` in interest expense.",
+      "solutionSteps": [
+        "Interest income = `500 * 16.0% = 80` crore.",
+        "Initial interest expense = `400 * 10.0% = 40` crore. Floating debt = `400 * 75% = 300` crore.",
+        "100 bps cut reduces expense by `300 * 1.0% = 3` crore to `37` crore. New NII = `80 - 37 = 43` crore."
+      ],
+      "commonMistake": "Subtracting `1%` from all ₹400 crore of debt instead of only the ₹300 crore floating debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 120,
+      "tags": ["nbfc", "nim"]
+    },
+    {
+      "id": "m10-regulators-exchanges-q07",
+      "module": "m10",
+      "topic": "mca-role",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Where would a Preferred Square Business Analyst look for the statutory annual financial filings (AOC-4 / MGT-7) and Ind AS applicability rules of an **unlisted** Indian private company?",
+      "options": [
+        "Ministry of Corporate Affairs (MCA) portal",
+        "NSE website",
+        "IRDAI portal",
+        "DGFT portal"
+      ],
+      "correctIndex": 0,
+      "hint": "Unlisted private companies do not file on NSE/BSE, but every Indian company files with the Registrar of Companies under MCA.",
+      "solutionSteps": [
+        "All Indian companies (listed and unlisted) register and file statutory accounts under the Companies Act with the **MCA** (Registrar of Companies).",
+        "Stock exchanges (NSE/BSE) hold quarterly/annual disclosures only for listed companies."
+      ],
+      "commonMistake": "Looking on NSE/BSE for financial statements of private unlisted startups.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["mca", "diligence"]
+    },
+    {
+      "id": "m10-regulators-exchanges-q08",
+      "module": "m10",
+      "topic": "bond-price-yield",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When RBI cuts policy interest rates and 10-year G-Sec yields **fall**, what happens to the market price of existing fixed-coupon government bonds held in a bank's SLR/treasury book?",
+      "options": [
+        "Bond prices **rise** (producing treasury mark-to-market gains for banks)",
+        "Bond prices **fall** in lockstep with yields",
+        "Bond prices stay unchanged because coupons are fixed",
+        "Bonds automatically mature early"
+      ],
+      "correctIndex": 0,
+      "hint": "Bond price and market yield move inversely.",
+      "solutionSteps": [
+        "An existing bond locked at an older, higher fixed coupon becomes more valuable when newly issued bonds offer lower yields.",
+        "Hence falling yields raise bond prices, boosting banks' treasury profits."
+      ],
+      "commonMistake": "Thinking falling yields hurt existing bond prices.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["bonds", "yields", "slr"]
+    }
+  ]
+}

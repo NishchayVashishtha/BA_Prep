@@ -1,0 +1,262 @@
+{
+  "id": "case-05",
+  "title": "Acquiring a competitor: a mid-size logistics deal",
+  "type": "M&A",
+  "priority": "P0",
+  "difficulty": "hard",
+  "estimatedMinutes": 20,
+  "days": [8],
+  "prompt": "## Client situation\n\nVayuPath Logistics Ltd (fictional) is a listed Gurugram-based surface-express and B2B part-truckload carrier. Its Board is evaluating a **100% acquisition of GatiSetu Freight Pvt Ltd** (fictional), a Pune-based mid-size B2B logistics operator strong in West and South India.\n\nThe seller is asking for an **Enterprise Value (EV) of ₹360.0 crore** on a cash-free, debt-free basis.\n\n## Deal & financing terms\n\n- GatiSetu carries **₹45.0 crore of debt** and **₹15.0 crore of cash** on its balance sheet. Implied equity purchase price is ₹330.0 crore, and total net cash outlay at close (including ₹30.0 crore net debt payoff) is **₹360.0 crore**.\n- VayuPath proposes to fund the ₹360.0 crore outlay using **₹300.0 crore of new term debt at 9.0% pre-tax interest** and **₹60.0 crore of existing cash** (currently earning **6.0% pre-tax** treasury yield).\n- Corporate tax rate for both companies is **25.0%**; VayuPath's **WACC is 11.0%**.\n\n## The question\n\n**Should VayuPath Logistics acquire GatiSetu Freight at ₹360.0 crore EV? Evaluate valuation, Year-2 EPS accretion/dilution, ROIC vs WACC, and due-diligence risks.**\n\n- Exhibit 1: Standalone financials (FY26, ₹ cr)\n- Exhibit 2: Listed logistics peer trading multiples\n- Exhibit 3: Synergy and integration estimates\n- Exhibit 4: Commercial and fleet due-diligence findings\n\nAsk for exhibits as needed and lead with a clear decision.",
+  "data": [
+    {
+      "title": "Exhibit 1: Standalone financials (FY26, ₹ cr unless stated)",
+      "columns": ["Metric", "VayuPath Logistics (Buyer)", "GatiSetu Freight (Target)"],
+      "rows": [
+        ["Revenue", 800.0, 240.0],
+        ["EBITDA", 130.0, 32.0],
+        ["EBITDA margin (%)", 16.25, 13.33],
+        ["Depreciation & amortisation (D&A)", 25.0, 10.0],
+        ["EBIT", 105.0, 22.0],
+        ["Interest expense", 17.0, "Excluded (cash-free, debt-free deal)"],
+        ["PAT (Net income)", 66.0, "N/A (pre-deal)"],
+        ["Diluted shares (crore)", 10.0, "Private"],
+        ["Share price (₹)", 145.2, "N/A"],
+        ["Market Cap (₹ cr)", 1452.0, "Implied Equity = 330.0"],
+        ["Total Debt / Cash (₹ cr)", "168.0 Debt / 60.0 Cash", "45.0 Debt / 15.0 Cash"]
+      ],
+      "unit": "₹ cr"
+    },
+    {
+      "title": "Exhibit 2: Listed surface-logistics peer multiples",
+      "columns": ["Peer (fictional)", "EV / EBITDA (x)", "EBITDA margin (%)", "Fleet average age (years)"],
+      "rows": [
+        ["Aravalli Express Ltd", 10.4, 15.8, 3.8],
+        ["Kalinga Cargo Carriers Ltd", 9.2, 14.5, 4.5],
+        ["Sahyadri B2B Freight Ltd", 11.0, 16.5, 3.5],
+        ["Vindhya Roadlines Ltd", 8.8, 13.2, 5.2]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 3: Management synergy and integration plan",
+      "columns": ["Item", "Annual run-rate (₹ cr)", "Phasing & notes"],
+      "rows": [
+        ["Hub & line-haul route consolidation", 6.5, "Cost synergy: 50% in Year 1, 100% by Year 2"],
+        ["Fleet fuel & tyre bulk procurement", 2.5, "Cost synergy: 50% in Year 1, 100% by Year 2"],
+        ["SG&A and ERP/IT consolidation", 3.0, "Cost synergy: 50% in Year 1, 100% by Year 2"],
+        ["Cross-sell revenue synergy (EBITDA impact)", 4.0, "Uncertain; before customer overlap churn"],
+        ["One-time integration & severance outlay", 18.0, "Cash outflow in Year 1 (non-recurring)"]
+      ],
+      "unit": "₹ cr"
+    },
+    {
+      "title": "Exhibit 4: Commercial and operational due-diligence findings",
+      "columns": ["Diligence area", "Key finding", "Estimated financial impact"],
+      "rows": [
+        ["Customer concentration", "Top-2 GatiSetu clients = 34% of revenue; #1 client (₹42 cr revenue) also uses VayuPath", "Risk of losing 30% of overlapping account (~₹12.6 cr rev, ₹1.7 cr EBITDA)"],
+        ["Fleet condition", "GatiSetu owned fleet average age is 7.2 years (vs VayuPath 4.1 years)", "Catch-up replacement capex of ₹6.0 cr/year above D&A for Years 1-3"],
+        ["Working capital", "GatiSetu DSO is 74 days vs VayuPath 52 days; ₹4 cr receivables > 180 days", "Potential bad-debt write-off or working capital drag"]
+      ],
+      "unit": "₹ cr / qualitative"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "VayuPath is looking to buy GatiSetu for ₹360 crore EV. How will you evaluate whether this deal creates value for VayuPath shareholders?",
+      "expect": "Outlines a four-pillar M&A evaluation framework: (1) Strategic rationale (West/South network expansion); (2) Valuation vs peers and intrinsic value (EV bridge, multiples); (3) Year-2 EPS accretion/dilution and breakeven synergies; (4) Value creation check (ROIC vs 11% WACC) and due-diligence risks.",
+      "hint": "Separate financial accretion (EPS) from economic value creation (ROIC vs WACC) and standalone price discipline."
+    },
+    {
+      "say": "Let's check standalone financials and relative valuation first. Here are Exhibits 1 and 2.",
+      "reveal": "Exhibit 1: Standalone financials (FY26, ₹ cr unless stated)",
+      "expect": "Computes VayuPath EV = 1,452 + 168 - 60 = ₹1,560 cr (12.0x EV/EBITDA, P/E = 22.0x, EPS = ₹6.60). Verifies GatiSetu implied equity = 360 - 45 + 15 = ₹330 cr and standalone multiple = 360 / 32 = 11.25x EV/EBITDA.",
+      "hint": "Verify both companies' EV bridges and compute EV/EBITDA before looking at synergies."
+    },
+    {
+      "say": "Compare GatiSetu's 11.25x asking multiple with listed peers in Exhibit 2.",
+      "reveal": "Exhibit 2: Listed surface-logistics peer multiples",
+      "expect": "Finds peer median EV/EBITDA = (9.2 + 10.4)/2 = 9.80x (mean 9.85x) and peer median margin ~15.15%. Notes that 11.25x is a 14.8% premium to peer median even though GatiSetu has a lower EBITDA margin (13.33% vs ~15.2%) and no liquidity premium as a private company. At 9.80x peer median, GatiSetu standalone is worth ₹313.6 cr.",
+      "hint": "Compute the median of the four peer multiples and compare quality (EBITDA margin) before paying a premium."
+    },
+    {
+      "say": "Now evaluate the synergies and run the Year-2 EPS accretion/dilution math using only cost synergies.",
+      "reveal": "Exhibit 3: Management synergy and integration plan",
+      "expect": "Totals cost synergies = 6.5 + 2.5 + 3.0 = ₹12.0 cr pre-tax (₹9.0 cr post-tax at 25% tax). Computes incremental financing cost: ₹300 cr × 9.0% + ₹60 cr × 6.0% = ₹30.6 cr pre-tax, or ₹22.95 cr post-tax. GatiSetu standalone NOPAT = ₹22.0 cr × 75% = ₹16.5 cr. Without synergies: PAT impact = 16.5 - 22.95 = -₹6.45 cr (EPS -₹0.645, -9.8% dilutive). With ₹12 cr cost synergies: PAT impact = 16.5 + 9.0 - 22.95 = +₹2.55 cr (+₹0.255/sh, +3.86% accretive). Breakeven cost synergies = (22.95 - 16.50)/0.75 = ₹8.60 cr.",
+      "hint": "Remember both the interest on the ₹300 cr new debt and the foregone interest on the ₹60 cr cash, both tax-effected at 25%."
+    },
+    {
+      "say": "Wait—Year 2 is +3.86% EPS accretive! Does that mean the deal creates shareholder value?",
+      "expect": "Pushes back strongly: EPS accretion does NOT guarantee value creation when funded with cheap debt/cash (after-tax financing cost is 6.375% vs 11.0% WACC). Computes post-synergy ROIC: post-synergy NOPAT = (22.0 + 12.0) × 0.75 = ₹25.50 cr; on ₹378.0 cr total invested capital (₹360 cr EV + ₹18 cr Year-1 integration), ROIC is 25.50 / 378 = 6.75% (pre-synergy ROIC is just 4.58%). Since 6.75% is 425 bps below VayuPath's 11.0% WACC, the deal destroys economic value at ₹360 cr.",
+      "hint": "Compare post-synergy NOPAT divided by total capital invested (EV + integration cost) against the 11.0% WACC."
+    },
+    {
+      "say": "Here is what commercial and fleet due diligence uncovered. How does Exhibit 4 change your view?",
+      "reveal": "Exhibit 4: Commercial and operational due-diligence findings",
+      "expect": "Identifies three major value drags: (1) Overlapping #1 client could cut ₹1.7 cr EBITDA, wiping out nearly half of claimed revenue synergies; (2) 7.2-year-old fleet needs ₹6.0 cr/yr catch-up capex above D&A for 3 years (₹18 cr extra cash outflow, lowering Year 2-3 FCF from ₹25.5 cr to ₹19.5 cr); (3) ₹4 cr aged receivables (>180 days) implies working-capital leakage. Notes that total economic capital required rises toward ₹396+ cr while FCF is lower.",
+      "hint": "Quantify how the catch-up fleet capex and overlapping client churn affect free cash flow and purchase price."
+    },
+    {
+      "say": "So what is your recommendation to the Board—walk away, pay ₹360 crore, or counter? If you counter, at what price?",
+      "expect": "Answer first: Do NOT acquire at ₹360.0 crore EV. Recommend walking away above ₹280.0 crore EV, or making a disciplined counter-offer around ₹265–₹280 crore EV (with ₹25–30 crore held in an earn-out tied to top-client retention and a working-capital/fleet-capex adjustment). Summarises the three numbers: 11.25x vs 9.80x peer median, 6.75% post-synergy ROIC vs 11.0% WACC (despite +3.9% EPS accretion), and ₹18 cr integration + ₹18 cr catch-up fleet capex.",
+      "hint": "Anchor your counter-offer on peer median (9.8x) or intrinsic value adjusted for the ₹18 cr catch-up fleet capex and integration cost."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** Does acquiring GatiSetu Freight at ₹360.0 crore EV create value for VayuPath shareholders?\n\n1. **Valuation & EV bridge**\n   - VayuPath trades at 12.0x EV/EBITDA (EV ₹1,560 cr, EPS ₹6.60, P/E 22.0x).\n   - GatiSetu ask = ₹360.0 cr EV (₹330.0 cr equity) = **11.25x EV/EBITDA** vs peer median **9.80x** (14.8% premium despite lower 13.3% margin and 7.2-yr fleet).\n2. **Year-2 EPS accretion / dilution (cost synergies only)**\n   - Incremental post-tax financing cost = (₹300 cr × 9% + ₹60 cr × 6%) × (1 − 25%) = **₹22.95 cr**.\n   - Target standalone NOPAT = ₹22.0 cr × 75% = **₹16.50 cr** → pre-synergy dilution of **-₹0.65/sh (-9.8%)**.\n   - With ₹12.0 cr cost synergies (₹9.0 cr post-tax) → **+₹0.26/sh (+3.86% accretive)**; breakeven cost synergies = **₹8.60 cr**.\n3. **Value creation check (ROIC vs 11.0% WACC) & DD adjustment**\n   - Post-synergy ROIC = ₹25.50 cr / (₹360 cr + ₹18 cr integration) = **6.75%** vs **11.0% WACC** → **destroys value despite EPS accretion**.\n   - DD adds ₹18 cr catch-up fleet capex (₹6 cr/yr × 3 yrs) and ₹1.7 cr overlapping-client churn risk.",
+    "math": [
+      {
+        "step": "VayuPath Enterprise Value = Market Cap (1,452) + Debt (168) − Cash (60)",
+        "expr": "ev_from_equity(1452, 168, 60)",
+        "value": 1560.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "VayuPath EV/EBITDA multiple = 1,560 / 130",
+        "expr": "multiple(1560, 130)",
+        "value": 12.0,
+        "unit": "x"
+      },
+      {
+        "step": "VayuPath standalone EPS = ₹66.0 cr PAT / 10.0 cr shares",
+        "expr": "eps(66.0, 10.0)",
+        "value": 6.6,
+        "unit": "₹/share"
+      },
+      {
+        "step": "GatiSetu implied equity purchase price = EV (360) − Debt (45) + Cash (15)",
+        "expr": "equity_from_ev(360, 45, 15)",
+        "value": 330.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "GatiSetu asking EV/EBITDA multiple = 360 / 32",
+        "expr": "multiple(360, 32.0)",
+        "value": 11.25,
+        "unit": "x"
+      },
+      {
+        "step": "Peer median EV/EBITDA multiple across 4 listed peers",
+        "expr": "median([10.4, 9.2, 11.0, 8.8])",
+        "value": 9.8,
+        "unit": "x"
+      },
+      {
+        "step": "GatiSetu standalone value at peer median 9.8x EV/EBITDA",
+        "expr": "32.0 * median([10.4, 9.2, 11.0, 8.8])",
+        "value": 313.6,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Pre-tax incremental financing cost = ₹300 cr debt × 9.0% + ₹60 cr foregone cash yield × 6.0%",
+        "expr": "300*0.09 + 60*0.06",
+        "value": 30.6,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Post-tax incremental financing cost at 25% tax rate",
+        "expr": "(300*0.09 + 60*0.06)*(1 - 0.25)",
+        "value": 22.95,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "GatiSetu standalone NOPAT = ₹22.0 cr EBIT × (1 − 25%)",
+        "expr": "22.0*(1 - 0.25)",
+        "value": 16.5,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Pre-synergy Year-2 PAT impact = 16.50 − 22.95",
+        "expr": "22.0*0.75 - (300*0.09 + 60*0.06)*0.75",
+        "value": -6.45,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Pre-synergy EPS dilution (%)",
+        "expr": "pct(-6.45, 66.0)",
+        "value": -9.77,
+        "unit": "%"
+      },
+      {
+        "step": "Total pre-tax run-rate cost synergies = 6.5 + 2.5 + 3.0",
+        "expr": "6.5 + 2.5 + 3.0",
+        "value": 12.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Year-2 PAT impact with full cost synergies = 16.50 + 12.0×0.75 − 22.95",
+        "expr": "22.0*0.75 + 12.0*0.75 - (300*0.09 + 60*0.06)*0.75",
+        "value": 2.55,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Year-2 EPS accretion with full cost synergies (%)",
+        "expr": "pct(2.55, 66.0)",
+        "value": 3.86,
+        "unit": "%"
+      },
+      {
+        "step": "Pre-tax cost synergies needed for Year-2 EPS breakeven = (22.95 − 16.50) / 0.75",
+        "expr": "(22.95 - 16.50)/0.75",
+        "value": 8.6,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Pre-synergy deal ROIC = ₹16.50 cr NOPAT / ₹360.0 cr EV",
+        "expr": "pct(16.50, 360.0)",
+        "value": 4.58,
+        "unit": "%"
+      },
+      {
+        "step": "Post-synergy deal ROIC (including ₹18.0 cr integration cost) = ₹25.50 cr / ₹378.0 cr",
+        "expr": "pct((22.0 + 12.0)*0.75, 360.0 + 18.0)",
+        "value": 6.75,
+        "unit": "%"
+      },
+      {
+        "step": "Post-synergy EV/EBITDA including integration cost = 378.0 / (32.0 + 12.0)",
+        "expr": "(360.0 + 18.0)/(32.0 + 12.0)",
+        "value": 8.59,
+        "unit": "x"
+      },
+      {
+        "step": "DCF perpetuity ceiling check at 11.0% WACC (no growth, FCF = post-synergy NOPAT ₹25.50 cr minus ₹18 cr integration)",
+        "expr": "perpetuity_pv(25.50, 0.11) - 18.0",
+        "value": 213.82,
+        "unit": "₹ cr"
+      }
+    ],
+    "recommendation": "**Answer first: Do NOT acquire GatiSetu Freight at ₹360.0 crore EV. Either walk away or submit a disciplined counter-offer capped at ₹265–₹280 crore EV with an earn-out structure.**\n\n- **Valuation overpay:** At **11.25x EV/EBITDA**, VayuPath is paying a **14.8% premium** over the listed peer median (**9.80x**, or ₹313.6 crore) for an inferior-margin business (13.3% vs ~15.2% peer median) with an ageing 7.2-year fleet.\n- **The EPS accretion trap:** Although full Year-2 cost synergies (₹12.0 crore pre-tax) make the deal **+3.86% EPS accretive** (+₹0.26/share), that is purely a function of cheap after-tax debt/cash funding (6.38%). Pre-synergy EPS is **-9.77% dilutive**, requiring 72% synergy execution (₹8.60 crore) just to break even.\n- **Economic value destruction:** Post-synergy ROIC—even before fleet catch-up capex—is only **6.75%** (₹25.50 crore NOPAT on ₹378 crore capital including ₹18 crore integration), which is **425 bps below VayuPath's 11.0% WACC**. At 11% WACC with 3%–4% terminal growth, intrinsic EV net of integration and ₹18 crore catch-up fleet capex does not clear ₹360 crore.\n- **Deal conditions if VayuPath counters at ₹265–₹280 crore EV:**\n  1. Deduct ₹18 crore for fleet replacement capex and ₹4 crore for aged receivables from headline EV.\n  2. Defer ₹30 crore into a 2-year earn-out tied to retaining the overlapping top-2 accounts.\n  3. Verify hub lease lock-ins and driver attrition before signing."
+  },
+  "scorecard": [
+    {
+      "criterion": "M&A framework and structure",
+      "weight": 15,
+      "excellent": "Covers strategic fit, relative/intrinsic valuation, EPS accretion/dilution, ROIC vs WACC, and DD risks in a logical sequence.",
+      "poor": "Looks only at multiples or only at EPS without checking economic return against WACC."
+    },
+    {
+      "criterion": "Valuation and EV bridge",
+      "weight": 20,
+      "excellent": "Accurately bridges VayuPath EV (₹1,560 cr, 12.0x) and GatiSetu equity price (₹330 cr, 11.25x), and benchmarks against the 9.80x peer median.",
+      "poor": "Confuses equity value with EV, or compares asking EV/EBITDA against VayuPath's own multiple rather than peer quality."
+    },
+    {
+      "criterion": "Accretion/dilution and ROIC math",
+      "weight": 30,
+      "excellent": "Includes both debt interest and foregone cash yield post-tax (₹22.95 cr), computes Year-2 EPS impact (-9.8% pre-synergy, +3.86% post-synergy), breakeven synergies (₹8.60 cr), and post-synergy ROIC (6.75% vs 11.0% WACC).",
+      "poor": "Forgets foregone interest on cash, omits tax shield, or concludes the deal creates value solely because EPS rises."
+    },
+    {
+      "criterion": "Due-diligence judgement",
+      "weight": 20,
+      "excellent": "Quantifies the impact of the overlapping #1 customer, ₹6 cr/yr catch-up fleet capex, and ₹4 cr aged receivables on FCF and fair price.",
+      "poor": "Mentions risks generically without tying them to the numbers in Exhibit 4."
+    },
+    {
+      "criterion": "Recommendation and communication",
+      "weight": 15,
+      "excellent": "Clear 'no at ₹360 cr' answer first, explains the EPS vs ROIC divergence cleanly, and gives a concrete ₹265–₹280 cr counter-offer with earn-out protection.",
+      "poor": "Hedges without a clear price view or recommends paying ₹360 cr."
+    }
+  ]
+}

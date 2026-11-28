@@ -1,0 +1,243 @@
+{
+  "id": "case-06",
+  "title": "Should a textile firm invest ₹60 crore in a new plant",
+  "type": "investment",
+  "priority": "P0",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "days": [8],
+  "prompt": "## Client situation\n\nVastraKala Mills Ltd (fictional) is a Coimbatore-based manufacturer of woven apparel and technical fabrics. Management proposes investing **₹60.0 crore** at $t = 0$ in a new automated weaving and dyeing plant (₹50.0 crore plant & machinery plus ₹10.0 crore initial net working capital).\n\nLast year, VastraKala spent **₹2.5 crore** on a feasibility study and site levelling for this project. The plant has a **5-year appraisal horizon**, corporate tax rate is **25.0%**, and VastraKala's **WACC is 12.0%**.\n\n## The question\n\n**Should VastraKala Mills invest ₹60.0 crore in the new plant? Evaluate the incremental cash flows, NPV, IRR, payback, and downside sensitivity.**\n\n- Exhibit 1: Capital outlay, working capital and depreciation assumptions\n- Exhibit 2: Demand, capacity utilisation and unit economics (Years 1 to 5)\n- Exhibit 3: Sunk costs and cannibalisation check\n- Exhibit 4: Downside scenario (export slowdown and yarn-cost spike)\n\nAsk for exhibits as you build your capital-budgeting analysis.",
+  "data": [
+    {
+      "title": "Exhibit 1: Capital outlay, working capital and depreciation (₹ cr)",
+      "columns": ["Item", "Amount / assumption", "Timing & tax treatment"],
+      "rows": [
+        ["Plant & machinery capex", 50.0, "Outflow at t = 0"],
+        ["Initial net working capital (NWC)", 10.0, "Outflow at t = 0; no incremental NWC in Years 1-4; full ₹10.0 cr released at end of Year 5"],
+        ["Total initial investment", 60.0, "At t = 0"],
+        ["Machinery salvage value (end of Year 5)", 5.0, "Equals Year-5 book value (zero tax on salvage)"],
+        ["Depreciation method", "Straight-line over 5 years", "₹9.0 cr per year ((50 − 5) / 5)"],
+        ["Corporate tax rate / WACC", "25.0% tax / 12.0% WACC", "All cash flows at year-end"]
+      ],
+      "unit": "₹ cr / %"
+    },
+    {
+      "title": "Exhibit 2: Plant capacity, utilisation and unit economics",
+      "columns": ["Operating driver", "Value", "Notes"],
+      "rows": [
+        ["Rated annual capacity", "120 lakh metres", "12.0 million metres per year"],
+        ["Utilisation schedule (Years 1 to 5)", "60%, 75%, 85%, 90%, 90%", "Volumes: 72, 90, 102, 108, 108 lakh metres"],
+        ["Selling price", "₹125 per metre", "Flat over project life"],
+        ["Variable cost (yarn, dyes, power, variable labour)", "₹88 per metre", "Contribution margin = ₹37 per metre"],
+        ["Fixed plant overhead (excl. depreciation)", "₹11.0 crore per year", "Supervision, maintenance, utilities, insurance"]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 3: Sunk costs and cannibalisation items",
+      "columns": ["Item", "Amount", "Details"],
+      "rows": [
+        ["Prior feasibility study & site levelling", "₹2.5 crore", "Spent and paid in FY25 (last year)"],
+        ["Older Tiruppur unit cannibalisation", "15 lakh metres/year (Years 1-5)", "Volume shifted from existing plant earning ₹20/metre pre-tax contribution margin (₹3.0 cr/yr pre-tax EBITDA lost)"]
+      ],
+      "unit": "₹ cr / lakh metres"
+    },
+    {
+      "title": "Exhibit 4: Downside stress test (export slowdown + yarn inflation)",
+      "columns": ["Stress driver", "Base case", "Downside stress case"],
+      "rows": [
+        ["Utilisation (Year 1 / Years 2-5)", "60% / 75%, 85%, 90%, 90%", "60% in Year 1; capped at 70% (84 lakh m) in Years 2-5"],
+        ["Variable cost & contribution margin", "₹88/m cost → ₹37/m CM", "₹93/m cost (+₹5 yarn spike) → ₹32/m CM"],
+        ["Cannibalisation (post-tax)", "₹2.25 cr/year", "₹2.25 cr/year (unchanged)"]
+      ],
+      "unit": "mixed"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "VastraKala's management wants a go/no-go decision on this ₹60 crore plant. How will you structure the investment appraisal?",
+      "expect": "Frames the decision around incremental after-tax free cash flows discounted at the 12% WACC: (1) Identify true t=0 outlay (capex + NWC, excluding sunk costs); (2) Build Year 1–5 operating cash flows (NOPAT + D&A) adjusted for any cannibalisation; (3) Add Year-5 terminal recovery (salvage + NWC); (4) Compute NPV, IRR, PI and payback; (5) Stress-test downside risks and execution options.",
+      "hint": "Use incremental after-tax free cash flows, not accounting profit. Check early for sunk costs and cannibalisation."
+    },
+    {
+      "say": "Here are Exhibits 1 and 2. Walk me through the Year-1 and Year-5 stand-alone project cash flows before any adjustments.",
+      "reveal": "Exhibit 1: Capital outlay, working capital and depreciation (₹ cr)",
+      "expect": "Confirms depreciation = (50 - 5)/5 = ₹9.0 cr/yr. Releases Exhibit 2 details if asked, or once Exhibit 2 is shared, computes Year 1 (72 lakh m): contribution = 72 × ₹37 / 100 = ₹26.64 cr; EBITDA = 26.64 - 11.0 = ₹15.64 cr; EBIT = 15.64 - 9.0 = ₹6.64 cr; NOPAT = 6.64 × 0.75 = ₹4.98 cr; standalone operating CF = 4.98 + 9.0 = ₹13.98 cr.",
+      "hint": "Keep units consistent: 100 lakh = 1 crore, so lakh metres × ₹ per metre ÷ 100 gives ₹ crore."
+    },
+    {
+      "say": "Let's look at Exhibit 2 in full so you can map out all five years.",
+      "reveal": "Exhibit 2: Plant capacity, utilisation and unit economics",
+      "expect": "Computes standalone operating CFs (NOPAT + ₹9.0 cr D&A): Year 1 = ₹13.98 cr; Year 2 (90 lakh m) = ₹18.975 cr; Year 3 (102 lakh m) = ₹22.305 cr; Year 4 (108 lakh m) = ₹23.97 cr; Year 5 = ₹23.97 cr operating CF + ₹15.0 cr terminal release (₹5 cr salvage + ₹10 cr NWC) = ₹38.97 cr.",
+      "hint": "Shortcut: incremental CF change between years = delta volume × ₹37/m × (1 - 25%). Don't forget NWC and salvage at Year 5."
+    },
+    {
+      "say": "Before you discount those numbers, finance shared two extra items in Exhibit 3. How should each be treated?",
+      "reveal": "Exhibit 3: Sunk costs and cannibalisation items",
+      "expect": "Excludes the ₹2.5 crore prior study/levelling cost completely because it is a sunk cost. Includes the Tiruppur cannibalisation as an incremental cash outflow: 15 lakh m × ₹20/m = ₹3.00 cr/year pre-tax, or ₹2.25 cr/year after 25% tax. Subtracts ₹2.25 cr from each year's cash flow: Years 1-5 become ₹11.73 cr, ₹16.725 cr, ₹20.055 cr, ₹21.72 cr, and ₹36.72 cr.",
+      "hint": "Ask: does spending or rejecting ₹60 crore today change the ₹2.5 cr already spent? What about the lost contribution at Tiruppur?"
+    },
+    {
+      "say": "What are the resulting NPV, IRR, profitability index and payback for the incremental base case?",
+      "expect": "Discounts [-60.0, 11.73, 16.725, 20.055, 21.72, 36.72] at 12.0%. Gets PV of inflows ≈ ₹72.72 cr, NPV = +₹12.72 crore, Profitability Index = 1.21x, IRR ≈ 18.9% (6.9 pp above 12% WACC), simple payback ≈ 3.53 years, and discounted payback ≈ 4.39 years. Notes that omitting cannibalisation would overstate NPV at +₹20.83 cr.",
+      "hint": "Show both the PV of inflows (about ₹72.7 cr) and the net NPV (+₹12.7 cr), plus simple payback between Years 3 and 4."
+    },
+    {
+      "say": "Now test the downside scenario in Exhibit 4. Does the project survive an export slowdown and yarn-cost spike?",
+      "reveal": "Exhibit 4: Downside stress test (export slowdown + yarn inflation)",
+      "expect": "Computes downside Year 1 CF = (72 × 0.32 − 11 − 9) × 0.75 + 9 − 2.25 = ₹9.03 cr; Years 2-4 (84 lakh m, CM ₹32) = (26.88 − 11 − 9) × 0.75 + 9 − 2.25 = ₹11.91 cr/yr; Year 5 = ₹11.91 + 15.0 = ₹26.91 cr. Discounts at 12%: NPV drops to -₹11.13 crore (IRR drops to 5.3%, well below the 12% WACC). Flags high operating leverage to utilisation and cotton-yarn spreads.",
+      "hint": "Recalculate Year 2–5 cash flows at 84 lakh metres and ₹32/m contribution, keeping fixed overhead, D&A, and ₹2.25 cr cannibalisation unchanged."
+    },
+    {
+      "say": "Give the Board your clear recommendation and risk-mitigation conditions.",
+      "expect": "Answer first: Conditional YES—approve the ₹60.0 crore investment only after securing two commercial safeguards, because Base Case NPV is +₹12.72 crore (18.9% IRR, 1.21x PI) even after ₹2.25 crore/yr post-tax cannibalisation, whereas Downside Case swings to -₹11.13 crore NPV. Conditions: (1) lock 50%–60% of Year 2–3 capacity via anchor buyer contracts with yarn pass-through pricing; (2) evaluate phasing machinery into two lines or outsourcing dyeing first if orders are soft; (3) migrate Tiruppur customers only to higher-margin technical SKUs.",
+      "hint": "Avoid an unconditional 'yes' or 'no'—show how the +₹12.7 cr vs -₹11.1 cr asymmetry calls for stage-gates and offtake/yarn pass-through contracts."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** Should VastraKala Mills invest ₹60.0 crore in the new automated Coimbatore plant?\n\n1. **Incremental cash-flow rules**\n   - **Outlay at $t = 0$:** ₹50.0 cr machinery + ₹10.0 cr NWC = **₹60.0 cr**. Exclude ₹2.5 cr prior feasibility/levelling (sunk cost).\n   - **Depreciation:** Straight-line (50 − 5)/5 = **₹9.0 cr/yr**; Year-5 salvage equals book value (₹5.0 cr, zero tax).\n   - **Cannibalisation:** Deduct ₹3.0 cr/yr pre-tax (**₹2.25 cr/yr post-tax**) lost Tiruppur contribution.\n2. **Base-case appraisal (12.0% WACC)**\n   - True incremental CFs: `[-60.0, 11.73, 16.725, 20.055, 21.72, 36.72]`.\n   - **NPV = +₹12.72 cr**, **IRR = 18.87%**, **PI = 1.21x**, **Simple Payback = 3.53 yrs**, **Discounted Payback = 4.39 yrs**.\n3. **Downside stress test (70% cap + ₹5/m yarn spike)**\n   - Downside CFs: `[-60.0, 9.03, 11.91, 11.91, 11.91, 26.91]`.\n   - **NPV = -₹11.13 cr**, **IRR = 5.30%** → project is sensitive to utilisation and yarn spread.\n4. **Decision:** Conditional Go with pre-commitment commercial gates.",
+    "math": [
+      {
+        "step": "Annual straight-line depreciation = (50.0 − 5.0) / 5",
+        "expr": "sl_depreciation(50, 5, 5)",
+        "value": 9.0,
+        "unit": "₹ cr/yr"
+      },
+      {
+        "step": "Unit contribution margin = ₹125 price − ₹88 variable cost",
+        "expr": "contribution_margin(125, 88)",
+        "value": 37.0,
+        "unit": "₹/metre"
+      },
+      {
+        "step": "Post-tax annual cannibalisation drag = 15 lakh m × ₹20/m × (1 − 25% tax) / 100",
+        "expr": "15*20/100*(1 - 0.25)",
+        "value": 2.25,
+        "unit": "₹ cr/yr"
+      },
+      {
+        "step": "Year-1 standalone operating CF (72 lakh m) = ((72×37/100 − 11.0 − 9.0)×0.75) + 9.0",
+        "expr": "(72*37/100 - 11.0 - 9.0)*0.75 + 9.0",
+        "value": 13.98,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Year-1 incremental CF after ₹2.25 cr post-tax cannibalisation",
+        "expr": "(72*37/100 - 11.0 - 9.0)*0.75 + 9.0 - 2.25",
+        "value": 11.73,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Year-2 incremental CF (90 lakh m, after cannibalisation)",
+        "expr": "(90*37/100 - 11.0 - 9.0)*0.75 + 9.0 - 2.25",
+        "value": 16.725,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Year-3 incremental CF (102 lakh m, after cannibalisation)",
+        "expr": "(102*37/100 - 11.0 - 9.0)*0.75 + 9.0 - 2.25",
+        "value": 20.055,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Year-4 incremental CF (108 lakh m, after cannibalisation)",
+        "expr": "(108*37/100 - 11.0 - 9.0)*0.75 + 9.0 - 2.25",
+        "value": 21.72,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Year-5 incremental CF including ₹5.0 cr salvage and ₹10.0 cr NWC release",
+        "expr": "(108*37/100 - 11.0 - 9.0)*0.75 + 9.0 - 2.25 + 5.0 + 10.0",
+        "value": 36.72,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Base-case incremental NPV at 12.0% WACC (including cannibalisation, excluding sunk cost)",
+        "expr": "npv(0.12, [-60.0, 11.73, 16.725, 20.055, 21.72, 36.72])",
+        "value": 12.72,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Base-case incremental IRR (%)",
+        "expr": "irr([-60.0, 11.73, 16.725, 20.055, 21.72, 36.72])*100",
+        "value": 18.87,
+        "unit": "%"
+      },
+      {
+        "step": "Base-case Profitability Index = PV of inflows / ₹60.0 cr outlay",
+        "expr": "profitability_index(0.12, [-60.0, 11.73, 16.725, 20.055, 21.72, 36.72])",
+        "value": 1.21,
+        "unit": "x"
+      },
+      {
+        "step": "Base-case simple payback period (years)",
+        "expr": "payback([-60.0, 11.73, 16.725, 20.055, 21.72, 36.72])",
+        "value": 3.53,
+        "unit": "years"
+      },
+      {
+        "step": "Base-case discounted payback period at 12.0% WACC (years)",
+        "expr": "discounted_payback(0.12, [-60.0, 11.73, 16.725, 20.055, 21.72, 36.72])",
+        "value": 4.39,
+        "unit": "years"
+      },
+      {
+        "step": "Standalone NPV if cannibalisation were wrongly omitted (comparison reference)",
+        "expr": "npv(0.12, [-60.0, 13.98, 18.975, 22.305, 23.97, 38.97])",
+        "value": 20.83,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Downside Year-2 to Year-4 CF (84 lakh m, ₹32/m CM, after ₹2.25 cr cannibalisation)",
+        "expr": "(84*32/100 - 11.0 - 9.0)*0.75 + 9.0 - 2.25",
+        "value": 11.91,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Downside NPV at 12.0% WACC",
+        "expr": "npv(0.12, [-60.0, 9.03, 11.91, 11.91, 11.91, 26.91])",
+        "value": -11.13,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Downside IRR (%)",
+        "expr": "irr([-60.0, 9.03, 11.91, 11.91, 11.91, 26.91])*100",
+        "value": 5.3,
+        "unit": "%"
+      }
+    ],
+    "recommendation": "**Answer first: Conditional YES—approve the ₹60.0 crore Coimbatore plant only after locking anchor offtake and yarn pass-through clauses, or phase the machinery investment.**\n\n- **Base-case economics are attractive:** Even after deducting ₹2.25 crore/year of post-tax Tiruppur cannibalisation (and correctly ignoring the ₹2.5 crore sunk feasibility cost), the project generates **+₹12.72 crore NPV** at 12.0% WACC, **18.87% IRR**, **1.21x Profitability Index**, and **3.53-year simple payback** (4.39 years discounted).\n- **Why conditions are mandatory:** The plant has high operating leverage. If demand stalls at 70% utilisation and yarn prices compress contribution from ₹37 to ₹32/metre, NPV flips to **-₹11.13 crore (5.30% IRR)**—destroying ₹23.85 crore of value relative to the base case.\n- **Actionable conditions before releasing the ₹50 crore machinery PO:**\n  1. Sign 2–3 year offtake commitments covering at least 55%–60% of rated capacity (65–72 lakh metres/year) with index-linked yarn pass-through.\n  2. Check whether weaving looms can be installed in two modular phases (e.g., 60% capacity in Year 1, remainder upon hitting 75% utilisation) to protect downside.\n  3. Restrict Tiruppur unit shifts to higher-margin technical fabrics rather than basic apparel lines."
+  },
+  "scorecard": [
+    {
+      "criterion": "Capital-budgeting structure",
+      "weight": 20,
+      "excellent": "Sets up incremental after-tax FCF (NOPAT + D&A − capex − delta NWC + terminal recovery) and states upfront how sunk costs and cannibalisation will be handled.",
+      "poor": "Uses accounting PAT without adding back depreciation, or includes the ₹2.5 cr sunk cost."
+    },
+    {
+      "criterion": "Cash-flow and valuation math",
+      "weight": 30,
+      "excellent": "Accurately converts lakh metres to ₹ crore, computes ₹9 cr/yr D&A, ₹15 cr Year-5 release, ₹2.25 cr post-tax cannibalisation, and gets NPV (+₹12.72 cr), IRR (~18.9%), PI (1.21x) and payback (~3.5 yrs).",
+      "poor": "Drops NWC/salvage recovery, forgets tax shield on depreciation, or leaves cannibalisation pre-tax."
+    },
+    {
+      "criterion": "Downside sensitivity",
+      "weight": 20,
+      "excellent": "Recomputes the downside case cleanly (-₹11.13 cr NPV, 5.3% IRR) and identifies utilisation + yarn spread as the key break-even drivers.",
+      "poor": "Treats the base case as certain or describes downside risk qualitatively without quantifying the NPV swing."
+    },
+    {
+      "criterion": "Business judgement",
+      "weight": 15,
+      "excellent": "Recommends a conditional go with concrete safeguards (anchor offtake, yarn pass-through, modular loom phasing, Tiruppur SKU discipline).",
+      "poor": "Gives a blind yes or no without linking risk mitigation to the downside drivers."
+    },
+    {
+      "criterion": "Communication and answer-first",
+      "weight": 15,
+      "excellent": "Leads with 'Conditional Yes' and the two defining numbers (+₹12.72 cr base NPV vs -₹11.13 cr downside NPV) in under 30 seconds.",
+      "poor": "Walks through every year's P&L before stating a view."
+    }
+  ]
+}

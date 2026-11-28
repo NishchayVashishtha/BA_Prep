@@ -1,0 +1,78 @@
+{
+  "lesson": "m4-ppt-consulting-slides",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-ppt-consulting-slides-i01",
+      "category": "technical",
+      "question": "I hand you a slide titled 'Q3 Revenue Breakdown' with a 3D pie chart of 6 regions in bright rainbow colours, 10 bullets underneath, and no footer. Critique it aloud in 90 seconds.",
+      "whatInterviewerIsTesting": "Structured top-down slide critique: story first, analytical visual second, visual hygiene third.",
+      "modelAnswer": "I would fix this slide in three layers, starting with the message. First, 'Q3 Revenue Breakdown' fails the Slide Test because it is a topic label—I would replace it with a two-line action title stating the takeaway, such as which two regions drove most of the revenue or shortfall. Second, a 3D pie chart with 6 slices forces the reader to compare angles and read a legend, and mixing a chart with 10 bullets creates two competing messages. I would switch to a sorted horizontal bar chart on 65% of the slide with direct data labels, paired with a 3-bullet takeaway panel on the remaining 35%. Third, for visual hygiene, I would drop the 3D tilt and rainbow colours—using grey for context bars and one accent colour for the focal region—unify the font hierarchy, and add units and a bottom-left Source line with the date.",
+      "followUps": [
+        {
+          "q": "If the client insists on keeping all 10 bullets because 'everything is important,' how do you push back?",
+          "a": "I would group the 10 bullets into 3 headline takeaways on the main slide and move the granular regional notes into a clean Appendix backup slide so the main slide stays decision-ready."
+        }
+      ],
+      "commonMistakes": [
+        "Starting with minor font or border nitpicks instead of fixing the topic title first.",
+        "Leaving the 3D pie chart in place and only changing its colours."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-ppt-consulting-slides-i02",
+      "category": "technical",
+      "question": "What is the difference between a descriptive title and an action title, and how do you write an action title quickly?",
+      "whatInterviewerIsTesting": "Ability to distil raw analysis into an executive 'so what' within tight constraints.",
+      "modelAnswer": "A descriptive title names the subject on the slide—like 'Regional Margin Comparison'—and forces the executive to hunt for the conclusion. An action title is a complete, active-verb sentence that states the conclusion and quantifies why it matters, capped at two lines. To write one quickly, I finish the sentence 'The one thing the client must remember from this chart is...' and strip away filler words until a quantified subject, verb, and impact fit cleanly in 12 to 18 words.",
+      "followUps": [
+        {
+          "q": "Should a slide ever use a question as an action title?",
+          "a": "Almost never on analytical slides—executive readers want the answer in the headline. Section divider slides occasionally frame a question, though even there an answer-led summary is stronger."
+        }
+      ],
+      "commonMistakes": [
+        "Writing a 3-line sentence and shrinking the title font to 14 pt.",
+        "Leaving out numbers and writing vague claims like 'Margins improved significantly'."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-ppt-consulting-slides-i03",
+      "category": "technical",
+      "question": "You need to build a 30-slide client deck overnight after finishing the Excel model. Which PowerPoint habits and tools keep the deck clean and fast?",
+      "whatInterviewerIsTesting": "Practical PowerPoint fluency (Slide Master, alignment, shortcuts) rather than slow manual dragging.",
+      "modelAnswer": "First, I lock the layout grid, fonts, title box, and footer in Slide Master before drawing slides so nothing shifts. Second, I draft only the 30 action titles first to lock the storyline before building charts. Third, while building slides, I pin Align Left, Align Top, Distribute Horizontally, and Group to the Quick Access Toolbar, duplicate cards cleanly with Ctrl+Shift+Drag or Ctrl+D, copy styles across shapes using Ctrl+Shift+C and Ctrl+Shift+V, and use the Selection Pane (Alt+F10) whenever layers overlap. That cuts formatting time in half and keeps every slide aligned to the pixel.",
+      "followUps": [
+        {
+          "q": "How do you avoid broken Excel chart links when sending the deck to a client?",
+          "a": "Either keep an embedded workbook with clean formatting or paste final approved exhibits as enhanced metafile/high-res graphics while preserving an editable backup copy internally—and always check client preference."
+        }
+      ],
+      "commonMistakes": [
+        "Designing slides one by one without setting Slide Master margins and typography first.",
+        "Eyeballing card alignment instead of using Align and Distribute."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-ppt-consulting-slides-i04",
+      "category": "case",
+      "question": "Here are four data points for a retail client: Store A (₹40 cr sales, 5% margin), Store B (₹25 cr sales, 18% margin), Store C (₹30 cr sales, 12% margin), Store D (₹15 cr sales, 4% margin). Pick the layout and write the exact action title.",
+      "whatInterviewerIsTesting": "Doing quick mental multiplication (EBITDA rupees vs revenue rank) and choosing the right visual.",
+      "modelAnswer": "First I compute operating profit: Store B makes ₹4.5 cr, Store C ₹3.6 cr, Store A ₹2.0 cr, and Store D ₹0.6 cr—total ₹10.7 cr. Even though Store A leads in revenue, Store B generates more than double Store A's profit. I would use a Table with Highlights (sorted descending by Profit ₹ cr, highlighting Store B) or a side-by-side Revenue vs Profit bar chart with a 35% takeaway panel. My action title would be: 'Stores B and C generate 76% of total profit (₹8.1 cr of ₹10.7 cr) despite trailing Store A in sales.'",
+      "followUps": [
+        {
+          "q": "What if you wanted to emphasise the profit-to-revenue gap across all 4 stores visually?",
+          "a": "A side-by-side horizontal bar chart (or a Marimekko / scatter plot of Revenue vs Margin %) makes the high-revenue, low-margin trap of Store A stand out immediately."
+        }
+      ],
+      "commonMistakes": [
+        "Sorting the table by Revenue (putting Store A first) and missing that Store B earns ₹4.5 cr vs Store A's ₹2.0 cr.",
+        "Writing a generic title like 'Store Sales and Margin Performance'."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

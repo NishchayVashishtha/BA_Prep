@@ -1,0 +1,289 @@
+---
+id: m3-due-diligence-financial
+module: m3
+title: Financial Due Diligence
+priority: P0
+estMinutes: 45
+prerequisites: ["m1-ratio-analysis", "m1-statement-linkages"]
+days: [7]
+jd: "Conduct financial due diligence, analyse historical trends and risks, and build decision-ready valuation models"
+summary: Verify a target company's true recurring earnings, net debt and debt-like claims, normalised working capital peg, and proof of cash to price deals accurately and spot deal-breakers.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Three goals of Financial Due Diligence (FDD):** Confirm what you are actually buying, adjust the headline purchase price accurately, and surface deal-breakers before signing.
+- **Quality of Earnings (QoE):** Strip out one-offs, non-operating income, and owner distortions, and add missing run-rate costs to arrive at **Normalised Run-Rate EBITDA**:
+  $$\text{Normalised EBITDA} = \text{Reported EBITDA} - \text{Non-recurring Gains} + \text{Non-recurring Losses} \pm \text{Owner / Run-rate Adjustments}$$
+- **Net Debt & Debt-like Items:** Headline EV buys the business debt-free, cash-free. Subtract *all* debt and debt-like claims (leases, overdue taxes, unpaid bonuses, stretched payables, customer advances) and add back only *unrestricted* cash.
+- **Normalised Working Capital (NWC) Peg:** Set a target NWC (usually trailing 12-month average) so the seller cannot strip cash by delaying payables or starving inventory before closing; adjust price rupee-for-rupee at closing (completion accounts) or lock the balance sheet at an earlier date (locked box).
+- **Proof of Cash & Revenue:** Reconcile reported sales and EBITDA to bank statements, GST returns (GSTR-1/3B), and receivables ageing—cash never lies.
+
+</TLDR>
+
+## Learning objectives
+
+- Explain the commercial purpose of Financial Due Diligence and distinguish it from a statutory financial audit.
+- Compute Normalised Run-Rate EBITDA through Quality of Earnings (QoE) adjustments for one-offs, related-party distortions, and run-rate costs.
+- Build an adjusted Net Debt bridge incorporating debt-like items and trapped/restricted cash.
+- Calculate a Normalised Working Capital (NWC) peg and the closing purchase-price adjustment, and compare locked-box versus completion-accounts mechanisms.
+- Perform a Proof of Cash and Proof of Revenue check against bank inflows and GST filings, and ask the top five Day-1 data-room requests in an interview.
+
+## Why this matters at PS
+
+Preferred Square's advisory and transaction-support engagements sit directly at the intersection of financial modelling and deal execution. Whether PS is supporting a mid-market private equity fund, a promoter raising growth capital, or a corporate acquirer evaluating a target, a Business Analyst's job is to look past polished pitch-deck EBITDA and prove what the business truly earns and owes. In interviews, FDD questions test whether you understand how accounting statements link to real cash flows and deal pricing—not just textbook definitions.
+
+## L0 Intuition
+
+Buying a private company without Financial Due Diligence is like buying a used car after only looking at a fresh coat of paint. The seller hands you three years of audited accounts showing ₹40 crore of EBITDA and asks for 9x, or ₹360 crore. A statutory **audit** only checks whether the accounts follow Ind AS rules—it does not tell you whether ₹5 crore of that EBITDA came from selling an old warehouse, whether the promoter took zero salary to inflate margins, or whether ₹12 crore of "receivables" have been unpaid for 18 months.
+
+Financial Due Diligence asks four street-smart questions:
+1. **Is the profit repeatable?** (Quality of Earnings)
+2. **Who else has a hidden claim on the cash?** (Net Debt & Debt-like items)
+3. **How much cash is trapped inside daily operations?** (Working Capital Peg)
+4. **Did the reported revenue actually hit the bank account?** (Proof of Cash)
+
+Every rupee of fake or one-off EBITDA multiplied by an 8x–10x deal multiple costs the buyer ₹8–₹10 in overpaid Enterprise Value. Every rupee of hidden debt-like liability costs the buyer ₹1 straight out of equity value.
+
+<Callout type="hinglish" title="Audit vs FDD — seedha farq">
+Audit check karta hai ki hisaab rules ke hisaab se sahi hai ya nahi (past compliance). FDD check karta hai ki kal ko jab aap company kharidoge, toh asli recurring cash flow kitna milega aur kitna chhupa hua karza aapko chukana padega (future deal pricing).
+</Callout>
+
+## L1 Mechanics
+
+### 1. Purpose of FDD and the Deal Pricing Equation
+
+In M&A and private equity deals, buyers quote valuation on a **Cash-Free, Debt-Free (CFDF)** basis with a **normal level of working capital**:
+
+$$\text{Equity Purchase Price} = (\text{Normalised EBITDA} \times \text{Multiple}) - \text{Adjusted Net Debt} + (\text{Actual NWC} - \text{NWC Peg})$$
+
+Every FDD workstream feeds one of the three brackets in that equation. If a finding is severe enough (e.g., fabricated invoices or undisclosed environmental litigation), FDD triggers a **walk-away (deal-breaker)** rather than just a price cut.
+
+### 2. Quality of Earnings (QoE)
+
+QoE bridges **Reported EBITDA** to **Normalised Run-Rate EBITDA** over the historical period (typically 3 years + Last Twelve Months, LTM):
+
+| Adjustment category | Direction on EBITDA | Typical Indian mid-market examples |
+|---|---|---|
+| **One-off / non-operating gains** | **Subtract (-)** | Profit on sale of land/machinery, insurance claim windfalls, government subsidy arrears from prior years, FX mark-to-market gains |
+| **One-off / non-recurring expenses** | **Add back (+)** | Fire/flood repairs, one-time M&A/legal settlement fees, factory relocation costs, write-off of a discontinued product line |
+| **Owner / promoter distortions** | **Add or Subtract** | Below-market promoter salary (subtract market replacement cost); personal cars/travel booked in company opex (add back); related-party rent above/below market |
+| **Run-rate / annualisation** | **Usually Subtract (-)** | Key CXO or compliance team hired in Q4—annualise full-year salary cost; new plant lease starting mid-year |
+| **Accounting policy & pro-forma** | **Add or Subtract** | Aggressive capitalisation of routine R&M as capex (subtract back to opex); Ind AS 116 lease consistency (review <L id="m1-ind-as-ifrs">Ind AS vs IFRS Overview</L>) |
+
+Always check whether any add-back is truly **non-recurring**. If a manufacturing firm books "restructuring" or "bad-debt write-offs" every single year for three years, those are recurring costs of doing business—reject the add-back.
+
+### 3. Net Debt and Debt-Like Items
+
+To bridge from Enterprise Value to Equity Value (see <L id="m2-ev-equity-bridge">EV to Equity Bridge</L>), look beyond headline term loans and working-capital overdrafts:
+
+$$\text{Adjusted Net Debt} = \text{Financial Debt} + \text{Debt-Like Items} - \text{Unrestricted Cash}$$
+
+Common **debt-like items** uncovered in Indian FDD:
+- **Lease liabilities (Ind AS 116):** If the valuation multiple is on post-Ind AS 116 EBITDA (which excludes rent), lease liabilities must be included in debt; never mix pre-116 EBITDA with post-116 debt or vice versa.
+- **Unfunded employee benefits:** Gratuity and leave-encashment deficits under actuarial valuation.
+- **Tax and statutory dues:** Crystallised or probable GST, income-tax, PF, or ESI demands; unpaid statutory dues beyond due dates.
+- **Stretched trade payables / overdue creditors:** Payables pushed beyond normal credit terms (e.g., 120 days vs 60-day norm) act as hidden short-term financing from suppliers.
+- **Deferred / contingent consideration:** Unpaid earn-outs from the target's own past acquisitions, or declared-but-unpaid dividends.
+- **Related-party dues:** Loans or advances owed to promoter group entities.
+- **Restricted / trapped cash:** Cash locked in margin-money FDs, escrow accounts, or minimum till cash needed to run retail stores—this is **excluded** from cash deductions (reducing usable cash increases Net Debt).
+
+### 4. Normalised Working Capital (NWC) & Closing Mechanisms
+
+Working capital fluctuates by month and season. Review <L id="m1-working-capital-ccc">Working Capital & Cash Conversion Cycle</L> for the core days formulas. In FDD:
+
+$$\text{Operating NWC} = (\text{Trade Receivables} + \text{Inventory} + \text{Other Current Operating Assets}) - (\text{Trade Payables} + \text{Other Current Operating Liabilities})$$
+
+Cash and short-term debt are excluded because they sit in Net Debt.
+
+- **The NWC Peg:** Usually set as the **LTM average monthly NWC** (using 12 or 13 monthly balance-sheet snapshots so seasonal peaks or year-end window dressing do not distort the baseline).
+- **Peg adjustment at closing:**
+  - If $\text{Closing NWC} \lt \text{NWC Peg}$, the seller delivered a working-capital-starved business—reduce purchase price rupee-for-rupee.
+  - If $\text{Closing NWC} \gt \text{NWC Peg}$, the seller left extra operating liquidity—increase purchase price rupee-for-rupee (often subject to a small deadband/collar).
+
+Two standard closing price mechanisms exist:
+
+| Feature | Completion Accounts | Locked Box |
+|---|---|---|
+| **When price is fixed** | Provisional at signing; **trued up after closing** based on closing balance sheet | **Fixed at signing** using a historical audited "locked-box" balance sheet date |
+| **Risk transfer** | Economic risk stays with seller until closing | Economic risk passes to buyer from the locked-box date |
+| **Protections needed** | NWC Peg + Net Debt true-up formulas | Strict **anti-leakage** clauses (no dividends, management fees, or related-party cash extraction) + value ticker |
+| **Typical fit** | Complex carve-outs, volatile working capital, longer regulatory approvals | Clean private-equity auctions where seller wants price certainty at signing |
+
+### 5. Proof of Revenue & Cash
+
+In mid-market Indian deals, revenue quality is tested through three independent triangulations:
+1. **Bank Proof of Cash:** Reconcile total customer receipts in bank statements (net of GST and inter-bank transfers) to reported revenue adjusted for opening and closing receivables:
+   $$\text{Implied Cash Collections} = \text{Opening AR} + \text{Reported Gross Credit Sales (incl. GST)} - \text{Closing AR}$$
+2. **GST Reconciliation:** Match monthly P&L revenue against GSTR-1 (outward supplies) and GSTR-3B filings. Gaps often reveal unbilled revenue, premature cut-off bookings, or credit notes issued in April for March sales.
+3. **Receivables Ageing & Subsequent Collections:** Bucket debtors (0–30, 31–60, 61–90, 90–180, greater than 180 days) and track how much of the closing AR was actually collected in cash in the 60–90 days post year-end.
+
+<Callout type="tip" title="Link FDD to Statement Linkages">
+Remember from <L id="m1-statement-linkages">How the Three Statements Link</L> that aggressive revenue recognition inflates both PAT and Trade Receivables simultaneously, leaving CFO flat. Proof of Cash catches this immediately.
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Quality of Earnings (QoE) Normalisation" time="3 min" difficulty="easy">
+
+**Problem:** **Godavari Packaging Ltd** reports FY26 EBITDA of **₹42.00 crore**. During Financial Due Diligence, your team uncovers four items embedded in the P&L:
+1. Other operating income inside reported EBITDA includes a **₹3.60 crore** one-time profit from selling a surplus warehouse plot.
+2. Q2 repairs include **₹1.80 crore** of uninsured flood-damage restoration after a once-in-a-decade monsoon flood.
+3. The promoter drew **₹3.20 crore** in salary during FY26, whereas a professional CEO replacement benchmark costs **₹0.80 crore** per year.
+4. A full-time Head of Regulatory Compliance was hired at the start of Q4 at an annual package of **₹2.00 crore** (so only ₹0.50 crore is in FY26 P&L, leaving ₹1.50 crore of annualised run-rate cost missing).
+
+Calculate Godavari Packaging's **Normalised Run-Rate EBITDA** (in ₹ crore).
+
+**Solution:**
+
+1. Start with Reported FY26 EBITDA: ₹42.00 crore.
+2. Remove non-operating land-sale gain: $-₹3.60\text{ crore}$.
+3. Add back one-off uninsured flood repair: $+₹1.80\text{ crore}$.
+4. Add back excess promoter compensation ($3.20 - 0.80$): $+₹2.40\text{ crore}$.
+5. Subtract missing 9-month run-rate cost for the compliance head ($2.00 - 0.50$): $-₹1.50\text{ crore}$.
+6. Sum the adjustments:
+   $$\text{Normalised EBITDA} = 42.00 - 3.60 + 1.80 + 2.40 - 1.50 = ₹41.10\text{ crore}$$
+
+<Result expr="round(42.0 - 3.6 + 1.8 + (3.2 - 0.8) - (2.0 - 0.5), 2)" value={41.1} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: Adjusted Net Debt & Equity Value Bridge" time="3 min" difficulty="medium">
+
+**Problem:** A PE buyer values **Shivalik MedDevices Pvt Ltd** at an Enterprise Value of **₹360.0 crore** (9.0x normalised EBITDA of ₹40.0 crore). The balance sheet shows **₹45.0 crore** of bank term loans and **₹18.0 crore** of cash. Diligence identifies four adjustments:
+- Ind AS 116 lease liabilities (consistent with post-116 EBITDA used): **₹9.5 crore**
+- Crystallised GST/PF statutory demand unpaid: **₹6.0 crore**
+- Overdue trade payables stretched beyond normal 60-day terms: **₹4.5 crore**
+- Cash locked in bank guarantee margin-money escrow (unusable): **₹3.0 crore**
+
+What is the **Adjusted Equity Purchase Price** (in ₹ crore)?
+
+**Solution:**
+
+1. Compute Adjusted Debt and Debt-Like Items:
+   $$\text{Adjusted Debt} = 45.0 + 9.5 + 6.0 + 4.5 = ₹65.0\text{ crore}$$
+2. Compute Unrestricted Cash:
+   $$\text{Unrestricted Cash} = 18.0 - 3.0 = ₹15.0\text{ crore}$$
+3. Compute Adjusted Net Debt:
+   $$\text{Adjusted Net Debt} = 65.0 - 15.0 = ₹50.0\text{ crore}$$
+4. Bridge from Enterprise Value to Equity Value:
+   $$\text{Equity Value} = 360.0 - 50.0 = ₹310.0\text{ crore}$$
+
+<Result expr="equity_from_ev(360, 45 + 9.5 + 6.0 + 4.5, 18 - 3.0)" value={310} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Normalised Working Capital (NWC) Peg Adjustment" time="3 min" difficulty="medium">
+
+**Problem:** Under the Share Purchase Agreement for **Chambal Auto Ancillaries**, headline Equity Value (before NWC adjustment) is **₹210.0 crore** and the agreed LTM average **NWC Peg** is **₹28.5 crore**. At closing, actual NWC delivered is **₹23.0 crore** because the seller delayed vendor payments by ₹4.0 crore and allowed inventory to run down by ₹1.5 crore. Using a rupee-for-rupee completion-accounts adjustment, what is the **final equity payout** (in ₹ crore) made by the buyer?
+
+**Solution:**
+
+1. Compute the NWC variance against the peg:
+   $$\text{NWC Variance} = \text{Closing NWC} - \text{NWC Peg} = 23.0 - 28.5 = -₹5.5\text{ crore}$$
+2. Since closing NWC is ₹5.5 crore *below* the peg, the buyer deducts ₹5.5 crore from the headline price to replenish normal operations:
+   $$\text{Final Equity Payout} = 210.0 - 5.5 = ₹204.5\text{ crore}$$
+
+<Result expr="round(210 + (23.0 - 28.5), 2)" value={204.5} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Proof of Cash Reconciliation" time="3 min" difficulty="medium">
+
+**Problem:** **Sahyadri Diagnostics** reported FY26 net revenue of **₹120.0 crore**. Trade receivables rose from **₹18.0 crore** at the start of FY26 to **₹30.0 crore** at year-end. Reviewing bank statements, your FDD team verifies total customer cash receipts of **₹101.0 crore** during FY26 (assume all figures are stated net of GST for clean comparison). What is the **unexplained cash shortfall** (in ₹ crore) between implied cash collections and verified bank receipts?
+
+**Solution:**
+
+1. Compute implied cash collections if all ₹120.0 crore of reported revenue were valid:
+   $$\text{Implied Cash Collections} = \text{Opening AR} + \text{Reported Revenue} - \text{Closing AR}$$
+   $$\text{Implied Cash Collections} = 18.0 + 120.0 - 30.0 = ₹108.0\text{ crore}$$
+2. Compare against actual bank collections of ₹101.0 crore:
+   $$\text{Cash Shortfall} = 108.0 - 101.0 = ₹7.0\text{ crore}$$
+3. A ₹7.0 crore gap warrants immediate sampling of year-end invoices, credit notes issued in April, and non-cash barter adjustments.
+
+<Result expr="round((18.0 + 120.0 - 30.0) - 101.0, 2)" value={7} unit="₹ cr" />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 5: Mini-Case — Full FDD Price Bridge with Three Seeded Findings" time="5 min" difficulty="hard">
+
+**Problem:** A buyer signs a non-binding Letter of Intent to acquire 100% of **Tungabhadra Polymer Films Pvt Ltd** at **8.0x FY26 EBITDA**, cash-free debt-free, subject to an NWC Peg of **₹32.0 crore**.
+
+Headline pre-diligence figures:
+- Reported FY26 EBITDA: **₹45.0 crore**
+- Headline debt: **₹60.0 crore**; headline cash: **₹12.0 crore**
+- Pre-diligence Equity Value $= (8.0 \times 45.0) - (60.0 - 12.0) = ₹312.0\text{ crore}$
+
+Your FDD team discovers three seeded issues:
+1. **QoE:** Reported EBITDA includes a **₹4.0 crore** gain on selling an old factory plot and excludes **₹1.5 crore** of recurring annual ERP licence fees that management classified below EBITDA as "exceptional IT transformation".
+2. **Debt-like items:** Balance sheet omits **₹5.0 crore** of unfunded employee gratuity liability and **₹3.5 crore** of off-balance-sheet bill-discounting with recourse.
+3. **Working Capital:** Closing NWC at handover is **₹28.0 crore** against the **₹32.0 crore** peg.
+
+Compute the **DD-Adjusted Equity Purchase Price** (in ₹ crore).
+
+**Solution:**
+
+1. **Normalised EBITDA (QoE):**
+   $$\text{Normalised EBITDA} = 45.0 - 4.0 - 1.5 = ₹39.5\text{ crore}$$
+2. **DD-Adjusted Enterprise Value:**
+   $$\text{Adjusted EV} = 8.0 \times 39.5 = ₹316.0\text{ crore}$$
+3. **Adjusted Net Debt:**
+   $$\text{Adjusted Debt} = 60.0 + 5.0 + 3.5 = ₹68.5\text{ crore}$$
+   $$\text{Adjusted Net Debt} = 68.5 - 12.0 = ₹56.5\text{ crore}$$
+4. **NWC Peg Adjustment:**
+   $$\text{NWC Adjustment} = 28.0 - 32.0 = -₹4.0\text{ crore}$$
+5. **DD-Adjusted Equity Value:**
+   $$\text{Adjusted Equity Price} = 316.0 - 56.5 - 4.0 = ₹255.5\text{ crore}$$
+   (A ₹56.5 crore or 18.1% reduction from the ₹312.0 crore headline price.)
+
+<Result expr="round(8*(45.0 - 4.0 - 1.5) - (60.0 + 5.0 + 3.5 - 12.0) + (28.0 - 32.0), 2)" value={255.5} unit="₹ cr" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Treating recurring "one-offs" as add-backs:** Accepting management's "exceptional expense" label when similar legal, bad-debt, or restructuring costs appear in three consecutive years.
+- **Double-counting NWC and Debt-like items:** Deducting overdue trade payables in *both* the Net Debt bridge *and* closing NWC—each rupee of stretched payables must appear in only one bucket.
+- **Mixing Ind AS 116 bases:** Applying a post-Ind AS 116 EV/EBITDA multiple (where rent is excluded from EBITDA) without adding lease liabilities to Net Debt.
+- **Using year-end NWC instead of LTM average for the Peg:** Year-end snapshots hide seasonal inventory spikes and window-dressed collections in March.
+- **Subtracting restricted cash from debt:** Margin-money FDs or store till cash cannot be swept to repay debt, so they must not reduce Net Debt.
+
+<Callout type="verify" title="Verify Indian statutory and tax rules on the day">
+Before finalising debt-like adjustments on a live Indian transaction, verify current MSME delayed-payment rules (45-day mandate under Section 43B(h) of the Income Tax Act), GST input-credit reconciliation limits, and Ind AS 116 lease applicability thresholds with tax and legal advisors.
+</Callout>
+
+## Practice questions
+
+Work through these 16 practice problems covering QoE normalisation, debt-like items, NWC pegs, closing mechanisms, and proof of cash.
+
+<PracticeSet lesson="m3-due-diligence-financial" />
+
+## Mini quiz
+
+Test your FDD speed and accuracy under timed exam conditions with these 10 quiz questions.
+
+<MiniQuiz lesson="m3-due-diligence-financial" />
+
+## L3 Interview angle
+
+In a PS technical or transaction-advisory interview, a classic opener is: *"You are staffed on a buy-side FDD engagement for an Indian manufacturing company and get access to the virtual data room tomorrow morning. What are your first five data requests and why?"*
+
+Answer crisply in 60 seconds, grouping each request by the exact FDD pillar it tests:
+1. **3-year + LTM monthly trial balance & P&L** (QoE: spot seasonal swings, March revenue spikes, and one-off items).
+2. **12-month bank statements & GSTR-1 / GSTR-3B filings** (Proof of Cash & Revenue: verify cash collections match reported sales).
+3. **Monthly working capital schedule + AR/Inventory/AP ageing** (NWC Peg & collectability: spot stale debtors or obsolete stock).
+4. **Debt schedule, lease contracts, off-balance-sheet guarantees & pending tax/litigation notices** (Adjusted Net Debt: uncover hidden debt-like claims).
+5. **Related-party transaction register & promoter compensation details** (Normalisation & governance: detect non-arm's-length rent, loans, or salary distortions).
+
+<InterviewAngle lesson="m3-due-diligence-financial" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "cfi-resources", note: "Financial due diligence, quality of earnings, and EV-to-equity bridge guides" },
+  { link: "wall-street-prep", note: "M&A accounting, net working capital peg, and locked-box vs completion accounts" },
+  { link: "macabacus", note: "Transaction advisory modelling standards and debt-like item treatments" },
+  { link: "icai-home", note: "Indian Accounting Standards (Ind AS) guidance and audit frameworks" }
+]} />

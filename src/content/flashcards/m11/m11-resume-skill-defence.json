@@ -1,0 +1,86 @@
+{
+  "lesson": "m11-resume-skill-defence",
+  "module": "m11",
+  "cards": [
+    {
+      "id": "m11-resume-skill-defence-f01",
+      "topic": "defence-framework",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the 3 levels of Resume Skill Defence?",
+      "back": "L1: 20s plain mechanism & scope. L2: Concrete example (coursework/certificate/internship/prep build) + 1 honest limitation. L3: Stretch follow-up question & crisp answer."
+    },
+    {
+      "id": "m11-resume-skill-defence-f02",
+      "topic": "excel-defence",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why do XLOOKUP and INDEX-MATCH beat VLOOKUP in financial models?",
+      "back": "They survive column insertions without silent index shifts, support left-lookups, and avoid fragile static column numbers (XLOOKUP also defaults to exact match)."
+    },
+    {
+      "id": "m11-resume-skill-defence-f03",
+      "topic": "sql-defence",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the SQL LEFT JOIN + WHERE trap, and how do you fix it?",
+      "back": "Putting a right-table filter in WHERE drops unmatched NULL rows and silently turns a LEFT JOIN into an INNER JOIN. Fix: place the right-table condition inside the ON clause."
+    },
+    {
+      "id": "m11-resume-skill-defence-f04",
+      "topic": "sql-defence",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "On tied values [100, 100, 90], what do ROW_NUMBER, RANK, and DENSE_RANK output?",
+      "back": "ROW_NUMBER: 1, 2, 3 (no ties). RANK: 1, 1, 3 (skips 2). DENSE_RANK: 1, 1, 2 (no gaps)."
+    },
+    {
+      "id": "m11-resume-skill-defence-f05",
+      "topic": "dax-defence",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Power BI DAX: Row context vs Filter context vs CALCULATE?",
+      "back": "Row context iterates row-by-row (calculated columns / SUMX). Filter context comes from slicers & visuals. CALCULATE performs context transition (row -> filter) and modifies filter context."
+    },
+    {
+      "id": "m11-resume-skill-defence-f06",
+      "topic": "prompt-engineering",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Two non-negotiable guardrails when defending Prompt Engineering in advisory?",
+      "back": "1) Never put confidential client or deal data into public LLMs. 2) Verify every AI-generated formula on a hand-checked test row and cross-check every number against primary sources."
+    },
+    {
+      "id": "m11-resume-skill-defence-f07",
+      "topic": "working-capital",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Cash Conversion Cycle (CCC) formula and denominators?",
+      "back": "CCC = DIO + DSO - DPO. DIO = (Inv / COGS) × 365; DSO = (AR / Revenue) × 365; DPO = (AP / COGS) × 365. Note: DIO & DPO use COGS, DSO uses Revenue."
+    },
+    {
+      "id": "m11-resume-skill-defence-f08",
+      "topic": "customer-ltv",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "Simple Customer LTV and CAC Payback formulas?",
+      "back": "LTV = (ARPU × Gross Margin %) / Churn. CAC Payback (months) = CAC / (Monthly ARPU × Gross Margin %). Always use gross profit, never raw revenue."
+    },
+    {
+      "id": "m11-resume-skill-defence-f09",
+      "topic": "peer-benchmarking",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why prefer median over mean in peer benchmarking, and what must be checked first?",
+      "back": "Median resists extreme outliers that pull the mean. First verify peer comparability (model, scale, geography) and normalise accounting differences (one-offs, leases, FY-end)."
+    },
+    {
+      "id": "m11-resume-skill-defence-f10",
+      "topic": "kpi-monitoring",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why pair a primary efficiency KPI with a guardrail KPI?",
+      "back": "Goodhart's Law: when one metric becomes a target, teams game it at the expense of unmeasured quality (e.g., cutting call time hurts resolution unless paired with CSAT/resolution rate)."
+    }
+  ]
+}

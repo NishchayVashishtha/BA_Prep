@@ -1,0 +1,60 @@
+{
+  "lesson": "m3-feasibility-study",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-feasibility-study-i01",
+      "category": "case",
+      "question": "A financial model shows a proposed factory has a positive NPV of ₹5 crore and an IRR of 15% (vs 12% WACC). Under what circumstances would you still recommend 'No-Go'?",
+      "whatInterviewerIsTesting": "Executive judgement—knowing that deterministic positive NPV does not automatically equal a green light.",
+      "modelAnswer": "I would recommend No-Go (or Conditional Hold) in four situations. First, a non-negotiable regulatory or technical block—such as missing land-use conversion (CLU), pollution consent, or substation power—which makes the project infeasible regardless of Excel math. Second, a thin margin of safety: if a realistic 15% capex overrun or 6-month commissioning delay flips NPV negative, risk-adjusted NPV is unattractive. Third, capital rationing: if limited funds can earn a higher Profitability Index elsewhere. Fourth, Year-1 ramp-up financing stress where low early cash flows breach bank DSCR covenants and endanger the core business.",
+      "followUps": [
+        {
+          "q": "If the issue is thin margin of safety rather than a legal block, how could you turn it into a Conditional Go?",
+          "a": "De-risk before breaking ground: phase the capex via a modular Phase-1 build, lock fixed-price turnkey EPC contracts, and secure anchor take-or-pay off-take LOIs covering break-even utilisation."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'if NPV > 0, you must always accept per textbook finance'",
+        "Listing vague doubts instead of concrete technical, regulatory, sensitivity, and capital-rationing gates"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-feasibility-study-i02",
+      "category": "case",
+      "question": "Walk me through how you would test the feasibility of a ₹25 crore cold-chain warehouse in Sonipat, Haryana.",
+      "whatInterviewerIsTesting": "Structured multi-dimensional thinking tailored to a real Indian infrastructure case.",
+      "modelAnswer": "I would screen six MECE dimensions. First, Market: verify catchment pharma/dairy/QSR demand within 50–80 km of NCR by temperature band (-20°C vs +2 to +8°C), benchmark pallet tariffs, and map rival capacity under construction. Second, Technical & Regulatory: confirm NH-44 highway access, soil load capacity, CLU industrial zoning, SPCB consent, FSSAI/fire NOCs, and 3-phase substation power plus diesel backup. Third, Operational: test skilled refrigeration-engineer availability and power-cost sensitivity. Fourth, Financial: model capex + 12% contingency, a 3-year occupancy ramp (40% -> 65% -> 80%), EBIT break-even occupancy, DSCR, and NPV/IRR under capex-overrun and 1-year delay sensitivities. Only if all gates clear—or with Conditions Precedent like anchor LOIs—would I recommend Go.",
+      "followUps": [
+        {
+          "q": "What is the single biggest operating cost risk in a Haryana cold-chain model?",
+          "a": "Electricity and diesel-backup costs—power often makes up 35%–45% of operating cost, so grid-connection delays forcing diesel generation can wipe out operating margins."
+        }
+      ],
+      "commonMistakes": [
+        "Jumping straight into NPV formulas without testing catchment demand, temperature-band mix, power supply, and CLU permits",
+        "Assuming 80%–90% occupancy in Year 1"
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m3-feasibility-study-i03",
+      "category": "technical",
+      "question": "What is the difference between a feasibility study and a business plan?",
+      "whatInterviewerIsTesting": "Clarity on advisory deliverables—objective go/no-go testing vs execution/fundraising roadmap.",
+      "modelAnswer": "A feasibility study is an objective, investigative decision gate built *before* committing capital: it tests Market, Technical, Operational, Financial, and Regulatory constraints across options (build, phase, lease, or pass) to decide whether the project is viable. A business plan comes *after* the Go decision: it lays out the chosen go-to-market strategy, org plan, operating roadmap, and 3-statement financial projections to execute the venture or raise capital from banks and investors.",
+      "followUps": [
+        {
+          "q": "Can a feasibility study result in a recommendation not to write a business plan?",
+          "a": "Yes—saving the client ₹30 crore on an unviable or legally blocked project is one of the highest-value outcomes of a feasibility study."
+        }
+      ],
+      "commonMistakes": [
+        "Using the two terms interchangeably",
+        "Treating a feasibility study as a cheerleading pitch document"
+      ],
+      "priority": "P0"
+    }
+  ]
+}

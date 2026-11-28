@@ -1,0 +1,58 @@
+{
+  "lesson": "m10-news-reading-daily-note",
+  "module": "m10",
+  "questions": [
+    {
+      "id": "m10-news-reading-daily-note-i01",
+      "category": "technical",
+      "question": "Tell me about one business news story you read recently and why it matters from an analyst's perspective.",
+      "whatInterviewerIsTesting": "Whether you read beyond headlines, understand financial transmission mechanisms (margins, WACC, working capital, multiples), and bring balanced judgement.",
+      "modelAnswer": "Use the 60-second 5-beat script on a verified story from that morning's ET, Mint, or Business Standard. For example (illustrative structure): 'I followed a policy/sector story on [topic from today's paper]. The key mechanism is how it shifts [cost of funds / input costs / demand], which directly affects [EBITDA margin / WACC / working capital]. While [beneficiary segment] gains on [lever], [exposed segment] faces pressure if it cannot pass costs through. Before drawing a conclusion in a model, I would check [one specific diligence question, e.g., debt maturity mix or pass-through lag].' Always verify live numbers on the morning of 10 December.",
+      "followUps": [
+        { "q": "Which line of the three financial statements moves first in your example?", "a": "Trace directly: e.g., input-cost shifts hit COGS and gross profit on the Income Statement first; working-capital delays hit receivables/payables on the Balance Sheet and CFO on the Cash Flow Statement." },
+        { "q": "What could make your thesis wrong?", "a": "State one clear counter-driver, such as faster customer pass-through, currency hedging, or a policy reversal." }
+      ],
+      "commonMistakes": ["Quoting an unverified or stale number from memory.", "Summarising the article without explaining the financial impact or adding a diligence caveat."],
+      "priority": "P1"
+    },
+    {
+      "id": "m10-news-reading-daily-note-i02",
+      "category": "case",
+      "question": "Suppose this morning's paper reports a 25 bps RBI rate cut. How would you explain its impact on an Indian manufacturing client versus an NBFC?",
+      "whatInterviewerIsTesting": "Macro-to-company transmission logic: WACC and interest expense for corporates versus asset/liability repricing for lenders.",
+      "modelAnswer": "For a manufacturing company with floating-rate bank debt, a 25 bps cut lowers interest expense on working-capital and term loans, improves interest coverage, and reduces WACC — lifting DCF valuation and making borderline capex projects more attractive. For an NBFC, the impact on Net Interest Margin depends on repricing speed: if its borrowings are mostly short-term/floating while its loan book is fixed-rate, NIM expands initially; if its loans reprice faster than fixed NCD liabilities, NIM can temporarily compress until liabilities roll over.",
+      "followUps": [
+        { "q": "Does a 25 bps rate cut guarantee stronger demand immediately?", "a": "No. Monetary transmission takes quarters to flow into retail EMIs and corporate capex decisions, and demand also depends on capacity utilisation and consumer confidence." },
+        { "q": "Where would you check the current RBI repo rate before this discussion?", "a": "Directly on the Current Rates panel of rbi.org.in on the morning of the interview." }
+      ],
+      "commonMistakes": ["Saying a rate cut helps all NBFCs equally without checking fixed vs floating asset-liability mix.", "Ignoring the lag in demand transmission."],
+      "priority": "P1"
+    },
+    {
+      "id": "m10-news-reading-daily-note-i03",
+      "category": "technical",
+      "question": "You see two headlines: an Indian startup raises growth equity at 8x revenue, while a profitable listed manufacturer trades at 10x EV/EBITDA. Why are different multiples used, and what would you check in the startup headline?",
+      "whatInterviewerIsTesting": "Understanding of valuation multiples, unit economics, and critical reading of fundraising news.",
+      "modelAnswer": "Early- or growth-stage startups often reinvest heavily in customer acquisition and product, leaving EBITDA negative or distorted, so revenue multiples are used as a proxy alongside unit economics. Mature manufacturers have positive, steadier operating profit, making EV/EBITDA appropriate. In the startup headline, I would check whether 'revenue' means GMV or net take-rate revenue, what the gross margin and cash burn are, whether the round is primary equity or secondary sale, and whether structured instruments like CCPS carry liquidation preferences.",
+      "followUps": [
+        { "q": "Why is GMV vs net revenue a common trap in news headlines?", "a": "Marketplaces sometimes cite Gross Merchandise Value, which is much larger than actual net commission revenue, making an 8x multiple look artificially modest if applied to GMV." },
+        { "q": "What is one metric you would ask for after reading that headline?", "a": "CAC payback period in months and contribution margin per order or customer." }
+      ],
+      "commonMistakes": ["Comparing an EV/Revenue multiple numerically to an EV/EBITDA multiple as if they were on the same denominator.", "Accepting reported startup valuation headlines without checking primary vs secondary or net revenue."],
+      "priority": "P1"
+    },
+    {
+      "id": "m10-news-reading-daily-note-i04",
+      "category": "fit",
+      "question": "As a CS student moving into finance, how do you keep up with Indian markets and business news without getting overwhelmed?",
+      "whatInterviewerIsTesting": "Discipline, curiosity, and a repeatable research habit suited to an analyst role.",
+      "modelAnswer": "I treat business news like a structured 20-minute daily pipeline rather than passive scrolling. Each morning I scan one business daily — ET, Mint, or Business Standard — spend 5 minutes filtering out intraday noise, 9 minutes reading three high-signal stories (one macro/policy, one sector trend, one deal), 3 minutes on one data chart, and 3 minutes writing a 3-line note: what happened, why it matters financially, and one question I would ask. That gives me a focused log of verified drivers I can defend under follow-up questioning.",
+      "followUps": [
+        { "q": "How do you make sure you don't cite outdated numbers from an old note?", "a": "I separate mechanisms from live numbers and verify key figures like repo rate, CPI, and index levels on official portals (RBI, MoSPI, NSE/BSE) on the morning of any meeting." },
+        { "q": "What kind of stories do you deliberately skip?", "a": "Short-term stock tips, intraday index commentary, and unsourced rumours with no operating or financial metrics." }
+      ],
+      "commonMistakes": ["Claiming to read four newspapers for two hours a day (sounds unrealistic).", "Admitting you only check financial news right before interviews."],
+      "priority": "P1"
+    }
+  ]
+}

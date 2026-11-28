@@ -1,0 +1,198 @@
+{
+  "id": "case-08",
+  "title": "Due diligence on a consumer-lending NBFC target",
+  "type": "DD",
+  "priority": "P0",
+  "difficulty": "hard",
+  "estimatedMinutes": 20,
+  "days": [10],
+  "prompt": "## Client situation\n\nIndusPeak Financial Sponsors is conducting pre-signing financial and credit due diligence on **SaralFin Capital Ltd** (fictional), a Jaipur-headquartered retail NBFC offering two-wheeler loans, small-ticket personal loans, and consumer-durable financing across Rajasthan, Madhya Pradesh, and Gujarat.\n\nThe promoter and early VC sellers are asking for an **equity valuation of ₹720.0 crore** (2.40x FY26 reported Net Worth of ₹300.0 crore; 15.0x reported PAT of ₹48.0 crore).\n\n## The question\n\n**Should IndusPeak proceed with the buyout of SaralFin Capital at ₹720.0 crore equity value? Quantify adjusted asset quality (GNPA), normalised earnings (QoE), adjusted book value, and funding/ALM risks.**\n\n- Exhibit 1: Reported 3-year NBFC financials and asset-quality metrics (FY24–FY26, ₹ cr)\n- Exhibit 2: On-book loan portfolio ageing and restructuring audit (FY26, ₹ cr)\n- Exhibit 3: Quality of Earnings (QoE) and revenue-recognition audit (FY26, ₹ cr)\n- Exhibit 4: Borrowing profile, bank covenants and ALM maturity buckets\n\nRemember: banks and NBFCs are evaluated on Price-to-Book (P/B), RoA, RoE, asset quality, and ALM—never EV/EBITDA.",
+  "data": [
+    {
+      "title": "Exhibit 1: Reported 3-year NBFC financial summary (₹ cr unless noted)",
+      "columns": ["Metric", "FY24", "FY25", "FY26"],
+      "rows": [
+        ["Total AUM (ending)", 1020.0, 1340.0, 1800.0],
+        ["On-book loan portfolio", 900.0, 1120.0, 1440.0],
+        ["Off-book AUM (Direct Assignment / Co-lending)", 120.0, 220.0, 360.0],
+        ["Shareholders' Equity (Net Worth)", 215.0, 252.0, 300.0],
+        ["Net Interest Income (NII) + Fees + DA Gains", 118.0, 152.0, 206.0],
+        ["Operating Expenses", 62.0, 79.0, 104.0],
+        ["Credit Cost (Provisions & Write-offs)", 16.0, 23.0, 38.0],
+        ["Profit Before Tax (PBT)", 40.0, 50.0, 64.0],
+        ["Profit After Tax (PAT, 25% effective tax)", 30.0, 37.5, 48.0],
+        ["Reported RoE on ending Net Worth (%)", 13.95, 14.88, 16.0],
+        ["Reported GNPA (% of on-book loans)", 1.9, 2.1, 2.4],
+        ["Provision Coverage Ratio (PCR, % of GNPA)", 55.0, 50.0, 45.0]
+      ],
+      "unit": "₹ cr / %"
+    },
+    {
+      "title": "Exhibit 2: FY26 on-book loan ageing and credit audit (₹1,440.0 cr)",
+      "columns": ["Bucket / Classification", "Principal outstanding (₹ cr)", "Share of on-book (%)", "Diligence audit finding"],
+      "rows": [
+        ["Standard — Current (0 DPD)", 1205.44, 83.71, "Clean; normal seasoning"],
+        ["Standard — SMA-1 (31–60 DPD)", 72.0, 5.0, "Elevated vs 3.2% in FY25"],
+        ["Standard — SMA-2 (61–90 DPD)", 38.0, 2.64, "High early-delinquency bucket"],
+        ["Evergreened 'Top-up' Personal Loans (tagged Standard)", 90.0, 6.25, "Q4 FY26 consolidation top-ups issued to delinquent 61–90 DPD borrowers to reset DPD to 0; vintage audit shows 50% true slippage to >90 DPD"],
+        ["Reported GNPA (>90 DPD)", 34.56, 2.4, "Only 45% PCR (₹15.552 cr provision) vs RBI-prudent peer benchmark of 65% PCR"]
+      ],
+      "unit": "₹ cr / %"
+    },
+    {
+      "title": "Exhibit 3: FY26 Quality of Earnings (QoE) audit items",
+      "columns": ["Earnings item", "Reported pre-tax amount (₹ cr)", "Diligence assessment"],
+      "rows": [
+        ["Upfront Direct Assignment (DA) Excess Interest Spread gain", 18.0, "Booked upfront under Ind AS 109 on ₹140 cr Q4 DA sale; non-cash front-loaded earnings, zero in FY24–FY25"],
+        ["Upfront processing-fee capitalisation", 6.0, "Fees booked immediately at disbursal instead of amortised over loan tenure via Effective Interest Rate (EIR)"],
+        ["Catch-up credit provisioning shortfall", "To be computed", "Raising PCR from 45% on ₹34.56 cr to 65% on true adjusted GNPA"]
+      ],
+      "unit": "₹ cr"
+    },
+    {
+      "title": "Exhibit 4: Borrowing profile, covenants and ALM check (FY26)",
+      "columns": ["Funding / Risk dimension", "Current status", "Diligence implication"],
+      "rows": [
+        ["Total Borrowings (₹1,260.0 cr)", "45% Bank Term Loans (₹567 cr); 35% Short-term CP/ICDs (<6m, ₹441 cr); 20% NCDs (₹252 cr)", "High reliance on wholesale short-term CP/ICDs to fund 24–36 month retail loans"],
+        ["Bank Term Loan financial covenants", "GNPA must stay < 3.50% and CRAR > 18.0%", "Breaching 3.50% GNPA triggers event-of-default / rate step-up (+200 bps) and credit-line freeze"],
+        ["ALM 3–6 month maturity bucket", "Cumulative negative mismatch of ₹140.0 cr (outflows exceed inflows)", "Severe refinancing squeeze if CP market tightens"],
+        ["Co-lending partner concentration", "Single private bank funds 60% of off-book AUM (₹216 cr)", "Verify RBI Digital Lending & FLDG compliance; single-partner exit risk"]
+      ],
+      "unit": "mixed"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "IndusPeak is looking to buy SaralFin Capital at ₹720 crore equity (2.40x book). How do you structure financial and credit due diligence for an NBFC?",
+      "expect": "Frames an NBFC-specific DD tree (avoiding EV/EBITDA): (1) Asset quality & provisioning adequacy (GNPA, SMA-1/2, restructuring/evergreening, PCR); (2) Quality of Earnings (recurring NII vs upfront Ind AS DA gains and EIR fee compliance); (3) Capital adequacy & adjusted Net Worth; (4) Funding, ALM mismatches and bank covenants.",
+      "hint": "Focus on balance-sheet truth first (true GNPA and adjusted book value), then recurring earnings (RoE/RoA) and liquidity/ALM."
+    },
+    {
+      "say": "Look at Exhibit 1 first. Before any audit adjustments, do you already see warning signs in the reported numbers?",
+      "reveal": "Exhibit 1: Reported 3-year NBFC financial summary (₹ cr unless noted)",
+      "expect": "Spots three immediate red flags: (1) Rapid AUM growth (+76% in 2 years, 34% in FY26) led by off-book DA/co-lending (3x from ₹120 cr to ₹360 cr); (2) Rising reported GNPA (1.9% → 2.4%) while PCR *fell* from 55% to 45%—management artificially propped up PAT by under-provisioning; (3) Reported RoE of 16.0% looks modest for 2.40x P/B given rising risk.",
+      "hint": "Compare the direction of GNPA (rising) against the direction of Provision Coverage Ratio (falling)."
+    },
+    {
+      "say": "Now inspect the loan-book audit in Exhibit 2. What is SaralFin's true GNPA and how much catch-up provisioning is required?",
+      "reveal": "Exhibit 2: FY26 on-book loan ageing and credit audit (₹1,440.0 cr)",
+      "expect": "Adds 50% true slippage of the ₹90.0 cr evergreened top-up loans = ₹45.0 cr to reported GNPA (₹34.56 cr), giving Adjusted GNPA = ₹79.56 cr, or 5.53% of the ₹1,440.0 cr on-book portfolio (more than double the reported 2.40%!). Existing provision = 34.56 × 45% = ₹15.552 cr; required provision at 65% PCR on ₹79.56 cr = ₹51.714 cr; pre-tax catch-up provision = ₹36.162 cr (₹27.12 cr post-tax at 25%).",
+      "hint": "Compute 50% of the ₹90 cr evergreened book, add to ₹34.56 cr, divide by ₹1,440 cr, and apply 65% target PCR."
+    },
+    {
+      "say": "Next, look at Exhibit 3. What is SaralFin's normalised PAT, Adjusted Net Worth, and normalised RoE?",
+      "reveal": "Exhibit 3: FY26 Quality of Earnings (QoE) audit items",
+      "expect": "Strips out ₹18.0 cr upfront DA gain and ₹6.0 cr upfront processing-fee overstatement = ₹24.0 cr pre-tax (₹18.0 cr post-tax at 25%), reducing recurring PAT from ₹48.0 cr to ₹30.0 cr (a 37.5% earnings cut!). Adjusts Net Worth for the post-tax catch-up provision: 300.0 - 27.12 = ₹272.88 cr. Normalised RoE drops from 16.0% to 30.0 / 272.88 = 10.99% (essentially at or below cost of equity!). At ₹720 cr ask, effective P/B jumps from 2.40x to 2.64x adjusted book and 24.0x normalised P/E.",
+      "hint": "Apply the 25% tax rate to both the ₹24 cr recurring-earnings adjustment and the ₹36.16 cr one-time balance-sheet provision catch-up."
+    },
+    {
+      "say": "Check the funding and ALM findings in Exhibit 4. What happens once the adjusted GNPA becomes public?",
+      "reveal": "Exhibit 4: Borrowing profile, covenants and ALM check (FY26)",
+      "expect": "Identifies a fatal trigger: Adjusted GNPA of 5.53% breaches the 3.50% bank term-loan covenant (on ₹567 cr debt), risking rate step-ups and line freezes right when SaralFin has ₹441 cr (35%) in short-term CP/ICDs and a ₹140 cr negative ALM gap in the 3–6 month bucket. A liquidity crunch could follow immediately.",
+      "hint": "Cross-reference the 5.53% adjusted GNPA against the 3.50% bank covenant and the 35% short-term CP exposure."
+    },
+    {
+      "say": "Give IndusPeak's Investment Committee your 30-second answer-first verdict.",
+      "expect": "Answer first: Walk away from the ₹720.0 crore buyout (2.40x reported book). True GNPA is 5.53% (breaching the 3.50% bank covenant), recurring PAT is ₹30.0 crore (not ₹48.0 crore), and normalised RoE is just 10.99% on ₹272.88 crore adjusted Net Worth—making 2.64x adjusted P/B (24x normalised P/E) severely overpriced amid a ₹140 crore ALM mismatch.",
+      "hint": "Lead with 'Walk away / Pass', cite the three headline DD numbers (5.53% GNPA, 10.99% RoE, 2.64x adjusted P/B), and note the covenant/ALM trigger."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** Should IndusPeak acquire SaralFin Capital at ₹720.0 crore equity value (2.40x reported book)?\n\n1. **Asset quality & true GNPA audit**\n   - Reported GNPA = ₹34.56 cr (**2.40%** of ₹1,440 cr on-book), but PCR was cut from 55% to 45%.\n   - Adding 50% slippage on ₹90.0 cr evergreened top-up loans (+₹45.0 cr) lifts **Adjusted GNPA to ₹79.56 cr (5.53%)**.\n   - Raising PCR to 65% requires **₹36.16 cr** pre-tax (**₹27.12 cr** post-tax) catch-up provisioning → **Adjusted Net Worth = ₹272.88 cr**.\n2. **Quality of Earnings (QoE) & Normalised RoE**\n   - Deducting ₹18.0 cr upfront DA gain + ₹6.0 cr unamortised fees (₹24.0 cr pre-tax = ₹18.0 cr post-tax) cuts recurring PAT from **₹48.0 cr to ₹30.0 cr** (-37.5%).\n   - **Normalised RoE** falls from 16.0% to **10.99%**, below a ~13%–14% NBFC cost of equity.\n3. **Valuation & ALM / covenant deal-breakers**\n   - ₹720.0 cr ask = **2.64x adjusted P/B** and **24.0x normalised P/E** for a sub-cost-of-equity lender.\n   - **5.53% true GNPA breaches the 3.50% bank covenant** while 35% of debt (₹441 cr) is short-term CP/ICDs with a ₹140 cr 3–6 month ALM gap.",
+    "math": [
+      {
+        "step": "Reported GNPA amount = 2.40% × ₹1,440.0 cr on-book loans",
+        "expr": "1440.0 * 0.024",
+        "value": 34.56,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Existing loan-loss provision at 45.0% reported PCR",
+        "expr": "1440.0 * 0.024 * 0.45",
+        "value": 15.55,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Adjusted GNPA adding 50% slippage on ₹90.0 cr evergreened top-up loans",
+        "expr": "1440.0 * 0.024 + 90.0 * 0.50",
+        "value": 79.56,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Adjusted GNPA as % of ₹1,440.0 cr on-book portfolio",
+        "expr": "pct(1440.0 * 0.024 + 90.0 * 0.50, 1440.0)",
+        "value": 5.53,
+        "unit": "%"
+      },
+      {
+        "step": "Pre-tax catch-up provision required for 65% PCR on ₹79.56 cr Adjusted GNPA",
+        "expr": "(1440.0 * 0.024 + 90.0 * 0.50) * 0.65 - (1440.0 * 0.024 * 0.45)",
+        "value": 36.16,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Adjusted Net Worth after post-tax (75%) catch-up provision",
+        "expr": "300.0 - ((1440.0 * 0.024 + 90.0 * 0.50) * 0.65 - (1440.0 * 0.024 * 0.45)) * 0.75",
+        "value": 272.88,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Normalised PAT after stripping ₹18.0 cr DA gain and ₹6.0 cr upfront fees (25% tax)",
+        "expr": "48.0 - (18.0 + 6.0) * (1 - 0.25)",
+        "value": 30.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Normalised RoE = Normalised PAT (₹30.0 cr) / Adjusted Net Worth (₹272.88 cr)",
+        "expr": "pct(30.0, 300.0 - ((1440.0 * 0.024 + 90.0 * 0.50) * 0.65 - (1440.0 * 0.024 * 0.45)) * 0.75)",
+        "value": 10.99,
+        "unit": "%"
+      },
+      {
+        "step": "Implied P/B multiple on Adjusted Net Worth at ₹720.0 cr ask",
+        "expr": "720.0 / (300.0 - ((1440.0 * 0.024 + 90.0 * 0.50) * 0.65 - (1440.0 * 0.024 * 0.45)) * 0.75)",
+        "value": 2.64,
+        "unit": "x"
+      },
+      {
+        "step": "Implied P/E multiple on Normalised PAT at ₹720.0 cr ask",
+        "expr": "pe_ratio(720.0, 30.0)",
+        "value": 24.0,
+        "unit": "x"
+      }
+    ],
+    "recommendation": "**Answer first: Do NOT proceed with the buyout at ₹720.0 crore; recommend walking away from the transaction unless re-priced near ~1.0x adjusted book (₹270–₹300 crore) with full bank-covenant waivers.**\n\n- **Hidden credit deterioration:** Once ₹45.0 crore of slipped evergreened top-up loans are recognised, **true GNPA jumps from 2.40% to 5.53%**, immediately breaching SaralFin's **3.50% bank term-loan covenant**.\n- **Overstated earnings & book value:** Stripping out non-cash upfront DA gains (₹18.0 crore) and unamortised fees (₹6.0 crore) cuts recurring PAT by **37.5% (from ₹48.0 crore to ₹30.0 crore)**. Catch-up provisioning to a 65% PCR reduces Net Worth from ₹300.0 crore to **₹272.88 crore**, dropping normalised RoE from 16.0% to **10.99%**.\n- **Severe mispricing & ALM fragility:** Paying ₹720.0 crore implies **2.64x adjusted P/B** and **24.0x normalised P/E** for a sub-11% RoE franchise exposed to ₹441 crore of short-term CP/ICD rollovers and a **₹140 crore 3–6 month ALM mismatch**. Walk away."
+  },
+  "scorecard": [
+    {
+      "criterion": "NBFC due-diligence framework",
+      "weight": 15,
+      "excellent": "Applies bank/NBFC metrics (P/B, RoE, GNPA, PCR, SMA ageing, QoE, ALM, covenants) without mistakenly trying to calculate EV/EBITDA.",
+      "poor": "Applies industrial DCF/EV-EBITDA logic or treats borrowings as enterprise debt."
+    },
+    {
+      "criterion": "Credit & provisioning math",
+      "weight": 30,
+      "excellent": "Catches the 45% PCR drop, adds ₹45.0 cr slipped evergreened loans to reach 5.53% adjusted GNPA, computes ₹36.16 cr pre-tax catch-up provision, and arrives at ₹272.88 cr adjusted Net Worth.",
+      "poor": "Takes 2.40% GNPA at face value, forgets existing ₹15.55 cr provision when computing catch-up, or mixes off-book AUM into on-book GNPA."
+    },
+    {
+      "criterion": "Quality of Earnings & RoE",
+      "weight": 25,
+      "excellent": "Adjusts reported PAT by ₹18.0 cr post-tax for upfront DA gains and unamortised fees (normalised PAT ₹30.0 cr) and computes 10.99% normalised RoE and 2.64x adjusted P/B.",
+      "poor": "Accepts ₹48.0 cr PAT as recurring or forgets the 25% tax shield on QoE adjustments."
+    },
+    {
+      "criterion": "ALM & regulatory risk insight",
+      "weight": 15,
+      "excellent": "Connects the 5.53% adjusted GNPA to the 3.50% bank covenant breach and flags the ₹140 cr 3–6 month CP refinancing risk.",
+      "poor": "Treats funding/ALM notes in Exhibit 4 as minor footnotes unrelated to credit quality."
+    },
+    {
+      "criterion": "Recommendation (answer-first)",
+      "weight": 15,
+      "excellent": "Opens with a decisive 'Walk away at ₹720 cr' backed by the three killer metrics (5.53% GNPA, 10.99% RoE, 2.64x adjusted P/B).",
+      "poor": "Recommends buying with vague post-close fixes or fails to reject the 2.40x headline valuation."
+    }
+  ]
+}

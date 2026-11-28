@@ -1,0 +1,82 @@
+{
+  "lesson": "m8-sql-joins-aggregation",
+  "module": "m8",
+  "questions": [
+    {
+      "id": "m8-sql-joins-aggregation-i01",
+      "category": "technical",
+      "question": "What is the difference between putting a filter on the right table in the ON clause versus the WHERE clause of a LEFT JOIN?",
+      "whatInterviewerIsTesting": "Whether you understand how LEFT JOIN preserves unmatched left rows and when a filter silently converts a LEFT JOIN into an INNER JOIN.",
+      "modelAnswer": "In a LEFT JOIN, the ON condition runs during the join match, while WHERE runs after the join produces its intermediate result. If I put a filter like `c.segment = 'Enterprise'` in the ON clause, SQL only matches Enterprise customers to each portfolio company, and companies with zero Enterprise customers are still preserved with NULLs on the right so `COUNT(c.customer_id)` returns 0. If I move `c.segment = 'Enterprise'` into WHERE, every unmatched company has `c.segment IS NULL`, fails the WHERE test, and gets dropped — turning my LEFT JOIN into an INNER JOIN. The only time a right-table condition belongs in WHERE is the anti-join pattern `WHERE c.customer_id IS NULL`.",
+      "followUps": [
+        {
+          "q": "In that Enterprise count query, why must you write COUNT(c.customer_id) instead of COUNT(*)?",
+          "a": "Because a LEFT JOIN keeps one row with NULLs on the right for an unmatched company. `COUNT(*)` counts that row and returns 1, whereas `COUNT(c.customer_id)` skips NULLs and correctly returns 0."
+        },
+        {
+          "q": "When would you choose an anti-join over NOT IN?",
+          "a": "Always when the subquery column can contain NULLs. If a subquery in `NOT IN` returns even one NULL, the entire `NOT IN` condition evaluates to UNKNOWN and returns zero rows, whereas `LEFT JOIN ... WHERE right.id IS NULL` or `NOT EXISTS` is NULL-safe."
+        }
+      ],
+      "commonMistakes": [
+        "Saying ON and WHERE are identical for LEFT JOINs (they are only identical for INNER JOINs).",
+        "Using `COUNT(*)` after a LEFT JOIN when counting child records, returning 1 instead of 0 for unmatched parents."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-sql-joins-aggregation-i02",
+      "category": "technical",
+      "question": "Suppose you join `portfolio_companies` (invested_cr) to `deals` (one company has many deals) and want total invested capital and total deal value per sector. How do you avoid double-counting?",
+      "whatInterviewerIsTesting": "Awareness of grain mismatch (1-to-many join fan-out) — one of the most common SQL bugs in business analytics.",
+      "modelAnswer": "Joining a parent table at company grain directly to a child table at deal grain multiplies each company row by its deal count. If Trident Solar has ₹410 crore invested and 9 deals, `SUM(p.invested_cr)` after a raw join reports ₹3,690 crore instead of ₹410 crore. To avoid this, I match grains before joining: I aggregate `deals` to company grain in a CTE (`GROUP BY company_id`) first, and then `LEFT JOIN` that 1-row-per-company summary back to `portfolio_companies`. That way each company appears once, companies with zero deals are preserved, and both `invested_cr` and `deal_value_cr` sum cleanly.",
+      "followUps": [
+        {
+          "q": "Could you just use SUM(DISTINCT p.invested_cr)?",
+          "a": "No, that is dangerous! If two different companies in the same sector happened to have the exact same ₹150 crore investment, `SUM(DISTINCT ...)` would drop one legitimate company. Always pre-aggregate to a matching grain instead."
+        }
+      ],
+      "commonMistakes": [
+        "Suggesting `SUM(DISTINCT ...)` to fix join fan-out.",
+        "Using an INNER JOIN when aggregating child deals, accidentally dropping companies with zero deals from total invested capital."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-sql-joins-aggregation-i03",
+      "category": "case",
+      "question": "How would you calculate a payment gateway's Success rate, Failed rate, and Refund rate by product in a single SQL query?",
+      "whatInterviewerIsTesting": "Fluency with CASE WHEN conditional aggregation, integer division pitfalls, and NULL handling.",
+      "modelAnswer": "I would group `transactions` by `product` after deduplicating exact duplicate rows, then use conditional `SUM(CASE WHEN status = ... THEN 1 ELSE 0 END)` expressions divided by `COUNT(*) * 1.0`. Multiplying by `1.0` (or `100.0`) prevents integer division truncation in dialects like SQLite and Postgres. Putting all three statuses into `CASE` columns avoids three separate scans or self-joins and returns a clean pivot-ready table with one row per product.",
+      "followUps": [
+        {
+          "q": "What if some transactions have `amount_inr IS NULL` and the stakeholder asks for value-weighted success rate?",
+          "a": "I would inspect why `amount_inr` is NULL first and exclude NULL amounts consistently from both numerator and denominator (`WHERE amount_inr IS NOT NULL`), or report the count of NULL rows separately so the stakeholder knows the coverage."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting `* 100.0` and getting `0` from integer division.",
+        "Putting `WHERE status = 'Success'` in the query, which makes it impossible to compute Failed and Refunded rates in the same scan."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-sql-joins-aggregation-i04",
+      "category": "technical",
+      "question": "Why does SQL reject a column alias defined in SELECT when you try to use it in WHERE, yet allow it in ORDER BY?",
+      "whatInterviewerIsTesting": "Understanding of SQL logical query execution order.",
+      "modelAnswer": "SQL evaluates a query in logical stages, not top-to-bottom. First come `FROM` and `JOIN`, then `WHERE` filters individual rows, then `GROUP BY` and `HAVING` form and filter groups, and only after that does `SELECT` compute column expressions and assign aliases. Because `WHERE` runs before `SELECT`, any alias created in `SELECT` does not exist yet during `WHERE`. `ORDER BY` runs after `SELECT`, which is why `ORDER BY total_rev DESC` works.",
+      "followUps": [
+        {
+          "q": "What about HAVING — can you use a SELECT alias in HAVING?",
+          "a": "In standard SQL and Postgres, no, because `HAVING` runs before `SELECT`. SQLite and MySQL allow it as an extension, so in interviews and portable queries I always repeat the aggregate expression in `HAVING`."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming SQL executes top-to-bottom starting with SELECT.",
+        "Relying on SELECT aliases inside HAVING without noting dialect portability."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

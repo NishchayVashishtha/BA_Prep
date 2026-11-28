@@ -1,0 +1,212 @@
+{
+  "id": "case-09",
+  "title": "Benchmarking three fictional private hospitals",
+  "type": "benchmarking",
+  "priority": "P0",
+  "difficulty": "medium",
+  "estimatedMinutes": 20,
+  "days": [10],
+  "prompt": "## Client situation\n\nArogyaBridge Healthcare Platform, a domestic healthcare operator backed by institutional investors, is evaluating **three mid-size private multi-specialty hospitals** across West and South India:\n1. **Chaitanya Medicity (Pune, Maharashtra)** — 300 operational beds\n2. **Sabarmati Care Institute (Vadodara, Gujarat)** — 250 operational beds\n3. **Vaigai Multispecialty Hospital (Madurai, Tamil Nadu)** — 300 operational beds\n\nArogyaBridge wants to identify the best-in-class operating benchmark among the three, diagnose why the other two lag on profitability and return on capital, and pick **one turnaround acquisition target** with the clearest EBITDA expansion potential.\n\n## The question\n\n**How do the three hospitals compare on unit economics, cost structure, and capital efficiency—and which hospital should ArogyaBridge acquire and turn around?**\n\n- Exhibit 1: FY26 operational capacity, occupancy, ALOS and ARPOB\n- Exhibit 2: FY26 P&L and operating cost breakdown (₹ cr)\n- Exhibit 3: Specialty mix and payor mix (% of revenue)\n- Exhibit 4: Capital employed, working capital and ROCE (FY26)\n\nAssume 365 days in a year and ask for exhibits as needed.",
+  "data": [
+    {
+      "title": "Exhibit 1: FY26 operational and capacity KPIs",
+      "columns": ["Metric", "Chaitanya Medicity (Pune)", "Sabarmati Care (Vadodara)", "Vaigai Multispecialty (Madurai)"],
+      "rows": [
+        ["Operational beds", 300, 250, 300],
+        ["Occupancy rate (%)", 72.0, 60.0, 80.0],
+        ["Occupied bed-days (annual, 365d)", 78840, 54750, 87600],
+        ["Average Length of Stay (ALOS, days)", 3.6, 5.0, 4.5],
+        ["ARPOB (₹ per occupied bed-day)", 40000, 34000, 22000],
+        ["Total Revenue (₹ cr)", 315.36, 186.15, 192.72]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 2: FY26 P&L and cost structure breakdown (₹ cr)",
+      "columns": ["Line item", "Chaitanya Medicity", "Sabarmati Care", "Vaigai Multispecialty"],
+      "rows": [
+        ["Revenue", 315.36, 186.15, 192.72],
+        ["Medical consumables & pharmacy COGS", 75.69, 48.4, 57.82],
+        ["Doctor payouts (fixed guarantees + fee-for-service)", 72.53, 50.26, 46.25],
+        ["Nursing, paramedical & admin payroll", 56.76, 37.23, 38.54],
+        ["Power, maintenance, rent & overheads", 39.42, 24.2, 26.02],
+        ["EBITDA", 70.96, 26.06, 24.09],
+        ["EBITDA margin (%)", 22.5, 14.0, 12.5],
+        ["Depreciation & amortisation", 15.96, 10.56, 9.09],
+        ["EBIT", 55.0, 15.5, 15.0]
+      ],
+      "unit": "₹ cr"
+    },
+    {
+      "title": "Exhibit 3: Specialty and payor mix (% of FY26 revenue)",
+      "columns": ["Segment / Payor", "Chaitanya Medicity", "Sabarmati Care", "Vaigai Multispecialty"],
+      "rows": [
+        ["Tertiary specialties (Cardiology, Oncology, Neuro, Ortho)", 62.0, 44.0, 28.0],
+        ["Secondary & general medicine / maternity", 38.0, 56.0, 72.0],
+        ["Payor: Self-pay / Cash (%)", 38.0, 40.0, 32.0],
+        ["Payor: Private health insurance / TPA (%)", 54.0, 48.0, 26.0],
+        ["Payor: Government schemes (CGHS / State health, %)", 8.0, 12.0, 42.0]
+      ],
+      "unit": "%"
+    },
+    {
+      "title": "Exhibit 4: Capital efficiency and working capital (FY26)",
+      "columns": ["Metric", "Chaitanya Medicity", "Sabarmati Care", "Vaigai Multispecialty"],
+      "rows": [
+        ["Capital Employed (Net Block + NWC, ₹ cr)", 250.0, 155.0, 150.0],
+        ["Capital Employed per bed (₹ lakh)", 83.33, 62.0, 50.0],
+        ["Trade Receivable Days (DSO, days)", 28, 36, 112],
+        ["Trade Receivables (₹ cr)", 24.19, 18.36, 59.14],
+        ["ROCE = EBIT / Capital Employed (%)", 22.0, 10.0, 10.0],
+        ["Seller asking EV (₹ cr)", 920.0, 310.0, 290.0]
+      ],
+      "unit": "mixed"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "We are benchmarking three private hospitals—Chaitanya (Pune), Sabarmati (Vadodara), and Vaigai (Madurai). How would you structure a hospital benchmarking analysis?",
+      "expect": "Breaks down hospital value creation into a clear driver tree: (1) Revenue = Beds × Occupancy % × 365 × ARPOB (driven by specialty mix and ALOS throughput); (2) Cost structure (% of sales across consumables, doctor payouts, nursing/staff, overheads); (3) Capital efficiency & cash conversion (Capex/bed, DSO by payor mix, ROCE); (4) Turnaround headroom vs acquisition valuation.",
+      "hint": "Start from the hospital revenue identity (Beds × Occupancy × 365 × ARPOB) and connect specialty/payor mix to both margins and DSO."
+    },
+    {
+      "say": "Here is Exhibit 1. Walk through the operational KPIs and explain why Vaigai has the highest occupancy (80%) yet generates less revenue per bed than Chaitanya (72%).",
+      "reveal": "Exhibit 1: FY26 operational and capacity KPIs",
+      "expect": "Verifies revenue math: Chaitanya 300 × 72% × 365 × ₹40,000 = ₹315.36 cr; Sabarmati 250 × 60% × 365 × ₹34,000 = ₹186.15 cr; Vaigai 300 × 80% × 365 × ₹22,000 = ₹192.72 cr. Explains that Vaigai's ARPOB (₹22,000) is 45% lower than Chaitanya's (₹40,000), while Sabarmati suffers from both low occupancy (60%) and bloated ALOS (5.0 days vs 3.6 days), capping annual patient discharges at ~10,950 vs Chaitanya's 21,900.",
+      "hint": "Compute total discharges (Occupied Bed-Days / ALOS) and compare ARPOB across the three."
+    },
+    {
+      "say": "Let's inspect the P&L and specialty/payor mix in Exhibits 2 and 3. Where are Sabarmati and Vaigai losing margin compared to Chaitanya?",
+      "reveal": "Exhibit 2: FY26 P&L and cost structure breakdown (₹ cr)",
+      "expect": "Computes cost ratios (% of revenue). Chaitanya (22.5% EBITDA): consumables 24.0%, doctors 23.0%, staff 18.0%, overheads 12.5%. Sabarmati (14.0% EBITDA, -850 bps gap): consumables 26.0% (+200 bps), doctors 27.0% (+400 bps due to fixed doctor guarantees at 60% occupancy), staff 20.0% (+200 bps), overheads 13.0% (+50 bps). Vaigai (12.5% EBITDA, -1,000 bps gap): consumables 30.0% (+600 bps due to low-tariff government cases), doctors 24.0%, staff 20.0%, overheads 13.5%.",
+      "hint": "Convert each cost line in Exhibit 2 into a percentage of revenue and link it to Exhibit 3's specialty and payor mix."
+    },
+    {
+      "say": "Reveal Exhibit 3 and 4 as well—what does working capital and ROCE tell us about the quality of each hospital?",
+      "reveal": "Exhibit 3: Specialty and payor mix (% of FY26 revenue)",
+      "expect": "Connects Exhibit 3 and 4: Vaigai has 42% government-scheme patients (fixed low package rates capping ARPOB at ₹22,000 and inflating consumables to 30% of sales), which blows up DSO to 112 days (₹59.14 cr locked in receivables!). Chaitanya is the clear benchmark (62% tertiary, only 8% govt schemes, 28-day DSO, 22.0% ROCE), but its ₹920 cr asking EV (13.0x EBITDA) already prices in perfection.",
+      "hint": "Compare DSO against government-scheme share across the three hospitals and check asking EV/EBITDA multiples."
+    },
+    {
+      "say": "Between Sabarmati Care and Vaigai Multispecialty, which turnaround target has better upside? Size the EBITDA uplift if Sabarmati reaches Chaitanya-like occupancy (72%) and trims doctor/consumable costs.",
+      "reveal": "Exhibit 4: Capital efficiency and working capital (FY26)",
+      "expect": "Sizes Sabarmati's turnaround: Raising occupancy from 60% to 72% (cutting ALOS from 5.0 to 4.0 days to free bed capacity) adds 10,950 occupied bed-days × ₹34,000 ARPOB = ₹37.23 cr incremental revenue (to ₹223.38 cr). At 55% incremental contribution margin (26% consumables + 19% variable doctor payouts), occupancy uplift alone adds ₹20.48 cr EBITDA. Plus renegotiating fixed doctor guarantees/consumables by 200 bps on the base ₹186.15 cr (+₹3.72 cr) lifts total EBITDA from ₹26.06 cr to ~₹50.26 cr (~22.5% margin), dropping entry multiple from 11.9x to ~6.2x stabilised EBITDA! By contrast, Vaigai is structurally constrained by Madurai's lower paying capacity and 42% govt mix.",
+      "hint": "Calculate incremental revenue from moving Sabarmati from 60% to 72% occupancy at ₹34,000 ARPOB, and remember fixed staff/overhead costs don't rise proportionally."
+    },
+    {
+      "say": "Give ArogyaBridge your 30-second answer-first recommendation.",
+      "expect": "Answer first: Acquire **Sabarmati Care Institute (Vadodara)** at ≤₹310.0 crore EV (11.9x FY26 EBITDA) and execute a 24-month operational turnaround targeting ₹45–₹50 crore EBITDA (~6.5x stabilised). Pass on Chaitanya (already peak-priced at ₹920 cr / 13.0x) and avoid Vaigai (structural 42% govt-scheme cap, 112-day DSO).",
+      "hint": "State your target pick, why you skip the other two, the exact EBITDA uplift levers, and one execution priority."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** How do Chaitanya, Sabarmati and Vaigai benchmark, and which one should ArogyaBridge acquire?\n\n1. **Benchmark winner (Chaitanya Medicity, Pune)**\n   - Best-in-class across all three engines: **₹40,000 ARPOB** (62% tertiary), **3.6-day ALOS** (high throughput: 21,900 discharges), **22.5% EBITDA margin**, **28-day DSO**, and **22.0% ROCE**.\n   - Already priced fairly/fully at **₹920.0 cr (12.97x EV/EBITDA)**—limited operational alpha left.\n2. **Diagnosing the laggards**\n   - **Sabarmati Care (Vadodara, 14.0% EBITDA, 10.0% ROCE):** Asset-quality and city payor base are solid (88% cash/insurance, 36-day DSO, ₹34,000 ARPOB), but **60% occupancy** and **5.0-day ALOS** under-utilise fixed doctor guarantees (27.0% of sales vs 23.0% benchmark) and nursing payroll (20.0% vs 18.0%).\n   - **Vaigai Multispecialty (Madurai, 12.5% EBITDA, 10.0% ROCE):** Runs at 80% occupancy, but **42% govt-scheme mix** caps ARPOB at ₹22,000, pushes consumables to 30.0% of sales, and traps ₹59.14 cr in **112-day receivables**.\n3. **Turnaround sizing on Sabarmati (₹310.0 cr asking EV = 11.90x FY26 EBITDA)**\n   - Lifting occupancy from 60% → 72% (via ALOS reduction 5.0 → 4.0 days and tertiary referral ramp) adds **₹37.23 cr revenue** and **~₹20.48 cr incremental EBITDA** (at 55% contribution margin), plus **₹3.72 cr** from 200 bps consumable/doctor-payout tightening → **~₹50.26 cr stabilised EBITDA** (22.5% margin, **6.17x** entry EV/stabilised EBITDA).",
+    "math": [
+      {
+        "step": "Chaitanya FY26 revenue = 300 beds × 72% occ × 365 days × ₹40,000 ARPOB (₹ cr)",
+        "expr": "300 * 0.72 * 365 * 40000 / 1e7",
+        "value": 315.36,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Sabarmati FY26 revenue = 250 beds × 60% occ × 365 days × ₹34,000 ARPOB (₹ cr)",
+        "expr": "250 * 0.60 * 365 * 34000 / 1e7",
+        "value": 186.15,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Vaigai FY26 revenue = 300 beds × 80% occ × 365 days × ₹22,000 ARPOB (₹ cr)",
+        "expr": "300 * 0.80 * 365 * 22000 / 1e7",
+        "value": 192.72,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Annual patient discharges: Chaitanya vs Sabarmati (Occupied bed-days / ALOS)",
+        "expr": "(300 * 0.72 * 365) / 3.6",
+        "value": 21900.0,
+        "unit": "patients"
+      },
+      {
+        "step": "Sabarmati current annual discharges (54,750 bed-days / 5.0-day ALOS)",
+        "expr": "(250 * 0.60 * 365) / 5.0",
+        "value": 10950.0,
+        "unit": "patients"
+      },
+      {
+        "step": "Sabarmati doctor payout % of revenue vs Chaitanya 23.0% benchmark",
+        "expr": "pct(50.26, 186.15)",
+        "value": 27.0,
+        "unit": "%"
+      },
+      {
+        "step": "Vaigai consumables % of revenue vs Chaitanya 24.0% benchmark",
+        "expr": "pct(57.82, 192.72)",
+        "value": 30.0,
+        "unit": "%"
+      },
+      {
+        "step": "Chaitanya asking EV / FY26 EBITDA multiple",
+        "expr": "multiple(920.0, 70.96)",
+        "value": 12.97,
+        "unit": "x"
+      },
+      {
+        "step": "Sabarmati asking EV / FY26 EBITDA multiple",
+        "expr": "multiple(310.0, 26.06)",
+        "value": 11.9,
+        "unit": "x"
+      },
+      {
+        "step": "Sabarmati incremental revenue from lifting occupancy 60% → 72% at ₹34,000 ARPOB",
+        "expr": "250 * (0.72 - 0.60) * 365 * 34000 / 1e7",
+        "value": 37.23,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Sabarmati total stabilised EBITDA (base ₹26.06 cr + 55% contribution on ₹37.23 cr + 2% cost savings on ₹186.15 cr)",
+        "expr": "26.06 + (250 * 0.12 * 365 * 34000 / 1e7) * 0.55 + 186.15 * 0.02",
+        "value": 50.26,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Sabarmati implied EV / Stabilised EBITDA multiple after turnaround",
+        "expr": "multiple(310.0, 26.06 + (250 * 0.12 * 365 * 34000 / 1e7) * 0.55 + 186.15 * 0.02)",
+        "value": 6.17,
+        "unit": "x"
+      }
+    ],
+    "recommendation": "**Answer first: Acquire Sabarmati Care Institute (Vadodara) at ≤₹310.0 crore EV (11.9x FY26 EBITDA) as ArogyaBridge's turnaround platform, while adopting Chaitanya Medicity's operating playbook as the internal benchmark.**\n\n- **Why Sabarmati is the sweet spot:** Its Vadodara catchment already supports **88% self-pay/private insurance** and a healthy **₹34,000 ARPOB** with clean **36-day DSO**. Its 14.0% EBITDA margin and 10.0% ROCE lag purely due to **fixable operational levers**: 60% occupancy, bloated 5.0-day ALOS, and 27.0% fixed doctor guarantees.\n- **Quantified turnaround value:** Lifting occupancy from 60% to 72% (via ALOS discipline from 5.0 → 4.0 days and adding oncology/cardiology consultants) adds **₹37.23 crore revenue** and **₹20.48 crore EBITDA** (55% incremental margin). Tightening consumables/doctor guarantees by 200 bps adds another **₹3.72 crore**, nearly doubling EBITDA to **~₹50.3 crore** and compressing effective entry multiple from **11.9x to 6.2x**.\n- **Why pass on the others:** **Chaitanya (Pune)** is an exceptional asset (22.5% margin, 22% ROCE) but is already priced at **13.0x EV/EBITDA (₹920 crore)** with minimal margin upside. **Vaigai (Madurai)** suffers from structural **42% government-scheme exposure**, low ₹22,000 ARPOB, 30% consumables cost, and **112-day DSO**."
+  },
+  "scorecard": [
+    {
+      "criterion": "Benchmarking structure & driver tree",
+      "weight": 20,
+      "excellent": "Decomposes hospital performance cleanly into Revenue (Beds × Occupancy × 365 × ARPOB), Cost % of sales, Specialty/Payor mix, and ROCE/DSO.",
+      "poor": "Compares headline EBITDA or beds in isolation without connecting ARPOB, ALOS, and payor mix."
+    },
+    {
+      "criterion": "Quantitative & cost-ratio accuracy",
+      "weight": 30,
+      "excellent": "Verifies revenue identities, computes exact cost percentages (Sabarmati doctors 27.0%, Vaigai consumables 30.0%), and accurately sizes Sabarmati's +₹37.23 cr revenue / ~₹50.3 cr stabilised EBITDA potential.",
+      "poor": "Miscomputes ARPOB revenue math, ignores fixed vs variable cost behaviour in occupancy uplift, or skips multiple compression."
+    },
+    {
+      "criterion": "Commercial & payor-mix insight",
+      "weight": 20,
+      "excellent": "Explains why Vaigai's 80% occupancy hides weak economics (42% govt mix → 112-day DSO, ₹22k ARPOB) and why Sabarmati's 5.0-day ALOS blocks higher-paying tertiary turnover.",
+      "poor": "Assumes highest occupancy (Vaigai 80%) means best hospital or overlooks DSO working-capital drag."
+    },
+    {
+      "criterion": "Target selection & communication",
+      "weight": 15,
+      "excellent": "Leads clearly with 'Acquire Sabarmati Care' and contrasts its turnaround alpha (11.9x → 6.2x) against Chaitanya (fully priced) and Vaigai (structural headwinds).",
+      "poor": "Recommends Chaitanya solely because it has the highest margin without checking acquisition price or upside."
+    },
+    {
+      "criterion": "Turnaround execution plan",
+      "weight": 15,
+      "excellent": "Specifies concrete 100-day levers for Sabarmati: ALOS discharge protocols, converting fixed doctor guarantees to revenue-share, and group GPO procurement for consumables.",
+      "poor": "Suggests generic 'increase occupancy and cut costs' without operational levers."
+    }
+  ]
+}

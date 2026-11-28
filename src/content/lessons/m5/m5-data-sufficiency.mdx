@@ -1,0 +1,233 @@
+---
+id: m5-data-sufficiency
+module: m5
+title: Data Sufficiency
+priority: P0
+estMinutes: 40
+prerequisites: ["m5-number-system"]
+days: [8]
+jd: "Solve quantitative and analytical case problems quickly and accurately"
+summary: Master the 5-option Data Sufficiency decision tree, value versus yes/no sufficiency rules, quant and business-metric traps, and 60-to-90-second stopping discipline.
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Do not solve, decide:** Stop the moment you know whether a unique answer exists (or whether a Yes/No question has one fixed answer). Computing exact roots or big rupee totals wastes OA time.
+- **The 12-TEN decision tree:** Test Statement I **alone** (forget Statement II). Then test Statement II **alone** (completely forget Statement I). Combine I and II **only if** neither alone is sufficient.
+- **Five standard outcomes:** (1) I alone sufficient, (2) II alone sufficient, (3) Either I alone or II alone sufficient, (4) Both I and II together necessary, (5) Neither (not enough even together).
+- **Value DS vs Yes/No DS:** Value questions need **exactly one** value. Yes/No questions are sufficient if the answer is **Always Yes** OR **Always No**; only "sometimes Yes, sometimes No" is insufficient.
+- **Top traps:** Assuming variables are positive integers when not stated; forgetting negative roots ($x^2 = 16 \implies x = \pm 4$); treating two dependent linear equations as two independent clues; assuming you need total revenue in ₹ to compute a percentage margin.
+
+Key checks:
+
+- Sufficiency for value: $|\text{Solution set}| = 1$
+- Sufficiency for Yes/No: Answer is constant ($\{\text{Yes}\}$ or $\{\text{No}\}$)
+- Dependent equations: $a_1 x + b_1 y = c_1$ and $k(a_1 x + b_1 y) = k c_1$ count as **one** equation, not two.
+
+</TLDR>
+
+## Learning objectives
+
+- Navigate the five Data Sufficiency answer choices using the two-stage decision tree without mixing up statement clues.
+- Separate Value sufficiency (uniqueness) from Yes/No sufficiency (certainty of either Yes or No).
+- Stop early once sufficiency or insufficiency is proven, targeting 60 to 90 seconds per item.
+- Spot classic quantitative traps in quadratics, inequalities, ratios, divisibility, and geometry.
+- Evaluate business and financial-metric Data Sufficiency prompts (margins, break-even, growth, and working capital) without redundant arithmetic.
+
+## Why this matters at PS
+
+Consulting and Business Analyst interviews test judgement before arithmetic. When a senior manager asks whether a client can break even next quarter, or whether a store cohort's gross margin improved, your first job is not to demand every spreadsheet in the company—it is to identify the **minimum data** required to reach a defensible conclusion. Online assessments use Data Sufficiency (DS) for the exact same reason: it punishes candidates who blindly crunch numbers and rewards those who check degrees of freedom, edge cases, and missing denominators in under 90 seconds.
+
+## L0 Intuition
+
+Think of a Data Sufficiency question as a **locksmith check**, not a marathon calculation. You are not paid to carry the safe across the street—you only need to report which key opens the lock:
+
+1. Try **Key I alone**. Does it open the lock by itself?
+2. Put Key I back in your pocket—**erase it from memory**—and try **Key II alone**. Does it open the lock by itself?
+3. Only if **neither** key works alone do you try turning **both keys together**.
+
+If a key leaves two possible numbers (say $x = 3$ or $x = 4$) for a value question, the lock stays shut. If a Yes/No question gives **"Always No"** under Key I, the lock **is** open—because you know the answer with 100% certainty.
+
+## L1 Mechanics
+
+### 1. The 5 Outcomes and the 12-TEN Decision Tree
+
+Every Data Sufficiency item asks a question and provides **Statement I** and **Statement II**. Evaluate in strict order:
+
+| Step | Test | If YES (sufficient) | If NO (insufficient) |
+|---|---|---|---|
+| **1** | **Statement I alone** | Test Statement II alone -> Either **I alone** or **Either I or II** | Test Statement II alone -> Either **II alone**, **Both**, or **Neither** |
+| **2a** | **Statement II alone** (after I passed) | **Either Statement I alone or Statement II alone** is sufficient | **Statement I alone** is sufficient |
+| **2b** | **Statement II alone** (after I failed) | **Statement II alone** is sufficient | Combine I + II and test together |
+| **3** | **Both I and II together** (only if both failed alone) | **Both together** are necessary and sufficient | **Neither** (even combined, data is insufficient) |
+
+<Callout type="verify" title="Check option ordering on OA day">
+
+Different test platforms order the five options differently. GMAT-style tests place "Both together" at C, "Either alone" at D, and "Neither" at E. Many Indian placement OAs place "Either alone" at C, "Neither" at D, and "Both together" at E. Always read the option labels on screen before clicking—never memorise letter shortcuts like "A/D vs B/C/E" without checking the legend.
+
+</Callout>
+
+### 2. Value DS vs Yes/No DS
+
+- **Value question ("What is the value of $x$?" / "What was EBITDA in ₹ crore?"):** Sufficient **if and only if** the statement(s) pin down **one unique value**. If you find even two distinct values that satisfy every constraint (for example, $x = 2$ and $x = -2$), stop immediately—that statement is **insufficient**.
+- **Yes/No question ("Is $x > 5$?" / "Did net margin increase?"):** Sufficient if every valid case gives **Yes**, OR if every valid case gives **No**. A definitive **"No"** is 100% sufficient! It is insufficient **only** when one valid case gives **Yes** and another valid case gives **No**.
+
+### 3. Five Classic Quantitative DS Traps
+
+1. **The carry-over (C-trap):** When Statement I looks incomplete, your brain secretly keeps Statement I active while reading Statement II, making you pick "Both" when Statement II actually works by itself. Reset completely before testing Statement II.
+2. **Hidden domain assumptions:** Never assume $x$ is a **positive integer** unless the question explicitly says so. Real numbers include $0$, negative numbers, and fractions ($0.5$ behaves differently from $2$ when squared: $0.5^2 < 0.5$).
+3. **Quadratic and absolute-value double roots:** An equation such as $x^2 = 25$ or $|x - 2| = 3$ yields two solutions unless paired with a sign or parity clue. Conversely, an equation like $(x - 4)^2 = 0$ yields a single root ($x = 4$).
+4. **Dependent linear equations:** Two equations in two unknowns ($a_1 x + b_1 y = c_1$ and $a_2 x + b_2 y = c_2$) yield a unique $(x, y)$ only if $\frac{a_1}{a_2} \neq \frac{b_1}{b_2}$. If Statement II is merely a scaled copy of Statement I, they carry **zero** new information when combined.
+5. **Ratios without scale:** Knowing $A : B = 3 : 5$ tells you any percentage split or ratio (such as $\frac{A}{A+B} = 37.5\%$), so Statement II's rupee total is **redundant** for a percentage question—but **essential** if the question asks for $A$ in rupees.
+
+### 4. Business & Finance DS Patterns
+
+In BA online assessments, DS often wears a business wrapper:
+
+- **Percentage margins:** $\text{Gross Margin \%} = 1 - \frac{\text{COGS}}{\text{Revenue}}$. A ratio or percentage relationship between COGS and Revenue suffices; absolute rupee revenue is not needed.
+- **Break-even checks:** To answer "Can the firm break even at $Q$ units?", you need $\text{Fixed Cost}$ and $\text{Contribution per unit} = \text{Price} - \text{Variable Cost}$ (or Price and Contribution Margin Ratio). Watch out for **two** clues that each give only one piece.
+- **Growth and averages:** Average of a combined group requires group weights (counts or revenue shares), not just the two individual averages.
+
+<Callout type="hinglish" title="DS Golden Rule">
+
+Statement I padhte waqt Statement II ko haath se dhak lo, aur Statement II padhte waqt Statement I ko bilkul bhool jaao. Dono ko milana sirf tabhi hai jab dono akele fail ho jaayein!
+
+</Callout>
+
+## L2 Worked examples
+
+<WorkedExample title="Business margin DS: ratio without rupee scale" time="1 min" difficulty="easy">
+
+**Question.** What is the gross profit margin percentage of Narmada Retail in FY26?
+
+- **Statement I:** Cost of goods sold (COGS) was $65\%$ of revenue in FY26.
+- **Statement II:** Total revenue in FY26 was ₹40 crore.
+
+**Decision.** Test **Statement I alone**: Gross Profit = $\text{Revenue} - \text{COGS} = 100\% - 65\% = 35\%$ of revenue. Thus Gross Margin $= 35\%$, uniquely determined without knowing total revenue in rupees. **Sufficient.**
+
+Test **Statement II alone**: Knowing Revenue is ₹40 crore tells us nothing about COGS or gross profit. **Insufficient.**
+
+**Verdict:** **Statement I alone is sufficient.**
+
+<Result expr="(1 - 0.65) * 100" value={35} unit="%" />
+
+</WorkedExample>
+
+<WorkedExample title="Yes/No DS: the 'Always No' trap" time="1 min" difficulty="medium">
+
+**Question.** If $n$ is a positive integer, is $n > 10$?
+
+- **Statement I:** $n < 8$.
+- **Statement II:** $n$ is a prime number less than $15$.
+
+**Decision.** Test **Statement I alone**: Every positive integer with $n < 8$ lies in $\{1, 2, 3, 4, 5, 6, 7\}$. For every single one of these values, the answer to "Is $n > 10$?" is **No**. Because the answer is **Always No**, Statement I is **sufficient**.
+
+Test **Statement II alone**: Primes less than $15$ include $5$ (gives **No** for $n > 10$) and $13$ (gives **Yes** for $n > 10$). Since both Yes and No are possible, Statement II is **insufficient**.
+
+**Verdict:** **Statement I alone is sufficient.** (A definitive "No" counts as sufficient.)
+
+</WorkedExample>
+
+<WorkedExample title="Quadratic root filter with a parity clue" time="1 min 30 s" difficulty="medium">
+
+**Question.** What is the value of integer $x$?
+
+- **Statement I:** $x^2 - 7x + 12 = 0$.
+- **Statement II:** $x$ is an odd integer.
+
+**Decision.** Test **Statement I alone**: Factoring gives $(x - 3)(x - 4) = 0$, so $x = 3$ or $x = 4$. Two distinct values exist, so Statement I alone is **insufficient**.
+
+Test **Statement II alone**: Infinitely many odd integers exist ($\dots, -1, 1, 3, 5, \dots$). **Insufficient.**
+
+Combine **I and II**: From $\{3, 4\}$, only $3$ is odd, locking down $x = 3$. **Both statements together are necessary and sufficient.**
+
+<Result expr="[x for x in range(1, 10) if x**2 - 7*x + 12 == 0 and x % 2 == 1][0]" value={3} unit="" />
+
+</WorkedExample>
+
+<WorkedExample title="Dependent equations trap in pricing" time="1 min 30 s" difficulty="medium">
+
+**Question.** At Mehta Stationery, each pen costs ₹$p$ and each notebook costs ₹$n$, where $p$ and $n$ are positive integers. What is the price of 1 pen?
+
+- **Statement I:** $2$ pens and $3$ notebooks cost ₹110.
+- **Statement II:** $4$ pens and $6$ notebooks cost ₹220.
+
+**Decision.** Test **Statement I alone**: $2p + 3n = 110$. Multiple positive integer pairs work—for example $(p, n) = (10, 30)$ gives $2(10) + 3(30) = 110$, and $(p, n) = (25, 20)$ gives $2(25) + 3(20) = 110$. Since $p$ is not unique, Statement I is **insufficient**.
+
+Test **Statement II alone**: $4p + 6n = 220$ simplifies directly to $2p + 3n = 110$, which is identical to Statement I. **Insufficient.**
+
+Combine **I and II**: No second independent equation is added, so $(10, 30)$ and $(25, 20)$ both remain valid. **Neither statement (even combined) is sufficient.**
+
+<Result expr="2*10 + 3*30" value={110} unit="₹" />
+<Result expr="2*25 + 3*20" value={110} unit="₹" />
+
+</WorkedExample>
+
+<WorkedExample title="Business break-even DS requiring both statements" time="2 min" difficulty="hard">
+
+**Question.** Can Vindhya Beverages break even on sales of $15{,}000$ bottles this month?
+
+- **Statement I:** Monthly fixed costs are ₹6,00,000 and variable cost is ₹30 per bottle.
+- **Statement II:** Selling price is ₹50 per bottle and the contribution margin ratio is $40\%$.
+
+**Decision.** Test **Statement I alone**: Without selling price, contribution per bottle is unknown. **Insufficient.**
+
+Test **Statement II alone**: Contribution per bottle is $40\% \times ₹50 = ₹20$, so at $15{,}000$ bottles total contribution is ₹3,00,000. Without fixed costs, we cannot tell if ₹3,00,000 covers fixed costs. **Insufficient.**
+
+Combine **I and II**: Break-even volume $= \frac{\text{Fixed Cost}}{\text{Contribution per bottle}} = \frac{6{,}00{,}000}{20} = 30{,}000$ bottles. At $15{,}000$ bottles, the firm definitely **cannot** break even (**Always No**). **Both statements together are necessary and sufficient.**
+
+<Result expr="600000 / (0.40 * 50)" value={30000} unit="bottles" />
+
+</WorkedExample>
+
+<WorkedExample title="Inequality sign-flip trap" time="1 min 30 s" difficulty="hard">
+
+**Question.** Given $b \neq 0$, is $a > b$?
+
+- **Statement I:** $\frac{a}{b} > 1$.
+- **Statement II:** $b > 0$.
+
+**Decision.** Test **Statement I alone**: Never cross-multiply an inequality by $b$ unless you know the sign of $b$.
+- Case 1 ($b > 0$): Let $b = 2, a = 4 \implies \frac{4}{2} = 2 > 1$, and $a > b$ (**Yes**).
+- Case 2 ($b < 0$): Let $b = -2, a = -4 \implies \frac{-4}{-2} = 2 > 1$, yet $-4 < -2$, so $a < b$ (**No**).
+Because both Yes and No are valid, Statement I alone is **insufficient**.
+
+Test **Statement II alone**: Knowing $b > 0$ puts no constraint on $a$ ($a$ could be $b + 1$ or $0$). **Insufficient.**
+
+Combine **I and II**: Since $b > 0$, multiplying $\frac{a}{b} > 1$ by $b$ preserves the inequality direction, proving $a > b$ (**Always Yes**). **Both statements together are necessary and sufficient.**
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Treating "Always No" as insufficient:** In a Yes/No DS question, proving the answer is always **No** means the statement **is** sufficient.
+- **Carrying Statement I into Statement II:** When Statement II is tested alone, you must ignore every number or constraint given in Statement I.
+- **Assuming unstated positivity or integrality:** Unless the stem states "positive integer", always test $0$, negative numbers, and fractions between $0$ and $1$.
+- **Stopping at one equation count:** Two equations can still be insufficient if one is a constant multiple of the other (dependent equations), or yield a unique value from one equation if an extra constraint (such as integers with bounded ranges) locks it in.
+- **Solving all the way:** Once you verify a unique solution exists (for example, two non-parallel linear equations in two unknowns), mark sufficiency and move on.
+
+## Practice questions
+
+Work through this 20-question DS ladder targeting 60 to 90 seconds per item. Read all five options carefully before selecting.
+
+<PracticeSet lesson="m5-data-sufficiency" />
+
+## Mini quiz
+
+Ten timed questions across quant, inequalities, and business Data Sufficiency. Target 90 seconds per question.
+
+<MiniQuiz lesson="m5-data-sufficiency" />
+
+## L3 Interview angle
+
+In Business Analyst and consulting interviews, Data Sufficiency shows up whenever you ask for client data. Interviewers notice immediately if you request five tables when two ratios suffice, or if you forget a key denominator (like asking for total profit without knowing capital employed or revenue). Frame your data requests in MECE, formula-driven terms: state the exact formula you want to test and the minimum inputs needed to lock down a Yes/No decision.
+
+<InterviewAngle lesson="m5-data-sufficiency" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "khan-stats", note: "algebra, inequalities, and quantitative reasoning foundations" }, { link: "case-interview-vc", note: "scoping minimal data requests in case interviews" }]} />
+
+Related: <L id="m5-number-system">Number System</L> (for integer, divisibility, and prime traps inside DS) and <L id="m5-di-caselets">Data Interpretation: Caselets & Mixed Sets</L> (for translating business paragraphs into equations).

@@ -1,0 +1,79 @@
+{
+  "lesson": "m8-pandas-revision",
+  "module": "m8",
+  "questions": [
+    {
+      "id": "m8-pandas-revision-i01",
+      "category": "technical",
+      "question": "When would you write an analysis in SQL versus pandas?",
+      "whatInterviewerIsTesting": "Pragmatic tool choice rather than fanboyism — knowing where databases shine vs Python DataFrames.",
+      "modelAnswer": "I push filtering, joins, deduplication, and heavy aggregations down to SQL whenever data lives in a relational database or warehouse—SQL engines optimize joins across millions of rows without pulling raw data into laptop RAM. I bring the aggregated or medium-sized result into pandas when I need statistical tests (`scipy`), rolling/resampling time-series transforms, complex reshaping (`melt`/`pivot_table`), outlier winsorization (`clip`), or automated chart/Excel exports (`openpyxl`). At Preferred Square, SQL -> pandas -> Excel/PPT is a natural pipeline.",
+      "followUps": [
+        {
+          "q": "What happens if you run `pd.read_sql('SELECT * FROM huge_table')` and filter in pandas instead of SQL?",
+          "a": "You transfer and load the entire table into memory unnecessarily, risking slow runtimes or out-of-memory crashes. Always filter and pre-aggregate in SQL first."
+        }
+      ],
+      "commonMistakes": [
+        "Saying pandas is always better than SQL (or vice versa).",
+        "Pulling full raw tables into pandas when a simple SQL `GROUP BY` would shrink 10M rows to 500 rows."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-pandas-revision-i02",
+      "category": "technical",
+      "question": "How do you diagnose and clean missing values (`NaN`) and duplicate rows in a new pandas DataFrame?",
+      "whatInterviewerIsTesting": "Structured EDA and data-hygiene discipline before jumping into metrics.",
+      "modelAnswer": "First I inspect shape, types, and nulls with `df.info()` and `df.isna().mean() * 100` to see which columns have missing data and why. For duplicates, I check both `df.duplicated().sum()` for exact row copies and `df.duplicated(subset=['email']).sum()` for business-key duplicates, sorting chronologically before `drop_duplicates(subset=..., keep='first' or 'last')`. For missing values, I never blindly run `df.dropna()` or `.fillna(0)` across the whole table: if `cash_cr` is missing in a monthly series, I forward-fill inside `groupby('company_id')`; if `deal_value` is missing in Sourcing stage, dropping or excluding from averages while reporting coverage is more honest than inventing zeros.",
+      "followUps": [
+        {
+          "q": "How do you check whether a `merge` accidentally multiplied your rows?",
+          "a": "Compare `len(merged)` against `len(left)` immediately after merging, or pass `validate='many_to_one'` inside `pd.merge(...)` so pandas raises an error if the right-side key is not unique."
+        }
+      ],
+      "commonMistakes": [
+        "Running `df.dropna()` globally, wiping out rows because an unrelated optional column is `NaN`.",
+        "Calling `df.fillna(0)` on margins or prices, distorting means and medians."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-pandas-revision-i03",
+      "category": "technical",
+      "question": "Why should you avoid `df.iterrows()` in pandas, and what do you use instead?",
+      "whatInterviewerIsTesting": "Performance awareness and idiomatic vectorized pandas.",
+      "modelAnswer": "`iterrows()` converts every row into a separate Python `Series` in a pure Python loop, which can be 50x–100x slower on large datasets and risks `SettingWithCopyWarning` if mutated. Instead, I use vectorized column arithmetic (`df['ebitda'] / df['rev']`), `np.where` or `np.select` for conditional labels, `.str` / `.dt` accessors for string and date parsing, and `.groupby().transform()` when I need group-level benchmarks broadcast back onto every row.",
+      "followUps": [
+        {
+          "q": "What is `.groupby().transform()` and when is it useful?",
+          "a": "Unlike `.agg()` which shrinks rows to one per group, `.transform()` returns a Series aligned to the original index—ideal for computing each company's share of sector revenue or z-score within its sector."
+        }
+      ],
+      "commonMistakes": [
+        "Using `.apply(lambda r: ..., axis=1)` for simple arithmetic that `np.where` or column operations handle natively.",
+        "Confusing `.groupby().agg()` with `.groupby().transform()`."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-pandas-revision-i04",
+      "category": "case",
+      "question": "You have 30 months of revenue per portfolio company in `monthly_kpis` and notice spiky one-off outliers in daily `transactions`. How do you smooth and summarize both in pandas?",
+      "whatInterviewerIsTesting": "Applied time-series resampling, rolling windows, and outlier handling.",
+      "modelAnswer": "For `monthly_kpis`, I first drop duplicates, parse or sort by `month`, and compute a 3-month rolling average (`groupby('company_id')['revenue_cr'].transform(lambda s: s.rolling(3).mean())`) to reveal the underlying trend without losing seasonality entirely. For spiky `transactions`, I parse `txn_date` with `pd.to_datetime`, set it as index, and `.resample('ME')['amount_inr'].sum()` (or `'QE'`) to align with monthly/quarterly reporting. Before reporting average order value, I inspect the 1st/5th and 95th/99th quantiles and use `.clip(lo, hi)` (winsorizing) to check how sensitive the mean is to extreme tickets—and also report the median alongside the mean.",
+      "followUps": [
+        {
+          "q": "What happens in `.rolling(3)` if you forget to sort by date first?",
+          "a": "`.rolling(3)` averages the prior 2 physical rows in current DataFrame order, not chronological order, silently scrambling the time series."
+        }
+      ],
+      "commonMistakes": [
+        "Confusing `resample` (calendar-aware time bucketing) with `rolling` (sliding window).",
+        "Forgetting to sort chronologically before `.rolling()` or `.pct_change()`.",
+        "Replacing outliers with `NaN` silently without checking whether big Enterprise deals are real signal."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

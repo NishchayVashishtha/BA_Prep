@@ -1,0 +1,640 @@
+{
+  "lesson": "m3-due-diligence-financial",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-due-diligence-financial-p01",
+      "module": "m3",
+      "topic": "fdd-purpose",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How does Financial Due Diligence (FDD) primarily differ from a statutory financial audit?",
+      "options": [
+        "FDD verifies sustainable run-rate earnings, cash quality, and deal-pricing adjustments, whereas an audit checks historical compliance with accounting standards",
+        "An audit projects 5-year revenue growth, whereas FDD only checks tax returns",
+        "FDD is legally mandated under the Companies Act, whereas an audit is optional",
+        "An audit adjusts EBITDA for promoter salaries, whereas FDD accepts reported EBITDA untouched"
+      ],
+      "correctIndex": 0,
+      "hint": "Think forward-looking deal pricing vs backward-looking regulatory compliance.",
+      "solutionSteps": [
+        "A statutory audit confirms whether historical financial statements comply with Ind AS / GAAP.",
+        "FDD goes further to test Quality of Earnings (recurring run-rate EBITDA), Net Debt (including debt-like items), Normalised Working Capital, and Proof of Cash so the buyer prices the deal accurately."
+      ],
+      "commonMistake": "Assuming clean audited financial statements mean no QoE or debt-like adjustments are needed.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["fdd-purpose", "qoe"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p02",
+      "module": "m3",
+      "topic": "qoe",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A target company reports FY26 EBITDA of **₹30.0 crore**. Diligence finds that reported EBITDA includes a **₹4.5 crore** one-time insurance payout for an old claim and **₹1.5 crore** of one-off legal fees from a settled dispute. What is **Normalised EBITDA** (in ₹ crore)?",
+      "answer": 27.0,
+      "check": "round(30.0 - 4.5 + 1.5, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Subtract the one-off gain (₹4.5 cr) and add back the one-off expense (₹1.5 cr).",
+      "solutionSteps": [
+        "Start with Reported EBITDA = ₹30.0 crore.",
+        "Subtract non-recurring insurance gain = -₹4.5 crore.",
+        "Add back non-recurring dispute legal fee = +₹1.5 crore.",
+        "Normalised EBITDA = 30.0 - 4.5 + 1.5 = ₹27.0 crore."
+      ],
+      "commonMistake": "Adding the insurance payout instead of subtracting it, or subtracting the one-off legal fee.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["qoe", "normalisation"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p03",
+      "module": "m3",
+      "topic": "qoe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Coromandel Plastics** reports EBITDA of **₹24.0 crore**. The promoter took zero salary while managing day-to-day plant operations (market CEO replacement cost is **₹1.2 crore/year**). Additionally, the company paid **₹2.6 crore** in rent for a factory owned by the promoter's trust, where fair market rent is **₹1.8 crore/year**. What is Normalised EBITDA (in ₹ crore)?",
+      "answer": 23.6,
+      "check": "round(24.0 - 1.2 + (2.6 - 1.8), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Subtract the missing market CEO salary (-₹1.2 cr) and add back the excess related-party rent (+₹0.8 cr).",
+      "solutionSteps": [
+        "Start with Reported EBITDA = ₹24.0 crore.",
+        "Promoter replacement cost adjustment = -₹1.2 crore (a buyer must pay a professional CEO).",
+        "Excess related-party rent above market = ₹2.6 cr - ₹1.8 cr = +₹0.8 crore add-back.",
+        "Normalised EBITDA = 24.0 - 1.2 + 0.8 = ₹23.6 crore."
+      ],
+      "commonMistake": "Adding back the full ₹2.6 crore rent instead of only the ₹0.8 crore excess over market rent.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["qoe", "related-party"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p04",
+      "module": "m3",
+      "topic": "qoe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A target hired a new Head of Sales halfway through FY26 at an annual CTC of **₹2.40 crore** (so ₹1.20 crore is in FY26 opex). Reported FY26 EBITDA is **₹18.00 crore**. If no other adjustments exist, what is the **run-rate FY26 EBITDA** (in ₹ crore) reflecting a full year of this hire?",
+      "answer": 16.8,
+      "check": "round(18.0 - 1.2, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Six months of salary (₹1.20 crore) are missing from the historical FY26 P&L.",
+      "solutionSteps": [
+        "Full-year salary = ₹2.40 crore; already booked in FY26 = ₹1.20 crore.",
+        "Missing run-rate cost = ₹2.40 cr - ₹1.20 cr = ₹1.20 crore.",
+        "Run-rate EBITDA = ₹18.00 cr - ₹1.20 cr = ₹16.80 crore."
+      ],
+      "commonMistake": "Subtracting the entire ₹2.40 crore annual CTC, which double-counts the ₹1.20 crore already in FY26 opex.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["qoe", "run-rate"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p05",
+      "module": "m3",
+      "topic": "qoe",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Management asks to add back **₹3.0 crore** of 'bad-debt write-offs' to FY26 EBITDA as a one-off expense. You inspect FY24 and FY25 accounts and find bad-debt write-offs of ₹2.7 crore and ₹2.9 crore respectively. How should you treat the ₹3.0 crore in QoE?",
+      "options": [
+        "Reject the add-back because bad-debt write-offs occur every year and are a recurring cost of doing business",
+        "Accept the full ₹3.0 crore add-back because write-offs are non-cash",
+        "Add back half of it (₹1.5 crore) as a compromise",
+        "Deduct ₹3.0 crore from Net Debt instead"
+      ],
+      "correctIndex": 0,
+      "hint": "Check whether the expense is genuinely non-recurring across the 3-year historical period.",
+      "solutionSteps": [
+        "To qualify as a QoE add-back, an expense must be truly non-recurring and outside normal operations.",
+        "Since ₹2.7–₹3.0 crore of bad debts occurred in all three years, credit losses are a structural cost of the business model and must remain inside Normalised EBITDA."
+      ],
+      "commonMistake": "Blindly accepting management's list of 'one-off' add-backs without checking multi-year frequency.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["qoe", "red-flags"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p06",
+      "module": "m3",
+      "topic": "net-debt",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A target's agreed Enterprise Value is **₹250 crore**. Balance sheet shows **₹40 crore** of term debt and **₹14 crore** of cash, of which **₹4 crore** is trapped in a bank-guarantee escrow. Diligence also finds **₹7 crore** of unrecorded gratuity liability. What is the **Adjusted Equity Value** (in ₹ crore)?",
+      "answer": 213.0,
+      "check": "equity_from_ev(250, 40 + 7, 14 - 4)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Include ₹7 crore gratuity in Adjusted Debt and exclude ₹4 crore trapped cash from Unrestricted Cash.",
+      "solutionSteps": [
+        "Adjusted Debt = ₹40 cr + ₹7 cr = ₹47 crore.",
+        "Unrestricted Cash = ₹14 cr - ₹4 cr = ₹10 crore.",
+        "Adjusted Net Debt = ₹47 cr - ₹10 cr = ₹37 crore.",
+        "Adjusted Equity Value = ₹250 cr - ₹37 cr = ₹213 crore."
+      ],
+      "commonMistake": "Deducting all ₹14 crore of headline cash instead of excluding the ₹4 crore trapped escrow cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["net-debt", "ev-bridge"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p07",
+      "module": "m3",
+      "topic": "net-debt",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following items discovered during FDD is typically treated as a **debt-like item** (deducted from Enterprise Value to arrive at Equity Value)?",
+      "options": [
+        "Probable unpaid statutory GST and PF demands plus declared-but-unpaid dividends",
+        "Normal 45-day trade payables within standard vendor credit terms",
+        "Unrestricted cash held in a current account",
+        "Routine annual depreciation expense on factory machinery"
+      ],
+      "correctIndex": 0,
+      "hint": "Debt-like items are non-operating or overdue claims that reduce what shareholders receive at closing.",
+      "solutionSteps": [
+        "Normal 45-day trade payables belong inside Operating Working Capital (not debt).",
+        "Probable unpaid tax/PF demands and declared-but-unpaid dividends are financing/legacy claims on the business that the buyer will have to settle, so they are treated as debt-like items."
+      ],
+      "commonMistake": "Treating normal operating payables as debt-like items, which double-counts them against the NWC peg.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["net-debt", "debt-like"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p08",
+      "module": "m3",
+      "topic": "net-debt",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Aravalli Beverages** has **₹15.0 crore** of bank debt, **₹8.5 crore** of Ind AS 116 lease liabilities, **₹2.5 crore** of unpaid vendor invoices overdue past 120 days (normal credit is 45 days), and **₹5.0 crore** of unrestricted cash. If the buyer values the firm at **10.0x post-Ind AS 116 EBITDA of ₹22.0 crore**, what is the implied **Equity Value** (in ₹ crore)?",
+      "answer": 199.0,
+      "check": "equity_from_ev(10*22.0, 15.0 + 8.5 + 2.5, 5.0)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Since post-Ind AS 116 EBITDA excludes rent, lease liabilities (₹8.5 cr) must be included in Adjusted Debt along with overdue payables (₹2.5 cr).",
+      "solutionSteps": [
+        "Enterprise Value = 10.0 × ₹22.0 crore = ₹220.0 crore.",
+        "Adjusted Debt = ₹15.0 cr (bank debt) + ₹8.5 cr (leases) + ₹2.5 cr (stretched payables) = ₹26.0 crore.",
+        "Adjusted Net Debt = ₹26.0 cr - ₹5.0 cr = ₹21.0 crore.",
+        "Equity Value = ₹220.0 cr - ₹21.0 cr = ₹199.0 crore."
+      ],
+      "commonMistake": "Using post-Ind AS 116 EBITDA (which is higher because rent is excluded) while forgetting to deduct lease liabilities in Net Debt.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["net-debt", "leases"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p09",
+      "module": "m3",
+      "topic": "nwc-peg",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Compute **Operating Net Working Capital (NWC)** (in ₹ crore) for **Sutlej Agro** from its closing balance sheet: Cash ₹10 cr, Trade Receivables ₹22 cr, Inventory ₹18 cr, Prepaid Expenses ₹3 cr, Trade Payables ₹14 cr, Accrued Operating Expenses ₹5 cr, Short-Term Bank Overdraft ₹9 cr.",
+      "answer": 24.0,
+      "check": "round((22 + 18 + 3) - (14 + 5), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Exclude Cash (₹10 cr) and Short-Term Bank Overdraft (₹9 cr); both belong in Net Debt, not Operating NWC.",
+      "solutionSteps": [
+        "Operating Current Assets = Receivables (22) + Inventory (18) + Prepaids (3) = ₹43 crore.",
+        "Operating Current Liabilities = Payables (14) + Accrued Operating Expenses (5) = ₹19 crore.",
+        "Operating NWC = 43 - 19 = ₹24 crore."
+      ],
+      "commonMistake": "Including cash and short-term bank overdraft inside Operating NWC, which double-counts Net Debt items.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["nwc-peg", "working-capital"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p10",
+      "module": "m3",
+      "topic": "nwc-peg",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "The agreed NWC Peg for **Betwa Logistics** is **₹16.5 crore**, and headline Equity Value (before NWC true-up) is **₹140.0 crore**. At closing, actual NWC delivered is **₹19.0 crore**. What is the **final equity payout** (in ₹ crore) assuming rupee-for-rupee adjustment with no collar?",
+      "answer": 142.5,
+      "check": "round(140.0 + (19.0 - 16.5), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Actual closing NWC (₹19.0 cr) exceeds the Peg (₹16.5 cr), so the seller receives an upward adjustment.",
+      "solutionSteps": [
+        "NWC Variance = Closing NWC - NWC Peg = ₹19.0 cr - ₹16.5 cr = +₹2.5 crore.",
+        "Final Equity Payout = ₹140.0 cr + ₹2.5 cr = ₹142.5 crore."
+      ],
+      "commonMistake": "Subtracting positive NWC variance instead of adding it to the seller's payout.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["nwc-peg", "deal-pricing"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p11",
+      "module": "m3",
+      "topic": "nwc-peg",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A seasonal FMCG target reports quarterly NWC balances over the last four quarters of **₹18 cr, ₹26 cr, ₹34 cr, and ₹14 cr** (the seller pushes collections hard every March). What is the **4-quarter average NWC Peg** (in ₹ crore)?",
+      "answer": 23.0,
+      "check": "mean([18, 26, 34, 14])",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Take the arithmetic mean of all four quarterly NWC snapshots.",
+      "solutionSteps": [
+        "Sum of quarterly NWC = 18 + 26 + 34 + 14 = ₹92 crore.",
+        "Average NWC Peg = 92 / 4 = ₹23.0 crore (much higher than the ₹14 crore year-end snapshot)."
+      ],
+      "commonMistake": "Using only the ₹14 crore year-end NWC as the peg, which allows the seller to under-deliver working capital at closing.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["nwc-peg", "seasonality"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p12",
+      "module": "m3",
+      "topic": "closing-mechanisms",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a **Locked Box** transaction, how is the buyer protected between the historical locked-box balance sheet date and the legal closing date?",
+      "options": [
+        "Strict anti-leakage covenants barring dividends, management fees, or non-arm's-length cash extraction to the seller",
+        "A post-closing NWC true-up and completion accounts audit",
+        "Requiring the seller to double the NWC Peg after signing",
+        "Adjusting the EBITDA multiple based on closing-day share prices"
+      ],
+      "correctIndex": 0,
+      "hint": "Locked box has no post-closing true-up; protection comes from contractual 'no-leakage' warranties.",
+      "solutionSteps": [
+        "Under a Locked Box mechanism, equity price is fixed at signing based on an audited historical balance sheet.",
+        "Since economic risk passes to the buyer from the locked-box date with no closing accounts true-up, the SPA relies on strict anti-leakage covenants (plus any agreed 'permitted leakage' or daily interest ticker)."
+      ],
+      "commonMistake": "Confusing Locked Box with Completion Accounts by assuming there is still a closing NWC true-up.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["locked-box", "deal-structure"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p13",
+      "module": "m3",
+      "topic": "proof-of-cash",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "**Konkan Spices** reports FY26 sales (net of GST) of **₹90.0 crore**. Opening receivables were **₹12.0 crore** and closing receivables were **₹20.0 crore**. Bank statements verify customer cash receipts of **₹76.5 crore** during FY26. What is the **unexplained cash shortfall** (in ₹ crore)?",
+      "answer": 5.5,
+      "check": "round((12.0 + 90.0 - 20.0) - 76.5, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Implied cash collections = Opening AR + Reported Sales - Closing AR. Subtract actual bank receipts.",
+      "solutionSteps": [
+        "Implied cash collections = 12.0 + 90.0 - 20.0 = ₹82.0 crore.",
+        "Actual verified bank receipts = ₹76.5 crore.",
+        "Unexplained cash shortfall = 82.0 - 76.5 = ₹5.5 crore."
+      ],
+      "commonMistake": "Ignoring the change in receivables and comparing ₹90.0 crore revenue directly against ₹76.5 crore cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["proof-of-cash", "revenue-quality"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p14",
+      "module": "m3",
+      "topic": "proof-of-cash",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "**Vindhyachal Cables** reported FY26 revenue of **₹150.0 crore** across its P&L, while GSTR-1 filings show **₹142.0 crore** of outward taxable supplies. You find ₹3.0 crore of legitimate export sales exempt from local GST, and ₹1.5 crore of genuine March dispatches invoiced in April under audit cut-off. How much revenue gap (in ₹ crore) remains **unexplained**?",
+      "answer": 3.5,
+      "check": "round((150.0 - 142.0) - (3.0 + 1.5), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Start with the ₹8.0 crore P&L vs GSTR-1 variance and subtract both verified reconciling items (₹3.0 cr + ₹1.5 cr).",
+      "solutionSteps": [
+        "Gross P&L vs GSTR-1 variance = ₹150.0 cr - ₹142.0 cr = ₹8.0 crore.",
+        "Verified reconciling items = ₹3.0 cr (exports) + ₹1.5 cr (cut-off timing) = ₹4.5 crore.",
+        "Remaining unexplained revenue gap = 8.0 - 4.5 = ₹3.5 crore."
+      ],
+      "commonMistake": "Treating the entire ₹8.0 crore difference as fake revenue without adjusting for legitimate GST-reconciling items like exports.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 65,
+      "tags": ["proof-of-cash", "gst-reconciliation"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p15",
+      "module": "m3",
+      "topic": "deal-pricing",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A buyer bids **9.0x EBITDA** for **Mahanadi Textiles**, which reports **₹35.0 crore** EBITDA, **₹50.0 crore** debt, and **₹10.0 crore** cash. QoE reduces Normalised EBITDA by **₹3.0 crore**, diligence adds **₹6.0 crore** of debt-like tax dues, and closing NWC is **₹2.0 crore below** the NWC Peg. By how many ₹ crore does the **Equity Purchase Price drop** due to FDD findings?",
+      "answer": 35.0,
+      "check": "round(9*3.0 + 6.0 + 2.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Sum the EV impact (9.0 × ₹3.0 cr QoE cut), the Net Debt increase (₹6.0 cr), and the NWC shortfall (₹2.0 cr).",
+      "solutionSteps": [
+        "EV reduction from QoE = 9.0 × ₹3.0 crore = ₹27.0 crore.",
+        "Net Debt increase from tax dues = ₹6.0 crore.",
+        "NWC shortfall deduction = ₹2.0 crore.",
+        "Total Equity Purchase Price reduction = 27.0 + 6.0 + 2.0 = ₹35.0 crore."
+      ],
+      "commonMistake": "Subtracting only ₹3.0 crore for the QoE reduction instead of multiplying the ₹3.0 crore EBITDA cut by the 9.0x valuation multiple.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["qoe", "net-debt", "nwc-peg", "deal-pricing"]
+    },
+    {
+      "id": "m3-due-diligence-financial-p16",
+      "module": "m3",
+      "topic": "deal-breakers",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which FDD finding is most likely a **deal-breaker (walk-away)** rather than a routine purchase-price adjustment?",
+      "options": [
+        "Evidence of fictitious round-tripped invoices with undisclosed promoter shell companies representing 25% of reported sales",
+        "A ₹1.2 crore one-time gain on selling an old delivery van included in EBITDA",
+        "Closing NWC being ₹2.5 crore below the trailing 12-month average Peg",
+        "₹3.0 crore of cash held in a fixed deposit pledged as bank-guarantee margin"
+      ],
+      "correctIndex": 0,
+      "hint": "Price adjustments fix timing, classification, and one-offs; integrity/fraud breaks trust.",
+      "solutionSteps": [
+        "One-off asset gains, NWC peg variances, and restricted cash are standard mechanical price adjustments.",
+        "Fabricated revenue through undisclosed promoter shell companies signals management integrity failure and unquantifiable legal/tax exposure—a classic walk-away deal-breaker."
+      ],
+      "commonMistake": "Trying to 'price in' active financial fraud with a small valuation haircut.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["deal-breakers", "red-flags"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-due-diligence-financial-q01",
+      "module": "m3",
+      "topic": "qoe",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A target reports EBITDA of **₹50.0 crore**, which includes a **₹6.0 crore** one-time gain on selling surplus land and excludes **₹2.0 crore** of one-off machinery relocation expenses. What is **Normalised EBITDA** (in ₹ crore)?",
+      "answer": 46.0,
+      "check": "round(50.0 - 6.0 + 2.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Remove the ₹6.0 crore gain and add back the ₹2.0 crore one-off relocation expense.",
+      "solutionSteps": [
+        "Start with Reported EBITDA = ₹50.0 crore.",
+        "Subtract one-off land gain = -₹6.0 crore.",
+        "Add back one-off relocation cost = +₹2.0 crore.",
+        "Normalised EBITDA = 50.0 - 6.0 + 2.0 = ₹46.0 crore."
+      ],
+      "commonMistake": "Reversing the signs on gains and losses.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["qoe"]
+    },
+    {
+      "id": "m3-due-diligence-financial-q02",
+      "module": "m3",
+      "topic": "deal-pricing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "At an **8.5x EV/EBITDA** multiple, a QoE review finds that ₹2.4 crore of routine plant repairs were improperly capitalised as PP&E instead of expensed in opex. By how many ₹ crore does **Enterprise Value** fall?",
+      "answer": 20.4,
+      "check": "round(8.5 * 2.4, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Reclassifying capitalised repairs back to opex cuts EBITDA by ₹2.4 crore; multiply by 8.5x.",
+      "solutionSteps": [
+        "Moving ₹2.4 crore from capex to opex reduces Normalised EBITDA by ₹2.4 crore.",
+        "Enterprise Value impact = 8.5 × ₹2.4 crore = ₹20.4 crore reduction."
+      ],
+      "commonMistake": "Thinking improper capitalisation only affects depreciation and leaves EBITDA unchanged.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["qoe", "deal-pricing"]
+    },
+    {
+      "id": "m3-due-diligence-financial-q03",
+      "module": "m3",
+      "topic": "net-debt",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Headline EV is **₹300 crore**. Balance sheet shows **₹55 crore** bank debt and **₹15 crore** cash (of which **₹5 crore** is restricted escrow cash). FDD adds **₹8 crore** of unpaid tax demands and **₹12 crore** of Ind AS 116 lease liabilities. What is **Adjusted Equity Value** (in ₹ crore)?",
+      "answer": 235.0,
+      "check": "equity_from_ev(300, 55 + 8 + 12, 15 - 5)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Adjusted Debt = 55 + 8 + 12 = 75; Unrestricted Cash = 15 - 5 = 10.",
+      "solutionSteps": [
+        "Adjusted Debt = 55 + 8 + 12 = ₹75 crore.",
+        "Unrestricted Cash = 15 - 5 = ₹10 crore.",
+        "Adjusted Net Debt = 75 - 10 = ₹65 crore.",
+        "Equity Value = 300 - 65 = ₹235 crore."
+      ],
+      "commonMistake": "Subtracting total cash (₹15 cr) instead of unrestricted cash (₹10 cr).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["net-debt", "ev-bridge"]
+    },
+    {
+      "id": "m3-due-diligence-financial-q04",
+      "module": "m3",
+      "topic": "nwc-peg",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is the Normalised Working Capital (NWC) Peg typically set using a **trailing 12-month monthly average** rather than the latest March 31 balance sheet?",
+      "options": [
+        "To neutralise seasonal working-capital swings and prevent year-end window dressing by the seller",
+        "Because March 31 balance sheets do not include trade receivables",
+        "Because Ind AS prohibits using year-end working capital in M&A contracts",
+        "To eliminate the need for any Net Debt adjustment"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about seasonality and year-end cash/collection pushes.",
+      "solutionSteps": [
+        "Companies often accelerate collections or delay vendor bills right before March 31 to make year-end cash look strong.",
+        "An LTM monthly average captures true mid-cycle operating liquidity needed to run the business smoothly."
+      ],
+      "commonMistake": "Assuming the latest audited year-end balance sheet always reflects normal daily working capital.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["nwc-peg"]
+    },
+    {
+      "id": "m3-due-diligence-financial-q05",
+      "module": "m3",
+      "topic": "nwc-peg",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Agreed NWC Peg is **₹40.0 crore**. Headline Equity Price is **₹280.0 crore**. At closing, the seller delivers **₹33.5 crore** of NWC. What is the **adjusted closing Equity Price** (in ₹ crore)?",
+      "answer": 273.5,
+      "check": "round(280.0 + (33.5 - 40.0), 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Closing NWC is ₹6.5 crore below the peg, so subtract ₹6.5 crore from headline Equity Price.",
+      "solutionSteps": [
+        "NWC Variance = 33.5 - 40.0 = -₹6.5 crore.",
+        "Adjusted Equity Price = 280.0 - 6.5 = ₹273.5 crore."
+      ],
+      "commonMistake": "Multiplying the NWC variance by the EV/EBITDA multiple; NWC variances are rupee-for-rupee (1x).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["nwc-peg", "deal-pricing"]
+    },
+    {
+      "id": "m3-due-diligence-financial-q06",
+      "module": "m3",
+      "topic": "proof-of-cash",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Opening receivables are **₹15.0 crore**, closing receivables are **₹27.0 crore**, and reported net sales are **₹110.0 crore**. Actual customer cash receipts in bank statements total **₹92.0 crore**. What is the **cash shortfall** (in ₹ crore)?",
+      "answer": 6.0,
+      "check": "round((15.0 + 110.0 - 27.0) - 92.0, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Implied cash receipts = 15 + 110 - 27 = ₹98.0 crore.",
+      "solutionSteps": [
+        "Implied cash collections = Opening AR (15.0) + Sales (110.0) - Closing AR (27.0) = ₹98.0 crore.",
+        "Actual bank receipts = ₹92.0 crore.",
+        "Unexplained shortfall = 98.0 - 92.0 = ₹6.0 crore."
+      ],
+      "commonMistake": "Adding Closing AR and subtracting Opening AR (reversing the AR movement sign).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["proof-of-cash"]
+    },
+    {
+      "id": "m3-due-diligence-financial-q07",
+      "module": "m3",
+      "topic": "closing-mechanisms",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which statement correctly contrasts **Completion Accounts** and **Locked Box** mechanisms?",
+      "options": [
+        "Completion Accounts adjust final price after closing based on actual closing Net Debt and NWC; Locked Box fixes the price at signing using a past balance sheet and anti-leakage covenants",
+        "Locked Box always produces a higher valuation multiple than Completion Accounts",
+        "Completion Accounts allow sellers to extract unlimited dividends between signing and closing",
+        "Locked Box does not require any historical financial due diligence"
+      ],
+      "correctIndex": 0,
+      "hint": "Remember when price certainty occurs and how cash extraction is controlled.",
+      "solutionSteps": [
+        "Completion Accounts true up Net Debt and NWC on the actual closing date.",
+        "Locked Box locks the equity price at a historical balance sheet date and relies on no-leakage protections until legal completion."
+      ],
+      "commonMistake": "Saying Locked Box adjusts the purchase price at closing for NWC fluctuations.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["locked-box", "deal-structure"]
+    },
+    {
+      "id": "m3-due-diligence-financial-q08",
+      "module": "m3",
+      "topic": "net-debt",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "During FDD you find ₹4.0 crore of trade payables that are 135 days past due (normal terms are 45 days). You move ₹4.0 crore into Debt-Like Items. What happens if you **leave** those same ₹4.0 crore inside Closing NWC as well?",
+      "options": [
+        "Equity Purchase Price drops by ₹4.0 crore total, as expected",
+        "Equity Purchase Price is penalised twice (₹8.0 crore total), because ₹4.0 crore increases Net Debt AND keeps Closing NWC ₹4.0 crore lower",
+        "Equity Purchase Price increases by ₹4.0 crore",
+        "Normalised EBITDA falls by ₹4.0 crore"
+      ],
+      "correctIndex": 1,
+      "hint": "Check the sign in Equity Price = EV - Net Debt + (Closing NWC - Peg). Higher Debt lowers price; lower Closing NWC ALSO lowers price.",
+      "solutionSteps": [
+        "Adding ₹4.0 crore to Debt-Like Items increases Net Debt by ₹4.0 crore, lowering Equity Price by ₹4.0 crore.",
+        "If the ₹4.0 crore stretched payable is also left inside Closing Liabilities, Closing NWC stays ₹4.0 crore lower, triggering another ₹4.0 crore deduction against the NWC Peg.",
+        "Therefore, whenever stretched payables are reclassified as Debt-Like Items, they must be carved out of Closing NWC (and the historical NWC Peg) to avoid double-counting."
+      ],
+      "commonMistake": "Reclassifying overdue payables as debt-like without removing them from the NWC calculation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["net-debt", "nwc-peg"]
+    },
+    {
+      "id": "m3-due-diligence-financial-q09",
+      "module": "m3",
+      "topic": "qoe",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Using the QoE summary table below, compute the **Normalised FY26 EBITDA** (in ₹ crore).",
+      "data": {
+        "kind": "table",
+        "title": "Target FY26 QoE Schedule (₹ cr)",
+        "columns": ["Line Item", "Amount (₹ cr)"],
+        "rows": [
+          ["Reported FY26 EBITDA", 38.0],
+          ["One-time gain on equity investment sale (in EBITDA)", -3.2],
+          ["Non-recurring factory fire repair", 1.9],
+          ["Promoter salary excess above market benchmark", 1.5],
+          ["Annualised cost of Q4 CFO hire (9 months missing)", -1.8]
+        ],
+        "unit": "₹ cr"
+      },
+      "answer": 36.4,
+      "check": "round(38.0 - 3.2 + 1.9 + 1.5 - 1.8, 2)",
+      "tolerance": 0.01,
+      "unit": "₹ cr",
+      "hint": "Sum Reported EBITDA with the signed QoE adjustments shown in the table.",
+      "solutionSteps": [
+        "Sum all signed QoE adjustments: -3.2 + 1.9 + 1.5 - 1.8 = -₹1.6 crore net adjustment.",
+        "Normalised FY26 EBITDA = 38.0 - 1.6 = ₹36.4 crore."
+      ],
+      "commonMistake": "Flipping signs that are already explicitly signed in a QoE bridge table.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["qoe"]
+    },
+    {
+      "id": "m3-due-diligence-financial-q10",
+      "module": "m3",
+      "topic": "interview-requests",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which data-room item is the **single best starting point** to verify that reported EBITDA is backed by real customer receipts rather than aggressive accruals?",
+      "options": [
+        "Bank statements reconciled against sales and GST returns (GSTR-1/3B) alongside receivables ageing",
+        "Marketing brochures and brand award certificates",
+        "Board-meeting attendance logs",
+        "Historical share-price chart of listed competitors"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for independent third-party cash and tax evidence.",
+      "solutionSteps": [
+        "Bank statements and government GST filings provide independent verification of cash inflows and invoiced turnover.",
+        "Combined with receivables ageing, they immediately expose uncollected or fictitious sales."
+      ],
+      "commonMistake": "Relying solely on management's internal Excel MIS without cross-checking bank statements and tax filings.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["proof-of-cash", "data-room"]
+    }
+  ]
+}

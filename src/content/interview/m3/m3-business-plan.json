@@ -1,0 +1,78 @@
+{
+  "lesson": "m3-business-plan",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-business-plan-i01",
+      "category": "case",
+      "question": "Here is a one-page business plan summary: a D2C snack startup at ₹8 crore revenue wants ₹20 crore equity to reach ₹80 crore in 3 years, keeping receivables at zero and spending 60% on 'brand building'. How do you critique it in 3 minutes?",
+      "whatInterviewerIsTesting": "Whether you can run a structured, driver-led audit (Audience/Ask, Revenue Drivers, Cash/Working Capital, Downside/Consistency) instead of making vague comments.",
+      "modelAnswer": "I would structure my 3-minute critique across four checks. First, **Driver realism**: jumping 10x from ₹8 crore to ₹80 crore in 3 years requires ~115% CAGR—without seeing channel-wise outlets, repeat-purchase cohorts, and sales-rep capacity, 'brand building' is an unverified hockey stick. Second, **Working capital & cash**: modern trade and quick commerce carry 45–60 day receivables and trade terms, so assuming zero working capital understates the cash trough as revenue scales. Third, **Unit economics before scale**: before spending ₹12 crore on brand marketing, I would verify gross margin after trade discounts and CAC payback so we are not subsidising loss-making orders. Fourth, **Use-of-funds milestones**: tie tranche deployment to concrete 12-month revenue and contribution-margin gates.",
+      "followUps": [
+        {
+          "q": "What is the single first number you would ask the founder for?",
+          "a": "Contribution margin per unit (net of marketplace/quick-commerce commissions and freight) alongside 6-month repeat order rate, because scaling negative unit economics destroys cash faster."
+        }
+      ],
+      "commonMistakes": [
+        "Commenting only on formatting or saying '₹80 crore sounds ambitious' without naming the missing drivers.",
+        "Forgetting working capital when evaluating rapid revenue scaling."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-business-plan-i02",
+      "category": "technical",
+      "question": "How does a business plan written for an Indian commercial bank differ from one written for a growth-equity investor?",
+      "whatInterviewerIsTesting": "Commercial awareness of lender downside vs equity upside underwriting.",
+      "modelAnswer": "A bank earns a capped interest spread and loses principal on default, so a lender-focused plan emphasises downside resilience: Debt Service Coverage Ratio (DSCR >= 1.25x–1.50x even in a 20% revenue downside), promoter equity contribution, collateral or asset coverage, and working-capital turnover. A growth-equity investor takes equity risk for 2.5x–4x MOIC, so an investor-focused plan emphasises bottom-up TAM/SOM, customer retention and unit economics, operating leverage, management hiring roadmap, and 4–5 year exit visibility.",
+      "followUps": [
+        {
+          "q": "If a manufacturing project has 1.03x Year-1 DSCR in the downside case, how do you fix the financing plan?",
+          "a": "Either request a 6–12 month principal moratorium while the plant ramps up, extend the loan tenor to lower annual principal amortisation, or increase promoter equity to shrink the term loan."
+        }
+      ],
+      "commonMistakes": [
+        "Pitching aggressive revenue CAGR to a bank without showing DSCR or cash-flow coverage.",
+        "Assuming the numbers themselves change between documents—only the emphasis and risk checks change."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-business-plan-i03",
+      "category": "technical",
+      "question": "A founder's business plan budgets ₹12 crore for new machinery and asks for a ₹12 crore loan, saying 'operations will fund growth from Day 1.' Why might the company still run out of cash?",
+      "whatInterviewerIsTesting": "Understanding of the working-capital trough and ramp-up lag in 3-statement projections.",
+      "modelAnswer": "Two reasons. First, **ramp-up lag**: a new plant rarely hits break-even utilisation in Month 1, so early fixed overheads (salaries, power, interest) create an operating cash deficit during commissioning. Second, **working-capital absorption**: as revenue scales, cash gets locked up in raw material inventory (DIO) and customer receivables (DSO) weeks or months before cash collections arrive. For example, doubling revenue from ₹24 crore to ₹48 crore at a 75-day cash conversion cycle can absorb roughly ₹4.5–5.0 crore of incremental cash that a machine-only loan fails to cover.",
+      "followUps": [
+        {
+          "q": "How do you size the true funding ask in Excel?",
+          "a": "Model monthly cash flows across ramp-up and working capital, find the peak cumulative negative cash balance, and add a minimum operating cash buffer on top of capex."
+        }
+      ],
+      "commonMistakes": [
+        "Confusing EBITDA with cash flow during rapid growth.",
+        "Sizing funding purely off fixed-asset capex."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m3-business-plan-i04",
+      "category": "case",
+      "question": "How do you sanity-check the Go-To-Market section of a B2B business plan that projects ₹50 crore Year-3 revenue?",
+      "whatInterviewerIsTesting": "Ability to audit top-down targets with bottom-up sales capacity maths.",
+      "modelAnswer": "I rebuild the ₹50 crore target bottom-up from physical funnel drivers: number of quota-carrying sales reps × qualified pitches per rep per year × win rate × average annual contract value, adjusted for rep onboarding lag (usually 3–6 months). If current reps average ₹2 crore/year in closed ARR, hitting ₹50 crore requires 25 fully ramped reps plus hiring lead time and payroll opex in the P&L. If the plan only budgets 8 reps, the GTM section is mathematically broken.",
+      "followUps": [
+        {
+          "q": "What if the founder says marketing spend will double win rates?",
+          "a": "Ask for pilot evidence showing higher conversion in one cluster before baking a 2x win-rate jump into the base case."
+        }
+      ],
+      "commonMistakes": [
+        "Accepting 'we only need 0.5% of a ₹10,000 crore market' as a GTM plan.",
+        "Ignoring sales-cycle length and rep hiring lag."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

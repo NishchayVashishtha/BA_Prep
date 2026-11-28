@@ -6,7 +6,7 @@ import { pickDay } from '../lib/planlib';
 import { ymd } from '../lib/sm2';
 import { EodReview, EodTest } from './EodTest';
 
-export default function Roadmap({ plan, readyIds, mockIds, reserve = [] }: { plan: Plan; readyIds: string[]; mockIds: string[]; reserve?: { id: string; title: string; kind: string; href?: string | null }[] }) {
+export default function Roadmap({ plan, readyIds, mockIds, caseIds = [], reserve = [] }: { plan: Plan; readyIds: string[]; mockIds: string[]; caseIds?: string[]; reserve?: { id: string; title: string; kind: string; href?: string | null }[] }) {
   const store = useStore();
   const hours = store.settings.hours; const today = ymd();
   const ev = plan.events ?? [];
@@ -49,7 +49,7 @@ export default function Roadmap({ plan, readyIds, mockIds, reserve = [] }: { pla
                     </div>
                   </div>)}
                 <ul className="mt-3 divide-y divide-line">
-                  {bl.map((b) => { const h = blockHref(b, readyIds, mockIds); const ts = store.plan[b.id];
+                  {bl.map((b) => { const h = blockHref(b, readyIds, mockIds, caseIds); const ts = store.plan[b.id];
                     return (
                       <li key={b.id} className={`flex flex-wrap items-start gap-2 py-2 ${b.kind === 'break' ? 'opacity-60' : ''}`}>
                         <input id={`rb-${b.id}`} type="checkbox" className="mt-1 h-4 w-4" checked={!!ts} onChange={() => togglePlan(b.id)} aria-label={`Mark done: ${b.title}`} />

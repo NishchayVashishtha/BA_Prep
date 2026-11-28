@@ -1,0 +1,64 @@
+{
+  "lesson": "m4-excel-shortcuts",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-excel-shortcuts-i01",
+      "category": "technical",
+      "question": "You inherit an unfamiliar 8-tab financial model and one EBITDA number looks suspicious. Walk me through your first 60 seconds using keyboard shortcuts.",
+      "whatInterviewerIsTesting": "Practical auditing speed and whether you actually use keyboard workflows rather than just memorising names.",
+      "modelAnswer": "First, I press Ctrl+` to scan the sheet for hardcoded overrides inside formula rows. Second, on the suspicious cell I press F2 to check ranges visually, then Ctrl+[ to jump directly to its precedent inputs (using F5, Enter to snap right back). Third, I use Alt+M, P and Alt+M, D to trace precedent and dependent arrows across the block, and Ctrl+Page Up/Down to verify cross-sheet links before pressing Alt+M, A, A to clear arrows.",
+      "followUps": [
+        {
+          "q": "What if the precedent sits on another sheet and Ctrl+[ jumps there—how do you return cleanly?",
+          "a": "Press F5 followed immediately by Enter; Excel remembers the originating sheet and cell automatically."
+        },
+        {
+          "q": "What if you find a hardcoded 0.24 inside a formula row?",
+          "a": "Inspect adjacent cells with F2, restore the proper formula (or copy across with Ctrl+R), and highlight any true assumption in blue font using Alt+H, F, C."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'I scroll through every tab with the mouse and click cells one by one.'",
+        "Forgetting to remove audit arrows (Alt+M, A, A) after inspection."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-shortcuts-i02",
+      "category": "technical",
+      "question": "Explain the difference between Paste Values, Paste Formulas, and Paste Formats, and when each is risky in a financial model.",
+      "whatInterviewerIsTesting": "Model hygiene and shortcut control via Ctrl+Alt+V.",
+      "modelAnswer": "Via Ctrl+Alt+V: Paste Values (V) copies raw numbers and breaks formula links—great for archiving static outputs or cleaned CSVs, dangerous if pasted over live forecast formulas. Paste Formulas (F) copies logic without ruining existing borders or fonts. Paste Formats (T) copies styling without changing underlying values or formulas. Always avoid plain Ctrl+V into formatted summary tables because it drags unwanted borders and wrong relative formulas.",
+      "followUps": [
+        {
+          "q": "How do you quickly convert a block of cleaning formulas (like TRIM or DATE) into permanent values?",
+          "a": "Select the range with Ctrl+Shift+Arrow, copy with Ctrl+C, then press Ctrl+Alt+V, V, Enter in place."
+        }
+      ],
+      "commonMistakes": [
+        "Using plain Ctrl+V everywhere and corrupting table borders or number formats.",
+        "Using Paste Values inside a dynamic projection block, silently breaking sensitivity tables."
+      ],
+      "priority": "P0"
+    },
+    {
+      "id": "m4-excel-shortcuts-i03",
+      "category": "technical",
+      "question": "How do you fill a 500-row dataset that has blank cells under category headers, or project a 5-year forecast formula across columns without dragging the mouse?",
+      "whatInterviewerIsTesting": "Knowledge of Go To Special (F5) + Ctrl+Enter and Ctrl+R / F4.",
+      "modelAnswer": "For blank category gaps: select the column with Ctrl+Shift+Down, press F5 -> Special -> Blanks, type = followed by Up Arrow to reference the label above, press Ctrl+Enter to fill all blanks at once, and Paste Values (Ctrl+Alt+V, V). For a 5-year horizontal forecast: write the Year 1 formula using F4 to lock fixed assumption cells ($B$2), select across Years 1–5 with Shift+Right Arrow, and press Ctrl+R (or select Years 1–5 first and commit with Ctrl+Enter).",
+      "followUps": [
+        {
+          "q": "Why should you check Ctrl+End before turning a 500-row table into an Excel Table with Ctrl+T?",
+          "a": "Ctrl+End reveals stray formatted rows or ghost cells way below row 500 that could slow down the workbook or bloat print areas."
+        }
+      ],
+      "commonMistakes": [
+        "Using Ctrl+D on a whole column with intermittent headers, overwriting real labels.",
+        "Forgetting F4 locks before pressing Ctrl+R across forecast columns."
+      ],
+      "priority": "P0"
+    }
+  ]
+}

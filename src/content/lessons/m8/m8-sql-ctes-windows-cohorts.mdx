@@ -1,0 +1,295 @@
+---
+id: m8-sql-ctes-windows-cohorts
+module: m8
+title: "SQL: CTEs, Window Functions, Cohorts & Dedup"
+priority: P1
+estMinutes: 45
+prerequisites: ["m8-sql-joins-aggregation"]
+days: [8]
+jd: "Write production SQL queries with CTEs, window functions, deduplication and cohort retention"
+summary: Build multi-step CTE pipelines, rank and compare rows with window functions, deduplicate dirty tables safely, and compute cohort retention.
+---
+
+## TL;DR
+
+<TLDR>
+
+- A **CTE** (`WITH step1 AS (...), step2 AS (...) SELECT ...`) turns nested subqueries into a readable top-to-bottom pipeline.
+- Window functions (`OVER (PARTITION BY ... ORDER BY ...)`) compute rankings, prior/next values, moving averages, and running totals **without collapsing rows**.
+- `ROW_NUMBER()` gives unique sequential ranks (`1, 2, 3, 4`); `RANK()` leaves gaps after ties (`1, 2, 2, 4`); `DENSE_RANK()` leaves no gaps (`1, 2, 2, 3`).
+- Use `SELECT DISTINCT` in an early CTE for **exact-row duplicates** (`monthly_kpis`, `transactions`), and `ROW_NUMBER() OVER (PARTITION BY natural_key ORDER BY ...)` for **entity duplicates** with differing IDs/dates (`customers.email`).
+- Window functions run during `SELECT` (after `WHERE`), so filter `rn = 1` in an outer query—and when using `LAG`, `LEAD`, or moving averages, filter display dates **after** computing the window.
+- For strict row-by-row running sums or moving averages, specify `ROWS BETWEEN ...` (default `RANGE` merges tied `ORDER BY` rows together).
+- In cohort retention SQL, compute `MIN(txn_month)` across **all history** first, and keep month-offset tests inside `COUNT(DISTINCT CASE WHEN ...)` rather than `WHERE`.
+
+</TLDR>
+
+## Learning objectives
+
+- Structure multi-stage analytical pipelines cleanly using chained Common Table Expressions (`WITH`) and choose between CTEs and scalar subqueries.
+- Distinguish `ROW_NUMBER`, `RANK`, `DENSE_RANK`, and `NTILE` and pick the right function for top-N per group and tie-safe Nth-highest problems.
+- Implement MoM/YoY comparisons (`LAG`/`LEAD`), running totals (`SUM OVER`), percent-of-total (`SUM OVER ()`), and trailing moving averages (`ROWS BETWEEN`).
+- Diagnose and remove both exact-row duplicates and natural-key duplicates deterministically before aggregating.
+- Build a customer acquisition cohort and Month-N retention table without shrinking the cohort denominator.
+
+## Why this matters at PS
+
+Every Business Analyst interview at Preferred Square or similar advisory firms tests whether you can go beyond basic `GROUP BY` to clean messy operational logs and answer time-series or retention questions. Client transaction exports routinely contain duplicate webhook rows, repeat signups under new IDs, and missing months. Writing a clean CTE pipeline that deduplicates first, computes running cash burn or cohort retention, and avoids denominator bias separates production-ready analysts from syntax memorisers.
+
+## L0 Intuition
+
+`GROUP BY` collapses 30 monthly rows for a company into 1 summary row—great for totals, useless when you still need to see each month alongside its cumulative sum or prior month.
+
+**Window functions** solve that problem: imagine standing on one row of an Excel sheet and opening a sliding window onto neighbouring rows (previous month, top 3 rows in the same sector, or all rows in the table) to compute a column **while keeping every original row intact**. **CTEs** are simply named intermediate sheets (`clean_txns`, `monthly_totals`, `ranked`) stacked in order so you never write five levels of unreadable parentheses.
+
+## L1 Mechanics
+
+### 1. CTEs versus subqueries
+
+A Common Table Expression (`WITH`) defines named temporary result sets valid for one query:
+
+```sql
+WITH clean_kpis AS (
+  SELECT DISTINCT company_id, month, revenue_cr
+  FROM monthly_kpis
+),
+company_totals AS (
+  SELECT company_id, SUM(revenue_cr) AS total_rev
+  FROM clean_kpis
+  GROUP BY company_id
+)
+SELECT p.name, ROUND(t.total_rev, 1) AS total_rev_cr
+FROM company_totals t
+JOIN portfolio_companies p ON p.company_id = t.company_id
+WHERE t.total_rev > (SELECT AVG(total_rev) FROM company_totals);
+```
+
+- **Use a CTE** when you have 2 or more transformation steps (dedup -> aggregate -> rank), or when you reference the same intermediate result more than once (like `company_totals` above).
+- **Use a scalar subquery** for a single-value threshold inside `WHERE` (like `(SELECT AVG(total_rev) FROM company_totals)`).
+
+### 2. Ranking window functions
+
+Every window function follows `FUNC(...) OVER (PARTITION BY group_col ORDER BY sort_col)`:
+
+| Function | Scores `[66.6, 65.0, 65.0, 49.2]` | Best use case |
+|---|---|---|
+| `ROW_NUMBER()` | `1, 2, 3, 4` | Deduplication (`rn = 1`), deterministic top-1 per group |
+| `RANK()` | `1, 2, 2, 4` | Competition ranking where ties push the next rank down |
+| `DENSE_RANK()` | `1, 2, 2, 3` | "Nth highest distinct value" (no skipped ranks) |
+| `NTILE(4)` | `1, 2, 3, 4` | Splitting deals or customers into quartiles/deciles |
+
+Because window functions are evaluated during `SELECT` (after `WHERE`, `GROUP BY`, and `HAVING`), you **cannot** write `WHERE ROW_NUMBER() OVER (...) = 1` directly. Wrap the window step in a CTE and filter `WHERE rn = 1` in the outer query.
+
+### 3. Value offsets (`LAG`/`LEAD`), running totals, and window frames
+
+- **`LAG(col, offset)`** reads `offset` rows earlier (default 1); **`LEAD(col, offset)`** reads ahead. Always include `PARTITION BY entity_id` when comparing across multiple companies or customers, and apply date display filters **after** `LAG`/`LEAD` so the first displayed period does not become `NULL`.
+- **Percent of total**: `val * 100.0 / SUM(val) OVER ()` uses empty `OVER ()` to sum the entire result set.
+- **Running totals & moving averages**:
+
+```sql
+-- Strict row-by-row running total
+SUM(rev_inr) OVER (ORDER BY ym ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+
+-- 3-month trailing moving average (current + 2 prior rows)
+AVG(revenue_cr) OVER (ORDER BY month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)
+```
+
+<Callout type="alert" title="The default RANGE vs ROWS trap">
+When you write `SUM(x) OVER (ORDER BY dt)` without a frame clause, SQL defaults to `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. If two rows share the same `dt` value, `RANGE` treats them as peers and adds both together at once. Add `ROWS BETWEEN ...` whenever you want strict row-by-row accumulation or an exact N-row window.
+</Callout>
+
+### 4. Deduplication: two patterns for two bugs
+
+Dirty datasets have two distinct duplicate problems:
+
+1. **Exact-row duplicates** (`monthly_kpis` has 2 duplicate rows; `transactions` has 14 duplicate rows): every column is identical. Fix with `SELECT DISTINCT ...` in the very first CTE before joining or summing.
+2. **Natural-key duplicates** (`customers` has 20 people who appear multiple times with different `customer_id` and `signup_date` sharing the same `email`, creating 21 extra duplicate registrations): `SELECT DISTINCT *` removes **nothing** here. Fix with `ROW_NUMBER()`:
+
+```sql
+WITH dedup_cust AS (
+  SELECT *,
+    ROW_NUMBER() OVER (
+      PARTITION BY email
+      ORDER BY signup_date DESC, customer_id DESC
+    ) AS rn
+  FROM customers
+)
+SELECT * FROM dedup_cust WHERE rn = 1;
+```
+
+Always add a unique tie-breaker (`customer_id`) in `ORDER BY` so ties never become non-deterministic.
+
+### 5. Cohort and retention tables
+
+To measure Month-N retention cleanly:
+
+1. **Clean first**: deduplicate `transactions` and filter `status = 'Success'`.
+2. **Assign cohort over ALL history**: `MIN(substr(txn_date, 1, 7)) AS cohort` grouped by `customer_id`. Never filter dates before this step, or returning old buyers look like new acquisitions.
+3. **Count active users safely**: join `cohorts` back to `clean_txns` and test the target month **inside** `COUNT(DISTINCT CASE WHEN txn_month = target_month THEN customer_id END)`—never in `WHERE`, which would delete inactive cohort members and fake 100% retention.
+
+<Callout type="hinglish" title="Window filter golden rule">
+`LAG`, `LEAD`, moving average, ya `cohort` nikaalte waqt date filter hamesha **baad mein** (outer query mein) lagao. Agar pehle filter kar diya, toh January ka pichhla month aur purane repeat buyers gayab ho jayenge.
+</Callout>
+
+## L2 Worked examples
+
+All four examples execute against `public/data/ps.db`.
+
+<WorkedExample title="Deduplicating exact transaction rows before aggregating" time="3 min" difficulty="easy">
+
+**Problem.** Raw `transactions` has 3,127 rows, including exact duplicates. Deduplicate `transactions` in a CTE and verify how many rows are removed.
+
+**Query.**
+```sql
+WITH clean_txns AS (
+  SELECT DISTINCT txn_id, customer_id, txn_date, amount_inr, status, product
+  FROM transactions
+)
+SELECT COUNT(*) AS clean_rows FROM clean_txns;
+```
+
+**Steps.**
+1. `SELECT COUNT(*) FROM transactions` returns `3127` raw rows.
+2. `clean_txns` collapses exact duplicates across all 6 columns, returning `3113` unique transaction rows.
+3. The difference is $3127 - 3113 = 14$ duplicate rows removed before any revenue sum runs.
+
+<Result expr="3127-3113" value={14} unit="duplicate rows removed" />
+
+</WorkedExample>
+
+<WorkedExample title="Percent of total using SUM() OVER () after deduplication" time="4 min" difficulty="medium">
+
+**Problem.** Find `Trident Solar` (`company_id = 8`) revenue in `2026-06` and its percentage share of total portfolio revenue that month.
+
+**Query.**
+```sql
+WITH clean_kpis AS (
+  SELECT DISTINCT company_id, month, revenue_cr
+  FROM monthly_kpis
+  WHERE month = '2026-06'
+),
+shares AS (
+  SELECT
+    company_id,
+    revenue_cr,
+    ROUND(SUM(revenue_cr) OVER (), 2) AS total_rev_cr,
+    ROUND(revenue_cr * 100.0 / SUM(revenue_cr) OVER (), 2) AS share_pct
+  FROM clean_kpis
+)
+SELECT company_id, revenue_cr, total_rev_cr, share_pct
+FROM shares
+WHERE company_id = 8;
+```
+
+**Steps.**
+1. Crucially, `WHERE company_id = 8` is applied in the **outer** query, not inside `clean_kpis` (filtering early would make `SUM(...) OVER ()` equal 66.58 and give 100%).
+2. Across all 12 companies in `2026-06`, total revenue is ₹391.13 crore, and Trident Solar contributes ₹66.58 crore.
+3. Share = $66.58 / 391.13 \times 100 = 17.02\%$.
+
+<Result expr="round(66.58*100/391.13, 2)" value={17.02} unit="% share of portfolio" />
+
+</WorkedExample>
+
+<WorkedExample title="Entity deduplication on email with ROW_NUMBER()" time="4 min" difficulty="medium">
+
+**Problem.** `customers` has 314 rows, but some people registered twice under new `customer_id`s with the same `email`. How many unique people remain after keeping only the latest registration per email?
+
+**Query.**
+```sql
+WITH dedup_cust AS (
+  SELECT
+    customer_id,
+    email,
+    signup_date,
+    ROW_NUMBER() OVER (
+      PARTITION BY email
+      ORDER BY signup_date DESC, customer_id DESC
+    ) AS rn
+  FROM customers
+)
+SELECT COUNT(*) AS unique_people
+FROM dedup_cust
+WHERE rn = 1;
+```
+
+**Steps.**
+1. Partitioning by `email` groups all registrations belonging to the same person.
+2. Sorting by `signup_date DESC, customer_id DESC` places the latest registration at `rn = 1`.
+3. Filtering `WHERE rn = 1` leaves 293 unique people (removing $314 - 293 = 21$ duplicate registrations).
+
+<Result expr="314-293" value={21} unit="duplicate registrations removed" />
+
+</WorkedExample>
+
+<WorkedExample title="First-purchase cohort Month-3 retention" time="5 min" difficulty="hard">
+
+**Problem.** Using deduplicated `Success` transactions, assign each paying customer to their first-purchase month (`cohort`) and compute Month-3 retention for the `2025-02` cohort.
+
+**Query.**
+```sql
+WITH clean_txns AS (
+  SELECT DISTINCT txn_id, customer_id, txn_date, status
+  FROM transactions
+  WHERE status = 'Success'
+),
+first_tx AS (
+  SELECT customer_id, MIN(substr(txn_date, 1, 7)) AS cohort
+  FROM clean_txns
+  GROUP BY customer_id
+)
+SELECT
+  f.cohort,
+  COUNT(DISTINCT f.customer_id) AS cohort_size,
+  COUNT(DISTINCT CASE
+    WHEN substr(t.txn_date, 1, 7) = strftime('%Y-%m', f.cohort || '-01', '+3 months')
+    THEN t.customer_id
+  END) AS m3_active,
+  ROUND(
+    COUNT(DISTINCT CASE
+      WHEN substr(t.txn_date, 1, 7) = strftime('%Y-%m', f.cohort || '-01', '+3 months')
+      THEN t.customer_id
+    END) * 100.0 / COUNT(DISTINCT f.customer_id),
+    1
+  ) AS m3_retention_pct
+FROM first_tx f
+JOIN clean_txns t ON t.customer_id = f.customer_id
+WHERE f.cohort = '2025-02'
+GROUP BY f.cohort;
+```
+
+**Steps.**
+1. `first_tx` scans full history so only customers whose very first `Success` payment happened in `2025-02` enter the `2025-02` cohort (`cohort_size = 10`).
+2. `strftime('%Y-%m', '2025-02-01', '+3 months')` resolves to `'2025-05'`.
+3. Five of those 10 customers had a successful transaction in `2025-05` (`m3_active = 5`), giving Month-3 retention of $5 / 10 \times 100 = 50.0\%$.
+
+<Result expr="5/10*100" value={50} unit="% (2025-02 M3 retention)" />
+
+</WorkedExample>
+
+## Common mistakes
+
+- Filtering `ROW_NUMBER()`, `RANK()`, or `LAG()` inside `WHERE` in the same query block instead of wrapping in a CTE.
+- Applying date filters *before* `LAG()`, moving averages, or `MIN(txn_date)` cohort assignment, which breaks boundary rows and misclassifies returning customers.
+- Using `SELECT DISTINCT *` to deduplicate entities whose duplicate rows have different primary keys or timestamps.
+- Filtering `WHERE txn_month = target_month` in a retention query, dropping inactive cohort members and inflating retention to 100%.
+- Using `ROW_NUMBER()` or `LIMIT 1 OFFSET 1` on "2nd highest value" questions when ties exist, instead of `DENSE_RANK()`.
+
+## Practice questions
+
+Complete all 18 SQL queries below against `public/data/ps.db`. Combined with <L id="m8-sql-joins-aggregation">SQL: Joins, Filtering & Aggregation</L> and the SQL starter bank, this completes the 40-question SQL drill set.
+
+<PracticeSet lesson="m8-sql-ctes-windows-cohorts" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m8-sql-ctes-windows-cohorts" />
+
+## L3 Interview angle
+
+Senior analysts test two things on window and cohort questions: **boundary discipline** (did your `LAG` lose January or did your cohort filter lose 2024 buyers?) and **tie/duplicate discipline** (`RANK` vs `DENSE_RANK` vs `ROW_NUMBER`, plus deterministic tie-breakers). Explain your CTE pipeline step by step ("Step 1 cleans exact duplicates, Step 2 aggregates to customer grain, Step 3 ranks...") before typing a single line of SQL.
+
+<InterviewAngle lesson="m8-sql-ctes-windows-cohorts" />
+
+## Further reading
+
+<FurtherReading items={[{ link: "mode-sql", note: "Intermediate and advanced SQL tutorials covering CTEs, window functions and cohort queries" }, { link: "sqlite-docs", note: "Official SQLite documentation for WITH clauses, window functions and date/time functions" }]} />

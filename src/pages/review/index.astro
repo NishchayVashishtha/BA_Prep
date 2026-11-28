@@ -7,10 +7,11 @@ import { getCollection } from 'astro:content';
 import { url } from '../../lib/base';
 const { readyIds, flat } = await loadOutline();
 const mocks = await getCollection('mocks');
+const cases = await getCollection('cases');
 const titles = Object.fromEntries(flat.map((l) => [l.id, l.title]));
 ---
 <Base title="Daily review" wide keepInFocus>
   <h1 class="h-page">Daily review</h1>
   <p class="sub mb-4">Start the day with the morning plan; finish it with the end-of-day review.</p>
-  <Review client:load plan={plan} readyIds={readyIds} mockIds={mocks.map((m) => m.id)} titles={titles} base={url('')} />
+  <Review client:load plan={plan} readyIds={readyIds} mockIds={mocks.map((m) => m.id)} caseIds={cases.map((c) => c.id)} titles={titles} base={url('')} />
 </Base>

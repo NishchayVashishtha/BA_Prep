@@ -1,0 +1,70 @@
+{
+  "lesson": "m8-sql-joins-aggregation",
+  "module": "m8",
+  "cards": [
+    {
+      "id": "m8-sql-joins-aggregation-f01",
+      "topic": "execution-order",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the logical execution order of a SQL SELECT query?",
+      "back": "FROM / JOIN -> WHERE -> GROUP BY -> HAVING -> SELECT -> DISTINCT -> ORDER BY -> LIMIT. This explains why SELECT aliases cannot be used in WHERE."
+    },
+    {
+      "id": "m8-sql-joins-aggregation-f02",
+      "topic": "where-vs-having",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the difference between WHERE and HAVING?",
+      "back": "WHERE filters individual rows BEFORE grouping (cannot contain aggregates). HAVING filters entire groups AFTER GROUP BY (can contain COUNT, SUM, AVG)."
+    },
+    {
+      "id": "m8-sql-joins-aggregation-f03",
+      "topic": "anti-join",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "Write the LEFT JOIN anti-join pattern to find rows in table A with no match in table B.",
+      "back": "`SELECT a.* FROM A a LEFT JOIN B b ON b.key = a.key WHERE b.key IS NULL`. Never use INNER JOIN for this, and avoid NOT IN if B.key can contain NULL."
+    },
+    {
+      "id": "m8-sql-joins-aggregation-f04",
+      "topic": "on-vs-where",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "In a LEFT JOIN, what happens if you filter the right table in WHERE instead of in ON?",
+      "back": "Unmatched left rows have NULL in right-table columns, so `WHERE right.col = 'X'` drops them — silently turning your LEFT JOIN into an INNER JOIN."
+    },
+    {
+      "id": "m8-sql-joins-aggregation-f05",
+      "topic": "null-aggregation",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How do COUNT(*), COUNT(col), and AVG(col) treat NULLs?",
+      "back": "COUNT(*) counts all rows including NULLs. COUNT(col) and AVG(col) skip NULLs (AVG divides by non-NULL count, not total rows)."
+    },
+    {
+      "id": "m8-sql-joins-aggregation-f06",
+      "topic": "case-aggregation",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do you count conditional subsets (e.g., Success vs Failed) as columns in a single GROUP BY?",
+      "back": "`SUM(CASE WHEN status = 'Success' THEN 1 ELSE 0 END)` or `COUNT(CASE WHEN status = 'Success' THEN 1 END)`. Use `COUNT(DISTINCT CASE WHEN ... THEN id END)` for unique counts."
+    },
+    {
+      "id": "m8-sql-joins-aggregation-f07",
+      "topic": "join-fanout",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why does summing a parent-table metric after a 1-to-many join overstate totals?",
+      "back": "Each parent row is duplicated for every matching child row. Fix by pre-aggregating the child table in a CTE before joining, or using COUNT(DISTINCT parent_id) for counts."
+    },
+    {
+      "id": "m8-sql-joins-aggregation-f08",
+      "topic": "null-logic",
+      "deck": "numbers",
+      "priority": "P1",
+      "front": "Table A has keys [1, 2, 2, NULL] and Table B has [2, NULL]. How many rows does INNER JOIN ON A.k = B.k return?",
+      "back": "2 rows (the two 2s in A match the one 2 in B). NULL never equals NULL in SQL three-valued logic (`NULL = NULL` is UNKNOWN)."
+    }
+  ]
+}

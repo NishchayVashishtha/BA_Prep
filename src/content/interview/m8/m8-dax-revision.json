@@ -1,0 +1,82 @@
+{
+  "lesson": "m8-dax-revision",
+  "module": "m8",
+  "questions": [
+    {
+      "id": "m8-dax-revision-i01",
+      "category": "resume",
+      "question": "Walk me through a Power BI dashboard you built—how did you structure the data model, choose KPIs, and design slicers and drill-through?",
+      "whatInterviewerIsTesting": "Resume defence for Nishchay's Microsoft Power BI certificate & analytics skills: business framing + star schema + actionable UX rather than just pretty charts.",
+      "modelAnswer": "I start with the decision the stakeholder needs to make—for example, tracking portfolio revenue growth, gross margin, and deal pipeline health. Under the hood, I avoid flat wide tables and build a clean **star schema**: central fact tables (`FactMonthlyKPIs`, `FactDeals`) connected via 1-to-many single-direction relationships to shared dimensions (`DimCompany`, `DimDate`, `DimAnalyst`). On the canvas, I place 3–4 headline KPI cards at the top with YoY variance (`SAMEPERIODLASTYEAR` + `DIVIDE`), slicers for Sector and Stage on the side, trend visuals in the middle, and a **drill-through** page to the company-level P&L and deal log so a partner can right-click any outlier sector and inspect the underlying company rows immediately.",
+      "followUps": [
+        {
+          "q": "Why not turn on bidirectional cross-filtering everywhere so slicers filter each other automatically?",
+          "a": "Bidirectional relationships can introduce ambiguous filter paths, hurt query performance, and cause subtle double-counting across multiple fact tables. I keep single-direction Dim -> Fact filtering and handle specific cross-filter needs explicitly via `CROSSFILTER` inside a measure or visual-level filters."
+        },
+        {
+          "q": "How do you validate that your Power BI numbers match the source database?",
+          "a": "I reconcile the unfiltered grand totals on the dashboard against a simple SQL `SUM` / `COUNT` query on the source table, and test one company + one month manually after applying slicers."
+        }
+      ],
+      "commonMistakes": [
+        "Describing colours and chart types without mentioning the business question or the star schema.",
+        "Using calculated columns for ratios like Margin % instead of Measures, causing Power BI to sum percentages across rows."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-dax-revision-i02",
+      "category": "technical",
+      "question": "What is the difference between a Calculated Column and a Measure in DAX, and why do ratios always have to be Measures?",
+      "whatInterviewerIsTesting": "Core DAX mental model: evaluation time, storage, and aggregation behaviour of ratios.",
+      "modelAnswer": "A **Calculated Column** is evaluated row-by-row when the dataset refreshes, stored physically in memory, and has a **row context** (no filter context). A **Measure** is evaluated dynamically at report query time inside whatever **filter context** the user's slicers and visual rows create. Ratios like Gross Margin (`DIVIDE(SUM(GrossProfit), SUM(Revenue))`) MUST be Measures: if you compute margin in a Calculated Column per row, Power BI aggregates it across a sector by summing or averaging individual row margins rather than taking total profit divided by total revenue.",
+      "followUps": [
+        {
+          "q": "When IS a calculated column the right choice?",
+          "a": "When you want to slice, filter, or put a static bucket on a chart axis—such as an Age Band ('0-30 days', '31-60 days') or Deal Size Tier ('Small', 'Large')."
+        }
+      ],
+      "commonMistakes": [
+        "Saying Measures take less disk space without explaining dynamic filter-context aggregation of ratios.",
+        "Wrapping a ratio column in AVERAGE instead of writing `DIVIDE([SumNumerator], [SumDenominator])`."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-dax-revision-i03",
+      "category": "technical",
+      "question": "Explain how `CALCULATE` works, and contrast `ALL` versus `ALLEXCEPT` when building a `% of Total` measure.",
+      "whatInterviewerIsTesting": "Mastery of filter-context modification—the single most important DAX concept.",
+      "modelAnswer": "`CALCULATE` is the only DAX function that modifies filter context: it takes an expression and zero or more filter arguments, overrides or removes existing filters on those columns, and evaluates the expression in the updated context. To build `% of All Sectors Revenue`, I write `DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALL(DimCompany[Sector])))`, because `ALL(DimCompany[Sector])` strips only the Sector filter while respecting Year or Stage slicers. If instead I want `% within each Sector` across companies, I can use `ALL(DimCompany[CompanyName])` or `ALLEXCEPT(DimCompany, DimCompany[Sector])`, which clears every filter on `DimCompany` except `Sector`.",
+      "followUps": [
+        {
+          "q": "What is the difference between `ALL(Table)` and `ALLSELECTED(Table)`?",
+          "a": "`ALL(Table)` ignores ALL filters including page/report slicers. `ALLSELECTED(Table)` clears only the visual's row/column grouping while still respecting external slicers—ideal when a user filters to 'Growth' stage and wants shares to sum to 100%."
+        }
+      ],
+      "commonMistakes": [
+        "Using `ALL(FactTable)` without realising external date slicers on `DimDate` still apply (or using `ALL()` with no arguments and breaking all slicers).",
+        "Writing `CALCULATE([Rev], DimCompany[Sector] = 'Fintech')` thinking it intersects with an existing Sector slicer—inside `CALCULATE`, a plain predicate overwrites existing filters on that column unless wrapped in `KEEPFILTERS`."
+      ],
+      "priority": "P1"
+    },
+    {
+      "id": "m8-dax-revision-i04",
+      "category": "technical",
+      "question": "A user complains that `TOTALYTD` and `SAMEPERIODLASTYEAR` return BLANK on their Power BI visual. What are the top three things you check?",
+      "whatInterviewerIsTesting": "Real-world Power BI debugging of Time Intelligence functions.",
+      "modelAnswer": "First, I check whether the model has a **dedicated, continuous Date table** (`DimDate`) covering full calendar/fiscal years with zero missing dates—DAX time intelligence breaks on transaction date columns that skip weekends or holidays. Second, I verify `DimDate` is marked as a Date Table (or has a `Date`-type primary key) and has an active 1-to-many relationship to the fact table's date column (and that the visual axis uses `DimDate[Date]`/`DimDate[Month]`, NOT the fact table's date!). Third, if the table only goes through June 2026, I check whether `SAMEPERIODLASTYEAR` at a year total is comparing 6 months of 2026 against 12 months of 2025 unless capped to YTD.",
+      "followUps": [
+        {
+          "q": "How do you make `TOTALYTD` respect an Indian April–March financial year?",
+          "a": "Pass the optional year-end date parameter: `TOTALYTD([Total Revenue], DimDate[Date], \"31/03\")` (or `\"03-31\"` depending on locale)."
+        }
+      ],
+      "commonMistakes": [
+        "Using the fact table's `txn_date` column directly inside `SAMEPERIODLASTYEAR` instead of `DimDate[Date]`.",
+        "Forgetting Indian FY ends March 31, so default `TOTALYTD` resets in January instead of April."
+      ],
+      "priority": "P1"
+    }
+  ]
+}

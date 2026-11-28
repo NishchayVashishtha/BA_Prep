@@ -1,0 +1,599 @@
+{
+  "lesson": "m1-unit-economics-cac-ltv",
+  "module": "m1",
+  "practice": [
+    {
+      "id": "m1-unit-economics-cac-ltv-p01",
+      "module": "m1",
+      "topic": "cac",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A Bengaluru fitness app spends ₹9,00,000 on paid ads, ₹3,00,000 on marketing salaries, and ₹1,50,000 on agency retainers in a month to acquire 750 new paying subscribers (all via paid channels). What is the fully loaded CAC per subscriber in ₹?",
+      "check": "(900000+300000+150000)/750",
+      "answer": 1800,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Add all acquisition costs (ads + salaries + agency) and divide by total new paid subscribers.",
+      "solutionSteps": [
+        "Sum all sales and marketing outlays: 9,00,000 + 3,00,000 + 1,50,000 = ₹13,50,000.",
+        "Divide by 750 new subscribers: 13,50,000 / 750 = ₹1,800."
+      ],
+      "commonMistake": "Dividing only the ₹9,00,000 ad spend by 750 (gives ₹1,200), which ignores salaries and agency costs.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["cac", "fully-loaded"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p02",
+      "module": "m1",
+      "topic": "cac",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Malabar PetCare acquires 1,000 new customers in Q1: 600 from paid ads and 400 from organic referrals. Total marketing spend (ads plus marketing team) is ₹12,00,000, all aimed at paid campaigns. How much higher is paid CAC than blended CAC (in ₹)?",
+      "check": "1200000/600 - 1200000/1000",
+      "answer": 800,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Compute paid CAC = spend / 600 and blended CAC = spend / 1000, then subtract.",
+      "solutionSteps": [
+        "Paid CAC = 12,00,000 / 600 = ₹2,000.",
+        "Blended CAC = 12,00,000 / 1,000 = ₹1,200.",
+        "Difference = 2,000 - 1,200 = ₹800 per customer."
+      ],
+      "commonMistake": "Using blended CAC (₹1,200) to forecast the cost of scaling paid ads.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["cac", "blended-vs-paid"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p03",
+      "module": "m1",
+      "topic": "ltv",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A B2B HR software firm charges monthly ARPU of ₹2,000 at an 80% gross margin. Monthly customer churn is 5%. What is the undiscounted gross-margin LTV per customer in ₹?",
+      "check": "ltv(2000, 0.80, 0.05)",
+      "answer": 32000,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "LTV = (ARPU x Gross Margin) / Churn.",
+      "solutionSteps": [
+        "Monthly gross profit per customer = 2,000 x 0.80 = ₹1,600.",
+        "Divide by monthly churn (0.05): 1,600 / 0.05 = ₹32,000."
+      ],
+      "commonMistake": "Using ARPU without gross margin (2,000 / 0.05 = ₹40,000), which computes lifetime revenue rather than lifetime gross profit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ltv", "formula"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p04",
+      "module": "m1",
+      "topic": "ltv-cac",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using the HR software firm from the previous problem (monthly ARPU ₹2,000, gross margin 80%, monthly churn 5%), if fully loaded CAC is ₹8,000, what is the LTV/CAC ratio?",
+      "check": "ltv(2000, 0.80, 0.05)/8000",
+      "answer": 4.0,
+      "tolerance": 0.01,
+      "unit": "x",
+      "hint": "Divide gross-margin LTV by fully loaded CAC.",
+      "solutionSteps": [
+        "Gross-margin LTV = (2,000 x 0.80) / 0.05 = ₹32,000.",
+        "LTV/CAC = 32,000 / 8,000 = 4.0x."
+      ],
+      "commonMistake": "Dividing lifetime revenue (₹40,000) by CAC, which inflates LTV/CAC to 5.0x.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ltv-cac"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p05",
+      "module": "m1",
+      "topic": "payback",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A merchant payments SaaS has a fully loaded CAC of ₹10,800, monthly ARPU of ₹1,500, and a gross margin of 60%. What is the CAC payback period in months?",
+      "check": "cac_payback_months(10800, 1500, 0.60)",
+      "answer": 12.0,
+      "tolerance": 0.01,
+      "unit": "months",
+      "hint": "Payback months = CAC / (Monthly ARPU x Gross Margin).",
+      "solutionSteps": [
+        "Monthly gross profit per merchant = 1,500 x 0.60 = ₹900.",
+        "Payback = 10,800 / 900 = 12 months."
+      ],
+      "commonMistake": "Dividing CAC by revenue (10,800 / 1,500 = 7.2 months) instead of gross profit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["payback", "cac"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p06",
+      "module": "m1",
+      "topic": "contribution-margin",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "KisanMandi Fresh delivers an average grocery basket of ₹900. Product cost is ₹630, packaging and last-mile delivery cost ₹95, and payment gateway fee is 2% of order value. What is the CM2 (post-fulfilment contribution margin) per order in ₹?",
+      "check": "900 - 630 - 95 - 0.02*900",
+      "answer": 157,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Subtract product cost, delivery/packaging, and payment gateway fee from the ₹900 order value.",
+      "solutionSteps": [
+        "Payment gateway fee = 2% of 900 = ₹18.",
+        "Total variable order costs = 630 + 95 + 18 = ₹743.",
+        "CM2 per order = 900 - 743 = ₹157."
+      ],
+      "commonMistake": "Stopping at gross profit (900 - 630 = ₹270) and forgetting last-mile delivery and gateway fees.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["contribution-margin", "d2c"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p07",
+      "module": "m1",
+      "topic": "ltv",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A SaaS product has an annual ARPU of ₹24,000, gross margin of 75%, annual churn of 20%, and an annual discount rate of 10%. What is its discounted LTV in ₹?",
+      "check": "ltv(24000, 0.75, 0.20 + 0.10)",
+      "answer": 60000,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Discounted LTV = (Annual ARPU x Gross Margin) / (Annual Churn + Annual Discount Rate).",
+      "solutionSteps": [
+        "Annual gross profit = 24,000 x 0.75 = ₹18,000.",
+        "Denominator = churn + discount rate = 0.20 + 0.10 = 0.30.",
+        "Discounted LTV = 18,000 / 0.30 = ₹60,000 (versus ₹90,000 undiscounted)."
+      ],
+      "commonMistake": "Computing undiscounted LTV (₹90,000) and forgetting to add the discount rate to churn.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["ltv", "discounted-ltv"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p08",
+      "module": "m1",
+      "topic": "unit-consistency",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An analyst computes LTV for a streaming app with monthly ARPU of ₹300, gross margin of 50%, and annual churn of 30% by writing (300 x 0.50) / 0.30 = ₹500. What went wrong?",
+      "options": [
+        "Nothing—the result ₹500 is exact",
+        "She mixed monthly ARPU with annual churn, understating LTV by roughly 12x",
+        "She forgot to multiply by CAC in the denominator",
+        "She used gross margin instead of net margin"
+      ],
+      "correctIndex": 1,
+      "hint": "Check the time units of the numerator and denominator.",
+      "solutionSteps": [
+        "Monthly gross profit is ₹150 per month, whereas 30% is an annual churn rate.",
+        "Matching annual units gives annual gross profit of 150 x 12 = ₹1,800; dividing by 0.30 gives ₹6,000, which is 12 times higher than ₹500."
+      ],
+      "commonMistake": "Plugging monthly ARPU and annual churn into the same formula without converting to a common period.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["ltv", "time-units"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p09",
+      "module": "m1",
+      "topic": "cohort-retention",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Panchvati Wellness acquires a cohort of 500 users at ₹1,200 CAC each. Monthly gross profit per active user is ₹300. Retention in Months 1, 2, 3, and 4 is 70%, 50%, 40%, and 40%. What is the cumulative 4-month gross profit per acquired user in ₹?",
+      "check": "300*(0.70+0.50+0.40+0.40)",
+      "answer": 600,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Sum the retention rates across Months 1 to 4 to get active user-months per acquired user, then multiply by ₹300.",
+      "solutionSteps": [
+        "Sum of retention fractions over Months 1–4 = 0.70 + 0.50 + 0.40 + 0.40 = 2.00 active months per acquired user.",
+        "Cumulative 4-month gross profit = 2.00 x ₹300 = ₹600 per acquired user (50% of the ₹1,200 CAC recovered so far)."
+      ],
+      "commonMistake": "Multiplying ₹300 by Month-4 retention only (0.40 x 300 = ₹120) instead of summing across all four months.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["cohort", "payback"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p10",
+      "module": "m1",
+      "topic": "cohort-retention",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "Continuing the Panchvati Wellness cohort above (₹1,200 CAC, ₹300 monthly gross profit per active user, ₹600 recovered by Month 4), suppose retention stays steady at 40% from Month 5 onward. What is the total cohort CAC payback in months?",
+      "check": "4 + (1200 - 300*(0.70+0.50+0.40+0.40))/(300*0.40)",
+      "answer": 9.0,
+      "tolerance": 0.01,
+      "unit": "months",
+      "hint": "Find remaining CAC after Month 4, then divide by monthly gross profit per original user (0.40 x 300).",
+      "solutionSteps": [
+        "Unrecovered CAC after Month 4 = 1,200 - 600 = ₹600.",
+        "Monthly recovery from Month 5 onward = 0.40 x ₹300 = ₹120 per original user.",
+        "Extra months = 600 / 120 = 5 months; total cohort payback = 4 + 5 = 9.0 months."
+      ],
+      "commonMistake": "Using naive payback 1,200 / 300 = 4 months, which ignores the 60% churn in Months 1–3.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["cohort", "payback"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p11",
+      "module": "m1",
+      "topic": "lagged-cac",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Deccan FleetOps has a 1-month enterprise sales cycle. In January it spent ₹15,00,000 on sales and marketing and closed 10 deals; in February it spent ₹24,00,000 and closed 15 deals (from January's pipeline). What is the properly lagged January CAC per customer in ₹?",
+      "check": "1500000/15",
+      "answer": 100000,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Match January S&M spend to the deals closed one month later in February.",
+      "solutionSteps": [
+        "With a 1-month sales cycle, January spend generated February's 15 closed deals.",
+        "Lagged CAC = ₹15,00,000 / 15 = ₹1,00,000 per customer (unlagged would look like ₹1,50,000)."
+      ],
+      "commonMistake": "Dividing February spend (₹24,00,000) by February closes (15), which mixes different pipeline cohorts.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["cac", "b2b"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p12",
+      "module": "m1",
+      "topic": "payback",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A SaaS company has ₹18,000 CAC, ₹2,000 monthly ARPU, and 75% gross margin. If management shifts 100% of new buyers from monthly billing to annual upfront billing at a 10% price discount (paying ₹21,600 on Day 1 while direct annual COGS of ₹6,000 is incurred evenly over the year, i.e. ₹500/month), how much net Day-1 cash remains after paying CAC (or negative if shortfall, in ₹)?",
+      "check": "21600 - 18000",
+      "answer": 3600,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Compare the upfront annual cash collected on Day 1 against the ₹18,000 CAC paid on Day 1.",
+      "solutionSteps": [
+        "Annual list price = 2,000 x 12 = ₹24,000; after a 10% discount, Day-1 cash collected = ₹21,600.",
+        "Subtract Day-1 CAC outlay of ₹18,000: 21,600 - 18,000 = +₹3,600 net positive cash on Day 1 (CAC payback drops from 12 months to 0 months!)."
+      ],
+      "commonMistake": "Subtracting the full year's COGS on Day 1 instead of recognising that COGS is paid over 12 months while the subscription fee is collected upfront.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["payback", "cash-flow"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p13",
+      "module": "m1",
+      "topic": "cac-ltv-table",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Based on the channel table below (ARPU ₹1,000/month, 60% gross margin, 4% monthly churn across all channels), which channel is destroying economic value on a fully loaded marginal basis?",
+      "data": {
+        "kind": "table",
+        "title": "Acquisition Channel Breakdown",
+        "columns": ["Channel", "New Users", "Monthly Spend (₹ lakh)", "Fully Loaded CAC (₹)"],
+        "rows": [
+          ["Organic / Referral", 400, 0.8, 200],
+          ["Search Ads", 300, 12.0, 4000],
+          ["Social Video Ads", 200, 32.0, 16000]
+        ]
+      },
+      "options": [
+        "Organic / Referral only",
+        "Search Ads only",
+        "Social Video Ads only",
+        "Both Search Ads and Social Video Ads"
+      ],
+      "correctIndex": 2,
+      "hint": "Compute gross-margin LTV first, then compare it to each channel's CAC.",
+      "solutionSteps": [
+        "Gross-margin LTV = (1,000 x 0.60) / 0.04 = ₹15,000.",
+        "Organic CAC (₹200) and Search Ads CAC (₹4,000, LTV/CAC = 3.75x) are value-accretive.",
+        "Social Video Ads CAC is ₹16,000, which exceeds the ₹15,000 LTV (LTV/CAC = 0.94x), destroying ₹1,000 of economic value per acquired customer."
+      ],
+      "commonMistake": "Averaging all three channels together (blended CAC = ₹4,978, blended LTV/CAC = 3.01x) and missing that Social Video Ads lose money.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["cac", "channel-mix"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p14",
+      "module": "m1",
+      "topic": "cash-burn",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A D2C subscription brand has ₹6,000 CAC, ₹1,000 monthly ARPU, and 50% gross margin (12-month payback). Fixed overhead is ₹10,00,000/month. In Month 1 it starts with zero existing subscribers and acquires 500 customers (paying CAC upfront and collecting Month-1 gross profit in Month 1). What is the net cash burn (outflow as a positive number in ₹) in Month 1?",
+      "check": "500*6000 + 1000000 - 500*1000*0.50",
+      "answer": 3750000,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Month 1 cash burn = (500 x CAC) + fixed overhead - (500 x Month-1 gross profit).",
+      "solutionSteps": [
+        "Month-1 CAC outlay = 500 x 6,000 = ₹30,00,000.",
+        "Fixed overhead = ₹10,00,000.",
+        "Month-1 gross profit collected = 500 x (1,000 x 0.50) = ₹2,50,000.",
+        "Net cash burn = 30,00,000 + 10,00,000 - 2,50,000 = ₹37,50,000."
+      ],
+      "commonMistake": "Assuming a 3x+ LTV/CAC business generates cash immediately during rapid customer acquisition.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["cash-burn", "payback"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-p15",
+      "module": "m1",
+      "topic": "net-revenue-retention",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A B2B analytics SaaS reports 105% annual Net Revenue Retention (NRR), meaning existing cohorts expand 5% net of churn each year. Why should an analyst NOT plug -5% churn into LTV = (ARPU x GM) / Churn?",
+      "options": [
+        "Negative churn yields a negative or infinite LTV, which is economically meaningless",
+        "NRR only measures new customer acquisitions, not existing cohorts",
+        "SaaS companies are not allowed to use gross margin in LTV",
+        "Negative churn means CAC is zero"
+      ],
+      "correctIndex": 0,
+      "hint": "Look at the denominator when churn is zero or negative.",
+      "solutionSteps": [
+        "When net churn <= 0, the perpetuity formula (ARPU x GM) / churn divides by zero or a negative number.",
+        "Analysts instead project cohort cash flows over a finite horizon (such as 5 to 7 years) or apply a discount rate r > growth g so the denominator (r - g) stays positive."
+      ],
+      "commonMistake": "Blindly applying the 1/churn perpetuity formula when net expansion exceeds churn.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["ltv", "nrr"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m1-unit-economics-cac-ltv-q01",
+      "module": "m1",
+      "topic": "ltv",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Monthly ARPU is ₹1,500, gross margin is 60%, and monthly churn is 3%. What is the undiscounted LTV in ₹?",
+      "check": "ltv(1500, 0.60, 0.03)",
+      "answer": 30000,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "LTV = (ARPU x Gross Margin) / Churn.",
+      "solutionSteps": [
+        "Monthly gross profit = 1,500 x 0.60 = ₹900.",
+        "LTV = 900 / 0.03 = ₹30,000."
+      ],
+      "commonMistake": "Forgetting gross margin and dividing 1,500 by 0.03 (₹50,000).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ltv"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-q02",
+      "module": "m1",
+      "topic": "payback",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If fully loaded CAC is ₹13,500, monthly ARPU is ₹1,500, and gross margin is 60%, what is the CAC payback period in months?",
+      "check": "cac_payback_months(13500, 1500, 0.60)",
+      "answer": 15.0,
+      "tolerance": 0.01,
+      "unit": "months",
+      "hint": "Divide CAC by monthly gross profit per customer.",
+      "solutionSteps": [
+        "Monthly gross profit = 1,500 x 0.60 = ₹900.",
+        "Payback = 13,500 / 900 = 15 months."
+      ],
+      "commonMistake": "Dividing 13,500 by ARPU ₹1,500 (9 months) instead of gross profit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["payback"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-q03",
+      "module": "m1",
+      "topic": "cac",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A consumer brand gets 50% of new buyers organically and 50% from paid ads. What is the main danger of using blended CAC in a growth plan?",
+      "options": [
+        "Blended CAC understates true marginal acquisition cost as paid ads scale",
+        "Blended CAC excludes organic buyers from the denominator",
+        "Blended CAC always equals paid CAC",
+        "Blended CAC already adjusts for gross margin"
+      ],
+      "correctIndex": 0,
+      "hint": "Organic referrals rarely scale at the same rate as paid ad budgets.",
+      "solutionSteps": [
+        "Organic users make blended CAC look artificially low.",
+        "When management scales marketing budgets, almost all incremental growth comes from paid channels whose marginal CAC is higher than the blended average."
+      ],
+      "commonMistake": "Assuming organic traffic grows automatically 1-for-1 alongside paid ad spend.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["cac", "blended-vs-paid"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-q04",
+      "module": "m1",
+      "topic": "ltv",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A subscription business has annual gross profit per customer of ₹6,000, annual churn of 20%, and an annual discount rate of 10%. What is the discounted LTV in ₹?",
+      "check": "6000/(0.20+0.10)",
+      "answer": 20000,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Add the discount rate to the churn rate in the denominator.",
+      "solutionSteps": [
+        "Denominator = 0.20 + 0.10 = 0.30.",
+        "Discounted LTV = 6,000 / 0.30 = ₹20,000."
+      ],
+      "commonMistake": "Dividing by 0.20 alone (₹30,000) or subtracting the discount rate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["ltv", "discounted-ltv"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-q05",
+      "module": "m1",
+      "topic": "cash-burn",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which combination explains how a startup with a real 5x gross-margin LTV/CAC can still burn cash rapidly?",
+      "options": [
+        "High upfront CAC with an 18-month payback while tripling monthly customer additions",
+        "Collecting 100% annual fees upfront with a 2-month CAC payback and low fixed costs",
+        "Zero churn combined with zero marketing spend",
+        "High gross margin combined with negative working capital"
+      ],
+      "correctIndex": 0,
+      "hint": "Think about the timing gap between paying CAC on Day 0 and collecting monthly gross margin.",
+      "solutionSteps": [
+        "Every new user creates a Day-0 cash hole equal to CAC.",
+        "If payback takes 18 months and monthly acquisitions keep tripling, new CAC outflows overwhelm the gross margin trickling in from older cohorts."
+      ],
+      "commonMistake": "Confusing long-run customer profitability (LTV/CAC) with near-term operating cash flow.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["cash-burn", "interview-classic"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-q06",
+      "module": "m1",
+      "topic": "cac",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A startup spends ₹10,00,000 on paid ads, ₹3,00,000 on sales commissions, and ₹2,00,000 on onboarding software to acquire 500 paid customers (plus 250 organic customers who used no paid ads or commissions, only ₹400/user onboarding). Wait—if total S&M + onboarding is ₹15,00,000 across all 750 customers, what is the blended fully loaded CAC in ₹?",
+      "check": "1500000/750",
+      "answer": 2000,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Blended CAC divides total acquisition cost by total new customers (paid + organic).",
+      "solutionSteps": [
+        "Total acquisition cost = ₹15,00,000.",
+        "Total new customers = 500 + 250 = 750.",
+        "Blended fully loaded CAC = 15,00,000 / 750 = ₹2,000."
+      ],
+      "commonMistake": "Dividing by paid customers only when asked for blended CAC.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["cac"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-q07",
+      "module": "m1",
+      "topic": "cohort-retention",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A consumer app loses 50% of every cohort in Month 1, after which retention flattens at 30% from Month 3 to Month 24. Why does LTV = (ARPU x GM) / Month_6_Churn fail here?",
+      "options": [
+        "It applies the low steady-state churn to Month 0, ignoring the steep 50% early drop-off",
+        "It understates LTV because Month 6 churn is always higher than Month 1 churn",
+        "It excludes gross margin from the numerator",
+        "It converts monthly churn into annual churn automatically"
+      ],
+      "correctIndex": 0,
+      "hint": "Compare the surviving base in Month 6 (30%) with the 100% cohort that paid CAC on Day 0.",
+      "solutionSteps": [
+        "70% of the cohort has already left before the low steady-state churn kicks in.",
+        "Applying late-stage churn to 100% of Day-0 users vastly overstates true cohort LTV; you must sum actual cohort retention curves."
+      ],
+      "commonMistake": "Picking the lowest monthly churn rate observed in mature cohorts and applying it to new sign-ups.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["cohort", "ltv"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-q08",
+      "module": "m1",
+      "topic": "contribution-margin",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An e-commerce brand has average order value ₹1,200, COGS ₹540, shipping & packaging ₹120, and returns/damage allowance of 5% of order value. What is the unit contribution margin (CM2) per order in ₹?",
+      "check": "1200 - 540 - 120 - 0.05*1200",
+      "answer": 480,
+      "tolerance": 0.01,
+      "unit": "₹",
+      "hint": "Subtract COGS, shipping/packaging, and returns allowance from ₹1,200.",
+      "solutionSteps": [
+        "Returns allowance = 5% of 1,200 = ₹60.",
+        "Total variable cost = 540 + 120 + 60 = ₹720.",
+        "Unit contribution margin = 1,200 - 720 = ₹480 (40%)."
+      ],
+      "commonMistake": "Ignoring return rates and shipping when computing D2C unit contribution.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": ["contribution-margin"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-q09",
+      "module": "m1",
+      "topic": "ltv-cac",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A SaaS company has LTV/CAC of 4.0x and CAC payback of 12 months at a 75% gross margin and ₹2,000 monthly ARPU. What is its implied monthly churn rate in percent?",
+      "check": "(2000*0.75)/(4*(12*2000*0.75))*100",
+      "answer": 2.08,
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Find CAC from payback (12 x monthly gross profit), multiply by 4 for LTV, then solve churn = monthly GP / LTV.",
+      "solutionSteps": [
+        "Monthly gross profit = 2,000 x 0.75 = ₹1,500.",
+        "CAC = 12 x 1,500 = ₹18,000; LTV = 4.0 x 18,000 = ₹72,000.",
+        "Implied monthly churn = 1,500 / 72,000 = 1/48 = 2.08%."
+      ],
+      "commonMistake": "Forgetting that LTV/CAC = lifetime / payback, so lifetime = 4 x 12 = 48 months -> churn = 1/48.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 90,
+      "tags": ["ltv-cac", "churn"]
+    },
+    {
+      "id": "m1-unit-economics-cac-ltv-q10",
+      "module": "m1",
+      "topic": "benchmarks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does a company's LTV/CAC ratio of 1.2x with a 30-month payback indicate?",
+      "options": [
+        "Unit economics are too weak to justify scaling paid acquisition until churn, margin, or CAC improves",
+        "The company should immediately triple its performance marketing budget",
+        "The company has negative net working capital",
+        "LTV exceeds the 3x healthy benchmark"
+      ],
+      "correctIndex": 0,
+      "hint": "Compare 1.2x against the 3x benchmark and 30 months against a 12–18 month payback threshold.",
+      "solutionSteps": [
+        "At 1.2x, gross profit barely exceeds CAC before fixed R&D/G&A overhead or discounting.",
+        "A 30-month payback means scaling acquisition will tie up massive cash before capital is recovered; fix product retention, pricing, or channel efficiency first."
+      ],
+      "commonMistake": "Thinking any LTV/CAC above 1.0x is ready for aggressive scaling (1.2x becomes less than 1.0x once discounted or after fixed overheads).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["ltv-cac", "strategy"]
+    }
+  ]
+}

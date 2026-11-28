@@ -1,0 +1,797 @@
+{
+  "lesson": "m5-data-sufficiency",
+  "module": "m5",
+  "practice": [
+    {
+      "id": "m5-data-sufficiency-p01",
+      "module": "m5",
+      "topic": "value-ds",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the value of $x$?\n\n**Statement I:** $3x + 7 = 22$.\n**Statement II:** $x^2 = 25$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 0,
+      "hint": "Check how many distinct values of x satisfy Statement I alone and Statement II alone.",
+      "solutionSteps": [
+        "Statement I alone: 3x = 15 gives a unique value x = 5. Sufficient.",
+        "Statement II alone: x^2 = 25 gives two roots, x = 5 and x = -5. Insufficient.",
+        "Therefore, Statement I alone is sufficient."
+      ],
+      "commonMistake": "Picking 'Either I or II' by forgetting the negative root x = -5 in Statement II.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["data-sufficiency", "algebra"]
+    },
+    {
+      "id": "m5-data-sufficiency-p02",
+      "module": "m5",
+      "topic": "percentages-ds",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What was the percentage increase in Surya Pharma's revenue from FY25 to FY26?\n\n**Statement I:** FY26 revenue was ₹138 crore.\n**Statement II:** FY26 revenue was $1.15$ times FY25 revenue.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 1,
+      "hint": "Percentage change depends only on the ratio of new revenue to old revenue.",
+      "solutionSteps": [
+        "Statement I alone gives only FY26 revenue (₹138 crore) without FY25 revenue. Insufficient.",
+        "Statement II alone gives R_26 / R_25 = 1.15, which uniquely implies a 15% increase without needing rupee figures. Sufficient.",
+        "Therefore, Statement II alone is sufficient."
+      ],
+      "commonMistake": "Thinking you need both statements to convert 1.15 into a rupee value before finding the percentage change.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["data-sufficiency", "percentages"]
+    },
+    {
+      "id": "m5-data-sufficiency-p03",
+      "module": "m5",
+      "topic": "yes-no-ds",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Is the integer $k$ divisible by $6$?\n\n**Statement I:** $k$ is divisible by $12$.\n**Statement II:** $k$ is divisible by $4$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 0,
+      "hint": "Every multiple of 12 is automatically a multiple of 6, whereas multiples of 4 need not be divisible by 3.",
+      "solutionSteps": [
+        "Statement I alone: Since 6 divides 12, any multiple of 12 is divisible by 6 (Always Yes). Sufficient.",
+        "Statement II alone: k = 8 is divisible by 4 but not 6 (No); k = 12 is divisible by both 4 and 6 (Yes). Insufficient.",
+        "Therefore, Statement I alone is sufficient."
+      ],
+      "commonMistake": "Thinking k must also be tested for 3 when Statement I already guarantees divisibility by 12.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["data-sufficiency", "number-system"]
+    },
+    {
+      "id": "m5-data-sufficiency-p04",
+      "module": "m5",
+      "topic": "value-ds",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In triangle $ABC$, what is the measure of angle $B$?\n\n**Statement I:** Angle $A = 50^\\circ$ and angle $C = 60^\\circ$.\n**Statement II:** Angle $A + \\text{Angle } C = 110^\\circ$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 2,
+      "hint": "Test each statement separately using the 180-degree angle sum of a triangle.",
+      "solutionSteps": [
+        "Statement I alone: Angle B = 180 - 50 - 60 = 70 degrees. Sufficient.",
+        "Statement II alone: Since A + B + C = 180 degrees and A + C = 110 degrees, Angle B = 180 - 110 = 70 degrees. Sufficient.",
+        "Either Statement I alone or Statement II alone is sufficient."
+      ],
+      "commonMistake": "Thinking an isosceles triangle or angle-sum clue is missing information.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": ["data-sufficiency", "geometry"]
+    },
+    {
+      "id": "m5-data-sufficiency-p05",
+      "module": "m5",
+      "topic": "value-ds",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A DS prompt asks: 'What is the unique positive integer $x$?' Statement I gives $x^2 - 9x + 20 = 0$. Statement II gives $x$ is a prime number. Combining both statements, what is the unique value of $x$?",
+      "answer": 5,
+      "check": "[x for x in range(1, 20) if x**2 - 9*x + 20 == 0 and all(x % d != 0 for d in range(2, x)) and x > 1][0]",
+      "tolerance": 0.01,
+      "unit": "",
+      "hint": "Factor the quadratic into two integer roots, then pick the prime root.",
+      "solutionSteps": [
+        "Statement I factors as (x - 4)(x - 5) = 0, giving x = 4 or x = 5.",
+        "Statement II requires x to be prime. Among 4 and 5, only 5 is prime.",
+        "Thus combining I and II gives the unique value x = 5."
+      ],
+      "commonMistake": "Stopping at the quadratic roots without applying Statement II's prime filter.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["data-sufficiency", "algebra", "number-system"]
+    },
+    {
+      "id": "m5-data-sufficiency-p06",
+      "module": "m5",
+      "topic": "averages-ds",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the average monthly salary of all employees at Pratap Steel?\n\n**Statement I:** Pratap Steel employs only $40$ engineers (averaging ₹75,000) and $60$ technicians (averaging ₹45,000).\n**Statement II:** The total monthly payroll of all $100$ employees is ₹57,00,000.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 2,
+      "hint": "Check if Statement I alone gives total payroll and headcount, and whether Statement II alone also gives both.",
+      "solutionSteps": [
+        "Statement I alone: Weighted average = (40 x 75,000 + 60 x 45,000) / (40 + 60) = 57,00,000 / 100 = ₹57,000. Sufficient.",
+        "Statement II alone: Average = ₹57,00,000 / 100 = ₹57,000. Sufficient.",
+        "Either Statement I alone or Statement II alone is sufficient."
+      ],
+      "commonMistake": "Forgetting that weighted average of two groups is sufficient when both group averages and both headcounts are known.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["data-sufficiency", "averages"]
+    },
+    {
+      "id": "m5-data-sufficiency-p07",
+      "module": "m5",
+      "topic": "yes-no-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If $x$ is an integer, is $x$ positive?\n\n**Statement I:** $x^2 > 0$.\n**Statement II:** $x^3 < 0$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 1,
+      "hint": "Even powers hide the sign of x, whereas odd powers preserve the sign of x.",
+      "solutionSteps": [
+        "Statement I alone: x^2 > 0 means x is non-zero, so x could be +2 (Yes) or -2 (No). Insufficient.",
+        "Statement II alone: x^3 < 0 implies x < 0, so the answer to 'Is x positive?' is Always No. Sufficient.",
+        "Therefore, Statement II alone is sufficient."
+      ],
+      "commonMistake": "Marking Statement II insufficient because it gives a 'No' answer instead of 'Yes'.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["data-sufficiency", "inequalities"]
+    },
+    {
+      "id": "m5-data-sufficiency-p08",
+      "module": "m5",
+      "topic": "ratios-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A partnership between Aarav and Kabir splits annual profit in the ratio of their capital invested (both invested for the full year). What is Kabir's share of the profit in ₹?\n\n**Statement I:** Aarav invested ₹12 lakh and Kabir invested ₹18 lakh.\n**Statement II:** Total annual profit was ₹50 lakh.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 3,
+      "hint": "To get Kabir's profit in rupees, you need both Kabir's share ratio and the total profit pool.",
+      "solutionSteps": [
+        "Statement I alone gives the ratio 12 : 18 = 2 : 3 (so Kabir gets 60%), but not the total profit in ₹. Insufficient.",
+        "Statement II alone gives total profit ₹50 lakh, but not the split ratio. Insufficient.",
+        "Combined: Kabir's share = (3/5) x ₹50 lakh = ₹30 lakh. Sufficient together."
+      ],
+      "commonMistake": "Confusing profit share percentage (where Statement I alone suffices) with profit share in ₹ (which needs both).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["data-sufficiency", "ratios"]
+    },
+    {
+      "id": "m5-data-sufficiency-p09",
+      "module": "m5",
+      "topic": "business-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Did Deccan Motors' net profit (in ₹ crore) increase from FY25 to FY26?\n\n**Statement I:** Net profit margin fell from $12\\%$ in FY25 to $10\\%$ in FY26.\n**Statement II:** Revenue grew by $30\\%$ from FY25 to FY26.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 3,
+      "hint": "Express FY26 net profit as a multiple of FY25 net profit using margin and revenue growth.",
+      "solutionSteps": [
+        "Statement I alone gives margins without revenue growth: if revenue surged, profit could rise; if flat, profit fell. Insufficient.",
+        "Statement II alone gives revenue growth without margins. Insufficient.",
+        "Combined: Let FY25 revenue = R. FY25 profit = 0.12R. FY26 profit = 0.10 x (1.30R) = 0.13R > 0.12R (assuming positive base revenue R > 0). Answer is Always Yes. Sufficient together."
+      ],
+      "commonMistake": "Assuming a drop in profit margin automatically means profit in rupees fell.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["data-sufficiency", "business-metrics"]
+    },
+    {
+      "id": "m5-data-sufficiency-p10",
+      "module": "m5",
+      "topic": "number-system-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If $p$ and $q$ are positive integers, is $p \\times q$ even?\n\n**Statement I:** $p + q$ is odd.\n**Statement II:** $p$ is even.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 2,
+      "hint": "Check parity: when is the sum of two integers odd, and what does that say about their product?",
+      "solutionSteps": [
+        "Statement I alone: For p + q to be odd, one integer must be even and the other odd. Their product (even x odd) is always even (Always Yes). Sufficient.",
+        "Statement II alone: Since p is even and q is an integer, p x q is always even (Always Yes). Sufficient.",
+        "Either statement alone is sufficient."
+      ],
+      "commonMistake": "Thinking you need to know which of p or q is even in Statement I before deciding if p x q is even.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["data-sufficiency", "number-system"]
+    },
+    {
+      "id": "m5-data-sufficiency-p11",
+      "module": "m5",
+      "topic": "inequalities-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Is $x^2 > x$?\n\n**Statement I:** $x > 0$.\n**Statement II:** $x < 1$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 3,
+      "hint": "Remember how numbers between 0 and 1 behave when squared.",
+      "solutionSteps": [
+        "Statement I alone: x = 0.5 gives 0.25 < 0.5 (No), while x = 2 gives 4 > 2 (Yes). Insufficient.",
+        "Statement II alone: x = 0.5 gives No, while x = -2 gives 4 > -2 (Yes). Insufficient.",
+        "Combined: 0 < x < 1. For every number strictly between 0 and 1, x^2 < x, so the answer is Always No. Sufficient together."
+      ],
+      "commonMistake": "Testing only integers and concluding Statement II gives x <= 0, missing fractions like 0.5.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["data-sufficiency", "inequalities"]
+    },
+    {
+      "id": "m5-data-sufficiency-p12",
+      "module": "m5",
+      "topic": "algebra-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the value of $2x + 3y$?\n\n**Statement I:** $4x + 6y = 28$.\n**Statement II:** $x - y = 2$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 0,
+      "hint": "Look closely at the coefficients of Statement I compared with 2x + 3y.",
+      "solutionSteps": [
+        "Statement I alone: Divide 4x + 6y = 28 by 2 to get 2x + 3y = 14 directly, without needing x or y individually. Sufficient.",
+        "Statement II alone: x - y = 2 allows many values of 2x + 3y (e.g., (2,0) -> 4; (3,1) -> 9). Insufficient.",
+        "Therefore, Statement I alone is sufficient."
+      ],
+      "commonMistake": "Picking 'Both together' because you think you must solve for x and y first.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["data-sufficiency", "algebra"]
+    },
+    {
+      "id": "m5-data-sufficiency-p13",
+      "module": "m5",
+      "topic": "tsd-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How long did a freight train take to cross a $300\\text{ m}$ platform at constant speed?\n\n**Statement I:** The train's speed was $72\\text{ km/h}$.\n**Statement II:** The train crossed a stationary signal pole in $10\\text{ seconds}$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 3,
+      "hint": "Crossing a platform covers (train length + platform length). What does crossing a pole give you?",
+      "solutionSteps": [
+        "Statement I alone gives speed (72 km/h = 20 m/s), but the train length is unknown. Insufficient.",
+        "Statement II alone gives train_length / speed = 10 s, but neither speed nor train length is fixed. Insufficient.",
+        "Combined: speed = 20 m/s and train length = 20 x 10 = 200 m. Platform crossing time = (200 + 300) / 20 = 25 seconds. Sufficient together."
+      ],
+      "commonMistake": "Assuming Statement I alone suffices by dividing 300 m by 20 m/s and forgetting the train's own length.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 70,
+      "tags": ["data-sufficiency", "tsd"]
+    },
+    {
+      "id": "m5-data-sufficiency-p14",
+      "module": "m5",
+      "topic": "business-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a DS business case for Sahyadri Dairy, Statement I gives annual revenue = ₹180 crore and Statement II gives average trade receivables = ₹18 crore. Assuming both statements are needed and a $365$-day year, what is the Days Sales Outstanding (DSO) in days?",
+      "answer": 36.5,
+      "check": "dso(18, 180, 365)",
+      "tolerance": 0.01,
+      "unit": "days",
+      "hint": "DSO = (Average Receivables / Revenue) x 365.",
+      "solutionSteps": [
+        "Neither Statement I (revenue only) nor Statement II (receivables only) alone determines DSO.",
+        "Combining both: DSO = (18 / 180) x 365 = 0.1 x 365 = 36.5 days."
+      ],
+      "commonMistake": "Inverting the ratio as (180 / 18) x 365 or forgetting to multiply by 365.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["data-sufficiency", "working-capital"]
+    },
+    {
+      "id": "m5-data-sufficiency-p15",
+      "module": "m5",
+      "topic": "number-system-ds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "If $n$ is a positive integer, what is the remainder when $n$ is divided by $6$?\n\n**Statement I:** When $n$ is divided by $12$, the remainder is $7$.\n**Statement II:** When $n$ is divided by $3$, the remainder is $1$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 0,
+      "hint": "Write n = 12k + 7 and check what happens when you divide by 6.",
+      "solutionSteps": [
+        "Statement I alone: n = 12k + 7 = 6(2k + 1) + 1, so remainder mod 6 is always 1. Sufficient.",
+        "Statement II alone: n = 3m + 1 allows n = 4 (rem 4 mod 6) and n = 7 (rem 1 mod 6). Insufficient.",
+        "Therefore, Statement I alone is sufficient."
+      ],
+      "commonMistake": "Thinking Statement I is insufficient because 7 > 6 without reducing 7 mod 6 = 1.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["data-sufficiency", "remainders"]
+    },
+    {
+      "id": "m5-data-sufficiency-p16",
+      "module": "m5",
+      "topic": "inequalities-ds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Is $|x - 3| < 2$?\n\n**Statement I:** $x > 1$.\n**Statement II:** $x < 5$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 3,
+      "hint": "Rewrite |x - 3| < 2 as a double inequality around 3.",
+      "solutionSteps": [
+        "The question asks whether 1 < x < 5.",
+        "Statement I alone (x > 1) allows x = 2 (Yes) and x = 10 (No). Insufficient.",
+        "Statement II alone (x < 5) allows x = 2 (Yes) and x = 0 (No). Insufficient.",
+        "Combined: 1 < x < 5, which is equivalent to |x - 3| < 2 (Always Yes). Sufficient together."
+      ],
+      "commonMistake": "Testing only integers inside (1, 5) or misreading |x - 3| < 2 as x < 5.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 65,
+      "tags": ["data-sufficiency", "absolute-value"]
+    },
+    {
+      "id": "m5-data-sufficiency-p17",
+      "module": "m5",
+      "topic": "business-ds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A SaaS client's Customer Lifetime Value (LTV) is given by $\\text{LTV} = \\frac{\\text{ARPU} \\times \\text{Gross Margin}}{\\text{Churn}}$. Is $\\text{LTV} > ₹24{,}000$?\n\n**Statement I:** Monthly ARPU is ₹1,200 and gross margin is $75\\%$.\n**Statement II:** Monthly customer churn is at most $5\\%$ and ARPU is at least ₹1,100.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 4,
+      "hint": "Test different valid churn rates at or below 5% once you know ARPU x Gross Margin = ₹900.",
+      "solutionSteps": [
+        "Statement I alone gives ARPU x Gross Margin = 1200 x 0.75 = ₹900, while churn is unknown. Insufficient.",
+        "Statement II alone bounds churn (<= 5%) and ARPU (>= ₹1,100), while gross margin is unknown. Insufficient.",
+        "Combined: Numerator = ₹900. If churn = 4%, LTV = 900 / 0.04 = ₹22,500 (No). If churn = 2%, LTV = 900 / 0.02 = ₹45,000 (Yes). Insufficient even when combined."
+      ],
+      "commonMistake": "Assuming 'at most 5% churn' locks in a single LTV value when smaller churn pushes LTV above ₹24,000 and 4% churn leaves it below ₹24,000.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": ["data-sufficiency", "unit-economics"]
+    },
+    {
+      "id": "m5-data-sufficiency-p18",
+      "module": "m5",
+      "topic": "value-ds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "For a DS problem: 'What is the cost of 1 mango (in ₹), given each mango and each orange costs a positive integer amount?' Statement I says $3$ mangoes and $4$ oranges cost ₹50. Statement II says $6$ mangoes and $8$ oranges cost ₹100. How many valid positive integer pairs $(m, o)$ satisfy both statements?",
+      "answer": 4,
+      "check": "sum(1 for m in range(1, 20) for o in range(1, 20) if 3*m + 4*o == 50 and 6*m + 8*o == 100)",
+      "tolerance": 0.01,
+      "unit": "pairs",
+      "hint": "Notice Statement II is 2 x Statement I, so find all positive integer solutions to 3m + 4o = 50.",
+      "solutionSteps": [
+        "Since 6m + 8o = 100 reduces to 3m + 4o = 50, both statements are identical.",
+        "Test positive integers m where (50 - 3m) is a positive multiple of 4: m = 2 (o = 11), m = 6 (o = 8), m = 10 (o = 5), m = 14 (o = 2).",
+        "There are 4 valid pairs, proving the statements are insufficient to fix m."
+      ],
+      "commonMistake": "Thinking two equations automatically give 1 unique pair, or missing m = 2 and m = 14.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": ["data-sufficiency", "number-system"]
+    },
+    {
+      "id": "m5-data-sufficiency-p19",
+      "module": "m5",
+      "topic": "geometry-ds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A triangle has integer side lengths $4$, $9$, and $x$. What is the value of $x$?\n\n**Statement I:** $x$ is a multiple of $5$.\n**Statement II:** The triangle is obtuse, and $x$ is the longest side.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 0,
+      "hint": "Use the triangle inequality: |9 - 4| < x < 9 + 4.",
+      "solutionSteps": [
+        "From the triangle inequality, 5 < x < 13, so integer x lies in {6, 7, 8, 9, 10, 11, 12}.",
+        "Statement I alone: The only multiple of 5 strictly between 5 and 13 is x = 10. Sufficient!",
+        "Statement II alone: For x to be the longest side of an obtuse triangle, x^2 > 4^2 + 9^2 = 97, so x >= 10, leaving x = 10, 11, 12. Insufficient.",
+        "Therefore, Statement I alone is sufficient."
+      ],
+      "commonMistake": "Thinking x = 5 is allowed by the triangle inequality (5 + 4 = 9 forms a flat line, not a triangle).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 85,
+      "tags": ["data-sufficiency", "geometry"]
+    },
+    {
+      "id": "m5-data-sufficiency-p20",
+      "module": "m5",
+      "topic": "business-ds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Zaveri Jewellers has two retail stores, North and South. Did total combined revenue grow by more than $10\\%$ this year?\n\n**Statement I:** North store's revenue grew by $14\\%$, and South store's revenue grew by $8\\%$.\n**Statement II:** Last year, North store generated $60\\%$ of Zaveri Jewellers' total revenue.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 3,
+      "hint": "Combined growth is a weighted average of the two store growth rates, bounded between 8% and 14%.",
+      "solutionSteps": [
+        "Statement I alone: Combined growth lies between 8% and 14%, so it could be 9% (No) or 12% (Yes) depending on store weights. Insufficient.",
+        "Statement II alone: Gives weights (60% North, 40% South) without growth rates. Insufficient.",
+        "Combined: Total growth = 0.60(14%) + 0.40(8%) = 8.4% + 3.2% = 11.6% > 10% (Always Yes). Sufficient together."
+      ],
+      "commonMistake": "Taking the simple average (14% + 8%) / 2 = 11% under Statement I without checking store weights.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["data-sufficiency", "averages", "business-metrics"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m5-data-sufficiency-q01",
+      "module": "m5",
+      "topic": "value-ds",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the value of $y$?\n\n**Statement I:** $y + 4 = 11$.\n**Statement II:** $2y - 1 = 13$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 2,
+      "hint": "Solve each linear equation independently.",
+      "solutionSteps": [
+        "Statement I alone gives y = 7. Sufficient.",
+        "Statement II alone gives 2y = 14, so y = 7. Sufficient.",
+        "Either statement alone is sufficient."
+      ],
+      "commonMistake": "Choosing 'Both together' just because two equations look familiar.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["data-sufficiency", "algebra"]
+    },
+    {
+      "id": "m5-data-sufficiency-q02",
+      "module": "m5",
+      "topic": "yes-no-ds",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Is $m > 0$?\n\n**Statement I:** $m < -3$.\n**Statement II:** $|m| = 4$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 0,
+      "hint": "Check whether 'Always No' suffices for a Yes/No question.",
+      "solutionSteps": [
+        "Statement I alone: m < -3 guarantees m is negative, so 'Is m > 0?' is Always No. Sufficient.",
+        "Statement II alone: |m| = 4 allows m = 4 (Yes) and m = -4 (No). Insufficient.",
+        "Therefore, Statement I alone is sufficient."
+      ],
+      "commonMistake": "Rejecting Statement I because m is not positive.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["data-sufficiency", "inequalities"]
+    },
+    {
+      "id": "m5-data-sufficiency-q03",
+      "module": "m5",
+      "topic": "business-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the Return on Equity (ROE) of Chambal Agro in FY26?\n\n**Statement I:** Net profit margin is $8\\%$, asset turnover is $1.5\\times$, and equity multiplier (Assets / Equity) is $2.0\\times$.\n**Statement II:** Total shareholders' equity is ₹120 crore.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 0,
+      "hint": "Recall the 3-step DuPont identity for ROE.",
+      "solutionSteps": [
+        "Statement I alone: By DuPont, ROE = Net Margin x Asset Turnover x Equity Multiplier = 8% x 1.5 x 2.0 = 24%. Sufficient.",
+        "Statement II alone gives equity without net income. Insufficient.",
+        "Therefore, Statement I alone is sufficient."
+      ],
+      "commonMistake": "Thinking you need Net Income and Equity in rupees when DuPont ratios are already given.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["data-sufficiency", "dupont", "business-metrics"]
+    },
+    {
+      "id": "m5-data-sufficiency-q04",
+      "module": "m5",
+      "topic": "number-system-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If $n$ is a positive integer, is $n$ a prime number?\n\n**Statement I:** $10 < n < 16$.\n**Statement II:** $n$ is odd.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 4,
+      "hint": "List every odd integer strictly between 10 and 16.",
+      "solutionSteps": [
+        "Statement I alone allows 11 (prime) and 12 (composite). Insufficient.",
+        "Statement II alone allows 3 (prime) and 9 (composite). Insufficient.",
+        "Combined: Odd integers in (10, 16) are 11, 13, and 15. Since 11 and 13 are prime (Yes) while 15 is composite (No), even both together are insufficient."
+      ],
+      "commonMistake": "Forgetting 15 = 3 x 5 is an odd composite number between 10 and 16.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["data-sufficiency", "number-system"]
+    },
+    {
+      "id": "m5-data-sufficiency-q05",
+      "module": "m5",
+      "topic": "ratios-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If $x$ and $y$ are positive numbers, what is the ratio $x : y$?\n\n**Statement I:** $\\frac{3x + 2y}{x + 4y} = 2$.\n**Statement II:** $x + y = 15$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 0,
+      "hint": "Cross-multiply Statement I to check if it gives a direct relation between x and y.",
+      "solutionSteps": [
+        "Statement I alone: 3x + 2y = 2x + 8y, which gives x = 6y, so x : y = 6 : 1. Sufficient.",
+        "Statement II alone: x + y = 15 allows (1, 14) and (5, 10) with different ratios. Insufficient.",
+        "Therefore, Statement I alone is sufficient."
+      ],
+      "commonMistake": "Thinking you need Statement II to solve for x and y individually before taking x : y.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 55,
+      "tags": ["data-sufficiency", "ratios"]
+    },
+    {
+      "id": "m5-data-sufficiency-q06",
+      "module": "m5",
+      "topic": "inequalities-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Is $a > b$?\n\n**Statement I:** $a^2 > b^2$.\n**Statement II:** $a > 0$ and $b > 0$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 3,
+      "hint": "a^2 > b^2 means |a| > |b|.",
+      "solutionSteps": [
+        "Statement I alone allows a = -5, b = 2 (No) and a = 5, b = 2 (Yes). Insufficient.",
+        "Statement II alone puts no order between positive a and b. Insufficient.",
+        "Combined: For positive numbers, a^2 > b^2 implies a > b (Always Yes). Sufficient together."
+      ],
+      "commonMistake": "Assuming a^2 > b^2 always implies a > b without knowing signs.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["data-sufficiency", "inequalities"]
+    },
+    {
+      "id": "m5-data-sufficiency-q07",
+      "module": "m5",
+      "topic": "business-ds",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a DS problem, Statement I says Godavari Packaging's fixed cost is ₹4,50,000, and Statement II says selling price is ₹120/unit and variable cost is ₹75/unit. Combining both statements, what is the break-even volume in units?",
+      "answer": 10000,
+      "check": "break_even_units(450000, 120, 75)",
+      "tolerance": 0.01,
+      "unit": "units",
+      "hint": "Break-even units = Fixed Cost / (Price - Variable Cost).",
+      "solutionSteps": [
+        "Contribution per unit = 120 - 75 = ₹45.",
+        "Break-even volume = 4,50,000 / 45 = 10,000 units."
+      ],
+      "commonMistake": "Dividing fixed cost by selling price (120) instead of contribution margin (45).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["data-sufficiency", "break-even"]
+    },
+    {
+      "id": "m5-data-sufficiency-q08",
+      "module": "m5",
+      "topic": "algebra-ds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "What is the value of $x + y$?\n\n**Statement I:** $x^2 - y^2 = 24$.\n**Statement II:** $x - y = 4$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 3,
+      "hint": "Factor x^2 - y^2 = (x - y)(x + y).",
+      "solutionSteps": [
+        "Statement I alone: x^2 - y^2 = 24 allows (5, 1) giving x + y = 6, or (7, 5) giving x + y = 12. Insufficient.",
+        "Statement II alone: x - y = 4 fixes difference, not sum. Insufficient.",
+        "Combined: Since x - y = 4 is non-zero, divide (x - y)(x + y) = 24 by (x - y) to get x + y = 24 / 4 = 6. Sufficient together."
+      ],
+      "commonMistake": "Assuming x and y must be integers under Statement I and getting confused.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 55,
+      "tags": ["data-sufficiency", "algebra"]
+    },
+    {
+      "id": "m5-data-sufficiency-q09",
+      "module": "m5",
+      "topic": "number-system-ds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "How many positive factors does the integer $N$ have?\n\n**Statement I:** $N = p^2 \\times q^3$, where $p$ and $q$ are prime numbers.\n**Statement II:** $p$ and $q$ are both less than $10$.",
+      "options": [
+        "Statement I alone is sufficient, while Statement II alone is not sufficient",
+        "Statement II alone is sufficient, while Statement I alone is not sufficient",
+        "Either Statement I alone or Statement II alone is sufficient",
+        "Both Statement I and Statement II together are necessary and sufficient",
+        "Neither Statement I alone nor Statement II alone, even when combined, is sufficient"
+      ],
+      "correctIndex": 4,
+      "hint": "Careful! Does Statement I say p and q are DISTINCT primes?",
+      "solutionSteps": [
+        "Statement I alone: If p != q, factors = (2+1)(3+1) = 12. However, if p = q, then N = p^5, which has 5 + 1 = 6 factors! Insufficient.",
+        "Statement II alone gives no structure of N. Insufficient.",
+        "Combined: p and q can still be equal (e.g., p = q = 2 -> 6 factors) or distinct (p = 2, q = 3 -> 12 factors). Insufficient even combined."
+      ],
+      "commonMistake": "Blindly assuming p and q are distinct primes and picking 'Statement I alone' with 12 factors.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["data-sufficiency", "factors", "number-system"]
+    },
+    {
+      "id": "m5-data-sufficiency-q10",
+      "module": "m5",
+      "topic": "business-ds",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A DS business prompt asks: 'Using DuPont, what is the percentage ROE of a firm with Net Margin $= 8\\%$, Asset Turnover $= 1.5\\times$, and Equity Multiplier $= 2.0\\times$?' Compute this ROE percentage.",
+      "answer": 24,
+      "check": "8 * 1.5 * 2.0",
+      "tolerance": 0.01,
+      "unit": "%",
+      "hint": "ROE = Net Margin (%) x Asset Turnover x Equity Multiplier.",
+      "solutionSteps": [
+        "Multiply the three DuPont drivers: 8% x 1.5 x 2.0.",
+        "8 x 3.0 = 24%."
+      ],
+      "commonMistake": "Adding the three components instead of multiplying them.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["data-sufficiency", "dupont"]
+    }
+  ]
+}

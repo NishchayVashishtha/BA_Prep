@@ -1,0 +1,634 @@
+{
+  "lesson": "m3-case-delivery",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-case-delivery-p01",
+      "module": "m3",
+      "topic": "case-pacing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In a 25-minute consulting case interview, roughly how much time should you allocate to the Clarify and Structure phases combined before starting deep analysis?",
+      "options": [
+        "1 minute total",
+        "5–7 minutes total (2–3 min Clarify + 3–4 min Structure)",
+        "14–16 minutes total",
+        "20 minutes total"
+      ],
+      "correctIndex": 1,
+      "answer": "5–7 minutes total (2–3 min Clarify + 3–4 min Structure)",
+      "hint": "Leave 14–16 minutes for Analysis (maths + exhibits) and 2 minutes for Synthesis.",
+      "solutionSteps": [
+        "Clarify takes 2–3 minutes and Structure (silent prep + spoken walk-through) takes 3–4 minutes.",
+        "That preserves 14–16 minutes for quantitative problem-solving and 2 minutes for a crisp closing recommendation."
+      ],
+      "commonMistake": "Spending 12 minutes perfecting a huge tree and running out of time on exhibits and the final recommendation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["pacing", "case-flow"]
+    },
+    {
+      "id": "m3-case-delivery-p02",
+      "module": "m3",
+      "topic": "clarifying-questions",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which clarifying question adds genuine value in Phase 1 of a profitability case?",
+      "options": [
+        "'Can you read out the company's last 5 years of COGS and SG&A line items?'",
+        "'Is the client targeting a specific EBITDA margin percentage or rupee profit recovery, and over what timeline?'",
+        "'Is the industry competitive?'",
+        "'Why did profits fall?'"
+      ],
+      "correctIndex": 1,
+      "answer": "'Is the client targeting a specific EBITDA margin percentage or rupee profit recovery, and over what timeline?'",
+      "hint": "Good clarifying questions define the objective, metric, timeline, business model, or scope—never fish for analytical data.",
+      "solutionSteps": [
+        "Asking for the exact target metric and timeline shapes how you structure your tree and threshold tests.",
+        "Requesting 5 years of P&L data belongs in Analysis after presenting your structure."
+      ],
+      "commonMistake": "Fishing for P&L numbers or the root cause during Phase 1 clarifying questions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["clarifying-questions", "phase-1"]
+    },
+    {
+      "id": "m3-case-delivery-p03",
+      "module": "m3",
+      "topic": "case-maths-units",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A beverage firm plans a ₹12.0 crore bottling line. Selling price is ₹50/pack and variable cost is ₹30/pack. Using the formula-first habit, how many lakh packs must it sell to break even on the ₹12.0 crore capex?",
+      "answer": 60,
+      "check": "12e7 / (50 - 30) / 1e5",
+      "unit": "lakh packs",
+      "hint": "Contribution = ₹50 − ₹30 = ₹20/pack. Convert ₹12.0 crore to ₹1,200 lakh, then divide by ₹20.",
+      "solutionSteps": [
+        "Unit contribution margin = 50 − 30 = ₹20/pack.",
+        "Fixed capex in lakh = 12.0 × 100 = ₹1,200 lakh.",
+        "Break-even volume = 1,200 lakh / 20 = 60 lakh packs."
+      ],
+      "commonMistake": "Dropping a zero when converting ₹ crore to ₹ lakh (answering 6 lakh or 600 lakh).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": ["case-maths", "break-even"]
+    },
+    {
+      "id": "m3-case-delivery-p04",
+      "module": "m3",
+      "topic": "exhibit-reading",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When an interviewer hands you a multi-column revenue and margin exhibit, what is the strongest opening?",
+      "options": [
+        "Immediately read Row 1 Column 1, Row 1 Column 2, and every cell sequentially.",
+        "Pause 5–10 seconds to scan units and deltas, state the headline insight first, cite the 2–3 driving numbers, and propose the next analytical step.",
+        "Stay silent for 2 minutes without warning and only say the final sum.",
+        "Guess the conclusion before checking the table units."
+      ],
+      "correctIndex": 1,
+      "answer": "Pause 5–10 seconds to scan units and deltas, state the headline insight first, cite the 2–3 driving numbers, and propose the next analytical step.",
+      "hint": "Follow 'Insight first, number second' so the interviewer hears your synthesis immediately.",
+      "solutionSteps": [
+        "Taking 5–10 seconds prevents misreading units (e.g., ₹ lakh vs ₹ crore).",
+        "Leading with the headline takeaway shows executive synthesis before supporting it with key numbers."
+      ],
+      "commonMistake": "Reading out every number in the table like a voice-over instead of synthesising the trend.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["exhibits", "synthesis"]
+    },
+    {
+      "id": "m3-case-delivery-p05",
+      "module": "m3",
+      "topic": "exhibit-maths",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An exhibit shows two business lines: Retail (₹60 crore revenue, 40% gross margin) and Institutional (₹140 crore revenue, 20% gross margin). What is the company's blended gross margin (%)?",
+      "data": {
+        "kind": "table",
+        "title": "Segment Revenue and Gross Margin",
+        "columns": ["Segment", "Revenue (₹ cr)", "Gross Margin (%)"],
+        "rows": [
+          ["Retail", 60, 40],
+          ["Institutional", 140, 20]
+        ],
+        "unit": "₹ cr / %"
+      },
+      "answer": 26,
+      "check": "pct(60*0.40 + 140*0.20, 200)",
+      "unit": "%",
+      "hint": "Compute total gross profit across both segments and divide by total revenue (₹200 crore).",
+      "solutionSteps": [
+        "Retail gross profit = 60 × 0.40 = ₹24 crore.",
+        "Institutional gross profit = 140 × 0.20 = ₹28 crore.",
+        "Blended gross margin = (24 + 28) / 200 × 100 = 52 / 200 × 100 = 26.0%."
+      ],
+      "commonMistake": "Taking the unweighted average of 40% and 20% (= 30%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["mix-shift", "weighted-average"]
+    },
+    {
+      "id": "m3-case-delivery-p06",
+      "module": "m3",
+      "topic": "case-maths-protocol",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why should you state the calculation formula aloud BEFORE plugging in numbers during a live case?",
+      "options": [
+        "It eats up interview time so you do fewer exhibits.",
+        "It lets the interviewer validate your logic, follow along easily, and award credit even if you make a small arithmetic slip later.",
+        "It eliminates the need to check units.",
+        "It replaces the final recommendation."
+      ],
+      "correctIndex": 1,
+      "answer": "It lets the interviewer validate your logic, follow along easily, and award credit even if you make a small arithmetic slip later.",
+      "hint": "Think of the interviewer as a co-pilot who wants to see your structure before you compute.",
+      "solutionSteps": [
+        "Stating the formula proves your commercial logic upfront and catches missing terms before you spend time calculating.",
+        "If an arithmetic slip happens later, the interviewer already knows your equation was sound and can award partial credit."
+      ],
+      "commonMistake": "Mumbling numbers silently and announcing a surprise figure with no context.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["case-maths", "communication"]
+    },
+    {
+      "id": "m3-case-delivery-p07",
+      "module": "m3",
+      "topic": "price-cut-maths",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "A firm sells 40 lakh units at ₹100/unit with ₹60/unit variable cost. Management considers a 10% price cut (to ₹90/unit) expecting a 20% volume jump (to 48 lakh units). What is the percentage change in total gross profit?",
+      "options": [
+        "-10.0% (gross profit falls)",
+        "0.0% (gross profit stays flat)",
+        "+8.0% (gross profit rises)",
+        "+20.0% (gross profit rises)"
+      ],
+      "correctIndex": 0,
+      "answer": "-10.0% (gross profit falls)",
+      "check": "pct_change(40 * (100 - 60), 48 * (90 - 60))",
+      "hint": "Old contribution = ₹40/unit; new contribution = ₹30/unit. Compare 40 × 40 vs 48 × 30.",
+      "solutionSteps": [
+        "Old gross profit = 40 lakh × ₹40 = ₹1,600 lakh (₹16.0 crore).",
+        "New gross profit = 48 lakh × ₹30 = ₹1,440 lakh (₹14.4 crore).",
+        "Percentage change = (1,440 − 1,600) / 1,600 = −10.0%."
+      ],
+      "commonMistake": "Thinking a 20% volume lift automatically beats a 10% price cut because 20% > 10%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["pricing", "contribution"]
+    },
+    {
+      "id": "m3-case-delivery-p08",
+      "module": "m3",
+      "topic": "mid-case-recovery",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Mid-case, the interviewer says: 'Hold on, check your division on that payback period.' What is the best response?",
+      "options": [
+        "Insist your mental maths is right and move on quickly.",
+        "Thank the interviewer, re-check numerator and denominator units aloud in 5 seconds, state the corrected payback, and update your business takeaway.",
+        "Apologise repeatedly for 30 seconds and ask to restart the case.",
+        "Stop talking and wait for the interviewer to compute it."
+      ],
+      "correctIndex": 1,
+      "answer": "Thank the interviewer, re-check numerator and denominator units aloud in 5 seconds, state the corrected payback, and update your business takeaway.",
+      "hint": "Composure + rapid correction + updating the 'so what' recovers full trust.",
+      "solutionSteps": [
+        "Interviewers test how you respond to live feedback.",
+        "Fixing the number calmly and immediately adjusting your recommendation shows executive poise."
+      ],
+      "commonMistake": "Panicking, getting defensive, or fixing the number without updating the case decision.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["recovery", "interview"]
+    },
+    {
+      "id": "m3-case-delivery-p09",
+      "module": "m3",
+      "topic": "unit-conversion",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A store renovation costs ₹6.0 crore capex and generates ₹24.0 lakh/month (₹0.24 crore/month) in incremental store profit. What is the simple payback period in months?",
+      "answer": 25,
+      "check": "6.0 / 0.24",
+      "unit": "months",
+      "hint": "Convert ₹6.0 crore to ₹600 lakh, then divide by ₹24 lakh/month.",
+      "solutionSteps": [
+        "Capex = ₹6.0 crore = ₹600 lakh.",
+        "Payback = 600 / 24 = 25 months."
+      ],
+      "commonMistake": "Dividing 6.0 by 24 to get 0.25 months or 2.5 months due to crore/lakh mismatch.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["payback", "units"]
+    },
+    {
+      "id": "m3-case-delivery-p10",
+      "module": "m3",
+      "topic": "recommendation-structure",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the correct order for a 30-second closing case recommendation?",
+      "options": [
+        "Chronological summary of every exhibit -> risks -> vague final answer",
+        "Answer first (clear decision) -> 3 quantified supporting reasons -> 2 concrete risks & mitigations -> immediate next step",
+        "Clarifying questions -> issue tree -> goodbye",
+        "Detailed Excel formulas -> no decision"
+      ],
+      "correctIndex": 1,
+      "answer": "Answer first (clear decision) -> 3 quantified supporting reasons -> 2 concrete risks & mitigations -> immediate next step",
+      "hint": "Apply the Pyramid Principle: put the governing decision in Sentence 1.",
+      "solutionSteps": [
+        "Lead with the clear decision in Sentence 1 (answer-first / Pyramid Principle), followed by 3 quantified reasons.",
+        "Close with 2 concrete risks/mitigations and an immediate 30–90 day next step."
+      ],
+      "commonMistake": "Walking chronologically through everything you analysed before stating your recommendation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["recommendation", "pyramid-principle"]
+    },
+    {
+      "id": "m3-case-delivery-p11",
+      "module": "m3",
+      "topic": "price-cut-maths",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "When unit contribution drops from ₹40/unit to ₹30/unit after a price cut, by what percentage (%) must unit volume increase just to keep total gross profit unchanged (rounded to 2 decimals)?",
+      "answer": 33.33,
+      "check": "pct_change(30, 40)",
+      "tolerance": 0.05,
+      "unit": "%",
+      "hint": "Old Profit = Q0 × 40; New Profit = Q1 × 30. Set Q1 × 30 = Q0 × 40, so Q1 / Q0 = 40 / 30.",
+      "solutionSteps": [
+        "Required volume multiplier = 40 / 30 = 1.3333.",
+        "Volume increase required = (40 − 30) / 30 × 100 = 33.33%."
+      ],
+      "commonMistake": "Thinking a 25% drop in unit margin only needs a 25% rise in volume (0.75 × 1.25 = 0.9375 < 1).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": ["pricing", "break-even"]
+    },
+    {
+      "id": "m3-case-delivery-p12",
+      "module": "m3",
+      "topic": "structure-pushback",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If an interviewer asks 'What about regulatory approvals—where does that sit in your tree?' after you present a market-entry structure, how should you respond?",
+      "options": [
+        "Say 'Regulatory approvals are unimportant for a quick estimate.'",
+        "Acknowledge the gap warmly, slot Regulatory Approvals under Market Attractiveness / Feasibility, and state how you will check licensing timelines.",
+        "Abandon your entire issue tree and ask the interviewer to draw a new one.",
+        "Claim your 'Competitors' bucket already includes government licensing."
+      ],
+      "correctIndex": 1,
+      "answer": "Acknowledge the gap warmly, slot Regulatory Approvals under Market Attractiveness / Feasibility, and state how you will check licensing timelines.",
+      "hint": "Treat interviewer nudges as collaborative guidance, not an attack.",
+      "solutionSteps": [
+        "Thank the interviewer for the catch without getting defensive.",
+        "Slot Regulatory Approvals cleanly under Market Attractiveness / Feasibility and state how you will test licensing timelines."
+      ],
+      "commonMistake": "Getting defensive and claiming your existing bucket somehow covered the missing factor.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["structuring", "pushback"]
+    },
+    {
+      "id": "m3-case-delivery-p13",
+      "module": "m3",
+      "topic": "scorecard-usage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "On the 5-criterion practice case scorecard (Structure 20%, Quantitative 25%, Insight & synthesis 25%, Communication 15%, Business judgement 15%), you score 5, 4, 4, 3, and 4 out of 5 respectively. What is your weighted score out of 5?",
+      "data": {
+        "kind": "table",
+        "title": "Practice Case Self-Scorecard",
+        "columns": ["Criterion", "Weight (%)", "Score (1–5)"],
+        "rows": [
+          ["Structure", 20, 5],
+          ["Quantitative", 25, 4],
+          ["Insight & synthesis", 25, 4],
+          ["Communication", 15, 3],
+          ["Business judgement", 15, 4]
+        ],
+        "unit": "points"
+      },
+      "answer": 4.05,
+      "check": "0.20*5 + 0.25*4 + 0.25*4 + 0.15*3 + 0.15*4",
+      "unit": "/ 5",
+      "hint": "Multiply each score by its decimal weight and sum all five terms.",
+      "solutionSteps": [
+        "Multiply each criterion score by its decimal rubric weight: 0.20×5 + 0.25×4 + 0.25×4 + 0.15×3 + 0.15×4.",
+        "Sum the weighted terms: 1.00 + 1.00 + 1.00 + 0.45 + 0.60 = 4.05 / 5."
+      ],
+      "commonMistake": "Taking a simple unweighted average of the 5 scores (20 / 5 = 4.00) instead of weighting by rubric shares.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 55,
+      "tags": ["scorecard", "practice-cases"]
+    },
+    {
+      "id": "m3-case-delivery-p14",
+      "module": "m3",
+      "topic": "rounding-etiquette",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When faced with messy numbers like 364 days or ₹498.7 crore in live case maths, what is the best habit?",
+      "options": [
+        "Silently round ₹498.7 crore to ₹400 crore so the maths is easier.",
+        "Ask the interviewer for permission to round cleanly (e.g., 364 to 365, or ₹498.7 to ₹500) unless the two options are within 1–2% of each other.",
+        "Always compute to 6 decimal places in your head.",
+        "Refuse to compute any number that is not a multiple of 10."
+      ],
+      "correctIndex": 1,
+      "answer": "Ask the interviewer for permission to round cleanly (e.g., 364 to 365, or ₹498.7 to ₹500) unless the two options are within 1–2% of each other.",
+      "hint": "Small rounding with permission keeps speed high without hiding close trade-offs.",
+      "solutionSteps": [
+        "Checking before rounding shows precision awareness while keeping case momentum fast.",
+        "Never round aggressively when comparing two close alternatives."
+      ],
+      "commonMistake": "Rounding silently by 15–20% and flipping a go/no-go decision.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": ["rounding", "case-maths"]
+    },
+    {
+      "id": "m3-case-delivery-p15",
+      "module": "m3",
+      "topic": "order-of-magnitude",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Order-of-magnitude check: 2.5 lakh subscribers each pay ₹120/month in subscription fees. What is the total monthly subscription revenue in ₹ crore?",
+      "answer": 3,
+      "check": "250000 * 120 / 1e7",
+      "unit": "₹ crore",
+      "hint": "2.5 lakh × ₹100 = ₹250 lakh = ₹2.5 crore; add 20% more for ₹120.",
+      "solutionSteps": [
+        "2.5 lakh × ₹120 = 300 lakh = ₹3.0 crore/month.",
+        "Sanity check: 2,50,000 × 120 = 3,00,00,000 = ₹3.0 crore."
+      ],
+      "commonMistake": "Writing ₹30 crore or ₹0.3 crore by misplacing a zero between lakh and crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["sanity-check", "units"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-case-delivery-q01",
+      "module": "m3",
+      "topic": "case-pacing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which phase occupies the largest share (14–16 minutes) of a standard 25-minute consulting case?",
+      "options": [
+        "Clarifying questions",
+        "Silent structuring",
+        "Analysis (exhibits, case maths, hypothesis testing)",
+        "Final 30-second recommendation"
+      ],
+      "correctIndex": 2,
+      "answer": "Analysis (exhibits, case maths, hypothesis testing)",
+      "hint": "Structure sets up the map; Analysis is where you solve the problem with data.",
+      "solutionSteps": [
+        "Clarify (2–3 min) and Structure (3–4 min) set up the issue tree, while Synthesis takes the final 2 min.",
+        "The remaining ~60% of the case (14–16 min) goes to quantitative analysis, exhibit reading, and hypothesis testing."
+      ],
+      "commonMistake": "Over-investing in Clarify and Structure and leaving less than 10 minutes for data analysis.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": ["pacing", "case-flow"]
+    },
+    {
+      "id": "m3-case-delivery-q02",
+      "module": "m3",
+      "topic": "clarifying-questions",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which clarifying question should you SKIP in Phase 1?",
+      "options": [
+        "Confirming whether success is measured in margin % or absolute ₹ crore",
+        "Confirming the client's geographic scope (single state vs pan-India)",
+        "Asking for the company's raw SKU-level gross margins for the past 3 years",
+        "Confirming the client's core revenue model (B2B vs retail)"
+      ],
+      "correctIndex": 2,
+      "answer": "Asking for the company's raw SKU-level gross margins for the past 3 years",
+      "hint": "Detailed financial tables belong in Phase 3 (Analysis), after you present your issue tree.",
+      "solutionSteps": [
+        "Phase 1 clarifying questions ensure you build the right issue tree.",
+        "Requesting granular SKU margin tables before structuring jumps ahead without a framework."
+      ],
+      "commonMistake": "Treating Phase 1 as a data dump instead of scope alignment.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["clarifying-questions", "phase-1"]
+    },
+    {
+      "id": "m3-case-delivery-q03",
+      "module": "m3",
+      "topic": "case-maths-units",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A new diagnostic centre costs ₹9.0 crore capex. Average revenue per patient test is ₹75 and variable cost is ₹45. How many lakh tests are needed to break even on the ₹9.0 crore capex?",
+      "answer": 30,
+      "check": "9e7 / (75 - 45) / 1e5",
+      "unit": "lakh tests",
+      "hint": "Contribution = ₹30/test. ₹9.0 crore = ₹900 lakh. Divide 900 lakh by 30.",
+      "solutionSteps": [
+        "Contribution per test = 75 − 45 = ₹30.",
+        "Capex = ₹900 lakh.",
+        "Break-even volume = 900 lakh / 30 = 30 lakh tests."
+      ],
+      "commonMistake": "Answering 3 lakh or 300 lakh due to crore-to-lakh conversion slips.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": ["case-maths", "break-even"]
+    },
+    {
+      "id": "m3-case-delivery-q04",
+      "module": "m3",
+      "topic": "exhibit-reading",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does 'Insight first, number second' mean when presenting a chart in a case?",
+      "options": [
+        "Guess the trend without looking at the numbers.",
+        "State the headline conclusion and commercial meaning first, then cite the 2–3 exact numbers that prove it.",
+        "Read the chart title twice and stop.",
+        "Never mention any numbers from the chart."
+      ],
+      "correctIndex": 1,
+      "answer": "State the headline conclusion and commercial meaning first, then cite the 2–3 exact numbers that prove it.",
+      "hint": "Numbers are proof for your headline insight, not a replacement for it.",
+      "solutionSteps": [
+        "Executives process tables top-down: state the headline insight and commercial meaning first.",
+        "Immediately support the headline with the 2–3 driving numbers and propose the next analytical step."
+      ],
+      "commonMistake": "Reciting every bar height from left to right before explaining what the chart means.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["exhibits", "communication"]
+    },
+    {
+      "id": "m3-case-delivery-q05",
+      "module": "m3",
+      "topic": "exhibit-maths",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In FY24, a company had ₹120 crore in High-Margin Direct (35% GM) and ₹80 crore in Wholesale (20% GM). In FY26, mix shifted to ₹80 crore Direct (35% GM) and ₹120 crore Wholesale (20% GM). What is the change in blended gross margin in percentage points (use a negative sign for a decline)?",
+      "answer": -3,
+      "check": "pct(80*0.35 + 120*0.20, 200) - pct(120*0.35 + 80*0.20, 200)",
+      "unit": "percentage points",
+      "hint": "Compute FY24 blended GM% and FY26 blended GM% on the ₹200 crore total, then take FY26 − FY24.",
+      "solutionSteps": [
+        "FY24 GM = (42 + 16) / 200 = 29.0%.",
+        "FY26 GM = (28 + 24) / 200 = 26.0%.",
+        "Change = 26.0 − 29.0 = −3.0 percentage points."
+      ],
+      "commonMistake": "Thinking blended margin stayed unchanged because channel margins (35% and 20%) didn't change.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": ["mix-shift", "exhibit-maths"]
+    },
+    {
+      "id": "m3-case-delivery-q06",
+      "module": "m3",
+      "topic": "case-maths-protocol",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "After finishing a calculation in a live case (e.g., finding a ₹10 crore cost saving), what must you do immediately before waiting for the interviewer?",
+      "options": [
+        "State the 'so what'—how that ₹10 crore compares to the target gap and which branch you will test next.",
+        "Close your notebook and assume the case is over.",
+        "Ask the interviewer if they enjoyed the arithmetic.",
+        "Re-calculate the same number three times."
+      ],
+      "correctIndex": 0,
+      "answer": "State the 'so what'—how that ₹10 crore compares to the target gap and which branch you will test next.",
+      "hint": "Every calculation is a bridge to a business decision, not an end in itself.",
+      "solutionSteps": [
+        "Every calculation is a means to a decision, not an isolated maths drill.",
+        "Compare the result (e.g., ₹10 crore saving) to the target gap and immediately propose the next branch to test."
+      ],
+      "commonMistake": "Stopping dead after announcing a number and waiting passively for prompts.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": ["so-what", "case-maths"]
+    },
+    {
+      "id": "m3-case-delivery-q07",
+      "module": "m3",
+      "topic": "price-cut-maths",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A product sells 100 lakh units at ₹250/unit with ₹150/unit variable cost. If price is cut by 10% (to ₹225/unit) and volume rises by 15% (to 115 lakh units), what is the percentage change in total gross profit (use a negative sign for a decline)?",
+      "answer": -13.75,
+      "check": "pct_change(100 * (250 - 150), 115 * (225 - 150))",
+      "unit": "%",
+      "hint": "Old GP = 100 × 100; New GP = 115 × 75. Compute percentage change.",
+      "solutionSteps": [
+        "Old gross profit = 100 × (250 − 150) = 10,000 lakh (₹100 crore).",
+        "New gross profit = 115 × (225 − 150) = 115 × 75 = 8,625 lakh (₹86.25 crore).",
+        "Percentage change = (8,625 − 10,000) / 10,000 × 100 = −13.75%."
+      ],
+      "commonMistake": "Computing +5% because +15% volume minus 10% price sounds positive.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": ["pricing", "case-maths"]
+    },
+    {
+      "id": "m3-case-delivery-q08",
+      "module": "m3",
+      "topic": "recommendation-structure",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When delivering your 30-second closing recommendation, where should the final decision ('Proceed' or 'Do not enter') appear?",
+      "options": [
+        "In the very first sentence",
+        "After 45 seconds of historical context",
+        "In a follow-up email after the interview",
+        "Only if the interviewer asks directly"
+      ],
+      "correctIndex": 0,
+      "answer": "In the very first sentence",
+      "hint": "Answer-first (Pyramid Principle) ensures the decision lands even if time expires.",
+      "solutionSteps": [
+        "State the final decision ('Proceed' or 'Do not enter') in the very first sentence so the core answer lands immediately.",
+        "Back it up with 3 quantified reasons, 2 concrete risks/mitigations, and a clear next step."
+      ],
+      "commonMistake": "Building suspense until the last sentence of the closing summary.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": ["recommendation", "answer-first"]
+    },
+    {
+      "id": "m3-case-delivery-q09",
+      "module": "m3",
+      "topic": "mid-case-recovery",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "After catching a decimal slip on a ₹3.6 crore store capex that yields ₹15 lakh/month (₹0.15 crore/month) in incremental profit, what is the corrected simple payback in months?",
+      "answer": 24,
+      "check": "3.6 / 0.15",
+      "unit": "months",
+      "hint": "Convert ₹3.6 crore to ₹360 lakh and divide by ₹15 lakh/month.",
+      "solutionSteps": [
+        "Capex = ₹360 lakh.",
+        "Payback = 360 / 15 = 24 months."
+      ],
+      "commonMistake": "Dividing 3.6 by 15 (= 0.24) instead of converting both to lakh.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": ["payback", "recovery"]
+    },
+    {
+      "id": "m3-case-delivery-q10",
+      "module": "m3",
+      "topic": "scorecard-usage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "On the 5-criterion practice case scorecard (Structure 20%, Quantitative 25%, Insight & synthesis 25%, Communication 15%, Business judgement 15%), a candidate scores 4, 4, 3, 4, and 5 out of 5 respectively. What is their overall percentage score (%)?",
+      "answer": 78,
+      "check": "pct(0.20*4 + 0.25*4 + 0.25*3 + 0.15*4 + 0.15*5, 5)",
+      "unit": "%",
+      "hint": "Compute the weighted score out of 5, then divide by 5 and multiply by 100.",
+      "solutionSteps": [
+        "Weighted score = 0.20×4 + 0.25×4 + 0.25×3 + 0.15×4 + 0.15×5 = 0.80 + 1.00 + 0.75 + 0.60 + 0.75 = 3.90 / 5.",
+        "Percentage score = (3.90 / 5.0) × 100 = 78.0%."
+      ],
+      "commonMistake": "Using an equal 20% weight for all 5 criteria (which gives 80%).",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 60,
+      "tags": ["scorecard", "practice-cases"]
+    }
+  ]
+}
