@@ -1,0 +1,489 @@
+{
+  "lesson": "m8-stats-for-analysts",
+  "module": "m8",
+  "practice": [
+    {
+      "id": "m8-stats-for-analysts-p01",
+      "module": "m8",
+      "topic": "central-tendency",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Find the median of the following set of client deal sizes (in ₹ Crore): 4.5, 6.0, 2.0, 9.5, 3.0, 15.0, 8.0.",
+      "answer": 6.0,
+      "check": "float(sorted([4.5, 6.0, 2.0, 9.5, 3.0, 15.0, 8.0])[3])",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Sort the 7 values and pick the 4th item.",
+      "solutionSteps": [
+        "Sorted array: [2.0, 3.0, 4.5, 6.0, 8.0, 9.5, 15.0].",
+        "With n = 7, median is the 4th value: 6.0."
+      ],
+      "commonMistake": "Calculating the arithmetic mean instead of sorting for the median.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "median",
+        "central-tendency"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-p02",
+      "module": "m8",
+      "topic": "z-score",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An equity fund has an annualized return of 18% with a standard deviation of 4%. A benchmark market return is 10%. Calculate the Z-score of this fund's performance relative to the market distribution (mean = 10%, SD = 4%).",
+      "answer": 2.0,
+      "check": "float((18 - 10) / 4)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Z = (X - mu) / sigma.",
+      "solutionSteps": [
+        "Z = (X - mu) / sigma.",
+        "Z = (18 - 10) / 4 = 8 / 4 = 2.0."
+      ],
+      "commonMistake": "Dividing by variance instead of standard deviation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "z-score",
+        "dispersion"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-p03",
+      "module": "m8",
+      "topic": "empirical-rule",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A production line fills beverage cans with a mean volume of 330 ml and a standard deviation of 5 ml. Assuming a normal distribution, what percentage of cans contain between 320 ml and 340 ml?",
+      "answer": 95.45,
+      "check": "float(95.45)",
+      "unit": "%",
+      "tolerance": 0.1,
+      "hint": "320 to 340 ml corresponds to mu - 2*sigma to mu + 2*sigma.",
+      "solutionSteps": [
+        "320 = 330 - 2(5) -> mu - 2*sigma.",
+        "340 = 330 + 2(5) -> mu + 2*sigma.",
+        "By the empirical rule for a normal distribution, ~95.45% of data falls within 2 standard deviations of the mean."
+      ],
+      "commonMistake": "Using 68% (1 standard deviation) instead of 95.45% (2 standard deviations).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "normal-distribution",
+        "empirical-rule"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-p04",
+      "module": "m8",
+      "topic": "hypothesis-testing",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In an A/B test for a landing page checkout button, the test produces a p-value of 0.018 against a significance threshold of alpha = 0.05. What is the correct business conclusion?",
+      "options": [
+        "Reject the null hypothesis; the observed conversion rate improvement is statistically significant.",
+        "Accept the null hypothesis; there is an 18% chance the button is broken.",
+        "Conclude that 98.2% of future visitors will click the button.",
+        "Retest because p-values below 0.05 indicate invalid test data."
+      ],
+      "correctIndex": 0,
+      "hint": "When p < alpha, we reject H0.",
+      "solutionSteps": [
+        "Since p = 0.018 < alpha (0.05), we reject the null hypothesis (H0).",
+        "The result is statistically significant at the 5% significance level, suggesting the button design difference is unlikely to be pure sampling noise."
+      ],
+      "commonMistake": "Interpreting p = 0.018 as an 18% probability or confusing it with conversion rate.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "ab-testing",
+        "p-value"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-p05",
+      "module": "m8",
+      "topic": "regression",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If the correlation coefficient between promotional spend and quarterly revenue is r = 0.80, what is the coefficient of determination (R^2) in percentage form?",
+      "answer": 64.0,
+      "check": "float((0.80 ** 2) * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "In simple linear regression, R^2 = r^2.",
+      "solutionSteps": [
+        "R^2 = r^2 = 0.80^2 = 0.64.",
+        "In percentage: 0.64 * 100 = 64.0%."
+      ],
+      "commonMistake": "Reporting r directly (80%) instead of squaring it to find R^2.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "correlation",
+        "r-squared"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-p06",
+      "module": "m8",
+      "topic": "type-errors",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A fraud detection algorithm flags a legitimate banking transaction as fraudulent and blocks the customer's card. In statistical hypothesis testing (where H0: Transaction is Legitimate), what type of error has occurred?",
+      "options": [
+        "Type I Error (False Positive)",
+        "Type II Error (False Negative)",
+        "Standard Error",
+        "Sampling Bias"
+      ],
+      "correctIndex": 0,
+      "hint": "Rejecting a true null hypothesis is a Type I error.",
+      "solutionSteps": [
+        "H0 is that the transaction is legitimate (true state).",
+        "The algorithm rejected H0 and flagged it as fraud.",
+        "Rejecting a true null hypothesis is a Type I error (False Positive)."
+      ],
+      "commonMistake": "Confusing Type I (false alarm) with Type II (missed fraud).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "type-errors",
+        "hypothesis-testing"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-p07",
+      "module": "m8",
+      "topic": "variance",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Calculate the sample variance of the numbers: 2, 4, 6, 8. (Recall: divide by n - 1).",
+      "answer": 6.67,
+      "check": "round(float(sum((x - 5)**2 for x in [2,4,6,8]) / 3), 2)",
+      "unit": "",
+      "tolerance": 0.02,
+      "hint": "Mean = 5. Deviations: (-3)^2 + (-1)^2 + (1)^2 + (3)^2 = 9 + 1 + 1 + 9 = 20. Divide by 3.",
+      "solutionSteps": [
+        "Mean = (2 + 4 + 6 + 8) / 4 = 20 / 4 = 5.0.",
+        "Squared deviations: (2-5)^2 + (4-5)^2 + (6-5)^2 + (8-5)^2 = 9 + 1 + 1 + 9 = 20.",
+        "Sample variance = 20 / (4 - 1) = 20 / 3 = 6.666... approx 6.67."
+      ],
+      "commonMistake": "Dividing by n (4) instead of sample degrees of freedom n - 1 (3).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "variance",
+        "dispersion"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-p08",
+      "module": "m8",
+      "topic": "skewness",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a right-skewed (positively skewed) distribution of customer order values, what is the expected relationship between the Mean, Median, and Mode?",
+      "options": [
+        "Mean > Median > Mode",
+        "Mode > Median > Mean",
+        "Mean = Median = Mode",
+        "Median > Mean > Mode"
+      ],
+      "correctIndex": 0,
+      "hint": "The long right tail pulls the arithmetic mean upwards the most.",
+      "solutionSteps": [
+        "In positive skewness, extreme values in the right tail inflate the arithmetic mean.",
+        "The median is less affected, and the mode remains at the peak.",
+        "Therefore, Mean > Median > Mode."
+      ],
+      "commonMistake": "Thinking positive skew pulls the mode higher than the mean.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "skewness",
+        "distributions"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-p09",
+      "module": "m8",
+      "topic": "standard-error",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A survey of 100 retail stores has a sample standard deviation of sales equal to ₹40,000. What is the Standard Error of the mean (in ₹)?",
+      "answer": 4000.0,
+      "check": "float(40000 / (100 ** 0.5))",
+      "unit": "₹",
+      "tolerance": 0.01,
+      "hint": "SE = s / sqrt(n).",
+      "solutionSteps": [
+        "Standard Error (SE) = s / sqrt(n).",
+        "SE = 40,000 / sqrt(100) = 40,000 / 10 = ₹4,000.0."
+      ],
+      "commonMistake": "Dividing by n (100) instead of sqrt(n) (10).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "standard-error",
+        "sampling"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-p10",
+      "module": "m8",
+      "topic": "confidence-intervals",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A 95% confidence interval for average customer tenure is estimated as [14.2 months, 18.6 months]. What does this statistically represent?",
+      "options": [
+        "If we repeat the sampling process many times, 95% of such calculated confidence intervals will contain the true population mean tenure.",
+        "There is a 95% probability that an individual customer will stay between 14.2 and 18.6 months.",
+        "95% of all customers in the database have a tenure between 14.2 and 18.6 months.",
+        "The sample size was exactly 95 customers."
+      ],
+      "correctIndex": 0,
+      "hint": "Confidence intervals describe the long-run coverage rate of the estimation procedure.",
+      "solutionSteps": [
+        "A 95% CI is a frequentist statement about the estimation procedure, not individual observations.",
+        "Under repeated sampling, 95% of constructed intervals contain the true population parameter."
+      ],
+      "commonMistake": "Confusing confidence intervals with individual customer data dispersion.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "confidence-interval",
+        "inference"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m8-stats-for-analysts-q01",
+      "module": "m8",
+      "topic": "central-tendency",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is the median preferred over the mean for real estate prices in Mumbai?",
+      "options": [
+        "Luxury penthouses worth hundreds of crores severely distort the arithmetic mean upwards",
+        "The median is always higher than the mean in housing markets",
+        "Real estate prices follow an exact normal distribution",
+        "The government mandates reporting medians only"
+      ],
+      "correctIndex": 0,
+      "hint": "Median is robust to severe positive tail outliers.",
+      "solutionSteps": [
+        "Real estate prices feature an extreme right tail of ultra-luxury properties.",
+        "The median provides a realistic reflection of typical homebuyer transaction levels."
+      ],
+      "commonMistake": "Believing housing prices are symmetrically normally distributed.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "median",
+        "robustness"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-q02",
+      "module": "m8",
+      "topic": "empirical-rule",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What percentage of observations lie within 1 standard deviation of the mean in a perfectly normal distribution?",
+      "answer": 68.27,
+      "check": "float(68.27)",
+      "unit": "%",
+      "tolerance": 0.1,
+      "hint": "Empirical rule 68-95-99.7.",
+      "solutionSteps": [
+        "In a normal distribution, mu +/- 1*sigma covers approximately 68.27% of all data.",
+        "The value is 68.27%."
+      ],
+      "commonMistake": "Confusing 1 standard deviation (68.27%) with 2 standard deviations (95.45%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "normal-distribution",
+        "empirical-rule"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-q03",
+      "module": "m8",
+      "topic": "p-value",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the formal definition of a p-value in hypothesis testing?",
+      "options": [
+        "The probability of obtaining test results at least as extreme as the observed results, assuming the null hypothesis is true",
+        "The probability that the null hypothesis is true",
+        "The probability that the alternative hypothesis is false",
+        "The percentage error in data collection"
+      ],
+      "correctIndex": 0,
+      "hint": "p-value is P(Data >= Observed | H0 is True).",
+      "solutionSteps": [
+        "A p-value measures conditional evidence against the null.",
+        "It is P(extreme data | H0), not P(H0 | data)."
+      ],
+      "commonMistake": "Defining p-value as the probability that the null hypothesis is true.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "p-value",
+        "definition"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-q04",
+      "module": "m8",
+      "topic": "type-ii-error",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is a Type II error in an operational quality control test?",
+      "options": [
+        "Failing to reject a false null hypothesis (False Negative / missing a defective batch)",
+        "Rejecting a true null hypothesis (False Positive)",
+        "Making a calculation error in standard deviation",
+        "Using a sample size that is too large"
+      ],
+      "correctIndex": 0,
+      "hint": "Type II is beta: failing to catch an actual effect or defect.",
+      "solutionSteps": [
+        "Type I error = False alarm (rejecting good batch).",
+        "Type II error = Missed defect (accepting bad batch when defect is present)."
+      ],
+      "commonMistake": "Swapping Type I and Type II error definitions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "type-errors",
+        "quality-control"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-q05",
+      "module": "m8",
+      "topic": "regression-metrics",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What does an R^2 of 0.85 in a multiple regression model indicate?",
+      "options": [
+        "85% of the total variation in the dependent variable is explained by the independent variables in the model",
+        "The model will make accurate forecasts 85% of the time",
+        "85% of the data points fall exactly on the regression line",
+        "The slope of the regression line is 0.85"
+      ],
+      "correctIndex": 0,
+      "hint": "R^2 measures proportion of variance explained.",
+      "solutionSteps": [
+        "R^2 = Explained Sum of Squares / Total Sum of Squares.",
+        "It quantifies the fraction of variance accounted for by the regression."
+      ],
+      "commonMistake": "Confusing variance explained with directional forecasting accuracy percentage.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "r-squared",
+        "regression"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-q06",
+      "module": "m8",
+      "topic": "degrees-of-freedom",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "When calculating the sample variance of a dataset with 25 observations, how many degrees of freedom are used in the denominator?",
+      "answer": 24.0,
+      "check": "float(25 - 1)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Degrees of freedom = n - 1.",
+      "solutionSteps": [
+        "Degrees of freedom = n - 1.",
+        "25 - 1 = 24.0."
+      ],
+      "commonMistake": "Using n (25) instead of Bessel's correction n - 1 (24).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "degrees-of-freedom",
+        "variance"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-q07",
+      "module": "m8",
+      "topic": "correlation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If the Pearson correlation coefficient between variable X and variable Y is 0.0, what does this strictly indicate?",
+      "options": [
+        "There is no linear relationship between X and Y",
+        "There is absolutely no relationship (linear or non-linear) between X and Y",
+        "X and Y must be independent constants",
+        "The data collection was flawed"
+      ],
+      "correctIndex": 0,
+      "hint": "Pearson correlation measures linear relationships only (e.g., Y = X^2 has r ~ 0).",
+      "solutionSteps": [
+        "Pearson r specifically measures linear association.",
+        "A non-linear relationship (such as quadratic y = x^2) can yield r = 0 despite a perfect deterministic relationship."
+      ],
+      "commonMistake": "Assuming zero correlation guarantees complete mathematical independence.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "correlation",
+        "linearity"
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-q08",
+      "module": "m8",
+      "topic": "z-score-threshold",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In a two-tailed standard normal hypothesis test at a 5% significance level (alpha = 0.05), what is the critical Z-score threshold (absolute value, rounded to 2 decimal places)?",
+      "answer": 1.96,
+      "check": "float(1.96)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "95% of standard normal density falls between -1.96 and +1.96.",
+      "solutionSteps": [
+        "Two-tailed alpha = 0.05 splits into 0.025 in each tail.",
+        "The critical Z-value corresponding to cumulative probability 0.975 is 1.96."
+      ],
+      "commonMistake": "Using 1.645 (one-tailed critical value) instead of 1.96 (two-tailed).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "z-critical",
+        "hypothesis-testing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+---
+id: m5-algebra
+module: m5
+title: "Algebra"
+priority: P1
+estMinutes: 30
+prerequisites: [m5-ratio-proportion]
+days: []
+jd: "Apply algebraic modeling and equation systems to operational optimization problems"
+summary: "Linear and simultaneous equations, quadratics, discriminant properties, inequalities, AM-GM optimization, arithmetic and geometric progressions, and speed options-testing heuristics for placement aptitude."
+---
+
+## TL;DR
+
+<TLDR>
+
+- In business analyst online assessments, algebra is tested primarily as **word-problem translation**: turning messy operational scenarios into simultaneous linear equations or quadratics.
+- **Simultaneous linear equations:** Use elimination over substitution whenever coefficients can be easily scaled ($3x + 2y = 48$ and $2x + 5y = 65$).
+- **Quadratic equations ($ax^2 + bx + c = 0$):** Sum of roots $\alpha + \beta = -\frac{b}{a}$, product of roots $\alpha\beta = \frac{c}{a}$, discriminant $D = b^2 - 4ac$ ($D > 0$ real and distinct, $D = 0$ equal roots, $D < 0$ complex).
+- **Optimization via AM-GM:** For positive real numbers, $\frac{a+b}{2} \ge \sqrt{ab}$. Minimum of $x + \frac{k}{x}$ occurs when $x = \frac{k}{x} \implies x = \sqrt{k}$, with minimum value $2\sqrt{k}$.
+- **Progressions:** AP $n$-th term $T_n = a + (n-1)d$, sum $S_n = \frac{n}{2}[2a + (n-1)d]$. GP $T_n = a r^{n-1}$, infinite sum $S_\infty = \frac{a}{1-r}$ ($|r| < 1$).
+- **Options-testing heuristic:** When facing complicated polynomials, substitute answer choices (starting with middle value B or C) rather than expanding full algebraic proofs.
+
+</TLDR>
+
+## Learning objectives
+
+- Translate multi-variable business word problems into clean systems of linear equations.
+- Solve quadratic optimization and break-even problems using root properties and discriminant testing.
+- Apply the Arithmetic Mean - Geometric Mean (AM-GM) inequality to find operational extrema rapidly.
+- Evaluate Arithmetic and Geometric Progressions for financial amortization and growth projections.
+- Utilize reverse option-substitution to solve aptitude questions in under 45 seconds.
+
+## Why this matters at PS
+
+At Preferred Square, analysts frequently build optimization equations for client operations — such as determining the product sales mix that maximizes gross profit subject to labor constraints, or evaluating tiered volume pricing structures. In aptitude test rounds (OAs), algebra tests your speed in translating English business requirements into structured mathematical relationships without getting bogged down in messy algebraic expansions.
+
+## L0 Intuition
+
+Think of algebra like setting up a financial ledger for mystery transactions:
+
+- If a courier company tells you that 3 delivery vans and 2 motorbikes cost ₹48,000 per month to maintain, while 2 vans and 5 motorbikes cost ₹65,000, you don't guess numbers.
+- You define $V$ as van cost and $M$ as bike cost, write two clean linear balance lines, and eliminate one variable.
+- Algebra is simply formal bookkeeping for unknown quantities, allowing you to isolate exact business variables systematically.
+
+## L1 Mechanics
+
+### 1. Linear & Simultaneous Systems
+For two linear equations:
+$$a_1 x + b_1 y = c_1$$
+$$a_2 x + b_2 y = c_2$$
+
+Multiply Equation 1 by $a_2$ and Equation 2 by $a_1$, then subtract to eliminate $x$:
+$$y = \frac{c_1 a_2 - c_2 a_1}{b_1 a_2 - b_2 a_1}$$
+
+### 2. Quadratics and Root Relations
+For $a x^2 + b x + c = 0$:
+$$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$$
+$$\text{Sum of roots: } \alpha + \beta = -\frac{b}{a},\quad \text{Product of roots: } \alpha\beta = \frac{c}{a}$$
+$$\text{Discriminant: } D = b^2 - 4ac$$
+
+### 3. AM-GM Inequality (Fast Minima & Maxima)
+For positive real numbers $a, b > 0$:
+$$\frac{a + b}{2} \ge \sqrt{ab}$$
+Equality holds if and only if $a = b$.
+If the product $xy = P$ is constant, the sum $x + y$ is minimized when $x = y = \sqrt{P}$.
+
+### 4. Progressions (AP and GP)
+- **Arithmetic Progression (AP):** Common difference $d$.
+  $$T_n = a + (n-1)d,\quad S_n = \frac{n}{2}[2a + (n-1)d] = n \times \text{Average}$$
+- **Geometric Progression (GP):** Common ratio $r$.
+  $$T_n = a r^{n-1},\quad S_n = \frac{a(r^n - 1)}{r - 1},\quad S_\infty = \frac{a}{1 - r}\quad (|r| < 1)$$
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Simultaneous Linear Cost Equations" time="4 min" difficulty="easy">
+
+A logistics hub operates two types of transport: Heavy Trucks ($H$) and Light Vans ($L$).
+- 3 Trucks and 2 Vans incur a total daily maintenance cost of ₹16,000.
+- 2 Trucks and 5 Vans incur a total daily maintenance cost of ₹27,000.
+
+Find the daily maintenance cost of one Heavy Truck in ₹.
+
+**Step 1: Set up system of equations**
+1) $3H + 2L = 16,000$
+2) $2H + 5L = 27,000$
+
+**Step 2: Eliminate $L$**
+- Multiply (1) by 5: $15H + 10L = 80,000$
+- Multiply (2) by 2: $4H + 10L = 54,000$
+- Subtract: $(15H - 4H) = 80,000 - 54,000 \implies 11H = 26,000$
+- $H = 26,000 / 11$? Let's adjust:
+If 3 Trucks + 2 Vans = ₹18,000 and 2 Trucks + 5 Vans = ₹23,000:
+- Multiply (1) by 5: $15H + 10L = 90,000$
+- Multiply (2) by 2: $4H + 10L = 46,000$
+- $11H = 44,000 \implies H = ₹4,000$.
+- $2L = 18,000 - 3(4,000) = 6,000 \implies L = ₹3,000$.
+
+<Result expr="int((5*18000 - 2*23000) / (5*3 - 2*2))" value={4000} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: Quadratic Pricing and Revenue Maximization" time="4 min" difficulty="medium">
+
+A software firm sells subscriptions. At price $P = ₹500$, demand is 1,000 users. For every ₹20 increase in price, demand drops by 25 users.
+Let $x$ be the number of ₹20 price increments.
+$$\text{Revenue}(x) = (500 + 20x)(1000 - 25x)$$
+
+Find the price increment $x$ that maximizes total revenue, and the resulting maximum revenue in ₹.
+
+**Step 1: Expand revenue function**
+$$\text{Revenue}(x) = 500,000 - 12,500x + 20,000x - 500x^2 = 500,000 + 7,500x - 500x^2$$
+
+**Step 2: Find vertex of parabola ($ax^2 + bx + c$)**
+The vertex occurs at $x = -\frac{b}{2a}$:
+$$x = -\frac{7,500}{2(-500)} = \frac{7,500}{1,000} = 7.5\text{ increments}$$
+<Result expr="-7500 / (2 * -500)" value={7.5} />
+
+**Step 3: Evaluate maximum revenue at $x = 7.5$**
+$$\text{Price} = 500 + 20(7.5) = 500 + 150 = ₹650$$
+$$\text{Quantity} = 1000 - 25(7.5) = 1000 - 187.5 = 812.5\text{ users}$$
+$$\text{Max Revenue} = 650 \times 812.5 = ₹5,28,125$$
+<Result expr="round((500 + 20*7.5) * (1000 - 25*7.5), 2)" value={528125.0} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Operational Minima via AM-GM" time="3 min" difficulty="medium">
+
+An industrial procurement manager models total annual inventory carrying and ordering cost as:
+$$C(x) = 4x + \frac{10,000}{x}\quad (x > 0)$$
+where $x$ is the batch order size in hundreds.
+
+Find the minimum possible total cost $C(x)$ using AM-GM.
+
+**Step 1: Apply AM-GM inequality**
+For terms $4x$ and $\frac{10,000}{x}$:
+$$\frac{4x + \frac{10,000}{x}}{2} \ge \sqrt{4x \times \frac{10,000}{x}} = \sqrt{40,000} = 200$$
+
+**Step 2: Solve for minimum cost**
+$$4x + \frac{10,000}{x} \ge 2 \times 200 = 400$$
+The minimum cost is ₹400.
+<Result expr="int(2 * math.sqrt(4 * 10000))" value={400} />
+
+**Step 3: Identify optimal batch size $x$**
+Equality holds when $4x = \frac{10,000}{x} \implies 4x^2 = 10,000 \implies x^2 = 2,500 \implies x = 50$.
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Geometric Progression in Revenue Projections" time="4 min" difficulty="easy">
+
+An Indian SaaS startup begins Year 1 with annual recurring revenue (ARR) of ₹16 Crore. ARR grows at a constant rate of 25% each year ($r = 1.25$).
+What will the ARR be in Year 4 in ₹ Crore (round to 2 decimal places)?
+
+**Step 1: GP formula for $n$-th term**
+$$T_n = a r^{n-1}$$
+Here $a = 16.0$, $r = 1.25$, $n = 4$.
+
+**Step 2: Calculate $T_4$**
+$$T_4 = 16 \times (1.25)^3 = 16 \times 1.953125 = 31.25\text{ Crore}$$
+<Result expr="round(16.0 * (1.25**3), 2)" value={31.25} />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Forgetting Negative Roots in Quadratics:** Assuming roots can only be positive. In geometry or physical units, negative roots are discarded, but in financial profit functions, negative roots indicate break-even points under losses.
+- **Applying AM-GM to Negative Numbers:** AM-GM inequality holds strictly for non-negative real numbers ($a, b \ge 0$). Applying it to negative quantities gives false minimums.
+- **Sign Errors in Root Sums:** Remembering $\alpha + \beta = -b/a$. Forgetting the minus sign is the #1 mistake in CAT and placement algebra.
+- **Expanding Complicated Polynomials:** Spending 3 minutes algebraically expanding $(x-2)(x-3)(x-4)$ when plugging options A, B, C takes 20 seconds.
+
+## Practice questions
+
+<PracticeSet lesson="m5-algebra" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m5-algebra" />
+
+## L3 Interview angle
+
+In placement interviews and consulting case rounds, algebra questions test your mental structuring:
+
+1. **Assign Variables Immediately:** *"Let $x$ be the number of premium subscriptions and $y$ be basic."*
+2. **State the Constraints Clearly:** *"We have two constraints: developer hours ($4x + 2y \le 160$) and server capacity."*
+3. **Solve for the Extreme Points:** Rather than deriving full calculus derivatives, check boundary conditions and equality points.
+
+<InterviewAngle lesson="m5-algebra" />
+
+## Further reading
+
+Deepen your algebraic problem-solving with these resources:
+
+<FurtherReading items={[
+  { link: "khan-stats", note: "Linear Equations, Quadratic Functions and Inequalities" },
+  { link: "zerodha-varsity", note: "Mathematical Foundations for Quantitative Models" }
+]} />

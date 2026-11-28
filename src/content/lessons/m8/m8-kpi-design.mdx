@@ -1,0 +1,184 @@
+---
+id: m8-kpi-design
+module: m8
+title: "KPI Design, LTV & Churn Definitions"
+priority: P1
+estMinutes: 30
+prerequisites: [m1-break-even, m5-si-ci]
+days: []
+jd: "Define, calculate, and evaluate business KPIs, unit economics, Customer Lifetime Value (LTV), customer acquisition cost (CAC), and cohort churn"
+summary: "Master corporate and tech unit economics: Customer Acquisition Cost (CAC), CAC Payback Period, Customer Lifetime Value (LTV), Logo Churn vs Net Revenue Retention (NRR), Quick Ratio, and Magic Number for executive due diligence."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Customer Acquisition Cost (CAC):** $\text{CAC} = \frac{\text{Total Sales \& Marketing Expense}}{\text{Number of New Customers Acquired}}$.
+- **Customer Lifetime Value (LTV):** $\text{LTV} = \frac{\text{ARPU} \times \text{Gross Margin (\%)}}{\text{Customer Churn Rate}}$.
+- **LTV/CAC Benchmark:** Healthy B2B businesses target $\text{LTV}/\text{CAC} \ge 3.0x$. A ratio $< 1.0x$ destroys capital; a ratio $> 5.0x$ indicates chronic underinvestment in growth.
+- **CAC Payback Period:** $\text{Payback (Months)} = \frac{\text{CAC}}{\text{ARPU} \times \text{Gross Margin (\%)}} \times 12$. Good benchmark is $< 12$ months.
+- **Logo Churn vs Dollar Churn:** Logo churn tracks the percentage of customer accounts lost. Dollar churn (and Net Revenue Retention, NRR) tracks revenue retention. An enterprise SaaS firm can have 10% logo churn but 120% NRR if expansion from remaining customers outpaces lost logos.
+
+</TLDR>
+
+## Learning objectives
+
+- Formulate mathematically rigorous definitions of SaaS and consumer unit economics (CAC, ARPU, LTV).
+- Calculate CAC Payback Period adjusted for gross margin to assess working capital runway.
+- Differentiate between Logo Churn, Gross Revenue Retention (GRR), and Net Revenue Retention (NRR).
+- Analyze cohort retention curves to identify product-market fit inflection points.
+- Evaluate executive dashboard KPIs to prevent vanity metrics from disguising commercial decay.
+
+## Why this matters at PS
+
+At Preferred Square, analysts perform commercial and financial due diligence on high-growth technology, D2C, and subscription business models. Founders frequently present flattering vanity metrics — such as cumulative registered users or top-line gross merchandise value (GMV) — while masking negative unit economics. By computing true fully loaded CAC, margin-adjusted LTV, and net revenue retention cohorts, analysts uncover whether a business model is an economically viable cash engine or a venture-subsidized treadmill.
+
+## L0 Intuition
+
+Think of customer unit economics like operating an automated vending machine:
+
+- **CAC** is how much money you spend on flyers and billboard ads to convince one customer to walk up to the machine (e.g., ₹500).
+- **Gross Margin per Transaction** is the profit you keep on each snack sold after paying the wholesale supplier (e.g., ₹50 profit on a ₹100 drink = 50% margin).
+- **Payback Period** is how many snacks that customer must buy before you break even on the ₹500 advertising cost ($500 / 50 = 10$ snacks).
+- **LTV** is the total cumulative profit you pocket across the customer's entire lifetime before they move away or stop snacking.
+- If you spend ₹500 to acquire a customer who buys only 3 snacks (generating ₹150 in gross profit) before churning forever, you lose ₹350 on every single customer you attract. Scaling that business simply accelerates bankruptcy.
+
+## L1 Mechanics
+
+### 1. Fully Loaded CAC
+Always use fully loaded costs:
+$$\text{CAC} = \frac{\text{S\&M Salaries} + \text{Commissions} + \text{Ad Spend} + \text{Software Tooling}}{\text{New Customers Acquired}}$$
+Excluding sales team salaries or onboarding overhead artificially deflates CAC.
+
+### 2. Customer Lifetime Value (LTV)
+For a business with recurring revenue:
+$$\text{LTV} = \frac{\text{ARPU} \times \text{Gross Margin (\%)}}{c}$$
+Where:
+- $\text{ARPU}$ = Average Revenue Per User (per year or month)
+- $\text{Gross Margin (\%)}$ = (Revenue - COGS) / Revenue
+- $c$ = Churn rate across the same time period
+
+### 3. Net Revenue Retention (NRR)
+$$\text{NRR} = \frac{\text{Starting ARR} + \text{Expansion} - \text{Contraction} - \text{Churn}}{\text{Starting ARR}} \times 100$$
+- $\text{NRR} > 100\%$ indicates the business expands revenue from existing cohorts even without acquiring a single new customer (the holy grail of B2B SaaS).
+- Top-quartile enterprise SaaS companies achieve $\text{NRR} \ge 120\%$.
+
+### 4. SaaS Magic Number
+$$\text{Magic Number} = \frac{(\text{Quarter } Q \text{ ARR} - \text{Quarter } Q-1 \text{ ARR}) \times 4}{\text{Quarter } Q-1 \text{ S\&M Spend}}$$
+- $> 1.0$: Highly efficient sales engine; invest aggressively in sales capacity.
+- $0.75 - 1.0$: Healthy efficiency.
+- $< 0.5$: Inefficient sales engine; fix onboarding, product-market fit, or churn before scaling marketing.
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Margin-Adjusted LTV and LTV/CAC Ratio"
+  time="4 min"
+  difficulty="medium"
+>
+
+A B2B enterprise software provider reports the following operational metrics:
+- Annual subscription price per client (ARPU): ₹1,200,000
+- Cost of Goods Sold (hosting, customer support, data fees): 25% of revenue
+- Annual logo churn rate: 15%
+- Total annual Sales & Marketing expenditure: ₹24,000,000
+- New clients acquired during the year: 40 clients
+
+Calculate:
+1. Fully loaded CAC.
+2. Gross Margin percentage.
+3. Customer Lifetime Value (LTV).
+4. The LTV/CAC ratio.
+
+**Step-by-step resolution:**
+1. Customer Acquisition Cost:
+   $$\text{CAC} = \frac{₹24,000,000}{40} = ₹600,000$$
+2. Gross Margin percentage:
+   $$\text{Gross Margin} = 100\% - 25\% = 75.0\%$$
+3. Margin-adjusted LTV:
+   $$\text{LTV} = \frac{\text{ARPU} \times \text{Gross Margin}}{c} = \frac{1,200,000 \times 0.75}{0.15} = \frac{900,000}{0.15} = ₹6,000,000$$
+4. LTV/CAC ratio:
+   $$\frac{\text{LTV}}{\text{CAC}} = \frac{6,000,000}{600,000} = 10.0x$$
+
+An LTV/CAC of 10.0x indicates an exceptionally profitable unit economic model, suggesting the company could aggressively accelerate sales investments.
+
+<Result expr="10.0" value={10.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="CAC Payback Period Calculation"
+  time="3 min"
+  difficulty="medium"
+>
+
+A cloud storage company acquires SME customers at a CAC of ₹45,000. Each customer pays ₹5,000 per month on a subscription plan. The company's gross margin on server infrastructure is 60%.
+
+Calculate the CAC Payback Period (in months).
+
+**Step-by-step resolution:**
+1. Monthly Gross Profit per customer:
+   $$\text{Monthly Gross Profit} = \text{Monthly Fee} \times \text{Gross Margin} = ₹5,000 \times 0.60 = ₹3,000$$
+2. Payback Period formula:
+   $$\text{Payback Months} = \frac{\text{CAC}}{\text{Monthly Gross Profit}} = \frac{45,000}{3,000} = 15.0 \text{ months}$$
+
+It takes 15 months of active customer retention for the company to fully recover its acquisition cash outlay.
+
+<Result expr="15.0" value={15.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Net Revenue Retention (NRR) Calculation"
+  time="4 min"
+  difficulty="easy"
+>
+
+An enterprise SaaS company starts the fiscal year with ₹100 Crore in Annual Recurring Revenue (ARR) from its existing customer base. Over the year, this exact cohort generated:
+- ₹22 Crore in expansion ARR (upsells and tier upgrades)
+- ₹5 Crore in contraction ARR (downgrades)
+- ₹7 Crore in churned ARR (cancellations)
+
+Calculate the Net Revenue Retention (NRR) percentage of this cohort.
+
+**Step-by-step resolution:**
+1. Ending ARR from the starting cohort:
+   $$\text{Ending ARR} = \text{Starting ARR} + \text{Expansion} - \text{Contraction} - \text{Churn}$$
+   $$\text{Ending ARR} = 100 + 22 - 5 - 7 = 110.0 \text{ Crore}$$
+2. NRR percentage:
+   $$\text{NRR} = \frac{\text{Ending ARR}}{\text{Starting ARR}} \times 100 = \frac{110.0}{100.0} \times 100 = 110.0\%$$
+
+Because NRR is 110%, the existing customer base grew by 10% net of churn, providing an organic compounding growth engine.
+
+<Result expr="110.0" value={110.0} />
+
+</WorkedExample>
+
+## Common mistakes
+
+| Failure Mode | Flawed Approach | Correct Analytical Practice |
+| :--- | :--- | :--- |
+| **Gross Margin Omission in LTV** | Calculating $\text{LTV} = \text{Revenue} / c$ without multiplying by gross margin. | Revenue is not profit; delivering software and services incurs hosting and support costs. Always use margin-adjusted LTV. |
+| **Blended CAC Distortion** | Blending organic word-of-mouth traffic with paid digital ads to claim an artificially low CAC. | Calculate Paid CAC separately from Blended CAC to see true marginal acquisition efficiency. |
+| **Confusing Logo Churn with NRR** | Assuming a high logo churn rate means revenue must be shrinking. | Enterprise accounts can expand through seat licenses and usage tiers, driving > 115% NRR even with 10% logo loss. |
+| **Ignoring Churn in Early Cohorts** | Calculating lifetime value on a 6-month-old startup by projecting a 5-year straight line. | Look at actual 30-day and 90-day cohort retention curves to check if retention flattens into an asymptote. |
+
+## Practice questions
+
+<PracticeSet lesson="m8-kpi-design" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m8-kpi-design" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m8-kpi-design" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "cfi-resources", note: "SaaS metrics guide: CAC, LTV, Magic Number, and Rule of 40." },
+  { link: "case-interview-vc", note: "Unit economics breakdown in venture capital and growth equity due diligence." }
+]} />

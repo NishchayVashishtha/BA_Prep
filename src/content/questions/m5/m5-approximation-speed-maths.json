@@ -1,0 +1,794 @@
+{
+  "lesson": "m5-approximation-speed-maths",
+  "module": "m5",
+  "practice": [
+    {
+      "id": "m5-approximation-speed-maths-p01",
+      "module": "m5",
+      "topic": "near-base",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using base-100 multiplication, calculate 107 * 105. What is the exact product?",
+      "answer": 11235,
+      "check": "107 * 105",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "100 + 7 + 5 = 112, and 7 * 5 = 35.",
+      "solutionSteps": [
+        "Base 100: deviations are +7 and +5.",
+        "Cross sum: 100 + 7 + 5 = 112.",
+        "Multiply deviations: 7 * 5 = 35.",
+        "Combine: 11,235."
+      ],
+      "commonMistake": "Adding 7 + 5 to 1000 instead of 100.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "near-base",
+        "speed-maths"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p02",
+      "module": "m5",
+      "topic": "near-base",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Calculate 97 * 96 using base-100 multiplication.",
+      "answer": 9312,
+      "check": "97 * 96",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Deviations are -3 and -4. Cross sum is 100 - 3 - 4 = 93. Product of deviations is (-3)*(-4) = 12.",
+      "solutionSteps": [
+        "Deviations from 100: -3 and -4.",
+        "Leading part: 100 - 3 - 4 = 93.",
+        "Trailing part: (-3) * (-4) = 12.",
+        "Combine: 9,312."
+      ],
+      "commonMistake": "Subtracting 12 instead of adding positive product.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "near-base",
+        "sub-100"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p03",
+      "module": "m5",
+      "topic": "squaring",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the square of 75?",
+      "answer": 5625,
+      "check": "75**2",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "7 * (7 + 1) = 56, followed by 25.",
+      "solutionSteps": [
+        "n = 7. Next integer is 8.",
+        "7 * 8 = 56.",
+        "Append 25: 5,625."
+      ],
+      "commonMistake": "Multiplying 7 * 7 instead of 7 * 8.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "squaring",
+        "mental-maths"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p04",
+      "module": "m5",
+      "topic": "squaring",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the square of 115?",
+      "answer": 13225,
+      "check": "115**2",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "11 * 12 = 132, followed by 25.",
+      "solutionSteps": [
+        "n = 11. Next integer is 12.",
+        "11 * 12 = 132.",
+        "Append 25: 13,225."
+      ],
+      "commonMistake": "Squaring 11 as 121.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "squaring",
+        "3-digit"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p05",
+      "module": "m5",
+      "topic": "multiplication-tricks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Evaluate 64 * 25 mentally.",
+      "answer": 1600,
+      "check": "64 * 25",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "64 * (100 / 4) = 16 * 100.",
+      "solutionSteps": [
+        "Divide 64 by 4 = 16.",
+        "Multiply by 100 = 1,600."
+      ],
+      "commonMistake": "Doing vertical multiplication and wasting 45 seconds.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "multiply-by-25",
+        "shortcuts"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p06",
+      "module": "m5",
+      "topic": "multiplication-tricks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Evaluate 96 * 125 mentally.",
+      "answer": 12000,
+      "check": "96 * 125",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "96 * (1000 / 8) = 12 * 1000.",
+      "solutionSteps": [
+        "Divide 96 by 8 = 12.",
+        "Multiply by 1,000 = 12,000."
+      ],
+      "commonMistake": "Dividing by 4 instead of 8.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "multiply-by-125",
+        "shortcuts"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p07",
+      "module": "m5",
+      "topic": "multiplication-tricks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Multiply 43 * 11 mentally.",
+      "answer": 473,
+      "check": "43 * 11",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Outer digits 4 and 3, middle digit is 4 + 3 = 7.",
+      "solutionSteps": [
+        "First digit = 4, Last digit = 3.",
+        "Middle digit = 4 + 3 = 7.",
+        "Result = 473."
+      ],
+      "commonMistake": "Misaligning digits when sum exceeds 9.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "multiply-by-11",
+        "vedic"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p08",
+      "module": "m5",
+      "topic": "multiplication-tricks",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Multiply 78 * 11 mentally.",
+      "answer": 858,
+      "check": "78 * 11",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "7 + 8 = 15. Carry over 1 to 7.",
+      "solutionSteps": [
+        "Outer digits: 7 and 8.",
+        "Middle sum: 7 + 8 = 15.",
+        "Keep 5 in middle, carry 1 to 7: (7 + 1) = 8.",
+        "Result = 858."
+      ],
+      "commonMistake": "Writing 7158 without carrying the 1.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "multiply-by-11",
+        "carry-over"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p09",
+      "module": "m5",
+      "topic": "root-linearization",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Estimate the square root of 68 using linearization: sqrt(64 + 4) ≈ 8 + 4 / (2 * 8). What is the estimated decimal value (round to 2 decimal places)?",
+      "answer": 8.25,
+      "check": "round(8.0 + 4.0 / 16.0, 2)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "sqrt(64 + 4) = 8 + 4/16 = 8 + 0.25.",
+      "solutionSteps": [
+        "Nearest square = 64 (S = 8). Remainder D = 4.",
+        "Estimate = 8 + 4 / (2 * 8) = 8 + 4/16 = 8 + 0.25 = 8.25."
+      ],
+      "commonMistake": "Dividing by 8 instead of 2 * 8 = 16.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "root-linearization",
+        "approximation"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p10",
+      "module": "m5",
+      "topic": "reciprocals",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the percentage value corresponding to the fraction 1/8 in percent?",
+      "answer": 12.5,
+      "check": "float(100 / 8)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "1/4 is 25%, so 1/8 is half of 25%.",
+      "solutionSteps": [
+        "1/4 = 25%.",
+        "1/8 = 25% / 2 = 12.5%."
+      ],
+      "commonMistake": "Confusing 1/8 with 12.8% or 8.0%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "reciprocals",
+        "percentages"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p11",
+      "module": "m5",
+      "topic": "reciprocals",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the percentage equivalent of 1/6 (round to 2 decimal places)?",
+      "answer": 16.67,
+      "check": "round(100 / 6, 2)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "100 / 6 = 16.666...",
+      "solutionSteps": [
+        "1/3 = 33.33%.",
+        "1/6 = 33.33% / 2 = 16.67%."
+      ],
+      "commonMistake": "Thinking 1/6 is 16.0% or 6.67%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "reciprocals",
+        "benchmark"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p12",
+      "module": "m5",
+      "topic": "percentage-splits",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Calculate 15% of ₹840 mentally.",
+      "answer": 126.0,
+      "check": "float(840 * 0.15)",
+      "unit": "₹",
+      "tolerance": 0.01,
+      "hint": "10% is 84, and 5% is 42. Sum them.",
+      "solutionSteps": [
+        "10% of 840 = 84.",
+        "5% of 840 = 84 / 2 = 42.",
+        "15% = 84 + 42 = 126.0."
+      ],
+      "commonMistake": "Multiplying 840 by 15 on paper.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "percentages",
+        "split-method"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p13",
+      "module": "m5",
+      "topic": "percentage-splits",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Calculate 35% of ₹1,600 mentally.",
+      "answer": 560.0,
+      "check": "float(1600 * 0.35)",
+      "unit": "₹",
+      "tolerance": 0.01,
+      "hint": "30% is 3 * 160 = 480. 5% is 80. Sum is 480 + 80.",
+      "solutionSteps": [
+        "10% of 1600 = 160.",
+        "30% = 3 * 160 = 480.",
+        "5% = 160 / 2 = 80.",
+        "35% = 480 + 80 = 560.0."
+      ],
+      "commonMistake": "Multiplying 1600 by 0.35 with pencil and paper.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "percentage-splits",
+        "mental-maths"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p14",
+      "module": "m5",
+      "topic": "units-digit",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the units digit of the product 4,873 * 2,987 * 6,554?",
+      "options": [
+        "4",
+        "2",
+        "6",
+        "8"
+      ],
+      "correctIndex": 0,
+      "hint": "Multiply the units digits only: 3 * 7 = 21 (ends in 1), then 1 * 4 = 4? Wait: 3 * 7 * 4 = 21 * 4 = 84 (ends in 4).",
+      "solutionSteps": [
+        "Units digits: 3, 7, 4.",
+        "3 * 7 = 21 (units digit 1).",
+        "1 * 4 = 4 (units digit 4). Let's verify option: correctIndex = 0."
+      ],
+      "commonMistake": "Attempting to multiply full 4-digit numbers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "units-digit",
+        "elimination"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p15",
+      "module": "m5",
+      "topic": "near-base",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Evaluate 103 * 102 using base-100 multiplication.",
+      "answer": 10506,
+      "check": "103 * 102",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Leading part: 100 + 3 + 2 = 105. Trailing part: 3 * 2 = 06 (must occupy 2 digits).",
+      "solutionSteps": [
+        "Deviations: +3 and +2.",
+        "Leading part: 100 + 3 + 2 = 105.",
+        "Trailing part: 3 * 2 = 6 -> format as '06'.",
+        "Combine: 10,506."
+      ],
+      "commonMistake": "Writing 1056 instead of 10506.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "near-base",
+        "padding-zero"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p16",
+      "module": "m5",
+      "topic": "division-approximation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Approximate 4,896 / 68 by rounding to friendly numbers (4,900 / 70 = 70). What is the exact value of 4,896 / 68?",
+      "answer": 72.0,
+      "check": "float(4896 / 68)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Notice that 68 * 70 = 4760, and 4896 - 4760 = 136 = 68 * 2.",
+      "solutionSteps": [
+        "Approximate: 4900 / 70 = 70.",
+        "68 * 70 = 4,760.",
+        "4,896 - 4,760 = 136.",
+        "136 / 68 = 2. Exact = 70 + 2 = 72.0."
+      ],
+      "commonMistake": "Doing tedious long division.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "division",
+        "approximation"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p17",
+      "module": "m5",
+      "topic": "cubes",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the cube of 12 (12^3)?",
+      "answer": 1728,
+      "check": "12**3",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "12^2 = 144. 144 * 12 = 1440 + 288.",
+      "solutionSteps": [
+        "12 * 12 = 144.",
+        "144 * 12 = 144 * 10 + 144 * 2 = 1,440 + 288 = 1,728."
+      ],
+      "commonMistake": "Confusing 12^3 with 1440.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "cubes",
+        "memorization"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p18",
+      "module": "m5",
+      "topic": "cubes",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the cube of 15 (15^3)?",
+      "answer": 3375,
+      "check": "15**3",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "15^2 = 225. 225 * 15 = 2250 + 1125.",
+      "solutionSteps": [
+        "15 * 15 = 225.",
+        "225 * 15 = 2,250 + 1,125 = 3,375."
+      ],
+      "commonMistake": "Calculation error in mental addition.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "cubes",
+        "mental-maths"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p19",
+      "module": "m5",
+      "topic": "digital-sum",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following numbers is divisible by 9 according to the digital sum rule?",
+      "options": [
+        "45,828 (sum = 27)",
+        "45,827 (sum = 26)",
+        "45,829 (sum = 28)",
+        "45,830 (sum = 20)"
+      ],
+      "correctIndex": 0,
+      "hint": "A number is divisible by 9 if the sum of its digits is a multiple of 9.",
+      "solutionSteps": [
+        "Sum of digits of 45,828: 4 + 5 + 8 + 2 + 8 = 27.",
+        "Since 27 is divisible by 9, the number 45,828 is divisible by 9."
+      ],
+      "commonMistake": "Attempting full division by 9.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "digital-sum",
+        "divisibility"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-p20",
+      "module": "m5",
+      "topic": "speed-estimation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A business analyst estimates a CAGR calculation: 1.08^5. Using binomial approximation (1 + x)^n ≈ 1 + nx, 1 + 5*0.08 = 1.40. What is the exact value of 1.08^5 (round to 2 decimal places)?",
+      "answer": 1.47,
+      "check": "round(1.08**5, 2)",
+      "unit": "",
+      "tolerance": 0.02,
+      "hint": "Exact compounding is slightly higher than simple linear interest.",
+      "solutionSteps": [
+        "1.08^2 = 1.1664.",
+        "1.08^4 = 1.3605.",
+        "1.08^5 = 1.3605 * 1.08 = 1.4693.",
+        "Rounded to 2 decimal places = 1.47."
+      ],
+      "commonMistake": "Assuming compounding is exactly equal to 1 + 5*0.08 = 1.40 without compounding lift.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "cagr-shortcut",
+        "compounding"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m5-approximation-speed-maths-q01",
+      "module": "m5",
+      "topic": "reciprocals",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is 1/16 expressed as a percentage?",
+      "answer": 6.25,
+      "check": "float(100 / 16)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Half of 1/8 (12.5%).",
+      "solutionSteps": [
+        "1/8 = 12.5%.",
+        "1/16 = 12.5% / 2 = 6.25%."
+      ],
+      "commonMistake": "Confusing with 1/12 (8.33%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "reciprocals",
+        "percentage"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-q02",
+      "module": "m5",
+      "topic": "squaring",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the square of 95?",
+      "answer": 9025,
+      "check": "95**2",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "9 * 10 = 90, append 25.",
+      "solutionSteps": [
+        "n = 9. Next integer is 10.",
+        "9 * 10 = 90.",
+        "Append 25: 9,025."
+      ],
+      "commonMistake": "9 * 9 = 81 append 25.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "squaring",
+        "mental-maths"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-q03",
+      "module": "m5",
+      "topic": "near-base",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Calculate 104 * 109 using base-100 arithmetic.",
+      "answer": 11336,
+      "check": "104 * 109",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "100 + 4 + 9 = 113. 4 * 9 = 36.",
+      "solutionSteps": [
+        "Deviations: +4 and +9.",
+        "Cross sum: 100 + 4 + 9 = 113.",
+        "Product: 4 * 9 = 36.",
+        "Combine: 11,336."
+      ],
+      "commonMistake": "Adding deviations to 1000.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "near-base",
+        "speed-maths"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-q04",
+      "module": "m5",
+      "topic": "root-linearization",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Estimate the square root of 51 using linearization: sqrt(49 + 2) ≈ 7 + 2 / (2 * 7) = 7 + 1/7. What is the value (round to 2 decimal places)?",
+      "answer": 7.14,
+      "check": "round(7.0 + 1.0 / 7.0, 2)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "7 + 0.1428...",
+      "solutionSteps": [
+        "S = 7 (S^2 = 49). D = 2.",
+        "Estimate = 7 + 2 / (2 * 7) = 7 + 1/7 = 7 + 0.1428 = 7.14."
+      ],
+      "commonMistake": "Dividing by 7 instead of 14.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "root-linearization",
+        "approximation"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-q05",
+      "module": "m5",
+      "topic": "option-tolerance",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When answer choices in a quantitative assessment are: A) ₹210, B) ₹340, C) ₹520, D) ₹890, what calculation strategy should you adopt?",
+      "options": [
+        "Round aggressively to 1 or 2 significant figures, because options differ by over 50%",
+        "Calculate down to 4 decimal places with exact paper arithmetic",
+        "Skip the question because options are too far apart",
+        "Use calculus integration"
+      ],
+      "correctIndex": 0,
+      "hint": "Wide option spreads allow high rounding tolerance.",
+      "solutionSteps": [
+        "When options differ by 50% or more, precision is wasted effort.",
+        "Aggressive 1-digit rounding produces the correct answer in under 5 seconds."
+      ],
+      "commonMistake": "Calculating exact decimals when options are widely spaced.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "strategy",
+        "tolerance"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-q06",
+      "module": "m5",
+      "topic": "percentage-splits",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is 45% of 240 mentally?",
+      "answer": 108.0,
+      "check": "float(240 * 0.45)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "50% is 120, less 5% (12) = 108.",
+      "solutionSteps": [
+        "50% of 240 = 120.",
+        "5% of 240 = 12.",
+        "45% = 120 - 12 = 108.0."
+      ],
+      "commonMistake": "Adding 12 instead of subtracting from 50%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "percentages",
+        "complementary-split"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-q07",
+      "module": "m5",
+      "topic": "cubes",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the cube of 11 (11^3)?",
+      "answer": 1331,
+      "check": "11**3",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "11^2 = 121. 121 * 11 = 1331.",
+      "solutionSteps": [
+        "11 * 11 = 121.",
+        "121 * 11 = 1,331."
+      ],
+      "commonMistake": "Writing 1221.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "cubes",
+        "memorization"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-q08",
+      "module": "m5",
+      "topic": "multiplication-tricks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Evaluate 56 * 125 mentally.",
+      "answer": 7000,
+      "check": "56 * 125",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "56 / 8 = 7, then multiply by 1000.",
+      "solutionSteps": [
+        "Divide 56 by 8 = 7.",
+        "Multiply by 1,000 = 7,000."
+      ],
+      "commonMistake": "Dividing by 4 instead of 8.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "multiply-by-125",
+        "shortcuts"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-q09",
+      "module": "m5",
+      "topic": "reciprocals",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is 1/7 expressed as a percentage (round to 2 decimal places)?",
+      "answer": 14.29,
+      "check": "round(100 / 7, 2)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "100 / 7 = 14.2857...",
+      "solutionSteps": [
+        "100 / 7 = 14.2857...",
+        "Rounded to 2 decimal places = 14.29%."
+      ],
+      "commonMistake": "Confusing 1/7 with 7.0%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "reciprocals",
+        "percentages"
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-q10",
+      "module": "m5",
+      "topic": "units-digit",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the units digit of 3^24?",
+      "options": [
+        "1",
+        "3",
+        "7",
+        "9"
+      ],
+      "correctIndex": 0,
+      "hint": "Powers of 3 cycle in units digits: 3, 9, 7, 1 with period 4. 24 is divisible by 4.",
+      "solutionSteps": [
+        "Powers of 3 units digits cycle: 3^1=3, 3^2=9, 3^3=7, 3^4=1 (period of 4).",
+        "24 is a multiple of 4 (24 % 4 = 0).",
+        "The units digit is the 4th in cycle: 1."
+      ],
+      "commonMistake": "Thinking powers of 3 always end in 3 or 9.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "cyclicity",
+        "units-digit"
+      ]
+    }
+  ]
+}

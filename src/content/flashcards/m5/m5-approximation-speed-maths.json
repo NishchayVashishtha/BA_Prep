@@ -1,0 +1,86 @@
+{
+  "lesson": "m5-approximation-speed-maths",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-approximation-speed-maths-f01",
+      "topic": "reciprocals",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are the percentage values of 1/6, 1/7, 1/8, and 1/9?",
+      "back": "1/6 = 16.67%\n1/7 = 14.29%\n1/8 = 12.50%\n1/9 = 11.11%"
+    },
+    {
+      "id": "m5-approximation-speed-maths-f02",
+      "topic": "reciprocals",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are the percentage values of 1/11, 1/12, 1/14, and 1/16?",
+      "back": "1/11 = 9.09%\n1/12 = 8.33%\n1/14 = 7.14%\n1/16 = 6.25%"
+    },
+    {
+      "id": "m5-approximation-speed-maths-f03",
+      "topic": "near-base",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for near-100 base multiplication?",
+      "back": "(100 + a)(100 + b) = 100(100 + a + b) + ab.\nExample: 104 * 107 = (111 * 100) + 28 = 11,128."
+    },
+    {
+      "id": "m5-approximation-speed-maths-f04",
+      "topic": "squaring-5",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you instantly square a number ending in 5 (e.g. 65)?",
+      "back": "Multiply tens digit n by (n + 1), then append 25.\nExample: 65^2 = (6 * 7) and 25 = 4,225."
+    },
+    {
+      "id": "m5-approximation-speed-maths-f05",
+      "topic": "root-linearization",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the linearization formula for square roots?",
+      "back": "sqrt(S^2 + D) ≈ S + D / (2S).\nExample: sqrt(68) = sqrt(64 + 4) ≈ 8 + 4/16 = 8.25."
+    },
+    {
+      "id": "m5-approximation-speed-maths-f06",
+      "topic": "multiplication-25",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you multiply any number by 25 and 125 mentally?",
+      "back": "Multiply by 25: Divide by 4, add two zeros (x / 4 * 100).\nMultiply by 125: Divide by 8, add three zeros (x / 8 * 1,000)."
+    },
+    {
+      "id": "m5-approximation-speed-maths-f07",
+      "topic": "multiply-11",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the shortcut for multiplying a 2-digit number by 11?",
+      "back": "Keep outer digits, insert their sum in the middle.\nExample: 35 * 11 = 3 [3+5] 5 = 385. (Carry 1 if sum >= 10: 78 * 11 = 858)."
+    },
+    {
+      "id": "m5-approximation-speed-maths-f08",
+      "topic": "digital-sum",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the Digital Sum rule for checking multiplication?",
+      "back": "The digital sum (sum of digits modulo 9) of the product must equal the product of the digital sums of the factors. Used to eliminate wrong answer options instantly."
+    },
+    {
+      "id": "m5-approximation-speed-maths-f09",
+      "topic": "option-tolerance",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the Option-Spread Tolerance Rule?",
+      "back": "If options differ by > 10%, round to 2 significant digits.\nIf options differ by 2-5%, round to 3 significant digits.\nIf options differ by < 1%, use units-digit or exact digital sum."
+    },
+    {
+      "id": "m5-approximation-speed-maths-f10",
+      "topic": "cubes-to-15",
+      "deck": "numbers",
+      "priority": "P0",
+      "front": "What are the cubes of 11, 12, 13, 14, and 15?",
+      "back": "11^3 = 1,331\n12^3 = 1,728\n13^3 = 2,197\n14^3 = 2,744\n15^3 = 3,375"
+    }
+  ]
+}

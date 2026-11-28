@@ -1,0 +1,490 @@
+{
+  "lesson": "m8-kpi-design",
+  "module": "m8",
+  "practice": [
+    {
+      "id": "m8-kpi-design-p01",
+      "module": "m8",
+      "topic": "cac",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A direct-to-consumer brand spends ₹15 Lakh on performance marketing and ₹5 Lakh on sales team salaries in Q1. It acquires 2,500 new customers. What is the fully loaded CAC (in ₹)?",
+      "answer": 800.0,
+      "check": "float((1500000 + 500000) / 2500)",
+      "unit": "₹",
+      "tolerance": 0.01,
+      "hint": "Fully loaded spend = 15L + 5L = 20L. Divide by 2,500.",
+      "solutionSteps": [
+        "Total S&M expenditure = ₹15,00,000 + ₹5,00,000 = ₹20,00,000.",
+        "CAC = ₹20,00,000 / 2,500 = ₹800.0."
+      ],
+      "commonMistake": "Omitting sales salaries and counting only performance marketing spend.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "cac",
+        "unit-economics"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-p02",
+      "module": "m8",
+      "topic": "ltv",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A SaaS business has an annual ARPU of ₹20,000, gross margin of 80%, and an annual customer churn rate of 16%. Calculate the Customer Lifetime Value (LTV in ₹).",
+      "answer": 100000.0,
+      "check": "float(20000 * 0.80 / 0.16)",
+      "unit": "₹",
+      "tolerance": 0.01,
+      "hint": "LTV = (ARPU * Gross Margin) / Churn.",
+      "solutionSteps": [
+        "Annual gross profit per customer = ₹20,000 * 0.80 = ₹16,000.",
+        "LTV = ₹16,000 / 0.16 = ₹100,000.0."
+      ],
+      "commonMistake": "Forgetting to multiply by 80% gross margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "ltv",
+        "saas-metrics"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-p03",
+      "module": "m8",
+      "topic": "ltv-cac-ratio",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If a startup's LTV is ₹120,000 and its CAC is ₹30,000, what is its LTV/CAC ratio?",
+      "answer": 4.0,
+      "check": "float(120000 / 30000)",
+      "unit": "x",
+      "tolerance": 0.01,
+      "hint": "Divide LTV by CAC.",
+      "solutionSteps": [
+        "LTV / CAC formula = 120,000 / 30,000.",
+        "Ratio = 4.0x."
+      ],
+      "commonMistake": "Inverting the ratio (CAC/LTV).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "ltv-cac",
+        "unit-economics"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-p04",
+      "module": "m8",
+      "topic": "payback-period",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An ed-tech platform charges ₹4,000 per month with a gross margin of 75%. If its CAC is ₹18,000, how many months does it take to achieve CAC payback?",
+      "answer": 6.0,
+      "check": "float(18000 / (4000 * 0.75))",
+      "unit": "months",
+      "tolerance": 0.01,
+      "hint": "Monthly gross profit = 4000 * 0.75 = 3000. Divide CAC by monthly gross profit.",
+      "solutionSteps": [
+        "Monthly Gross Profit = ₹4,000 * 0.75 = ₹3,000.",
+        "Payback Period = ₹18,000 / ₹3,000 = 6.0 months."
+      ],
+      "commonMistake": "Dividing CAC by gross revenue (₹4,000) instead of gross profit (₹3,000).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "payback",
+        "unit-economics"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-p05",
+      "module": "m8",
+      "topic": "nrr",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A cohort starts with ₹50 Crore ARR. During the year, expansion is ₹12 Crore, contraction is ₹2 Crore, and churn is ₹4 Crore. What is the Net Revenue Retention (NRR) in percent?",
+      "answer": 112.0,
+      "check": "float((50 + 12 - 2 - 4) / 50 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Ending ARR = 50 + 12 - 2 - 4 = 56 Crore. NRR = 56 / 50 * 100.",
+      "solutionSteps": [
+        "Ending cohort ARR = 50 + 12 - 2 - 4 = 56.0 Crore.",
+        "NRR = (56.0 / 50.0) * 100 = 112.0%."
+      ],
+      "commonMistake": "Subtracting expansion and adding churn.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "nrr",
+        "retention"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-p06",
+      "module": "m8",
+      "topic": "magic-number",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A SaaS company increased its ARR from ₹80 Crore in Q1 to ₹90 Crore in Q2. Its Sales & Marketing spend in Q1 was ₹8 Crore. Calculate the SaaS Magic Number.",
+      "answer": 5.0,
+      "check": "float((90 - 80) * 4 / 8)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Magic Number = (Q2 ARR - Q1 ARR) * 4 / Q1 S&M.",
+      "solutionSteps": [
+        "Net New ARR = ₹90 - ₹80 = ₹10 Crore.",
+        "Annualized Net New ARR = ₹10 * 4 = ₹40 Crore.",
+        "Magic Number = ₹40 / ₹8 = 5.0."
+      ],
+      "commonMistake": "Forgetting to annualize the quarterly ARR growth by multiplying by 4.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "magic-number",
+        "saas"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-p07",
+      "module": "m8",
+      "topic": "logo-vs-revenue-churn",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If a software firm has a 12% annual logo churn rate but a 115% Net Revenue Retention (NRR), what does this indicate about its customer base?",
+      "options": [
+        "Smaller customers are leaving, but surviving enterprise clients are expanding their spend more than enough to offset the lost accounts",
+        "The business is losing money rapidly on every customer",
+        "The company's customer support department is failing completely",
+        "Logo churn and revenue retention must always match mathematically"
+      ],
+      "correctIndex": 0,
+      "hint": "Account count loss can be outweighed by expansion dollars from top customers.",
+      "solutionSteps": [
+        "Logo churn measures the percentage of accounts lost.",
+        "NRR > 100% means total dollar spend from the surviving accounts expanded more than the dollars lost from departed accounts."
+      ],
+      "commonMistake": "Assuming high logo churn automatically means total cohort revenue is shrinking.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "churn",
+        "nrr"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-p08",
+      "module": "m8",
+      "topic": "rule-of-40",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "According to the SaaS 'Rule of 40', the sum of a company's revenue growth rate and free cash flow margin should equal or exceed 40%. If a software company has an annual revenue growth rate of 32%, what is the minimum FCF margin required to meet the Rule of 40?",
+      "answer": 8.0,
+      "check": "float(40 - 32)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Growth Rate + FCF Margin >= 40%.",
+      "solutionSteps": [
+        "Rule of 40: Growth% + FCF% >= 40%.",
+        "32% + FCF% = 40% -> FCF% = 8.0%."
+      ],
+      "commonMistake": "Subtracting 40 from 32 and getting a negative number.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "rule-of-40",
+        "saas-benchmarks"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-p09",
+      "module": "m8",
+      "topic": "blended-vs-paid-cac",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why do private equity and growth investors insist on analyzing 'Paid CAC' separately from 'Blended CAC'?",
+      "options": [
+        "Blended CAC includes organic and viral users, disguising the true marginal cost of acquiring the next customer via paid marketing",
+        "Paid CAC is required by Ind AS accounting standards",
+        "Blended CAC ignores revenue completely",
+        "Paid CAC is always zero for digital businesses"
+      ],
+      "correctIndex": 0,
+      "hint": "Blending free organic users makes paid acquisition look cheaper than it actually is.",
+      "solutionSteps": [
+        "Blended CAC divides paid ad spend by total new users (including organic traffic).",
+        "This artificially lowers apparent CAC. Paid CAC reveals the true marginal acquisition cost when scaling paid channels."
+      ],
+      "commonMistake": "Believing blended CAC accurately predicts the cost of scaling future ad budgets.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "cac",
+        "due-diligence"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-p10",
+      "module": "m8",
+      "topic": "quick-ratio",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "SaaS Quick Ratio is defined as (New ARR + Expansion ARR) / (Contraction ARR + Churn ARR). If a company adds ₹15 Cr in New ARR and ₹5 Cr in Expansion ARR, while losing ₹2 Cr in Contraction and ₹3 Cr in Churn, calculate its SaaS Quick Ratio.",
+      "answer": 4.0,
+      "check": "float((15 + 5) / (2 + 3))",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Inflow = 15 + 5 = 20. Outflow = 2 + 3 = 5. Divide 20 by 5.",
+      "solutionSteps": [
+        "ARR Growth Inflow = 15 + 5 = ₹20 Crore.",
+        "ARR Contraction/Churn Outflow = 2 + 3 = ₹5 Crore.",
+        "SaaS Quick Ratio = 20 / 5 = 4.0."
+      ],
+      "commonMistake": "Confusing SaaS Quick Ratio with the balance sheet acid-test liquidity ratio.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "quick-ratio",
+        "saas-metrics"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m8-kpi-design-q01",
+      "module": "m8",
+      "topic": "ltv-cac-target",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the industry standard benchmark target for an LTV/CAC ratio in healthy subscription software companies?",
+      "options": [
+        "At least 3.0x (3x to 5x)",
+        "Exactly 0.5x",
+        "Between 0.8x and 1.0x",
+        "Greater than 20x"
+      ],
+      "correctIndex": 0,
+      "hint": "3x is the sweet spot balancing healthy profitability with growth investment.",
+      "solutionSteps": [
+        "An LTV/CAC ratio around 3x is widely recognized as the institutional benchmark.",
+        "Below 1.0x loses money; above 5x often signals underinvestment in growth."
+      ],
+      "commonMistake": "Thinking 1.0x is an acceptable long-term target (1.0x leaves zero margin for operating overhead).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "ltv-cac",
+        "benchmark"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-q02",
+      "module": "m8",
+      "topic": "nrr-growth",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does an NRR of 125% imply about a software company's business model?",
+      "options": [
+        "Even without acquiring any new customers, revenue from the existing customer base grows by 25% annually",
+        "The company is losing 25% of its customers each year",
+        "Customer acquisition costs have increased by 25%",
+        "Gross margins are 25%"
+      ],
+      "correctIndex": 0,
+      "hint": "NRR > 100% means expansion exceeds churn and contraction.",
+      "solutionSteps": [
+        "NRR = (Beginning ARR + Expansion - Contraction - Churn) / Beginning ARR.",
+        "At 125%, net organic expansion from retained clients generates 25% compound growth."
+      ],
+      "commonMistake": "Confusing NRR with gross logo churn percentage.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "nrr",
+        "expansion"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-q03",
+      "module": "m8",
+      "topic": "cac-payback",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is CAC Payback Period critical for startup cash flow and capital efficiency?",
+      "options": [
+        "It determines how quickly cash invested in customer acquisition is recycled back into the business to fund further growth",
+        "It determines the CEO's annual bonus formula",
+        "It replaces the balance sheet cash flow statement",
+        "It measures corporate income tax liability"
+      ],
+      "correctIndex": 0,
+      "hint": "Shorter payback means faster cash recycling and lower venture dilution.",
+      "solutionSteps": [
+        "CAC Payback measures cash velocity.",
+        "A 6-month payback allows a company to reinvest the same dollar twice in a single year."
+      ],
+      "commonMistake": "Viewing CAC payback merely as an accounting line rather than a working capital driver.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "payback",
+        "cash-flow"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-q04",
+      "module": "m8",
+      "topic": "ltv-gross-margin",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why must Customer Lifetime Value (LTV) always incorporate Gross Margin rather than pure Top-Line Revenue?",
+      "options": [
+        "Because delivering products incurs COGS (hosting, raw materials, support); revenue is not profit",
+        "Because SEBI mandates gross margin inclusion",
+        "Because gross margin is always 100% in digital business",
+        "To lower the company's valuation artificially"
+      ],
+      "correctIndex": 0,
+      "hint": "You cannot pay back marketing acquisition costs with top-line revenue that gets consumed by COGS.",
+      "solutionSteps": [
+        "LTV is the cumulative gross profit contribution generated by a customer.",
+        "Using revenue overstates LTV, especially in businesses with meaningful COGS."
+      ],
+      "commonMistake": "Calculating LTV as Revenue / Churn without gross margin adjustment.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "ltv",
+        "gross-margin"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-q05",
+      "module": "m8",
+      "topic": "cohort-retention",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a cohort retention graph (User % vs Months since signup), what indicates strong Product-Market Fit (PMF)?",
+      "options": [
+        "The retention curve flattens out into a stable horizontal asymptote parallel to the x-axis",
+        "The retention curve trends steadily toward zero at a constant slope",
+        "The curve shows 100% retention forever",
+        "The curve fluctuates randomly each week"
+      ],
+      "correctIndex": 0,
+      "hint": "A flattening curve means a loyal core of users retains permanently.",
+      "solutionSteps": [
+        "A declining curve that flattens into a horizontal asymptote proves a core user base retains indefinitely.",
+        "A curve that touches zero indicates a leaky bucket with no long-term product-market fit."
+      ],
+      "commonMistake": "Accepting downward-sloping curves that never flatten as evidence of product-market fit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "cohorts",
+        "pmf"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-q06",
+      "module": "m8",
+      "topic": "magic-number-threshold",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "A SaaS company has a Magic Number of 0.35. What should management prioritize?",
+      "options": [
+        "Fix product onboarding, churn, and sales efficiency before expanding sales & marketing headcount",
+        "Double the digital marketing budget immediately",
+        "Fire all software engineers",
+        "Lower subscription prices to zero"
+      ],
+      "correctIndex": 0,
+      "hint": "A Magic Number below 0.5 indicates an inefficient go-to-market engine.",
+      "solutionSteps": [
+        "Magic Number < 0.75 (and specifically < 0.5) signals poor sales efficiency.",
+        "Pouring more money into marketing when Magic Number is 0.35 burns cash inefficiently."
+      ],
+      "commonMistake": "Recommending scaling marketing spend when sales efficiency is broken.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 25,
+      "tags": [
+        "magic-number",
+        "strategy"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-q07",
+      "module": "m8",
+      "topic": "grr-vs-nrr",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the key difference between Gross Revenue Retention (GRR) and Net Revenue Retention (NRR)?",
+      "options": [
+        "GRR excludes expansion revenue and is strictly capped at 100%, whereas NRR includes expansion revenue and can exceed 100%",
+        "GRR includes new customer acquisition, while NRR excludes it",
+        "GRR is measured in rupees, while NRR is measured in dollars",
+        "There is no mathematical difference"
+      ],
+      "correctIndex": 0,
+      "hint": "GRR cannot exceed 100% because it only measures retention of the base without upsells.",
+      "solutionSteps": [
+        "GRR = (Beginning ARR - Contraction - Churn) / Beginning ARR (max 100%).",
+        "NRR adds Expansion ARR back into the numerator, allowing it to surpass 100%."
+      ],
+      "commonMistake": "Believing GRR can exceed 100% through upsells.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "grr",
+        "nrr"
+      ]
+    },
+    {
+      "id": "m8-kpi-design-q08",
+      "module": "m8",
+      "topic": "vanity-metrics",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following is commonly classified as a 'vanity metric' during commercial due diligence?",
+      "options": [
+        "Cumulative registered app downloads",
+        "Net Revenue Retention (NRR)",
+        "Margin-adjusted CAC Payback Period",
+        "Free Cash Flow conversion percentage"
+      ],
+      "correctIndex": 0,
+      "hint": "Cumulative numbers only go up and ignore active usage, paying status, or retention.",
+      "solutionSteps": [
+        "Cumulative registered downloads can grow continuously even if 95% of users uninstall the app after Day 1.",
+        "NRR, CAC Payback, and FCF are actionable unit-economic and financial metrics."
+      ],
+      "commonMistake": "Using cumulative registered accounts as proof of active customer traction.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "vanity-metrics",
+        "due-diligence"
+      ]
+    }
+  ]
+}

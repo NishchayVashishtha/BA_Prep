@@ -1,0 +1,57 @@
+{
+  "lesson": "m8-stats-for-analysts",
+  "module": "m8",
+  "questions": [
+    {
+      "id": "m8-stats-for-analysts-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you explain the difference between a high R-squared and statistical significance in a financial regression model?",
+      "whatInterviewerIsTesting": "Understanding regression diagnostics, overfitting, and sample size effects.",
+      "modelAnswer": "R-squared measures the proportion of total variance explained by the model, whereas statistical significance (t-stat and p-value) tests whether individual coefficients are reliably different from zero rather than sampling artifacts. You can easily have a model with a high R-squared of 0.85 where none of the individual coefficients are statistically significant — this occurs under severe multicollinearity, where predictors are heavily correlated with each other. Conversely, in large sample sizes (e.g., 500,000 credit card records), a coefficient can have an extremely significant p-value (< 0.001) while the model's R-squared is only 0.04 because human spending has high residual variance. At Preferred Square, I evaluate both: R-squared for overall explanatory power and individual p-values to verify that specific business drivers are statistically sound.",
+      "followUps": [
+        {
+          "q": "What diagnostic metric guards against adding useless variables to inflate R-squared?",
+          "a": "Adjusted R-squared, which penalizes the score for each additional degree of freedom consumed."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming high R-squared guarantees that all individual model features are statistically meaningful."
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-i02",
+      "category": "case",
+      "priority": "P1",
+      "question": "A client ran an A/B test on a pricing page for two weeks and observed a 6% conversion rate for Variant B versus 5% for Variant A, with p = 0.08. Would you recommend rolling out Variant B?",
+      "whatInterviewerIsTesting": "Business pragmatism versus statistical dogma, risk asymmetry, and testing power.",
+      "modelAnswer": "I would not recommend an immediate blind rollout without evaluating three factors. First, at p = 0.08, the result fails the standard 5% significance threshold, meaning there is an 8% probability this 1% uplift is random sampling noise. Second, I examine statistical power and sample size: was the test underpowered because traffic was low, or did it run for a full business cycle? Two weeks often suffers from day-of-week seasonality. Third, I assess the downside risk: if rolling out Variant B involves zero fixed engineering costs and only upside, a risk-tolerant commercial team might accept an 8% false-positive risk. However, if Variant B changes pricing structures and could alienate long-term contract renewals, I would recommend extending the test for another two weeks to achieve statistical confidence below p = 0.05.",
+      "followUps": [
+        {
+          "q": "What is the risk of stopping an A/B test early the moment p dips below 0.05?",
+          "a": "Early stopping causes severe 'peeking bias' (inflated Type I error), creating false positive declarations."
+        }
+      ],
+      "commonMistakes": [
+        "Treating p = 0.05 as an absolute mathematical wall without evaluating economic risk asymmetry."
+      ]
+    },
+    {
+      "id": "m8-stats-for-analysts-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "When would you prefer using a trimmed mean or interquartile range (IQR) over standard deviation?",
+      "whatInterviewerIsTesting": "Robust statistics and handling heavy-tailed commercial data distributions.",
+      "modelAnswer": "Standard deviation and sample variance square the distance of every observation from the mean. When dealing with heavy-tailed distributions — such as e-commerce basket sizes or transaction processing latencies — a single 99.9th percentile anomaly squares and exponentially inflates the calculated standard deviation, masking the true operational spread. In those scenarios, I use non-parametric or robust statistics: the Interquartile Range (IQR = Q3 - Q1), which measures the spread of the middle 50% of the data and is completely impervious to tail outliers, or a 5% trimmed mean, which drops the top and bottom 5% of extreme observations. This ensures that executive dashboards reflect consistent operational reality rather than occasional server glitches.",
+      "followUps": [
+        {
+          "q": "How does IQR define statistical outliers in a box plot?",
+          "a": "Any observation below Q1 - 1.5*IQR or above Q3 + 1.5*IQR is flagged as a potential outlier."
+        }
+      ],
+      "commonMistakes": [
+        "Relying exclusively on mean and standard deviation for datasets with power-law distributions."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+---
+id: m6-analytical-reasoning
+module: m6
+title: "Analytical Reasoning: Statements, Assumptions & Inference"
+priority: P1
+estMinutes: 30
+prerequisites: [m6-syllogisms]
+days: []
+jd: "Critically evaluate arguments, implicit assumptions, inferences, and courses of action in business assessments"
+summary: "Master critical reasoning frameworks for verbal and analytical assessments: statement-assumption negation tests, statement-argument strength criteria, direct vs speculative inference, and course of action evaluation."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Assumptions** are unstated premises that the author *must* believe for the argument to hold. Test every assumption using the **Negation Test**: if negating the statement destroys the argument, the assumption is valid; if the argument survives, the assumption is invalid.
+- **Inferences** are logical conclusions that *must* be 100% true based solely on the stated facts. Never bring outside world knowledge or speculative leaps ("probably", "might be") into inference questions.
+- **Strong vs Weak Arguments:** Strong arguments are directly relevant, realistic, and address core operational trade-offs without relying on emotional appeals, vague generalities, or mere opinions.
+- **Courses of Action:** A correct course of action must directly address the identified root problem and must be feasible without causing disproportionate collateral harm.
+- In business analyst online assessments, critical reasoning tests your ability to separate verified facts from executive bias and ungrounded management claims.
+
+</TLDR>
+
+## Learning objectives
+
+- Apply the Negation Test to isolate valid underlying assumptions with 100% precision.
+- Distinguish between strictly deduced inferences and plausible but unproven external extrapolations.
+- Evaluate the logical strength of competing business arguments using relevance and feasibility criteria.
+- Assess executive courses of action for problem alignment, proportionality, and operational side-effects.
+- Eliminate verbal reasoning distractor options under strict 60-second assessment constraints.
+
+## Why this matters at PS
+
+At Preferred Square, analysts review management presentations, market research reports, and founder claims where assumptions are frequently disguised as established facts. For example, a target firm might state: "Our app downloads grew 40%, proving that our marketing campaign was a massive success." A sharp analyst immediately identifies the unstated assumption — that app downloads translate directly into active, paying users and that downloads were caused by the campaign rather than seasonal baseline drift. Analytical reasoning is the core intellectual defense against sloppy commercial due diligence.
+
+## L0 Intuition
+
+Think of an analytical argument like a bridge across a river:
+
+- **The Stated Premise** is the concrete pier on your side of the river (e.g., "Company X launched 5 new stores this quarter").
+- **The Stated Conclusion** is the pier on the far side (e.g., "Company X will achieve higher net profit this fiscal year").
+- **The Assumption** is the hidden steel beam supporting the roadway between them (e.g., "The new stores will generate positive operating cash flows exceeding their fixed setup costs").
+- If that hidden beam is false (negated) — if the new stores bleed cash and drag down consolidated margins — the entire bridge collapses. If the bridge stands even when the beam is removed, it wasn't a load-bearing assumption.
+
+## L1 Mechanics
+
+### 1. Statement & Assumptions: The Negation Test
+An assumption is an implicit premise taken for granted by the speaker.
+- **Step 1:** Identify the explicit Premise and the explicit Conclusion.
+- **Step 2:** Formulate the logical opposite (negation) of the candidate assumption.
+- **Step 3:** Evaluate the argument with the negated statement.
+  - If the conclusion becomes untenable or absurd, the assumption is **Implicit (Valid)**.
+  - If the conclusion can still hold independently, the assumption is **Not Implicit (Invalid)**.
+
+### 2. Statement & Inferences
+An inference is a proposition that follows logically from the premises.
+- **Golden Rule:** If it cannot be proven strictly from the text, it is incorrect — even if it is factually true in the real world.
+- Watch out for extreme qualifiers: `always`, `never`, `all`, `solely`, `impossible`. Valid inferences typically preserve moderate probability qualifiers (`may`, `some`, `can`).
+
+### 3. Statement & Arguments
+When asked if an argument is "Strong" or "Weak":
+- **Strong Argument:** Directly addresses the crux of the issue, cites verifiable cause-and-effect, and considers institutional feasibility.
+- **Weak Argument:** Relies on personal opinion ("I feel this is unfair"), false analogies ("Country X did it, so we must"), or emotional rhetoric without economic substance.
+
+### 4. Courses of Action
+A valid business course of action must satisfy two tests:
+1. **Root-Cause Alignment:** Does it solve or mitigate the immediate problem described?
+2. **Operational Feasibility:** Is it actionable without triggering a catastrophe elsewhere in the business?
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Assumption Testing via Negation"
+  time="3 min"
+  difficulty="medium"
+>
+
+**Statement:** "The management of HexaCorp decided to replace 50 manual data entry clerks with an automated OCR invoice processing system to eliminate processing errors in vendor payouts."
+
+**Candidate Assumption I:** An automated OCR invoice processing system makes fewer processing errors than manual data entry clerks.
+**Candidate Assumption II:** The cost of implementing the OCR system is lower than the annual salary of 50 data entry clerks.
+
+Evaluate which assumption(s) are implicit.
+
+**Step-by-step resolution:**
+1. Premise: Replacing 50 clerks with OCR.
+2. Stated Objective / Conclusion: To eliminate processing errors in vendor payouts.
+3. Test Assumption I:
+   - Negate: "An automated OCR system does *not* make fewer errors than manual data entry clerks (it makes equal or more errors)."
+   - If negated, replacing clerks with OCR to eliminate errors becomes completely illogical. The argument collapses. Therefore, Assumption I is **Implicit**.
+4. Test Assumption II:
+   - Negate: "The cost of implementing the OCR system is *not* lower (it is higher) than the clerks' salaries."
+   - The stated objective was solely error elimination, not immediate financial cost savings. Even if the system is more expensive, management's stated goal of error reduction still stands. Therefore, Assumption II is **Not Implicit**.
+
+Hence, only Assumption I is implicit.
+
+<Result expr="1" value={1} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Deducing Strict Inferences"
+  time="3 min"
+  difficulty="medium"
+>
+
+**Passage:** "In fiscal 2024, Zenith Logistics reported that 80% of its total freight revenue originated from interstate highway container trucking. However, due to fuel excise hikes and toll revisions, operating margins on highway trucking declined from 14% to 9%, while its rail-freight segment maintained a stable 18% operating margin."
+
+Which of the following must be logically inferred?
+- Option A: Rail freight generated higher gross profit in rupees than highway trucking in fiscal 2024.
+- Option B: Fuel excise hikes and toll revisions affected highway trucking operating margins more severely than rail-freight margins.
+- Option C: Zenith Logistics will shift 50% of its road freight volume to rail next year.
+- Option D: Highway trucking remained Zenith Logistics' majority revenue contributor in fiscal 2024 despite margin compression.
+
+**Step-by-step resolution:**
+1. Evaluate Option A: Highway trucking represents 80% of revenue at 9% margin ($0.80 \times 0.09 = 0.072$ of total revenue). Rail freight represents at most 20% of revenue at 18% margin ($0.20 \times 0.18 = 0.036$). Highway trucking gross profit ($0.072$) is larger than rail ($0.036$). Option A claims rail generated higher gross profit, which is mathematically false.
+2. Evaluate Option B: While plausible, the passage states margins declined due to fuel/toll revisions, but does not detail rail's fuel cost structure.
+3. Evaluate Option C: Complete future speculation not stated in the text.
+4. Evaluate Option D: 80% is an absolute majority (> 50%). The text explicitly confirms highway trucking was 80% of freight revenue in fiscal 2024. Hence, Option D is a strictly deduced fact.
+
+Correct option is Option D (index 3).
+
+<Result expr="3" value={3} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Course of Action Feasibility"
+  time="3 min"
+  difficulty="easy"
+>
+
+**Problem Statement:** "A tier-1 IT services provider observed an unexpected spike in voluntary attrition among senior software architects (with 7+ years of domain experience), primarily driven by competitor headhunting offering 30% higher compensation packages."
+
+**Proposed Course of Action I:** Immediately institute a blanket 40% salary hike across all 45,000 employees in the organization.
+**Proposed Course of Action II:** Conduct targeted retention reviews for top-quartile performers in senior technical tracks, aligning compensation benchmarks and granting milestone-based retention bonuses.
+
+Evaluate which course of action is viable:
+- Action I fails the proportionality and feasibility test: a blanket 40% hike across 45,000 employees would decimate the firm's operating margin to solve a problem localized to senior architects.
+- Action II directly targets the affected cohort with financially sustainable retention mechanisms.
+
+Hence, only Course of Action II is viable (Code: 2).
+
+<Result expr="2" value={2} />
+
+</WorkedExample>
+
+## Common mistakes
+
+| Failure Mode | Flawed Approach | Correct Analytical Practice |
+| :--- | :--- | :--- |
+| **Common Sense Contamination** | Bringing real-world industry knowledge into an inference question. | Restrict evidence 100% to what is stated explicitly inside the question boundary. |
+| **Confusing Plausibility with Necessity** | Marking an assumption valid because it "makes good business sense". | Apply the Negation Test: if the argument survives when negated, it is not a required assumption. |
+| **Ignoring Scope Shifts** | Permitting premises about "revenue" to deduce conclusions about "profit". | Always verify that cost structures or intermediate variables are accounted for before accepting profitability claims. |
+| **Extreme Language Traps** | Selecting inferences that claim something happens "invariably", "solely", or "permanently". | Prefer nuanced, bounded phrasing matching the degree of certainty in the prompt. |
+
+## Practice questions
+
+<PracticeSet lesson="m6-analytical-reasoning" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m6-analytical-reasoning" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m6-analytical-reasoning" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "khan-stats", note: "Formal logic, inductive vs deductive reasoning, and statistical fallacies." },
+  { link: "case-interview-vc", note: "Critically assessing founder assertions and commercial diligence hypotheses." }
+]} />

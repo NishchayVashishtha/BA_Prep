@@ -1,0 +1,531 @@
+{
+  "lesson": "m5-algebra",
+  "module": "m5",
+  "practice": [
+    {
+      "id": "m5-algebra-p01",
+      "module": "m5",
+      "topic": "linear-equations",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Solve for x in the simultaneous system: 3x + 2y = 22 and 2x + 5y = 33. What is the value of x?",
+      "answer": 4.0,
+      "check": "float((22*5 - 33*2) / (3*5 - 2*2))",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Multiply the first equation by 5 and the second by 2, then subtract to eliminate y.",
+      "solutionSteps": [
+        "Multiply eq 1 by 5: 15x + 10y = 110. Multiply eq 2 by 2: 4x + 10y = 66.",
+        "Subtract the two equations: 11x = 44 -> x = 44 / 11 = 4.0."
+      ],
+      "commonMistake": "Arithmetic error during subtraction.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "linear-equations",
+        "simultaneous"
+      ]
+    },
+    {
+      "id": "m5-algebra-p02",
+      "module": "m5",
+      "topic": "quadratics",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If α and β are the roots of the quadratic equation 2x^2 - 12x + 16 = 0, what is the sum of the roots (α + β)?",
+      "answer": 6.0,
+      "check": "float(12 / 2)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Sum of roots of ax^2 + bx + c = 0 is -b/a.",
+      "solutionSteps": [
+        "Identify coefficients: a = 2, b = -12, c = 16.",
+        "Sum of roots = -b / a = -(-12) / 2 = 12 / 2 = 6.0."
+      ],
+      "commonMistake": "Forgetting the negative sign and calculating -6.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "quadratics",
+        "sum-of-roots"
+      ]
+    },
+    {
+      "id": "m5-algebra-p03",
+      "module": "m5",
+      "topic": "quadratics",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Using the same quadratic equation 2x^2 - 12x + 16 = 0, what is the product of the roots (α * β)?",
+      "answer": 8.0,
+      "check": "float(16 / 2)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Product of roots of ax^2 + bx + c = 0 is c/a.",
+      "solutionSteps": [
+        "Identify coefficients: a = 2, b = -12, c = 16.",
+        "Product of roots = c / a = 16 / 2 = 8.0."
+      ],
+      "commonMistake": "Dividing by b instead of a.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "quadratics",
+        "product-of-roots"
+      ]
+    },
+    {
+      "id": "m5-algebra-p04",
+      "module": "m5",
+      "topic": "quadratics",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the discriminant D = b^2 - 4ac of the quadratic equation 3x^2 - 8x + 4 = 0?",
+      "answer": 16.0,
+      "check": "float((-8)**2 - 4 * 3 * 4)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "D = b^2 - 4ac.",
+      "solutionSteps": [
+        "a = 3, b = -8, c = 4.",
+        "b^2 = (-8)^2 = 64.",
+        "4ac = 4 * 3 * 4 = 48.",
+        "D = 64 - 48 = 16.0."
+      ],
+      "commonMistake": "Squaring -8 as -64.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "discriminant",
+        "quadratics"
+      ]
+    },
+    {
+      "id": "m5-algebra-p05",
+      "module": "m5",
+      "topic": "am-gm",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "For positive real number x > 0, find the minimum value of the expression f(x) = 9x + 25/x.",
+      "answer": 30.0,
+      "check": "float(2 * math.sqrt(9 * 25))",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "By AM-GM, (9x + 25/x) / 2 >= sqrt(9x * 25/x).",
+      "solutionSteps": [
+        "By AM-GM: (9x + 25/x) / 2 >= sqrt(9 * 25) = sqrt(225) = 15.",
+        "Therefore, 9x + 25/x >= 2 * 15 = 30.0."
+      ],
+      "commonMistake": "Forgetting to multiply the geometric mean by 2.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "am-gm",
+        "optimization"
+      ]
+    },
+    {
+      "id": "m5-algebra-p06",
+      "module": "m5",
+      "topic": "progressions",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "The first term of an Arithmetic Progression is 5 and the common difference is 4. What is the 12th term?",
+      "answer": 49.0,
+      "check": "float(5 + (12 - 1) * 4)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "T_n = a + (n - 1) * d.",
+      "solutionSteps": [
+        "a = 5, d = 4, n = 12.",
+        "T_12 = 5 + (12 - 1) * 4 = 5 + 44 = 49.0."
+      ],
+      "commonMistake": "Multiplying n * d instead of (n-1) * d.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "ap",
+        "progressions"
+      ]
+    },
+    {
+      "id": "m5-algebra-p07",
+      "module": "m5",
+      "topic": "progressions",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the sum of the first 10 terms of an AP whose first term is 3 and common difference is 5?",
+      "answer": 255.0,
+      "check": "float((10 / 2) * (2 * 3 + (10 - 1) * 5))",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "S_n = (n / 2) * [2a + (n - 1)d].",
+      "solutionSteps": [
+        "n = 10, a = 3, d = 5.",
+        "S_10 = (10 / 2) * [2(3) + (10 - 1)(5)] = 5 * [6 + 45] = 5 * 51 = 255.0."
+      ],
+      "commonMistake": "Using a instead of 2a inside the bracket.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "ap",
+        "sum-formula"
+      ]
+    },
+    {
+      "id": "m5-algebra-p08",
+      "module": "m5",
+      "topic": "progressions",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An infinite geometric series has a first term of 12 and a common ratio of 1/3. What is the sum to infinity S_∞?",
+      "answer": 18.0,
+      "check": "float(12 / (1 - 1/3))",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "S_∞ = a / (1 - r) for |r| < 1.",
+      "solutionSteps": [
+        "a = 12, r = 1/3.",
+        "1 - r = 1 - 1/3 = 2/3.",
+        "S_∞ = 12 / (2/3) = 12 * (3/2) = 18.0."
+      ],
+      "commonMistake": "Inverting the denominator formula as 1 + r.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "gp",
+        "infinite-series"
+      ]
+    },
+    {
+      "id": "m5-algebra-p09",
+      "module": "m5",
+      "topic": "word-problem",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "The total cost of 4 chairs and 3 tables is ₹7,400. If a table costs ₹600 more than a chair, what is the cost of one chair in ₹?",
+      "answer": 800.0,
+      "check": "float((7400 - 3 * 600) / (4 + 3))",
+      "unit": "₹",
+      "tolerance": 0.01,
+      "hint": "Let chair = C, table = C + 600. Substitute into 4C + 3(C + 600) = 7400.",
+      "solutionSteps": [
+        "Let chair cost = C. Table cost = C + 600.",
+        "4C + 3(C + 600) = 7,400.",
+        "4C + 3C + 1,800 = 7,400.",
+        "7C = 5,600 -> C = 800.0."
+      ],
+      "commonMistake": "Subtracting 600 instead of adding for table cost.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "word-problem",
+        "linear-equations"
+      ]
+    },
+    {
+      "id": "m5-algebra-p10",
+      "module": "m5",
+      "topic": "inequalities",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If -3x + 7 < 16, which of the following is the correct solution for x?",
+      "options": [
+        "x > -3",
+        "x < -3",
+        "x > 3",
+        "x < 3"
+      ],
+      "correctIndex": 0,
+      "hint": "When dividing or multiplying an inequality by a negative number, the inequality sign reverses.",
+      "solutionSteps": [
+        "-3x + 7 < 16.",
+        "-3x < 16 - 7 = 9.",
+        "Divide by -3 and reverse sign: x > 9 / (-3) -> x > -3."
+      ],
+      "commonMistake": "Forgetting to flip the inequality sign when dividing by -3.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "inequalities",
+        "sign-flip"
+      ]
+    },
+    {
+      "id": "m5-algebra-p11",
+      "module": "m5",
+      "topic": "quadratics",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "For what positive value of k does the quadratic equation x^2 - kx + 36 = 0 have equal roots?",
+      "answer": 12.0,
+      "check": "float(math.sqrt(4 * 1 * 36))",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Equal roots mean discriminant D = b^2 - 4ac = 0.",
+      "solutionSteps": [
+        "For equal roots, D = 0.",
+        "(-k)^2 - 4(1)(36) = 0.",
+        "k^2 = 144 -> k = 12.0 (for positive k)."
+      ],
+      "commonMistake": "Taking k = 144 instead of the square root.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "quadratics",
+        "equal-roots"
+      ]
+    },
+    {
+      "id": "m5-algebra-p12",
+      "module": "m5",
+      "topic": "functions",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If f(x) = 3x^2 - 5x + 7, what is the value of f(4)?",
+      "answer": 35.0,
+      "check": "float(3 * (4**2) - 5 * 4 + 7)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Substitute x = 4 into the polynomial.",
+      "solutionSteps": [
+        "f(4) = 3(4^2) - 5(4) + 7.",
+        "f(4) = 3(16) - 20 + 7 = 48 - 20 + 7 = 35.0."
+      ],
+      "commonMistake": "Order of operations: multiplying 3*4 before squaring.",
+      "interviewFrequency": "low",
+      "estimatedSeconds": 30,
+      "tags": [
+        "functions",
+        "evaluation"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m5-algebra-q01",
+      "module": "m5",
+      "topic": "quadratics",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If the discriminant D = b^2 - 4ac of a quadratic equation is negative (D < 0), what is the nature of its roots?",
+      "options": [
+        "Two complex / imaginary roots",
+        "Two real and equal roots",
+        "Two real and distinct roots",
+        "One real root and one infinite root"
+      ],
+      "correctIndex": 0,
+      "hint": "A negative number under the square root leads to imaginary numbers.",
+      "solutionSteps": [
+        "The quadratic formula contains sqrt(b^2 - 4ac).",
+        "If D < 0, the square root produces imaginary numbers, yielding complex conjugate roots."
+      ],
+      "commonMistake": "Confusing D < 0 with D = 0 (equal roots).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "quadratics",
+        "discriminant"
+      ]
+    },
+    {
+      "id": "m5-algebra-q02",
+      "module": "m5",
+      "topic": "am-gm",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under what condition does equality hold in the AM-GM inequality (AM = GM)?",
+      "options": [
+        "When all the numbers in the set are equal",
+        "When all the numbers are zero",
+        "When the product of the numbers equals 1",
+        "When the arithmetic mean is an integer"
+      ],
+      "correctIndex": 0,
+      "hint": "AM = GM only when there is zero dispersion among elements.",
+      "solutionSteps": [
+        "(a + b)/2 = sqrt(ab) occurs if and only if (a - b)^2 = 0, which means a = b.",
+        "Equality holds strictly when all elements are identical."
+      ],
+      "commonMistake": "Thinking equality holds whenever the numbers are positive.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "am-gm",
+        "equality-condition"
+      ]
+    },
+    {
+      "id": "m5-algebra-q03",
+      "module": "m5",
+      "topic": "progressions",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the common ratio r of a geometric progression whose first term is 4 and third term is 36 (assuming positive r)?",
+      "answer": 3.0,
+      "check": "float(math.sqrt(36 / 4))",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "T_3 = a * r^2.",
+      "solutionSteps": [
+        "T_3 = 4 * r^2 = 36.",
+        "r^2 = 9 -> r = 3.0."
+      ],
+      "commonMistake": "Dividing 36 by 4 without taking the square root.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "gp",
+        "common-ratio"
+      ]
+    },
+    {
+      "id": "m5-algebra-q04",
+      "module": "m5",
+      "topic": "linear-equations",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A system of two linear equations a1*x + b1*y = c1 and a2*x + b2*y = c2 has NO solution (inconsistent) when:",
+      "options": [
+        "a1/a2 = b1/b2 != c1/c2 (parallel lines)",
+        "a1/a2 != b1/b2 (intersecting lines)",
+        "a1/a2 = b1/b2 = c1/c2 (coincident lines)",
+        "a1*a2 + b1*b2 = 0 (perpendicular lines)"
+      ],
+      "correctIndex": 0,
+      "hint": "Lines that never intersect have identical slopes but different intercepts.",
+      "solutionSteps": [
+        "When slopes are equal (a1/a2 = b1/b2) but intercepts differ (!= c1/c2), the lines are parallel and never meet.",
+        "Hence, there is no common solution."
+      ],
+      "commonMistake": "Confusing no solution with infinite solutions (coincident lines).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "linear-systems",
+        "consistency"
+      ]
+    },
+    {
+      "id": "m5-algebra-q05",
+      "module": "m5",
+      "topic": "progressions",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the sum of all integers from 1 to 50 inclusive?",
+      "answer": 1275.0,
+      "check": "float(50 * 51 / 2)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Sum of first n natural numbers = n(n+1)/2.",
+      "solutionSteps": [
+        "Formula = n(n + 1) / 2.",
+        "50 * 51 / 2 = 25 * 51 = 1275.0."
+      ],
+      "commonMistake": "Squaring 50 without dividing by 2.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "sum-of-integers",
+        "ap"
+      ]
+    },
+    {
+      "id": "m5-algebra-q06",
+      "module": "m5",
+      "topic": "inequalities",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "If |2x - 6| <= 10, what is the maximum possible value of x?",
+      "answer": 8.0,
+      "check": "float((10 + 6) / 2)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "-10 <= 2x - 6 <= 10.",
+      "solutionSteps": [
+        "-10 <= 2x - 6 <= 10.",
+        "Add 6 to all sides: -4 <= 2x <= 16.",
+        "Divide by 2: -2 <= x <= 8. Max value is 8.0."
+      ],
+      "commonMistake": "Only solving 2x - 6 = 10 and forgetting the lower bound.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "modulus",
+        "inequalities"
+      ]
+    },
+    {
+      "id": "m5-algebra-q07",
+      "module": "m5",
+      "topic": "quadratics",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Find the vertex (minimum point) x-coordinate of the parabola y = 2x^2 - 16x + 25.",
+      "answer": 4.0,
+      "check": "float(-(-16) / (2 * 2))",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Vertex x-coordinate is -b / (2a).",
+      "solutionSteps": [
+        "a = 2, b = -16.",
+        "x_vertex = -b / (2a) = -(-16) / (2 * 2) = 16 / 4 = 4.0."
+      ],
+      "commonMistake": "Dividing by a instead of 2a.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "vertex",
+        "quadratics"
+      ]
+    },
+    {
+      "id": "m5-algebra-q08",
+      "module": "m5",
+      "topic": "progressions",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If a, b, c are in Arithmetic Progression (AP), which mathematical relation must hold true?",
+      "options": [
+        "2b = a + c (b is the arithmetic mean)",
+        "b^2 = a * c",
+        "b = a * c",
+        "a + b = c"
+      ],
+      "correctIndex": 0,
+      "hint": "Common difference b - a = c - b.",
+      "solutionSteps": [
+        "b - a = c - b.",
+        "Rearranging: 2b = a + c -> b = (a + c) / 2."
+      ],
+      "commonMistake": "Confusing AP with GP (b^2 = ac).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "ap",
+        "arithmetic-mean"
+      ]
+    }
+  ]
+}

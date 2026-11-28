@@ -1,0 +1,70 @@
+{
+  "lesson": "m8-kpi-design",
+  "module": "m8",
+  "cards": [
+    {
+      "id": "m8-kpi-design-f01",
+      "topic": "cac",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the formula for Fully Loaded CAC?",
+      "back": "CAC = (Sales & Marketing Salaries + Commissions + Ad Spend + Tools) / New Customers Acquired."
+    },
+    {
+      "id": "m8-kpi-design-f02",
+      "topic": "ltv",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the formula for Margin-Adjusted LTV?",
+      "back": "LTV = (ARPU * Gross Margin %) / Churn Rate."
+    },
+    {
+      "id": "m8-kpi-design-f03",
+      "topic": "ltv-cac-benchmark",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the target LTV/CAC benchmark for healthy B2B SaaS?",
+      "back": "Target is >= 3.0x (3x to 5x). < 1x loses capital; > 5x suggests underinvestment in growth."
+    },
+    {
+      "id": "m8-kpi-design-f04",
+      "topic": "cac-payback",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How is the CAC Payback Period calculated?",
+      "back": "Payback Months = CAC / (Monthly ARPU * Gross Margin %). Good benchmark is < 12 months."
+    },
+    {
+      "id": "m8-kpi-design-f05",
+      "topic": "nrr",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is Net Revenue Retention (NRR) and its formula?",
+      "back": "NRR = (Beginning ARR + Expansion - Contraction - Churn) / Beginning ARR * 100. > 100% means organic expansion."
+    },
+    {
+      "id": "m8-kpi-design-f06",
+      "topic": "grr",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is Gross Revenue Retention (GRR)?",
+      "back": "GRR = (Beginning ARR - Contraction - Churn) / Beginning ARR * 100. Capped at 100% (excludes expansion)."
+    },
+    {
+      "id": "m8-kpi-design-f07",
+      "topic": "magic-number",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the SaaS Magic Number formula?",
+      "back": "Magic Number = (Q_t ARR - Q_{t-1} ARR) * 4 / Q_{t-1} S&M Spend. > 1.0 means highly efficient sales engine."
+    },
+    {
+      "id": "m8-kpi-design-f08",
+      "topic": "rule-of-40",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the SaaS 'Rule of 40'?",
+      "back": "Year-over-Year Revenue Growth % + Free Cash Flow Margin % >= 40%."
+    }
+  ]
+}

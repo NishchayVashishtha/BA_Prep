@@ -1,0 +1,74 @@
+{
+  "lesson": "m6-puzzles",
+  "module": "m6",
+  "questions": [
+    {
+      "id": "m6-puzzles-i01",
+      "category": "case",
+      "priority": "P0",
+      "question": "How do you prioritize competing client project workstreams when multiple stakeholder deadlines clash?",
+      "whatInterviewerIsTesting": "Application of constraint satisfaction logic to real-world engagement management.",
+      "modelAnswer": "I treat stakeholder scheduling as a constraint optimization problem. First, I identify the hard, immutable constraints — regulatory filing deadlines, client board meeting dates, or financial close cutoffs that cannot move. Second, I map workstream dependencies: which deliverables are prerequisites for others (e.g., quality-of-earnings adjustments must precede the valuation deck). Third, for flexible tasks, I evaluate resource bandwidth and negotiate phased releases: deliver an executive draft by Tuesday to unblock the legal team, while finalizing fine-tuned appendices by Thursday. This ensures critical path milestones are never compromised.",
+      "followUps": [
+        {
+          "q": "What if two partners demand urgent deliverables at the exact same hour?",
+          "a": "I establish transparency immediately: quantify the hours required for each deliverable, assess the external client impact with engagement managers, and propose a sequential delivery plan rather than overpromising and delivering shoddy work."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'I will just work 24 hours without sleep' instead of demonstrating structured prioritization."
+      ]
+    },
+    {
+      "id": "m6-puzzles-i02",
+      "category": "technical",
+      "priority": "P0",
+      "question": "Walk me through how you solve an 8-variable logical constraint puzzle under a 3-minute time limit.",
+      "whatInterviewerIsTesting": "Structured problem decomposition, diagramming hygiene, and speed.",
+      "modelAnswer": "I never read the entire prompt in a single pass. Step 1: I draw the immutable spine — if it's days of the week, I write Mon to Sun; if floors, I write 8 down to 1. Step 2: I scan for absolute anchors (e.g., 'A lives on Floor 5') and lock them in. Step 3: I look for fused blocks (e.g., 'B is immediately above C') and interval constraints (e.g., '2 people between D and E') that connect to the locked anchors. Step 4: If an entity has two plausible slots, I branch immediately into Case 1 and Case 2 on my scratch pad. Step 5: I test the remaining negative clues against both cases. In 90% of puzzles, one case hits a contradiction within 30 seconds, leaving the correct solution.",
+      "followUps": [
+        {
+          "q": "What if neither case hits a contradiction after 2 minutes?",
+          "a": "Check the question stems: often the puzzle has multiple valid sub-arrangements, but the specific questions ask about invariants that are identical in both cases."
+        }
+      ],
+      "commonMistakes": [
+        "Trying to solve mentally without writing down an explicit grid."
+      ]
+    },
+    {
+      "id": "m6-puzzles-i03",
+      "category": "fit",
+      "priority": "P0",
+      "question": "Tell me about a time you had to recognize a 'sunk cost' in your work and pivot or abandon an approach.",
+      "whatInterviewerIsTesting": "Humility, pragmatism, and ability to avoid sunk cost fallacy under pressure.",
+      "modelAnswer": "During an academic analytics project, I spent two full days attempting to train a complex recurrent neural network on a noisy, sparse dataset. Despite multiple hyperparameter tweaks, the model was severely overfitting. I realized that my desire to justify the 48 hours already invested was blinding me to the reality that the dataset lacked sufficient temporal depth. I applied the 'skip heuristic': I set aside the deep learning script, pivoted to an ensemble gradient-boosted tree with engineered lag features, and achieved a 15% lower validation error within four hours. Recognizing when an approach is hitting a dead end and cutting losses decisively is essential in fast-paced consulting.",
+      "followUps": [
+        {
+          "q": "How do you decide when to abandon an approach in client engagements?",
+          "a": "Set predetermined 'time-boxes' and progress milestones before starting. If the milestone isn't achieved by the checkpoint, escalate and pivot."
+        }
+      ],
+      "commonMistakes": [
+        "Refusing to admit failure or claiming you never have to pivot."
+      ]
+    },
+    {
+      "id": "m6-puzzles-i04",
+      "category": "technical",
+      "priority": "P0",
+      "question": "How do you approach a Truth-Teller and Liar puzzle with 3 people where one person's identity is completely unknown?",
+      "whatInterviewerIsTesting": "Hypothesis testing and case exhaustion methodology.",
+      "modelAnswer": "I use hypothesis testing on the statement with the highest informational leverage. If person A makes a claim about person B, I evaluate the two possible states for A. Case 1: Assume A is a Truth-teller. Then A's statement is true, which fixes B's identity. Then I test B's statement. If B's statement produces a logical contradiction with C or known rules, Case 1 is rejected. Case 2: Assume A is a Liar. Then A's statement is false, meaning the opposite of A's claim is true. Following this thread systematically exhausts the truth table, isolating the unique consistent assignment.",
+      "followUps": [
+        {
+          "q": "What if an inhabitant is an 'Alternator' who alternates truth and lie?",
+          "a": "Track the sequence: if statement 1 is true, statement 2 must be false. You test both (T, F) and (F, T) profiles."
+        }
+      ],
+      "commonMistakes": [
+        "Guessing without formal truth table verification."
+      ]
+    }
+  ]
+}

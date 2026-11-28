@@ -1,0 +1,74 @@
+{
+  "lesson": "m5-algebra",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-algebra-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you use the AM-GM inequality to solve business optimization problems without calculus?",
+      "whatInterviewerIsTesting": "Mathematical intuition and shortcut problem-solving speed.",
+      "modelAnswer": "In business operations, costs often feature two opposing terms: one that increases linearly with batch size (carrying cost = ax) and one that decreases hyperbolically (ordering cost = b/x). Calculus solves this by setting the derivative to zero, but AM-GM does it in 10 seconds: the sum is minimized when the two components are exactly equal (ax = b/x). This immediately gives the optimal batch size x = sqrt(b/a) and minimum cost 2*sqrt(ab). This is the exact mathematical foundation behind the classic Economic Order Quantity (EOQ) model in corporate supply chain analysis.",
+      "followUps": [
+        {
+          "q": "Can AM-GM be applied if profit is negative?",
+          "a": "No, AM-GM strictly requires non-negative real numbers. If costs or quantities could be negative, AM-GM is invalid."
+        }
+      ],
+      "commonMistakes": [
+        "Setting up full derivatives and getting tangled in fractions during a timed interview."
+      ]
+    },
+    {
+      "id": "m5-algebra-i02",
+      "category": "case",
+      "priority": "P1",
+      "question": "A client has a linear revenue model and a quadratic cost structure. How would you determine their profit-maximizing output level?",
+      "whatInterviewerIsTesting": "Translating algebraic functions into marginal cost and revenue concepts.",
+      "modelAnswer": "Profit is Revenue minus Cost: P(q) = R(q) - C(q). Since Revenue is linear (P * q) and Cost is quadratic (aq^2 + bq + c), the resulting Profit function is a downward-opening parabola: P(q) = -aq^2 + (P - b)q - c. The maximum of any parabola ax^2 + bx + c occurs at its vertex, q = -b_coeff / (2 * a_coeff). Here, that translates to q = (P - b) / (2a). Economically, this is where Marginal Revenue equals Marginal Cost. I would recommend this output level as long as the resulting profit is positive and within the plant's operational capacity.",
+      "followUps": [
+        {
+          "q": "What happens if capacity is below this optimal q?",
+          "a": "If capacity is constrained below optimal q, the firm should produce at 100% capacity because profit is strictly increasing up to that point."
+        }
+      ],
+      "commonMistakes": [
+        "Forgetting to subtract fixed costs or confusing revenue maximization with profit maximization."
+      ]
+    },
+    {
+      "id": "m5-algebra-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "In an aptitude test with 60 seconds per question, when should you solve an algebra problem algebraically versus substituting answer choices?",
+      "whatInterviewerIsTesting": "Test strategy, time management, and pragmatic problem-solving efficiency.",
+      "modelAnswer": "I follow a 15-second rule. If the problem is a clean 2-variable linear system, solving by elimination takes 25 seconds and is faster than testing choices. However, if the question involves higher-degree polynomials, square roots, modulus inequalities, or complex integer constraints, algebraic derivation takes over 2 minutes and invites sign errors. In those cases, I immediately back-substitute the options. I always test Option B or C first: since options are usually sorted numerically, testing the middle value reveals whether the target needs to be larger or smaller, eliminating 2 to 3 choices in a single calculation.",
+      "followUps": [
+        {
+          "q": "What if options are algebraic expressions rather than numbers?",
+          "a": "Pick small convenient numbers like x = 2 or x = 3, evaluate the prompt expression, and check which option evaluates to the same value."
+        }
+      ],
+      "commonMistakes": [
+        "Insisting on proving everything algebraically and running out of time in online assessment rounds."
+      ]
+    },
+    {
+      "id": "m5-algebra-i04",
+      "category": "case",
+      "priority": "P1",
+      "question": "How do you explain the concept of an infinite geometric progression to an investor evaluating a recurring SaaS subscription model?",
+      "whatInterviewerIsTesting": "Bridging abstract mathematical series to business Lifetime Value (LTV).",
+      "modelAnswer": "An infinite geometric series is the exact mathematical model behind Customer Lifetime Value. When a SaaS customer signs up, they pay ₹100 in Year 1. Next year, with an 80% annual retention rate, the expected revenue is ₹80; in Year 3, it is ₹64 (80% of 80), and so forth. Rather than trying to forecast out 50 individual years, we recognize this as a geometric progression with first term a = ₹100 and common ratio r = 0.80. The infinite sum is a / (1 - r) = 100 / (1 - 0.80) = 100 / 0.20 = ₹500. This reveals that each customer has an expected total lifetime spend of 5x their initial annual fee, directly tying retention rate to enterprise valuation.",
+      "followUps": [
+        {
+          "q": "What happens if retention is 90% instead of 80%?",
+          "a": "LTV doubles: 100 / (1 - 0.90) = 100 / 0.10 = ₹1,000. A 10 percentage point retention boost doubles enterprise customer value."
+        }
+      ],
+      "commonMistakes": [
+        "Explaining geometric series as abstract equations without linking r to customer retention."
+      ]
+    }
+  ]
+}

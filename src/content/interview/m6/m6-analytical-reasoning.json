@@ -1,0 +1,57 @@
+{
+  "lesson": "m6-analytical-reasoning",
+  "module": "m6",
+  "questions": [
+    {
+      "id": "m6-analytical-reasoning-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you evaluate whether a client's business forecast relies on unstated assumptions versus verified operational facts?",
+      "whatInterviewerIsTesting": "Ability to apply rigorous analytical due diligence to financial and commercial models.",
+      "modelAnswer": "I deconstruct the client's thesis into explicit premises and stated conclusions, then apply the Negation Test to each intermediate bridge. For example, if a management deck forecasts a 20% revenue expansion based on hiring 50 new sales reps, the unstated assumption is that current rep productivity will not dilute and territory capacity is not saturated. I negate that: 'What if new territories produce 40% lower pipeline?' If the model's target fails under that condition, the entire growth projection hinges on an unverified operational assumption. I then request cohort-level rep ramp data and historical territory saturation metrics to stress-test the assumption before accepting the model.",
+      "followUps": [
+        {
+          "q": "What if the client does not have cohort ramp data?",
+          "a": "I build a sensitivity table showing the breakeven rep productivity required to cover their incremental base salaries."
+        }
+      ],
+      "commonMistakes": [
+        "Accepting executive revenue targets without isolating the underlying driver assumptions."
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-i02",
+      "category": "case",
+      "priority": "P1",
+      "question": "A portfolio company reports a 30% jump in website visits following a ₹2 Crore TV ad campaign and concludes that the campaign drove customer acquisition. How would you dissect this claim?",
+      "whatInterviewerIsTesting": "Distinguishing correlation from causation and identifying confounding variables.",
+      "modelAnswer": "This is a classic 'Post hoc ergo propter hoc' assertion. To evaluate it, I investigate three alternative explanations: First, seasonal baseline drift — did traffic rise during this exact calendar window last year due to festival demand? Second, concurrent marketing activities — did performance marketing spend, influencer campaigns, or PR events launch simultaneously? Third, conversion quality — did this 30% traffic surge generate qualified signups and paying transactions, or did it bounce immediately? Unless we isolate the campaign via branded organic search lift in regional TV broadcast clusters versus non-broadcast control regions, attributing acquisition solely to the TV campaign is an ungrounded inference.",
+      "followUps": [
+        {
+          "q": "How would you design a control group test?",
+          "a": "Compare website conversion rates in markets where the TV ad aired against matched control cities where the ad did not air during the same 4-week window."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming that sequential timing automatically proves advertising causality."
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "In assessment tests, how do you manage time on lengthy statement-argument and inference passages?",
+      "whatInterviewerIsTesting": "Assessment execution strategy and structured triage speed under time pressure.",
+      "modelAnswer": "I use a reverse-reading framework. Rather than reading the dense paragraph first, I read the question stem and the candidate assumptions or inferences. This primes my attention to look for specific logical bridges — such as cost drivers or operational constraints. While evaluating options, I immediately eliminate choices with extreme universal qualifiers like 'always', 'solely', or 'impossible' unless the text explicitly states a deterministic law. For assumptions, I run the 10-second Negation Test: negate the option mentally; if the author's argument collapses, it is the correct answer. This allows me to answer critical reasoning questions in 40 to 50 seconds with high accuracy.",
+      "followUps": [
+        {
+          "q": "What do you do if two options both seem plausible?",
+          "a": "I select the one that stays strictly within the text boundary without requiring external business facts."
+        }
+      ],
+      "commonMistakes": [
+        "Reading the entire paragraph multiple times before looking at the options."
+      ]
+    }
+  ]
+}

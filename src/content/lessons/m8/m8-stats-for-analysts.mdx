@@ -1,0 +1,187 @@
+---
+id: m8-stats-for-analysts
+module: m8
+title: "Statistics for Analysts"
+priority: P1
+estMinutes: 30
+prerequisites: [m5-averages, m5-probability]
+days: []
+jd: "Apply statistical distributions, hypothesis testing, confidence intervals, and regression metrics to business data"
+summary: "Foundational statistics for commercial analytics: mean vs median in skewed distributions, variance and standard deviation, normal distribution empirical rule, p-values and hypothesis testing, and regression R-squared interpretation."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Mean vs Median:** In skewed financial data (e.g., salaries, customer deal sizes, home prices), the **median** is the robust measure of central tendency because the arithmetic mean is distorted by extreme outliers.
+- **Empirical Rule (68-95-99.7):** For normal distributions:
+  - $\mu \pm 1\sigma$: ~68.27% of observations.
+  - $\mu \pm 2\sigma$: ~95.45% of observations.
+  - $\mu \pm 3\sigma$: ~99.73% of observations.
+- **Hypothesis Testing:** $H_0$ (null hypothesis: no real effect) vs $H_1$ (alternative hypothesis). A **p-value < 0.05** indicates that if the null hypothesis were true, observing such extreme data has under 5% probability; we reject $H_0$ as statistically significant.
+- **Type I vs Type II Error:** Type I error ($lpha$) is a false positive (rejecting a true null). Type II error ($eta$) is a false negative (failing to reject a false null). Power is $1 - eta$.
+- **Regression Metrics:** $R^2$ represents the proportion of variance in the dependent variable explained by the independent variables ($0 \le R^2 \le 1$). Correlation does not imply causation.
+
+</TLDR>
+
+## Learning objectives
+
+- Select appropriate summary metrics (mean, median, trimmed mean) based on data skewness and tail outliers.
+- Apply the Empirical Rule and Z-scores to identify statistical anomalies and calculate distribution probabilities.
+- Formulate null and alternative hypotheses and interpret p-values in A/B tests and operational experiments.
+- Distinguish between Type I and Type II errors and explain business trade-offs in risk management.
+- Evaluate linear regression summaries ($R^2$, adjusted $R^2$, t-statistics, and p-values) for pricing and demand models.
+
+## Why this matters at PS
+
+At Preferred Square, analysts analyze commercial datasets that are rarely textbook bell curves. Customer revenue distributions in B2B SaaS are heavily right-skewed — where top 5% enterprise accounts generate 60% of Annual Recurring Revenue (ARR). Reporting a simple arithmetic average deal size misleads client executive teams on customer unit economics. Furthermore, when evaluating client marketing campaigns or supply chain pilot programs, analysts must determine whether a 4% margin uplift is statistically significant or merely sampling noise.
+
+## L0 Intuition
+
+Imagine you walk into a cafe with 10 people whose average annual salary is ₹12 Lakh. Suddenly, Mukesh Ambani walks into the cafe.
+
+- The **mean salary** in the room instantly surges to ₹500 Crore. If a financial analyst concludes "the average customer in this cafe is a billionaire," their business recommendation to sell ₹50 Lakh luxury watches will fail.
+- The **median salary** remains virtually unchanged at ₹12 Lakh, accurately reflecting the economic reality of 10 out of the 11 people in the room.
+- Statistical discipline prevents you from letting a single extreme data point distort entire corporate strategies.
+
+## L1 Mechanics
+
+### 1. Measures of Dispersion
+- **Sample Variance ($s^2$):**
+  $$s^2 = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}$$
+- **Sample Standard Deviation ($s$):**
+  $$s = \sqrt{s^2}$$
+- **Coefficient of Variation (CV):**
+  $$CV = \frac{s}{\bar{x}} \times 100$$
+  CV allows apples-to-apples risk comparison across assets with different price scales.
+
+### 2. Standardized Scores (Z-score)
+$$z = \frac{x - \mu}{\sigma}$$
+A Z-score indicates how many standard deviations an observation falls above or below the population mean. In a standard normal distribution, observations with $|z| > 3$ are typically flagged as statistical anomalies.
+
+### 3. Hypothesis Testing Framework
+1. **Formulate Hypotheses:**
+   - $H_0: \mu_{treatment} = \mu_{control}$ (no effect)
+   - $H_1: \mu_{treatment} \ne \mu_{control}$ (two-tailed) or $\mu_{treatment} > \mu_{control}$ (one-tailed)
+2. **Calculate Test Statistic ($t$ or $z$):**
+   $$t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}}}$$
+3. **Decision Rule:** Reject $H_0$ if $p < \alpha$ (typically $\alpha = 0.05$).
+
+### 4. Ordinary Least Squares (OLS) Regression
+$$y = \beta_0 + \beta_1 x + \epsilon$$
+- **$R^2$ (Coefficient of Determination):**
+  $$R^2 = 1 - \frac{SS_{res}}{SS_{tot}} = \frac{SS_{reg}}{SS_{tot}}$$
+- If $R^2 = 0.75$, 75% of the variation in $y$ is explained by the linear relationship with $x$.
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Mean vs Median under Skewness"
+  time="4 min"
+  difficulty="easy"
+>
+
+A boutique financial consultancy has 7 employees with the following annual compensation (in ₹ Lakh):
+`[10, 12, 12, 14, 15, 18, 98]`
+
+Calculate:
+1. The arithmetic mean compensation.
+2. The median compensation.
+3. The absolute difference between mean and median.
+
+**Step-by-step resolution:**
+1. Sum of salaries:
+   $$10 + 12 + 12 + 14 + 15 + 18 + 98 = 179$$
+   $$\text{Mean} = \frac{179}{7} \approx 25.5714 \text{ Lakh}$$
+2. Median:
+   Sorted array: `[10, 12, 12, 14, 15, 18, 98]`
+   With $n = 7$, median is the 4th element:
+   $$\text{Median} = 14.0 \text{ Lakh}$$
+3. Difference:
+   $$\text{Mean} - \text{Median} = 25.5714 - 14.0 = 11.5714 \text{ Lakh}$$
+
+The single partner salary (₹98 Lakh) inflates the arithmetic mean by over ₹11.57 Lakh above the median experience of the staff.
+
+<Result expr="14.0" value={14.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Empirical Rule Probability Calculation"
+  time="4 min"
+  difficulty="medium"
+>
+
+Daily trading volume for a mid-cap manufacturing stock is normally distributed with a mean ($\mu$) of 500,000 shares and a standard deviation ($\sigma$) of 50,000 shares.
+
+What is the expected percentage of trading days where volume falls between 450,000 shares and 600,000 shares?
+
+**Step-by-step resolution:**
+1. Determine Z-scores for the bounds:
+   $$z_{low} = \frac{450,000 - 500,000}{50,000} = -1.0$$
+   $$z_{high} = \frac{600,000 - 500,000}{50,000} = +2.0$$
+2. Recall normal distribution areas from Empirical Rule:
+   - Between $\mu$ and $\mu - 1\sigma$: $\frac{68.27\%}{2} = 34.135\%$
+   - Between $\mu$ and $\mu + 2\sigma$: $\frac{95.45\%}{2} = 47.725\%$
+3. Total percentage between $-1\sigma$ and $+2\sigma$:
+   $$\text{Percentage} = 34.135\% + 47.725\% = 81.86\%$$
+
+<Result expr="81.86" value={81.86} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Interpreting Regression R-Squared"
+  time="3 min"
+  difficulty="easy"
+>
+
+An analyst regresses weekly marketing ad spend ($x$) against retail store sales ($y$) across 52 weeks.
+The resulting regression output reports:
+- Total Sum of Squares ($SS_{tot}$): 500,000
+- Residual Sum of Squares ($SS_{res}$): 125,000
+
+Calculate the $R^2$ metric of this model (in percentage form, $0$ to $100\%$).
+
+**Step-by-step resolution:**
+1. Formula:
+   $$R^2 = 1 - \frac{SS_{res}}{SS_{tot}}$$
+2. Substitute values:
+   $$R^2 = 1 - \frac{125,000}{500,000} = 1 - 0.25 = 0.75$$
+3. Percentage form:
+   $$0.75 \times 100 = 75.0\%$$
+
+Thus, 75% of the total variance in weekly retail store sales is explained by marketing ad spend.
+
+<Result expr="75.0" value={75.0} />
+
+</WorkedExample>
+
+## Common mistakes
+
+| Failure Mode | Flawed Approach | Correct Analytical Practice |
+| :--- | :--- | :--- |
+| **Using Mean on Skewed Data** | Reporting arithmetic average revenue per user (ARPU) when 1% of whales generate 80% of revenue. | Report both median and interquartile range (IQR) alongside mean to highlight skewness. |
+| **P-value Misinterpretation** | Claiming that $p = 0.03$ means "there is a 97% probability that the alternative hypothesis is true". | A p-value is the probability of observing data at least as extreme under the assumption that $H_0$ is true. |
+| **Confusing Correlation with Causation** | Assuming high $R^2$ proves that $x$ causes $y$. | Check for omitted variable bias, reverse causality, and confounding economic factors. |
+| **Sample Size Neglect in A/B Testing** | Declaring a conversion rate win after 30 visitors because $p < 0.05$. | Ensure minimum sample size powered to detect minimum detectable effect (MDE) before running hypothesis tests. |
+
+## Practice questions
+
+<PracticeSet lesson="m8-stats-for-analysts" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m8-stats-for-analysts" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m8-stats-for-analysts" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "khan-stats", note: "Interactive modules on hypothesis testing, p-values, and linear regression." },
+  { link: "pandas-docs", note: "Using DataFrame.describe(), quantile(), and scipy.stats in Python." }
+]} />

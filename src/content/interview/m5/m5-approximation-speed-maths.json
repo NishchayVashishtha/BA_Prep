@@ -1,0 +1,74 @@
+{
+  "lesson": "m5-approximation-speed-maths",
+  "module": "m5",
+  "questions": [
+    {
+      "id": "m5-approximation-speed-maths-i01",
+      "category": "technical",
+      "priority": "P0",
+      "question": "How do you perform rapid back-of-the-envelope calculations under pressure in front of a client or interviewer?",
+      "whatInterviewerIsTesting": "Poise, estimation techniques, and transparent communication of assumptions.",
+      "modelAnswer": "I never stare silently at the paper doing tedious long division. I narrate my rounding logic out loud. First, I identify the order of magnitude — is this in Crores or Lakhs? Second, I round messy numbers to the nearest friendly benchmark (e.g. 19.4% becomes 20%, 365 days becomes 360 or 52 weeks). Third, I apply reciprocal fractions (e.g., dividing by 7 is multiplying by 14.3%). Finally, I state the direction of my bias: 'Since I rounded costs up from ₹18.2 to ₹20.0, our actual profit margin will be approximately 5-8% higher than this conservative ₹42 Crore baseline.' This demonstrates commercial judgment and numerical mastery.",
+      "followUps": [
+        {
+          "q": "What if the client demands exact numbers?",
+          "a": "I provide the immediate mental estimate to guide the strategic discussion, and follow up within 5 minutes with the exact model printout."
+        }
+      ],
+      "commonMistakes": [
+        "Freezing in silence while performing scratch paper arithmetic."
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-i02",
+      "category": "case",
+      "priority": "P0",
+      "question": "Estimate the annual market size of men's formal shirts sold in Tier-1 Indian cities in 30 seconds.",
+      "whatInterviewerIsTesting": "Top-down market sizing, round number mental arithmetic, and logical segmentation.",
+      "modelAnswer": "Tier-1 Indian cities have roughly 40 million population. Assuming 50% are male gives 20 million. The working-age adult cohort (ages 20-60) is approximately 60%, or 12 million men. Assuming 40% work in corporate or formal environments gives ~5 million formal shirt buyers. Each buyer purchases an average of 3 shirts per year at an average retail price of ₹1,200. 5 million men * 3 shirts = 15 million shirts per year. 15 million * ₹1,200 = ₹1,800 Crore annual market size.",
+      "followUps": [
+        {
+          "q": "How would you sanity check this number?",
+          "a": "Benchmark against top Indian apparel brands: if Louis Philippe, Van Heusen, and Raymond collectively generate ~₹4,000 Cr in domestic formalwear, an ₹1,800 Cr pure-shirt Tier-1 segment is highly credible."
+        }
+      ],
+      "commonMistakes": [
+        "Getting lost in decimal percentages or taking 3 minutes to calculate."
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-i03",
+      "category": "technical",
+      "priority": "P0",
+      "question": "How do you use units digits and digital sums to eliminate wrong options in a 60-second aptitude question?",
+      "whatInterviewerIsTesting": "Test-taking efficiency and computational shortcuts.",
+      "modelAnswer": "Before calculating, I scan the answer options' last digits. If I need to compute 483 * 727, the units digit must be 3 * 7 = 21, so it must end in 1. If only one option ends in 1, I select it immediately without multiplying. If multiple options end in 1, I use digital sums (casting out nines). The digital sum of 483 is 4+8+3=15 -> 1+5=6. For 727, 7+2+7=16 -> 1+6=7. Product digital sum is 6*7=42 -> 4+2=6. The correct answer must have a digital sum of 6. This filters out 3 out of 4 options in under 15 seconds.",
+      "followUps": [
+        {
+          "q": "When does digital sum check fail?",
+          "a": "Digital sums cannot detect transposition of digits (e.g. 54 vs 45) or errors differing by multiples of 9."
+        }
+      ],
+      "commonMistakes": [
+        "Doing full multiplication without looking at answer options."
+      ]
+    },
+    {
+      "id": "m5-approximation-speed-maths-i04",
+      "category": "fit",
+      "priority": "P0",
+      "question": "Why is mental math still essential for a Business Analyst when Excel and Python exist?",
+      "whatInterviewerIsTesting": "Understanding of error detection, intuition, and executive communication.",
+      "modelAnswer": "Excel and Python are powerful calculators, but they suffer from 'garbage in, garbage out'. If an analyst accidentally links the wrong cell or uses an inverted formula, software will calculate the wrong number to 10 decimal places with complete confidence. Mental math is the analyst's real-time sanity detector: if the model outputs an EBITDA margin of 85% or an IRR of 120%, strong mental arithmetic immediately triggers an alarm that a formula is broken. Furthermore, in live executive meetings with CXOs, you cannot say 'let me write a Python script' when asked what a 10% price drop does to cash flow. Mental agility builds trust.",
+      "followUps": [
+        {
+          "q": "Give an example of a sanity check you run automatically.",
+          "a": "Checking that Free Cash Flow is lower than EBITDA, or verifying that Net Working Capital change is proportional to revenue growth."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming mental math is obsolete because computers do all calculations."
+      ]
+    }
+  ]
+}

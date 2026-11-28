@@ -1,0 +1,57 @@
+{
+  "lesson": "m8-kpi-design",
+  "module": "m8",
+  "questions": [
+    {
+      "id": "m8-kpi-design-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Walk me through how you would evaluate whether a fast-growing D2C startup's unit economics are sustainable.",
+      "whatInterviewerIsTesting": "Ability to break down unit economics beyond marketing claims and uncover true cash margins.",
+      "modelAnswer": "I analyze the unit economics on a per-order and per-customer cohort basis. First, I isolate Paid CAC from Blended CAC: if the company acquired 10,000 customers but 7,000 came from organic brand search, blending them masks an expensive ₹1,500 Paid CAC as ₹450. Second, I look at Contribution Margin 2 (CM2): Revenue minus COGS, payment gateway fees (2%), pick-and-pack logistics, and return/refund allowances (often 20-30% in Indian e-commerce). Third, I check repeat purchase behavior: does CM2 on the initial order cover the CAC? In most D2C models, initial orders are CM2-negative; profitability depends on 60-day and 180-day repeat reorder rates without paying incremental CAC. If the 90-day repeat cohort retention curve declines to zero, the company is merely buying top-line revenue at a structural cash loss.",
+      "followUps": [
+        {
+          "q": "What is the impact of Cash on Delivery (COD) on Indian D2C unit economics?",
+          "a": "COD incurs Return-to-Origin (RTO) rates of 20-30%, adding two-way shipping costs and inventory lockup that crushes CM2."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming high gross margins on paper equate to positive operating contribution without factoring in logistics and returns."
+      ]
+    },
+    {
+      "id": "m8-kpi-design-i02",
+      "category": "case",
+      "priority": "P1",
+      "question": "A SaaS target company claims an LTV/CAC ratio of 8.0x, but its cash balance is rapidly dwindling. What could explain this paradox?",
+      "whatInterviewerIsTesting": "Commercial skepticism, working capital lag, churn calculation errors, and cost exclusions.",
+      "modelAnswer": "An 8x LTV/CAC paired with dwindling cash usually points to four common accounting or operational traps: First, CAC Payback lag: if LTV is high but CAC payback takes 24 to 36 months, fast customer acquisition requires massive upfront sales cash outlays that drain working capital long before cumulative subscription cash arrives. Second, CAC under-reporting: management may have excluded sales executive salaries, onboarding customer success teams, or software tooling, artificially deflating CAC. Third, Churn understated via early cohorts: using an annual churn rate of 5% based on enterprise clients while rapid growth is driven by SME customers with 30% churn inflates calculated LTV. Fourth, Revenue LTV instead of Margin LTV: forgetting to multiply by gross margin overstates LTV by 20% to 40%. At Preferred Square, I would audit the cash flow statement to verify actual cash collection timelines against model assumptions.",
+      "followUps": [
+        {
+          "q": "How would you quickly verify their churn assumption?",
+          "a": "Review monthly cohort retention tables (heatmaps) across the last 12 months rather than relying on an annualized blended churn rate."
+        }
+      ],
+      "commonMistakes": [
+        "Accepting the 8.0x ratio at face value and assuming cash flow problems must be due to unrelated administrative expenses."
+      ]
+    },
+    {
+      "id": "m8-kpi-design-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Why is Net Revenue Retention (NRR) considered the single most predictive metric of long-term enterprise software enterprise value?",
+      "whatInterviewerIsTesting": "Understanding compound organic growth, customer lock-in, and valuation multiples.",
+      "modelAnswer": "NRR reflects the inherent product-market fit, pricing power, and customer expansion of a software platform. When a company achieves an NRR of 120%, its installed base of customers generates 20% net revenue growth year-over-year even if the company freezes its entire sales and marketing team and acquires zero new logos. This creates a compounding revenue floor that massively lowers Customer Acquisition Cost as a percentage of revenue over time. In public markets and M&A diligence, enterprise SaaS companies with NRR > 125% trade at significant valuation premiums (often 2x to 3x higher EV/ARR multiples) because their growth is durable, capital-efficient, and less vulnerable to macroeconomic advertising cost shocks.",
+      "followUps": [
+        {
+          "q": "Can a company with 85% NRR survive long-term?",
+          "a": "At 85% NRR, the company loses 15% of its revenue annually and must constantly run on a marketing treadmill just to stay flat."
+        }
+      ],
+      "commonMistakes": [
+        "Focusing solely on top-line new customer acquisition speed while ignoring existing customer cohort decay."
+      ]
+    }
+  ]
+}

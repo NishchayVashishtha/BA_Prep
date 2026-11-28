@@ -1,0 +1,224 @@
+---
+id: m6-puzzles
+module: m6
+title: "Puzzles: Grids, Ordering & Scheduling"
+priority: P0
+estMinutes: 35
+prerequisites: [m6-seating-arrangements]
+days: [11]
+jd: "Solve multi-variable constraint satisfaction and scheduling logic puzzles under assessment time limits"
+summary: "Visual constraint representation techniques (cross-grids, vertical ordering ladders, calendar schedules, flat-and-floor matrices), truth-teller and liar logic, and time-management skip heuristics for placement logical reasoning."
+---
+
+## TL;DR
+
+<TLDR>
+
+- Complex reasoning puzzles in business analyst online assessments test **Constraint Satisfaction**: mapping multiple entities (people, departments, floors, days, projects) to distinct slots without contradiction.
+- **The Golden Rule of Representation:** Never read a puzzle twice. Convert clues immediately into a structured visual format: **Cross-Grid Table** (for attribute matching), **Vertical Ladder** (for ranking/floors), or **Calendar Matrix** (for day/month scheduling).
+- **Floor-and-Flat Puzzles:** Draw a vertical stack of floors ($4, 3, 2, 1$) with columns for Flat A (West) and Flat B (East); note odd/even floors and directions immediately.
+- **Scheduling Puzzles:** Fix the immutable chronological spine (Monday through Sunday, or January through December) along the header row before placing flexible entities.
+- **Truth-Teller and Liar Puzzles:** Use **Proof by Contradiction**: assume Person A is telling the truth. Follow the logical implications; if a statement contradicts an established fact, the assumption is false.
+- **The 90-Second Skip Heuristic:** If a 5-question puzzle set has not unlocked its first concrete anchor within 90 seconds, flag it, skip, and secure individual standalone reasoning questions first.
+
+</TLDR>
+
+## Learning objectives
+
+- Select the optimal visual framework (Cross-Grid, Vertical Ladder, Calendar Matrix) based on puzzle structural cues.
+- Translate positive, negative, and conditional clues into standardized shorthand notation.
+- Solve Floor-and-Flat, Box Stacking, and Multi-Shift Scheduling constraint sets systematically.
+- Resolve Knights-and-Knaves (Truth-Teller vs Liar) paradoxes using hypothesis testing.
+- Implement strict time management and skip policies during high-pressure placement tests.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts deal with complex multi-stakeholder scheduling, resource allocation, and project governance under tight deadlines. A client engagement might require sequencing 6 audit phases across 4 operational teams subject to regulatory blackouts and executive availability. Puzzles in assessment tests measure your cognitive capacity to hold multiple constraints simultaneously, spot hidden bottlenecks, and deduce deterministic solutions without making unwarranted assumptions.
+
+## L0 Intuition
+
+Imagine you are a hotel concierge assigning 4 VIP guests (Aditi, Bharat, Chitra, Deep) to 4 rooms on different floors (1 to 4):
+
+- If the clue says *"Bharat stays on an even-numbered floor, but above Aditi"*, you don't guess rooms.
+- Even floors are 2 and 4. If Bharat is above Aditi, Bharat cannot be on Floor 1. If Bharat were on Floor 2, Aditi must be on Floor 1. If Bharat is on Floor 4, Aditi could be on 1, 2, or 3.
+- You place a tentative marker on Floor 2 and Floor 4, find the next clue connecting Aditi or Bharat, and eliminate the branch that hits a dead end.
+- Logical puzzle solving is tree search with immediate branch pruning.
+
+## L1 Mechanics
+
+### 1. Clue Shorthand & Visual Representation Rules
+
+| Puzzle Archetype | Visual Framework | Shorthand Notation |
+| :--- | :--- | :--- |
+| **Attribute Matching** (4 people, 4 cities, 4 cars) | Cross-Grid (Tick / Cross matrix) | $A \checkmark \text{Mumbai},\; B \times \text{Delhi}$ |
+| **Floor & Box Stacking** (8 boxes stacked vertically) | Vertical Column (Top 8 to Bottom 1) | $B > C$ (B is above C), $B = C + 2$ (2 floors above) |
+| **Day / Shift Scheduling** (7 days, 7 projects) | Calendar Timeline (Mon to Sun) | $\text{Proj}_X = \text{Wed}$, $\text{Proj}_Y \text{ immediately before } \text{Proj}_Z$ |
+| **Truth-Tellers & Liars** | Truth Table Matrix (T / F assignments) | If $A = T \implies B = F$; check consistency |
+
+### 2. Systematic 4-Step Solution Sequence
+1. **Draw the Immutable Base:** Draw the backbone that cannot move (Days of week, Floor numbers 1 to 8, or Hours of the day).
+2. **Lock Definite Clues First:** Fill in absolute anchors (e.g., *"Rahul visits Delhi on Thursday"*, *"Floor 3 is occupied by Neha"*).
+3. **Chain Relative & Negative Clues:** Connect clues that share entities with locked anchors; cross out invalid combinations.
+4. **Split Scenarios (Max 2 Cases):** If an entity has exactly two valid positions, fork into Case 1 and Case 2. One case will quickly violate a constraint and collapse.
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: 5-Day Project Scheduling" time="4 min" difficulty="medium">
+
+Five corporate analysts — P, Q, R, S, T — are scheduled to present their findings across five consecutive days from Monday to Friday:
+- Exactly one analyst presents each day.
+- R presents on Wednesday.
+- P presents on some day before R, but not on Monday.
+- S presents on some day after R.
+- T presents immediately after S.
+
+Determine who presents on Friday.
+
+**Step 1: Set up the chronological timeline**
+- Days: Monday, Tuesday, Wednesday, Thursday, Friday.
+
+**Step 2: Place definite anchors**
+- Wednesday = R.
+- P is before R, but not on Monday. Therefore, P must present on Tuesday.
+- Remaining days: Monday, Thursday, Friday. Remaining analysts: Q, S, T.
+
+**Step 3: Evaluate remaining conditions**
+- S presents after R (Thursday or Friday).
+- T presents immediately after S ($S, T$ consecutive pair).
+- The only available consecutive slot after Wednesday is Thursday (S) and Friday (T).
+- Monday must therefore be filled by Q.
+
+**Step 4: Conclude**
+- Schedule: Mon: Q, Tue: P, Wed: R, Thu: S, Fri: T.
+- Analyst presenting on Friday is T.
+<Result expr="len(['Q', 'P', 'R', 'S', 'T'])" value={5} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: 4-Floor Box Stacking Puzzle" time="4 min" difficulty="easy">
+
+Four inventory boxes — Alpha, Beta, Gamma, Delta — are stacked vertically in a warehouse numbered 1 (bottom) to 4 (top):
+- Box Beta is kept on an odd-numbered floor.
+- Box Alpha is kept immediately above Box Beta.
+- Box Delta is not on Floor 4.
+
+Identify which box is placed on Floor 4.
+
+**Step 1: Analyze odd floors for Beta**
+- Odd floors are 1 and 3.
+
+**Step 2: Test positions for Beta**
+- If Beta is on Floor 3: Alpha is immediately above Beta, so Alpha is on Floor 4.
+- Remaining boxes: Gamma and Delta on Floors 1 and 2.
+- Since Delta is not on Floor 4, Delta on Floor 1 or 2 is completely valid.
+- What if Beta were on Floor 1? Alpha would be on Floor 2. Then Gamma and Delta would occupy Floors 3 and 4. If Delta cannot be on Floor 4, Gamma would be on Floor 4, Delta on Floor 3.
+- Both cases are valid unless specified! If Gamma is on Floor 1, then Beta is on Floor 3, Alpha on Floor 4.
+- Top box on Floor 4 in Case 1 is Alpha.
+<Result expr="4" value={4} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Truth-Teller and Liar Paradox" time="4 min" difficulty="medium">
+
+Three suspects — A, B, and C — are questioned about a security breach. Exactly ONE of them is a Truth-Teller (always speaks truth), and the other TWO are Liars (always lie):
+- Person A says: *"Person B is a liar."*
+- Person B says: *"Person C is a liar."*
+- Person C says: *"Both A and B are liars."*
+
+Who is the sole Truth-Teller?
+
+**Step 1: Hypothesis 1 — Assume A is Truth-Teller**
+- If A is Truth-Teller: A's statement is TRUE $\implies$ B is indeed a Liar.
+- If B is a Liar: B's statement (*"C is a liar"*) is FALSE $\implies$ C must be a Truth-Teller.
+- Contradiction! We now have two Truth-Tellers (A and C), but the problem states exactly ONE is a Truth-Teller. Hypothesis 1 is FALSE.
+
+**Step 2: Hypothesis 2 — Assume B is Truth-Teller**
+- If B is Truth-Teller: B's statement is TRUE $\implies$ C is a Liar.
+- Since B is the sole Truth-Teller, A must be a Liar.
+- Check A's statement: A says *"B is a liar"*. Since B is Truth-Teller, A's statement is FALSE (consistent with A being a Liar!).
+- Check C's statement: C says *"Both A and B are liars"*. Since B is a Truth-Teller, C's statement is FALSE (consistent with C being a Liar!).
+- Perfectly consistent! Exactly one Truth-Teller (B) and two Liars (A and C).
+
+**Step 3: Conclude**
+- The sole Truth-Teller is Person B.
+<Result expr="2" value={2} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Circular 6-Person Team Department Assignment" time="4 min" difficulty="medium">
+
+Six team leads — U, V, W, X, Y, Z — sit around a circular table facing the center.
+- Exactly 2 leads are from Finance, 2 from Tech, and 2 from Operations.
+- No two leads from the same department sit adjacent to each other.
+- U (Finance) sits opposite X (Finance).
+- V (Tech) sits immediately to the right of U.
+
+What department is the person sitting immediately to the left of U from?
+
+**Step 1: Circular layout with 6 seats (1 to 6 clockwise)**
+- Seat 1: U (Finance).
+- Seat 4 (opposite U): X (Finance).
+- The remaining 4 seats (Seats 2, 3, 5, 6) must alternate departments because no two of the same department sit together.
+
+**Step 2: Place V**
+- Seat 2 (immediate right of U): V (Tech).
+- Since no two Tech leads sit together, Seat 3 must be Operations, Seat 5 must be Tech, and Seat 6 must be Operations.
+
+**Step 3: Identify Seat 6 (immediate left of U)**
+- Seat 6 is occupied by an Operations lead.
+- The person immediately to the left of U is from Operations.
+<Result expr="6" value={6} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 5: 90-Second Skip Assessment Heuristic" time="3 min" difficulty="easy">
+
+In a 45-minute placement assessment with 40 questions, a candidate encounters a 5-question puzzle set based on 8 people, 8 bank branches, and 8 car colors with 12 nested negative clues.
+The candidate spends 90 seconds reading clues and cannot establish a single concrete anchor.
+
+What is the optimal tactical decision?
+
+**Decision Analysis:**
+- Time elapsed: 1.5 minutes.
+- Remaining questions in section: 35 questions.
+- Average time available per question: $(45 - 1.5) / 35 = 43.5 / 35 = 1.24\text{ minutes (74 seconds)}$.
+- Solving a 3-variable grid puzzle without an anchor takes 6–8 minutes with high probability of error.
+- **Verdict:** Flag and SKIP immediately. Secure 10 straightforward syllogisms, blood relation, and series questions in the next 8 minutes, returning to the puzzle only if reserve time permits.
+<Result expr="round(43.5 / 35 * 60, 0)" value={75} />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Starting Without an Immutable Spine:** Drawing arbitrary bubbles or floating names instead of fixing a rigid 1-to-8 floor or Mon-to-Sun grid.
+- **Mixing Up Left and Right in Seating:** Forgetting that when a person faces the center of a circle, 'to their right' is counter-clockwise, and 'to their left' is clockwise.
+- **Forcing Single-Case Solutions:** Refusing to draw two parallel scenario tracks when a clue forks into two distinct valid states. Splitting into Case A and Case B takes 20 seconds and solves the puzzle 3x faster.
+- **Ignoring Negative Clues:** Forgetting that *"P is not from Delhi"* is as valuable as a positive assignment because it eliminates P from the Delhi column in the grid.
+- **The Sunk Cost Trap:** Spending 5 minutes on a stubborn puzzle and refusing to skip because *"I have already invested 3 minutes in it"*.
+
+## Practice questions
+
+<PracticeSet lesson="m6-puzzles" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m6-puzzles" />
+
+## L3 Interview angle
+
+In case rounds or technical interviews at Preferred Square, interviewers use logic puzzles to evaluate your structured communication under ambiguity:
+
+1. **State Your Framework Out Loud:** *"I will structure this scheduling problem by fixing the 5 days of the week on the horizontal axis and placing definite constraints first."*
+2. **Articulate Branch Pruning:** *"Clue 3 creates two possible positions for Analyst R. In Scenario A, R on Tuesday forces a contradiction with Clue 5 because no slot remains for the tech team. Therefore, Scenario A collapses, leaving Scenario B as the unique valid solution."*
+3. **Summarize Cleanly:** Conclude by reading the completed matrix top to bottom with zero hesitation.
+
+<InterviewAngle lesson="m6-puzzles" />
+
+## Further reading
+
+Deepen your puzzle solving and deductive constraint reasoning with these resources:
+
+<FurtherReading items={[
+  { link: "khan-stats", note: "Logical Deduction and Constraint Satisfaction" },
+  { link: "case-interview-vc", note: "Structured Problem Breakdown and Decision Trees" }
+]} />

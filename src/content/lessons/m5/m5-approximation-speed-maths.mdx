@@ -1,0 +1,193 @@
+---
+id: m5-approximation-speed-maths
+module: m5
+title: "Approximation & Speed Maths"
+priority: P0
+estMinutes: 35
+prerequisites: [m5-percentages]
+days: [9]
+jd: "Perform rapid mental arithmetic and high-tolerance numerical approximations under tight assessment time constraints"
+summary: "Speed calculation techniques for aptitude tests: reciprocal percentages, near-100 base multiplication, squaring tricks, root linearization, option-spread tolerance heuristics, and rapid sanity-checking routines."
+---
+
+## TL;DR
+
+<TLDR>
+
+- In business analyst online assessments, calculations must take **under 30 seconds**; doing long division on scratch paper guarantees running out of time.
+- **The Reciprocal Table:** Memorize fractions $1/2$ to $1/20$ and their percentage values ($1/6 = 16.67\%$, $1/7 = 14.28\%$, $1/8 = 12.5\%$, $1/9 = 11.11\%$, $1/12 = 8.33\%$, $1/16 = 6.25\%$).
+- **Near-100 base multiplication:** $(100 + a)(100 + b) = (100 + a + b) \times 100 + ab$. For example, $104 \times 107 = (104 + 7) \times 100 + 28 = 11,128$.
+- **Squaring numbers ending in 5:** To square $(10n + 5)$, calculate $n(n+1)$ followed by $25$. For example, $65^2 = (6 \times 7)\text{ and }25 = 4,225$.
+- **Square root linearization:** $\sqrt{x + \Delta x} \approx \sqrt{x} + \frac{\Delta x}{2\sqrt{x}}$. For example, $\sqrt{51} \approx \sqrt{49} + \frac{2}{2 \times 7} = 7 + 0.143 = 7.143$.
+- **Option-Spread Tolerance Rule:** Check the spread between answer choices first. If options differ by $> 5\%$, round aggressively to 2 significant digits. If options differ by $< 1\%$, use exact units-digit or digital sum analysis.
+
+</TLDR>
+
+## Learning objectives
+
+- Master instant recall of squares (1–30), cubes (1–15), multiplication tables (1–20), and reciprocals (1/2–1/20).
+- Apply Vedic near-base and split-multiplication shortcuts for 2-digit and 3-digit products.
+- Linearize square roots and cube roots for rapid estimates without calculator tools.
+- Assess answer option spreads to determine the optimal rounding tolerance.
+- Execute rapid sanity checks using units-digit and digital-sum filtering.
+
+## Why this matters at PS
+
+At Preferred Square, online aptitude tests (such as Mercer Mettl, SHL, or proprietary quantitative filters) give you 50 questions in 60 minutes. Candidates who calculate $4,892 / 68$ by long-hand pencil division will attempt only 25 questions and fail. Elite analysts immediately see $4,900 / 70 = 70$, recognize the true answer is slightly higher ($71.9$), and select the correct option in 8 seconds. In client meetings, rapid mental math establishes quantitative authority when sizing revenue opportunities live.
+
+## L0 Intuition
+
+Think of speed maths like navigating a city using highway exits rather than counting every individual lamppost:
+
+- If you need to multiply $48 \times 25$, an amateur writes two lines of vertical multiplication.
+- A speed analyst divides by 4 and adds two zeros: $48 / 4 = 12 \implies 1,200$.
+- If you need to compute $15\%$ of ₹840, you don't multiply $840 \times 0.15$. You take $10\%$ (₹84) and add half of it ($₹42$) to get ₹126 instantly.
+
+Calculations are decomposed into friendly, round building blocks.
+
+## L1 Mechanics
+
+### 1. Essential Reciprocals & Percentage Equivalents
+
+| Fraction | Decimal | Percentage | Common Application |
+| :--- | :--- | :--- | :--- |
+| **1/6** | 0.1667 | 16.67% | Sales tax, inventory holding cost |
+| **1/7** | 0.1428 | 14.28% | Weekly cycle conversion (7 days) |
+| **1/8** | 0.1250 | 12.50% | Quarterly half-year rates |
+| **1/9** | 0.1111 | 11.11% | Surcharge increments |
+| **1/11** | 0.0909 | 9.09% | Reverse markup on 10% discount |
+| **1/12** | 0.0833 | 8.33% | Monthly interest from annual APR |
+| **1/14** | 0.0714 | 7.14% | Fortnightly conversions |
+| **1/16** | 0.0625 | 6.25% | Basis point scales |
+
+### 2. Base-100 Multiplication
+For numbers near 100:
+$$(100 + a)(100 + b) = 100(100 + a + b) + ab$$
+$$(100 - a)(100 - b) = 100(100 - a - b) + ab$$
+
+Example:
+$$96 \times 94 = (100 - 4)(100 - 6) = 100(100 - 10) + (-4)(-6) = 9,000 + 24 = 9,024$$
+
+### 3. Root Linearization Formula
+$$\sqrt{A} = \sqrt{S^2 + D} \approx S + \frac{D}{2S}$$
+where $S^2$ is the nearest perfect square and $D = A - S^2$.
+
+Example: $\sqrt{85} = \sqrt{81 + 4} \approx 9 + \frac{4}{2 \times 9} = 9 + \frac{4}{18} = 9 + 0.222 = 9.222$.
+Exact value: $\sqrt{85} \approx 9.2195$ (error is under $0.03\%$!).
+
+### 4. Splitting Numbers for Multiplication
+- Multiply by 25: Divide by 4, multiply by 100 ($68 \times 25 = 17 \times 100 = 1,700$).
+- Multiply by 125: Divide by 8, multiply by 1,000 ($48 \times 125 = 6 \times 1,000 = 6,000$).
+- Multiply by 11: Write outer digits, insert sum of adjacent digits ($35 \times 11 = 3\,[3+5]\,5 = 385$).
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Near-Base Multiplication" time="3 min" difficulty="easy">
+
+Compute $108 \times 106$ using near-100 base arithmetic.
+
+**Step 1: Identify deviations from base 100**
+- $a = +8$, $b = +6$.
+
+**Step 2: Combine base and cross-sum**
+- Leading part: $100 + a + b = 100 + 8 + 6 = 114$.
+- Trailing part: $a \times b = 8 \times 6 = 48$.
+- Combined result: $11,448$.
+<Result expr="108 * 106" value={11448} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: Squaring Numbers Ending in 5" time="2 min" difficulty="easy">
+
+Find the square of 85.
+
+**Step 1: Identify tens digit $n$**
+- $n = 8$, next consecutive integer is $n + 1 = 9$.
+
+**Step 2: Multiply and append 25**
+- Leading part: $8 \times 9 = 72$.
+- Trailing part: $25$.
+- Result: $7,225$.
+<Result expr="85**2" value={7225} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Square Root Linearization" time="3 min" difficulty="medium">
+
+Estimate the value of $\sqrt{148}$ without a calculator (round to 2 decimal places).
+
+**Step 1: Identify nearest perfect square**
+- Nearest square $S^2 = 144$ ($S = 12$).
+- Remainder $D = 148 - 144 = +4$.
+
+**Step 2: Apply linearization formula**
+$$\sqrt{148} \approx 12 + \frac{4}{2 \times 12} = 12 + \frac{4}{24} = 12 + \frac{1}{6} = 12 + 0.167 = 12.17$$
+<Result expr="round(12 + 4 / 24, 2)" value={12.17} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Rapid Fraction & Percentage Estimation" time="3 min" difficulty="medium">
+
+A financial analyst needs to estimate the margin realization:
+$$\text{Margin} = \frac{1,438}{8,620}$$
+Calculate the approximate percentage using reciprocal benchmarks.
+
+**Step 1: Round to 3 significant figures**
+$$\frac{1,438}{8,620} \approx \frac{1,440}{8,640}$$
+
+**Step 2: Recognize reciprocal ratio**
+$$1,440 \times 6 = 8,640 \implies \frac{1,440}{8,640} = \frac{1}{6}$$
+$$\frac{1}{6} = 16.67\%$$
+<Result expr="round((1438 / 8620) * 100, 2)" value={16.68} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 5: High-Speed Multiplication by 125" time="2 min" difficulty="easy">
+
+Evaluate $72 \times 125$ mentally.
+
+**Step 1: Transform 125 into $(1,000 / 8)$**
+$$72 \times 125 = 72 \times \frac{1,000}{8}$$
+
+**Step 2: Divide by 8 and scale**
+$$72 / 8 = 9$$
+$$9 \times 1,000 = 9,000$$
+<Result expr="72 * 125" value={9000} />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Over-Precision When Options Are Wide:** Spending 60 seconds calculating $4,382 / 18.2 = 240.769$ when options are 180, 240, 310, 420. A 3-second estimate ($4,400 / 18 pprox 240$) is all you need.
+- **Ignoring Units-Digit Verification:** Multiplying $37 \times 43$ and picking an option ending in 5. The units digit must be $7 \times 3 = 21$ (ends in 1).
+- **Misapplying Linearization for Large Deviations:** Trying to estimate $\sqrt{78}$ from $\sqrt{49}$ (deviation of 29) instead of $\sqrt{81}$ (deviation of -3). Always pick the closest square.
+- **Forgetting Trailing Zeros in Base Multiplication:** Computing $102 \times 103$ as $1056$ instead of $10,506$ because $2 \times 3 = 6$ requires a 2-digit slot ($06$).
+
+## Practice questions
+
+<PracticeSet lesson="m5-approximation-speed-maths" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m5-approximation-speed-maths" />
+
+## L3 Interview angle
+
+In technical interviews at Preferred Square, partners frequently ask back-of-the-envelope estimation questions: *"If an Indian hospital has 400 beds at 75% occupancy with average revenue of ₹18,000 per bed-day, what is its approximate annual revenue?"*
+
+Deliver the calculation cleanly using speed benchmarks:
+1. **Compute Occupied Bed-Days:** $400 \times 0.75 = 300\text{ occupied beds}$.
+2. **Annualize Days:** $300 \times 365 = 300 \times (300 + 65) \approx 109,500\text{ bed-days per year}$.
+3. **Multiply by Daily Rate:** $110,000 \times ₹18,000 = ₹198\text{ Crore}$.
+4. **State the Result with Confidence in 15 seconds:** *"The hospital generates approximately ₹195 to ₹200 Crore in annual revenue."*
+
+<InterviewAngle lesson="m5-approximation-speed-maths" />
+
+## Further reading
+
+Master mental math, fast approximations, and speed heuristics with these guides:
+
+<FurtherReading items={[
+  { link: "khan-stats", note: "Mental Arithmetic and Numerical Foundations" },
+  { link: "zerodha-varsity", note: "Quantitative Problem-Solving Techniques" }
+]} />

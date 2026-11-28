@@ -1,0 +1,525 @@
+{
+  "lesson": "m6-analytical-reasoning",
+  "module": "m6",
+  "practice": [
+    {
+      "id": "m6-analytical-reasoning-p01",
+      "module": "m6",
+      "topic": "assumptions",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Statement: 'The state government has banned single-use plastic carry bags with immediate effect to curb urban waterlogging during monsoons.' Which assumption is implicit?",
+      "options": [
+        "Single-use plastic carry bags contribute significantly to choking municipal drainage systems.",
+        "Citizens will stop purchasing groceries from open-air markets.",
+        "Paper bag manufacturing capacity has doubled overnight.",
+        "Waterlogging is solely caused by plastic waste."
+      ],
+      "correctIndex": 0,
+      "hint": "Negate the connection between plastic carry bags and drainage clogging.",
+      "solutionSteps": [
+        "Premise: Ban plastic bags to curb urban waterlogging.",
+        "Negation of Option 1: Plastic bags do NOT contribute to drainage clogging. If so, banning them to prevent waterlogging is pointless. Thus, Option 1 is implicit.",
+        "Options 2, 3, and 4 are extreme or irrelevant."
+      ],
+      "commonMistake": "Selecting extreme assumptions containing 'solely' or unrelated supply chain claims.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "assumptions",
+        "negation-test"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-p02",
+      "module": "m6",
+      "topic": "inference",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Statement: 'All listed commercial banks in India are subject to RBI Cash Reserve Ratio (CRR) mandates. Bank ABC is a listed commercial bank in India.' What must be inferred?",
+      "options": [
+        "Bank ABC holds exactly 4.5% of its deposits in cash with RBI.",
+        "Bank ABC is subject to RBI CRR mandates.",
+        "Bank ABC is the most profitable commercial bank in India.",
+        "Unlisted banks are exempt from all RBI regulations."
+      ],
+      "correctIndex": 1,
+      "hint": "Classic syllogistic deduction: All X have Y. A is X.",
+      "solutionSteps": [
+        "Premise 1: All listed commercial banks in India -> subject to CRR.",
+        "Premise 2: Bank ABC -> listed commercial bank in India.",
+        "Conclusion: Bank ABC must be subject to CRR mandates.",
+        "Other options introduce unstated rates (4.5%), profitability claims, or rules for unlisted banks."
+      ],
+      "commonMistake": "Importing actual current real-world CRR percentages into the logical deduction.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "deduction",
+        "inference"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-p03",
+      "module": "m6",
+      "topic": "arguments",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Statement: 'Should companies allow remote work for software developers permanently?' Argument I: 'Yes, because remote flexibility reduces office real estate overhead and widens the talent pool.' Argument II: 'No, because working from home makes employees lazy.' Which argument is strong?",
+      "options": [
+        "Only Argument I is strong",
+        "Only Argument II is strong",
+        "Both arguments are strong",
+        "Neither argument is strong"
+      ],
+      "correctIndex": 0,
+      "hint": "Look for economic substance and verifiable business trade-offs versus sweeping subjective stereotypes.",
+      "solutionSteps": [
+        "Argument I cites concrete cost factors (real estate overhead) and recruiting reach (talent pool) -> Strong.",
+        "Argument II makes an unverified, derogatory generalization ('makes employees lazy') without objective empirical basis -> Weak.",
+        "Therefore, only Argument I is strong."
+      ],
+      "commonMistake": "Treating emotional or personal workplace opinions as logically strong arguments.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": [
+        "arguments",
+        "business-logic"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-p04",
+      "module": "m6",
+      "topic": "course-of-action",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Problem: 'A quick-commerce company notices delivery rider accidents have risen 25% following the launch of a 10-minute delivery guarantee.' Course of Action I: 'Immediately suspend all delivery operations permanently.' Course of Action II: 'Re-evaluate route algorithmic dispatch times and remove punitive penalties for delayed delivery.' Which action is appropriate?",
+      "options": [
+        "Only Course of Action I",
+        "Only Course of Action II",
+        "Both I and II",
+        "Neither I nor II"
+      ],
+      "correctIndex": 1,
+      "hint": "Proportionality test: Does the action solve the root cause without killing the company?",
+      "solutionSteps": [
+        "Action I is disproportionate and economically destructive (shuts down the entire enterprise).",
+        "Action II addresses the behavioral incentive driving speeding (algorithmic dispatch and punitive penalties) while keeping operations running.",
+        "Thus, only Action II is a viable course of action."
+      ],
+      "commonMistake": "Approving extreme nuclear options that eliminate the business entirely.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "course-of-action",
+        "feasibility"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-p05",
+      "module": "m6",
+      "topic": "assumptions",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Statement: 'By investing ₹50 Crore in solar rooftop installations across its manufacturing plants, Apex Textiles will reduce its energy bills by 30% over the next 5 years.' Which of the following is an essential assumption?",
+      "options": [
+        "Grid electricity tariffs will drop to zero in the next 5 years.",
+        "Solar panel output and daylight hours across the plants will generate sufficient power to offset 30% of energy consumption.",
+        "Apex Textiles will become the largest textile exporter in India.",
+        "The government will subsidize 100% of the ₹50 Crore capital expenditure."
+      ],
+      "correctIndex": 1,
+      "hint": "Apply the negation test to power generation feasibility.",
+      "solutionSteps": [
+        "Negate Option 2: Solar installations will NOT generate enough electricity to offset 30% of power needs.",
+        "If negated, reducing energy bills by 30% becomes impossible. The claim collapses.",
+        "Hence, Option 2 is an essential implicit assumption."
+      ],
+      "commonMistake": "Assuming government subsidies or market leadership without textual evidence.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "assumptions",
+        "energy"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-p06",
+      "module": "m6",
+      "topic": "cause-and-effect",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Event A: 'Global crude oil prices spiked 40% due to geopolitical tensions in the Middle East.' Event B: 'Indian aviation companies raised domestic passenger airfares by 15%.' What is the relationship?",
+      "options": [
+        "Event A is the cause and Event B is its effect",
+        "Event B is the cause and Event A is its effect",
+        "Both are effects of independent causes",
+        "Both are independent causes with no connection"
+      ],
+      "correctIndex": 0,
+      "hint": "Aviation turbine fuel (ATF) accounts for 35-40% of an airline's operating expenses.",
+      "solutionSteps": [
+        "Global crude oil spikes directly increase Aviation Turbine Fuel (ATF) input costs.",
+        "Airlines pass on higher fuel costs to passengers via fuel surcharges and ticket price hikes.",
+        "Therefore, Event A is the cause and Event B is the direct economic effect."
+      ],
+      "commonMistake": "Treating macroeconomic input price shocks and consumer price adjustments as unrelated.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "cause-effect",
+        "macro"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-p07",
+      "module": "m6",
+      "topic": "inference",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Statement: 'In a sample of 500 fintech startups founded in Bangalore between 2020 and 2023, every startup that achieved operating profitability had a customer acquisition cost (CAC) payback period of under 8 months.' Which of the following CANNOT be inferred?",
+      "options": [
+        "No startup with a 14-month CAC payback period in the sample was operating profitable.",
+        "A CAC payback period under 8 months guarantees that a startup will become operating profitable.",
+        "Some startups in the sample achieved operating profitability.",
+        "CAC payback duration is correlated with profitability in this sample."
+      ],
+      "correctIndex": 1,
+      "hint": "A necessary condition is not a sufficient condition (Profit -> Payback < 8 months does not mean Payback < 8 months -> Profit).",
+      "solutionSteps": [
+        "Text states: Profitable -> Payback < 8 months (Payback < 8 is a necessary condition).",
+        "Option 2 asserts that Payback < 8 months is sufficient to guarantee profit. This is a classic converse error and cannot be inferred.",
+        "Option 1 is the contrapositive: Payback >= 8 -> Not Profitable (Valid).",
+        "Thus, Option 2 is the statement that CANNOT be inferred."
+      ],
+      "commonMistake": "Confusing necessary conditions with sufficient conditions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 50,
+      "tags": [
+        "logic",
+        "contrapositive"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-p08",
+      "module": "m6",
+      "topic": "arguments",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Statement: 'Should the central bank introduce strict loan-to-value caps on commercial real estate lending?' Argument I: 'Yes, to prevent speculative asset bubbles and protect the banking system from systemic default risks.' Argument II: 'No, because developers will feel offended.' Which argument is strong?",
+      "options": [
+        "Only Argument I is strong",
+        "Only Argument II is strong",
+        "Both arguments are strong",
+        "Neither argument is strong"
+      ],
+      "correctIndex": 0,
+      "hint": "Evaluate regulatory and financial stability objectives versus personal sentiment.",
+      "solutionSteps": [
+        "Argument I focuses on systemic financial stability and credit risk mitigation -> Strong.",
+        "Argument II cites subjective emotional offense of developers, which has zero prudential relevance -> Weak.",
+        "Hence, only Argument I is strong."
+      ],
+      "commonMistake": "Weighing emotional reactions equally against prudential banking regulations.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "banking",
+        "arguments"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-p09",
+      "module": "m6",
+      "topic": "course-of-action",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Statement: 'Customer service call wait times at an online brokerage surged from 45 seconds to 18 minutes on volatile market days, leading to heavy client dissatisfaction.' Which course of action is most appropriate?",
+      "options": [
+        "Deploy an automated AI voicebot for routine balance and order-status inquiries, reserving live human brokers for complex trading escalations.",
+        "Disconnect incoming phone lines on days when the Nifty fluctuates by more than 2%.",
+        "Tell clients to stop calling during market hours.",
+        "Fire all existing customer support agents immediately."
+      ],
+      "correctIndex": 0,
+      "hint": "Which action solves call queuing bottlenecks without abandoning customer service obligations?",
+      "solutionSteps": [
+        "Option 1 deflects standard high-volume low-complexity queries to automated channels, freeing human bandwidth for complex requests.",
+        "Options 2, 3, and 4 violate regulatory fiduciary norms and damage client trust irrevocably.",
+        "Therefore, Option 1 is the only sound course of action."
+      ],
+      "commonMistake": "Selecting reactive defensive actions that harm customer relationships.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "operations",
+        "course-of-action"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-p10",
+      "module": "m6",
+      "topic": "assumptions",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Statement: 'To improve employee productivity, Zenith Consulting has decided to sponsor annual gym memberships for all consultants.' What is the underlying assumption?",
+      "options": [
+        "Physical fitness and regular exercise positively impact workplace productivity and energy levels.",
+        "All employees currently suffer from severe health complications.",
+        "Gym memberships will replace annual performance bonus payouts.",
+        "Consultants will work 18 hours every day if they attend the gym."
+      ],
+      "correctIndex": 0,
+      "hint": "Apply the negation test to the link between fitness and workplace productivity.",
+      "solutionSteps": [
+        "Negate Option 1: Physical fitness and exercise do NOT impact workplace productivity.",
+        "If negated, sponsoring gym memberships specifically to improve productivity has no logical rationale.",
+        "Options 2, 3, and 4 make unwarranted extreme leaps."
+      ],
+      "commonMistake": "Assuming extreme unstated corporate motives like eliminating cash bonuses.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": [
+        "assumptions",
+        "hr"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m6-analytical-reasoning-q01",
+      "module": "m6",
+      "topic": "negation-test",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary diagnostic function of the Negation Test in critical reasoning?",
+      "options": [
+        "To determine whether an unstated assumption is strictly necessary for an argument's conclusion to hold",
+        "To disprove mathematical formulas in data interpretation",
+        "To prove that the author is lying intentionally",
+        "To calculate the probability of a market crash"
+      ],
+      "correctIndex": 0,
+      "hint": "If the negated assumption destroys the conclusion, the assumption is necessary.",
+      "solutionSteps": [
+        "The negation test isolates necessary implicit premises.",
+        "If negating a premise breaks the argument's logic, that premise is a load-bearing assumption."
+      ],
+      "commonMistake": "Thinking the negation test is used to prove factual truth rather than structural necessity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "negation-test",
+        "core-concept"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-q02",
+      "module": "m6",
+      "topic": "inferences",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which word in an answer option is most frequently a red flag for an invalid inference in analytical reasoning?",
+      "options": [
+        "Invariably (or Always)",
+        "Likely",
+        "May",
+        "Indicates"
+      ],
+      "correctIndex": 0,
+      "hint": "Absolute qualifiers require 100% airtight universal proof in the passage.",
+      "solutionSteps": [
+        "'Invariably' is an absolute universal claim.",
+        "Unless the passage states an absolute universal law, absolute words create ungrounded claims."
+      ],
+      "commonMistake": "Ignoring extreme qualifiers when scanning fast through multiple choice options.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "inferences",
+        "qualifiers"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-q03",
+      "module": "m6",
+      "topic": "arguments",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following defines a logically 'Weak' argument?",
+      "options": [
+        "An argument based on personal emotional bias, vague moralizing, or irrelevant analogies",
+        "An argument that cites audited financial statements",
+        "An argument that presents two sides of an economic trade-off",
+        "An argument backed by controlled empirical testing"
+      ],
+      "correctIndex": 0,
+      "hint": "Weak arguments lack objective causal grounding and rely on emotional rhetoric.",
+      "solutionSteps": [
+        "A weak argument fails to establish relevant causal linkage to the prompt's central premise.",
+        "Emotional appeals and unfounded generalizations represent classic weak arguments."
+      ],
+      "commonMistake": "Confusing passionate emotional rhetoric with analytical strength.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 25,
+      "tags": [
+        "arguments",
+        "fallacies"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-q04",
+      "module": "m6",
+      "topic": "contrapositive",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "If statement 'If Company X achieves EBITDA margin > 25%, it qualifies for low-cost debt financing' is true, which statement must also be true?",
+      "options": [
+        "If Company X does not qualify for low-cost debt financing, its EBITDA margin is not > 25%.",
+        "If Company X qualifies for low-cost debt financing, its EBITDA margin must be > 25%.",
+        "If Company X has EBITDA margin of 20%, it can never borrow debt.",
+        "Low-cost debt guarantees an EBITDA margin > 25%."
+      ],
+      "correctIndex": 0,
+      "hint": "The contrapositive of (P implies Q) is (~Q implies ~P).",
+      "solutionSteps": [
+        "P -> Q: (EBITDA > 25%) -> (Qualifies for low-cost debt).",
+        "The contrapositive ~Q -> ~P is logically equivalent: (Does not qualify) -> (EBITDA <= 25%).",
+        "Option 1 exactly mirrors the contrapositive rule."
+      ],
+      "commonMistake": "Selecting the converse (Q -> P), which is a formal logical fallacy.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "contrapositive",
+        "formal-logic"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-q05",
+      "module": "m6",
+      "topic": "course-of-action",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What are the two foundational criteria for evaluating a correct business Course of Action?",
+      "options": [
+        "Direct problem mitigation and operational feasibility without excessive collateral disruption",
+        "Maximum speed and aggressive cost cutting regardless of legal compliance",
+        "Public relations popularity and short-term stock price momentum",
+        "Unanimous approval by junior staff members"
+      ],
+      "correctIndex": 0,
+      "hint": "A viable business solution must actually solve the root problem and be realistically implementable.",
+      "solutionSteps": [
+        "Step 1: Direct root-cause alignment (does it alleviate the stated issue?).",
+        "Step 2: Proportional feasibility (can the company execute it without fatal side effects?)."
+      ],
+      "commonMistake": "Selecting sensational or retaliatory actions that ignore long-term corporate viability.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "course-of-action",
+        "framework"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-q06",
+      "module": "m6",
+      "topic": "fallacies",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An analyst claims: 'Consumer goods company Y saw revenue rise 15% after sponsoring a cricket tournament; therefore, sports sponsorship always delivers positive ROI.' What fallacy is this?",
+      "options": [
+        "False cause (Post hoc ergo propter hoc) and hasty generalization",
+        "Circular reasoning (Begging the question)",
+        "Ad hominem attack",
+        "Sunk cost fallacy"
+      ],
+      "correctIndex": 0,
+      "hint": "Correlation or sequential timing does not prove universal causal efficacy.",
+      "solutionSteps": [
+        "Assuming sequential occurrence proves causation is post hoc ergo propter hoc.",
+        "Extrapolating a single event into an 'always delivers' rule is hasty generalization."
+      ],
+      "commonMistake": "Confusing temporal correlation with universal causal proof.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "fallacies",
+        "causation"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-q07",
+      "module": "m6",
+      "topic": "syllogism-connection",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following statements represents an unstated value judgment rather than an objective inference?",
+      "options": [
+        "Company A is the best and most ethical firm in the retail industry.",
+        "Company A's reported revenues increased by 12% year-on-year.",
+        "Company A operates 45 retail stores across Maharashtra.",
+        "Company A employs 1,200 full-time staff members."
+      ],
+      "correctIndex": 0,
+      "hint": "'Best' and 'most ethical' are normative subjective opinions, not verifiable facts.",
+      "solutionSteps": [
+        "Revenues, store counts, and employee counts are audited quantitative facts.",
+        "'Best and most ethical' is a subjective value judgment that cannot be an objective inference without explicit defined criteria."
+      ],
+      "commonMistake": "Accepting corporate PR slogans as factual analytical inferences.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 25,
+      "tags": [
+        "subjectivity",
+        "inference"
+      ]
+    },
+    {
+      "id": "m6-analytical-reasoning-q08",
+      "module": "m6",
+      "topic": "assumption-scope",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When assessing whether an assumption is implicit, what must be done if the prompt does not mention price elasticity or market share?",
+      "options": [
+        "Reject any candidate assumption that depends critically on unmentioned market share dynamics unless strictly entailed",
+        "Assume market share is 50% by default",
+        "Look up actual real-world market share data on Google",
+        "Assume the largest company has monopoly power"
+      ],
+      "correctIndex": 0,
+      "hint": "Assessment boundaries are strictly limited to the text provided in the prompt.",
+      "solutionSteps": [
+        "Analytical reasoning questions are self-contained universes.",
+        "Assumptions that bring in unmentioned external economic concepts without logical textual foundation are invalid."
+      ],
+      "commonMistake": "Speculating on unmentioned industry factors and justifying them via personal background knowledge.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "scope",
+        "assumptions"
+      ]
+    }
+  ]
+}

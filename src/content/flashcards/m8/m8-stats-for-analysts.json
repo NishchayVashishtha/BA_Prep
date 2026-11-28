@@ -1,0 +1,70 @@
+{
+  "lesson": "m8-stats-for-analysts",
+  "module": "m8",
+  "cards": [
+    {
+      "id": "m8-stats-for-analysts-f01",
+      "topic": "central-tendency",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "When should you use Median instead of Mean?",
+      "back": "When data is skewed or contains extreme tail outliers (e.g., salaries, house prices, deal sizes)."
+    },
+    {
+      "id": "m8-stats-for-analysts-f02",
+      "topic": "empirical-rule",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the 68-95-99.7 Empirical Rule for normal distributions?",
+      "back": "mu +/- 1 sigma: 68.27%\nmu +/- 2 sigma: 95.45%\nmu +/- 3 sigma: 99.73%"
+    },
+    {
+      "id": "m8-stats-for-analysts-f03",
+      "topic": "z-score",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the Z-score formula?",
+      "back": "Z = (X - mu) / sigma. Measures distance from the mean in units of standard deviation."
+    },
+    {
+      "id": "m8-stats-for-analysts-f04",
+      "topic": "p-value",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What does a p-value represent?",
+      "back": "The probability of observing data at least as extreme as observed, assuming the null hypothesis (H0) is true."
+    },
+    {
+      "id": "m8-stats-for-analysts-f05",
+      "topic": "type-i-error",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is a Type I Error (alpha)?",
+      "back": "False Positive: Rejecting a true null hypothesis (e.g., convicting an innocent person, flagging valid transaction as fraud)."
+    },
+    {
+      "id": "m8-stats-for-analysts-f06",
+      "topic": "type-ii-error",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is a Type II Error (beta)?",
+      "back": "False Negative: Failing to reject a false null hypothesis (e.g., acquitting a guilty person, missing an actual defect)."
+    },
+    {
+      "id": "m8-stats-for-analysts-f07",
+      "topic": "r-squared",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What does R^2 measure in linear regression?",
+      "back": "Proportion of total variance in the dependent variable explained by the independent variable(s). R^2 = 1 - (SS_res / SS_tot)."
+    },
+    {
+      "id": "m8-stats-for-analysts-f08",
+      "topic": "standard-error",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the Standard Error of the mean formula?",
+      "back": "SE = s / sqrt(n). Measures sampling variability of the sample mean."
+    }
+  ]
+}

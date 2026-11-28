@@ -1,0 +1,70 @@
+{
+  "lesson": "m5-algebra",
+  "module": "m5",
+  "cards": [
+    {
+      "id": "m5-algebra-f01",
+      "topic": "roots",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What are the sum and product of roots for quadratic ax^2 + bx + c = 0?",
+      "back": "Sum of roots: α + β = -b / a.\nProduct of roots: α * β = c / a."
+    },
+    {
+      "id": "m5-algebra-f02",
+      "topic": "discriminant",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What does the discriminant D = b^2 - 4ac indicate about quadratic roots?",
+      "back": "D > 0: Two distinct real roots.\nD = 0: Two equal real roots.\nD < 0: Two complex / imaginary roots."
+    },
+    {
+      "id": "m5-algebra-f03",
+      "topic": "am-gm",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the AM-GM inequality formula and its minimum condition?",
+      "back": "(a + b) / 2 >= sqrt(a * b) for a, b >= 0.\nEquality (and minimum sum) holds when a = b."
+    },
+    {
+      "id": "m5-algebra-f04",
+      "topic": "ap",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What are the n-th term and sum formulas for an Arithmetic Progression (AP)?",
+      "back": "T_n = a + (n - 1)d.\nS_n = (n / 2) * [2a + (n - 1)d] = n * Average."
+    },
+    {
+      "id": "m5-algebra-f05",
+      "topic": "gp",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What are the n-th term and sum to infinity for a Geometric Progression (GP)?",
+      "back": "T_n = a * r^(n-1).\nS_∞ = a / (1 - r) (valid only for |r| < 1)."
+    },
+    {
+      "id": "m5-algebra-f06",
+      "topic": "inequality-rule",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What happens when you multiply or divide an inequality by a negative number?",
+      "back": "The inequality sign MUST reverse (e.g., < becomes >, and >= becomes <=)."
+    },
+    {
+      "id": "m5-algebra-f07",
+      "topic": "parabola-vertex",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "Where does the maximum or minimum of y = ax^2 + bx + c occur?",
+      "back": "At x = -b / (2a).\nIf a > 0, it is a minimum; if a < 0, it is a maximum."
+    },
+    {
+      "id": "m5-algebra-f08",
+      "topic": "sum-of-integers",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the formula for the sum of first n positive integers?",
+      "back": "S_n = n(n + 1) / 2. Example: 1 to 50 = 50 * 51 / 2 = 1,275."
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "lesson": "m6-puzzles",
+  "module": "m6",
+  "cards": [
+    {
+      "id": "m6-puzzles-f01",
+      "topic": "representation",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the rule for choosing puzzle representations?",
+      "back": "Categorical matching (Person, City, Car) -> Cross-Grid Matrix.\nVertical ranking or floors -> Vertical Column Stack.\nDays/Months -> Chronological Calendar Timeline."
+    },
+    {
+      "id": "m6-puzzles-f02",
+      "topic": "floors",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you set up a Floor-and-Flat puzzle?",
+      "back": "Draw vertical floors numbered 1 at bottom to top. Create columns for Flat A (West) and Flat B (East). Mark odd/even floors before reading clues."
+    },
+    {
+      "id": "m6-puzzles-f03",
+      "topic": "between-count",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "If there are k people between Person A (position p) and Person B (position q > p), what is the formula?",
+      "back": "Number of people between = q - p - 1 = k.\nExample: 3 people between Floor 4 and Floor 8 (8 - 4 - 1 = 3)."
+    },
+    {
+      "id": "m6-puzzles-f04",
+      "topic": "total-ranking",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the formula for total elements in a single row given rank from both ends?",
+      "back": "Total = Rank_from_Left + Rank_from_Right - 1.\n(Subtract 1 because the person is counted twice)."
+    },
+    {
+      "id": "m6-puzzles-f05",
+      "topic": "skip-heuristic",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the 90-Second Skip Heuristic for OA puzzles?",
+      "back": "If a multi-question puzzle does not yield a definite anchor within 90 seconds, flag and skip immediately. Do not sink 5+ minutes into an unyielding set."
+    },
+    {
+      "id": "m6-puzzles-f06",
+      "topic": "knights-knaves",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the method of Proof by Contradiction in truth-teller puzzles?",
+      "back": "Assume Person A is a Truth-teller. Trace the logical chain of statements. If any derived statement contradicts known rules, the assumption is false -> A must be a Liar."
+    },
+    {
+      "id": "m6-puzzles-f07",
+      "topic": "branch-splitting",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "When should you split a puzzle into Case 1 and Case 2?",
+      "back": "When a key entity has exactly two valid remaining positions. Run both cases in parallel; one will quickly hit a contradiction and collapse."
+    },
+    {
+      "id": "m6-puzzles-f08",
+      "topic": "negative-clues",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "Why are negative clues (e.g. 'P does not like Red') crucial in cross-grids?",
+      "back": "Placing crosses in grid cells eliminates options for other entities through deductive elimination (sudoku effect)."
+    },
+    {
+      "id": "m6-puzzles-f09",
+      "topic": "circular-seating",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are left and right conventions for inward-facing circular seating?",
+      "back": "Facing Center:\n'To the right' = Counter-Clockwise.\n'To the left' = Clockwise."
+    },
+    {
+      "id": "m6-puzzles-f10",
+      "topic": "consecutive-slots",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you treat 'X presents immediately after Y' in scheduling?",
+      "back": "Treat (Y, X) as a single fused block of 2 slots. Search the schedule grid for consecutive empty slots."
+    }
+  ]
+}
