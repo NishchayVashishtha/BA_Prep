@@ -1,0 +1,556 @@
+{
+  "lesson": "m4-ppt-worked-storylines",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-ppt-worked-storylines-p01",
+      "module": "m4",
+      "topic": "action-titles",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following represents an executive Action Title according to consulting presentation standards?",
+      "options": [
+        "Valuation Analysis and Comps Overview",
+        "Target is fairly valued at ₹420–₹460 per share, offering a 15% margin of safety at current market prices",
+        "Summary of Competitor Landscape in India",
+        "Cost Reduction Initiatives"
+      ],
+      "correctIndex": 1,
+      "hint": "An action title is a full declarative sentence stating an actionable conclusion, not a topic label.",
+      "solutionSteps": [
+        "Option B is an Action Title: it asserts a complete, quantified conclusion that the reader can absorb in 3 seconds.",
+        "Options A, C, and D are passive topic labels that provide zero insight without reading the rest of the slide."
+      ],
+      "commonMistake": "Selecting short noun phrases because they look like traditional chapter titles.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "action-titles",
+        "pyramid-principle"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p02",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which chart type is standard for presenting the step-by-step walk from Reported EBITDA to Normalized Adjusted EBITDA during due diligence?",
+      "options": [
+        "Waterfall / Bridge Chart",
+        "Pie Chart",
+        "Scatter Plot",
+        "Radar Chart"
+      ],
+      "correctIndex": 0,
+      "hint": "A bridge chart shows positive and negative adjustments connecting a starting number to an ending number.",
+      "solutionSteps": [
+        "A Waterfall (or Bridge) chart visually displays starting reported EBITDA, sequential positive/negative adjustments (one-offs, owner perqs, FX), and final adjusted EBITDA.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Using a pie chart or stacked bar chart which cannot show subtractions cleanly.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "waterfall",
+        "bridge-chart"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p03",
+      "module": "m4",
+      "topic": "valuation-deck",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a valuation storyline, an analyst presents a normalized EBITDA of ₹60 Crore and recommends an acquisition multiple of 8.5x EV/EBITDA. If the target company has ₹110 Crore of debt and ₹20 Crore of cash, what is the implied Equity Value in ₹ Crore?",
+      "answer": 420.0,
+      "check": "(60 * 8.5) - (110 - 20)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "EV = EBITDA * Multiple. Equity Value = EV - Debt + Cash.",
+      "solutionSteps": [
+        "Enterprise Value (EV) = 60 * 8.5 = ₹510 Crore.",
+        "Net Debt = 110 - 20 = ₹90 Crore.",
+        "Equity Value = EV - Net Debt = 510 - 90 = ₹420 Crore."
+      ],
+      "commonMistake": "Adding debt and subtracting cash when bridging from EV to Equity Value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "valuation-bridge",
+        "equity-value"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p04",
+      "module": "m4",
+      "topic": "market-entry-deck",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A consumer brand market entry deck models unit economics per SKU: Retail price (MRP) is ₹200. Retailer margin is 30% of MRP, COGS is ₹60, and freight/logistics is ₹25. What is the contribution margin per unit in ₹?",
+      "answer": 55.0,
+      "check": "200 - (200 * 0.30) - 60 - 25",
+      "unit": "₹",
+      "tolerance": 0.01,
+      "hint": "Retailer margin = 200 * 0.30 = 60. Net realized revenue = 200 - 60 = 140. Contribution = 140 - 60 - 25.",
+      "solutionSteps": [
+        "Retailer Margin = 200 * 30% = ₹60.",
+        "Net Realized Revenue to brand = 200 - 60 = ₹140.",
+        "Variable costs = ₹60 (COGS) + ₹25 (Freight) = ₹85.",
+        "Contribution Margin = 140 - 85 = ₹55 per unit."
+      ],
+      "commonMistake": "Subtracting retailer margin from COGS instead of revenue.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "unit-economics",
+        "market-entry"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p05",
+      "module": "m4",
+      "topic": "dd-summary",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A lender due diligence slide calculates Debt Service Coverage Ratio (DSCR). If Cash Flow Available for Debt Service (CFADS) is ₹45 Crore and annual debt service (principal repayment + interest) is ₹30 Crore, what is the DSCR ratio (round to 2 decimal places)?",
+      "answer": 1.5,
+      "check": "round(45.0 / 30.0, 2)",
+      "unit": "x",
+      "tolerance": 0.01,
+      "hint": "DSCR = CFADS / Debt Service.",
+      "solutionSteps": [
+        "CFADS = ₹45 Crore.",
+        "Debt Service = ₹30 Crore.",
+        "DSCR = 45 / 30 = 1.50x."
+      ],
+      "commonMistake": "Dividing debt service by CFADS.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "dscr",
+        "credit-dd"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p06",
+      "module": "m4",
+      "topic": "storyline",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is a 'Ghost Deck' in management consulting workflow?",
+      "options": [
+        "A draft slide deck created with empty chart placeholders and action titles before conducting deep financial modeling",
+        "A slide deck that has been deleted from the company server",
+        "An anonymous presentation sent to competitors",
+        "A presentation used strictly for Halloween team events"
+      ],
+      "correctIndex": 0,
+      "hint": "A storyboard created upfront to define what data needs to be gathered.",
+      "solutionSteps": [
+        "A ghost deck outlines the entire slide-by-slide storyline with hypotheses and empty chart frames before running models, ensuring analysis is targeted and efficient.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Thinking ghost decks are completed presentations with hidden slides.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "ghost-deck",
+        "storyline"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p07",
+      "module": "m4",
+      "topic": "valuation-deck",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which chart type is universally expected by Private Equity investment committees to summarize multiple valuation methodology ranges side-by-side?",
+      "options": [
+        "Football Field Chart (horizontal floating bars)",
+        "Doughnut Chart",
+        "Area Chart",
+        "Candlestick Chart"
+      ],
+      "correctIndex": 0,
+      "hint": "Horizontal floating bars showing min and max per share values across DCF, Comps, Precedents, and 52-week range.",
+      "solutionSteps": [
+        "The Football Field chart displays valuation ranges (DCF, Trading Comps, Precedent Transactions, 52-week trading) as horizontal floating bars, allowing instant comparison.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Using a standard vertical bar chart which cannot show floating ranges.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "football-field",
+        "valuation"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p08",
+      "module": "m4",
+      "topic": "dd-summary",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "During quality of earnings due diligence, an analyst reviews a target company with reported EBITDA of ₹50 Crore. The audit uncovers: ₹8 Cr of non-recurring insurance claim gains, ₹3 Cr of personal family travel expensed to the company, and ₹5 Cr of capitalized software R&D that should have been expensed. What is the normalized Adjusted EBITDA in ₹ Crore?",
+      "answer": 40.0,
+      "check": "50 - 8 + 3 - 5",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Adjusted EBITDA = Reported EBITDA - Non-recurring gains + Personal expenses added back - R&D expensed.",
+      "solutionSteps": [
+        "Reported EBITDA = ₹50 Cr.",
+        "Less: Non-recurring insurance gain = -₹8 Cr.",
+        "Plus: Owner personal travel add-back = +₹3 Cr.",
+        "Less: Capitalized R&D that must be expensed = -₹5 Cr.",
+        "Adjusted EBITDA = 50 - 8 + 3 - 5 = ₹40.0 Crore."
+      ],
+      "commonMistake": "Adding the insurance gain or subtracting personal travel.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "qoe",
+        "ebitda-normalization"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p09",
+      "module": "m4",
+      "topic": "action-titles",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How should an analyst rewrite the passive slide header: 'Customer Concentration Analysis'?",
+      "options": [
+        "Top 3 clients account for 68% of total revenue, creating significant renewal vulnerability if key contracts are renegotiated",
+        "Analysis of Customer Concentration Across Segments",
+        "Customer Concentration: Chart 1 and Table 2",
+        "Why Customer Concentration Matters to Lenders"
+      ],
+      "correctIndex": 0,
+      "hint": "Provide a complete declarative sentence with quantified takeaway.",
+      "solutionSteps": [
+        "Option A is an Action Title: it quantifies the concentration (68%) and states the strategic business implication (renewal vulnerability).",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Choosing Option B because it adds more words without asserting a conclusion.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "action-titles",
+        "rewrite"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p10",
+      "module": "m4",
+      "topic": "market-entry-deck",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A market entry presentation shows that the total addressable market in India is ₹6,000 Crore. The client aims for a 2.5% market share by Year 3, yielding a 16% EBITDA margin. What is the projected Year 3 EBITDA in ₹ Crore?",
+      "answer": 24.0,
+      "check": "(6000 * 0.025) * 0.16",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Year 3 Revenue = 6000 * 2.5%. Year 3 EBITDA = Revenue * 16%.",
+      "solutionSteps": [
+        "Year 3 Revenue = 6,000 * 2.5% = ₹150 Crore.",
+        "Year 3 EBITDA = 150 * 16% = ₹24.0 Crore."
+      ],
+      "commonMistake": "Multiplying 6000 directly by 16% without factoring in market share.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "tam",
+        "market-entry"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p11",
+      "module": "m4",
+      "topic": "storyline",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under the SCQA framework popularized by Barbara Minto, in what order should an executive storyline unfold?",
+      "options": [
+        "Situation -> Complication -> Question -> Answer",
+        "Answer -> Question -> Situation -> Complication",
+        "Complication -> Data -> Analysis -> Solution",
+        "Methodology -> Equations -> Results -> Conclusion"
+      ],
+      "correctIndex": 0,
+      "hint": "Start with agreed baseline context, introduce the disruption, frame the core dilemma, and provide the answer.",
+      "solutionSteps": [
+        "Minto SCQA sequence: Situation (uncontroversial baseline), Complication (the catalyst or problem), Question (the strategic dilemma), Answer (the core recommendation).",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Starting with methodology and technical equations.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "scqa",
+        "pyramid-principle"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-p12",
+      "module": "m4",
+      "topic": "deck-outline",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the primary objective of Slide 1 in a modern management consulting presentation deck?",
+      "options": [
+        "Deliver the headline recommendation and key findings immediately so busy executives understand the verdict in the first 30 seconds",
+        "List the names of all junior analysts who worked on the model",
+        "Show the corporate logo and legal disclaimers in 14-point font",
+        "Explain the history of the consulting firm"
+      ],
+      "correctIndex": 0,
+      "hint": "Answer-first communication ensures the audience grasps the core verdict immediately.",
+      "solutionSteps": [
+        "Executive communication is Answer-First. Slide 1 must deliver the complete recommendation and core quantitative support upfront, allowing executives to follow the subsequent evidence with context.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Treating Slide 1 as a table of contents or firm credential dump.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "executive-summary",
+        "slide-1"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-ppt-worked-storylines-q01",
+      "module": "m4",
+      "topic": "action-titles",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the key grammatical characteristic of an effective action title?",
+      "options": [
+        "It is a complete declarative sentence containing a subject, an active verb, and a clear takeaway",
+        "It must be exactly two words long",
+        "It must be phrased as a question",
+        "It must contain Latin words"
+      ],
+      "correctIndex": 0,
+      "hint": "Subject + verb + quantified finding.",
+      "solutionSteps": [
+        "An effective action title is a complete grammatical sentence that asserts an insight rather than just naming a topic.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Writing fragments like 'Market Overview and Observations'.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "action-titles",
+        "grammar"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-q02",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When presenting a comparison of 5 competitors across two independent continuous metrics (e.g., EBITDA Margin % vs Revenue Growth %), which chart format is best?",
+      "options": [
+        "2x2 Bubble / Scatter Matrix",
+        "Pie Chart",
+        "Waterfall Chart",
+        "Area Chart"
+      ],
+      "correctIndex": 0,
+      "hint": "X-axis = Margin, Y-axis = Growth, bubble size = revenue.",
+      "solutionSteps": [
+        "A 2x2 Bubble / Scatter plot maps competitors across two independent quantitative dimensions (e.g., Growth vs Profitability), allowing instant quadrant benchmarking.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Trying to show two continuous metrics on a pie chart.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "scatter-plot",
+        "competitor-matrix"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-q03",
+      "module": "m4",
+      "topic": "valuation-deck",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In an M&A valuation deck, the standalone equity value is ₹500 Crore. Operational synergies have an estimated net present value of ₹80 Crore. If the buyer pays a purchase price of ₹540 Crore, what is the net value created for the buyer in ₹ Crore?",
+      "answer": 40.0,
+      "check": "(500 + 80) - 540",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Net Value Created = Total Value (Standalone + Synergies) - Purchase Price.",
+      "solutionSteps": [
+        "Total value to buyer = Standalone (500) + Synergies (80) = ₹580 Crore.",
+        "Purchase price paid = ₹540 Crore.",
+        "Net value created = 580 - 540 = ₹40.0 Crore."
+      ],
+      "commonMistake": "Subtracting synergies from the purchase price.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "synergies",
+        "value-creation"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-q04",
+      "module": "m4",
+      "topic": "deck-outline",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In an 8-slide executive deck, how many primary messages should a single slide attempt to convey?",
+      "options": [
+        "Exactly one primary message supported by relevant visual evidence",
+        "At least five distinct messages to maximize slide space",
+        "None; slides should only display raw data tables",
+        "Ten messages in bullet points"
+      ],
+      "correctIndex": 0,
+      "hint": "The 1-1-1 rule: One slide, one message, one clear takeaway.",
+      "solutionSteps": [
+        "Consulting decks follow the 1-1-1 rule: 1 slide = 1 central takeaway message supported by 1 primary chart or structured visual.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Packing multiple unrelated messages onto one crowded slide.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "1-1-1-rule",
+        "slide-hygiene"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-q05",
+      "module": "m4",
+      "topic": "dd-summary",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a lender credit due diligence deck, why is it critical to compare Reported Net Income with Cash Flow from Operations (CFO) side by side?",
+      "options": [
+        "To expose aggressive revenue recognition and uncollected receivables: if Net Income is high but CFO is negative, the company is not generating real cash",
+        "To satisfy Indian corporate filing colors",
+        "Because lenders are legally forbidden from reading balance sheets",
+        "To prove the company paid its taxes early"
+      ],
+      "correctIndex": 0,
+      "hint": "Accounting profit does not pay debt service; cash does.",
+      "solutionSteps": [
+        "A classic due diligence red flag is positive accounting Net Income accompanied by negative operating cash flow, indicating that revenue is locked in uncollected receivables or inventory build-up.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Assuming that high reported net income guarantees debt repayment capacity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "qoe",
+        "cash-vs-accrual"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-q06",
+      "module": "m4",
+      "topic": "market-entry-deck",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A consumer brand market entry pilot requires ₹6 Crore in marketing spend and ₹2 Crore in working capital setup. If the pilot generates ₹3 Crore in contribution margin in Year 1 and ₹7 Crore in Year 2, what is the net cumulative 2-year profit before tax in ₹ Crore?",
+      "answer": 2.0,
+      "check": "(3 + 7) - (6 + 2)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Total Outlay = 6 + 2 = 8 Cr. Total Inflows = 3 + 7 = 10 Cr.",
+      "solutionSteps": [
+        "Total pilot investment = ₹6 Cr (marketing) + ₹2 Cr (setup) = ₹8.0 Crore.",
+        "Cumulative contribution = 3 + 7 = ₹10.0 Crore.",
+        "Cumulative net profit = 10.0 - 8.0 = ₹2.0 Crore."
+      ],
+      "commonMistake": "Ignoring the Year 1 marketing outlay.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "pilot-economics",
+        "cumulative-profit"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-q07",
+      "module": "m4",
+      "topic": "storyline",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the 'Horizontal Logic' (or Action Title run) of a presentation deck?",
+      "options": [
+        "Reading only the action titles of all slides in order forms a coherent, logical 60-second executive narrative",
+        "The alignment of chart axis labels from left to right",
+        "Printing the slides in landscape orientation",
+        "The width of text boxes across the slide canvas"
+      ],
+      "correctIndex": 0,
+      "hint": "If a CEO only reads the slide headers, the entire story should be clear.",
+      "solutionSteps": [
+        "Horizontal logic means that reading just the action titles across slides 1 through 8 tells a complete, compelling story from problem to recommendation without looking at the body.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Thinking horizontal logic refers to landscape page orientation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "horizontal-logic",
+        "narrative"
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-q08",
+      "module": "m4",
+      "topic": "chart-choice",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why are pie charts strongly discouraged in professional consulting presentations when showing more than 3-4 categories?",
+      "options": [
+        "Human perception is poor at comparing radial angles, making it difficult to distinguish relative slice sizes compared to horizontal bar charts",
+        "Excel does not support 3D pie charts in modern versions",
+        "Pie charts take up 4x more disk space",
+        "Clients prefer square shapes over circles"
+      ],
+      "correctIndex": 0,
+      "hint": "The human eye easily compares bar lengths along a common baseline, but struggles with angles.",
+      "solutionSteps": [
+        "Data visualization research proves that human perception judges linear lengths far more accurately than radial angles or slice areas.",
+        "Horizontal bar charts sorted by size communicate categorical comparisons with much higher clarity."
+      ],
+      "commonMistake": "Believing pie charts are the best way to show any percentage data.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "chart-design",
+        "pie-charts"
+      ]
+    }
+  ]
+}

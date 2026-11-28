@@ -1,0 +1,74 @@
+{
+  "lesson": "m4-excel-three-statement-build",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-excel-three-statement-build-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "If you build a 3-statement model and the balance sheet is out of balance by ₹10 Crore, how do you debug it in under 2 minutes?",
+      "whatInterviewerIsTesting": "Systematic accounting debugging methodology and speed.",
+      "modelAnswer": "I follow a rapid 4-step diagnostic. First, I check if the imbalance is constant across all forecast years or appears in a single year. If it's constant, it's likely a balance sheet opening balance or historical equity typo. Second, I check the magnitude of the difference: is ₹10 Crore exactly equal to Capex, Depreciation, or Dividends? If so, that line item was entered on the P&L or CFS but omitted from the Balance Sheet. Third, I verify the Cash Flow sign conventions: was an increase in inventory accidentally added instead of subtracted in CFO? Fourth, I inspect the Retained Earnings roll-forward to confirm Net Income and Dividends tied out exactly. In 95% of cases, the error is an unlinked non-cash item or an inverted working capital sign.",
+      "followUps": [
+        {
+          "q": "What if the difference is off by a strange decimal like ₹3.67 Crore?",
+          "a": "Check tax expense or working capital change: usually an unlinked tax payable account or a rounding difference in inventory days."
+        }
+      ],
+      "commonMistakes": [
+        "Saying you would randomly click around cells or plug the ₹10 Crore into 'Other Current Assets'."
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-i02",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you model an automated cash sweep with a revolving credit line (revolver)?",
+      "whatInterviewerIsTesting": "Advanced debt scheduling, cash waterfall mechanics, and bounded formula design.",
+      "modelAnswer": "An automated cash sweep manages liquidity dynamically. I define a minimum operating cash buffer (e.g., ₹10 Crore). In any year where cash flow before financing would leave cash below ₹10 Crore, the model automatically draws on the Revolver: `Drawdown = MAX(0, Min_Cash - Projected_Cash)`. Conversely, if cash exceeds ₹10 Crore and there is an outstanding balance on the revolver or term debt, the surplus cash is swept to prepay principal: `Repayment = MIN(Outstanding_Debt, MAX(0, Projected_Cash - Min_Cash))`. This ensures the company never runs out of cash and surplus cash automatically deleverages the balance sheet.",
+      "followUps": [
+        {
+          "q": "How do you prevent the revolver from creating a circular reference?",
+          "a": "Base the revolver interest on the beginning-of-period revolver balance rather than ending balance."
+        }
+      ],
+      "commonMistakes": [
+        "Allowing debt repayment to exceed outstanding debt, resulting in negative debt balances."
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Why do Inventory and Accounts Payable link to COGS rather than Revenue?",
+      "whatInterviewerIsTesting": "Deep understanding of accounting matching principles and working capital drivers.",
+      "modelAnswer": "Because of matching and valuation accounting principles. Inventory is held on the Balance Sheet at cost (raw materials, direct labor, and manufacturing overhead), not at retail selling price; hence it must be driven by Cost of Goods Sold. Accounts Payable represents trade credit owed to suppliers for raw materials and component purchases, which directly feed into the cost of production (COGS). Linking them to Revenue would artificially distort working capital requirements by baking in the company's gross profit markup.",
+      "followUps": [
+        {
+          "q": "Under what circumstance would you ever link payables to something other than COGS?",
+          "a": "If SG&A contains substantial outsourced services on 30-day credit terms, a blended driver of COGS plus non-personnel SG&A can be used."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming all working capital accounts are driven by Revenue."
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-i04",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Walk me through how a ₹100 Crore capital expenditure financed with ₹80 Crore debt and ₹20 Crore cash flows through the three statements.",
+      "whatInterviewerIsTesting": "Mastery of 3-statement linkages, cash flows, and balance sheet debits/credits.",
+      "modelAnswer": "On the Income Statement, there is zero immediate impact on operating profit or net income because capex is capitalized, though interest and depreciation will begin in subsequent periods. On the Cash Flow Statement: in CFI, there is a ₹100 Crore cash outflow for Capex; in CFF, there is an ₹80 Crore cash inflow from debt issuance. Net change in cash is negative ₹20 Crore (-100 + 80). On the Balance Sheet: Cash drops by ₹20 Crore, Net PP&E increases by ₹100 Crore, so Total Assets increase by net ₹80 Crore. On the liabilities side, Long-Term Debt increases by ₹80 Crore. Total Liabilities and Equity increase by ₹80 Crore, perfectly balancing the ₹80 Crore net asset increase.",
+      "followUps": [
+        {
+          "q": "What happens in Year 2 when ₹10 Crore of straight-line depreciation is recorded?",
+          "a": "P&L Net Income drops by ₹10 Cr * (1 - Tax); CFI has no capex; CFO adds back ₹10 Cr non-cash depr; Cash increases by tax shield; Net PP&E drops by ₹10 Cr; Balance sheet ties."
+        }
+      ],
+      "commonMistakes": [
+        "Recording the ₹100 Crore capex as an operating expense on the Income Statement."
+      ]
+    }
+  ]
+}

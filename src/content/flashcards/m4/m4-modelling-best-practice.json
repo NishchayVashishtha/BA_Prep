@@ -1,0 +1,86 @@
+{
+  "lesson": "m4-modelling-best-practice",
+  "module": "m4",
+  "cards": [
+    {
+      "id": "m4-modelling-best-practice-f01",
+      "topic": "fast-standard",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What does the FAST modeling standard stand for?",
+      "back": "Flexible (handles new scenarios and periods), Appropriate (fits decision purpose without needless complexity), Structured (Inputs -> Schedules -> Outputs), Transparent (readable, simple formulas)."
+    },
+    {
+      "id": "m4-modelling-best-practice-f02",
+      "topic": "color-coding",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the universal color coding standard in institutional financial modeling?",
+      "back": "Blue font = User inputs, historical numbers, hardcodes.\nBlack font = Formulas referencing cells on the current sheet.\nGreen font = Off-sheet links referencing other tabs.\nRed font/fill = Error flags and balance alerts."
+    },
+    {
+      "id": "m4-modelling-best-practice-f03",
+      "topic": "no-hardcodes",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the 'Zero Hardcodes' rule?",
+      "back": "Never embed raw numbers inside formulas (e.g., `=B14*1.15+4.5`). Every growth rate, inflation figure, or expense adjustment must sit in a labeled, blue-coded cell on the Assumptions sheet."
+    },
+    {
+      "id": "m4-modelling-best-practice-f04",
+      "topic": "corkscrew",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is a 'Corkscrew' schedule and where is it used?",
+      "back": "A roll-forward schedule: Beginning Balance + Additions - Deductions = Ending Balance (with Ending Balance becoming next year's Beginning). Used for PP&E, Debt, Retained Earnings, and Tax Losses."
+    },
+    {
+      "id": "m4-modelling-best-practice-f05",
+      "topic": "bounded-logic",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "How do you prevent negative balances on debt or cash schedules?",
+      "back": "Use bounded logic:\nRepayment = MIN(Beginning Debt, Available Cash Flow).\nEnding Balance = MAX(0, Beg + Inflows - Outflows)."
+    },
+    {
+      "id": "m4-modelling-best-practice-f06",
+      "topic": "circularity",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How do you resolve interest expense circularity without iterative calculations?",
+      "back": "Calculate interest on beginning-of-period debt, or implement an assumption toggle (1 = Average Balance, 0 = Beginning Balance) that can be switched to 0 during debugging."
+    },
+    {
+      "id": "m4-modelling-best-practice-f07",
+      "topic": "formula-hygiene",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What is the 'one formula per row' rule?",
+      "back": "Every cell in a forecast row must share the exact same formula syntax across timeline columns so that copying across years introduces zero silent logic errors."
+    },
+    {
+      "id": "m4-modelling-best-practice-f08",
+      "topic": "checks",
+      "deck": "formula",
+      "priority": "P0",
+      "front": "What is the Master Integrity Check formula structure?",
+      "back": "`=IF(MAX(ABS(Checks_Range)) < 0.01, \"OK\", \"ERROR\")`. Consolidates all balance sheet, cash tie-out, and roll-forward checks into a single master dashboard alert."
+    },
+    {
+      "id": "m4-modelling-best-practice-f09",
+      "topic": "audit",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "What are the 3 steps of a 10-Minute Model Audit?",
+      "back": "1. F5 > Special > Constants to spot rogue hardcodes in calc rows.\n2. Verify Balance Sheet check row is zero across all columns.\n3. Run stress-test with extreme 0% and -50% growth inputs to verify bounds and error flags."
+    },
+    {
+      "id": "m4-modelling-best-practice-f10",
+      "topic": "client-diplomacy",
+      "deck": "concept",
+      "priority": "P0",
+      "front": "How should you diplomatically tell a client their financial model is fragile?",
+      "back": "Praise the strategic intent first, explain that structural fragility (buried hardcodes, circular loops) creates risks with lenders/investors, and offer to refactor into FAST layout with automated tie-outs."
+    }
+  ]
+}

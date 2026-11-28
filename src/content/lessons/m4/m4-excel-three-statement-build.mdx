@@ -1,0 +1,248 @@
+---
+id: m4-excel-three-statement-build
+module: m4
+title: "Guided Excel Build: Three-Statement Model"
+priority: P1
+estMinutes: 50
+prerequisites: [m1-statement-linkages, m4-modelling-best-practice]
+days: []
+jd: "Construct integrated three-statement financial forecasting models with dynamic debt and PP&E schedules"
+summary: "Step-by-step architecture of an integrated 3-statement financial model: drivers, working capital schedule, PP&E corkscrew, debt schedule, cash sweep, interest circularity resolution, and balance sheet tie-out checks."
+---
+
+## TL;DR
+
+<TLDR>
+
+- A 3-statement model links the **Income Statement**, **Balance Sheet**, and **Cash Flow Statement** into a single dynamically balancing financial engine.
+- Download the starter and solved workbooks: [`m4-excel-three-statement-build-starter.xlsx`](/downloads/m4-excel-three-statement-build-starter.xlsx) and [`m4-excel-three-statement-build-solved.xlsx`](/downloads/m4-excel-three-statement-build-solved.xlsx).
+- **The golden order of build:** Assumptions $\rightarrow$ Revenue & Operating Expenses $\rightarrow$ Working Capital Schedule $\rightarrow$ PP&E Corkscrew $\rightarrow$ Debt Schedule $\rightarrow$ Income Statement $\rightarrow$ Cash Flow Statement $\rightarrow$ Balance Sheet.
+- **The Balance Sheet is never plugged:** Cash on the Balance Sheet is driven directly by Ending Cash from the Cash Flow Statement. Retained Earnings is driven by `Beg RE + Net Income - Dividends`.
+- Non-Cash Working Capital uses operational drivers: Accounts Receivable ($\text{Revenue} \times \frac{\text{DSO}}{365}$), Inventory ($\text{COGS} \times \frac{\text{DIO}}{365}$), and Accounts Payable ($\text{COGS} \times \frac{\text{DPO}}{365}$).
+- Master balance check: row 51 verifies `=ROUND(Total_Assets - Total_Liabilities_Equity, 4) == 0`.
+
+</TLDR>
+
+## Learning objectives
+
+- Build an integrated 3-year projection model for an Indian mid-market corporate following professional FAST standards.
+- Forecast driver-based operating schedules: Revenue, COGS, SG&A, Working Capital (DSO, DIO, DPO), and PP&E.
+- Implement dynamic corkscrew schedules for Gross PP&E, Accumulated Depreciation, and Term Loan debt repayment.
+- Construct the Cash Flow Statement from operations, investing, and financing cash flows, ensuring ending cash feeds the Balance Sheet.
+- Resolve interest expense circularities using beginning balances or dynamic toggles without iterative calculation errors.
+- Troubleshoot and isolate balance sheet imbalances using systematic linkage diagnostics.
+
+## Why this matters at PS
+
+At Preferred Square, whether you are analyzing an Indian retail brand, an IT services exporter, or an industrial parts manufacturer, financial modeling always comes back to the integrated three statements. Valuations, debt capacity, covenant compliance, and liquidity headroom cannot be evaluated on an Income Statement alone. An analyst who can construct, link, and audit a 3-statement model without balance sheet leaks is indispensable across every engagement.
+
+## L0 Intuition
+
+Think of an integrated three-statement model as a closed-loop plumbing system in an apartment building:
+
+- **Income Statement (The Boiler):** Burns fuel (Revenue) to generate heat (Net Income), releasing steam (operating expenses and taxes).
+- **Cash Flow Statement (The Water Meter & Pumps):** Tracks every drop of liquid cash entering or leaving the building. It converts accounting profit into actual cash by adding back non-cash depreciation, measuring water stored in pipes (Working Capital buffer), and paying down the building's mortgage (Debt principal).
+- **Balance Sheet (The Storage Tank & Foundation):** At any given midnight, the storage tank holds a specific amount of water (Cash) and physical steel (PP&E). On the other side, the building was financed by bank loans (Liabilities) and the owner's original deposit plus accumulated surplus (Equity).
+
+If even one drop of water leaks out of the pipe without being recorded on the Cash Flow Statement, the water level in the storage tank will not match the foundation meters, and the Balance Sheet will not balance!
+
+## L1 Mechanics
+
+### 1. Statement Integration Architecture
+
+```
+                    ┌───────────────────────────────────────────────┐
+                    │               Operating Drivers               │
+                    │   Growth %, Margin %, DSO, DIO, DPO, Capex %  │
+                    └───────────────────────┬───────────────────────┘
+                                            │
+               ┌────────────────────────────┼───────────────────────────┐
+               ▼                            ▼                           ▼
+      ┌─────────────────┐          ┌─────────────────┐         ┌─────────────────┐
+      │ Working Capital │          │  PP&E Schedule  │         │  Debt Schedule  │
+      │  AR, Inv, AP    │          │ Capex, Deprec   │         │ Repay, Interest │
+      └────────┬────────┘          └────────┬────────┘         └────────┬────────┘
+               │                            │                           │
+               ├────────────────────────────┼───────────────────────────┤
+               │                            │                           │
+               ▼                            ▼                           ▼
+      ┌──────────────────────────────────────────────────────────────────────────┐
+      │                      1. Income Statement (P&L)                           │
+      │    Revenue -> EBITDA -> Deprec (from PP&E) -> EBIT -> Interest -> NI     │
+      └─────────────────────────────────────┬────────────────────────────────────┘
+                                            │
+                                            ▼ Net Income & Non-Cash Depr
+      ┌──────────────────────────────────────────────────────────────────────────┐
+      │                   2. Cash Flow Statement (CFS)                           │
+      │   CFO: NI + D&A - ΔAR - ΔInv + ΔAP                                       │
+      │   CFI: - Capex (from PP&E)                                               │
+      │   CFF: - Debt Repayment - Dividends Paid                                 │
+      │   Net Change in Cash + Beg Cash = Ending Cash Balance                    │
+      └─────────────────────────────────────┬────────────────────────────────────┘
+                                            │
+                                            ▼ Ending Cash Drives BS
+      ┌──────────────────────────────────────────────────────────────────────────┐
+      │                       3. Balance Sheet (BS)                              │
+      │   Assets: Cash (from CFS) + AR + Inv + Net PP&E (from PP&E)              │
+      │   Liab:   AP + Term Debt (from Debt Schedule)                            │
+      │   Equity: Share Capital + Retained Earnings (Beg RE + NI - Div)          │
+      │   CHECK:  Total Assets - Total Liabilities & Equity == 0                 │
+      └──────────────────────────────────────────────────────────────────────────┘
+```
+
+### 2. Schedule Mechanics
+
+#### Working Capital Schedule
+- **Accounts Receivable:** $\text{Revenue}_t \times \frac{\text{DSO}_t}{365}$
+- **Inventory:** $\text{COGS}_t \times \frac{\text{DIO}_t}{365}$
+- **Accounts Payable:** $\text{COGS}_t \times \frac{\text{DPO}_t}{365}$
+- **Operating Working Capital (NWC):** $\text{AR}_t + \text{Inv}_t - \text{AP}_t$
+- **Cash Flow Impact:**
+  $$\Delta\text{AR} = \text{AR}_t - \text{AR}_{t-1} \implies \text{Cash outflow if positive}$$
+  $$\Delta\text{Inv} = \text{Inv}_t - \text{Inv}_{t-1} \implies \text{Cash outflow if positive}$$
+  $$\Delta\text{AP} = \text{AP}_t - \text{AP}_{t-1} \implies \text{Cash inflow if positive}$$
+
+#### PP&E Corkscrew Schedule
+$$\text{Gross PP&E}_t = \text{Gross PP&E}_{t-1} + \text{Capex}_t - \text{Disposals}_t$$
+$$\text{Accumulated Depreciation}_t = \text{Accumulated Depreciation}_{t-1} + \text{Depreciation Expense}_t - \text{Disposal Acc Depr}_t$$
+$$\text{Net PP&E}_t = \text{Gross PP&E}_t - \text{Accumulated Depreciation}_t$$
+
+#### Debt Corkscrew Schedule
+$$\text{Ending Debt}_t = \text{Beginning Debt}_t + \text{New Borrowings}_t - \text{Principal Repayment}_t$$
+$$\text{Interest Expense}_t = \text{Beginning Debt}_t \times \text{Interest Rate}\quad\text{(or Average Debt if toggle is 1)}$$
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Working Capital Driver Build" time="5 min" difficulty="medium">
+
+Apex Consumer Products Ltd reports FY24 actuals and FY25 assumptions:
+- FY24 Actuals: Revenue = ₹500.0 Cr, COGS = ₹275.0 Cr, AR = ₹61.64 Cr, Inv = ₹45.21 Cr, AP = ₹37.67 Cr.
+- FY25 Assumptions: Revenue grows 15% to ₹575.0 Cr. COGS is 54% of revenue (₹310.50 Cr).
+- Working Capital Days: DSO = 45 days, DIO = 60 days, DPO = 50 days (using 365 days).
+
+Calculate FY25 AR, Inventory, AP, Non-Cash Working Capital, and the cash flow drag ($\Delta	ext{NWC}$).
+
+**Step 1: Compute FY25 Operating Balances**
+- $\text{AR}_{\text{FY25}} = 575.0 \times \frac{45}{365} = ₹70.89\text{ Crore}$
+<Result expr="round(575.0 * 45 / 365, 2)" value={70.89} />
+- $\text{Inv}_{\text{FY25}} = 310.50 \times \frac{60}{365} = ₹51.04\text{ Crore}$
+<Result expr="round(310.50 * 60 / 365, 2)" value={51.04} />
+- $\text{AP}_{\text{FY25}} = 310.50 \times \frac{50}{365} = ₹42.53\text{ Crore}$
+<Result expr="round(310.50 * 50 / 365, 2)" value={42.53} />
+
+**Step 2: Compute NWC and Delta**
+- $\text{NWC}_{\text{FY24}} = 61.64 + 45.21 - 37.67 = ₹69.18\text{ Crore}$
+- $\text{NWC}_{\text{FY25}} = 70.89 + 51.04 - 42.53 = ₹79.40\text{ Crore}$
+<Result expr="round(70.89 + 51.04 - 42.53, 2)" value={79.4} />
+- $\Delta\text{NWC} = 79.40 - 69.18 = ₹10.22\text{ Crore cash outflow}$
+<Result expr="round(79.40 - 69.18, 2)" value={10.22} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: PP&E Corkscrew Roll-Forward" time="4 min" difficulty="medium">
+
+At the start of FY25, Apex Consumer Products has Net PP&E of ₹200.0 Crore (Gross PP&E ₹250.0 Cr, Accumulated Depreciation ₹50.0 Cr).
+- FY25 Capex: 6.0% of FY25 Revenue (₹575.0 Cr) = ₹34.50 Crore.
+- FY25 Depreciation: 10% on beginning Net PP&E (₹200.0 Cr) = ₹20.0 Crore.
+- Zero asset disposals.
+
+Calculate ending Gross PP&E, ending Accumulated Depreciation, and ending Net PP&E.
+
+**Step 1: Gross PP&E**
+$$\text{Gross PP&E}_{\text{FY25}} = 250.0 + 34.50 = ₹284.50\text{ Crore}$$
+<Result expr="round(250.0 + 34.5, 2)" value={284.5} />
+
+**Step 2: Accumulated Depreciation**
+$$\text{Acc Depr}_{\text{FY25}} = 50.0 + 20.0 = ₹70.0\text{ Crore}$$
+<Result expr="round(50.0 + 20.0, 2)" value={70.0} />
+
+**Step 3: Ending Net PP&E**
+$$\text{Net PP&E}_{\text{FY25}} = 284.50 - 70.00 = 200.0 + 34.50 - 20.00 = ₹214.50\text{ Crore}$$
+<Result expr="round(200.0 + 34.50 - 20.00, 2)" value={214.5} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Cash Flow to Balance Sheet Cash Tie-Out" time="5 min" difficulty="medium">
+
+For FY25, Apex generates:
+- Net Income: ₹87.68 Crore
+- D&A added back: ₹20.00 Crore
+- Change in Working Capital: $\Delta	ext{AR} = -₹9.25$ Cr, $\Delta	ext{Inv} = -₹5.83$ Cr, $\Delta	ext{AP} = +₹4.86$ Cr (Net CFO impact = $87.68 + 20.00 - 9.25 - 5.83 + 4.86 = ₹97.46$ Cr).
+- Capex (CFI): -₹34.50 Crore.
+- Debt Repayment (CFF): -₹15.00 Crore.
+- Dividend Paid (CFF): 20% of Net Income = $0.20 	imes 87.68 = -₹17.54$ Crore.
+- Beginning Cash Balance (FY24): ₹40.0 Crore.
+
+Calculate Net Change in Cash, Ending Cash, and Retained Earnings.
+
+**Step 1: Net Change in Cash**
+$$\text{Net Change in Cash} = 97.46 - 34.50 - 15.00 - 17.54 = ₹30.42\text{ Crore}$$
+<Result expr="round(97.46 - 34.50 - 15.00 - 17.54, 2)" value={30.42} />
+
+**Step 2: Ending Cash on Balance Sheet**
+$$\text{Ending Cash} = 40.0 + 30.42 = ₹70.42\text{ Crore}$$
+<Result expr="round(40.0 + 30.42, 2)" value={70.42} />
+
+**Step 3: Ending Retained Earnings**
+Beginning Retained Earnings was ₹109.18 Crore.
+$$\text{Ending RE} = 109.18 + 87.68 (\text{Net Income}) - 17.54 (\text{Dividends}) = ₹179.32\text{ Crore}$$
+<Result expr="round(109.18 + 87.68 - 17.54, 2)" value={179.32} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Diagnosing Balance Sheet Imbalance" time="4 min" difficulty="hard">
+
+An analyst builds the model and discovers that in FY25, Total Assets are ₹396.81 Crore, but Total Liabilities & Equity are ₹376.81 Crore. The balance sheet is out of balance by exactly ₹20.00 Crore.
+
+Diagnose the error using the 5-step checklist.
+
+**Diagnostic Routine:**
+1. Check difference: $\text{Assets} - \text{Liabilities} - \text{Equity} = 396.81 - 376.81 = +₹20.00$ Crore.
+2. Scan the P&L and Cash Flow for a ₹20.00 Crore line item:
+   - Depreciation Expense is exactly ₹20.00 Crore!
+3. Check the linkages:
+   - Depreciation is subtracted on the Income Statement (lowering Net Income and Retained Earnings by ₹20 Cr before tax).
+   - Depreciation is subtracted from Net PP&E on the Balance Sheet (lowering Assets by ₹20 Cr).
+   - BUT the analyst forgot to add Depreciation back in Cash Flow from Operations!
+4. Correction: Adding ₹20.00 Cr D&A back to CFO increases Net Cash Flow by ₹20.00 Cr, raising Ending Cash on the Balance Sheet by ₹20.00 Cr.
+$$\text{Corrected Assets} = 396.81 + 0 = 396.81\quad\text{vs}\quad\text{Corrected Liab & Equity} = 376.81 + 20.00 = 396.81$$
+$$\text{Variance} = ₹0.00\text{ Crore (Balanced!)}$$
+<Result expr="round(396.81 - 396.81, 2)" value={0.0} />
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Plugging Cash on the Balance Sheet:** Calculating Cash as `Total Liabilities + Equity - Non-Cash Assets` instead of linking it directly to the Cash Flow Statement. This hides modeling errors and destroys integrity.
+- **Forgetting D&A Add-Back in CFO:** Leaving Depreciation out of CFO causes Assets to decrease by D&A while Equity decreases by D&A, but cash is understated by the exact same amount.
+- **Inverting Working Capital Cash Flows:** Adding an increase in Inventory to CFO instead of subtracting it. Buying inventory consumes cash; it is a cash drain!
+- **Double-Counting Debt Repayment:** Deducting debt repayment on the Income Statement as an expense AND on the Cash Flow Statement as financing cash flow. Debt principal repayment is NOT an expense; only interest is expensed.
+- **Mismatching Retained Earnings Dividends:** Deducting declared dividends on the Cash Flow Statement but forgetting to deduct them from the Retained Earnings roll-forward on the Balance Sheet.
+
+## Practice questions
+
+<PracticeSet lesson="m4-excel-three-statement-build" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m4-excel-three-statement-build" />
+
+## L3 Interview angle
+
+In technical interviews at Preferred Square, interviewers will ask: *"How would you adjust your three-statement model for a company with severe quarterly seasonality (e.g., an Indian air conditioner or fireworks manufacturer)?"*
+
+Use this structured 3-point answer:
+1. **Move from Annual to Monthly or Quarterly Granularity:** *"An annual model completely obscures seasonal liquidity troughs. A fireworks manufacturer may generate 80% of annual revenue in Q3 (Diwali), but must build inventory throughout Q1 and Q2."*
+2. **Dynamic Working Capital Days:** *"Rather than assuming flat 45 DSO and 60 DIO across the year, model DIO peaking ahead of festival season and receivables spiking immediately post-festive before cash collections normalize."*
+3. **Revolving Credit Facility (Revolver) with Cash Sweep:** *"Because working capital surges in off-peak months, cash will turn negative without short-term liquidity. I would implement an automated Revolver line that draws short-term debt whenever minimum cash balance falls below ₹10 Crore, and automatically repays the revolver during peak cash collection quarters."*
+
+<InterviewAngle lesson="m4-excel-three-statement-build" />
+
+## Further reading
+
+Sharpen your financial modeling build and audit skills with these reference links:
+
+<FurtherReading items={[
+  { link: "macabacus", note: "Three-Statement Model Integration and Debt Corkscrews" },
+  { link: "wall-street-prep", note: "Comprehensive Three-Statement Modeling Tutorial" }
+]} />

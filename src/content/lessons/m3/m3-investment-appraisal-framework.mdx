@@ -1,0 +1,213 @@
+---
+id: m3-investment-appraisal-framework
+module: m3
+title: "Investment Appraisal Framework"
+priority: P1
+estMinutes: 25
+prerequisites: [m2-capital-budgeting]
+days: []
+jd: "Conduct financial appraisal and commercial feasibility for client capital investments"
+summary: "Framework for evaluating investment decisions balancing financial returns (NPV, IRR, Payback, PI), scenario sensitivity, strategic fit, execution risks, and decisive go/no-go recommendations."
+---
+
+## TL;DR
+
+<TLDR>
+
+- Investment appraisal in consulting is never just calculating textbook NPV; it is a holistic decision framework assessing **Market Opportunity**, **Project Economics**, **Execution Capability**, and **Downside Risk**.
+- Financial appraisal hinges on four key metrics: **NPV** (absolute rupee value added at WACC), **IRR** (hurdle rate comparison), **Payback / Discounted Payback** (liquidity and downside risk horizon), and **Profitability Index (PI)** (capital rationing efficiency).
+- Always pair DCF project economics with **reverse stress-testing** (what has to be true for NPV to equal zero) and probabilistic scenario weighting (Bull, Base, Bear).
+- Strategic intangibles frequently override pure standalone DCF: real option value (future expansion rights), platform capabilities, competitor pre-emption, and regulatory compliance.
+- In interviews, deliver an answer-first recommendation: state Go or No-Go in the first 15 seconds, quantify the risk-adjusted return, and name the single assumption that makes or breaks the deal.
+
+</TLDR>
+
+## Learning objectives
+
+- Apply a structured 4-pillar investment appraisal framework (Strategic Fit, Economics, Risks, Alternatives) to client capital allocations.
+- Bridge quantitative metrics (NPV, IRR, Payback, Profitability Index) to executive board-level decisions under capital rationing.
+- Conduct scenario-weighted expected return modeling and reverse stress-testing (break-even analysis).
+- Evaluate strategic option value, scalability, and execution risks alongside financial cash flows.
+- Structure and communicate a 3-minute executive investment committee recommendation.
+
+## Why this matters at PS
+
+At Preferred Square, Business Analysts evaluate multi-crore capital expenditure proposals, joint ventures, and plant expansions for corporate clients and private equity sponsors. While financial analysts calculate the IRR in a spreadsheet, consultants are hired to answer the executive question: *"Should our client invest ₹100 Crore in this greenfield facility or return capital to shareholders?"* You must translate spreadsheet cash flows into commercial probability, stress-test fragile volume assumptions, and defend an unambiguous recommendation to senior partners.
+
+## L0 Intuition
+
+Imagine you are evaluating whether to buy a commercial delivery van for your logistics business:
+
+- **Financial Economics:** The van costs ₹15 Lakh and will generate ₹4 Lakh in annual net cash flow for 5 years. Does the discounted stream exceed your cost of capital (positive NPV)? Does the return beat your cost of debt (IRR greater than hurdle rate)?
+- **Strategic Fit:** Does this van allow you to enter refrigerated pharma transport, unlocking a lucrative new client segment that competitors cannot service?
+- **Risk and Scenario:** What happens if diesel prices jump 25% or vehicle utilization drops to 60% due to local warehouse delays? If the investment only breaks even at 90% capacity, it is fragile.
+- **Alternatives and Opportunity Cost:** Could you lease the van instead, keeping ₹15 Lakh liquid to expand your sales team?
+
+An investment decision is sound only when commercial strategy, robust cash flow economics, and risk tolerance align.
+
+## L1 Mechanics
+
+### 1. The 4-Pillar Investment Appraisal Structure
+
+When presented with an investment case, structure your analysis around four MECE buckets:
+
+```
+                  ┌──────────────────────────────────────────────┐
+                  │    Should the Client Invest? (Go / No-Go)    │
+                  └──────────────────────┬───────────────────────┘
+         ┌───────────────────┬───────────┴───────────┬───────────────────┐
+         ▼                   ▼                       ▼                   ▼
+  1. Strategic Fit    2. Financial Case       3. Risk & Downside   4. Alternatives
+  • Core alignment    • NPV at Hurdle Rate    • Execution delays   • Buy vs Lease
+  • Market growth     • IRR vs Cost of Cap    • Capex overruns     • Partner / JV
+  • Moat / IP         • Payback & Liquidity   • Demand volatility  • Organic build
+  • Option value      • Capital rationing(PI) • Macro / Regulatory • Do nothing
+```
+
+### 2. Core Quantitative Hurdle Metrics
+
+| Metric | Formula | Decision Rule | Strategic Limitation |
+| :--- | :--- | :--- | :--- |
+| **Net Present Value (NPV)** | $\sum_{t=1}^n \frac{\text{CF}_t}{(1+r)^t} - C_0$ | Accept if $\text{NPV} > 0$ | Does not account for project scale or capital rationing. |
+| **Internal Rate of Return (IRR)** | Rate $r$ where $\text{NPV} = 0$ | Accept if $\text{IRR} > \text{Hurdle}$ | Assumes intermediate cash flows reinvested at IRR; multiple IRRs on unconventional flows. |
+| **Payback Period** | Years to recover initial $C_0$ | Accept if $\le \text{Threshold}$ | Ignores time value of money and all cash flows occurring after payback. |
+| **Discounted Payback** | Years to recover $C_0$ using discounted CFs | Accept if $\le \text{Threshold}$ | Ignores cash flows beyond the break-even cut-off date. |
+| **Profitability Index (PI)** | $\frac{\text{PV of Future Cash Flows}}{C_0}$ | Accept if $\text{PI} > 1.0$ | Best for ranking mutually independent projects under budget constraints. |
+
+### 3. Scenario & Reverse Stress-Testing
+
+Do not present a single DCF point estimate. Build a 3-scenario matrix:
+
+$$\mathbb{E}[\text{NPV}] = p_{\text{Bull}} \times \text{NPV}_{\text{Bull}} + p_{\text{Base}} \times \text{NPV}_{\text{Base}} + p_{\text{Bear}} \times \text{NPV}_{\text{Bear}}$$
+
+Then calculate the **Break-Even Driver**:
+$$\text{Break-Even Capacity} = \frac{\text{Annual Capex Depreciation / Financing Cost} + \text{Fixed Overhead}}{\text{Unit Contribution Margin}}$$
+
+## L2 Worked examples
+
+<WorkedExample title="Worked Example 1: Greenfield Plant Capital Appraisal" time="5 min" difficulty="medium">
+
+An automotive component manufacturer in Pune is evaluating a ₹100 Crore greenfield facility. 
+- Cost of Capital ($WACC$): $12\%$
+- Projected annual net free cash flows: Year 1: ₹30 Cr, Year 2: ₹35 Cr, Year 3: ₹40 Cr, Year 4: ₹45 Cr, Year 5: ₹50 Cr.
+
+Calculate the project's NPV, simple Payback Period, and Profitability Index (PI).
+
+**Step 1: Compute Present Value of Cash Flows**
+- Year 1 PV: $30 / (1.12)^1 = 26.79$ Cr
+- Year 2 PV: $35 / (1.12)^2 = 27.90$ Cr
+- Year 3 PV: $40 / (1.12)^3 = 28.47$ Cr
+- Year 4 PV: $45 / (1.12)^4 = 28.60$ Cr
+- Year 5 PV: $50 / (1.12)^5 = 28.37$ Cr
+- Total PV of Inflows: $26.79 + 27.90 + 28.47 + 28.60 + 28.37 = 140.13$ Cr
+
+**Step 2: Compute NPV**
+$$\text{NPV} = 140.13 - 100.00 = 40.13\text{ Crore}$$
+<Result expr="round(sum([30/(1.12**1), 35/(1.12**2), 40/(1.12**3), 45/(1.12**4), 50/(1.12**5)]) - 100, 2)" value={40.13} />
+
+**Step 3: Simple Payback Period**
+- Year 1 cumulative: ₹30 Cr
+- Year 2 cumulative: ₹65 Cr
+- Year 3 cumulative: ₹105 Cr (crosses ₹100 Cr outlay)
+- Fraction of Year 3: $(100 - 65) / 40 = 35 / 40 = 0.875$ years
+- Payback: $2 + 0.88 = 2.88$ years.
+<Result expr="round(2 + (100 - 65) / 40, 2)" value={2.88} />
+
+**Step 4: Profitability Index (PI)**
+$$\text{PI} = \frac{\text{PV of Cash Inflows}}{\text{Initial Outlay}} = \frac{140.13}{100.00} = 1.40$$
+<Result expr="round(sum([30/(1.12**1), 35/(1.12**2), 40/(1.12**3), 45/(1.12**4), 50/(1.12**5)]) / 100, 2)" value={1.4} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 2: Scenario-Weighted Decision Matrix" time="4 min" difficulty="medium">
+
+A pharmaceuticals client is deciding whether to acquire an active pharmaceutical ingredient (API) patent for ₹50 Crore. Cash flows depend heavily on US FDA regulatory approval.
+- Bull Case (Early FDA approval, high market share): Probability = 25%, NPV = ₹60 Crore.
+- Base Case (Standard timeline, moderate share): Probability = 50%, NPV = ₹20 Crore.
+- Bear Case (Regulatory query, 2-year delay): Probability = 25%, NPV = -₹35 Crore.
+
+Calculate the probability-weighted expected NPV ($\mathbb{E}[	ext{NPV}]$) and state the recommendation.
+
+$$\mathbb{E}[\text{NPV}] = (0.25 \times 60) + (0.50 \times 20) + (0.25 \times -35)$$
+$$\mathbb{E}[\text{NPV}] = 15.00 + 10.00 - 8.75 = 16.25\text{ Crore}$$
+<Result expr="round(0.25 * 60 + 0.50 * 20 + 0.25 * (-35), 2)" value={16.25} />
+
+**Recommendation:** While expected NPV is positive at ₹16.25 Crore, the bear case yields a substantial ₹35 Crore loss. The client should proceed only if they can structure the transaction as an earnout (e.g., ₹25 Cr upfront, ₹25 Cr upon FDA approval) to truncate downside exposure.
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 3: Break-Even Volume for Capital Expenditure" time="4 min" difficulty="medium">
+
+A consumer electronics manufacturer considers investing ₹20 Crore in an automated assembly line. 
+- Annual fixed operating costs (maintenance, software, dedicated staff): ₹3 Crore/year.
+- Selling price per unit: ₹2,500.
+- Variable cost per unit: ₹1,500.
+- Required annual debt service / target capex return: ₹5 Crore/year.
+
+Calculate the unit contribution margin and the minimum annual production volume needed to break even on operating and capital commitments.
+
+**Step 1: Unit Contribution Margin**
+$$\text{CM} = 2,500 - 1,500 = ₹1,000\text{ per unit}$$
+<Result expr="2500 - 1500" value={1000} />
+
+**Step 2: Total Required Cash Cover**
+$$\text{Total Required Cash Cover} = ₹3\text{ Cr (Fixed Costs)} + ₹5\text{ Cr (Target Return)} = ₹8\text{ Crore} = ₹8,00,00,000$$
+
+**Step 3: Break-Even Units**
+$$\text{Break-Even Volume} = \frac{80,000,000}{1,000} = 80,000\text{ units per year}$$
+<Result expr="int((30000000 + 50000000) / 1000)" value={80000} />
+
+</WorkedExample>
+
+<WorkedExample title="Worked Example 4: Strategic Option Value vs Standalone NPV" time="4 min" difficulty="hard">
+
+A retail conglomerate is assessing a pilot store expansion in Tier-2 Indian cities requiring ₹10 Crore outlay.
+- Standalone 3-year discounted cash flows yield an NPV of -₹1.5 Crore.
+- However, if the pilot succeeds (60% probability), it unlocks an exclusive state-wide franchise right with an estimated expansion NPV of ₹30 Crore. If it fails (40% probability), the franchise is abandoned with zero further capex.
+
+Evaluate the expanded investment decision including real option value.
+
+**Expanded NPV calculation:**
+$$\text{Expanded NPV} = \text{Standalone NPV} + \text{Option Value}$$
+$$\text{Option Value} = 0.60 \times ₹30\text{ Cr} + 0.40 \times ₹0\text{ Cr} = ₹18.0\text{ Crore}$$
+$$\text{Expanded Project NPV} = -1.5 + 18.0 = 16.5\text{ Crore}$$
+<Result expr="round(-1.5 + 0.60 * 30, 2)" value={16.5} />
+
+**Conclusion:** Rejecting the pilot based on standalone DCF (-₹1.5 Cr) would be a classic strategic error. The pilot buys an asymmetric call option worth ₹18 Crore for a net cost of ₹1.5 Crore.
+
+</WorkedExample>
+
+## Common mistakes
+
+- **Equating High IRR with Superior Value:** A ₹10 Lakh project with a 50% IRR generates far less absolute economic profit than a ₹100 Crore project with an 18% IRR. When capital is unconstrained, always maximize NPV, not IRR.
+- **Ignoring Working Capital Cash Drag:** Counting plant machinery capex but forgetting that operating a larger factory requires ₹15 Crore of inventory and accounts receivable buffer from Day 1.
+- **Treating Sunk Costs as Incremental:** Including ₹2 Crore already spent on market feasibility studies in the project's initial investment outflow. Sunk costs are irrecoverable and must be excluded.
+- **Assuming Reinvestment at the IRR:** Using IRR to rank mutually exclusive projects without realizing that IRR assumes interim cash flows can be reinvested at 35% rather than the realistic cost of capital.
+- **Neglecting Option Value:** Dismissing pilots or modular roll-outs because Phase 1 has a slightly negative standalone NPV.
+
+## Practice questions
+
+<PracticeSet lesson="m3-investment-appraisal-framework" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m3-investment-appraisal-framework" />
+
+## L3 Interview angle
+
+In case interviews or partner discussions at Preferred Square, investment appraisal questions are designed to test executive poise. Avoid reading formulas aloud. Use this 3-step delivery:
+
+1. **State the Verdict First (5-10 sec):** *"I recommend a conditional Go on this ₹80 Crore packaging facility. At a 12% WACC, the project generates an expected NPV of ₹24 Crore with a 3.2-year payback."*
+2. **Flag the Critical Pivot Assumption (15 sec):** *"However, the entire economic justification hinges on plant capacity utilization staying above 68%. If raw material supply bottlenecks reduce utilization to 55%, NPV turns negative ₹8 Crore."*
+3. **Offer Concrete Risk Mitigation (20 sec):** *"To protect the client, I suggest phasing the capex: commit ₹45 Crore for Line 1 today, and release Phase 2 capital only after tying up 60% of output via long-term take-or-pay off-take contracts."*
+
+<InterviewAngle lesson="m3-investment-appraisal-framework" />
+
+## Further reading
+
+Deepen your project appraisal and valuation techniques with these recommended resources:
+
+<FurtherReading items={[
+  { link: "cfi-resources", note: "Capital Budgeting and Corporate Investment Decision Guide" },
+  { link: "wall-street-prep", note: "Project Finance Modeling and DCF Hurdle Rates" }
+]} />

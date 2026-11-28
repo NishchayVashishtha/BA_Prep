@@ -1,0 +1,722 @@
+{
+  "lesson": "m4-modelling-best-practice",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-modelling-best-practice-p01",
+      "module": "m4",
+      "topic": "colour-coding",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "According to standard investment banking and consulting modeling conventions, what color should font be for manual inputs and historical numbers?",
+      "options": [
+        "Blue",
+        "Black",
+        "Green",
+        "Red"
+      ],
+      "correctIndex": 0,
+      "hint": "Blue for inputs, black for local formulas, green for external links.",
+      "solutionSteps": [
+        "Standard financial modeling convention dictates: Blue font for manual inputs and hardcodes.",
+        "Black font for internal formulas within the same sheet.",
+        "Green font for cross-sheet links."
+      ],
+      "commonMistake": "Thinking black is for inputs and blue is for links.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "formatting",
+        "color-coding"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p02",
+      "module": "m4",
+      "topic": "no-hardcodes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An analyst extracts a hardcoded formula `=C10 * 1.12 + 8` into dynamic cells. If base revenue C10 is ₹50 Crore, growth rate is 12%, and new contract addition is ₹8 Crore, what is the resulting projected revenue in ₹ Crore?",
+      "answer": 64.0,
+      "check": "50 * 1.12 + 8",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Calculate 50 * 1.12 + 8.",
+      "solutionSteps": [
+        "Base revenue = ₹50 Cr.",
+        "Growth factor = 1 + 0.12 = 1.12.",
+        "Base organic growth = 50 * 1.12 = ₹56 Cr.",
+        "Adding new contract = 56 + 8 = ₹64 Crore."
+      ],
+      "commonMistake": "Applying growth rate to the new contract addition as well: (50 + 8) * 1.12.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "formula-hygiene",
+        "no-hardcodes"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p03",
+      "module": "m4",
+      "topic": "checks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A balance sheet check cell evaluates `=Total_Assets - (Total_Liabilities + Equity)`. If Total Assets are ₹824.50 Crore, Total Liabilities are ₹412.30 Crore, and Equity is ₹412.20 Crore, what is the absolute imbalance in ₹ Crore?",
+      "answer": 0.0,
+      "check": "round(824.50 - (412.30 + 412.20), 4)",
+      "unit": "₹ Crore",
+      "tolerance": 0.001,
+      "hint": "Subtract liabilities and equity from assets.",
+      "solutionSteps": [
+        "Total Liabilities + Equity = 412.30 + 412.20 = ₹824.50 Cr.",
+        "Total Assets = ₹824.50 Cr.",
+        "Difference = 824.50 - 824.50 = ₹0.00 Cr."
+      ],
+      "commonMistake": "Adding liabilities and assets together.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "balance-check",
+        "integrity"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p04",
+      "module": "m4",
+      "topic": "model-structure",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the FAST modelling standard, what does the acronym 'FAST' stand for?",
+      "options": [
+        "Flexible, Appropriate, Structured, Transparent",
+        "Fast, Accurate, Simple, Timely",
+        "Financial, Analytical, Strategic, Technical",
+        "Formulaic, Automated, Scalable, Tested"
+      ],
+      "correctIndex": 0,
+      "hint": "Focus on the four core architectural qualities of professional spreadsheets.",
+      "solutionSteps": [
+        "FAST stands for Flexible, Appropriate, Structured, Transparent.",
+        "It is the globally recognized financial modeling standard championed by modeling institutes."
+      ],
+      "commonMistake": "Thinking 'Fast' refers to speed of typing formulas.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "fast-standard",
+        "principles"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p05",
+      "module": "m4",
+      "topic": "audit",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which Excel keyboard shortcut opens the 'Go To Special' dialog to immediately highlight all hardcoded constants or formulas across a sheet?",
+      "options": [
+        "F5 then Alt+S",
+        "Ctrl + F",
+        "Alt + H + O + I",
+        "F9"
+      ],
+      "correctIndex": 0,
+      "hint": "F5 opens Go To, then Special allows selecting Constants or Formulas.",
+      "solutionSteps": [
+        "Press F5 (or Ctrl+G) to open the Go To dialog.",
+        "Click Special (Alt+S) to select Constants, Formulas, Blanks, or Precedents."
+      ],
+      "commonMistake": "Using Ctrl+F which only searches for specific text strings.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "excel-shortcuts",
+        "audit"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p06",
+      "module": "m4",
+      "topic": "checks",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A revolving credit facility has an opening balance of ₹15 Crore. During the year, the business generates ₹22 Crore in free cash flow before debt service. The facility has an agreement to sweep 100% of available cash towards debt repayment. What is the debt repayment amount in ₹ Crore?",
+      "answer": 15.0,
+      "check": "min(15.0, 22.0)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Repayment is bounded by MIN(Beginning Balance, Available Cash).",
+      "solutionSteps": [
+        "Beginning debt balance = ₹15 Cr.",
+        "Available cash = ₹22 Cr.",
+        "Repayment = MIN(15, 22) = ₹15 Crore.",
+        "The business cannot repay more debt than it currently owes."
+      ],
+      "commonMistake": "Repaying the entire ₹22 Crore, creating a negative debt balance of -₹7 Cr.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "debt-corkscrew",
+        "bounded-logic"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p07",
+      "module": "m4",
+      "topic": "model-structure",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the recommended best practice for formatting timeline columns across multiple sheets in a 3-statement model?",
+      "options": [
+        "Place the timeline in whichever column has space on each sheet",
+        "Ensure identical columns represent identical time periods across every single tab",
+        "Alternate historical and forecast columns horizontally",
+        "Stack balance sheet years vertically in rows rather than columns"
+      ],
+      "correctIndex": 1,
+      "hint": "Consistency allows copy-pasting formulas across sheets without column misalignment.",
+      "solutionSteps": [
+        "Consistent timeline alignment is a cornerstone of professional modeling.",
+        "If Column E represents FY25E on the Income Statement, it must represent FY25E on the Balance Sheet, Cash Flow, and Debt schedules."
+      ],
+      "commonMistake": "Aligning columns haphazardly, forcing complex offset formulas.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "structure",
+        "timeline"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p08",
+      "module": "m4",
+      "topic": "no-hardcodes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is the practice of 'one formula per row' strictly enforced in institutional financial models?",
+      "options": [
+        "Because Excel crashes if a row has more than one formula",
+        "Because users should be able to copy a formula across an entire forecast row without checking for hidden modifications in specific years",
+        "Because auditors charge fees per unique formula",
+        "Because it reduces file size by 90%"
+      ],
+      "correctIndex": 1,
+      "hint": "If Year 3 has a different formula than Year 2 and Year 4, copy-pasting causes silent corruption.",
+      "solutionSteps": [
+        "One formula per row ensures that anyone auditing or updating the model can drag row formulas across new years reliably.",
+        "Year-specific logic must be handled through dynamic flags or inputs, not by hardcoding a custom formula in a single column."
+      ],
+      "commonMistake": "Modifying Year 3 formula manually to account for a one-time acquisition.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "formula-consistency",
+        "audit"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p09",
+      "module": "m4",
+      "topic": "checks",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A model has four balance checks. Their deviations are: Check 1 = 0.002, Check 2 = -0.008, Check 3 = 0.005, Check 4 = -0.001. If the tolerance threshold is 0.010, what is the maximum absolute deviation across all checks (round to 3 decimal places)?",
+      "answer": 0.008,
+      "check": "max(abs(0.002), abs(-0.008), abs(0.005), abs(-0.001))",
+      "unit": "deviation",
+      "tolerance": 0.001,
+      "hint": "Find the maximum of the absolute values of the four numbers.",
+      "solutionSteps": [
+        "Absolute values: |0.002| = 0.002, |-0.008| = 0.008, |0.005| = 0.005, |-0.001| = 0.001.",
+        "Max absolute deviation = 0.008.",
+        "Since 0.008 < 0.010, the master error check passes."
+      ],
+      "commonMistake": "Taking the maximum of signed numbers without absolute value, which would pick 0.005 and miss -0.008.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "error-checks",
+        "aggregation"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p10",
+      "module": "m4",
+      "topic": "audit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Instead of hiding sensitive or intermediate rows/columns, what Excel feature should be used to allow collapsible clean presentation?",
+      "options": [
+        "Data Grouping (Shift + Alt + Right Arrow)",
+        "Changing text color to white",
+        "Deleting the row and storing data on another sheet",
+        "Setting column width to 0.1"
+      ],
+      "correctIndex": 0,
+      "hint": "Grouping creates +/- outlines in the sheet margin that can be expanded or collapsed safely.",
+      "solutionSteps": [
+        "Data Grouping (Shift + Alt + Right Arrow) creates structured collapsible brackets.",
+        "Unlike hidden rows, grouped rows are clearly visible on screen margins with outline numbers 1 and 2, preventing accidental overwrite."
+      ],
+      "commonMistake": "Right-clicking and selecting 'Hide', which obscures formulas from reviewers.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "grouping",
+        "best-practice"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p11",
+      "module": "m4",
+      "topic": "model-structure",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A company has Gross PP&E of ₹120 Crore at the start of the year. Capex during the year is ₹30 Crore and Depreciation expense is ₹15 Crore. What is the ending Net PP&E if accumulated depreciation was ₹40 Crore at the start of the year in ₹ Crore?",
+      "answer": 95.0,
+      "check": "(120 - 40) + 30 - 15",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Ending Net PP&E = Beg Net PP&E + Capex - Depreciation.",
+      "solutionSteps": [
+        "Beginning Net PP&E = 120 - 40 = ₹80 Crore.",
+        "Add Capex = +₹30 Crore.",
+        "Less Depreciation = -₹15 Crore.",
+        "Ending Net PP&E = 80 + 30 - 15 = ₹95 Crore."
+      ],
+      "commonMistake": "Adding depreciation instead of subtracting it from Net PP&E.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "ppe-corkscrew",
+        "balance-sheet"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p12",
+      "module": "m4",
+      "topic": "colour-coding",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When linking cell D15 on the 'Forecast' sheet to cell B6 on the 'Assumptions' sheet, what font color should the formula in D15 ideally be formatted with under strict standards?",
+      "options": [
+        "Green",
+        "Blue",
+        "Black",
+        "Orange"
+      ],
+      "correctIndex": 0,
+      "hint": "Cross-sheet links are colored green in standard Wall Street and consulting models.",
+      "solutionSteps": [
+        "Standard convention: Green font indicates an off-sheet link (referencing a different worksheet).",
+        "Black font indicates an internal link (referencing cells on the same worksheet)."
+      ],
+      "commonMistake": "Using black for everything or confusing green with external workbook files.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "colour-coding",
+        "off-sheet-links"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p13",
+      "module": "m4",
+      "topic": "no-hardcodes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An operating lease schedule calculates rental payments using an inflation escalator. Year 1 lease is ₹10.0 Crore. The escalator is 5.0% annually. What is the lease expense in Year 3 in ₹ Crore (round to 2 decimal places)?",
+      "answer": 11.03,
+      "check": "round(10.0 * (1.05**2), 2)",
+      "unit": "₹ Crore",
+      "tolerance": 0.02,
+      "hint": "Year 3 = Year 1 * (1 + g)^2.",
+      "solutionSteps": [
+        "Year 1 = ₹10.00 Cr.",
+        "Year 2 = 10.00 * 1.05 = ₹10.50 Cr.",
+        "Year 3 = 10.50 * 1.05 = ₹11.025 Cr.",
+        "Rounded to 2 decimal places = ₹11.03 Crore."
+      ],
+      "commonMistake": "Multiplying by 1.15 (simple 3*5%) instead of compounding: 10 * 1.15 = 11.50.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "escalator",
+        "compounding"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p14",
+      "module": "m4",
+      "topic": "checks",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "How should an interest circularity reference between the Cash Flow Statement, Debt schedule, and Income Statement be handled without turning on iterative calculation?",
+      "options": [
+        "Base interest expense on beginning debt balance or provide a circularity toggle that switches between average and beginning balance",
+        "Delete the interest line from the Income Statement",
+        "Hardcode the interest expense number in black font",
+        "Use the solver add-in on every sheet calculation"
+      ],
+      "correctIndex": 0,
+      "hint": "Beginning balance interest avoids circularity entirely because it does not depend on current year ending cash.",
+      "solutionSteps": [
+        "Circularity arises because ending debt depends on ending cash, which depends on net income, which depends on interest.",
+        "Calculating interest on beginning debt (or using a toggle to break the loop) eliminates circularity completely while keeping the model stable."
+      ],
+      "commonMistake": "Relying on Excel's 'Enable iterative calculation' checkbox, which hides real circular errors.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "circularity",
+        "interest-toggle"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p15",
+      "module": "m4",
+      "topic": "audit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A model review checklist assesses 5 categories worth 20 points each: Structure, Formatting, Checks, Formula Integrity, and Documentation. A model scores 18 in Structure, 14 in Formatting, 20 in Checks, 16 in Formula Integrity, and 12 in Documentation. What is the total audit score out of 100?",
+      "answer": 80.0,
+      "check": "float(18 + 14 + 20 + 16 + 12)",
+      "unit": "points",
+      "tolerance": 0.01,
+      "hint": "Sum the scores across all five categories.",
+      "solutionSteps": [
+        "Total score = 18 + 14 + 20 + 16 + 12 = 80.",
+        "Total possible = 100.",
+        "Score percentage = 80%."
+      ],
+      "commonMistake": "Miscalculating the sum of five 2-digit numbers.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "model-audit",
+        "scorecard"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-p16",
+      "module": "m4",
+      "topic": "model-structure",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is it dangerous to link an active financial model to external workbooks located on someone else's personal computer drive?",
+      "options": [
+        "External links break with `#REF!` errors the moment the file is emailed to a client or opened on another laptop",
+        "External links automatically erase all local formulas",
+        "Excel limits workbooks to exactly one external link",
+        "External links are blocked by Windows Defender"
+      ],
+      "correctIndex": 0,
+      "hint": "C:\\Users\\John\\Documents\\Budget.xlsx will not exist on the client's laptop.",
+      "solutionSteps": [
+        "External workbook links create fragile file-path dependencies.",
+        "When the model is shared, copied, or uploaded to a shared drive, the external paths break, filling the model with `#REF!` or `#VALUE!` errors."
+      ],
+      "commonMistake": "Assuming external links update automatically over email.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "external-links",
+        "file-hygiene"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-modelling-best-practice-q01",
+      "module": "m4",
+      "topic": "colour-coding",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In financial modeling standards, what does a red cell fill or red text typically indicate?",
+      "options": [
+        "An error alert, balance sheet mismatch, or out-of-bounds warning",
+        "A cell that contains revenue data",
+        "A cell that has been audited by a partner",
+        "A cell containing foreign currency"
+      ],
+      "correctIndex": 0,
+      "hint": "Red represents an alert or error requiring immediate attention.",
+      "solutionSteps": [
+        "Red is universally reserved for error flags, broken balance checks, and critical warnings.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Using red for normal expenses like COGS or taxes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "formatting",
+        "error-color"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-q02",
+      "module": "m4",
+      "topic": "no-hardcodes",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following formulas represents the best modeling practice?",
+      "options": [
+        "`=C14 * (1 + Assumptions!$B$5)` where B5 is labeled 'Revenue Growth Rate' and formatted as `15.0%` in blue font",
+        "`=C14 * 1.15` where 1.15 represents the 15% growth rate",
+        "`=C14 * 1.15 + 2.5` where 2.5 is an unrecorded adjustment",
+        "`=SUM(C14:C20) * 1.085`"
+      ],
+      "correctIndex": 0,
+      "hint": "No hardcodes inside formulas; all drivers live in labeled assumption cells.",
+      "solutionSteps": [
+        "Option A separates inputs from calculation logic, allowing transparent audit and dynamic sensitivity analysis.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Accepting Option B as 'close enough' for a quick model.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "formula-hygiene",
+        "best-practice"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-q03",
+      "module": "m4",
+      "topic": "checks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary purpose of a 'Checks' tab in a multi-sheet financial model?",
+      "options": [
+        "To consolidate all balance, cash, and schedule tie-outs in one central place with automated error alerts",
+        "To print out physical bank checks for company vendors",
+        "To store employee salary details",
+        "To hold draft notes before copying them to PowerPoint"
+      ],
+      "correctIndex": 0,
+      "hint": "A centralized dashboard for model integrity.",
+      "solutionSteps": [
+        "The Checks tab acts as the central diagnostic hub, gathering every mathematical balance check from across the model into a single master pass/fail flag.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Scattering check cells randomly across 10 different tabs without consolidation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "checks",
+        "audit"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-q04",
+      "module": "m4",
+      "topic": "model-structure",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What does a 'corkscrew' structure refer to in financial modeling schedules?",
+      "options": [
+        "A roll-forward mechanism: Beginning Balance + Additions - Deductions = Ending Balance, where Ending Balance links to next period's Beginning Balance",
+        "A spiral 3D chart used in client decks",
+        "A circular reference that crashes Excel",
+        "A formula that calculates compound interest in reverse"
+      ],
+      "correctIndex": 0,
+      "hint": "Think of roll-forward schedules for PP&E, Debt, or Retained Earnings.",
+      "solutionSteps": [
+        "Corkscrew schedules roll forward balance sheet items cleanly across periods: Beg + Inflows - Outflows = End, with End becoming next year's Beg.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Thinking corkscrews refer to circular formulas.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "corkscrew",
+        "roll-forward"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-q05",
+      "module": "m4",
+      "topic": "audit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When reviewing a third-party Excel model, what is the fastest way to trace which cells feed into a complex formula?",
+      "options": [
+        "Formulas > Trace Precedents (or keyboard shortcut `Ctrl + [`)",
+        "Print out the spreadsheet and use a ruler",
+        "Re-type the formula from memory",
+        "Delete the sheet and check which other sheets show `#REF!`"
+      ],
+      "correctIndex": 0,
+      "hint": "Trace Precedents draws audit arrows directly on the sheet.",
+      "solutionSteps": [
+        "Trace Precedents (`Ctrl + [` or Alt+M+P) draws blue arrows pointing from all precedent input cells directly to the active formula cell.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Using Trace Dependents instead of Trace Precedents.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "trace-precedents",
+        "excel-audit"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-q06",
+      "module": "m4",
+      "topic": "checks",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A model check tests if Retained Earnings rolls forward correctly: `=Beg_RE + Net_Income - Dividends - End_RE`. If Beg RE is ₹100 Cr, Net Income is ₹45 Cr, Dividends are ₹15 Cr, and End RE is recorded as ₹130 Cr, what is the check variance in ₹ Crore?",
+      "answer": 0.0,
+      "check": "100 + 45 - 15 - 130",
+      "unit": "₹ Crore",
+      "tolerance": 0.001,
+      "hint": "100 + 45 - 15 - 130.",
+      "solutionSteps": [
+        "Expected End RE = 100 + 45 - 15 = ₹130 Cr.",
+        "Recorded End RE = ₹130 Cr.",
+        "Check variance = 130 - 130 = ₹0.00 Crore."
+      ],
+      "commonMistake": "Adding dividends to retained earnings instead of subtracting them.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "retained-earnings",
+        "check"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-q07",
+      "module": "m4",
+      "topic": "model-structure",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why should historical periods and forecast periods be clearly visually separated on a financial model?",
+      "options": [
+        "To prevent users from mistakenly editing audited historical data and to clarify where predictive drivers begin",
+        "Because tax authorities only allow 3 columns per worksheet",
+        "To make the sheet printable on black-and-white printers",
+        "Because historical data must be stored in uppercase text"
+      ],
+      "correctIndex": 0,
+      "hint": "Audited actuals are immutable; forecasts are scenario-driven.",
+      "solutionSteps": [
+        "Visual separation (distinct column borders, headers like FY24A vs FY25E, and color shading) protects historical actuals from accidental edits and highlights forecast assumptions.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Assuming historical and forecast numbers can be mixed freely in the same row.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "actuals-vs-forecast",
+        "visual-design"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-q08",
+      "module": "m4",
+      "topic": "no-hardcodes",
+      "priority": "P0",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An analyst models working capital accounts receivable using DSO: `=Revenue * (DSO / 365)`. If projected revenue is ₹730 Crore and DSO is 45 days, what is the projected Accounts Receivable in ₹ Crore?",
+      "answer": 90.0,
+      "check": "730 * (45 / 365)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "730 * (45 / 365). Note 730 / 365 = 2.0.",
+      "solutionSteps": [
+        "Daily revenue = 730 / 365 = ₹2.0 Crore/day.",
+        "Accounts Receivable = 2.0 * 45 = ₹90.0 Crore."
+      ],
+      "commonMistake": "Dividing by 360 instead of 365 or multiplying DSO by 365.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "dso",
+        "working-capital"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-q09",
+      "module": "m4",
+      "topic": "audit",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When stress-testing a financial model with extreme inputs to verify robustness, what happens in a well-built model when Revenue Growth is set to -50%?",
+      "options": [
+        "The model displays `#DIV/0!` errors across all operating schedules",
+        "The model recalculates smoothly, shows reduced profits or losses, sweeps cash, draws revolver if needed, and balance checks remain zero",
+        "The balance sheet immediately goes out of balance by 50%",
+        "Excel crashes due to circular logic"
+      ],
+      "correctIndex": 1,
+      "hint": "A robust model handles extreme downside without breaking mathematical integrity.",
+      "solutionSteps": [
+        "A resilient model uses bounds (MAX/MIN) on corkscrews and cash balances, ensuring that even under severe distress, the balance sheet balances and no `#DIV/0!` errors occur.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Believing negative revenue growth naturally causes balance sheets to unbalance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "stress-testing",
+        "resilience"
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-q10",
+      "module": "m4",
+      "topic": "model-structure",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the recommended file naming convention for financial model version control?",
+      "options": [
+        "`ProjectName_Model_v1.0_2026-11-28.xlsx` with explicit version numbers and dates",
+        "`Model_Final_final_v2_FINAL_USETHISONE.xlsx`",
+        "`New Microsoft Excel Worksheet.xlsx`",
+        "`Sheet1.xlsx`"
+      ],
+      "correctIndex": 0,
+      "hint": "Professional version control includes project name, version tag, and ISO date.",
+      "solutionSteps": [
+        "Clear file naming conventions with semantic versioning (v1.0, v1.1) and dates prevent team members and clients from working on obsolete versions.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Using ambiguous names like 'Final_v2_final'.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "version-control",
+        "file-hygiene"
+      ]
+    }
+  ]
+}

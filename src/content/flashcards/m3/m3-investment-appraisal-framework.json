@@ -1,0 +1,70 @@
+{
+  "lesson": "m3-investment-appraisal-framework",
+  "module": "m3",
+  "cards": [
+    {
+      "id": "m3-investment-appraisal-framework-f01",
+      "topic": "framework",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What are the four pillars of a comprehensive investment appraisal framework?",
+      "back": "1. Strategic Fit (alignment, moat, option value)\n2. Financial Economics (NPV, IRR, Payback, PI)\n3. Risk & Downside (sensitivity, break-even, execution)\n4. Alternatives & Capital Rationing (buy vs lease, do nothing)."
+    },
+    {
+      "id": "m3-investment-appraisal-framework-f02",
+      "topic": "npv-vs-irr",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why is NPV preferred over IRR for capital allocation decisions?",
+      "back": "NPV measures absolute shareholder wealth addition in currency units and assumes reinvestment at WACC. IRR assumes reinvestment at the IRR itself and misleads when comparing projects of different scales."
+    },
+    {
+      "id": "m3-investment-appraisal-framework-f03",
+      "topic": "profitability-index",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the formula for Profitability Index (PI) and its decision rule?",
+      "back": "PI = PV of Future Cash Inflows / Initial Outlay.\nDecision rule: Accept if PI > 1.0. Used to rank independent projects under capital budget constraints."
+    },
+    {
+      "id": "m3-investment-appraisal-framework-f04",
+      "topic": "payback",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do you calculate simple Payback Period?",
+      "back": "Payback = Full years before full recovery + (Unrecovered cost at start of year / Cash flow during year). Measures liquidity horizon, but ignores TVM and cash flows beyond recovery."
+    },
+    {
+      "id": "m3-investment-appraisal-framework-f05",
+      "topic": "reverse-stress-test",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is 'Reverse Stress-Testing' in project appraisal?",
+      "back": "Solving backwards for the exact operational threshold (e.g., minimum volume, maximum raw material price) where project NPV drops to exactly zero."
+    },
+    {
+      "id": "m3-investment-appraisal-framework-f06",
+      "topic": "cash-flows",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How should sunk costs and cannibalization be treated in cash flow forecasts?",
+      "back": "Sunk costs (past studies, prior tests) must be EXCLUDED because they cannot be recovered.\nCannibalization (lost margins from existing products) must be INCLUDED as an incremental cash outflow."
+    },
+    {
+      "id": "m3-investment-appraisal-framework-f07",
+      "topic": "real-options",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is 'Real Option Value' in a phased capital project?",
+      "back": "The strategic value of managerial flexibility to expand, defer, contract, or abandon subsequent project phases based on market feedback after Phase 1."
+    },
+    {
+      "id": "m3-investment-appraisal-framework-f08",
+      "topic": "working-capital",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How does Net Working Capital (NWC) impact investment appraisal?",
+      "back": "Incremental revenue requires carrying inventory and receivables. Increase in NWC (ΔNWC) represents a cash outflow; release of NWC at project termination is a cash inflow."
+    }
+  ]
+}

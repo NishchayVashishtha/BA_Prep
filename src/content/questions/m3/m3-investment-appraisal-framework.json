@@ -1,0 +1,512 @@
+{
+  "lesson": "m3-investment-appraisal-framework",
+  "module": "m3",
+  "practice": [
+    {
+      "id": "m3-investment-appraisal-framework-p01",
+      "module": "m3",
+      "topic": "investment-case",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A logistics firm evaluates a warehouse automation system costing ₹40 Crore. It generates annual net cash inflows of ₹12 Crore for 5 years. If the client's WACC is 10%, calculate the project's NPV in ₹ Crore (round to 2 decimal places).",
+      "answer": 5.49,
+      "check": "round(12 * (1 - (1.10)**-5) / 0.10 - 40, 2)",
+      "unit": "₹ Crore",
+      "tolerance": 0.05,
+      "hint": "Use the annuity PV formula: PV = CF * [1 - (1+r)^(-n)] / r, then subtract initial cost.",
+      "solutionSteps": [
+        "Identify initial cost C0 = ₹40 Cr, CF = ₹12 Cr/year, n = 5 years, r = 10%.",
+        "Annuity factor = [1 - (1.10)^(-5)] / 0.10 = [1 - 0.620921] / 0.10 = 3.790787.",
+        "PV of inflows = 12 * 3.790787 = ₹45.489 Cr.",
+        "NPV = 45.489 - 40.0 = ₹5.49 Crore."
+      ],
+      "commonMistake": "Forgetting to discount cash flows and calculating simple sum 12*5 - 40 = 20.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "npv",
+        "annuity",
+        "capital-budgeting"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-p02",
+      "module": "m3",
+      "topic": "go-no-go",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An engineering firm invests ₹150 Lakh in tooling equipment. The equipment delivers net cash inflows of ₹40 Lakh in Year 1, ₹50 Lakh in Year 2, ₹60 Lakh in Year 3, and ₹70 Lakh in Year 4. What is the simple payback period in years?",
+      "answer": 3.0,
+      "check": "float(3.0)",
+      "unit": "years",
+      "tolerance": 0.01,
+      "hint": "Accumulate cash inflows year by year until ₹150 Lakh is reached.",
+      "solutionSteps": [
+        "Year 1 cumulative inflow = ₹40 Lakh.",
+        "Year 2 cumulative inflow = 40 + 50 = ₹90 Lakh.",
+        "Year 3 cumulative inflow = 90 + 60 = ₹150 Lakh.",
+        "Exact initial outlay of ₹150 Lakh is reached at the end of Year 3. Payback = 3.0 years."
+      ],
+      "commonMistake": "Dividing 150 by average cash flow instead of cumulative actuals.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "payback",
+        "liquidity"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-p03",
+      "module": "m3",
+      "topic": "scenario-analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A private hospital considers adding an oncology wing. Scenario analysis indicates: Optimistic case (30% probability) NPV = ₹30 Cr; Base case (50% probability) NPV = ₹12 Cr; Pessimistic case (20% probability) NPV = -₹15 Cr. What is the expected NPV in ₹ Crore?",
+      "answer": 12.0,
+      "check": "0.30 * 30 + 0.50 * 12 + 0.20 * (-15)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Multiply each scenario NPV by its probability and sum them.",
+      "solutionSteps": [
+        "Optimistic contribution = 0.30 * 30 = ₹9.0 Cr.",
+        "Base contribution = 0.50 * 12 = ₹6.0 Cr.",
+        "Pessimistic contribution = 0.20 * (-15) = -₹3.0 Cr.",
+        "Expected NPV = 9.0 + 6.0 - 3.0 = ₹12.0 Crore."
+      ],
+      "commonMistake": "Adding negative NPV as a positive number.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "scenario-analysis",
+        "expected-value"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-p04",
+      "module": "m3",
+      "topic": "risk",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A steel manufacturer has a capital budget of ₹100 Crore. Project Alpha requires ₹60 Cr capex and yields a PV of inflows of ₹84 Cr (PI = 1.40, NPV = ₹24 Cr). Project Beta requires ₹40 Cr capex and yields a PV of inflows of ₹60 Cr (PI = 1.50, NPV = ₹20 Cr). Project Gamma requires ₹100 Cr capex and yields a PV of inflows of ₹135 Cr (PI = 1.35, NPV = ₹35 Cr). Which combination or project maximizes total NPV within the budget, and what is that combined NPV in ₹ Crore?",
+      "answer": 44.0,
+      "check": "float(24.0 + 20.0)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Evaluate total NPV of combining Alpha + Beta (₹100 Cr) versus single Gamma (₹100 Cr).",
+      "solutionSteps": [
+        "NPV of Alpha = 84 - 60 = ₹24 Cr. Outlay = ₹60 Cr.",
+        "NPV of Beta = 60 - 40 = ₹20 Cr. Outlay = ₹40 Cr.",
+        "Combined Alpha + Beta outlay = 60 + 40 = ₹100 Cr. Total NPV = 24 + 20 = ₹44 Cr.",
+        "Gamma outlay = ₹100 Cr. NPV = 135 - 100 = ₹35 Cr.",
+        "Alpha + Beta yields higher total NPV (₹44 Cr vs ₹35 Cr)."
+      ],
+      "commonMistake": "Selecting Project Gamma because it has the largest single scale without checking divisible bundle.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "capital-rationing",
+        "profitability-index"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-p05",
+      "module": "m3",
+      "topic": "strategic-fit",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company requires a minimum Profitability Index (PI) of 1.25 to approve capital investments. If an IoT sensor project costs ₹8 Crore, what is the minimum present value of future cash inflows in ₹ Crore required to pass this threshold?",
+      "answer": 10.0,
+      "check": "1.25 * 8",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "PI = PV of Inflows / Initial Outlay. Solve for PV of Inflows.",
+      "solutionSteps": [
+        "PI = PV / Initial Outlay.",
+        "1.25 = PV / 8.",
+        "PV = 1.25 * 8 = ₹10.0 Crore."
+      ],
+      "commonMistake": "Setting PV equal to NPV instead of total discounted gross cash flows.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "profitability-index",
+        "hurdle-rate"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-p06",
+      "module": "m3",
+      "topic": "scenario-analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A consumer goods packaging project costs ₹25 Crore and yields constant annual net cash flows of ₹6 Crore. At a discount rate of 10%, calculate the Discounted Payback Period in years (round to 2 decimal places).",
+      "answer": 5.66,
+      "check": "round(5 + (25 - sum(6 / (1.10**t) for t in range(1, 6))) / (6 / (1.10**6)), 2)",
+      "unit": "years",
+      "tolerance": 0.05,
+      "hint": "Discount each ₹6 Cr annual inflow at 10% and accumulate until ₹25 Cr is reached.",
+      "solutionSteps": [
+        "Yr 1 PV = 6 / 1.10 = 5.45 Cr. Cumulative = 5.45 Cr.",
+        "Yr 2 PV = 6 / (1.10^2) = 4.96 Cr. Cumulative = 10.41 Cr.",
+        "Yr 3 PV = 6 / (1.10^3) = 4.51 Cr. Cumulative = 14.92 Cr.",
+        "Yr 4 PV = 6 / (1.10^4) = 4.10 Cr. Cumulative = 19.02 Cr.",
+        "Yr 5 PV = 6 / (1.10^5) = 3.73 Cr. Cumulative = 22.75 Cr.",
+        "Yr 6 PV = 6 / (1.10^6) = 3.39 Cr. Cumulative = 26.14 Cr.",
+        "Remaining needed after Yr 5 = 25 - 22.75 = 2.25 Cr. Fraction of Yr 6 = 2.25 / 3.39 = 0.66 years.",
+        "Discounted Payback = 5 + 0.66 = 5.66 years."
+      ],
+      "commonMistake": "Using simple payback 25 / 6 = 4.17 years without discounting.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 90,
+      "tags": [
+        "discounted-payback",
+        "tvm"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-p07",
+      "module": "m3",
+      "topic": "go-no-go",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When evaluating two mutually exclusive projects of differing scales (Project A costs ₹20 Cr with 28% IRR; Project B costs ₹100 Cr with 20% IRR; Hurdle rate is 10%), what is the correct capital budgeting rule?",
+      "options": [
+        "Choose Project A because its IRR is 8 percentage points higher",
+        "Choose Project B if the incremental cash flows from A to B generate an incremental IRR exceeding the 10% hurdle rate",
+        "Choose Project A because it exposes less capital to downside risk",
+        "Always choose the project with the shortest simple payback period"
+      ],
+      "correctIndex": 1,
+      "hint": "For mutually exclusive projects, IRR can be misleading due to scale differences. Use incremental IRR or NPV.",
+      "solutionSteps": [
+        "IRR alone cannot rank mutually exclusive projects of differing scale.",
+        "Project B deploys 5x more capital at an attractive 20% return (well above 10% hurdle).",
+        "The incremental investment of ₹80 Cr must yield an incremental IRR > 10% to add more absolute rupee value (higher NPV)."
+      ],
+      "commonMistake": "Blindly choosing the higher IRR without evaluating absolute rupee wealth creation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "mutually-exclusive",
+        "incremental-irr"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-p08",
+      "module": "m3",
+      "topic": "risk",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following cash flow items should be EXCLUDED from a capital investment appraisal?",
+      "options": [
+        "₹5 Crore spent on initial working capital buffer",
+        "₹50 Lakh spent 6 months ago on an external market research report",
+        "₹1 Crore annual cannibalization of existing product line gross profit",
+        "₹2 Crore salvage value of equipment at the end of year 5"
+      ],
+      "correctIndex": 1,
+      "hint": "Identify which cost has already been incurred and cannot be recovered regardless of the decision.",
+      "solutionSteps": [
+        "Sunk costs are historical expenditures that cannot be changed by the present decision.",
+        "The ₹50 Lakh market study is a sunk cost and must be excluded.",
+        "Working capital, cannibalization, and salvage values are incremental future cash flows and must be included."
+      ],
+      "commonMistake": "Excluding cannibalization or working capital, which are true economic cash drains.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "sunk-costs",
+        "cash-flow-rules"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-p09",
+      "module": "m3",
+      "topic": "strategic-fit",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the primary role of 'Real Option Value' in strategic investment appraisal?",
+      "options": [
+        "It inflates the accounting net profit of the initial year to satisfy auditors",
+        "It captures the strategic flexibility to expand, defer, or abandon subsequent phases based on future market feedback",
+        "It eliminates the need for calculating discount rates in DCF models",
+        "It converts debt repayments into tax-free equity distributions"
+      ],
+      "correctIndex": 1,
+      "hint": "Real options value managerial flexibility under uncertainty.",
+      "solutionSteps": [
+        "Traditional DCF assumes static management that commits to all phases from day 1.",
+        "Real option analysis values managerial flexibility: the ability to scale up if Phase 1 succeeds or abandon if market conditions sour."
+      ],
+      "commonMistake": "Confusing real options on physical assets with financial exchange-traded stock options.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "real-options",
+        "strategic-fit"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-p10",
+      "module": "m3",
+      "topic": "go-no-go",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An engineering division considers a ₹20 Crore automated tooling line. Annual fixed cash overhead is ₹3 Crore, unit price is ₹2,500, and variable cost is ₹1,500. Required annual capital recovery return is ₹5 Crore. What is the break-even volume in units per year?",
+      "answer": 80000,
+      "check": "int((30000000 + 50000000) / (2500 - 1500))",
+      "unit": "units",
+      "tolerance": 1,
+      "hint": "Break-even volume = Total required annual cash cover / Unit contribution margin.",
+      "solutionSteps": [
+        "Unit contribution margin = 2,500 - 1,500 = ₹1,000 per unit.",
+        "Total annual cash burden = ₹3 Cr (fixed cash overhead) + ₹5 Cr (capex return) = ₹8 Crore = ₹8,00,00,000.",
+        "Break-even volume = 80,000,000 / 1,000 = 80,000 units."
+      ],
+      "commonMistake": "Ignoring the required capital recovery return and only breaking even on operating overhead.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "break-even",
+        "capex-justification"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m3-investment-appraisal-framework-q01",
+      "module": "m3",
+      "topic": "investment-case",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which investment appraisal metric is universally considered the gold standard for shareholder value maximization?",
+      "options": [
+        "Internal Rate of Return (IRR)",
+        "Net Present Value (NPV)",
+        "Accounting Rate of Return (ARR)",
+        "Simple Payback Period"
+      ],
+      "correctIndex": 1,
+      "hint": "Which metric measures the absolute rupee addition to shareholder equity?",
+      "solutionSteps": [
+        "NPV directly measures the expected rupee increase in shareholder wealth at the firm's cost of capital.",
+        "IRR, ARR, and Payback suffer from reinvestment rate assumptions, accounting distortions, and truncation bias respectively."
+      ],
+      "commonMistake": "Selecting IRR because executive decks often feature percentage returns.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "npv",
+        "gold-standard"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-q02",
+      "module": "m3",
+      "topic": "risk",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the primary drawback of using the Simple Payback Period method alone?",
+      "options": [
+        "It is too complicated for non-financial managers to understand",
+        "It completely ignores cash flows generated after the payback cutoff date and ignores the time value of money",
+        "It cannot be calculated if cash flows are positive in the first year",
+        "It requires knowledge of the company's precise tax bracket"
+      ],
+      "correctIndex": 1,
+      "hint": "Think about what happens to a project in years 4 and 5 if payback is achieved in year 3.",
+      "solutionSteps": [
+        "Simple payback sums nominal cash flows without discounting (violating TVM).",
+        "It discards all value creation that occurs after the initial outlay is recovered, penalizing long-life high-return assets."
+      ],
+      "commonMistake": "Believing payback is flawed because it requires complex algebra.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "payback",
+        "limitations"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-q03",
+      "module": "m3",
+      "topic": "go-no-go",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under what condition can a project have multiple Internal Rates of Return (IRRs)?",
+      "options": [
+        "When the initial investment is financed with both debt and equity",
+        "When project cash flows exhibit unconventional signs with negative net cash flows occurring in later years",
+        "When the project's tax rate changes mid-way through its life",
+        "When the company uses straight-line depreciation rather than accelerated tax depreciation"
+      ],
+      "correctIndex": 1,
+      "hint": "Descartes' rule of signs in polynomial equations: sign changes in net cash flow series.",
+      "solutionSteps": [
+        "The IRR equation is a polynomial of degree n.",
+        "Every time the cash flow sequence changes sign (from negative to positive or vice versa), a new real mathematical root (IRR) can arise."
+      ],
+      "commonMistake": "Thinking multiple IRRs happen when multiple investors are involved.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "irr",
+        "multiple-roots"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-q04",
+      "module": "m3",
+      "topic": "scenario-analysis",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In consultant case presentations, what is 'Reverse Stress-Testing' (Break-Even Sensitivity)?",
+      "options": [
+        "Calculating how much debt the client can take before defaulting",
+        "Determining what key operating variable threshold would cause project NPV to hit exactly zero",
+        "Running 10,000 Monte Carlo simulations on software without human oversight",
+        "Reversing the historical balance sheet to check past journal entries"
+      ],
+      "correctIndex": 1,
+      "hint": "Asking 'What has to be true for this deal to fail?'",
+      "solutionSteps": [
+        "Rather than asking 'What is NPV under assumption X?', reverse stress-testing solves for the failure threshold.",
+        "Example: 'By how much can raw material prices rise before our NPV becomes negative?'"
+      ],
+      "commonMistake": "Confusing reverse stress testing with standard base case modeling.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "reverse-stress-testing",
+        "sensitivity"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-q05",
+      "module": "m3",
+      "topic": "strategic-fit",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If a proposed plant investment has an estimated Profitability Index (PI) of 0.92, what should the financial recommendation be?",
+      "options": [
+        "Accept, because PI is positive",
+        "Reject, because a PI less than 1.0 indicates that the present value of future cash inflows is less than the initial outlay",
+        "Accept conditionally if payback is under 5 years",
+        "Increase the discount rate until PI reaches 1.0"
+      ],
+      "correctIndex": 1,
+      "hint": "PI = PV of Inflows / C0. If PV < C0, what does that mean for NPV?",
+      "solutionSteps": [
+        "PI = PV / C0.",
+        "If PI < 1.0, then PV < C0, which means NPV = PV - C0 < 0.",
+        "A project with PI < 1.0 destroys shareholder value and must be rejected."
+      ],
+      "commonMistake": "Thinking any positive PI (above 0) is acceptable.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "pi",
+        "decision-rule"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-q06",
+      "module": "m3",
+      "topic": "risk",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "An industrial pump project requires ₹10 Crore initial outlay. Year 1 cash inflow is ₹4 Cr, Year 2 is ₹5 Cr, and Year 3 is ₹6 Cr. At a cost of capital of 10%, calculate the project's Profitability Index (PI) (round to 2 decimal places).",
+      "answer": 1.23,
+      "check": "round((4/1.10 + 5/(1.10**2) + 6/(1.10**3)) / 10.0, 2)",
+      "unit": "ratio",
+      "tolerance": 0.02,
+      "hint": "Compute PV of all inflows at 10% and divide by 10.",
+      "solutionSteps": [
+        "Yr 1 PV = 4 / 1.10 = 3.636 Cr.",
+        "Yr 2 PV = 5 / (1.10^2) = 4.132 Cr.",
+        "Yr 3 PV = 6 / (1.10^3) = 4.508 Cr.",
+        "Total PV of inflows = 3.636 + 4.132 + 4.508 = ₹12.276 Crore.",
+        "PI = 12.276 / 10.0 = 1.23."
+      ],
+      "commonMistake": "Dividing NPV (2.28) by initial cost instead of total PV of inflows (12.28).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 75,
+      "tags": [
+        "pi",
+        "cash-flow"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-q07",
+      "module": "m3",
+      "topic": "investment-case",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When assessing an investment case in an Indian corporate context, why must working capital requirements be modeled dynamically alongside fixed asset capex?",
+      "options": [
+        "Because Indian GST rules require working capital to be expensed on day one",
+        "Because business growth ties up additional cash in trade receivables and inventory buffer representing a direct operational cash drain",
+        "Because working capital is tax-deductible against capital gains",
+        "Because banks in India do not lend against plant and machinery"
+      ],
+      "correctIndex": 1,
+      "hint": "Expanding revenue requires carrying higher inventory and receivables.",
+      "solutionSteps": [
+        "As a new plant ramps up sales, inventory must be stocked and customers demand 45-60 day payment credit.",
+        "This delta in Net Working Capital (ΔNWC) consumes cash and must be deducted from Free Cash Flow."
+      ],
+      "commonMistake": "Assuming working capital is an accounting entry that has no cash impact.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "working-capital",
+        "cash-flow"
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-q08",
+      "module": "m3",
+      "topic": "go-no-go",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following represents the most persuasive 30-second opening for a board-level investment recommendation?",
+      "options": [
+        "We did a discounted cash flow model in Excel across four sheets and found an internal rate of return of 18.4%",
+        "I recommend a conditional Go on this ₹50 Cr packaging plant: it generates ₹14 Cr in expected NPV at our 12% hurdle with downside protected by customer off-take agreements",
+        "Let us look at the background history of the packaging industry over the past 15 years before discussing the numbers",
+        "The client can choose Option A, Option B, or Option C as all of them have pros and cons"
+      ],
+      "correctIndex": 1,
+      "hint": "Follow the Pyramid Principle / Answer-First communication model.",
+      "solutionSteps": [
+        "Executive communication demands Answer-First (recommendation), followed by quantified economic value and primary risk protection.",
+        "Option B provides an unambiguous decision, key metric (NPV), and commercial risk mitigation in 20 seconds."
+      ],
+      "commonMistake": "Starting with methodology, excel details, or lengthy historical context.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "pyramid-principle",
+        "executive-communication"
+      ]
+    }
+  ]
+}

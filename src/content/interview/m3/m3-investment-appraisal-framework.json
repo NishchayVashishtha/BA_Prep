@@ -1,0 +1,74 @@
+{
+  "lesson": "m3-investment-appraisal-framework",
+  "module": "m3",
+  "questions": [
+    {
+      "id": "m3-investment-appraisal-framework-i01",
+      "category": "case",
+      "priority": "P1",
+      "question": "A client is debating between Project A (₹20 Cr outlay, 35% IRR, 3-year life) and Project B (₹100 Cr outlay, 22% IRR, 10-year life). The hurdle rate is 12%. Which project should they choose?",
+      "whatInterviewerIsTesting": "Understanding of scale differences between NPV and IRR, incremental IRR logic, and capital rationing.",
+      "modelAnswer": "They should choose based on incremental NPV, not standalone IRR. While Project A boasts a 35% IRR, Project B deploys 5x more capital at an attractive 22% return (10 percentage points above the 12% WACC) over a full decade. If the incremental ₹80 Crore investment in Project B generates an incremental IRR higher than the 12% hurdle rate, Project B creates far greater absolute rupee wealth for shareholders. Only if the client faces severe capital rationing and can reinvest the ₹80 Crore surplus into other 35% IRR projects should Project A be preferred.",
+      "followUps": [
+        {
+          "q": "What if the client has a strict ₹20 Crore total capex budget this year?",
+          "a": "Under a hard budget constraint of ₹20 Cr, Project B cannot be funded. Project A is selected, and its generated cash flows can fund future expansions."
+        }
+      ],
+      "commonMistakes": [
+        "Instantly picking Project A solely because 35% is higher than 22% without considering project scale and duration."
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-i02",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Walk me through how you would evaluate an acquisition or greenfield capex proposal in a 3-minute executive summary.",
+      "whatInterviewerIsTesting": "Structured consulting communication, MECE framework application, and commercial risk balancing.",
+      "modelAnswer": "I structure the evaluation into four pillars. First, Strategic Rationale: does this capex strengthen our competitive moat, enter a high-growth market, or protect critical supply chains? Second, Project Economics: I establish the baseline NPV at the client's WACC, verify that IRR comfortably clears the hurdle rate, and check the payback horizon. Third, Risk and Break-Even Sensitivity: I run reverse stress-testing to pinpoint the exact capacity utilization or price threshold where NPV turns negative. Fourth, Execution Feasibility and Alternatives: I compare the greenfield build against contract manufacturing, leasing, or joint ventures. I close with an answer-first recommendation, identifying the single most sensitive assumption and proposing phased milestones to mitigate downside.",
+      "followUps": [
+        {
+          "q": "What is the single most important number in that executive pitch?",
+          "a": "The break-even sensitivity driver: what threshold of volume or price causes NPV to hit zero."
+        }
+      ],
+      "commonMistakes": [
+        "Listing formulas (NPV = sum of discounted cash flows) instead of outlining a strategic business decision framework."
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-i03",
+      "category": "case",
+      "priority": "P1",
+      "question": "Why might a company deliberately approve an investment with a negative standalone DCF NPV?",
+      "whatInterviewerIsTesting": "Awareness of real options, platform strategy, and mandatory compliance capex.",
+      "modelAnswer": "A company may rationally approve a negative-NPV project if it holds significant Real Option Value or regulatory necessity. For example, a pilot plant in a new geographic market may lose ₹2 Crore on a standalone DCF basis, but it establishes local regulatory licenses, vendor relationships, and distribution infrastructure. This grants the firm an asymmetric call option to execute a ₹50 Crore expansion if demand surges, while retaining the right to abandon with minimal loss if it does not. Other valid reasons include mandatory ESG/safety compliance, or pre-empting a competitor from locking up a strategic supply bottleneck.",
+      "followUps": [
+        {
+          "q": "How do you value that pilot in a presentation?",
+          "a": "Present it as Expanded NPV = Standalone DCF (-₹2 Cr) + Real Call Option Value (+₹15 Cr) = Net +₹13 Cr."
+        }
+      ],
+      "commonMistakes": [
+        "Insisting that finance theory strictly forbids ever investing in a negative NPV project under any circumstances."
+      ]
+    },
+    {
+      "id": "m3-investment-appraisal-framework-i04",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you explain the difference between simple payback and discounted payback to a non-financial CEO?",
+      "whatInterviewerIsTesting": "Clarity of intuitive explanation without confusing non-technical stakeholders.",
+      "modelAnswer": "Simple payback tells you when you get your nominal rupee count back — if you spend ₹10 Crore and make ₹2.5 Crore a year, simple payback is 4 years. But that ignores the fact that ₹2.5 Crore received four years from now is worth far less than ₹2.5 Crore today due to inflation and your cost of capital. Discounted payback accounts for this: it discounts each future cash flow back to today's purchasing power before checking when the ₹10 Crore hole is filled. In reality, discounted payback might take 5.5 years, giving the CEO a realistic timeline of when the company's capital is truly back at breakeven.",
+      "followUps": [
+        {
+          "q": "Which metric would a lender care about more?",
+          "a": "Lenders care about discounted payback and debt service coverage because debt has an explicit compounding interest cost."
+        }
+      ],
+      "commonMistakes": [
+        "Using heavy jargon like 'discount factors' and 'annuity integrals' rather than simple rupee purchasing power intuition."
+      ]
+    }
+  ]
+}

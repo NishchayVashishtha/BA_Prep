@@ -1,0 +1,74 @@
+{
+  "lesson": "m4-modelling-best-practice",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-modelling-best-practice-i01",
+      "category": "technical",
+      "priority": "P0",
+      "question": "What is your approach to reviewing someone else's complex financial model in 10 minutes?",
+      "whatInterviewerIsTesting": "Structured audit routine, diagnostic speed, and familiarity with Excel error vectors.",
+      "modelAnswer": "I follow a structured 4-step diagnostic. First, I check structural integrity: does the Balance Sheet tie out across every single historical and forecast year (`Assets - Liab - Equity == 0`), and is there an automated Checks tab? Second, I scan for rogue hardcodes by hitting `F5 > Special > Constants` on calculation rows to spot numbers buried inside formulas. Third, I check timeline and formula consistency across columns to verify that row formulas don't randomly mutate halfway across the sheet. Fourth, I test dynamic sensitivity: I change a blue assumption cell — such as revenue growth or tax rate — and confirm that the change flows seamlessly through EBITDA, Net Income, Cash Flow, and Balance Sheet without triggering circularity or `#REF!` errors.",
+      "followUps": [
+        {
+          "q": "What is the first thing you do if the balance sheet doesn't balance?",
+          "a": "Check the magnitude of the difference: if it equals a known line item like Capex or Depreciation, that indicates an unlinked cash flow or non-cash item."
+        }
+      ],
+      "commonMistakes": [
+        "Saying you would read every single formula one cell at a time from top to bottom."
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-i02",
+      "category": "technical",
+      "priority": "P0",
+      "question": "Why do institutional investors and private equity firms care so much about colour coding in Excel?",
+      "whatInterviewerIsTesting": "Understanding of audit risk, modeling standards, and team collaboration protocols.",
+      "modelAnswer": "Colour coding is not aesthetic decoration; it is a vital risk control protocol. When an associate or partner opens a 15-tab model during a live multi-million-dollar deal, they need to know within two seconds which cells are safe to edit (Blue inputs) and which cells are core mathematical infrastructure (Black formulas). If hardcodes are disguised in black font or formulas are overwritten, the model becomes an un-auditable black box. Green font tells the reviewer that a cell links to another sheet, drastically speeding up precedent tracing during due diligence.",
+      "followUps": [
+        {
+          "q": "What color do you use for external workbook links?",
+          "a": "Dark red or maroon font, warning reviewers of an external file dependency that could break over email."
+        }
+      ],
+      "commonMistakes": [
+        "Treating color coding as optional or subjective personal preference."
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-i03",
+      "category": "technical",
+      "priority": "P0",
+      "question": "How do you handle interest expense circularity in a three-statement model without turning on iterative calculation?",
+      "whatInterviewerIsTesting": "Technical financial engineering knowledge, understanding of Excel recalculation loops.",
+      "modelAnswer": "Iterative calculation is dangerous because it masks genuine accidental circular errors and can freeze Excel during large model recalculations. I avoid it by introducing a dedicated Circularity Toggle on the Assumptions tab. In production mode, interest is calculated on beginning debt balance (`Beg_Debt * Rate`), which has zero circularity because beginning debt is completely known from the prior period. Alternatively, if average debt is strictly requested, I write the formula with a toggle: `=IF(Toggle=1, AVERAGE(Beg_Debt, End_Debt)*Rate, Beg_Debt*Rate)`. If the model ever shows an error or gets stuck, switching the toggle to 0 instantly breaks the loop and stabilizes the workbook.",
+      "followUps": [
+        {
+          "q": "Is beginning balance interest materially different from average balance in a stable business?",
+          "a": "For a mature company with predictable cash flows, the difference between beginning and average balance interest is typically under 1-2% of net income, easily absorbed within normal modeling precision."
+        }
+      ],
+      "commonMistakes": [
+        "Recommending that the user simply check the 'Enable iterative calculation' box in Excel settings."
+      ]
+    },
+    {
+      "id": "m4-modelling-best-practice-i04",
+      "category": "fit",
+      "priority": "P0",
+      "question": "How would you handle a situation where a client insists their model is ready, but your checks show the balance sheet is out of balance by ₹50 Lakh in Year 3?",
+      "whatInterviewerIsTesting": "Client diplomacy, stakeholder management, and professional integrity.",
+      "modelAnswer": "I never confront a client with 'your model is broken'. Instead, I isolate the exact root cause first — usually an omitted non-cash item or working capital mismatch on the cash flow statement. Then I schedule a brief working call and say: 'Your commercial projections and operating drivers are compelling. While reviewing the cash flow mechanics for Year 3, I noticed that our cash reconciliation shows a minor ₹50 Lakh variance against the balance sheet, likely due to an unlinked depreciation or inventory movement. Let me plug that linkage so the balance sheet balances to the exact rupee, ensuring the investment committee has 100% confidence in your presentation.'",
+      "followUps": [
+        {
+          "q": "What if the client tells you to ignore it because ₹50 Lakh is immaterial?",
+          "a": "I politely explain that while ₹50 Lakh may seem immaterial in absolute terms, investment committees and lenders view an unbalanced sheet as a red flag that calls all other model outputs into question. Fixing it takes 5 minutes and protects the deal's credibility."
+        }
+      ],
+      "commonMistakes": [
+        "Blaming the client, embarrassing them in an email, or silently hiding the variance in an 'Other Assets' plug."
+      ]
+    }
+  ]
+}

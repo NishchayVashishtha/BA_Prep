@@ -1,0 +1,556 @@
+{
+  "lesson": "m4-excel-three-statement-build",
+  "module": "m4",
+  "practice": [
+    {
+      "id": "m4-excel-three-statement-build-p01",
+      "module": "m4",
+      "topic": "three-statement-model",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A retail company has FY25 projected Revenue of ₹730 Crore and COGS of ₹438 Crore. Working capital assumptions are DSO = 40 days, DIO = 60 days, and DPO = 45 days (using 365 days). What is the projected Accounts Receivable at year-end in ₹ Crore?",
+      "answer": 80.0,
+      "check": "730 * (40 / 365)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "AR = Revenue * (DSO / 365).",
+      "solutionSteps": [
+        "Revenue = ₹730 Cr, DSO = 40 days.",
+        "AR = 730 * (40 / 365).",
+        "730 / 365 = 2.0.",
+        "AR = 2.0 * 40 = ₹80.0 Crore."
+      ],
+      "commonMistake": "Using COGS instead of Revenue to calculate Accounts Receivable.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "ar",
+        "dso",
+        "working-capital"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p02",
+      "module": "m4",
+      "topic": "working-capital-schedule",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the data from question 1 (COGS = ₹438 Crore, DIO = 60 days, DPO = 45 days, 365 days/year), what is the projected Inventory at year-end in ₹ Crore?",
+      "answer": 72.0,
+      "check": "438 * (60 / 365)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Inventory = COGS * (DIO / 365).",
+      "solutionSteps": [
+        "COGS = ₹438 Cr, DIO = 60 days.",
+        "Inventory = 438 * (60 / 365).",
+        "438 * 60 = 26,280.",
+        "26,280 / 365 = ₹72.0 Crore."
+      ],
+      "commonMistake": "Using Revenue instead of COGS to calculate Inventory.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "inventory",
+        "dio",
+        "working-capital"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p03",
+      "module": "m4",
+      "topic": "working-capital-schedule",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the data from question 1 (COGS = ₹438 Crore, DPO = 45 days, 365 days/year), what is the projected Accounts Payable at year-end in ₹ Crore?",
+      "answer": 54.0,
+      "check": "438 * (45 / 365)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "AP = COGS * (DPO / 365).",
+      "solutionSteps": [
+        "COGS = ₹438 Cr, DPO = 45 days.",
+        "AP = 438 * (45 / 365).",
+        "438 * 45 = 19,710.",
+        "19,710 / 365 = ₹54.0 Crore."
+      ],
+      "commonMistake": "Using Revenue to calculate Accounts Payable.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "ap",
+        "dpo",
+        "working-capital"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p04",
+      "module": "m4",
+      "topic": "ppe-schedule",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Apex Corp starts the year with Net PP&E of ₹150 Crore. Current year capital expenditures are ₹45 Crore and depreciation expense is ₹25 Crore. There were no asset sales. What is ending Net PP&E in ₹ Crore?",
+      "answer": 170.0,
+      "check": "150 + 45 - 25",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Ending Net PP&E = Beginning Net PP&E + Capex - Depreciation.",
+      "solutionSteps": [
+        "Beginning Net PP&E = ₹150 Cr.",
+        "Add Capex = +₹45 Cr.",
+        "Less Depreciation = -₹25 Cr.",
+        "Ending Net PP&E = 150 + 45 - 25 = ₹170 Crore."
+      ],
+      "commonMistake": "Adding depreciation expense to Net PP&E instead of deducting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "ppe",
+        "corkscrew"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p05",
+      "module": "m4",
+      "topic": "debt-schedule",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A term loan has an opening balance of ₹80 Crore. Scheduled principal repayment is ₹15 Crore per year. Interest is 10% per annum, calculated on the AVERAGE debt balance. What is the interest expense for the year in ₹ Crore?",
+      "answer": 7.25,
+      "check": "((80 + (80 - 15)) / 2) * 0.10",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Ending debt = 80 - 15 = 65. Average debt = (80 + 65) / 2. Interest = Avg Debt * 10%.",
+      "solutionSteps": [
+        "Beginning Debt = ₹80 Cr.",
+        "Scheduled Repayment = ₹15 Cr.",
+        "Ending Debt = 80 - 15 = ₹65 Cr.",
+        "Average Debt = (80 + 65) / 2 = ₹72.50 Cr.",
+        "Interest Expense = 72.50 * 10% = ₹7.25 Crore."
+      ],
+      "commonMistake": "Calculating interest on beginning debt (80 * 10% = 8.0) or ending debt (65 * 10% = 6.5).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "debt",
+        "interest-expense"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p06",
+      "module": "m4",
+      "topic": "cash-sweep",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has beginning cash of ₹25 Crore. Cash flow from operations is ₹60 Crore, cash flow from investing is -₹30 Crore, and cash flow from financing is -₹20 Crore. What is the ending cash balance on the Balance Sheet in ₹ Crore?",
+      "answer": 35.0,
+      "check": "25 + 60 - 30 - 20",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Net change in cash = CFO + CFI + CFF. Ending cash = Beg cash + Net change.",
+      "solutionSteps": [
+        "Net change in cash = 60 + (-30) + (-20) = ₹10 Crore.",
+        "Beginning cash = ₹25 Crore.",
+        "Ending cash = 25 + 10 = ₹35 Crore."
+      ],
+      "commonMistake": "Forgetting to add beginning cash balance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "cfs",
+        "ending-cash"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p07",
+      "module": "m4",
+      "topic": "three-statement-model",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Beginning Retained Earnings is ₹85 Crore. During the year, the firm earns Net Income of ₹30 Crore and pays out ₹10 Crore in dividends. What is the ending Retained Earnings in ₹ Crore?",
+      "answer": 105.0,
+      "check": "85 + 30 - 10",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Ending RE = Beg RE + Net Income - Dividends.",
+      "solutionSteps": [
+        "Beginning RE = ₹85 Cr.",
+        "Add Net Income = +₹30 Cr.",
+        "Less Dividends = -₹10 Cr.",
+        "Ending RE = 85 + 30 - 10 = ₹105 Crore."
+      ],
+      "commonMistake": "Adding dividends to Retained Earnings.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "retained-earnings",
+        "equity-rollforward"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p08",
+      "module": "m4",
+      "topic": "three-statement-model",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "If an analyst accidentally records capital expenditure as an operational expense on the Income Statement rather than capitalizing it on the Balance Sheet, what happens to the model?",
+      "options": [
+        "The Balance Sheet will still balance, but Net Income and operating cash flow will be understated while investing cash flow will be overstated",
+        "The Balance Sheet check will immediately show an imbalance equal to the Capex amount",
+        "Gross profit will turn negative automatically",
+        "Excel will display a circular reference warning"
+      ],
+      "correctIndex": 0,
+      "hint": "Expensing reduces net income and cash flow from operations by the exact same amount as investing cash flow increases.",
+      "solutionSteps": [
+        "Expensing capex reduces Net Income (and Retained Earnings) and reduces CFO by the exact same amount.",
+        "Cash is reduced, Equity is reduced by the same amount, so the Balance Sheet still balances mathematically, but statement classifications and EBITDA are severely distorted."
+      ],
+      "commonMistake": "Assuming any accounting misclassification naturally causes the balance sheet to unbalance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "statement-linkages",
+        "accounting-error"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p09",
+      "module": "m4",
+      "topic": "debt-schedule",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a 3-statement model with an automated cash sweep, what formula should determine debt repayment from surplus cash?",
+      "options": [
+        "`=MIN(Beginning_Debt_Balance, MAX(0, Cash_Available_For_Debt_Service))`",
+        "`=Cash_Available_For_Debt_Service`",
+        "`=Beginning_Debt_Balance * 0.50`",
+        "`=Total_Revenue - Total_Expenses`"
+      ],
+      "correctIndex": 0,
+      "hint": "Repayment cannot exceed the beginning debt balance and cannot be negative if cash flow is negative.",
+      "solutionSteps": [
+        "Debt repayment must be bounded: you cannot repay more than the outstanding debt, and you cannot repay negative amounts if cash is negative.",
+        "`=MIN(Beg_Debt, MAX(0, CFADS))` safely bounds the repayment between 0 and outstanding debt."
+      ],
+      "commonMistake": "Sweeping all cash available even when it exceeds the total debt owed.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "cash-sweep",
+        "debt-formula"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p10",
+      "module": "m4",
+      "topic": "three-statement-model",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "A model's balance sheet check shows Total Assets = ₹520 Cr and Total Liabilities + Equity = ₹495 Cr (Difference = ₹25 Cr). The analyst discovers that ₹25 Cr of raw material inventory purchased on 60-day supplier credit was added to Inventory on the Balance Sheet, but omitted from Accounts Payable. Once Accounts Payable is updated to include the ₹25 Cr, what is the new balance sheet variance in ₹ Crore?",
+      "answer": 0.0,
+      "check": "520 - (495 + 25)",
+      "unit": "₹ Crore",
+      "tolerance": 0.001,
+      "hint": "Adding 25 Cr to Accounts Payable increases Liabilities by 25 Cr.",
+      "solutionSteps": [
+        "Original Liabilities & Equity = ₹495 Cr.",
+        "Adding ₹25 Cr to Accounts Payable increases Liabilities & Equity to 495 + 25 = ₹520 Cr.",
+        "Total Assets = ₹520 Cr.",
+        "New variance = 520 - 520 = ₹0.00 Crore."
+      ],
+      "commonMistake": "Subtracting 25 Cr from assets instead of adding to liabilities.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "balance-debugging",
+        "tie-out"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p11",
+      "module": "m4",
+      "topic": "ppe-schedule",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company sells a machine that originally cost ₹40 Crore with accumulated depreciation of ₹30 Crore for ₹15 Crore cash. What is the accounting gain on sale of asset to be recorded on the Income Statement in ₹ Crore?",
+      "answer": 5.0,
+      "check": "15 - (40 - 30)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Gain = Sale Price - Net Book Value. NBV = Gross Cost - Accumulated Depreciation.",
+      "solutionSteps": [
+        "Gross cost = ₹40 Cr, Acc Depr = ₹30 Cr.",
+        "Net Book Value (NBV) = 40 - 30 = ₹10 Crore.",
+        "Cash Sale Proceeds = ₹15 Crore.",
+        "Gain on sale = 15 - 10 = ₹5.0 Crore."
+      ],
+      "commonMistake": "Treating the entire ₹15 Crore cash sale as accounting profit.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "asset-disposal",
+        "gain-on-sale"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-p12",
+      "module": "m4",
+      "topic": "three-statement-model",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How is the Cash line item on the Balance Sheet linked in a properly integrated 3-statement model?",
+      "options": [
+        "It is dynamically linked directly to the Ending Cash Balance line on the Cash Flow Statement",
+        "It is calculated as a plug formula: `Total Liabilities + Equity - All Other Assets`",
+        "It is hardcoded from management's cash target",
+        "It equals Net Income multiplied by the tax rate"
+      ],
+      "correctIndex": 0,
+      "hint": "Cash flow drives balance sheet cash; never plug cash.",
+      "solutionSteps": [
+        "In institutional financial modeling, Balance Sheet Cash is strictly an output linked directly from the bottom of the Cash Flow Statement (`=CFS!Ending_Cash`).",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Plugging cash to force the balance sheet to balance.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "cash-linkage",
+        "best-practice"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m4-excel-three-statement-build-q01",
+      "module": "m4",
+      "topic": "three-statement-model",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the very first step in constructing an integrated 3-statement model from scratch?",
+      "options": [
+        "Set up the Assumptions sheet with all historical numbers and forward-looking operational drivers",
+        "Type the Balance Sheet line items",
+        "Write the terminal value formula",
+        "Create a PowerPoint summary slide"
+      ],
+      "correctIndex": 0,
+      "hint": "The model engine cannot run without its inputs and drivers.",
+      "solutionSteps": [
+        "Step 1 is always setting up the Assumptions and historical inputs sheet, establishing the timeline and driver foundation.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Jumping straight into typing statement formulas without drivers.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "order-of-build",
+        "assumptions"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-q02",
+      "module": "m4",
+      "topic": "working-capital-schedule",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When Accounts Receivable increases by ₹15 Crore from FY24 to FY25, how does this affect the Cash Flow Statement?",
+      "options": [
+        "It is recorded as a ₹15 Crore cash outflow under Cash Flow from Operations",
+        "It is recorded as a ₹15 Crore cash inflow under Cash Flow from Financing",
+        "It has no impact on cash because revenue was already recognized",
+        "It increases investing cash flow by ₹15 Crore"
+      ],
+      "correctIndex": 0,
+      "hint": "Higher receivables means revenue was recognized but cash has not yet been collected.",
+      "solutionSteps": [
+        "An increase in an operating asset consumes cash.",
+        "Because revenue recognized on the P&L exceeds cash collected, the increase in AR must be deducted from Net Income in CFO."
+      ],
+      "commonMistake": "Adding the increase in AR to cash flow because receivables are assets.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "cfo",
+        "receivables"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-q03",
+      "module": "m4",
+      "topic": "debt-schedule",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does calculating interest expense on average debt balance create a circular reference in a 3-statement model?",
+      "options": [
+        "Average debt depends on ending debt, which depends on ending cash, which depends on Net Income, which depends on interest expense",
+        "Because Excel does not support the AVERAGE formula in financial sheets",
+        "Because debt is tax-deductible in India",
+        "Because banks only charge interest on round numbers"
+      ],
+      "correctIndex": 0,
+      "hint": "Follow the loop: Interest -> Net Income -> Cash Flow -> Ending Debt -> Average Debt -> Interest.",
+      "solutionSteps": [
+        "The classic circularity loop: Interest affects Net Income, which affects Cash, which affects Debt repayment and Ending Debt, which feeds back into Average Debt and Interest.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Thinking circularity is a bug in Excel rather than a genuine mathematical dependency.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "circularity",
+        "debt-schedule"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-q04",
+      "module": "m4",
+      "topic": "three-statement-model",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If Total Assets are ₹650.0 Crore, Total Liabilities are ₹250.0 Crore, and Total Equity is ₹400.0 Crore, what is the value of the balance check formula `=Total_Assets - Total_Liabilities - Total_Equity` in ₹ Crore?",
+      "answer": 0.0,
+      "check": "650.0 - 250.0 - 400.0",
+      "unit": "₹ Crore",
+      "tolerance": 0.001,
+      "hint": "650 - 250 - 400.",
+      "solutionSteps": [
+        "650 - 250 - 400 = 0.0 Crore.",
+        "The balance sheet balances perfectly."
+      ],
+      "commonMistake": "Adding liabilities and equity together and subtracting assets in reverse.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "balance-check",
+        "accounting-identity"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-q05",
+      "module": "m4",
+      "topic": "ppe-schedule",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Where does Capital Expenditure (Capex) appear on the three financial statements?",
+      "options": [
+        "As a cash outflow in Cash Flow from Investing (CFI) and as an addition to Gross PP&E on the Balance Sheet; it does not appear on the Income Statement",
+        "As an operating expense on the Income Statement",
+        "As a financing cash outflow on the Cash Flow Statement",
+        "Directly in Retained Earnings"
+      ],
+      "correctIndex": 0,
+      "hint": "Capex is capitalized, not expensed immediately.",
+      "solutionSteps": [
+        "Capex is capitalized: it flows to CFI on the cash flow statement and increases Gross PP&E on the balance sheet.",
+        "Only the gradual depreciation of the asset touches the Income Statement over time."
+      ],
+      "commonMistake": "Looking for Capex as an expense line item on the Income Statement.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "capex",
+        "statement-flow"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-q06",
+      "module": "m4",
+      "topic": "cash-sweep",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A company has cash flow from operations of ₹80 Crore and Capex of ₹30 Crore. Minimum cash buffer required is ₹10 Crore. Beginning cash is already at the ₹10 Crore buffer. What is Free Cash Flow available for debt service / dividends in ₹ Crore?",
+      "answer": 50.0,
+      "check": "80.0 - 30.0",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "FCF = CFO - Capex.",
+      "solutionSteps": [
+        "CFO = ₹80 Cr.",
+        "Capex = ₹30 Cr.",
+        "Free cash flow = 80 - 30 = ₹50 Crore.",
+        "Since beginning cash is already at minimum buffer, all ₹50 Cr is available for debt service or distribution."
+      ],
+      "commonMistake": "Deducting the ₹10 Cr cash buffer again even though it was already funded at the beginning of the period.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 45,
+      "tags": [
+        "fcf",
+        "cash-sweep"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-q07",
+      "module": "m4",
+      "topic": "three-statement-model",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When debugging a balance sheet that is out of balance by exactly ₹14.0 Crore, which of the following is the most probable cause?",
+      "options": [
+        "A specific line item of ₹14.0 Crore was entered on the P&L or CFS but omitted from the Balance Sheet",
+        "The analyst used Arial font instead of Calibri",
+        "Excel auto-save corrupted the file",
+        "The company changed auditors"
+      ],
+      "correctIndex": 0,
+      "hint": "Imbalances always map directly to broken statement linkages.",
+      "solutionSteps": [
+        "A discrete imbalance of ₹14 Cr almost always corresponds to a specific ₹14 Cr cash flow or P&L line item (e.g., dividend, tax payment, or capex) that was not linked to its balance sheet counterpart.",
+        "Verify the calculated result against business context and baseline assumptions."
+      ],
+      "commonMistake": "Re-building the entire model from scratch without checking individual line item magnitudes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "debugging",
+        "linkages"
+      ]
+    },
+    {
+      "id": "m4-excel-three-statement-build-q08",
+      "module": "m4",
+      "topic": "working-capital-schedule",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "numeric",
+      "question": "In FY25, a firm reports COGS of ₹365 Crore and Accounts Payable increases from ₹40 Crore in FY24 to ₹50 Crore in FY25. How does this ₹10 Crore change in Accounts Payable affect Cash Flow from Operations in ₹ Crore?",
+      "answer": 10.0,
+      "check": "50.0 - 40.0",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Suppliers provided more trade credit, preserving cash.",
+      "solutionSteps": [
+        "An increase in Accounts Payable represents cash preserved because the firm has delayed paying its suppliers.",
+        "Increase in AP = 50 - 40 = +₹10 Crore.",
+        "It is added back as a positive cash inflow of ₹10.0 Crore in CFO."
+      ],
+      "commonMistake": "Treating increased payables as a cash outflow.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "ap",
+        "cfo-inflow"
+      ]
+    }
+  ]
+}

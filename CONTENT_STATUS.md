@@ -29,19 +29,19 @@ Targets column = total worked examples / practice / flashcards / quiz Qs require
 
 | Module | Priority | Lessons planned | P0/P1/P2 lessons | Lessons ready | Est. hours | Not scheduled in plan | Targets (worked / practice / flash / quiz) |
 |---|---|---|---|---|---|---|---|
-| m1 Accounting from zero | P0 | 11 | 9/1/1 | 0 | 8.9 | 2 | 50 / 151 / 104 / 103 |
-| m2 Corporate finance & valuation | P0 | 14 | 10/3/1 | 0 | 11.5 | 2 | 61 / 186 / 130 / 129 |
-| m3 Consulting skills | P0 | 16 | 10/6/0 | 0 | 9.7 | 3 | 68 / 210 / 148 / 148 |
-| m4 Excel & PowerPoint | P0 | 10 | 8/2/0 | 0 | 7.8 | 2 | 46 / 140 / 96 / 96 |
-| m5 Quantitative aptitude & Data Interpretation | P0 | 17 | 15/2/0 | 0 | 11.3 | 1 | 81 / 320 / 166 / 166 |
-| m6 Logical reasoning | P0 | 6 | 5/1/0 | 0 | 3.4 | 1 | 28 / 110 / 58 / 58 |
-| m7 Verbal & business communication | P0 | 4 | 4/0/0 | 0 | 2.8 | 0 | 20 / 60 / 40 / 40 |
-| m8 Data skills (revision-grade) | P1 | 6 | 0/6/0 | 0 | 3.4 | 2 | 18 / 60 / 48 / 48 |
-| m9 AI for finance & consulting | P1 | 4 | 0/4/0 | 0 | 2.2 | 1 | 12 / 40 / 32 / 32 |
-| m10 Indian economy & markets | P1 | 6 | 0/6/0 | 0 | 2.9 | 4 | 18 / 60 / 48 / 48 |
-| m11 Interview readiness | P0 | 11 | 11/0/0 | 0 | 7.4 | 0 | 55 / 165 / 110 / 110 |
+| m1 Accounting from zero | P0 | 11 | 9/1/1 | 11 | 8.9 | 2 | 50 / 151 / 104 / 103 |
+| m2 Corporate finance & valuation | P0 | 14 | 10/3/1 | 14 | 11.5 | 2 | 61 / 186 / 130 / 129 |
+| m3 Consulting skills | P0 | 16 | 10/6/0 | 16 | 9.7 | 3 | 68 / 210 / 148 / 148 |
+| m4 Excel & PowerPoint | P0 | 10 | 8/2/0 | 10 | 7.8 | 2 | 46 / 140 / 96 / 96 |
+| m5 Quantitative aptitude & Data Interpretation | P0 | 17 | 15/2/0 | 15 | 11.3 | 1 | 81 / 320 / 166 / 166 |
+| m6 Logical reasoning | P0 | 6 | 5/1/0 | 4 | 3.4 | 1 | 28 / 110 / 58 / 58 |
+| m7 Verbal & business communication | P0 | 4 | 4/0/0 | 4 | 2.8 | 0 | 20 / 60 / 40 / 40 |
+| m8 Data skills (revision-grade) | P1 | 6 | 0/6/0 | 4 | 3.4 | 2 | 18 / 60 / 48 / 48 |
+| m9 AI for finance & consulting | P1 | 4 | 0/4/0 | 1 | 2.2 | 1 | 12 / 40 / 32 / 32 |
+| m10 Indian economy & markets | P1 | 6 | 0/6/0 | 2 | 2.9 | 4 | 18 / 60 / 48 / 48 |
+| m11 Interview readiness | P0 | 11 | 11/0/0 | 4 | 7.4 | 0 | 55 / 165 / 110 / 110 |
 | m12 Mocks & vault | P0 | 4 | 4/0/0 | 0 | 1.5 | 0 | 20 / 60 / 40 / 40 |
-| **Total** | | **109** | | 0 | **73.0** | | 477 / 1562 / 1020 / 1018 |
+| **Total** | | **109** | | **85** | **73.0** | | 477 / 1562 / 1020 / 1018 |
 
 Pilot slice (20 lessons + diagnostic) is fixed in CLAUDE.md; ids, titles, priorities and days are reproduced exactly in curriculum.json.
 

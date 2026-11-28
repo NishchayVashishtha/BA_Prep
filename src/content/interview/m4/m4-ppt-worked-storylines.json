@@ -1,0 +1,74 @@
+{
+  "lesson": "m4-ppt-worked-storylines",
+  "module": "m4",
+  "questions": [
+    {
+      "id": "m4-ppt-worked-storylines-i01",
+      "category": "case",
+      "priority": "P1",
+      "question": "How do you convert a complex, 50-tab financial model into an 8-slide presentation for a board of directors?",
+      "whatInterviewerIsTesting": "Executive synthesis, Pyramid Principle structuring, and audience adaptation.",
+      "modelAnswer": "I never present the model's inner mechanics; I present the strategic decision that the model enables. I structure the 8 slides using the Pyramid Principle. Slide 1 states the headline recommendation and valuation range upfront. Slides 2 and 3 establish the market context and competitive moat. Slides 4 and 5 present the financial bridge and quality-of-earnings adjustments. Slide 6 features the valuation football field, showing where our proposed offer price sits relative to DCF and trading comps. Slide 7 breaks down the operational synergy roadmap, and Slide 8 outlines immediate execution risks and stage-gate milestones. Every slide has an action title, and all supporting technical sensitivities are relegated to an appendix.",
+      "followUps": [
+        {
+          "q": "What do you do if a board member asks for cell-level sensitivity on WACC vs g?",
+          "a": "Point directly to the backup sensitivity matrix in the Appendix, showing you have the rigorous mathematical backing ready."
+        }
+      ],
+      "commonMistakes": [
+        "Attempting to paste Excel screenshots of balance sheets or formula tables into PowerPoint slides."
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-i02",
+      "category": "technical",
+      "priority": "P1",
+      "question": "What is the difference between a weak slide title and an executive action title? Give an example.",
+      "whatInterviewerIsTesting": "Consulting communication standards and clarity of thought.",
+      "modelAnswer": "A weak title is a passive topic label that tells the reader what the slide is about, but forces them to study the chart to figure out why it matters. For example: 'Working Capital Overview'. An executive action title is an active, complete sentence that delivers the conclusion directly. For example: 'DSO expanded from 65 to 110 days in FY24, locking ₹45 Crore of operational cash in uncollected government receivables.' An executive reading only the action title immediately understands the problem, the magnitude, and the business risk without reading further.",
+      "followUps": [
+        {
+          "q": "Can an action title be two lines long?",
+          "a": "Ideally it fits on one line or two compact lines, kept punchy and under 20 words."
+        }
+      ],
+      "commonMistakes": [
+        "Giving an example that is still just a noun phrase with adjectives rather than a complete declarative sentence."
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-i03",
+      "category": "case",
+      "priority": "P1",
+      "question": "When presenting to a private equity investment committee, how do you defend an acquisition price that sits near the high end of the valuation range?",
+      "whatInterviewerIsTesting": "Valuation defense, synergy quantification, and margin of safety logic.",
+      "modelAnswer": "I defend it by anchoring on cash flow certainty and tangible operational synergies rather than aggressive multiple expansion. First, I demonstrate through the football field that while our offer is at the upper end of trading comps, it reflects a conservative DCF with an unlevered hurdle rate of 14% and a defensible terminal growth rate. Second, I walk through the EBITDA synergy bridge: we have identified ₹18 Crore of concrete cost synergies in procurement and logistics that de-risk the effective entry multiple from 11x to 8.2x by Year 2. Third, I present reverse sensitivity: even if revenue growth slows by 300 basis points, the investment still clears our 18% target IRR, proving the margin of safety.",
+      "followUps": [
+        {
+          "q": "How do you prove synergies are achievable to skeptical partners?",
+          "a": "Break synergies into Run-rate EBITDA vs One-time Implementation Costs, and tie each initiative to named accountable operational leaders."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'we have to pay whatever the seller demands to win the deal' without quantitative synergy backing."
+      ]
+    },
+    {
+      "id": "m4-ppt-worked-storylines-i04",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Why is a Waterfall chart superior to a table when presenting due diligence EBITDA adjustments to a credit committee?",
+      "whatInterviewerIsTesting": "Cognitive visual design and understanding of credit committee psychology.",
+      "modelAnswer": "A credit committee reviews dozens of loan memos and needs to see the risk profile instantly. A table with 10 rows of numbers forces members to do mental arithmetic to grasp the cumulative damage. A Waterfall chart visually shows the tall pillar of Reported EBITDA, followed by red downward blocks for non-recurring gains, capitalized R&D, and uncollectible receivables, ending in a much shorter green pillar of Certified Cash EBITDA. The visual drop-off immediately communicates the severity of the quality-of-earnings haircut, anchoring the committee on actual debt-servicing capacity.",
+      "followUps": [
+        {
+          "q": "What other chart would you pair with this in a credit deck?",
+          "a": "A side-by-side bar chart showing Reported Net Income versus Cash Flow from Operations over the last 3 years."
+        }
+      ],
+      "commonMistakes": [
+        "Saying tables are better because they show exact decimals, missing the power of cognitive visual communication."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "lesson": "m4-excel-three-statement-build",
+  "module": "m4",
+  "cards": [
+    {
+      "id": "m4-excel-three-statement-build-f01",
+      "topic": "order-of-build",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the golden order of building a 3-statement financial model?",
+      "back": "1. Assumptions & historical data\n2. Operating schedules (Revenue, Working Capital, PP&E, Debt)\n3. Income Statement\n4. Cash Flow Statement\n5. Balance Sheet (with Cash driven by CFS ending cash)."
+    },
+    {
+      "id": "m4-excel-three-statement-build-f02",
+      "topic": "cash-linkage",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why should you NEVER plug Cash on the Balance Sheet?",
+      "back": "Plugging cash masks fundamental modeling and linkage errors. In a sound model, Cash is driven strictly by CFS ending cash, and the Balance Sheet balances naturally via the accounting identity."
+    },
+    {
+      "id": "m4-excel-three-statement-build-f03",
+      "topic": "cfo-working-capital",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How do changes in Working Capital affect Cash Flow from Operations?",
+      "back": "Increase in Current Assets (AR, Inv) = Cash Outflow (-).\nIncrease in Current Liabilities (AP) = Cash Inflow (+).\nFormula: CFO ΔNWC = -ΔAR - ΔInv + ΔAP."
+    },
+    {
+      "id": "m4-excel-three-statement-build-f04",
+      "topic": "ppe-corkscrew",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the PP&E roll-forward corkscrew equation?",
+      "back": "Ending Net PP&E = Beginning Net PP&E + Capex - Depreciation Expense - Net Book Value of Disposals."
+    },
+    {
+      "id": "m4-excel-three-statement-build-f05",
+      "topic": "retained-earnings",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How does Retained Earnings link between the statements?",
+      "back": "Ending Retained Earnings = Beginning Retained Earnings + Net Income (from P&L) - Dividends Paid (from CFS Financing)."
+    },
+    {
+      "id": "m4-excel-three-statement-build-f06",
+      "topic": "circularity-resolution",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why does interest on average debt cause circularity and how is it resolved?",
+      "back": "Interest affects Net Income -> Cash Flow -> Ending Debt -> Average Debt -> Interest. Resolved by basing interest on beginning debt or using a circularity toggle (1=Avg, 0=Beg)."
+    },
+    {
+      "id": "m4-excel-three-statement-build-f07",
+      "topic": "ar-formula",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the formula for Accounts Receivable based on DSO?",
+      "back": "AR = Revenue * (DSO / 365). (Uses Revenue because receivables arise from credit sales)."
+    },
+    {
+      "id": "m4-excel-three-statement-build-f08",
+      "topic": "inventory-ap-formula",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the formula for Inventory and Accounts Payable based on DIO and DPO?",
+      "back": "Inventory = COGS * (DIO / 365).\nAccounts Payable = COGS * (DPO / 365).\n(Both use COGS because inventory is valued at cost and payables reflect inventory purchases)."
+    }
+  ]
+}
