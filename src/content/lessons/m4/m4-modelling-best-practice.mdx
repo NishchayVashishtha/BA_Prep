@@ -112,7 +112,7 @@ Refactor this formula according to FAST modeling standards.
 2. Rewrite the formula in cell `Forecast!D12` (FY25 SG&A):
    `=C12 * (1 + Assumptions!$B$8) + Assumptions!$B$9`
 3. Result calculation:
-   $$\text{SG&A}_{\text{FY25}} = 40.0 \times (1 + 0.18) + 5.20 = 47.20 + 5.20 = 52.40\text{ Crore}$$
+   $$\text{SG&A}_{\text{FY25}} = 40.0 \times (1 + 0.18) + 5.20 = 47.20 + 5.20 = 52.40\text Crore$$
 <Result expr="round(40.0 * 1.18 + 5.2, 2)" value={52.4} />
 
 </WorkedExample>
@@ -124,11 +124,11 @@ A company starts FY25 with ₹35 Crore of Term Debt. Scheduled contractual amort
 Calculate the actual debt principal repaid and the ending debt balance.
 
 **Step 1: Determine Repayment Constraint**
-$$\text{Repayment} = \text{MIN}(\text{Scheduled Amortization}, \text{Available CFADS}) = \text{MIN}(10.0, 6.0) = ₹6.0\text{ Crore}$$
+$$\text{Repayment} = \text{MIN}(\text{Scheduled Amortization}, \text{Available CFADS}) = \text{MIN}(10.0, 6.0) = ₹6.0\text Crore$$
 <Result expr="min(10.0, 6.0)" value={6.0} />
 
 **Step 2: Ending Debt Corkscrew Balance**
-$$\text{Ending Debt} = \text{Beginning Debt} - \text{Principal Repaid} = 35.0 - 6.0 = 29.0\text{ Crore}$$
+$$\text{Ending Debt} = \text{Beginning Debt} - \text{Principal Repaid} = 35.0 - 6.0 = 29.0\text Crore$$
 <Result expr="35.0 - min(10.0, 6.0)" value={29.0} />
 
 </WorkedExample>
@@ -145,7 +145,7 @@ Express the master audit check formula and evaluate its output.
 ```excel
 =IF(MAX(ABS(Check1), ABS(Check2), ABS(Check3)) < 0.01, 1, 0)
 ```
-Since $\text{MAX}(|0.00|, |0.00|, |0.00|) = 0.00 < 0.01$, the flag evaluates to `1` ("OK").
+Since $MAX(|0.00|, |0.00|, |0.00|) = 0.00 < 0.01$, the flag evaluates to `1` ("OK").
 <Result expr="int(max(abs(0.0), abs(0.0), abs(0.0)) < 0.01)" value={1} />
 
 </WorkedExample>
@@ -160,19 +160,19 @@ Apex Manufacturing has Gross PP&E of ₹200 Crore and Accumulated Depreciation o
 Calculate ending Net PP&E.
 
 **Step 1: Depreciation Expense**
-$$\text{Depreciation} = 200 \times 10\% = ₹20.0\text{ Crore}$$
+$$\text{Depreciation} = 200 \times 10\% = ₹20.0\text Crore$$
 <Result expr="200 * 0.10" value={20.0} />
 
 **Step 2: Ending Gross PP&E**
-$$\text{Gross PP&E}_{\text{end}} = 200 + 25 (\text{Capex}) - 10 (\text{Disposal}) = ₹215.0\text{ Crore}$$
+$$\text{Gross PP&E}_{\text{end}} = 200 + 25 (\text{Capex}) - 10 (\text{Disposal}) = ₹215.0\text Crore$$
 <Result expr="200 + 25 - 10" value={215.0} />
 
 **Step 3: Ending Accumulated Depreciation**
-$$\text{Acc Depr}_{\text{end}} = 60 + 20 (\text{Expense}) - 8 (\text{Disposal}) = ₹72.0\text{ Crore}$$
+$$\text{Acc Depr}_{\text{end}} = 60 + 20 (\text{Expense}) - 8 (\text{Disposal}) = ₹72.0\text Crore$$
 <Result expr="60 + 20 - 8" value={72.0} />
 
 **Step 4: Ending Net PP&E**
-$$\text{Net PP&E}_{\text{end}} = 215.0 - 72.0 = ₹143.0\text{ Crore}$$
+$$\text{Net PP&E}_{\text{end}} = 215.0 - 72.0 = ₹143.0\text Crore$$
 <Result expr="(200 + 25 - 10) - (60 + 20 - 8)" value={143.0} />
 
 </WorkedExample>
@@ -193,8 +193,8 @@ How should this circular reference be resolved cleanly without turning on Excel'
    =IF(Assumptions!$B$15=1, AVERAGE(Beg_Debt, End_Debt) * Rate, Beg_Debt * Rate)
    ```
 3. When debugging or auditing the model, switch the toggle to `0`. If Beginning Debt is ₹100 Crore, Ending Debt is ₹80 Crore, and Rate is 9%:
-   - With Toggle = 0: $\text{Interest} = 100 \times 9\% = ₹9.0\text{ Crore}$.
-   - With Toggle = 1: $\text{Interest} = \frac{100 + 80}{2} \times 9\% = 90 \times 9\% = ₹8.10\text{ Crore}$.
+   - With Toggle = 0: $Interest = 100 \times 9\% = ₹9.0\text Crore$.
+   - With Toggle = 1: $Interest = \frac{100 + 80}{2} \times 9\% = 90 \times 9\% = ₹8.10\text Crore$.
 <Result expr="round(((100 + 80) / 2) * 0.09, 2)" value={8.1} />
 
 </WorkedExample>

@@ -79,7 +79,7 @@ Whenever you freeze on a blank page, pick one of these three cuts—each is natu
 | Split type | How it works | When to use | Example |
 |---|---|---|---|
 | **Process (Value Chain)** | Chronological steps from start to finish | Operational delays, funnel drops, manufacturing, customer journeys | Leads $\rightarrow$ Qualified $\rightarrow$ Demo $\rightarrow$ Closed |
-| **Formula (Algebraic)** | Exact mathematical identity | Financial metrics, unit economics, profitability, capacity | $\text{Profit} = \text{Revenue} - \text{Cost}$ |
+| **Formula (Algebraic)** | Exact mathematical identity | Financial metrics, unit economics, profitability, capacity | $Profit = Revenue - Cost$ |
 | **Segments** | Non-overlapping slices of the business | Diagnosing where a trend is concentrated | Geography (North, South, East, West), Channel (Online, Offline), Customer tier |
 
 A fourth quick check is a **binary dichotomy** (Internal vs External; Fixed vs Variable; Organic vs Inorganic; Supply vs Demand). Dichotomies are great for a fast Level-1 split when you need to ensure nothing is left out.
@@ -100,8 +100,8 @@ Consultants use both trees, often in the same project, but they answer different
 Below are four classic consulting problems structured live down to Level 2–3.
 
 #### Tree A: Falling profits (Formula + Segment cut)
-- **Level 1 (Formula):** $\text{Profit} = \text{Revenue} - \text{Costs}$
-  - **Revenue:** $\text{Price} \times \text{Volume}$ (further cut by Product SKU, Region, or Channel to isolate mix shifts)
+- **Level 1 (Formula):** $Profit = Revenue - Costs$
+  - **Revenue:** $Price \times Volume$ (further cut by Product SKU, Region, or Channel to isolate mix shifts)
   - **Costs:**
     - **Variable Costs (COGS):** Raw material prices, wastage/yield, freight per unit, sales commissions
     - **Fixed Costs (Opex):** Factory rent/depreciation, corporate payroll, marketing spend, interest/one-offs
@@ -150,10 +150,10 @@ A complete tree can easily have 15–25 leaves. You never analyse all of them eq
 **Problem:** Aravalli Dairy Foods (Pune) saw annual revenue fall from ₹ 200 crore to ₹ 180 crore, while total costs rose from ₹ 150 crore to ₹ 156 crore. Build the Level-1 profit driver tree, compute the total profit drop, and find what percentage of the total profit drop came from the revenue side.
 
 **Solution:**
-1. Profit before = $200 - 150 = ₹ 50\text{ crore}$.
-2. Profit after = $180 - 156 = ₹ 24\text{ crore}$.
-3. Total profit drop = $50 - 24 = ₹ 26\text{ crore}$.
-4. Revenue impact = $200 - 180 = ₹ 20\text{ crore}$ (76.92% of the drop). Cost impact = $156 - 150 = ₹ 6\text{ crore}$ (23.08% of the drop).
+1. Profit before = $200 - 150 = ₹ 50 crore$.
+2. Profit after = $180 - 156 = ₹ 24 crore$.
+3. Total profit drop = $50 - 24 = ₹ 26 crore$.
+4. Revenue impact = $200 - 180 = ₹ 20 crore$ (76.92% of the drop). Cost impact = $156 - 150 = ₹ 6 crore$ (23.08% of the drop).
 5. **Action:** Prioritise the Revenue branch first, as it drives over three-quarters of the profit decline.
 
 <Result expr="pct(200 - 180, (200 - 150) - (180 - 156))" value={76.92} unit="%" />
@@ -162,13 +162,13 @@ A complete tree can easily have 15–25 leaves. You never analyse all of them eq
 
 <WorkedExample title="Price vs volume decomposition in a driver tree" time="4 min" difficulty="medium">
 
-**Problem:** Narmada Pipes Ltd sold 10 lakh PVC pipe units last year at ₹ 400 per unit (revenue ₹ 40 crore). This year, volume rose to 11 lakh units, but average price fell to ₹ 350 per unit (revenue ₹ 38.5 crore). Using the standard bridge ($\text{Volume effect} = \Delta Q \times P_0$ and $\text{Price effect} = \Delta P \times Q_1$), find the Price effect in ₹ crore.
+**Problem:** Narmada Pipes Ltd sold 10 lakh PVC pipe units last year at ₹ 400 per unit (revenue ₹ 40 crore). This year, volume rose to 11 lakh units, but average price fell to ₹ 350 per unit (revenue ₹ 38.5 crore). Using the standard bridge ($Volume effect = \Delta Q \times P_0$ and $Price effect = \Delta P \times Q_1$), find the Price effect in ₹ crore.
 
 **Solution:**
-1. Total revenue change = $38.5 - 40.0 = -₹ 1.5\text{ crore}$.
-2. Volume effect = $(11 - 10)\text{ lakh} \times ₹ 400 = +400\text{ lakh} = +₹ 4.0\text{ crore}$.
-3. Price effect = $(350 - 400) \times 11\text{ lakh} = -550\text{ lakh} = -₹ 5.5\text{ crore}$.
-4. Check reconciliation: $+4.0 + (-5.5) = -₹ 1.5\text{ crore}$. Volume grew, so the entire drop is a pricing/discounting issue.
+1. Total revenue change = $38.5 - 40.0 = -₹ 1.5 crore$.
+2. Volume effect = $(11 - 10) lakh \times ₹ 400 = +400 lakh = +₹ 4.0 crore$.
+3. Price effect = $(350 - 400) \times 11 lakh = -550 lakh = -₹ 5.5 crore$.
+4. Check reconciliation: $+4.0 + (-5.5) = -₹ 1.5 crore$. Volume grew, so the entire drop is a pricing/discounting issue.
 
 <Result expr="(350 - 400) * 11 / 100" value={-5.5} unit="₹ crore" />
 
@@ -194,8 +194,8 @@ A complete tree can easily have 15–25 leaves. You never analyse all of them eq
 **Problem:** Vindhya Auto Components is building a new plant in Sanand across four sequential phases. Delays by phase are: Approvals (+2 months), Civil works (+0 months), Equipment import and installation (+3 months), and Commissioning (+1 month). If each month of delay costs ₹ 2.4 crore in site overheads and lost contribution, what is the total financial impact of the delay?
 
 **Solution:**
-1. Sum the sequential delays along the critical path: $2 + 0 + 3 + 1 = 6\text{ months}$.
-2. Multiply by monthly cost of delay: $6 \times 2.4 = ₹ 14.4\text{ crore}$.
+1. Sum the sequential delays along the critical path: $2 + 0 + 3 + 1 = 6 months$.
+2. Multiply by monthly cost of delay: $6 \times 2.4 = ₹ 14.4 crore$.
 3. Notice that 5 of the 6 delay months sit in Approvals and Equipment import—those two process branches get top priority.
 
 <Result expr="(2 + 0 + 3 + 1) * 2.4" value={14.4} unit="₹ crore" />
@@ -207,9 +207,9 @@ A complete tree can easily have 15–25 leaves. You never analyse all of them eq
 **Problem:** Sahyadri FinCorp had a ₹ 1,000 crore loan book last year: ₹ 700 crore Secured SME (2% GNPA) and ₹ 300 crore Unsecured Personal (6% GNPA), giving a 3.2% portfolio GNPA. This year, the book grew to ₹ 1,200 crore: ₹ 600 crore Secured SME (still 2% GNPA) and ₹ 600 crore Unsecured Personal (GNPA rose to 7%). Calculate the new portfolio GNPA (%).
 
 **Solution:**
-1. Secured SME bad loans = $600 \times 2\% = ₹ 12\text{ crore}$.
-2. Unsecured Personal bad loans = $600 \times 7\% = ₹ 42\text{ crore}$.
-3. Total bad loans = $12 + 42 = ₹ 54\text{ crore}$ on a ₹ 1,200 crore book.
+1. Secured SME bad loans = $600 \times 2\% = ₹ 12 crore$.
+2. Unsecured Personal bad loans = $600 \times 7\% = ₹ 42 crore$.
+3. Total bad loans = $12 + 42 = ₹ 54 crore$ on a ₹ 1,200 crore book.
 4. New portfolio GNPA = $(54 / 1200) \times 100 = 4.5\%$ (up 1.3 percentage points from 3.2%, driven by both mix shift toward unsecured loans and higher unsecured default rates).
 
 <Result expr="(600*2 + 600*7) / 1200" value={4.5} unit="%" />
@@ -227,10 +227,10 @@ A complete tree can easily have 15–25 leaves. You never analyse all of them eq
 Which branch yields the highest expected impact per analyst-day, and what is that rate?
 
 **Solution:**
-1. Branch A: $12 / 1.0 = ₹ 12\text{ crore/day}$.
-2. Branch B: $18 / 2.0 = ₹ 9\text{ crore/day}$.
-3. Branch C: $3 / 3.0 = ₹ 1\text{ crore/day}$ (deprioritise).
-4. Branch D: $8 / 0.5 = ₹ 16\text{ crore/day}$ (highest return on analyst time — run Branch D and Branch A first).
+1. Branch A: $12 / 1.0 = ₹ 12 crore/day$.
+2. Branch B: $18 / 2.0 = ₹ 9 crore/day$.
+3. Branch C: $3 / 3.0 = ₹ 1 crore/day$ (deprioritise).
+4. Branch D: $8 / 0.5 = ₹ 16 crore/day$ (highest return on analyst time — run Branch D and Branch A first).
 
 <Result expr="8 / 0.5" value={16} unit="₹ crore/day" />
 

@@ -1,0 +1,57 @@
+{
+  "lesson": "m12-oa-strategy",
+  "module": "m12",
+  "questions": [
+    {
+      "id": "m12-oa-strategy-i01",
+      "category": "technical",
+      "priority": "P0",
+      "question": "How do you approach an analytical test or problem set when the exact format, topics, and scoring weights are unknown beforehand?",
+      "whatInterviewerIsTesting": "Structured decision-making under ambiguity, resource triage, and self-regulation.",
+      "modelAnswer": "I handle unknown formats through a structured three-step protocol: First, Initial Reconnaissance: I spend the first 2 minutes checking test constraints—total question count, duration, sectional timers, and negative marking penalties. Second, The Two-Pass Execution: In Pass 1, I adhere to a strict 90-second skip rule, sweeping through the entire assessment to lock in all low-hanging fruit and direct conceptual questions in accounting, Excel, and straightforward arithmetic. I flag at most 6 to 8 questions where I know the method but need multi-step arithmetic. Third, Disciplined Endgame: In Pass 2, I allocate my remaining 20 minutes to flagged items. Under negative marking, I only guess if I can eliminate at least one distractor choice where expected value is positive; under zero penalty, I ensure 100% completion before the clock expires. This disciplined triage prevents getting stuck in ego traps on hard puzzles and maximizes total score per unit of time.",
+      "followUps": [
+        {
+          "q": "How does this apply to live consulting projects at Preferred Square?",
+          "a": "Client due diligence sprints face strict deadlines and ambiguous data; prioritizing high-impact workstreams and eliminating analytical bottlenecks first mirrors this exact test triage framework."
+        }
+      ],
+      "commonMistakes": [
+        "Admitting to getting stuck on hard problems or showing a lack of awareness regarding negative marking."
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-i02",
+      "category": "technical",
+      "priority": "P0",
+      "question": "Suppose you are in an assessment with 10 minutes remaining and 15 questions unattempted. How do you triage your remaining time?",
+      "whatInterviewerIsTesting": "Composure under severe time pressure and mathematical prioritization.",
+      "modelAnswer": "With 10 minutes and 15 questions left, attempting all 15 sequentially guarantees failure. I immediately triage: First, I scan the question palette to identify question types, immediately picking out rapid 20-second conceptual items—such as Excel formula definitions, 3-statement accounting linkages, and verbal sentence corrections. Second, I bypass complex Data Interpretation tables or multi-stage probability puzzles that require heavy reading. Third, for the remaining quantitative problems, I use aggressive approximation against the multiple-choice options rather than exact arithmetic. Finally, in the last 45 seconds, if there is no negative marking, I sweep through any remaining blanks with a consistent elimination guess. This approach typically salvages 8 to 10 accurate marks out of 15 rather than rushing through 4 and guessing blindly on 11.",
+      "followUps": [
+        {
+          "q": "What if the test has a heavy -0.50 negative marking penalty?",
+          "a": "I strictly avoid blind guessing; I answer only the questions I can solve or where I have eliminated at least 2 options, preserving banked marks."
+        }
+      ],
+      "commonMistakes": [
+        "Panicking and attempting to solve complex calculation questions in order."
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-i03",
+      "category": "fit",
+      "priority": "P0",
+      "question": "Tell me about a time when you realized your approach to a test or project was failing midway through. What pivot did you execute?",
+      "whatInterviewerIsTesting": "Intellectual honesty, adaptability, and decisive mid-flight correction.",
+      "modelAnswer": "During an econometric modeling contest in university, our team had 4 hours to forecast logistics demand. In the first 90 minutes, I attempted to build an elaborate non-linear multi-variate neural network, but the training script was encountering memory errors and convergence failures. At the 2-hour halfway mark, I realized our pacing had drifted dangerously and we had zero working deliverables. Rather than falling for the sunk-cost fallacy, I called an immediate 3-minute pivot huddle: we shelved the complex neural net, reverted to an interpretable Ridge-regularized linear regression in Python with engineered rolling features, and had a working model validated in 40 minutes. We spent the final hour stress-testing sensitivity and polishing our executive slides. We placed 3rd overall, and the judges highlighted our clean error diagnostics. I learned that recognizing when an approach is stalling and executing a decisive pivot is far superior to stubbornly riding a sinking ship.",
+      "followUps": [
+        {
+          "q": "How do you recognize when to pivot during an analytical task?",
+          "a": "I establish predetermined time gates: if an analytical pathway hasn't yielded verifiable directional output within 30% of the allocated timeframe, it triggers an automatic review and pivot."
+        }
+      ],
+      "commonMistakes": [
+        "Blaming teammates or claiming to have never experienced an analytical failure."
+      ]
+    }
+  ]
+}

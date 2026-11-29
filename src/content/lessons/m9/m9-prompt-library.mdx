@@ -18,7 +18,7 @@ summary: Build a reusable 20-prompt analyst toolkit for modelling, research, dec
 - **Why structure beats clever phrasing:** vague one-liners invite hallucinations, generic prose, and wrong units; explicit constraints force the model to separate facts from assumptions and show intermediate steps.
 - **20 reusable prompts across 4 workflows:** Modelling (5), Industry & Company Research (5), Executive Decks (5), and Data Cleaning in Excel/Python/SQL (5).
 - **Core Vanderbilt Prompt Engineering takeaways applied to finance:** Persona Pattern, Cognitive Verifier (ask clarifying sub-questions first), Flipped Interaction, Few-Shot Examples, and Output Automater (ready-to-run tables, Excel formulas, or pandas code).
-- **Productivity rule:** $\text{Time Saved (\%)} = \frac{\text{Manual Time} - (\text{Prompt Time} + \text{Verification Time})}{\text{Manual Time}} \times 100$. AI drafts; the analyst owns every number.
+- **Productivity rule:** $Time Saved (\%) = \frac{Manual Time - (Prompt Time + Verification Time)}{Manual Time} \times 100$. AI drafts; the analyst owns every number.
 
 </TLDR>
 
@@ -291,11 +291,11 @@ Examples: If Company A revenue jumps from ₹120 cr to ₹12,000 cr in one month
 **Problem.** Without AI, drafting a 5-peer benchmarking summary and audit note takes an analyst 42 minutes. Using Prompt 7 and Prompt 11, writing and refining the structured prompt takes 4 minutes, and manually verifying every figure against primary filings takes 12 minutes. Calculate (1) the percentage time saved per deliverable, and (2) total hours saved across 8 such deliverables in a week.
 
 **Solution.**
-1. Total AI-assisted time $= 4 + 12 = 16\text{ minutes}$.
-2. Minutes saved per deliverable $= 42 - 16 = 26\text{ minutes}$.
+1. Total AI-assisted time $= 4 + 12 = 16 minutes$.
+2. Minutes saved per deliverable $= 42 - 16 = 26 minutes$.
 3. Percentage time saved:
    $$\text{Time Saved (\%)} = \frac{42 - 16}{42} \times 100 = \frac{26}{42} \times 100 \approx 61.90\%$$
-4. Weekly hours saved across 8 deliverables $= \frac{26 \times 8}{60} = \frac{208}{60} \approx 3.47\text{ hours}$.
+4. Weekly hours saved across 8 deliverables $= \frac{26 \times 8}{60} = \frac{208}{60} \approx 3.47 hours$.
 
 <Result expr="pct(42 - 16, 42)" value={61.90} unit="%" />
 <Result expr="(42 - 16) * 8 / 60" value={3.47} unit="hours" />
@@ -311,7 +311,7 @@ Examples: If Company A revenue jumps from ₹120 cr to ₹12,000 cr in one month
 2. Compute the **mean**:
    $$\text{Mean} = \frac{11.4 + 13.8 + 14.2 + 15.6 + 24.5}{5} = \frac{79.5}{5} = 15.90\%$$
 3. Identify the **median** (middle sorted value, 3rd of 5): $14.20\%$.
-4. The `24.5%` outlier pulls the mean upward. Spread $= 15.90 - 14.20 = 1.70\text{ percentage points}$.
+4. The `24.5%` outlier pulls the mean upward. Spread $= 15.90 - 14.20 = 1.70 percentage points$.
 5. **Prompt fix:** Add a constraint to Prompt 7 / Prompt 11: *"Always report both median and interquartile range alongside mean; never headline mean alone when one peer exceeds median by more than 5 percentage points."*
 
 <Result expr="median([11.4, 13.8, 14.2, 15.6, 24.5])" value={14.2} unit="%" />
@@ -324,7 +324,7 @@ Examples: If Company A revenue jumps from ₹120 cr to ₹12,000 cr in one month
 **Problem.** You use Prompt 18 to write a pandas deduplication audit for a fictional distributor's monthly sales extract. Raw total sales equal ₹480.0 lakh. The script flags 18 exact duplicate invoice rows summing to ₹27.6 lakh. Calculate (1) the corrected net sales, and (2) by what percentage raw sales overstated corrected sales.
 
 **Solution.**
-1. Corrected net sales $= 480.0 - 27.6 = ₹452.4\text{ lakh}$.
+1. Corrected net sales $= 480.0 - 27.6 = ₹452.4 lakh$.
 2. Percentage overstatement relative to true (corrected) sales:
    $$\text{Overstatement (\%)} = \frac{27.6}{452.4} \times 100 \approx 6.10\%$$
 3. **Why Prompt 18 specifies logging first:** Never run `.drop_duplicates()` blindly—inspect the 18 flagged rows first to confirm they are true system duplicates and not two genuine orders placed on the same day.

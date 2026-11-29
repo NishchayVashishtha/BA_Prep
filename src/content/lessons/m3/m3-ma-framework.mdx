@@ -16,7 +16,7 @@ summary: A structured M&A framework evaluates strategic rationale, standalone ta
 
 - Every inorganic growth decision must pass the **Five Pillars of M&A**: (1) Strategic Fit & Rationale, (2) Standalone Valuation, (3) Synergy Sizing & Haircuts, (4) Deal Financing & Structure, and (5) Post-Merger Integration (PMI) Execution.
 - Strategic motives fall into five buckets: **Scale** (market share/pricing power), **Capability/IP** (technology/patents), **Geographic Access** (distribution corridors), **Vertical Integration** (margin capture/supply security), and **Synergies** (cost elimination and cross-selling).
-- Standalone valuation sets the floor; synergies define the ceiling. Maximum bid price = $\text{Standalone Target Value} + \text{PV of Net Synergies}$.
+- Standalone valuation sets the floor; synergies define the ceiling. Maximum bid price = $Standalone Target Value + PV of Net Synergies$.
 - Apply the **Synergy Haircut Rule**: haircut cost synergies by 15% to 30% (for restructuring charges and severance) and revenue synergies by 50% to 70% (or exclude revenue synergies from the base bid entirely).
 - In a 100% stock deal: Acquirer P/E greater than Target Effective Acquisition P/E $\implies$ **EPS Accretive**. In a 100% debt deal: Target Earnings Yield ($E/P$) greater than Acquirer After-Tax Cost of Debt $\implies$ **EPS Accretive**.
 - In India, M&A is heavily influenced by promoter dynamics, SEBI SAST Takeover Regulations (mandatory open offers upon crossing threshold stakes), and statutory Competition Commission of India (CCI) merger clearances.
@@ -127,17 +127,17 @@ If the buyer pays an acquisition premium equal to 100% of the net synergy presen
 
 Public market investors scrutinize whether an acquisition increases (accretes) or decreases (dilutes) the buyer's pro-forma Earnings Per Share (EPS) in the first 12 to 24 months post-close:
 
-- **EPS Accretive:** $\text{Pro-Forma Combined EPS} \gt \text{Standalone Acquirer EPS}$
-- **EPS Dilutive:** $\text{Pro-Forma Combined EPS} \lt \text{Standalone Acquirer EPS}$
+- **EPS Accretive:** $Pro-Forma Combined EPS \gt Standalone Acquirer EPS$
+- **EPS Dilutive:** $Pro-Forma Combined EPS \lt Standalone Acquirer EPS$
 
 Follow this universal **5-line analysis**:
 
 $$\begin{aligned}
-\text{Line 1:} &\quad \text{Target After-Tax Net Income Contribution} \\
-\text{Line 2:} &\quad \text{Financing Cost Impact: Less After-Tax New Debt Interest (or Foregone Cash Interest)} \\
-\text{Line 3:} &\quad \text{Synergy Contribution: Plus After-Tax Net Annual Synergies} \\
-\text{Line 4:} &\quad \text{Pro-Forma Combined Net Income} = \text{Buyer Net Income} + \text{Line 1} - \text{Line 2} + \text{Line 3} \\
-\text{Line 5:} &\quad \text{Pro-Forma Shares Outstanding} = \text{Buyer Existing Shares} + \text{New Shares Issued for Target}
+Line 1: &\quad Target After-Tax Net Income Contribution \\
+Line 2: &\quad Financing Cost Impact: Less After-Tax New Debt Interest (or Foregone Cash Interest) \\
+Line 3: &\quad Synergy Contribution: Plus After-Tax Net Annual Synergies \\
+Line 4: &\quad Pro-Forma Combined Net Income = Buyer Net Income + Line 1 - Line 2 + Line 3 \\
+Line 5: &\quad Pro-Forma Shares Outstanding = Buyer Existing Shares + New Shares Issued for Target
 \end{aligned}$$
 
 $$\text{Pro-Forma EPS} = \frac{\text{Line 4 (Pro-Forma Combined Net Income)}}{\text{Line 5 (Pro-Forma Shares Outstanding)}}$$
@@ -145,11 +145,11 @@ $$\text{Pro-Forma EPS} = \frac{\text{Line 4 (Pro-Forma Combined Net Income)}}{\t
 #### Fast Accretion / Dilution Screening Rules
 
 - **In a 100% Stock Deal:**
-  - If $\text{Acquirer Standalone P/E} \gt \text{Effective Acquisition P/E of Target} \implies$ **Accretive** (even before synergies).
-  - If $\text{Acquirer Standalone P/E} \lt \text{Effective Acquisition P/E of Target} \implies$ **Dilutive** (requires substantial synergies to break even).
+  - If $Acquirer Standalone P/E \gt Effective Acquisition P/E of Target \implies$ **Accretive** (even before synergies).
+  - If $Acquirer Standalone P/E \lt Effective Acquisition P/E of Target \implies$ **Dilutive** (requires substantial synergies to break even).
 - **In a 100% Cash or Debt Deal:**
-  - Compare the Target's **Earnings Yield** ($\dfrac{\text{Target Net Income}}{\text{Purchase Price}} = \dfrac{1}{\text{Acquisition P/E}}$) with the Acquirer's **After-Tax Cost of Debt** ($i \times (1 - t)$).
-  - If $\text{Target Earnings Yield} \gt \text{After-Tax Cost of Debt} \implies$ **Accretive**.
+  - Compare the Target's **Earnings Yield** ($\dfrac{Target Net Income}{Purchase Price} = \dfrac{1}{Acquisition P/E}$) with the Acquirer's **After-Tax Cost of Debt** ($i \times (1 - t)$).
+  - If $Target Earnings Yield \gt After-Tax Cost of Debt \implies$ **Accretive**.
 
 <Callout type="alert" title="Accretion is not Value Creation">
 Never confuse EPS accretion with genuine economic value creation. A company can make an acquisition instantly EPS accretive by borrowing cheap debt to buy a decaying business at a low P/E. If the target's Return on Invested Capital (ROIC) is less than the transaction WACC, the deal destroys shareholder value over time despite reported short-term EPS accretion.
@@ -195,13 +195,13 @@ Calculate:
 3. The maximum justifiable offer price (Equity Value) Zenith can pay without destroying value (₹ crore).
 4. Value captured by Nirvana's selling shareholders if Zenith agrees to a purchase price of ₹ 486 crore.
 
-1. Standalone Enterprise Value = $60 \times 8.5 = ₹ 510\text{ crore}$.
-2. Standalone Equity Value = $\text{EV} - \text{Net Debt} = 510 - 60 = ₹ 450\text{ crore}$.
-3. Net pre-tax cost synergies = $20 \times (1 - 0.20) = ₹ 16\text{ crore}$.
-4. Net post-tax synergies = $16 \times (1 - 0.25) = ₹ 12\text{ crore}$ per year.
-5. PV of net synergies = $12 \times 6.0 = ₹ 72\text{ crore}$.
-6. Maximum justifiable equity bid = $\text{Standalone Equity} + \text{Synergy PV} = 450 + 72 = ₹ 522\text{ crore}$.
-7. At an agreed purchase price of ₹ 486 crore, the premium paid to seller = $486 - 450 = ₹ 36\text{ crore}$ (exactly 50% of total synergy value transferred to seller, leaving ₹ 36 crore for Zenith).
+1. Standalone Enterprise Value = $60 \times 8.5 = ₹ 510 crore$.
+2. Standalone Equity Value = $EV - Net Debt = 510 - 60 = ₹ 450 crore$.
+3. Net pre-tax cost synergies = $20 \times (1 - 0.20) = ₹ 16 crore$.
+4. Net post-tax synergies = $16 \times (1 - 0.25) = ₹ 12 crore$ per year.
+5. PV of net synergies = $12 \times 6.0 = ₹ 72 crore$.
+6. Maximum justifiable equity bid = $Standalone Equity + Synergy PV = 450 + 72 = ₹ 522 crore$.
+7. At an agreed purchase price of ₹ 486 crore, the premium paid to seller = $486 - 450 = ₹ 36 crore$ (exactly 50% of total synergy value transferred to seller, leaving ₹ 36 crore for Zenith).
 
 <Result expr="60 * 8.5 - 60" value={450.0} unit="₹ crore" />
 
@@ -224,16 +224,16 @@ Calculate:
 2. Pro-forma EPS and percentage accretion *before* synergies.
 3. Pro-forma EPS and percentage accretion *including* after-tax synergies.
 
-1. Standalone Acquirer EPS = $\dfrac{800}{20} = ₹ 40.00\text{ per share}$.
-2. New shares issued to seller = $\dfrac{1,500}{500} = 3.0\text{ crore shares}$.
-3. Total pro-forma shares = $20.0 + 3.0 = 23.0\text{ crore shares}$.
+1. Standalone Acquirer EPS = $\dfrac{800}{20} = ₹ 40.00 per share$.
+2. New shares issued to seller = $\dfrac{1,500}{500} = 3.0 crore shares$.
+3. Total pro-forma shares = $20.0 + 3.0 = 23.0 crore shares$.
 4. **Pro-Forma without Synergies:**
-   - Combined Net Income = $800 + 150 = ₹ 950\text{ crore}$.
-   - Pro-Forma EPS = $\dfrac{950}{23.0} = ₹ 41.3043\text{ per share}$.
+   - Combined Net Income = $800 + 150 = ₹ 950 crore$.
+   - Pro-Forma EPS = $\dfrac{950}{23.0} = ₹ 41.3043 per share$.
    - Accretion = $\dfrac{41.3043 - 40.00}{40.00} \times 100 = +3.26\%$ (Accretive because Buyer P/E 12.5x is greater than Target P/E 10.0x).
 5. **Pro-Forma with Synergies:**
-   - Combined Net Income = $950 + 20 = ₹ 970\text{ crore}$.
-   - Pro-Forma EPS = $\dfrac{970}{23.0} = ₹ 42.1739\text{ per share}$.
+   - Combined Net Income = $950 + 20 = ₹ 970 crore$.
+   - Pro-Forma EPS = $\dfrac{970}{23.0} = ₹ 42.1739 per share$.
    - Accretion = $\dfrac{42.1739 - 40.00}{40.00} \times 100 = +5.43\%$.
 
 <Result expr="eps(800, 20)" value={40.0} unit="₹/share" />
@@ -261,13 +261,13 @@ If Spiceland's board insists on a 20% acquisition premium over standalone equity
 3. What is the acquisition premium paid in rupees (₹ crore)?
 4. What percentage of total synergy present value is captured by the seller?
 
-1. Counted cost synergies = $40 \times (1 - 0.25) = ₹ 30.0\text{ crore}$.
-2. Gross operating profit from revenue synergy = $50 \times 20\% = ₹ 10.0\text{ crore}$.
-3. Counted revenue synergies = $10.0 \times (1 - 0.60) = ₹ 4.0\text{ crore}$.
-4. Total counted pre-tax synergies = $30.0 + 4.0 = ₹ 34.0\text{ crore}$.
-5. Net post-tax annual synergies = $34.0 \times (1 - 0.25) = ₹ 25.5\text{ crore}$.
-6. Present value of net synergies = $25.5 \times 8.0 = ₹ 204.0\text{ crore}$.
-7. Acquisition premium paid = $800 \times 20\% = ₹ 160.0\text{ crore}$.
+1. Counted cost synergies = $40 \times (1 - 0.25) = ₹ 30.0 crore$.
+2. Gross operating profit from revenue synergy = $50 \times 20\% = ₹ 10.0 crore$.
+3. Counted revenue synergies = $10.0 \times (1 - 0.60) = ₹ 4.0 crore$.
+4. Total counted pre-tax synergies = $30.0 + 4.0 = ₹ 34.0 crore$.
+5. Net post-tax annual synergies = $34.0 \times (1 - 0.25) = ₹ 25.5 crore$.
+6. Present value of net synergies = $25.5 \times 8.0 = ₹ 204.0 crore$.
+7. Acquisition premium paid = $800 \times 20\% = ₹ 160.0 crore$.
 8. Seller's share of synergy value = $\dfrac{160.0}{204.0} \times 100 = 78.43\%$. (The seller captures 78.43% of the total economic synergy upside, leaving only 21.57% or ₹ 44.0 crore for Aura Retail).
 
 <Result expr="40 * (1 - 0.25) + (50 * 0.20) * (1 - 0.60)" value={34.0} unit="₹ crore" />
@@ -289,13 +289,13 @@ Credit rating agencies stipulate that Kalyan must maintain Net Debt / EBITDA bel
 2. What does the ratio become once ₹ 25 crore in annual EBITDA cost synergies are realized?
 3. What is Kalyan's covenant leverage headroom (in turns of EBITDA) immediately post-close?
 
-1. Initial net debt = $300 - 50 = ₹ 250\text{ crore}$.
-2. New debt incurred = ₹ 450 crore. Pro-forma net debt = $250 + 450 = ₹ 700\text{ crore}$.
-3. Combined pre-synergy EBITDA = $250 + 75 = ₹ 325\text{ crore}$.
-4. Pre-synergy Net Debt / EBITDA = $\dfrac{700}{325} = 2.1538\text{x}$ (2.15x).
-5. Post-synergy EBITDA = $325 + 25 = ₹ 350\text{ crore}$.
-6. Post-synergy Net Debt / EBITDA = $\dfrac{700}{350} = 2.00\text{x}$.
-7. Covenant headroom immediately post-close = $2.75 - 2.1538 = 0.5962\text{x}$ (approx 0.60 turns of EBITDA headroom), confirming the deal financing structure does not endanger the credit rating.
+1. Initial net debt = $300 - 50 = ₹ 250 crore$.
+2. New debt incurred = ₹ 450 crore. Pro-forma net debt = $250 + 450 = ₹ 700 crore$.
+3. Combined pre-synergy EBITDA = $250 + 75 = ₹ 325 crore$.
+4. Pre-synergy Net Debt / EBITDA = $\dfrac{700}{325} = 2.1538x$ (2.15x).
+5. Post-synergy EBITDA = $325 + 25 = ₹ 350 crore$.
+6. Post-synergy Net Debt / EBITDA = $\dfrac{700}{350} = 2.00x$.
+7. Covenant headroom immediately post-close = $2.75 - 2.1538 = 0.5962x$ (approx 0.60 turns of EBITDA headroom), confirming the deal financing structure does not endanger the credit rating.
 
 <Result expr="(300 - 50 + 450) / (250 + 75)" value={2.1538} unit="x" />
 
@@ -309,7 +309,7 @@ Credit rating agencies stipulate that Kalyan must maintain Net Debt / EBITDA bel
 
 - **Paying for synergies upfront:** Bidding up the target's price so that the acquisition premium absorbs 100% of expected synergy PV. The buyer shoulders all execution risk with zero economic upside.
 - **Treating revenue synergies as base-case cash flows:** Counting unhaircut cross-selling revenue in the baseline valuation. Top-tier consulting teams treat revenue synergies as "upside optionality" rather than purchase-price justification.
-- **Confusing EPS accretion with economic value creation:** Celebrating an EPS-accretive stock or cheap-debt deal even when the acquisition yields a return below the corporate cost of capital ($\text{ROIC} \lt \text{WACC}$).
+- **Confusing EPS accretion with economic value creation:** Celebrating an EPS-accretive stock or cheap-debt deal even when the acquisition yields a return below the corporate cost of capital ($ROIC \lt WACC$).
 - **Ignoring cultural and operational PMI friction:** Failing to model severance packages, system transition costs, and key talent attrition in technology and sales functions during post-merger integration.
 - **Overlooking Indian regulatory gating:** Assuming an acquisition can close in 30 days without factoring in SEBI mandatory open offer funding requirements, escrow deposits, or CCI merger filings.
 

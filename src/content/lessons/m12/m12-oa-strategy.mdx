@@ -1,0 +1,191 @@
+---
+id: m12-oa-strategy
+module: m12
+title: "OA Strategy for an Unknown Format"
+priority: P0
+estMinutes: 30
+prerequisites: [m12-diagnostic]
+days: [9]
+jd: "Master time pacing, two-pass triage, and expected-value guessing rules for unknown-format analytical assessments"
+summary: "Strategic game plan for clearing online assessments under ambiguity: section pacing, the strict 90-second skip rule, expected value under negative marking, question palette discipline, and calculator vs mental math execution."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Expect Ambiguity:** Online Assessments (OAs) for boutique consulting and financial analytics roles frequently combine mixed sections without publishing advance sectional weightages (e.g., Quant, Data Interpretation, Financial Accounting, Excel formulas, Logical Reasoning, and basic Python/SQL queries).
+- **The First 2 Minutes (Initial Reconnaissance):** Scan total question count, total duration, negative marking rules ($-\frac{1}{4}$ vs $0$), and sectional lock policies before answering question 1.
+- **The Strict 90-Second Skip Rule:** If an analytical question does not reveal a clear calculation setup within $60$ to $90$ seconds, immediately flag it and skip. Sinking 4 minutes into a complex probability puzzle sacrifices 3 easy accounting or Excel questions.
+- **Expected Value Guessing Decision Rule:**
+  - Zero negative marking: Answer every single question ($100\%$ attempt rate in the final 30 seconds).
+  - Negative marking ($-\frac{1}{4}$ for wrong answer): Guess if and only if you can confidently eliminate at least one distractor option ($EV = \frac{1}{3}(+1) - \frac{2}{3}(0.25) = +0.167 > 0$).
+- **The Two-Pass Method:** Pass 1 secures easy direct hits (target $65\%$ of section time for $70\%$ of marks); Pass 2 tackles multi-step calculations with remaining time.
+
+</TLDR>
+
+## Learning objectives
+
+- Execute the Two-Pass triage framework across unknown assessment formats.
+- Calculate mathematical expected value ($EV$) under varying negative marking schemes to decide when to guess versus skip.
+- Apply the 90-second cutoff rule to maximize total score per minute.
+- Leverage the question palette for disciplined mark-for-review management.
+- Switch seamlessly between mental speed math and on-screen calculator workflows.
+
+## Why this matters at PS
+
+Preferred Square Analytics screens hundreds of analyst applicants through rigorous online assessments. Candidates who fail rarely fail because they lack financial or mathematical intellect—they fail due to **poor time triage and ego traps**. Spending 5 minutes refusing to abandon an algebraic puzzle forfeits straightforward Excel, ratio analysis, and EBITDA calculation marks waiting at the end of the test. Structured time management under pressure directly mirrors client sprint delivery.
+
+## L0 Intuition
+
+Imagine you have a 60-minute basket-filling challenge in a grocery store where every item is worth ₹100 regardless of size. Would you spend 15 minutes untangling a 20-kg sack of rice from the bottom shelf, or would you grab 10 boxes of cereal sitting at eye level? 
+
+In an assessment where every question carries 1 mark, **difficulty is not rewarded**. An effortless question on gross profit margin is worth the exact same mark as an intricate 6-variable permutation problem. High scorers don't solve the hardest questions; they solve all the easy and medium questions first with near-zero error.
+
+## L1 Mechanics
+
+### 1. The Assessment Anatomy & Time Budgeting
+
+A standard 60-minute, 45-question assessment requires an average speed of:
+$$\text{Target pace} = \frac{60 \times 60 \text{ seconds}}{45 \text{ questions}} = 80 \text{ seconds/question}$$
+
+$$\begin{array}{lcccc}
+\hline
+\textbf{Section} & \textbf{Questions} & \textbf{Time (min)} & \textbf{Sec/Question} & \textbf{Pass 1 Target} \\
+\hline
+Quantitative Aptitude & 12 & 16 & 80 s & 8 solved \\
+Data Interpretation (Tables/Pies) & 9 & 14 & 93 s & 6 solved \\
+Accounting, Finance & Excel & 9 & 11 & 73 s & 7 solved \\
+Logical Reasoning & 8 & 10 & 75 s & 6 solved \\
+Verbal & Analytical Tech & 7 & 9 & 77 s & 6 solved \\
+\hline
+\textbf{Total} & \mathbf{45} & \mathbf{60} & \mathbf{80 s} & \mathbf{33 solved} \\
+\hline
+\end{array}$$
+
+### 2. Mathematical Expected Value of Guessing
+
+For a multiple-choice question with $n = 4$ choices where correct answer gives $+1$ mark and incorrect answer incurs penalty $-w$:
+
+$$\mathbb{E}[\text{Guess}] = p \cdot (+1) - (1-p) \cdot w$$
+
+- **Blind guessing ($p = 0.25, w = 0.25$):**
+  $$\mathbb{E}[\text{Guess}] = 0.25(1) - 0.75(0.25) = 0.25 - 0.1875 = +0.0625$$
+  *(Statistically neutral or marginally positive, but carries variance risk).*
+- **Eliminating 1 option ($p = \frac{1}{3} \approx 0.333, w = 0.25$):**
+  $$\mathbb{E}[\text{Guess}] = \frac{1}{3}(1) - \frac{2}{3}(0.25) = 0.333 - 0.167 = +0.166 \text{ marks}$$
+  **Decision: ALWAYS GUESS.**
+- **Eliminating 2 options ($p = 0.50, w = 0.25$):**
+  $$\mathbb{E}[\text{Guess}] = 0.50(1) - 0.50(0.25) = 0.50 - 0.125 = +0.375 \text{ marks}$$
+  **Decision: STRONG GUESS.**
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Example 1: Expected Value Calculation"
+  time="3 min"
+  difficulty="medium"
+>
+
+A candidate faces 6 unsolved questions in the final minute with a $-\frac{1}{4}$ negative marking rule. For 4 questions, they successfully eliminate 1 distractor. For the remaining 2 questions, they have zero clue (pure random 4-choice guess). What is their expected net score if they guess on all 4 filtered questions and leave the 2 blind questions blank?
+
+$$\mathbb{E}[\text{Total}] = 4 \times \left( \frac{1}{3} \times 1 - \frac{2}{3} \times 0.25 \right) + 2 \times 0 = 4 \times (0.3333 - 0.1667) = 0.6667$$
+
+<Result expr="round(4 * (1/3 - 2/3 * 0.25), 2)" value={0.67} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Example 2: Time Allocation Triage"
+  time="3 min"
+  difficulty="medium"
+>
+
+An assessment contains 45 questions in 60 minutes. Candidate A spends 3.5 minutes on each of 10 difficult quant problems, getting 8 right, and rushes through the remaining 35 questions at 40 seconds each with 50% accuracy. Candidate B skips the 10 difficult problems after 30 seconds each, and spends 85 seconds each on the remaining 35 questions with 85% accuracy. How many more marks does Candidate B score?
+
+$$\text{Score}_A = 8 \times 1 + 35 \times 0.50 = 8 + 17.5 = 25.5$$
+$$\text{Score}_B = 0 + 35 \times 0.85 = 29.75$$
+$$\text{Difference} = 29.75 - 25.5 = 4.25$$
+
+<Result expr="round(35 * 0.85 - (8 + 35 * 0.50), 2)" value={4.25} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Example 3: Two-Pass Triage Rate"
+  time="3 min"
+  difficulty="medium"
+>
+
+In Pass 1 (38 minutes), Candidate C answers 26 questions with 90% accuracy. In Pass 2 (22 minutes), they answer 12 flagged questions with 60% accuracy. Assuming no negative marking, what is Candidate C's total raw score?
+
+$$\text{Correct}_1 = 26 \times 0.90 = 23.4$$
+$$\text{Correct}_2 = 12 \times 0.60 = 7.2$$
+$$\text{Total Score} = 23.4 + 7.2 = 30.6$$
+
+<Result expr="round(26 * 0.90 + 12 * 0.60, 1)" value={30.6} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Example 4: Break-Even Accuracy for Negative Marking"
+  time="3 min"
+  difficulty="medium"
+>
+
+If an assessment has a negative marking penalty of $-0.33$ marks per incorrect answer and $+1.0$ for correct, what is the minimum probability of correctness required for guessing to have a positive expected value?
+
+$$\mathbb{E} = p(1) - (1-p)(0.33) = 0 \implies 1.33p = 0.33 \implies p = \frac{0.33}{1.33} \approx 24.81\%$$
+
+<Result expr="round(0.33 / 1.33 * 100, 2)" value={24.81} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Example 5: Time Sunk Trap Analysis"
+  time="3 min"
+  difficulty="medium"
+>
+
+A candidate spends 240 seconds trying to solve a tough combinatorics question and gets it right (+1 mark). In the remaining time, they have to guess blindly on 3 basic questions they didn't reach. If the 3 questions had an 80% baseline accuracy rate if attempted with 60 seconds each, how many net expected marks did the candidate forfeit by sinking 240 seconds?
+
+$$\text{Score achieved} = 1.0$$
+$$\text{Score forfeited} = 3 \times 0.80 = 2.40$$
+$$\text{Net loss} = 2.40 - 1.0 = 1.40 \text{ marks}$$
+
+<Result expr="round(3 * 0.80 - 1.0, 2)" value={1.4} />
+
+</WorkedExample>
+## Common mistakes
+
+| Mistake | Why it happens | Better practice |
+| :--- | :--- | :--- |
+| **The Ego Trap** | "I studied engineering/math; I must solve this probability question!" | Hard problems reward the same 1 mark as easy ones. Drop ego, skip at 90s. |
+| **Not Reading Instructions** | Blindly guessing under harsh $-0.50$ negative penalty or leaving blanks when penalty is 0. | Read the marking scheme in the initial 2-minute scan. |
+| **Linear Progression** | Solving Q1, then Q2, then Q3 chronologically without scanning ahead. | Use the Question Palette to jump to your strongest domain first. |
+| **Scratch Paper Chaos** | Scribbling calculations randomly across loose sheets and losing work. | Divide paper into 6 numbered quadrants; box intermediate answers clearly. |
+
+## Practice questions
+
+<PracticeSet lesson="m12-oa-strategy" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m12-oa-strategy" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m12-oa-strategy" />
+
+In technical interview rounds at Preferred Square, interviewers frequently probe your self-regulation and analytical triage:
+- *"Tell me about how you handled the Online Assessment—what was your time management strategy?"*
+- *"If you are given 5 financial models due for client review tomorrow at 9 AM and only have bandwidth to audit 3 thoroughly, how do you decide which to prioritize?"*
+
+Always highlight your **triage framework**: ranking deliverables by high-stakes sensitivity, eliminating operational bottlenecks first, and using disciplined heuristics under strict resource constraints.
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "case-interview-vc", note: "Case interview and behavioral execution guides." },
+  { link: "khan-stats", note: "Probability and statistical decision frameworks." }
+]} />

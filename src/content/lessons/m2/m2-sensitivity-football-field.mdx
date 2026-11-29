@@ -76,7 +76,7 @@ A standard two-way sensitivity table tests two primary inputs while keeping all 
   $$\text{Implied Share Price}(i, j) = \frac{\text{EV}(i, j) - \text{Total Debt} + \text{Cash}}{\text{Diluted Shares}}$$
 
 <Callout type="alert" title="Mathematical boundary">
-In the Gordon Growth formula, WACC must be strictly greater than $g$. If $g \ge \text{WACC}$, the denominator becomes zero or negative, yielding nonsensical infinite or negative valuations. In Indian rupee models, long-run $g$ should not exceed long-run nominal GDP growth (typically 4% to 6%).
+In the Gordon Growth formula, WACC must be strictly greater than $g$. If $g \ge WACC$, the denominator becomes zero or negative, yielding nonsensical infinite or negative valuations. In Indian rupee models, long-run $g$ should not exceed long-run nominal GDP growth (typically 4% to 6%).
 </Callout>
 
 #### Table B: WACC vs Exit EV/EBITDA Multiple
@@ -113,7 +113,7 @@ While sensitivity analysis isolates individual variables ceteris paribus, real e
 | Capex Intensity | High maintenance (6% of rev) | Planned (4% of rev) | Efficient (3% of rev) |
 | WACC | Higher risk spread (12.5%) | Standard (11.5%) | Lower risk spread (10.5%) |
 | Exit Multiple | De-rating (10.0x) | Baseline (13.0x) | Re-rating (16.0x) |
-| Assigned Probability | $p_{\text{bear}} = 20\%$ | $p_{\text{base}} = 55\%$ | $p_{\text{bull}} = 25\%$ |
+| Assigned Probability | $p_{bear} = 20\%$ | $p_{base} = 55\%$ | $p_{bull} = 25\%$ |
 
 The **Expected Valuation** is the probability-weighted sum:
 $$\mathbb{E}[\text{Value}] = \sum_{k} p_k \times \text{Value}_k, \quad \text{where } \sum_k p_k = 100\%$$
@@ -177,9 +177,9 @@ Balance sheet inputs:
 - Total Debt = ₹450.0 cr, Cash = ₹100.0 cr (Net Debt = ₹350.0 cr).
 - Diluted Shares = 5.0 cr shares.
 
-Base case assumptions: $\text{WACC} = 11.0\%$ ($0.11$), Terminal Growth Rate $g = 5.0\%$ ($0.05$).
+Base case assumptions: $WACC = 11.0\%$ ($0.11$), Terminal Growth Rate $g = 5.0\%$ ($0.05$).
 
-1. Compute Base Case Terminal Value ($\text{TV}_5$), Enterprise Value (EV), and Implied Share Price (₹/share).
+1. Compute Base Case Terminal Value ($TV_5$), Enterprise Value (EV), and Implied Share Price (₹/share).
 2. Construct a $3 \times 3$ sensitivity table for Implied Share Price across WACC of 10.0%, 11.0%, and 12.0%, and $g$ of 4.0%, 5.0%, and 6.0%.
 
 **Step-by-step solution**:

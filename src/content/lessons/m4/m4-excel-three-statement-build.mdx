@@ -18,7 +18,7 @@ summary: "Step-by-step architecture of an integrated 3-statement financial model
 - Download the starter and solved workbooks: [`m4-excel-three-statement-build-starter.xlsx`](/downloads/m4-excel-three-statement-build-starter.xlsx) and [`m4-excel-three-statement-build-solved.xlsx`](/downloads/m4-excel-three-statement-build-solved.xlsx).
 - **The golden order of build:** Assumptions $\rightarrow$ Revenue & Operating Expenses $\rightarrow$ Working Capital Schedule $\rightarrow$ PP&E Corkscrew $\rightarrow$ Debt Schedule $\rightarrow$ Income Statement $\rightarrow$ Cash Flow Statement $\rightarrow$ Balance Sheet.
 - **The Balance Sheet is never plugged:** Cash on the Balance Sheet is driven directly by Ending Cash from the Cash Flow Statement. Retained Earnings is driven by `Beg RE + Net Income - Dividends`.
-- Non-Cash Working Capital uses operational drivers: Accounts Receivable ($\text{Revenue} \times \frac{\text{DSO}}{365}$), Inventory ($\text{COGS} \times \frac{\text{DIO}}{365}$), and Accounts Payable ($\text{COGS} \times \frac{\text{DPO}}{365}$).
+- Non-Cash Working Capital uses operational drivers: Accounts Receivable ($Revenue \times \frac{DSO}{365}$), Inventory ($COGS \times \frac{DIO}{365}$), and Accounts Payable ($COGS \times \frac{DPO}{365}$).
 - Master balance check: row 51 verifies `=ROUND(Total_Assets - Total_Liabilities_Equity, 4) == 0`.
 
 </TLDR>
@@ -93,10 +93,10 @@ If even one drop of water leaks out of the pipe without being recorded on the Ca
 ### 2. Schedule Mechanics
 
 #### Working Capital Schedule
-- **Accounts Receivable:** $\text{Revenue}_t \times \frac{\text{DSO}_t}{365}$
-- **Inventory:** $\text{COGS}_t \times \frac{\text{DIO}_t}{365}$
-- **Accounts Payable:** $\text{COGS}_t \times \frac{\text{DPO}_t}{365}$
-- **Operating Working Capital (NWC):** $\text{AR}_t + \text{Inv}_t - \text{AP}_t$
+- **Accounts Receivable:** $Revenue_t \times \frac{DSO_t}{365}$
+- **Inventory:** $COGS_t \times \frac{DIO_t}{365}$
+- **Accounts Payable:** $COGS_t \times \frac{DPO_t}{365}$
+- **Operating Working Capital (NWC):** $AR_t + Inv_t - AP_t$
 - **Cash Flow Impact:**
   $$\Delta\text{AR} = \text{AR}_t - \text{AR}_{t-1} \implies \text{Cash outflow if positive}$$
   $$\Delta\text{Inv} = \text{Inv}_t - \text{Inv}_{t-1} \implies \text{Cash outflow if positive}$$
@@ -123,18 +123,18 @@ Apex Consumer Products Ltd reports FY24 actuals and FY25 assumptions:
 Calculate FY25 AR, Inventory, AP, Non-Cash Working Capital, and the cash flow drag ($\Delta	ext{NWC}$).
 
 **Step 1: Compute FY25 Operating Balances**
-- $\text{AR}_{\text{FY25}} = 575.0 \times \frac{45}{365} = ₹70.89\text{ Crore}$
+- $AR_{FY25} = 575.0 \times \frac{45}{365} = ₹70.89\text Crore$
 <Result expr="round(575.0 * 45 / 365, 2)" value={70.89} />
-- $\text{Inv}_{\text{FY25}} = 310.50 \times \frac{60}{365} = ₹51.04\text{ Crore}$
+- $Inv_{FY25} = 310.50 \times \frac{60}{365} = ₹51.04\text Crore$
 <Result expr="round(310.50 * 60 / 365, 2)" value={51.04} />
-- $\text{AP}_{\text{FY25}} = 310.50 \times \frac{50}{365} = ₹42.53\text{ Crore}$
+- $AP_{FY25} = 310.50 \times \frac{50}{365} = ₹42.53\text Crore$
 <Result expr="round(310.50 * 50 / 365, 2)" value={42.53} />
 
 **Step 2: Compute NWC and Delta**
-- $\text{NWC}_{\text{FY24}} = 61.64 + 45.21 - 37.67 = ₹69.18\text{ Crore}$
-- $\text{NWC}_{\text{FY25}} = 70.89 + 51.04 - 42.53 = ₹79.40\text{ Crore}$
+- $NWC_{FY24} = 61.64 + 45.21 - 37.67 = ₹69.18\text Crore$
+- $NWC_{FY25} = 70.89 + 51.04 - 42.53 = ₹79.40\text Crore$
 <Result expr="round(70.89 + 51.04 - 42.53, 2)" value={79.4} />
-- $\Delta\text{NWC} = 79.40 - 69.18 = ₹10.22\text{ Crore cash outflow}$
+- $\DeltaNWC = 79.40 - 69.18 = ₹10.22 Crore cash outflow$
 <Result expr="round(79.40 - 69.18, 2)" value={10.22} />
 
 </WorkedExample>
@@ -149,15 +149,15 @@ At the start of FY25, Apex Consumer Products has Net PP&E of ₹200.0 Crore (Gro
 Calculate ending Gross PP&E, ending Accumulated Depreciation, and ending Net PP&E.
 
 **Step 1: Gross PP&E**
-$$\text{Gross PP&E}_{\text{FY25}} = 250.0 + 34.50 = ₹284.50\text{ Crore}$$
+$$\text{Gross PP&E}_{\text{FY25}} = 250.0 + 34.50 = ₹284.50\text Crore$$
 <Result expr="round(250.0 + 34.5, 2)" value={284.5} />
 
 **Step 2: Accumulated Depreciation**
-$$\text{Acc Depr}_{\text{FY25}} = 50.0 + 20.0 = ₹70.0\text{ Crore}$$
+$$\text{Acc Depr}_{\text{FY25}} = 50.0 + 20.0 = ₹70.0\text Crore$$
 <Result expr="round(50.0 + 20.0, 2)" value={70.0} />
 
 **Step 3: Ending Net PP&E**
-$$\text{Net PP&E}_{\text{FY25}} = 284.50 - 70.00 = 200.0 + 34.50 - 20.00 = ₹214.50\text{ Crore}$$
+$$\text{Net PP&E}_{\text{FY25}} = 284.50 - 70.00 = 200.0 + 34.50 - 20.00 = ₹214.50\text Crore$$
 <Result expr="round(200.0 + 34.50 - 20.00, 2)" value={214.5} />
 
 </WorkedExample>
@@ -176,16 +176,16 @@ For FY25, Apex generates:
 Calculate Net Change in Cash, Ending Cash, and Retained Earnings.
 
 **Step 1: Net Change in Cash**
-$$\text{Net Change in Cash} = 97.46 - 34.50 - 15.00 - 17.54 = ₹30.42\text{ Crore}$$
+$$\text{Net Change in Cash} = 97.46 - 34.50 - 15.00 - 17.54 = ₹30.42\text Crore$$
 <Result expr="round(97.46 - 34.50 - 15.00 - 17.54, 2)" value={30.42} />
 
 **Step 2: Ending Cash on Balance Sheet**
-$$\text{Ending Cash} = 40.0 + 30.42 = ₹70.42\text{ Crore}$$
+$$\text{Ending Cash} = 40.0 + 30.42 = ₹70.42\text Crore$$
 <Result expr="round(40.0 + 30.42, 2)" value={70.42} />
 
 **Step 3: Ending Retained Earnings**
 Beginning Retained Earnings was ₹109.18 Crore.
-$$\text{Ending RE} = 109.18 + 87.68 (\text{Net Income}) - 17.54 (\text{Dividends}) = ₹179.32\text{ Crore}$$
+$$\text{Ending RE} = 109.18 + 87.68 (\text{Net Income}) - 17.54 (\text{Dividends}) = ₹179.32\text Crore$$
 <Result expr="round(109.18 + 87.68 - 17.54, 2)" value={179.32} />
 
 </WorkedExample>
@@ -197,7 +197,7 @@ An analyst builds the model and discovers that in FY25, Total Assets are ₹396.
 Diagnose the error using the 5-step checklist.
 
 **Diagnostic Routine:**
-1. Check difference: $\text{Assets} - \text{Liabilities} - \text{Equity} = 396.81 - 376.81 = +₹20.00$ Crore.
+1. Check difference: $Assets - Liabilities - Equity = 396.81 - 376.81 = +₹20.00$ Crore.
 2. Scan the P&L and Cash Flow for a ₹20.00 Crore line item:
    - Depreciation Expense is exactly ₹20.00 Crore!
 3. Check the linkages:

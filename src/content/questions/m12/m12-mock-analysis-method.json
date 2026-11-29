@@ -1,0 +1,683 @@
+{
+  "lesson": "m12-mock-analysis-method",
+  "module": "m12",
+  "practice": [
+    {
+      "id": "m12-mock-analysis-method-p01",
+      "module": "m12",
+      "topic": "error-type-definition",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What defines a Type B error in the post-mock diagnostic framework?",
+      "options": [
+        "A careless execution or calculation error on a question where the candidate understood the underlying concept perfectly",
+        "A total conceptual lack of knowledge regarding the formula",
+        "A software crash caused by the web browser",
+        "A question written incorrectly by the test administrator"
+      ],
+      "correctIndex": 0,
+      "hint": "Type B is a careless slip on known material.",
+      "solutionSteps": [
+        "Type B errors stem from rushing, misreading units, or simple arithmetic slips.",
+        "They represent the fastest marks to recover through better execution discipline."
+      ],
+      "commonMistake": "Conflating careless calculation slips with conceptual gaps.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "error-taxonomy",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p02",
+      "module": "m12",
+      "topic": "diagnostic-debrief-time",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "For a 60-minute mock assessment, what is the minimum recommended time in minutes you should spend reviewing and analyzing errors?",
+      "answer": 60.0,
+      "check": "float(60)",
+      "unit": "minutes",
+      "tolerance": 10.0,
+      "hint": "Spend at least as much time reviewing as taking the test (60 minutes).",
+      "solutionSteps": [
+        "Taking mocks without debriefing merely reinforces existing mistakes.",
+        "A 1:1 ratio between testing time and review time guarantees meaningful learning."
+      ],
+      "commonMistake": "Glancing at the final score for 2 minutes and moving on.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "review",
+        "pacing"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p03",
+      "module": "m12",
+      "topic": "type-a-remedy",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the appropriate corrective action when a mock diagnostic reveals a Type A (Conceptual Gap) error?",
+      "options": [
+        "Return to the underlying module notes, understand the derivation, create flashcards, and drill 5 practice questions",
+        "Skip the topic forever and hope it never appears on the live test",
+        "Take another mock immediately",
+        "Blame the test platform"
+      ],
+      "correctIndex": 0,
+      "hint": "Conceptual gaps require targeted relearning and flashcard reinforcement.",
+      "solutionSteps": [
+        "Type A errors indicate missing domain knowledge.",
+        "Relearning the concept and reinforcing with targeted drills fixes the root cause."
+      ],
+      "commonMistake": "Ignoring conceptual gaps and taking more mocks without learning the theory.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "type-a",
+        "learning"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p04",
+      "module": "m12",
+      "topic": "skip-list-criteria",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which type of problem archetype belongs on your personal 'Skip List' during Pass 1?",
+      "options": [
+        "High-friction, multi-condition puzzles (e.g., complex circular seating arrangements or 4-set Venn diagrams) with historically low personal accuracy",
+        "Direct 1-step percentage calculations",
+        "Questions covering topics you scored 100% on previously",
+        "The first question of every section"
+      ],
+      "correctIndex": 0,
+      "hint": "Skip List holds high-friction, low-accuracy archetypes.",
+      "solutionSteps": [
+        "Skip List questions consume excessive time and have high failure rates.",
+        "Bypassing them in Pass 1 protects your time for high-accuracy items."
+      ],
+      "commonMistake": "Attempting time-sink puzzles because they look intellectually stimulating.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "skip-list",
+        "triage"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p05",
+      "module": "m12",
+      "topic": "slow-correct-danger",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is getting a question correct after spending 240 seconds classified as a tactical failure in a 60-minute, 45-question test?",
+      "options": [
+        "The 240 seconds consumed represents the budget for 3 questions, meaning you forfeited an expected 2+ marks elsewhere to secure 1 mark",
+        "The computer penalizes questions that take longer than 60 seconds",
+        "The answer does not count if solved slowly",
+        "It proves the candidate guessed"
+      ],
+      "correctIndex": 0,
+      "hint": "Sinking 4 minutes for 1 mark sacrifices marks downstream.",
+      "solutionSteps": [
+        "With an 80-second average budget, spending 240 seconds starves other questions.",
+        "Even if correct, the net opportunity cost in lost downstream marks is negative."
+      ],
+      "commonMistake": "Celebrating correct answers that consumed excessive time.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "opportunity-cost",
+        "time-analysis"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p06",
+      "module": "m12",
+      "topic": "enforceable-rule-form",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following represents an effective, enforceable rule for an Error Notebook?",
+      "options": [
+        "'Circle compounding frequency (annual vs semi-annual) and tenure in the question prompt before writing the formula'",
+        "'Try to do better next time'",
+        "'Be more careful with math'",
+        "'Don't make stupid mistakes'"
+      ],
+      "correctIndex": 0,
+      "hint": "Enforceable rules specify clear physical or procedural actions.",
+      "solutionSteps": [
+        "Vague aspirations like 'be careful' do not change cognitive behavior.",
+        "Concrete procedural rules (like circling units or boxing intermediate steps) prevent slips."
+      ],
+      "commonMistake": "Writing generic motivational quotes instead of concrete action rules.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "error-notebook",
+        "behavior"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p07",
+      "module": "m12",
+      "topic": "careless-error-target",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In a well-calibrated candidate, Type B (Careless) errors should account for no more than what percentage of total incorrect questions?",
+      "answer": 20.0,
+      "check": "float(20)",
+      "unit": "%",
+      "tolerance": 5.0,
+      "hint": "Target below 20%.",
+      "solutionSteps": [
+        "If careless slips exceed 20-30%, the candidate is rushing beyond their execution threshold.",
+        "Slowing down slightly eliminates careless errors and lifts net score."
+      ],
+      "commonMistake": "Accepting 60% careless error rates as normal bad luck.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "metrics",
+        "careless-slips"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p08",
+      "module": "m12",
+      "topic": "accuracy-threshold-green",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the minimum topic accuracy percentage required in a domain (e.g., Accounting or Quant) for it to qualify for your 'Bank List'?",
+      "answer": 80.0,
+      "check": "float(80)",
+      "unit": "%",
+      "tolerance": 5.0,
+      "hint": "At least 80% accuracy.",
+      "solutionSteps": [
+        "Bank List topics must deliver reliable marks with minimal cognitive friction.",
+        "An 80%+ historical accuracy benchmark qualifies a topic for immediate Pass 1 attack."
+      ],
+      "commonMistake": "Putting 50%-accuracy topics on the Bank List.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "bank-list",
+        "benchmarks"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p09",
+      "module": "m12",
+      "topic": "time-delta-calculation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a mock, an analyst spent an average of 140 seconds on 10 quant questions (getting 5 right), and 50 seconds on 10 accounting questions (getting 9 right). How many total seconds were spent on the quant questions?",
+      "answer": 1400.0,
+      "check": "float(10 * 140)",
+      "unit": "seconds",
+      "tolerance": 0.0,
+      "hint": "10 * 140.",
+      "solutionSteps": [
+        "Total quant time = 10 questions * 140 seconds = 1,400 seconds (23.3 minutes).",
+        "Notice that quant delivered only 5 marks for 1,400 seconds while accounting delivered 9 marks for 500 seconds."
+      ],
+      "commonMistake": "Failing to notice severe ROI disparities between sections.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "time-audit",
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p10",
+      "module": "m12",
+      "topic": "error-notebook-review-timing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When should you review your Error Notebook to maximize retention and prevent error recurrence?",
+      "options": [
+        "Immediately before taking any new mock assessment and during the final 24-hour review window",
+        "Once a month after all tests are finished",
+        "Only after you fail an actual interview",
+        "Never, once written it should be archived"
+      ],
+      "correctIndex": 0,
+      "hint": "Review the Error Notebook immediately prior to testing.",
+      "solutionSteps": [
+        "Reviewing past errors primes working memory to avoid known cognitive traps.",
+        "Pre-test review reinforces procedural rules like checking units and formula signs."
+      ],
+      "commonMistake": "Writing error logs but never reviewing them before subsequent tests.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "review-cadence",
+        "retention"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p11",
+      "module": "m12",
+      "topic": "opportunity-cost-gain",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "If an analyst saves 180 seconds by skipping a tough puzzle and uses that time to solve two 90-second questions with 85% accuracy, what is their expected net mark gain (assuming the puzzle had a 20% guess accuracy)?",
+      "answer": 1.5,
+      "check": "round(2 * 0.85 - 0.20, 2)",
+      "unit": "marks",
+      "tolerance": 0.05,
+      "hint": "Gain = 2 * 0.85 - 0.20.",
+      "solutionSteps": [
+        "Expected score on two easy questions = 2 * 0.85 = 1.70 marks.",
+        "Expected score on tough puzzle = 0.20 marks.",
+        "Net gain = 1.70 - 0.20 = 1.50 marks."
+      ],
+      "commonMistake": "Overestimating the chance of getting a rushed puzzle correct.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "opportunity-cost",
+        "math"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p12",
+      "module": "m12",
+      "topic": "scratch-audit",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does auditing your physical scratch paper after a mock assessment reveal?",
+      "options": [
+        "Whether illegible handwriting, overlapping numbers, or chaotic calculations contributed directly to arithmetic mistakes",
+        "Whether the paper is recyclable",
+        "The brand of the pencil",
+        "How hard you pressed on the desk"
+      ],
+      "correctIndex": 0,
+      "hint": "Scratch paper audits reveal the physical origins of calculation slips.",
+      "solutionSteps": [
+        "Chaotic scratch notes cause sign errors, missed decimals, and lost intermediate answers.",
+        "Auditing paper habits helps enforce clean quadrant discipline."
+      ],
+      "commonMistake": "Throwing away scratch paper without checking why arithmetic errors happened.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "scratch-audit",
+        "discipline"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p13",
+      "module": "m12",
+      "topic": "mock-frequency-plateau",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does taking 3 mocks a day during final preparation often lead to declining scores?",
+      "options": [
+        "Cognitive fatigue sets in, and zero time is allocated to diagnose root-cause errors or remediate conceptual gaps",
+        "The computer platform blocks multiple attempts",
+        "Mock questions get harder on subsequent attempts",
+        "Preparation requires zero practice"
+      ],
+      "correctIndex": 0,
+      "hint": "Excessive mocks without analysis induce fatigue and entrench errors.",
+      "solutionSteps": [
+        "High-frequency testing without analysis burns working memory and entrenches bad habits.",
+        "1 high-quality mock per day with 90 minutes of debriefing is vastly superior."
+      ],
+      "commonMistake": "Treating mock count as a vanity metric while ignoring review quality.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "study-pacing",
+        "fatigue"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p14",
+      "module": "m12",
+      "topic": "accuracy-leakage-calc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A candidate attempts 40 questions and scores 26 marks under +1 / -0.25 scoring. How many questions did they answer incorrectly?",
+      "answer": 11.2,
+      "check": "round((40 - 26) / 1.25, 1)",
+      "unit": "questions",
+      "tolerance": 0.5,
+      "hint": "Score = C - 0.25*W; C + W = 40 -> 40 - W - 0.25W = 26 -> 1.25W = 14.",
+      "solutionSteps": [
+        "Let C be correct, W be wrong: C + W = 40.",
+        "Score = C - 0.25W = 26 => (40 - W) - 0.25W = 26.",
+        "1.25W = 14 => W = 14 / 1.25 = 11.2 questions (approx 11 wrong)."
+      ],
+      "commonMistake": "Subtracting 26 from 40 directly without accounting for the -0.25 penalty weight.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "scoring-math",
+        "algebra"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-p15",
+      "module": "m12",
+      "topic": "one-rule-commitment",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is it vital to enter your next mock with exactly ONE primary behavioral rule (e.g., 'Never spend >90s on any puzzle')?",
+      "options": [
+        "Human working memory under testing stress can reliably enforce only one major behavioral habit shift at a time",
+        "Rules are forbidden in corporate assessments",
+        "It ensures you fail the exam",
+        "Only one question matters"
+      ],
+      "correctIndex": 0,
+      "hint": "Focusing on one behavioral rule enables real habit change.",
+      "solutionSteps": [
+        "Trying to remember 10 different tips during a high-stakes test leads to cognitive overload.",
+        "Mastering one habit per mock sequentially builds flawless exam execution."
+      ],
+      "commonMistake": "Trying to fix 12 different habits simultaneously.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "habit-change",
+        "psychology"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m12-mock-analysis-method-q01",
+      "module": "m12",
+      "topic": "type-c-definition",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What characterizes a Type C error in assessment diagnostics?",
+      "options": [
+        "A time-out or ego-trap error where excessive time spent (>2.5 min) cost marks downstream",
+        "A missing software license",
+        "An invalid internet connection",
+        "A question written in a foreign language"
+      ],
+      "correctIndex": 0,
+      "hint": "Type C is a time-out / ego trap.",
+      "solutionSteps": [
+        "Type C errors are strategic failures of self-regulation and time triage.",
+        "They occur when you refuse to abandon a question and starve later questions of time."
+      ],
+      "commonMistake": "Treating spending 4 minutes on a question as a standard error.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "type-c",
+        "diagnostics"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-q02",
+      "module": "m12",
+      "topic": "error-log-columns",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following is an essential column in a professional Error Notebook?",
+      "options": [
+        "Enforceable Prevention Rule (concrete physical/procedural action to prevent recurrence)",
+        "Candidate's favorite song",
+        "Weather on test day",
+        "The test proctor's shirt color"
+      ],
+      "correctIndex": 0,
+      "hint": "Error logs must have concrete, actionable prevention rules.",
+      "solutionSteps": [
+        "Documenting the mistake without an enforceable action rule fails to change behavior.",
+        "The prevention rule specifies the exact procedure for future tests."
+      ],
+      "commonMistake": "Logging questions without writing an enforceable prevention rule.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "error-log",
+        "structure"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-q03",
+      "module": "m12",
+      "topic": "review-time-allocation",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If an assessment has 45 questions, how many total questions (correct, incorrect, and unattempted) should be audited during a full post-mock debrief?",
+      "answer": 45.0,
+      "check": "float(45)",
+      "unit": "questions",
+      "tolerance": 0.0,
+      "hint": "Audit all 45 questions.",
+      "solutionSteps": [
+        "Auditing only wrong questions misses correct answers that took too long.",
+        "Auditing unattempted questions reveals missed easy marks downstream."
+      ],
+      "commonMistake": "Only reviewing red (incorrect) marks and ignoring slow green (correct) marks.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "audit-scope",
+        "thoroughness"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-q04",
+      "module": "m12",
+      "topic": "bank-list-purpose",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary operational role of your 'Bank List' during an OA?",
+      "options": [
+        "Identifying high-accuracy, fast topics to solve immediately in Pass 1 to build confidence and bank quick marks",
+        "Listing the bank account where your salary will be deposited",
+        "Memorizing banking stock tickers",
+        "Calculating compound interest on mortgages"
+      ],
+      "correctIndex": 0,
+      "hint": "Bank List items are your immediate high-confidence targets.",
+      "solutionSteps": [
+        "The Bank List represents your competitive advantage.",
+        "Attacking these topics first secures high-accuracy marks early."
+      ],
+      "commonMistake": "Confusing Bank List with topics that look interesting.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "bank-list",
+        "strategy"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-q05",
+      "module": "m12",
+      "topic": "careless-error-reduction",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the most effective tactical fix for chronic unit-misreading slips (e.g., confusing ₹ Lakh with ₹ Crore)?",
+      "options": [
+        "Physically circling or underlining the unit in scratch notes before starting arithmetic calculations",
+        "Drinking an energy drink",
+        "Doing all calculations twice on scratch paper",
+        "Staring at the screen with your eyes closed"
+      ],
+      "correctIndex": 0,
+      "hint": "Physically writing and circling the unit prevents misreading.",
+      "solutionSteps": [
+        "Writing down the target unit explicitly creates a physical pause.",
+        "This simple check eliminates over 80% of unit-scaling errors."
+      ],
+      "commonMistake": "Rushing into arithmetic without writing down the required unit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "careless-slips",
+        "units"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-q06",
+      "module": "m12",
+      "topic": "type-distribution-benchmark",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a diagnostic debrief of 12 wrong questions, 6 are Type B (Careless), 4 are Type A (Concept), and 2 are Type C (Time-out). What percentage are Type A?",
+      "answer": 33.33,
+      "check": "round(4 / 12 * 100, 2)",
+      "unit": "%",
+      "tolerance": 0.5,
+      "hint": "4 / 12 * 100.",
+      "solutionSteps": [
+        "Type A count = 4; total wrong = 12.",
+        "Percentage = (4 / 12) * 100 = 33.33%."
+      ],
+      "commonMistake": "Miscalculating the percentage of conceptual errors.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "error-distribution",
+        "math"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-q07",
+      "module": "m12",
+      "topic": "slow-correct-threshold",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In an assessment with an 80-second average pace, any question that takes longer than how many seconds should be flagged for time-audit review?",
+      "answer": 120.0,
+      "check": "float(120)",
+      "unit": "seconds",
+      "tolerance": 15.0,
+      "hint": "Around 120 seconds (1.5x average pace).",
+      "solutionSteps": [
+        "Questions taking >120s represent significant time drains.",
+        "Reviewing them uncovers missed shortcuts and speed-math heuristics."
+      ],
+      "commonMistake": "Ignoring slow questions because the answer was marked correct.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "time-audit",
+        "threshold"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-q08",
+      "module": "m12",
+      "topic": "skip-list-evolution",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Can a topic ever move from the Skip List to the Bank List?",
+      "options": [
+        "Yes, if the candidate remediates the concept, completes targeted drills, and demonstrates >80% accuracy across 3 subsequent mocks",
+        "No, once a topic is on the Skip List it is permanently cursed",
+        "Only with permission from the proctor",
+        "Only after passing the interview"
+      ],
+      "correctIndex": 0,
+      "hint": "Targeted remediation can promote topics to the Bank List.",
+      "solutionSteps": [
+        "The Skip List is dynamic and reflects current capability.",
+        "Targeted drills can transform a weak topic into a reliable scoring domain."
+      ],
+      "commonMistake": "Viewing the Skip List as a fixed, permanent death sentence.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "skip-list",
+        "progression"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-q09",
+      "module": "m12",
+      "topic": "diagnostic-cadence",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the optimal sequence for a 3-hour study block dedicated to mock preparation?",
+      "options": [
+        "60 min taking the timed mock -> 15 min mental break -> 75 min deep error debrief and logging -> 30 min targeted concept drilling",
+        "Taking three 60-minute mocks back-to-back without stopping",
+        "Staring at the timer for 3 hours",
+        "Writing flashcards without testing yourself"
+      ],
+      "correctIndex": 0,
+      "hint": "Follow test -> break -> debrief -> targeted drill cadence.",
+      "solutionSteps": [
+        "A clean structured cadence prevents burnout and cements learning.",
+        "The debrief and targeted drill stages are where actual score improvement occurs."
+      ],
+      "commonMistake": "Doing back-to-back testing without recovery or diagnostic review.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "study-schedule",
+        "cadence"
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-q10",
+      "module": "m12",
+      "topic": "root-cause-honesty",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is radical intellectual honesty essential when categorizing error types in your notebook?",
+      "options": [
+        "Labeling a conceptual gap as 'just a careless mistake' leads to false confidence, preventing the necessary study remediation",
+        "The computer knows if you are lying",
+        "Lying in an error notebook is punishable by law",
+        "It changes the test algorithm"
+      ],
+      "correctIndex": 0,
+      "hint": "Honesty prevents rationalizing conceptual gaps as bad luck.",
+      "solutionSteps": [
+        "Rationalizing conceptual gaps as 'silly mistakes' halts learning.",
+        "Honest classification directs study time to genuine weak areas."
+      ],
+      "commonMistake": "Blaming every wrong answer on 'careless reading' to protect your ego.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "mindset",
+        "intellectual-honesty"
+      ]
+    }
+  ]
+}

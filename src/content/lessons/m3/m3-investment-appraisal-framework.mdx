@@ -68,11 +68,11 @@ When presented with an investment case, structure your analysis around four MECE
 
 | Metric | Formula | Decision Rule | Strategic Limitation |
 | :--- | :--- | :--- | :--- |
-| **Net Present Value (NPV)** | $\sum_{t=1}^n \frac{\text{CF}_t}{(1+r)^t} - C_0$ | Accept if $\text{NPV} > 0$ | Does not account for project scale or capital rationing. |
-| **Internal Rate of Return (IRR)** | Rate $r$ where $\text{NPV} = 0$ | Accept if $\text{IRR} > \text{Hurdle}$ | Assumes intermediate cash flows reinvested at IRR; multiple IRRs on unconventional flows. |
-| **Payback Period** | Years to recover initial $C_0$ | Accept if $\le \text{Threshold}$ | Ignores time value of money and all cash flows occurring after payback. |
-| **Discounted Payback** | Years to recover $C_0$ using discounted CFs | Accept if $\le \text{Threshold}$ | Ignores cash flows beyond the break-even cut-off date. |
-| **Profitability Index (PI)** | $\frac{\text{PV of Future Cash Flows}}{C_0}$ | Accept if $\text{PI} > 1.0$ | Best for ranking mutually independent projects under budget constraints. |
+| **Net Present Value (NPV)** | $\sum_{t=1}^n \frac{CF_t}{(1+r)^t} - C_0$ | Accept if $NPV > 0$ | Does not account for project scale or capital rationing. |
+| **Internal Rate of Return (IRR)** | Rate $r$ where $NPV = 0$ | Accept if $IRR > Hurdle$ | Assumes intermediate cash flows reinvested at IRR; multiple IRRs on unconventional flows. |
+| **Payback Period** | Years to recover initial $C_0$ | Accept if $\le Threshold$ | Ignores time value of money and all cash flows occurring after payback. |
+| **Discounted Payback** | Years to recover $C_0$ using discounted CFs | Accept if $\le Threshold$ | Ignores cash flows beyond the break-even cut-off date. |
+| **Profitability Index (PI)** | $\frac{PV of Future Cash Flows}{C_0}$ | Accept if $PI > 1.0$ | Best for ranking mutually independent projects under budget constraints. |
 
 ### 3. Scenario & Reverse Stress-Testing
 
@@ -102,7 +102,7 @@ Calculate the project's NPV, simple Payback Period, and Profitability Index (PI)
 - Total PV of Inflows: $26.79 + 27.90 + 28.47 + 28.60 + 28.37 = 140.13$ Cr
 
 **Step 2: Compute NPV**
-$$\text{NPV} = 140.13 - 100.00 = 40.13\text{ Crore}$$
+$$\text{NPV} = 140.13 - 100.00 = 40.13\text Crore$$
 <Result expr="round(sum([30/(1.12**1), 35/(1.12**2), 40/(1.12**3), 45/(1.12**4), 50/(1.12**5)]) - 100, 2)" value={40.13} />
 
 **Step 3: Simple Payback Period**
@@ -129,7 +129,7 @@ A pharmaceuticals client is deciding whether to acquire an active pharmaceutical
 Calculate the probability-weighted expected NPV ($\mathbb{E}[	ext{NPV}]$) and state the recommendation.
 
 $$\mathbb{E}[\text{NPV}] = (0.25 \times 60) + (0.50 \times 20) + (0.25 \times -35)$$
-$$\mathbb{E}[\text{NPV}] = 15.00 + 10.00 - 8.75 = 16.25\text{ Crore}$$
+$$\mathbb{E}[\text{NPV}] = 15.00 + 10.00 - 8.75 = 16.25\text Crore$$
 <Result expr="round(0.25 * 60 + 0.50 * 20 + 0.25 * (-35), 2)" value={16.25} />
 
 **Recommendation:** While expected NPV is positive at ₹16.25 Crore, the bear case yields a substantial ₹35 Crore loss. The client should proceed only if they can structure the transaction as an earnout (e.g., ₹25 Cr upfront, ₹25 Cr upon FDA approval) to truncate downside exposure.
@@ -151,7 +151,7 @@ $$\text{CM} = 2,500 - 1,500 = ₹1,000\text{ per unit}$$
 <Result expr="2500 - 1500" value={1000} />
 
 **Step 2: Total Required Cash Cover**
-$$\text{Total Required Cash Cover} = ₹3\text{ Cr (Fixed Costs)} + ₹5\text{ Cr (Target Return)} = ₹8\text{ Crore} = ₹8,00,00,000$$
+$$\text{Total Required Cash Cover} = ₹3\text{ Cr (Fixed Costs)} + ₹5\text{ Cr (Target Return)} = ₹8\text Crore = ₹8,00,00,000$$
 
 **Step 3: Break-Even Units**
 $$\text{Break-Even Volume} = \frac{80,000,000}{1,000} = 80,000\text{ units per year}$$
@@ -169,8 +169,8 @@ Evaluate the expanded investment decision including real option value.
 
 **Expanded NPV calculation:**
 $$\text{Expanded NPV} = \text{Standalone NPV} + \text{Option Value}$$
-$$\text{Option Value} = 0.60 \times ₹30\text{ Cr} + 0.40 \times ₹0\text{ Cr} = ₹18.0\text{ Crore}$$
-$$\text{Expanded Project NPV} = -1.5 + 18.0 = 16.5\text{ Crore}$$
+$$\text{Option Value} = 0.60 \times ₹30\text{ Cr} + 0.40 \times ₹0\text{ Cr} = ₹18.0\text Crore$$
+$$\text{Expanded Project NPV} = -1.5 + 18.0 = 16.5\text Crore$$
 <Result expr="round(-1.5 + 0.60 * 30, 2)" value={16.5} />
 
 **Conclusion:** Rejecting the pilot based on standalone DCF (-₹1.5 Cr) would be a classic strategic error. The pilot buys an asymmetric call option worth ₹18 Crore for a net cost of ₹1.5 Crore.

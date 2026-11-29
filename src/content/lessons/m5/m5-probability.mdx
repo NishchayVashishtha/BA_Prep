@@ -14,8 +14,8 @@ summary: Master classical probability, addition and multiplication rules, condit
 
 <TLDR>
 
-- Classical probability is $\frac{\text{favourable outcomes}}{\text{total equally likely outcomes}}$, always between $0$ and $1$.
-- **Complementary shortcut:** $P(\text{at least one}) = 1 - P(\text{none})$. Use this whenever counting "at least one" directly requires multiple cases.
+- Classical probability is $\frac{favourable outcomes}{total equally likely outcomes}$, always between $0$ and $1$.
+- **Complementary shortcut:** $P(at least one) = 1 - P(none)$. Use this whenever counting "at least one" directly requires multiple cases.
 - **Addition rule:** $P(A \cup B) = P(A) + P(B) - P(A \cap B)$. If $A$ and $B$ are mutually exclusive, $P(A \cap B) = 0$.
 - **Multiplication rule:** $P(A \cap B) = P(A) \times P(B \mid A)$. If $A$ and $B$ are independent, $P(B \mid A) = P(B)$, so $P(A \cap B) = P(A) \times P(B)$.
 - **Mutually exclusive vs independent:** Mutually exclusive events cannot happen together ($P(A \cap B) = 0$). Independent events do not affect each other's likelihood ($P(A \cap B) = P(A)P(B)$). Non-zero probability events cannot be both.
@@ -36,7 +36,7 @@ Key formulas:
 - Compute classical probabilities for coins, dice, cards, and ball-draw problems using counting methods from <L id="m5-pnc">Permutations & Combinations</L>.
 - Distinguish mutually exclusive events from independent events and apply the addition and multiplication rules accurately.
 - Solve conditional probability and Bayes' theorem problems using probability trees or 1,000-unit natural frequency tables.
-- Use the complement rule $1 - P(\text{none})$ to solve "at least one" questions in under 30 seconds.
+- Use the complement rule $1 - P(none)$ to solve "at least one" questions in under 30 seconds.
 - Calculate expected value for simple games, credit/fraud risks, and business scenario trees.
 
 ## Why this matters at PS
@@ -59,7 +59,7 @@ Two mental shifts unlock almost every probability problem:
 2. **Shrink the sample space when given new information:** Conditional probability $P(A \mid B)$ simply means "throw away every world where $B$ did not happen, and recalculate the share of $A$ inside $B$."
 
 <Callout type="hinglish" title="Quick mental check">
-"At least one" dikhe toh turant $1 - P(\text{none})$ socho. Aur "given that" dikhe toh denominator ko shrink kar do — sirf given condition wale cases hi total ban jaate hain.
+"At least one" dikhe toh turant $1 - P(none)$ socho. Aur "given that" dikhe toh denominator ko shrink kar do — sirf given condition wale cases hi total ban jaate hain.
 </Callout>
 
 ## L1 Mechanics
@@ -136,17 +136,17 @@ If a random variable $X$ takes values $x_1, x_2, \dots, x_m$ with probabilities 
 
 $$E[X] = \sum_{i=1}^{m} x_i \cdot p_i$$
 
-In business cases, $x_i$ can be net profit in Bull / Base / Bear scenarios, or net payoff of a project (revenue minus cost, or gain minus loss). A game or bet is **fair** if $E[\text{Net Payoff}] = 0$.
+In business cases, $x_i$ can be net profit in Bull / Base / Bear scenarios, or net payoff of a project (revenue minus cost, or gain minus loss). A game or bet is **fair** if $E[Net Payoff] = 0$.
 
 ### 6. 30-second set-up routines (Practice ladder)
 
 When you read a probability question, spend the first 10 seconds classifying it into one of five routines:
 
 1. **Single draw / dice / cards:** Write $\frac{n(E)}{n(S)}$ using combinations or the two-dice sum table.
-2. **"At least one" / "at most":** Immediately flip to $1 - P(\text{complement})$.
+2. **"At least one" / "at most":** Immediately flip to $1 - P(complement)$.
 3. **"OR" question:** Check if mutually exclusive; otherwise write $P(A) + P(B) - P(A \cap B)$.
-4. **"Given that" / false positive / test result:** Sketch a 2-branch tree or $1,000$-unit table, then apply $\frac{\text{target branch}}{\text{total matching branches}}$.
-5. **Payoff / decision / game:** List `(Outcome, Value, Probability)` rows and compute $\sum \text{Value} \times \text{Probability}$.
+4. **"Given that" / false positive / test result:** Sketch a 2-branch tree or $1,000$-unit table, then apply $\frac{target branch}{total matching branches}$.
+5. **Payoff / decision / game:** List `(Outcome, Value, Probability)` rows and compute $\sum Value \times Probability$.
 
 ## L2 Worked examples
 
@@ -250,10 +250,10 @@ $$P(X = 2) = 10 \times (0.30)^2 \times (0.70)^3 = 10 \times 0.09 \times 0.343 = 
 
 <WorkedExample title="Expected value for a business expansion decision" time="3 min" difficulty="hard">
 
-**Deccan Foods** is evaluating a ₹$10\text{ crore}$ investment to enter a new city. Management estimates three Year-1 net profit scenarios (after deducting the investment cost where applicable, or as net payoff):
-- Bull case ($25\%$ probability): net gain of ₹$16\text{ crore}$
-- Base case ($50\%$ probability): net gain of ₹$4\text{ crore}$
-- Bear case ($25\%$ probability): net loss of ₹$8\text{ crore}$ ($-8$)
+**Deccan Foods** is evaluating a ₹$10 crore$ investment to enter a new city. Management estimates three Year-1 net profit scenarios (after deducting the investment cost where applicable, or as net payoff):
+- Bull case ($25\%$ probability): net gain of ₹$16 crore$
+- Base case ($50\%$ probability): net gain of ₹$4 crore$
+- Bear case ($25\%$ probability): net loss of ₹$8 crore$ ($-8$)
 
 What is the expected net payoff (in ₹ crore)?
 
@@ -263,7 +263,7 @@ What is the expected net payoff (in ₹ crore)?
 
 $$E[\text{Payoff}] = (16 \times 0.25) + (4 \times 0.50) + (-8 \times 0.25) = 4 + 2 - 2 = ₹4\text{ crore}$$
 
-Since $E[\text{Payoff}] = ₹4\text{ crore} > 0$, the project has positive expected value.
+Since $E[Payoff] = ₹4 crore > 0$, the project has positive expected value.
 
 <Result expr="expected_value([16, 4, -8], [0.25, 0.50, 0.25])" value={4} unit="₹ cr" />
 

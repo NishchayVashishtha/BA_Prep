@@ -16,7 +16,7 @@ summary: Master divisibility rules (2 to 13), factor counting, HCF/LCM, remainde
 
 - **Divisibility:** Break composite divisors into co-prime factors (e.g., $72 = 8 \times 9$, $88 = 8 \times 11$). Test 8 using the last 3 digits and 9 using the digit sum.
 - **Factor count:** If $N = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}$, total factors $d(N) = (a_1 + 1)(a_2 + 1)\cdots(a_k + 1)$. Only perfect squares have an odd number of factors.
-- **HCF and LCM:** For any two positive integers, $a \times b = \text{HCF}(a,b) \times \text{LCM}(a,b)$. Two numbers are co-prime when $\text{HCF} = 1$.
+- **HCF and LCM:** For any two positive integers, $a \times b = HCF(a,b) \times LCM(a,b)$. Two numbers are co-prime when $HCF = 1$.
 - **Units digit & remainders:** Units digits repeat in cycles of at most 4 (divide the exponent by 4; remainder 0 means power 4). Use negative remainders ($17 \equiv -1 \pmod{18}$) to collapse large powers in seconds.
 - **Prime & square checks:** To test if $n$ is prime, check prime divisors up to $\lfloor\sqrt{n}\rfloor$. A perfect square never ends in $2, 3, 7,$ or $8$, and its digital root is always $1, 4, 7,$ or $9$.
 - **Recurring decimals & surds:** $0.\overline{ab} = \frac{ab}{99}$ and $0.a\overline{bc} = \frac{abc - a}{990}$. Rationalise $\frac{1}{\sqrt{a} - \sqrt{b}}$ by multiplying top and bottom by $\sqrt{a} + \sqrt{b}$.
@@ -24,8 +24,8 @@ summary: Master divisibility rules (2 to 13), factor counting, HCF/LCM, remainde
 Key formulas:
 
 - Total factors: $d(N) = \prod (a_i + 1)$
-- Product rule: $a \times b = \text{HCF}(a, b) \times \text{LCM}(a, b)$
-- Fraction LCM/HCF: $\text{LCM}\left(\frac{a}{b}, \frac{c}{d}\right) = \frac{\text{LCM}(a, c)}{\text{HCF}(b, d)}$ and $\text{HCF}\left(\frac{a}{b}, \frac{c}{d}\right) = \frac{\text{HCF}(a, c)}{\text{LCM}(b, d)}$
+- Product rule: $a \times b = HCF(a, b) \times LCM(a, b)$
+- Fraction LCM/HCF: $LCM\left(\frac{a}{b}, \frac{c}{d}\right) = \frac{LCM(a, c)}{HCF(b, d)}$ and $HCF\left(\frac{a}{b}, \frac{c}{d}\right) = \frac{HCF(a, c)}{LCM(b, d)}$
 - Mixed recurring decimal: $0.a\overline{bc} = \frac{abc - a}{990}$
 
 </TLDR>
@@ -70,7 +70,7 @@ Think of prime factorisation as the **DNA of a number**. Every integer greater t
 | 12 | Divisible by both 3 and 4 (co-prime split) | $1,428$ |
 | 13 | Multiply last digit by 4 and add to the rest; repeat | $169 \to 16 + 4(9) = 52 = 13 \times 4$ |
 
-**Composite divisors:** Always split into **co-prime** factors ($\text{HCF} = 1$). For example, test $72$ using $8$ and $9$, and test $88$ using $8$ and $11$. Never split $12$ into $2$ and $6$ because $2$ and $6$ share a factor of $2$ (for instance, $18$ is divisible by both $2$ and $6$, yet $18$ is not divisible by $12$).
+**Composite divisors:** Always split into **co-prime** factors ($HCF = 1$). For example, test $72$ using $8$ and $9$, and test $88$ using $8$ and $11$. Never split $12$ into $2$ and $6$ because $2$ and $6$ share a factor of $2$ (for instance, $18$ is divisible by both $2$ and $6$, yet $18$ is not divisible by $12$).
 
 ### 2. Factor-counting formula
 
@@ -85,12 +85,12 @@ $$N = p_1^{a_1} \times p_2^{a_2} \times \cdots \times p_k^{a_k}$$
 
 ### 3. HCF, LCM, and co-prime tricks
 
-- **Two-number identity:** $a \times b = \text{HCF}(a, b) \times \text{LCM}(a, b)$.
-- **Co-prime numbers:** Two integers $a$ and $b$ are co-prime if $\text{HCF}(a, b) = 1$ (e.g., any two consecutive integers like $14$ and $15$, or any two distinct primes). Their $\text{LCM}$ is simply $a \times b$.
+- **Two-number identity:** $a \times b = HCF(a, b) \times LCM(a, b)$.
+- **Co-prime numbers:** Two integers $a$ and $b$ are co-prime if $HCF(a, b) = 1$ (e.g., any two consecutive integers like $14$ and $15$, or any two distinct primes). Their $LCM$ is simply $a \times b$.
 - **Word-problem cues:**
   - *"Largest identical crate / tile / container with no remainder"* $\implies$ **HCF**.
   - *"Next time bells ring together / runners meet at start"* $\implies$ **LCM**.
-  - *"Smallest number leaving the same remainder $r$ when divided by $a, b, c$"* $\implies \text{LCM}(a, b, c) + r$.
+  - *"Smallest number leaving the same remainder $r$ when divided by $a, b, c$"* $\implies LCM(a, b, c) + r$.
 
 ### 4. Remainders and units digit cyclicity
 
@@ -152,7 +152,7 @@ For odd factors, drop $2^4$ and multiply the remaining $(a_i + 1)$ terms: $(2 + 
 
 **Problem.** Shakti Agro needs to pack $144$ bags of Basmati rice and $216$ bags of pulses into identical crates so each crate holds the same number of rice bags and the same number of pulse bags, with zero bags left over. What is the maximum number of crates they can make, and how many total bags go into each crate?
 
-**Shortcut solution.** Maximum identical crates = $\text{HCF}(144, 216)$. Since $144 = 72 \times 2$ and $216 = 72 \times 3$, and $2$ and $3$ are co-prime, $\text{HCF}(144, 216) = 72$ crates.
+**Shortcut solution.** Maximum identical crates = $HCF(144, 216)$. Since $144 = 72 \times 2$ and $216 = 72 \times 3$, and $2$ and $3$ are co-prime, $HCF(144, 216) = 72$ crates.
 
 Each crate then holds $2$ bags of rice and $3$ bags of pulses, giving $2 + 3 = 5$ total bags per crate.
 
@@ -197,7 +197,7 @@ For a perfect square, every prime exponent must be even. Both $2^2$ and $3^2$ al
 
 $$0.2\overline{7} = \frac{27 - 2}{90} = \frac{25}{90}$$
 
-Divide numerator and denominator by $\text{HCF}(25, 90) = 5$ to get $\frac{5}{18}$. Thus $p = 5$, $q = 18$, and $p + q = 23$.
+Divide numerator and denominator by $HCF(25, 90) = 5$ to get $\frac{5}{18}$. Thus $p = 5$, $q = 18$, and $p + q = 23$.
 
 <Result expr="(27 - 2) // gcd(27 - 2, 90) + 90 // gcd(27 - 2, 90)" value={23} unit="" />
 

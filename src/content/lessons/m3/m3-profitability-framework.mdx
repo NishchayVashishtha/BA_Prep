@@ -14,7 +14,7 @@ summary: Decompose falling profits into price, volume, mix, and cost drivers, is
 
 <TLDR>
 
-- **Core profit equation:** $\text{Profit} = \text{Revenue} - \text{Costs}$, where $\text{Revenue} = \sum (\text{Price}_i \times \text{Volume}_i)$ and $\text{Costs} = \text{Fixed Costs} + \sum (\text{Unit Variable Cost}_i \times \text{Volume}_i)$.
+- **Core profit equation:** $Profit = Revenue - Costs$, where $Revenue = \sum (Price_i \times Volume_i)$ and $Costs = Fixed Costs + \sum (Unit Variable Cost_i \times Volume_i)$.
 - **Never stop at totals:** Rising revenue can still hide falling profit if product or customer **mix** shifts toward lower-margin items.
 - **Diagnostic order (3 filters before you dive):**
   1. **Revenue vs Cost:** Which side drove the change in profit or margin?
@@ -60,12 +60,12 @@ $$\text{Profit} = \text{Revenue} - \text{Total Costs}$$
 
 Break each branch one level deeper:
 
-- **Revenue** $= \sum_{i} (\text{Price}_i \times \text{Volume}_i)$, driven by:
+- **Revenue** $= \sum_{i} (Price_i \times Volume_i)$, driven by:
   - **Price:** list price, discounts, trade schemes, rebates, credit terms.
   - **Volume:** number of customers, purchase frequency, order size, market share.
   - **Mix:** share of revenue from high-margin versus low-margin products, customers, channels, or regions.
-- **Total Costs** $= \text{Variable Costs} + \text{Fixed Costs}$:
-  - **Variable Costs** $= \sum_{i} (\text{Unit Variable Cost}_i \times \text{Volume}_i)$ — raw materials, packaging, freight per unit, sales commissions.
+- **Total Costs** $= Variable Costs + Fixed Costs$:
+  - **Variable Costs** $= \sum_{i} (Unit Variable Cost_i \times Volume_i)$ — raw materials, packaging, freight per unit, sales commissions.
   - **Fixed Costs** — plant overheads, salaried headcount, rent, marketing retainers, corporate SG&A.
 
 If you need a refresher on how these lines sit on the income statement and how margins are defined, review <L id="m1-ratio-analysis">Ratio Analysis & DuPont</L> and <L id="m1-three-statements">The Three Financial Statements</L>.
@@ -118,16 +118,16 @@ Then size five practical levers to close that gap:
 **Solution:**
 
 1. **Last year profit:**
-   - Revenue $= 40 \times 55 = 2,200\text{ lakh} = ₹22.00\text{ cr}$
-   - Variable cost $= 40 \times 38 = 1,520\text{ lakh} = ₹15.20\text{ cr}$
-   - Contribution $= 22.00 - 15.20 = ₹6.80\text{ cr}$
-   - Profit $= 6.80 - 4.20 = ₹2.60\text{ cr}$
+   - Revenue $= 40 \times 55 = 2,200 lakh = ₹22.00 cr$
+   - Variable cost $= 40 \times 38 = 1,520 lakh = ₹15.20 cr$
+   - Contribution $= 22.00 - 15.20 = ₹6.80 cr$
+   - Profit $= 6.80 - 4.20 = ₹2.60 cr$
 2. **This year profit:**
-   - Revenue $= 44 \times 52 = 2,288\text{ lakh} = ₹22.88\text{ cr}$ (up 4%)
-   - Variable cost $= 44 \times 39 = 1,716\text{ lakh} = ₹17.16\text{ cr}$
-   - Contribution $= 22.88 - 17.16 = ₹5.72\text{ cr}$
-   - Profit $= 5.72 - 4.50 = ₹1.22\text{ cr}$
-3. **Change in profit:** $1.22 - 2.60 = -₹1.38\text{ cr}$. Even though revenue grew, unit contribution fell from ₹17/litre to ₹13/litre and fixed costs rose.
+   - Revenue $= 44 \times 52 = 2,288 lakh = ₹22.88 cr$ (up 4%)
+   - Variable cost $= 44 \times 39 = 1,716 lakh = ₹17.16 cr$
+   - Contribution $= 22.88 - 17.16 = ₹5.72 cr$
+   - Profit $= 5.72 - 4.50 = ₹1.22 cr$
+3. **Change in profit:** $1.22 - 2.60 = -₹1.38 cr$. Even though revenue grew, unit contribution fell from ₹17/litre to ₹13/litre and fixed costs rose.
 
 <Result expr="round((44*(52-39)/100 - 4.5) - (40*(55-38)/100 - 4.2), 2)" value={-1.38} unit="₹ cr" />
 
@@ -157,11 +157,11 @@ Then size five practical levers to close that gap:
 **Solution:**
 
 1. **General Trade channel profit:**
-   - Contribution $= 50 \times 0.24 = ₹12.0\text{ cr}$
-   - Less channel fixed cost $= 12.0 - 6.0 = +₹6.0\text{ cr}$
+   - Contribution $= 50 \times 0.24 = ₹12.0 cr$
+   - Less channel fixed cost $= 12.0 - 6.0 = +₹6.0 cr$
 2. **Quick Commerce channel profit:**
-   - Contribution $= 30 \times 0.18 = ₹5.4\text{ cr}$
-   - Less channel fixed cost $= 5.4 - 7.0 = -₹1.6\text{ cr}$
+   - Contribution $= 30 \times 0.18 = ₹5.4 cr$
+   - Less channel fixed cost $= 5.4 - 7.0 = -₹1.6 cr$
 3. **Diagnostic insight:** Total company channel profit is ₹4.4 crore, but Quick Commerce is losing ₹1.6 crore despite contributing 37.5% of revenue. Renegotiating slotting fees or raising minimum order values on Quick Commerce is a top priority.
 
 <Result expr="round(30*0.18 - 7, 2)" value={-1.6} unit="₹ cr" />
@@ -174,10 +174,10 @@ Then size five practical levers to close that gap:
 
 **Solution:**
 
-1. **Price lever (1.5% on ₹200 cr revenue):** $200 \times 0.015 = ₹3.00\text{ cr}$ (flows 100% to EBITDA when volume is unchanged).
-2. **Procurement lever (2.5% on ₹130 cr COGS):** $130 \times 0.025 = ₹3.25\text{ cr}$.
-3. **Productivity lever (4.0% on ₹46 cr fixed opex):** $46 \times 0.040 = ₹1.84\text{ cr}$.
-4. **Total EBITDA uplift:** $3.00 + 3.25 + 1.84 = ₹8.09\text{ cr}$, exceeding the ₹6.0 crore target.
+1. **Price lever (1.5% on ₹200 cr revenue):** $200 \times 0.015 = ₹3.00 cr$ (flows 100% to EBITDA when volume is unchanged).
+2. **Procurement lever (2.5% on ₹130 cr COGS):** $130 \times 0.025 = ₹3.25 cr$.
+3. **Productivity lever (4.0% on ₹46 cr fixed opex):** $46 \times 0.040 = ₹1.84 cr$.
+4. **Total EBITDA uplift:** $3.00 + 3.25 + 1.84 = ₹8.09 cr$, exceeding the ₹6.0 crore target.
 
 <Result expr="round(200*0.015 + 130*0.025 + 46*0.04, 2)" value={8.09} unit="₹ cr" />
 
@@ -211,10 +211,10 @@ Quantify the FY25 EBITDA gap (in ₹ crore) relative to Malwa's historical 16.0%
 2. **Quantify the EBITDA gap at FY25 revenue (₹270 cr):**
    $$\text{Gap} = 270 \times (16.0\% - 12.0\%) = 270 \times 0.04 = ₹10.80\text{ cr}$$
 3. **Actionable levers to close ₹10.80 cr:**
-   - **Price / Grammage:** Trim pack weight by 2.5% on ₹10 impulse packs (₹95 cr $\times 2.5\% = ₹2.38\text{ cr}$) and take a 2.0% price hike on flagship packs (₹175 cr $\times 2.0\% = ₹3.50\text{ cr}$) $\rightarrow ₹5.88\text{ cr}$.
-   - **Procurement:** Forward-contract 60% of edible oil and consolidate laminate vendors to cut FY25 raw material spend by 3.0% (₹148.5 cr $\times 3.0\% = ₹4.46\text{ cr}$).
-   - **Mix:** Redirect ₹1.20 crore of trade schemes from ₹10 packs to higher-margin ₹50 family packs $\rightarrow ₹1.20\text{ cr}$.
-   - **Total sized impact:** $5.88 + 4.46 + 1.20 = ₹11.54\text{ cr}$, fully closing the ₹10.80 crore gap.
+   - **Price / Grammage:** Trim pack weight by 2.5% on ₹10 impulse packs (₹95 cr $\times 2.5\% = ₹2.38 cr$) and take a 2.0% price hike on flagship packs (₹175 cr $\times 2.0\% = ₹3.50 cr$) $\rightarrow ₹5.88 cr$.
+   - **Procurement:** Forward-contract 60% of edible oil and consolidate laminate vendors to cut FY25 raw material spend by 3.0% (₹148.5 cr $\times 3.0\% = ₹4.46 cr$).
+   - **Mix:** Redirect ₹1.20 crore of trade schemes from ₹10 packs to higher-margin ₹50 family packs $\rightarrow ₹1.20 cr$.
+   - **Total sized impact:** $5.88 + 4.46 + 1.20 = ₹11.54 cr$, fully closing the ₹10.80 crore gap.
 
 <Result expr="round(270*(0.16 - 0.12), 2)" value={10.8} unit="₹ cr" />
 

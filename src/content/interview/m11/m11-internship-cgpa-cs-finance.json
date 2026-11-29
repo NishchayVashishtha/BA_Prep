@@ -1,0 +1,57 @@
+{
+  "lesson": "m11-internship-cgpa-cs-finance",
+  "module": "m11",
+  "questions": [
+    {
+      "id": "m11-internship-cgpa-cs-finance-i01",
+      "category": "fit",
+      "priority": "P0",
+      "question": "You have a Computer Science engineering degree. Why aren't you applying for software development roles, and why corporate finance at Preferred Square?",
+      "whatInterviewerIsTesting": "Genuine career motivation, clarity of thought, and authenticity of the transition.",
+      "modelAnswer": "My Computer Science degree gave me a phenomenal foundation: it taught me how to break complex problems into algorithms, build modular structures, and wrangle large datasets. However, during my academic projects and technical internships, I realized that while I enjoyed building algorithms, what genuinely energized me was the commercial layer: how businesses allocate capital, how unit economics dictate survival, and how mergers and acquisitions create shareholder value. A financial analyst at Preferred Square is essentially an algorithmic problem-solver operating in the language of business: building dynamic DCF models in Excel, analyzing customer cohorts in SQL, and synthesizing market data in PowerPoint for private equity clients. I chose not to apply to pure coding roles because my long-term ambition is to build a career in financial advisory and strategy consulting, where my technical skills give me a distinct edge in modeling speed and analytical depth.",
+      "followUps": [
+        {
+          "q": "What financial modeling work have you done to prepare for this transition?",
+          "a": "Over the past six months, I have built complete three-statement integrated models from scratch, including a 5-year DCF valuation of an Indian manufacturing firm, where I linked NOPAT, working capital schedules, and debt roll-forwards with zero balance sheet circularity."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'Software engineering is too saturated' or 'I don't like coding anymore.'"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-i02",
+      "category": "resume",
+      "priority": "P0",
+      "question": "I see your CGPA dipped in your third semester to 6.4 before recovering. What happened there?",
+      "whatInterviewerIsTesting": "Honesty, accountability, emotional resilience, and ability to recover from setbacks.",
+      "modelAnswer": "I appreciate you asking about that. In my third semester, I overextended myself across multiple commitments: I took on the lead coordination role for our university technical fest while simultaneously competing in two regional hackathons. I misjudged my bandwidth and failed to allocate sufficient revision time for end-semester examinations, which led to a clear academic dip. It was a humbling learning experience that taught me a vital lesson in prioritization and capacity planning. In the subsequent semesters, I instituted a disciplined weekly study schedule, focused on core fundamentals, and consistently achieved GPAs above 8.2, raising my cumulative trajectory. More importantly, that discipline is what enabled me to self-study corporate finance and master financial modeling alongside my final-year engineering curriculum.",
+      "followUps": [
+        {
+          "q": "How do you manage competing deadlines today?",
+          "a": "I use an Eisenhower priority matrix: categorizing tasks by urgency and importance, breaking complex modeling sprints into daily milestones, and communicating early with team leads whenever capacity risks emerge."
+        }
+      ],
+      "commonMistakes": [
+        "Blaming harsh grading curves, bad professors, or illness without taking personal responsibility."
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-i03",
+      "category": "technical",
+      "priority": "P0",
+      "question": "How can your programming experience help you build a better DCF valuation model in Excel?",
+      "whatInterviewerIsTesting": "Ability to connect software engineering principles directly to financial spreadsheet architecture.",
+      "modelAnswer": "Software engineering instills three architectural principles that directly produce superior financial models: First, Modular Architecture (Separation of Concerns): in software, you never mix business logic with data storage. In Excel, this translates to strict separation: raw historical inputs on one tab, dynamic operating schedules (depreciation, debt, working capital) on calculation tabs, and executive financial statements on output tabs, with zero hardcoding in formulas. Second, Edge-Case and Error Handling: as an engineer, you always test boundary conditions (e.g., negative revenues, zero tax rates, debt division-by-zero). I build dynamic checks (like balance sheet balancing flags and WACC sensitivity ceilings) to ensure the model never breaks under extreme stress scenarios. Third, Automation and Scale: when conducting commercial due diligence across 20 peer companies, I use Python to scrape and standardize multi-year filings in minutes, allowing our team to spend more time analyzing valuation multiples rather than manually keying in numbers.",
+      "followUps": [
+        {
+          "q": "What is the biggest spreadsheet mistake you frequently see beginners make?",
+          "a": "Embedding hardcoded numbers inside formulas (e.g., '=C14 * 1.15') instead of referencing an explicit, labeled assumption cell that can be flexed in sensitivity tables."
+        }
+      ],
+      "commonMistakes": [
+        "Talking about programming languages without connecting them to spreadsheet modeling best practices."
+      ]
+    }
+  ]
+}

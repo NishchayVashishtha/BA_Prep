@@ -1,0 +1,685 @@
+{
+  "lesson": "m11-ctc-clarification",
+  "module": "m11",
+  "practice": [
+    {
+      "id": "m11-ctc-clarification-p01",
+      "module": "m11",
+      "topic": "ctc-definition",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does Cost to Company (CTC) strictly represent from an employer's perspective?",
+      "options": [
+        "The total annual financial expenditure incurred by the company to employ an individual, including fixed salary, statutory benefits, variable bonus, and insurance",
+        "The net monthly cash credited to the employee's bank account",
+        "The employee's personal income tax liability",
+        "The company's total annual revenue divided by employee count"
+      ],
+      "correctIndex": 0,
+      "hint": "Total annual cost incurred by the employer.",
+      "solutionSteps": [
+        "CTC represents the comprehensive cost of employment.",
+        "It includes direct salary, indirect retiral benefits, and performance incentives."
+      ],
+      "commonMistake": "Confusing CTC with net take-home cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "ctc",
+        "fundamentals"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p02",
+      "module": "m11",
+      "topic": "fixed-monthly-calc",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A job offer specifies a Gross Fixed Salary of \u20b98,40,000 per annum. What is the monthly gross fixed salary before deductions (in \u20b9)?",
+      "answer": 70000.0,
+      "check": "float(840000 / 12)",
+      "unit": "\u20b9",
+      "tolerance": 0.01,
+      "hint": "840,000 / 12.",
+      "solutionSteps": [
+        "Monthly Gross Fixed = 8,40,000 / 12 = \u20b970,000.0.",
+        "Verify the conclusion against structured problem-solving best practices and business context."
+      ],
+      "commonMistake": "Dividing headline CTC instead of gross fixed salary.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "fixed-salary",
+        "math"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p03",
+      "module": "m11",
+      "topic": "pf-statutory",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Under the Employees' Provident Funds and Miscellaneous Provisions Act, what percentage of Basic Pay is statutorily deducted as Employee PF contribution?",
+      "answer": 12.0,
+      "check": "float(12)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "12% of basic.",
+      "solutionSteps": [
+        "The statutory employee PF deduction is 12% of Basic Pay.",
+        "The employer matches this with an equal 12% contribution."
+      ],
+      "commonMistake": "Using 10% or 15% instead of statutory 12%.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "pf",
+        "statutory"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p04",
+      "module": "m11",
+      "topic": "clawback-concept",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is a 'Clawback Covenant' attached to a joining or retention bonus?",
+      "options": [
+        "A contractual clause requiring the employee to repay the bonus in full or pro-rata if they resign before completing a specified tenure (typically 12-24 months)",
+        "A bonus paid in physical gold coins",
+        "A clause that doubles the bonus every year",
+        "A government tax on high salaries"
+      ],
+      "correctIndex": 0,
+      "hint": "Repayment requirement upon early resignation.",
+      "solutionSteps": [
+        "Clawback covenants protect employer recruitment investments.",
+        "Resigning prior to the vesting period triggers mandatory refund of the bonus."
+      ],
+      "commonMistake": "Assuming joining bonuses can be kept permanently regardless of exit date.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "clawback",
+        "legal"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p05",
+      "module": "m11",
+      "topic": "variable-pay-nature",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How is the Variable Performance Bonus component of an analyst's CTC typically disbursed?",
+      "options": [
+        "As an annual lump sum following the annual performance review cycle, contingent upon company financial performance and individual rating",
+        "Divided equally into 365 daily cash payments",
+        "As grocery coupons every Monday",
+        "It is guaranteed cash paid on the first day of joining"
+      ],
+      "correctIndex": 0,
+      "hint": "Annual performance-linked lump sum.",
+      "solutionSteps": [
+        "Variable bonus is evaluated during annual performance reviews.",
+        "Actual payout varies based on individual metrics and firm-wide profitability."
+      ],
+      "commonMistake": "Assuming variable pay is guaranteed monthly income.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "variable-pay",
+        "performance"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p06",
+      "module": "m11",
+      "topic": "offer-comparison",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Offer 1 has Fixed Gross of \u20b9600,000 and Variable of \u20b9300,000 (CTC \u20b9900,000). Offer 2 has Fixed Gross of \u20b9720,000 and Variable of \u20b9100,000 (CTC \u20b9820,000). What is the difference in guaranteed annual fixed salary (Offer 2 minus Offer 1 in \u20b9)?",
+      "answer": 120000.0,
+      "check": "float(720000 - 600000)",
+      "unit": "\u20b9",
+      "tolerance": 0.01,
+      "hint": "720,000 - 600,000.",
+      "solutionSteps": [
+        "Offer 2 Guaranteed Fixed = \u20b9720,000.",
+        "Offer 1 Guaranteed Fixed = \u20b9600,000.",
+        "Difference = 720,000 - 600,000 = \u20b9120,000.0."
+      ],
+      "commonMistake": "Looking only at headline CTC differences.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "fixed-pay",
+        "comparison"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p07",
+      "module": "m11",
+      "topic": "gratuity-rule",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under the Payment of Gratuity Act in India, when does an employee become legally eligible to receive accumulated gratuity payouts?",
+      "options": [
+        "After rendering continuous service of at least 5 years with the same employer",
+        "On the first day of joining",
+        "After completing 6 months of probation",
+        "Only upon retirement at age 60"
+      ],
+      "correctIndex": 0,
+      "hint": "Minimum 5 years of continuous service.",
+      "solutionSteps": [
+        "Statutory gratuity vests only after 5 years of continuous service.",
+        "Including gratuity in entry-level 1-year CTC often overstates practical cash value."
+      ],
+      "commonMistake": "Thinking gratuity is paid out upon leaving a job after 1 year.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "gratuity",
+        "vesting"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p08",
+      "module": "m11",
+      "topic": "monthly-pf-calc",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If an analyst's monthly Basic Pay is \u20b920,000, what is the employee's monthly PF deduction at 12% (in \u20b9)?",
+      "answer": 2400.0,
+      "check": "float(20000 * 0.12)",
+      "unit": "\u20b9",
+      "tolerance": 0.01,
+      "hint": "20,000 * 0.12 = 2,400.",
+      "solutionSteps": [
+        "Monthly PF = 20,000 * 0.12 = \u20b92,400.0.",
+        "Verify the conclusion against structured problem-solving best practices and business context."
+      ],
+      "commonMistake": "Calculating 12% on total gross rather than basic pay.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "pf-calc",
+        "math"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p09",
+      "module": "m11",
+      "topic": "diplomatic-phrasing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When is the most appropriate moment to seek clarification on compensation details during the campus hiring process?",
+      "options": [
+        "During the dedicated one-on-one HR interview round or after receiving a formal offer letter",
+        "Interrupting the managing director during the Pre-Placement Talk presentation",
+        "In the middle of solving a technical DCF modeling case",
+        "Via public comments on the firm's LinkedIn page"
+      ],
+      "correctIndex": 0,
+      "hint": "Private HR round or post-offer discussion.",
+      "solutionSteps": [
+        "Technical rounds evaluate analytical problem-solving.",
+        "Compensation clarification is reserved for HR interviews or post-offer counseling."
+      ],
+      "commonMistake": "Bringing up salary during technical case study rounds.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "timing",
+        "professionalism"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p10",
+      "module": "m11",
+      "topic": "hra-exemption",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How does House Rent Allowance (HRA) benefit an analyst renting an apartment in Gurugram under the Old Tax Regime?",
+      "options": [
+        "HRA allows partial or full income tax exemption based on actual rent paid, reducing net taxable income",
+        "HRA pays the rent directly to the landlord from the company credit card",
+        "HRA is completely tax-free regardless of whether rent is paid",
+        "HRA provides free company furniture"
+      ],
+      "correctIndex": 0,
+      "hint": "Tax exemption on rent paid under Section 10(13A).",
+      "solutionSteps": [
+        "Under Section 10(13A), HRA provides tax exemption based on actual rent paid in non-metro/metro limits.",
+        "This increases effective in-hand take-home pay by lowering tax withholding."
+      ],
+      "commonMistake": "Assuming HRA is tax-free without submitting rent receipts.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 25,
+      "tags": [
+        "hra",
+        "taxation"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p11",
+      "module": "m11",
+      "topic": "tds-concept",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is Tax Deducted at Source (TDS) on monthly payroll?",
+      "options": [
+        "The employer's statutory deduction of estimated personal income tax from monthly salary, remitted directly to the Income Tax Department on the employee's behalf",
+        "A penalty charged by the bank for wire transfers",
+        "A trade union membership fee",
+        "An optional donation to company sports teams"
+      ],
+      "correctIndex": 0,
+      "hint": "Mandatory income tax deduction by the employer.",
+      "solutionSteps": [
+        "Under the Income Tax Act, employers must withhold tax at source (TDS) based on annual tax brackets.",
+        "The deducted tax appears in the employee's Form 26AS / AIS."
+      ],
+      "commonMistake": "Viewing TDS as an arbitrary company deduction rather than statutory income tax.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "tds",
+        "tax"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p12",
+      "module": "m11",
+      "topic": "relocation-allowance",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A firm provides a one-time relocation reimbursement of \u20b930,000 against verified travel and moving bills. If an analyst incurs \u20b924,000 in eligible moving bills, what is the reimbursed cash received (in \u20b9)?",
+      "answer": 24000.0,
+      "check": "float(min(30000, 24000))",
+      "unit": "\u20b9",
+      "tolerance": 0.01,
+      "hint": "Reimbursements match actual verified expenses up to the limit.",
+      "solutionSteps": [
+        "Reimbursements are capped at actual verified receipts.",
+        "With \u20b924,000 in bills against a \u20b930,000 cap, the payout is \u20b924,000.0."
+      ],
+      "commonMistake": "Expecting the full \u20b930,000 without submitting matching bills.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "relocation",
+        "reimbursement"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p13",
+      "module": "m11",
+      "topic": "negotiation-campus",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is aggressive salary negotiation generally unviable for entry-level undergraduate campus placements in India?",
+      "options": [
+        "Campus placement hiring operates on standardized institutional cohort pay bands agreed with university placement cells",
+        "Campus placement salaries are fixed by the Supreme Court",
+        "Negotiating results in immediate arrest",
+        "Companies do not have money for salaries"
+      ],
+      "correctIndex": 0,
+      "hint": "Cohort-wide standardized pay bands.",
+      "solutionSteps": [
+        "Entry-level campus hiring uses fixed institutional cohort bands.",
+        "Attempting aggressive individual negotiations often violates placement cell rules and signals uncooperativeness."
+      ],
+      "commonMistake": "Applying experienced lateral executive negotiation tactics to entry-level campus drives.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "campus-policy",
+        "negotiation"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p14",
+      "module": "m11",
+      "topic": "retention-bonus-vesting",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A contract offers a \u20b91,00,000 retention bonus payable in two equal tranches: 50% at the end of Month 12, and 50% at the end of Month 24. How much retention bonus cash is received at the end of Year 1 (Month 12 in \u20b9)?",
+      "answer": 50000.0,
+      "check": "float(100000 * 0.50)",
+      "unit": "\u20b9",
+      "tolerance": 0.01,
+      "hint": "50% of 100,000 = 50,000.",
+      "solutionSteps": [
+        "Tranche 1 payout = 1,00,000 * 0.50 = \u20b950,000.0.",
+        "Verify the conclusion against structured problem-solving best practices and business context."
+      ],
+      "commonMistake": "Assuming the full \u20b91,00,000 vests at Year 1.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "retention-bonus",
+        "vesting"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-p15",
+      "module": "m11",
+      "topic": "professionalism-value",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does a calm, well-modeled understanding of CTC communicate to an HR director?",
+      "options": [
+        "Financial literacy, emotional maturity, realistic expectations, and readiness for adult professional responsibilities",
+        "That the candidate is desperate for money",
+        "That the candidate wants to work as a payroll accountant",
+        "That the candidate dislikes the company"
+      ],
+      "correctIndex": 0,
+      "hint": "Signals financial literacy and emotional maturity.",
+      "solutionSteps": [
+        "Deconstructing CTC shows financial literacy.",
+        "Handling compensation dialogue calmly reassures HR of your professional poise."
+      ],
+      "commonMistake": "Believing discussing salary details always reflects negatively.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "maturity",
+        "hr-perspective"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m11-ctc-clarification-q01",
+      "module": "m11",
+      "topic": "ctc-acronym",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does the acronym CTC stand for in Indian corporate human resources?",
+      "options": [
+        "Cost to Company",
+        "Cash to Customer",
+        "Credit to Corporation",
+        "Central Tax Calculation"
+      ],
+      "correctIndex": 0,
+      "hint": "Cost to Company.",
+      "solutionSteps": [
+        "CTC stands for Cost to Company.",
+        "It captures the total employer spend."
+      ],
+      "commonMistake": "Guessing Cash to Customer.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 10,
+      "tags": [
+        "ctc",
+        "basics"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-q02",
+      "module": "m11",
+      "topic": "gross-vs-net",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary difference between Gross Salary and Net Salary?",
+      "options": [
+        "Gross Salary is total earnings before deductions; Net Salary is take-home pay after statutory deductions (PF, TDS, Professional Tax)",
+        "Gross salary is paid in cash; net salary is paid in gold",
+        "Gross salary is monthly; net salary is annual",
+        "There is no difference"
+      ],
+      "correctIndex": 0,
+      "hint": "Gross is before deductions; Net is take-home cash.",
+      "solutionSteps": [
+        "Gross salary sums all earnings lines before statutory withholding.",
+        "Net take-home subtracts PF, TDS, and other deductions."
+      ],
+      "commonMistake": "Treating gross salary as in-hand cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "gross-net",
+        "payroll"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-q03",
+      "module": "m11",
+      "topic": "epf-share-split",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the 12% Employer Provident Fund contribution, which two statutory funds receive allocations?",
+      "options": [
+        "Employees' Provident Fund (EPF - 3.67%) and Employees' Pension Scheme (EPS - 8.33%)",
+        "Stock market mutual funds and cryptocurrency",
+        "Public healthcare lottery and road tax",
+        "Life insurance and gratuity"
+      ],
+      "correctIndex": 0,
+      "hint": "EPF (3.67%) and EPS (8.33%).",
+      "solutionSteps": [
+        "Employer 12% contribution splits into 8.33% to Employees' Pension Scheme (EPS) and 3.67% to EPF.",
+        "Employee 12% contribution flows 100% into EPF."
+      ],
+      "commonMistake": "Thinking the entire 12% employer share goes to pure liquid EPF.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 25,
+      "tags": [
+        "epf",
+        "eps"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-q04",
+      "module": "m11",
+      "topic": "clawback-trigger",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which event typically triggers a joining bonus clawback repayment?",
+      "options": [
+        "The employee voluntarily resigns or is terminated for cause before completing the stipulated lock-in period (e.g., 12 months)",
+        "The employee gets promoted to Senior Analyst",
+        "The company stock price increases by 20%",
+        "The employee takes a weekend vacation"
+      ],
+      "correctIndex": 0,
+      "hint": "Voluntary exit or termination before vesting tenure.",
+      "solutionSteps": [
+        "Clawbacks activate upon premature resignation before the agreed tenure.",
+        "Completing the full tenure eliminates the clawback liability permanently."
+      ],
+      "commonMistake": "Thinking clawback applies even after completing 2 years.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "clawback",
+        "triggers"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-q05",
+      "module": "m11",
+      "topic": "fixed-base-percentage",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If an offer has a fixed salary of \u20b96,00,000 within a total CTC of \u20b98,00,000, what percentage of the CTC is guaranteed fixed pay?",
+      "answer": 75.0,
+      "check": "float(600000 / 800000 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "600,000 / 800,000 * 100.",
+      "solutionSteps": [
+        "Fixed Percentage = 600,000 / 800,000 = 0.75 -> 75.0%.",
+        "Verify the conclusion against structured problem-solving best practices and business context."
+      ],
+      "commonMistake": "Calculating 800k / 600k.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "fixed-ratio",
+        "math"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-q06",
+      "module": "m11",
+      "topic": "variable-risk",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is a high-variable, low-fixed CTC structure riskier for an entry-level analyst?",
+      "options": [
+        "Variable pay is non-guaranteed and subject to firm profitability and subjective ratings; fixed monthly living expenses must be paid from guaranteed base pay",
+        "Variable pay is taxed at 90%",
+        "Variable pay is paid in foreign currency",
+        "Fixed pay can be cancelled at any time"
+      ],
+      "correctIndex": 0,
+      "hint": "Monthly living expenses require predictable guaranteed cash flow.",
+      "solutionSteps": [
+        "Rent, food, and student loans require guaranteed monthly liquidity.",
+        "Relying on large variable bonuses leaves analysts vulnerable if deal volume drops."
+      ],
+      "commonMistake": "Treating target variable pay as guaranteed monthly income.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "risk",
+        "cash-flow"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-q07",
+      "module": "m11",
+      "topic": "in-hand-formula",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which deduction is NOT subtracted when calculating monthly net take-home salary?",
+      "options": [
+        "The employer's corporate office rent",
+        "Employee Provident Fund (12% of Basic)",
+        "Tax Deducted at Source (TDS)",
+        "Professional Tax"
+      ],
+      "correctIndex": 0,
+      "hint": "Employer operational rent is not an employee deduction.",
+      "solutionSteps": [
+        "Employee take-home reflects gross earnings minus personal statutory withholdings.",
+        "Corporate office rent is a general company operating expense, never an employee deduction."
+      ],
+      "commonMistake": "Confusing corporate operating expenses with payroll deductions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "deductions",
+        "take-home"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-q08",
+      "module": "m11",
+      "topic": "basic-pay-weight",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In standard Indian compensation structuring, Basic Pay is typically designed to constitute what percentage of Gross Fixed Salary (standard benchmark)?",
+      "answer": 40.0,
+      "check": "float(40)",
+      "unit": "%",
+      "tolerance": 10.0,
+      "hint": "Typically 40% to 50% of Fixed Pay.",
+      "solutionSteps": [
+        "Indian payroll norms typically anchor Basic Pay around 40% to 50% of Gross Fixed Salary.",
+        "This balances statutory PF/gratuity liabilities with take-home cash."
+      ],
+      "commonMistake": "Assuming Basic Pay is 100% of Fixed Pay.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "basic-pay",
+        "benchmark"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-q09",
+      "module": "m11",
+      "topic": "form-16",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is Form 16 in Indian corporate payroll?",
+      "options": [
+        "An employer-issued certificate detailing total salary paid and income tax (TDS) deducted during the financial year, used to file Income Tax Returns",
+        "A job application form for campus placement",
+        "A resignation letter template",
+        "A certificate of athletic achievement"
+      ],
+      "correctIndex": 0,
+      "hint": "Annual certificate of salary and tax deducted at source.",
+      "solutionSteps": [
+        "Form 16 summarizes annual salary components and TDS deducted under Section 203.",
+        "It is mandatory documentation for filing annual income tax returns (ITR)."
+      ],
+      "commonMistake": "Confusing Form 16 with a job offer contract.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "form-16",
+        "tax"
+      ]
+    },
+    {
+      "id": "m11-ctc-clarification-q010",
+      "module": "m11",
+      "topic": "diplomatic-tone",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is framing CTC questions around 'relocation planning to Gurugram' highly effective in HR rounds?",
+      "options": [
+        "It demonstrates pragmatic foresight and commitment to relocating while politely asking for the necessary financial parameters",
+        "It forces HR to pay for luxury hotel suites",
+        "It proves the candidate owns multiple cars",
+        "It allows the candidate to avoid answering technical questions"
+      ],
+      "correctIndex": 0,
+      "hint": "Frames compensation as practical logistics rather than greedy entitlement.",
+      "solutionSteps": [
+        "Grounding queries in Gurugram rental and living logistics shows maturity.",
+        "It allows transparent compensation review without sounding adversarial."
+      ],
+      "commonMistake": "Demanding salary figures aggressively without professional context.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "diplomacy",
+        "communication"
+      ]
+    }
+  ]
+}

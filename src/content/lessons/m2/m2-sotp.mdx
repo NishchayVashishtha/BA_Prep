@@ -67,11 +67,11 @@ To build a clean SOTP model, follow a strict five-step sequence so nothing is do
 $$\text{SOTP Equity Value} = \sum_{i=1}^{n} \text{EV}_i - \text{PV(Corporate Costs)} + \sum_{j=1}^{m} \text{Stake}_j \times (1 - d_j) - \text{Net Debt}_{\text{HoldCo}} - \text{Minority Interest}$$
 
 where:
-- $\text{EV}_i$ is the Enterprise Value of wholly owned or consolidated operating segment $i$.
-- $\text{PV(Corporate Costs)}$ is the capitalised value of unallocated head-office expenses.
-- $\text{Stake}_j$ is the market value of a listed associate or subsidiary stake valued via market cap, and $d_j$ is the holding discount applied to that stake.
-- $\text{Net Debt}_{\text{HoldCo}}$ is total debt minus cash at the parent/consolidated level (matching the scope of the segments included).
-- $\text{Minority Interest}$ is deducted if any consolidated subsidiary's 100% EV was included in $\sum \text{EV}_i$.
+- $EV_i$ is the Enterprise Value of wholly owned or consolidated operating segment $i$.
+- $PV(Corporate Costs)$ is the capitalised value of unallocated head-office expenses.
+- $Stake_j$ is the market value of a listed associate or subsidiary stake valued via market cap, and $d_j$ is the holding discount applied to that stake.
+- $Net Debt_{HoldCo}$ is total debt minus cash at the parent/consolidated level (matching the scope of the segments included).
+- $Minority Interest$ is deducted if any consolidated subsidiary's 100% EV was included in $\sum EV_i$.
 
 <Callout type="alert" title="Never mix consolidated EV and market-cap stakes for the same subsidiary">
 If you include 100% of a listed subsidiary's EBITDA in Step 1, you must deduct Minority Interest at the end (and **do not** also add the parent's equity stake separately). Conversely, if you value a listed subsidiary using `Parent % × Market Cap` in Step 3, exclude that subsidiary's EBITDA and debt from the consolidated operating segments.
@@ -126,14 +126,14 @@ Once you have the sum of segment EVs, minus capitalised corporate costs, plus di
 The company has total debt of ₹420 crore, cash of ₹120 crore, and 15 crore diluted shares. Compute the Total Enterprise Value, SOTP Equity Value, and Implied Value per Share.
 
 **Solution:**
-1. Specialty Chemicals EV = $180 \times 9.5 = \text{₹}1,710\text{ crore}$.
-2. Retail Logistics EV = $110 \times 11.0 = \text{₹}1,210\text{ crore}$.
-3. Digital Services EV = $450 \times 3.2 = \text{₹}1,440\text{ crore}$.
-4. Less Corporate Overheads = $-35 \times 10.0 = -\text{₹}350\text{ crore}$.
-5. Total Enterprise Value = $1,710 + 1,210 + 1,440 - 350 = \text{₹}4,010\text{ crore}$.
-6. Net Debt = $420 - 120 = \text{₹}300\text{ crore}$.
-7. SOTP Equity Value = $4,010 - 300 = \text{₹}3,710\text{ crore}$.
-8. Implied Value per Share = $3,710 / 15 = \text{₹}247.33$.
+1. Specialty Chemicals EV = $180 \times 9.5 = ₹1,710 crore$.
+2. Retail Logistics EV = $110 \times 11.0 = ₹1,210 crore$.
+3. Digital Services EV = $450 \times 3.2 = ₹1,440 crore$.
+4. Less Corporate Overheads = $-35 \times 10.0 = -₹350 crore$.
+5. Total Enterprise Value = $1,710 + 1,210 + 1,440 - 350 = ₹4,010 crore$.
+6. Net Debt = $420 - 120 = ₹300 crore$.
+7. SOTP Equity Value = $4,010 - 300 = ₹3,710 crore$.
+8. Implied Value per Share = $3,710 / 15 = ₹247.33$.
 
 <Result expr="implied_price(180*9.5 + 110*11.0 + 450*3.2 - 35*10.0, 420, 120, 15)" value={247.33} unit="₹/share" />
 
@@ -150,12 +150,12 @@ The company has total debt of ₹420 crore, cash of ₹120 crore, and 15 crore d
 What is Narmada Infra & Finvest's SOTP Equity Value and Implied Value per Share?
 
 **Solution:**
-1. Unlisted Packaging EV = $120 \times 9.0 = \text{₹}1,080\text{ crore}$.
-2. Listed Subsidiary (60% stake after 20% discount) = $0.60 \times 2,500 \times (1 - 0.20) = 1,500 \times 0.80 = \text{₹}1,200\text{ crore}$.
-3. Listed Associate (25% stake after 25% discount) = $0.25 \times 1,600 \times (1 - 0.25) = 400 \times 0.75 = \text{₹}300\text{ crore}$.
-4. HoldCo Net Debt = $350 - 70 = \text{₹}280\text{ crore}$.
-5. SOTP Equity Value = $1,080 + 1,200 + 300 - 280 = \text{₹}2,300\text{ crore}$.
-6. Implied Value per Share = $2,300 / 10 = \text{₹}230.00$.
+1. Unlisted Packaging EV = $120 \times 9.0 = ₹1,080 crore$.
+2. Listed Subsidiary (60% stake after 20% discount) = $0.60 \times 2,500 \times (1 - 0.20) = 1,500 \times 0.80 = ₹1,200 crore$.
+3. Listed Associate (25% stake after 25% discount) = $0.25 \times 1,600 \times (1 - 0.25) = 400 \times 0.75 = ₹300 crore$.
+4. HoldCo Net Debt = $350 - 70 = ₹280 crore$.
+5. SOTP Equity Value = $1,080 + 1,200 + 300 - 280 = ₹2,300 crore$.
+6. Implied Value per Share = $2,300 / 10 = ₹230.00$.
 
 <Result expr="(120*9.0 + 0.60*2500*(1-0.20) + 0.25*1600*(1-0.25) - (350-70)) / 10" value={230} unit="₹/share" />
 
@@ -180,8 +180,8 @@ What is Narmada Infra & Finvest's SOTP Equity Value and Implied Value per Share?
 2. Find the **Adjusted SOTP Value per Share** if investors apply a **15% conglomerate discount** to the group equity value, and the resulting upside vs ₹340.
 
 **Solution:**
-1. Base SOTP Equity Value = $3,360 + 3,080 + 3,000 - 400 + 480 - 1,420 = \text{₹}8,100\text{ crore}$.
-2. Base Value per Share = $8,100 / 20 = \text{₹}405.00$.
+1. Base SOTP Equity Value = $3,360 + 3,080 + 3,000 - 400 + 480 - 1,420 = ₹8,100 crore$.
+2. Base Value per Share = $8,100 / 20 = ₹405.00$.
 3. Implied upside at 0% discount = $(405 - 340) / 340 = +19.12\%$.
 4. Conglomerate discount sensitivity table:
    - 0% discount: ₹8,100 cr → ₹405.00/share (+19.1%)
@@ -207,8 +207,8 @@ Compare Total EV under two methods:
 - **Method B (Allocate to segments):** Allocate ₹36 crore to Division X and ₹24 crore to Division Y before applying segment multiples.
 
 **Solution:**
-- **Method A:** $(200 \times 8.0) + (100 \times 14.0) - (60 \times 10.0) = 1,600 + 1,400 - 600 = \text{₹}2,400\text{ crore}$.
-- **Method B:** $(200 - 36) \times 8.0 + (100 - 24) \times 14.0 = 164 \times 8.0 + 76 \times 14.0 = 1,312 + 1,064 = \text{₹}2,376\text{ crore}$.
+- **Method A:** $(200 \times 8.0) + (100 \times 14.0) - (60 \times 10.0) = 1,600 + 1,400 - 600 = ₹2,400 crore$.
+- **Method B:** $(200 - 36) \times 8.0 + (100 - 24) \times 14.0 = 164 \times 8.0 + 76 \times 14.0 = 1,312 + 1,064 = ₹2,376 crore$.
 - **Difference:** Method B gives ₹24 crore less EV because 40% of the corporate cost was multiplied by the higher 14.0x software multiple instead of 10.0x.
 
 <Result expr="((200 - 36)*8.0 + (100 - 24)*14.0) - ((200*8.0 + 100*14.0) - 60*10.0)" value={-24} unit="₹ crore" />

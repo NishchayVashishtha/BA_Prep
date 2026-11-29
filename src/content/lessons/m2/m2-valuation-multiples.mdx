@@ -21,9 +21,9 @@ summary: Learn how to match Enterprise Value and Equity multiples to the right f
   - **P/B** = Share Price / BVPS = Market Cap / Book Equity — standard for Indian banks, NBFCs, and insurers where debt is raw material and book equity anchors earning power.
   - **EV/Sales** = EV / Revenue — used for high-growth or EBITDA-negative SaaS, internet, and early-stage companies, or low-margin cyclical businesses with temporarily depressed earnings.
 - **Multiples are compressed DCFs**:
-  - Justified Forward P/E: $\text{P/E}_1 = \frac{\text{Payout}}{R_e - g}$, where $g = \text{ROE} \times (1 - \text{Payout})$.
-  - Justified P/B: $\text{P/B} = \frac{\text{ROE} - g}{R_e - g}$.
-  - Justified EV/EBITDA: $\text{EV/EBITDA} = \frac{\text{FCFF/EBITDA}}{\text{WACC} - g}$.
+  - Justified Forward P/E: $P/E_1 = \frac{Payout}{R_e - g}$, where $g = ROE \times (1 - Payout)$.
+  - Justified P/B: $P/B = \frac{ROE - g}{R_e - g}$.
+  - Justified EV/EBITDA: $EV/EBITDA = \frac{FCFF/EBITDA}{WACC - g}$.
 - **Same multiple does not mean same value**: Two companies at 10x EV/EBITDA can have very different cash conversion, capex intensity, ROIC, and growth — the one converting more EBITDA into Free Cash Flow is effectively cheaper.
 
 </TLDR>
@@ -106,7 +106,7 @@ A PEG below 1.0x often signals a stock is cheap relative to its growth, though h
 #### C. Price / Book (P/B)
 $$\text{P/B} = \frac{\text{Share Price}}{\text{Book Value per Share (BVPS)}} = \frac{\text{Market Capitalisation}}{\text{Shareholders' Equity}}$$
 
-- **What it embeds**: Return on Equity ($\text{ROE}$), sustainable growth ($g$), and cost of equity ($R_e$). A company earns P/B above 1.0x only when $\text{ROE}$ exceeds $R_e$.
+- **What it embeds**: Return on Equity ($ROE$), sustainable growth ($g$), and cost of equity ($R_e$). A company earns P/B above 1.0x only when $ROE$ exceeds $R_e$.
 - **When it fits**: Banks, NBFCs, insurance companies, and asset-heavy holding companies where balance sheet assets are marked close to fair value.
 - **Limitation**: Unhelpful for asset-light tech, SaaS, or FMCG firms whose real assets (brand, code, distribution network) are expensed rather than capitalised on the balance sheet.
 
@@ -124,7 +124,7 @@ $$\text{EV/Sales} = \frac{\text{Enterprise Value}}{\text{Revenue}}$$
 Every multiple can be derived directly from the Gordon Growth DCF model you learnt in <L id="m2-capm-wacc">CAPM and WACC</L> and <L id="m2-cash-flow-types">CFO, FCFF and FCFE</L>.
 
 #### Justified P/E
-Start from the Dividend Discount Model: $P_0 = \frac{D_1}{R_e - g}$, where $D_1 = \text{EPS}_1 \times \text{Payout}$ and $\text{EPS}_1 = \text{EPS}_0 (1 + g)$.
+Start from the Dividend Discount Model: $P_0 = \frac{D_1}{R_e - g}$, where $D_1 = EPS_1 \times Payout$ and $EPS_1 = EPS_0 (1 + g)$.
 
 $$\text{Justified Forward P/E} = \frac{P_0}{\text{EPS}_1} = \frac{\text{Payout}}{R_e - g}$$
 
@@ -136,27 +136,27 @@ $$g = \text{ROE} \times (1 - \text{Payout})$$
 Higher **Payout** (for a given $g$), higher **ROE** (which allows more growth per rupee retained), lower **risk ($R_e$)**, and higher **growth ($g$)** all push justified P/E up.
 
 #### Justified P/B
-Substitute $D_1 = \text{BVPS}_0 \times \text{ROE} \times \text{Payout}$ and $\text{Payout} = 1 - \frac{g}{\text{ROE}}$ into $P_0 = \frac{D_1}{R_e - g}$:
+Substitute $D_1 = BVPS_0 \times ROE \times Payout$ and $Payout = 1 - \frac{g}{ROE}$ into $P_0 = \frac{D_1}{R_e - g}$:
 
 $$\text{Justified P/B} = \frac{P_0}{\text{BVPS}_0} = \frac{\text{ROE} - g}{R_e - g}$$
 
 This clean equation explains banking valuation in one glance:
-- If $\text{ROE} > R_e$, then $\text{P/B} > 1.0\text{x}$ (the bank creates value above its cost of equity).
-- If $\text{ROE} = R_e$, then $\text{P/B} = 1.0\text{x}$.
-- If $\text{ROE} < R_e$, then $\text{P/B} < 1.0\text{x}$ (value destruction — the market discounts book equity).
+- If $ROE > R_e$, then $P/B > 1.0x$ (the bank creates value above its cost of equity).
+- If $ROE = R_e$, then $P/B = 1.0x$.
+- If $ROE < R_e$, then $P/B < 1.0x$ (value destruction — the market discounts book equity).
 
 #### Justified EV/EBITDA and EV/Sales
-Start from Enterprise Value as a growing perpetuity of Year 1 Free Cash Flow to Firm ($\text{FCFF}_1$):
+Start from Enterprise Value as a growing perpetuity of Year 1 Free Cash Flow to Firm ($FCFF_1$):
 
 $$\text{EV}_0 = \frac{\text{FCFF}_1}{\text{WACC} - g}$$
 
-Divide both sides by $\text{EBITDA}_1$:
+Divide both sides by $EBITDA_1$:
 
 $$\text{Justified EV/EBITDA} = \frac{\text{FCFF}_1 / \text{EBITDA}_1}{\text{WACC} - g}$$
 
-Notice that $\text{FCFF}_1 / \text{EBITDA}_1$ is the company's **FCF conversion ratio** — how much of every ₹100 of EBITDA survives taxes, capex, and working capital needs! Expanding $\text{FCFF} = \text{EBIT}(1-t) + \text{D\&A} - \text{Capex} - \Delta\text{NWC}$, we see immediately why higher tax rates, higher capex, or rising working capital compress a company's justified EV/EBITDA.
+Notice that $FCFF_1 / EBITDA_1$ is the company's **FCF conversion ratio** — how much of every ₹100 of EBITDA survives taxes, capex, and working capital needs! Expanding $FCFF = EBIT(1-t) + D\&A - Capex - \DeltaNWC$, we see immediately why higher tax rates, higher capex, or rising working capital compress a company's justified EV/EBITDA.
 
-Similarly, dividing $\text{EV}_0$ by $\text{Sales}_1$:
+Similarly, dividing $EV_0$ by $Sales_1$:
 
 $$\text{Justified EV/Sales} = \frac{\text{EBITDA Margin} \times (\text{FCFF}_1 / \text{EBITDA}_1)}{\text{WACC} - g} = \frac{\text{FCFF Margin}}{\text{WACC} - g}$$
 
@@ -202,7 +202,7 @@ Before an interview, check current RBI repo rate, CRR/SLR norms on the RBI websi
    $$\text{EV} = 2,400 + 620 + 20 - 140 = ₹2,900\text{ crore}$$
 3. Pair EV with pre-financing EBITDA:
    $$\text{EV/EBITDA} = \frac{2,900}{450} = 6.44\text{x}$$
-4. Pair Share Price with post-financing EPS ($\text{EPS} = 200 / 5 = ₹40$):
+4. Pair Share Price with post-financing EPS ($EPS = 200 / 5 = ₹40$):
    $$\text{P/E} = \frac{480}{40} = 12.00\text{x}$$
 
 <Result expr="round(multiple(ev_from_equity(2400, 620, 140, minorities=20), 450), 2)" value={6.44} unit="x" />
@@ -269,13 +269,13 @@ Compare their EV/FCFF multiples to determine which company is cheaper on cash fl
 
 **Solution:**
 1. **Pragati FCFF**:
-   - $\text{EBIT} = 300 - 50 = ₹250\text{ crore}$
-   - $\text{FCFF} = 250(0.75) + 50 - 55 - 10 = 187.5 + 50 - 65 = ₹172.5\text{ crore}$ (57.5% FCF conversion)
-   - $\text{EV/FCFF} = 3,000 / 172.5 = 17.39\text{x}$
+   - $EBIT = 300 - 50 = ₹250 crore$
+   - $FCFF = 250(0.75) + 50 - 55 - 10 = 187.5 + 50 - 65 = ₹172.5 crore$ (57.5% FCF conversion)
+   - $EV/FCFF = 3,000 / 172.5 = 17.39x$
 2. **Shakti FCFF**:
-   - $\text{EBIT} = 300 - 90 = ₹210\text{ crore}$
-   - $\text{FCFF} = 210(0.75) + 90 - 120 - 20 = 157.5 + 90 - 140 = ₹107.5\text{ crore}$ (35.8% FCF conversion)
-   - $\text{EV/FCFF} = 3,000 / 107.5 = 27.91\text{x}$
+   - $EBIT = 300 - 90 = ₹210 crore$
+   - $FCFF = 210(0.75) + 90 - 120 - 20 = 157.5 + 90 - 140 = ₹107.5 crore$ (35.8% FCF conversion)
+   - $EV/FCFF = 3,000 / 107.5 = 27.91x$
 
 Even though both trade at 10.0x EV/EBITDA, **Pragati is significantly cheaper** (17.39x EV/FCFF vs 27.91x) because it converts much more EBITDA into free cash flow.
 

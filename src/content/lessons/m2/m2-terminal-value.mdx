@@ -17,8 +17,8 @@ summary: "Compute, normalise, discount, and cross-check Terminal Value using bot
 - **Terminal Value (TV)** captures all free cash flows beyond the explicit forecast period (typically Years 1–5 or 1–10) and usually accounts for **60% to 80%** of a DCF's Enterprise Value.
 - **Gordon Growth Model (Perpetuity Growth):** $TV_n = \frac{FCF_n \times (1 + g)}{r - g} = \frac{FCF_{n+1}}{r - g}$, where $r$ is WACC (for FCFF) and $g$ is the perpetual growth rate (must be strictly less than $r$ and capped near long-run nominal GDP growth).
 - **Normalise $FCF_n$ first:** Year $n$ must reflect steady-state reinvestment (Capex closer to D&A, sustainable NWC, normalised margins) before feeding it into Gordon Growth.
-- **Exit Multiple Method:** $TV_n = \text{Metric}_n \times \text{Exit Multiple}$ (most commonly Year $n$ EBITDA $\times$ peer EV/EBITDA).
-- **Cross-check both methods:** Convert an exit multiple to an implied perpetual growth rate using $g = \frac{TV_n \cdot r - FCF_n}{TV_n + FCF_n}$, and convert Gordon Growth TV to an implied exit multiple $\frac{TV_n}{\text{EBITDA}_n}$.
+- **Exit Multiple Method:** $TV_n = Metric_n \times Exit Multiple$ (most commonly Year $n$ EBITDA $\times$ peer EV/EBITDA).
+- **Cross-check both methods:** Convert an exit multiple to an implied perpetual growth rate using $g = \frac{TV_n \cdot r - FCF_n}{TV_n + FCF_n}$, and convert Gordon Growth TV to an implied exit multiple $\frac{TV_n}{EBITDA_n}$.
 - **Discount from Year $n$, not Year $n+1$:** Both formulas produce $TV_n$ as of the **end of Year $n$**, so discount by $(1 + r)^n$. Under mid-year convention, Gordon Growth TV shifts by $(1+r)^{0.5}$, whereas a year-end exit sale stays at $(1+r)^n$.
 
 </TLDR>
@@ -90,7 +90,7 @@ Never blindly plug Year $n$'s raw FCFF into Gordon Growth. If Year 5 happens to 
 - **Margins** should reflect sustainable long-run competition, not a temporary boom or bust.
 - **Capex** should settle near maintenance Capex plus modest growth Capex (typically slightly above or close to D&A, depending on inflation and asset life).
 - **Change in NWC** should match steady-state revenue growth $g$, not an inventory build-up.
-- **ROIC consistency:** In theory, steady-state reinvestment rate equals $g / \text{ROIC}$. If you assume 4% growth with zero net reinvestment forever, you are implicitly assuming infinite ROIC on incremental capital!
+- **ROIC consistency:** In theory, steady-state reinvestment rate equals $g / ROIC$. If you assume 4% growth with zero net reinvestment forever, you are implicitly assuming infinite ROIC on incremental capital!
 
 ### 3. The Exit Multiple Method
 

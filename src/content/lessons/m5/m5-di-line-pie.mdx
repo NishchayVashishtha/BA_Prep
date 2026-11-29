@@ -16,9 +16,9 @@ summary: Read line charts, pie charts, and multi-series combinations accurately 
 
 - **Line charts (slope vs growth):** The steepest line segment shows the largest *absolute* jump, not necessarily the highest *percentage* growth. Always divide the jump by the starting value of that interval.
 - **Dual-axis & gaps:** Check which series maps to the left axis vs the right axis before multiplying or comparing. Watch for non-zero baselines (which exaggerate visual slopes) and missing periods or irregular x-axis intervals.
-- **Pie charts:** $360^\circ = 100\%$, so $1\% = 3.6^\circ$ and $10\% = 36^\circ$. Convert degrees to percent via $\text{Percent} = \frac{\text{Degrees}}{3.6}$, then multiply by the pie's total value.
-- **Two-pie comparisons:** Never compare percentages across two pies of different sizes as if they were absolute values. True ratio = $\frac{\text{Share}_2}{\text{Share}_1} \times \frac{\text{Total}_2}{\text{Total}_1}$.
-- **Combination charts:** Multi-series charts often mix units (e.g., bars in ₹ crore and a line in % or ₹/unit). Align units first—especially lakh vs crore ($1\text{ crore} = 100\text{ lakh}$).
+- **Pie charts:** $360^\circ = 100\%$, so $1\% = 3.6^\circ$ and $10\% = 36^\circ$. Convert degrees to percent via $Percent = \frac{Degrees}{3.6}$, then multiply by the pie's total value.
+- **Two-pie comparisons:** Never compare percentages across two pies of different sizes as if they were absolute values. True ratio = $\frac{Share_2}{Share_1} \times \frac{Total_2}{Total_1}$.
+- **Combination charts:** Multi-series charts often mix units (e.g., bars in ₹ crore and a line in % or ₹/unit). Align units first—especially lakh vs crore ($1 crore = 100 lakh$).
 - **Precision & skip rule:** Check MCQ option spread first. If options are >10% apart, 1-2 significant figures suffice. If a question needs 4+ multi-step divisions with options under 2% apart, skip it under a 60–90 second budget and return later.
 
 </TLDR>
@@ -48,7 +48,7 @@ Think of a **pie chart** as a pizza cut by angles. A 90-degree slice is always a
 
 | Feature | What it shows | Common trap |
 |---|---|---|
-| **Steepest upward slope** | Largest absolute change ($\text{New} - \text{Old}$) per period | Assuming steepest slope = highest % growth |
+| **Steepest upward slope** | Largest absolute change ($New - Old$) per period | Assuming steepest slope = highest % growth |
 | **Dual axes (left & right)** | Two series with different scales/units | Reading a right-axis line against the left-axis numbers |
 | **Non-zero baseline** | Y-axis starts above 0 (e.g., at 80) | Small 5% changes look like 50% jumps visually |
 | **Irregular x-axis / gaps** | Missing years or uneven intervals (e.g., 2020, 2022, 2025) | Treating a 2-year or 3-year gap as a 1-year growth rate |
@@ -66,7 +66,7 @@ $$\text{Percent} = \frac{\text{Degrees}}{3.6}, \qquad \text{Degrees} = \text{Per
 
 Keep these anchor conversions in your head:
 - $90^\circ = 25\%$, $180^\circ = 50\%$, $36^\circ = 10\%$, $18^\circ = 5\%$, $72^\circ = 20\%$, $54^\circ = 15\%$, $108^\circ = 30\%$, $144^\circ = 40\%$.
-- **Absolute value:** $\text{Value} = \frac{\text{Percent}}{100} \times \text{Total} = \frac{\text{Degrees}}{360} \times \text{Total}$.
+- **Absolute value:** $Value = \frac{Percent}{100} \times Total = \frac{Degrees}{360} \times Total$.
 
 **Two-pie comparisons:**
 Suppose Pie 1 has total $T_1$ with segment share $s_1\%$, and Pie 2 has total $T_2$ with segment share $s_2\%$.
@@ -80,8 +80,8 @@ $$\frac{\text{Value}_2}{\text{Value}_1} = \frac{s_2}{s_1} \times \frac{T_2}{T_1}
 ### 3. Combination charts and multi-series with different units
 
 In business reports, you often see **bars** for volume or revenue and a **line** for margin %, price per unit, or headcount.
-- **Multiplicative link:** $\text{Revenue} = \text{Volume} \times \text{Price per unit}$, and $\text{EBITDA} = \text{Revenue} \times \text{EBITDA Margin}$.
-- **Unit alignment:** If Volume is in **lakh units** and Price is in **₹ per unit**, then $\text{Volume (lakh)} \times \text{Price (₹)} = \text{Revenue in ₹ lakh}$. Divide by $100$ to get **₹ crore**.
+- **Multiplicative link:** $Revenue = Volume \times Price per unit$, and $EBITDA = Revenue \times EBITDA Margin$.
+- **Unit alignment:** If Volume is in **lakh units** and Price is in **₹ per unit**, then $Volume (lakh) \times Price (₹) = Revenue in ₹ lakh$. Divide by $100$ to get **₹ crore**.
 - **Indexed series (Base = 100):** When two series have wildly different scales, charts sometimes index both to 100 in Year 1. An index value of 135 means +35% cumulative growth from the base year, *not* ₹135 crore.
 
 ### 4. Estimating from charts: how much precision do you need?
@@ -142,8 +142,8 @@ Check the PS OA interface instructions before starting the test: confirm whether
 **Problem.** A dual-axis chart for Deccan Freight plots Revenue (left axis, ₹ crore) and EBITDA Margin (right axis, %). In FY24, Revenue = ₹640 crore and EBITDA Margin = 12.5%. In FY25, Revenue = ₹750 crore and EBITDA Margin = 16.0%. By what percentage did EBITDA (in ₹ crore) grow from FY24 to FY25?
 
 **Step 1. Convert each year to ₹ crore EBITDA.**
-- FY24 EBITDA: $640 \times 12.5\% = 640 \times \frac{1}{8} = ₹80\text{ crore}$.
-- FY25 EBITDA: $750 \times 16.0\% = 750 \times 0.16 = ₹120\text{ crore}$.
+- FY24 EBITDA: $640 \times 12.5\% = 640 \times \frac{1}{8} = ₹80 crore$.
+- FY25 EBITDA: $750 \times 16.0\% = 750 \times 0.16 = ₹120 crore$.
 
 **Step 2. Compute percentage growth in EBITDA.**
 - Growth = $\frac{120 - 80}{80} \times 100 = \frac{40}{80} \times 100 = 50\%$.
@@ -162,7 +162,7 @@ Check the PS OA interface instructions before starting the test: confirm whether
 - $144^\circ \div 3.6 = 40\%$ (shortcut: $144^\circ = 4 \times 36^\circ = 4 \times 10\% = 40\%$).
 
 **Step 2. Percent to absolute value.**
-- $40\% \text{ of } ₹900\text{ crore} = 0.40 \times 900 = ₹360\text{ crore}$.
+- $40\%  of  ₹900 crore = 0.40 \times 900 = ₹360 crore$.
 
 **Direct fraction check.** $\frac{144}{360} = \frac{2}{5}$, and $\frac{2}{5} \times 900 = 360$.
 
@@ -175,13 +175,13 @@ Check the PS OA interface instructions before starting the test: confirm whether
 **Problem.** Cauvery Auto Components shows its revenue mix in two pie charts. In FY24, total revenue was ₹1,200 crore and Exports were 25%. In FY25, total revenue grew to ₹1,500 crore and Exports were 28%. By what percentage did Export revenue (in ₹ crore) grow?
 
 **Step 1. Find absolute Exports in each year.**
-- FY24 Exports = $25\% \times 1,200 = ₹300\text{ crore}$.
-- FY25 Exports = $28\% \times 1,500 = (30\% - 2\%) \times 1,500 = 450 - 30 = ₹420\text{ crore}$.
+- FY24 Exports = $25\% \times 1,200 = ₹300 crore$.
+- FY25 Exports = $28\% \times 1,500 = (30\% - 2\%) \times 1,500 = 450 - 30 = ₹420 crore$.
 
 **Step 2. Compute percentage growth.**
 - Growth = $\frac{420 - 300}{300} \times 100 = \frac{120}{300} \times 100 = 40\%$.
 
-**Shortcut.** $\frac{\text{Share}_2}{\text{Share}_1} \times \frac{\text{Total}_2}{\text{Total}_1} = \frac{28}{25} \times \frac{1500}{1200} = 1.12 \times 1.25 = 1.40$, so +40%. Notice that the share rose only 3 percentage points, yet absolute exports jumped 40%.
+**Shortcut.** $\frac{Share_2}{Share_1} \times \frac{Total_2}{Total_1} = \frac{28}{25} \times \frac{1500}{1200} = 1.12 \times 1.25 = 1.40$, so +40%. Notice that the share rose only 3 percentage points, yet absolute exports jumped 40%.
 
 <Result expr="pct_change(1200*0.25, 1500*0.28)" value={40} unit="%" />
 
@@ -192,15 +192,15 @@ Check the PS OA interface instructions before starting the test: confirm whether
 **Problem.** A combination chart for Konkan Renewables shows Installed Capacity (bars, in MW) and Annual Revenue per MW (line, in ₹ lakh/MW). In FY23, capacity was 400 MW at ₹65 lakh/MW. In FY25, capacity rose to 550 MW at ₹60 lakh/MW. By how many ₹ crore did total annual revenue increase from FY23 to FY25?
 
 **Step 1. Compute total revenue in ₹ lakh.**
-- FY23 Revenue = $400 \times 65 = 26,000\text{ ₹ lakh}$.
-- FY25 Revenue = $550 \times 60 = 33,000\text{ ₹ lakh}$.
+- FY23 Revenue = $400 \times 65 = 26,000 ₹ lakh$.
+- FY25 Revenue = $550 \times 60 = 33,000 ₹ lakh$.
 
-**Step 2. Convert to ₹ crore ($1\text{ crore} = 100\text{ lakh}$).**
+**Step 2. Convert to ₹ crore ($1 crore = 100 lakh$).**
 - FY23 Revenue = ₹260 crore.
 - FY25 Revenue = ₹330 crore.
 
 **Step 3. Find the increase.**
-- Increase = $330 - 260 = ₹70\text{ crore}$.
+- Increase = $330 - 260 = ₹70 crore$.
 
 <Result expr="(550*60 - 400*65)/100" value={70} unit="₹ crore" />
 

@@ -15,8 +15,8 @@ summary: Turn dense paragraph caselets into structured tables in 60 seconds, cro
 <TLDR>
 
 - A DI caselet is just a table hidden inside a paragraph. Your first 60 seconds go to building the grid: label rows, columns, totals, and unknowns (`?`) before touching any arithmetic.
-- For overlapping groups (two sets $A$ and $B$), use $|A \cup B| = |A| + |B| - |A \cap B| = \text{Total} - \text{Neither}$. Draw a 2x2 grid or Venn diagram so "only $A$" and "both" never get mixed up.
-- For multi-chart sets, write down the linking equation first (e.g., $\text{Revenue} = \text{Volume} \times \text{Price}$ or $\text{EBITDA} = \text{Revenue} \times \text{Margin}$) and check units across both charts before multiplying.
+- For overlapping groups (two sets $A$ and $B$), use $|A \cup B| = |A| + |B| - |A \cap B| = Total - Neither$. Draw a 2x2 grid or Venn diagram so "only $A$" and "both" never get mixed up.
+- For multi-chart sets, write down the linking equation first (e.g., $Revenue = Volume \times Price$ or $EBITDA = Revenue \times Margin$) and check units across both charts before multiplying.
 - Never average percentages directly across unequal bases. Always compute absolute values first (or use base-weighted averages), then divide by the combined total.
 - Time rule: spend 30–45 seconds scanning a set. Attempt sets with clean totals and 3–4 direct questions; skip or defer sets with 3+ missing unknowns, messy 4-way Venns, or heavy multi-step arithmetic.
 - Return to skipped sets only after clearing all quick-win questions in the section.
@@ -72,7 +72,7 @@ When a set pairs two charts (e.g., Pie + Table, or Bar + Line):
   $$\text{EBITDA} = \text{Revenue} \times \text{EBITDA Margin \%}$$
   $$\text{Revenue} = \text{Units} \times \text{Average Selling Price}$$
 - **Match the keys.** Make sure "North" in Chart 1 refers to the same period and scope as "North" in Chart 2.
-- **Check units.** A classic trap pairs Units in *thousands* with Price in *₹ lakh*. Remember: $1{,}000 \times ₹1\text{ lakh} = ₹1{,}000\text{ lakh} = ₹10\text{ crore}$.
+- **Check units.** A classic trap pairs Units in *thousands* with Price in *₹ lakh*. Remember: $1{,}000 \times ₹1 lakh = ₹1{,}000 lakh = ₹10 crore$.
 
 ### 4. Time management: Attempt, Skip, or Return
 
@@ -113,7 +113,7 @@ Rows: Industrial, Consumer, Total. Columns: Domestic, Export, Total.
 | **Total** | **621** | **279** | **900** |
 
 **Step 3. Read the answers from the Total row.**
-- Total Domestic revenue = $405 + 216 = ₹621\text{ crore}$.
+- Total Domestic revenue = $405 + 216 = ₹621 crore$.
 - Export share = $\frac{279}{900} \times 100 = 31\%$.
 
 <Result expr="900*0.6*0.75 + 900*0.4*0.6" value={621} unit="₹ crore" />
@@ -158,14 +158,14 @@ $$\text{Both} = 260 + 210 - 350 = 120$$
 
 **Step 2. Split the 1,200 tonnes in ratio $5:3$.**
 - Sum of ratio parts = $5 + 3 = 8$.
-- Kochi total = $\frac{5}{8} \times 1{,}200 = 750\text{ tonnes}$.
-- Bengaluru total = $\frac{3}{8} \times 1{,}200 = 450\text{ tonnes}$.
+- Kochi total = $\frac{5}{8} \times 1{,}200 = 750 tonnes$.
+- Bengaluru total = $\frac{3}{8} \times 1{,}200 = 450 tonnes$.
 
 **Step 3. Split Kochi in ratio $3:2$, then subtract.**
-- Kochi Pepper = $\frac{3}{5} \times 750 = 450\text{ tonnes}$.
-- Kochi Cardamom = $750 - 450 = 300\text{ tonnes}$.
-- Bengaluru Pepper = Total Pepper $-$ Kochi Pepper = $680 - 450 = 230\text{ tonnes}$.
-- Bengaluru Cardamom = Bengaluru total $-$ Bengaluru Pepper = $450 - 230 = 220\text{ tonnes}$.
+- Kochi Pepper = $\frac{3}{5} \times 750 = 450 tonnes$.
+- Kochi Cardamom = $750 - 450 = 300 tonnes$.
+- Bengaluru Pepper = Total Pepper $-$ Kochi Pepper = $680 - 450 = 230 tonnes$.
+- Bengaluru Cardamom = Bengaluru total $-$ Bengaluru Pepper = $450 - 230 = 220 tonnes$.
 
 | Warehouse | Pepper (t) | Cardamom (t) | Total (t) |
 |---|---|---|---|
@@ -200,7 +200,7 @@ $$\text{Zone Revenue} = 2{,}000 \times \text{Share \%}, \quad \text{Zone EBITDA}
 - East: Revenue = $15\% \times 2{,}000 = 300$; EBITDA = $10\% \times 300 = 30$.
 
 **Step 3. Sum EBITDA and divide by total revenue.**
-- Total EBITDA = $126 + 110 + 70 + 30 = ₹336\text{ crore}$.
+- Total EBITDA = $126 + 110 + 70 + 30 = ₹336 crore$.
 - Overall EBITDA margin = $\frac{336}{2{,}000} \times 100 = 16.8\%$. (Notice that the simple average of the four margins is $\frac{18+22+14+10}{4} = 16.0\%$, which is wrong because North has a larger weight than East.)
 
 <Result expr="700*0.18 + 500*0.22 + 500*0.14 + 300*0.10" value={336} unit="₹ crore" />
@@ -218,8 +218,8 @@ $$\text{1 thousand units} \times ₹1\text{ lakh} = 1{,}000 \times ₹1{,}00{,}0
 So multiplying (units in thousands) by (ASP in ₹ lakh) and then by $10$ gives revenue directly in **₹ crore**.
 
 **Step 2. Compute FY24 and FY25 revenue.**
-- FY24 Revenue = $120 \times 1.10 \times 10 = ₹1{,}320\text{ crore}$.
-- FY25 Revenue = $150 \times 1.20 \times 10 = ₹1{,}800\text{ crore}$.
+- FY24 Revenue = $120 \times 1.10 \times 10 = ₹1{,}320 crore$.
+- FY25 Revenue = $150 \times 1.20 \times 10 = ₹1{,}800 crore$.
 
 **Step 3. Compute percentage growth.**
 $$\text{Growth \%} = \frac{1{,}800 - 1{,}320}{1{,}320} \times 100 = \frac{480}{1{,}320} \times 100 = \frac{4}{11} \times 100 \approx 36.36\%$$

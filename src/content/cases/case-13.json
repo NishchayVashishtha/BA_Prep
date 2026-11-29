@@ -1,0 +1,288 @@
+{
+  "id": "case-13",
+  "title": "Dynamic pricing and battery subscription for commercial electric 3-wheelers",
+  "type": "pricing",
+  "priority": "P0",
+  "difficulty": "hard",
+  "estimatedMinutes": 20,
+  "days": [
+    10
+  ],
+  "prompt": "## Client situation\n\n**GatiVidyut Fleet Pvt Ltd** (fictional) operates a fleet of 2,500 commercial electric 3-wheelers (L5 cargo e-3Ws) for quick-commerce delivery in Delhi-NCR and Mumbai. The company currently sells the vehicles outright bundled with a fixed lithium-ion battery pack at ₹3.80 lakh.\n\nSales velocity has stalled due to high upfront vehicle cost and driver anxiety regarding battery replacement expense (₹1.50 lakh at Year 3). Management is evaluating a transition to a **Battery-as-a-Service (BaaS) and energy subscription model**, where the vehicle is sold unbundled without battery for ₹2.30 lakh, and drivers pay a monthly subscription plus per-swap energy tariff.\n\n## The question\n\n**How should GatiVidyut price its BaaS subscription and energy swap fee to maximize Total Lifetime Customer Value (LTV) while beating diesel/CNG total cost of ownership (TCO) by at least 20%?**\n\n- Exhibit 1: ICE (CNG) vs e-3W baseline unit economics\n- Exhibit 2: Proposed BaaS pricing tiers and battery cycle economics\n- Exhibit 3: Customer adoption elasticity and cohort churn\n- Exhibit 4: Financing, residual value and swap station network capex\n\nAsk for exhibits as you structure your pricing recommendation.",
+  "data": [
+    {
+      "title": "Exhibit 1: Daily unit economics & TCO comparison (₹ / day)",
+      "columns": [
+        "Cost head",
+        "CNG Auto / Cargo",
+        "Bundled e-3W (Status Quo)",
+        "BaaS e-3W (Proposed)"
+      ],
+      "rows": [
+        [
+          "Daily operational distance",
+          "120 km",
+          "120 km",
+          "120 km"
+        ],
+        [
+          "Fuel / Energy cost (₹/day)",
+          420.0,
+          160.0,
+          210.0
+        ],
+        [
+          "Daily vehicle EMI / Capex amortization (₹/day)",
+          310.0,
+          390.0,
+          240.0
+        ],
+        [
+          "Battery reserve / Subscription fee (₹/day)",
+          0.0,
+          137.0,
+          150.0
+        ],
+        [
+          "Maintenance & consumables (₹/day)",
+          110.0,
+          40.0,
+          40.0
+        ],
+        [
+          "Total daily operating cost (TCO ₹/day)",
+          840.0,
+          727.0,
+          640.0
+        ],
+        [
+          "TCO savings vs CNG (%)",
+          "0.0%",
+          "13.45%",
+          "23.81%"
+        ]
+      ],
+      "unit": "₹ / day"
+    },
+    {
+      "title": "Exhibit 2: BaaS battery pack capital & degradation parameters",
+      "columns": [
+        "Parameter",
+        "Value",
+        "Operational notes"
+      ],
+      "rows": [
+        [
+          "Battery capacity (usable)",
+          "8.0 kWh",
+          "Swappable LFP chemistry pack"
+        ],
+        [
+          "Procurement cost per pack",
+          "₹1,20,000",
+          "Includes telematics and smart BMS"
+        ],
+        [
+          "Useful cycle life to 80% SOH",
+          "2,000 cycles",
+          "1 cycle per day = ~5.5 years operational life"
+        ],
+        [
+          "Swap station capex per pod",
+          "₹18.0 lakh",
+          "Houses 15 charging bays + 11 kW grid hookup"
+        ],
+        [
+          "Electricity tariff paid by GatiVidyut",
+          "₹6.50 / kWh",
+          "Industrial EV tariff, Delhi-NCR"
+        ],
+        [
+          "Energy dispensed per swap",
+          "6.4 kWh (80% DOD)",
+          "₹41.60 base electricity cost per swap"
+        ],
+        [
+          "Proposed fee per swap (energy + service)",
+          "₹110.00",
+          "Gross margin = ₹68.40 per swap (62.2%)"
+        ]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 3: Pricing tiers, adoption elasticity and fleet economics",
+      "columns": [
+        "Tier",
+        "Upfront vehicle price",
+        "Monthly base subscription",
+        "Per-swap fee",
+        "Projected annual unit sales"
+      ],
+      "rows": [
+        [
+          "A: Aggressive Swapping",
+          "₹2,20,000",
+          "₹1,800 / month",
+          "₹95 / swap",
+          5200
+        ],
+        [
+          "B: Balanced BaaS (Recommended)",
+          "₹2,30,000",
+          "₹2,200 / month",
+          "₹110 / swap",
+          4400
+        ],
+        [
+          "C: Premium Margin",
+          "₹2,45,000",
+          "₹2,800 / month",
+          "₹130 / swap",
+          2800
+        ]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 4: Fleet lifetime cash flow & battery residual salvage (5-year cohort)",
+      "columns": [
+        "Revenue & cost stream (per vehicle, 5 years)",
+        "Tier A (Aggressive)",
+        "Tier B (Balanced)",
+        "Tier C (Premium)"
+      ],
+      "rows": [
+        [
+          "Vehicle hardware gross profit",
+          "₹25,000",
+          "₹35,000",
+          "₹48,000"
+        ],
+        [
+          "Total 5-year subscription revenue (₹)",
+          "₹1,08,000",
+          "₹1,32,000",
+          "₹1,68,000"
+        ],
+        [
+          "Total 5-year swap gross margin (₹)",
+          "₹97,455",
+          "₹1,24,830",
+          "₹1,47,680"
+        ],
+        [
+          "Battery depreciation & station opex (₹)",
+          "₹1,35,000",
+          "₹1,35,000",
+          "₹1,35,000"
+        ],
+        [
+          "Battery second-life grid storage salvage",
+          "₹22,000",
+          "₹22,000",
+          "₹22,000"
+        ],
+        [
+          "Net 5-Year Customer LTV (₹)",
+          "₹1,17,455",
+          "₹1,78,830",
+          "₹2,50,680"
+        ],
+        [
+          "Fleet gross cohort value (4,400 units, ₹ cr)",
+          "-",
+          "₹78.69 cr",
+          "-"
+        ]
+      ],
+      "unit": "mixed"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "GatiVidyut wants to transition from selling electric 3-wheelers outright to a Battery-as-a-Service model. How would you structure this pricing problem?",
+      "expect": "Candidate identifies the core tension: lowering upfront capex friction vs recovering battery depreciation and financing costs through recurring cash flows. Uses a 3-part framework: (1) Total Cost of Ownership (TCO) parity vs diesel/CNG, (2) Unit economics of battery degradation and station charging opex, and (3) Lifetime Customer Value (LTV) maximization across subscription vs per-swap pay-as-you-go fees.",
+      "hint": "Think about both sides of the two-part tariff: fixed monthly subscription vs variable pay-per-swap fee."
+    },
+    {
+      "say": "Review Exhibit 1. How does the proposed BaaS model compare against CNG on daily TCO, and does it meet the client's 20% savings hurdle?",
+      "reveal": "Exhibit 1: Daily unit economics & TCO comparison (₹ / day)",
+      "expect": "Computes daily CNG TCO = ₹840/day. Status quo bundled e-3W TCO = ₹727/day (13.45% savings, failing the 20% hurdle). Proposed BaaS e-3W TCO = ₹640/day (saving ₹200/day vs CNG, or 23.81% savings), cleanly exceeding the 20% client hurdle.",
+      "hint": "Calculate (840 - 640) / 840."
+    },
+    {
+      "say": "Look at Exhibit 2. What is the gross margin per battery swap, and how long does a battery pack last if swapped 1.2 times per day?",
+      "reveal": "Exhibit 2: BaaS battery pack capital & degradation parameters",
+      "expect": "Calculates gross margin per swap: ₹110 revenue − (6.4 kWh × ₹6.50 = ₹41.60) = ₹68.40 per swap (62.18% gross margin). At 1.2 swaps/day (438 cycles/year), 2,000 cycles last 2,000 / 438 ≈ 4.57 years (approx 4.6 years).",
+      "hint": "Check usable kWh per swap and electricity tariff."
+    },
+    {
+      "say": "Compare the three pricing tiers in Exhibits 3 and 4. Why is Tier B superior to Tier A and Tier C?",
+      "reveal": "Exhibit 3: Pricing tiers, adoption elasticity and fleet economics",
+      "expect": "Analyzes trade-offs: Tier A has high volume (5,200) but low LTV (₹1,17,455) yielding ₹61.08 cr gross cohort value. Tier C has high LTV (₹2,50,680) but low adoption (2,800) yielding ₹70.19 cr and higher driver default risk. Tier B generates 4,400 units × ₹1,78,830 = ₹78.69 crore total cohort value, maximizing absolute gross margin while maintaining driver TCO savings at 23.8%.",
+      "hint": "Multiply unit sales by net 5-year LTV for each tier."
+    },
+    {
+      "say": "Deliver your 30-second final recommendation to the CEO.",
+      "expect": "Answer first: Recommend launching Tier B BaaS pricing immediately (₹2.30 lakh unbundled vehicle, ₹2,200/month base subscription, and ₹110/swap). This unlocks 23.8% TCO savings vs CNG (beating the 20% hurdle), lowers driver purchase barrier by 39%, and generates ₹78.69 crore in 5-year cohort gross profit across 4,400 vehicles.",
+      "hint": "Lead with the recommended price points, cite TCO savings vs CNG, and state total cohort profit."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** How should GatiVidyut price its BaaS subscription and energy swap fee to maximize LTV while delivering >20% TCO savings vs CNG?\n\n1. **TCO Parity Analysis:** CNG baseline is ₹840/day. Bundled EV costs ₹727/day (13.4% savings). BaaS unbundled EV costs ₹640/day (23.81% savings), meeting the client hurdle.\n2. **Unit Economics & Margin:** At ₹110/swap, variable electricity cost is ₹41.60 (6.4 kWh @ ₹6.50), yielding ₹68.40 gross contribution (62.2%). At 1.2 swaps/day, battery pack survives 4.57 years.\n3. **Optimal Pricing Tier:** Tier B (₹2,200/mo + ₹110/swap) delivers ₹1,78,830 LTV per vehicle. At 4,400 annual unit adoption, total cohort gross profit reaches ₹78.69 crore (vs ₹61.08 cr for Tier A and ₹70.19 cr for Tier C).",
+    "math": [
+      {
+        "step": "Daily TCO savings of BaaS vs CNG (%)",
+        "expr": "(840 - 640) / 840 * 100",
+        "value": 23.81,
+        "unit": "%"
+      },
+      {
+        "step": "Gross margin per swap (₹)",
+        "expr": "110 - 6.4 * 6.50",
+        "value": 68.4,
+        "unit": "₹"
+      },
+      {
+        "step": "Gross margin percentage per swap (%)",
+        "expr": "(110 - 6.4 * 6.50) / 110 * 100",
+        "value": 62.18,
+        "unit": "%"
+      },
+      {
+        "step": "Tier B total 5-year cohort gross profit (₹ cr)",
+        "expr": "4400 * 178830 / 1e7",
+        "value": 78.69,
+        "unit": "₹ cr"
+      }
+    ],
+    "recommendation": "**Answer first: Transition to Tier B Battery-as-a-Service (₹2.30 lakh vehicle, ₹2,200 monthly subscription, ₹110 per swap).**\n- Delivers **23.81% daily TCO savings** vs CNG, surpassing the client's 20% hurdle.\n- Reduces upfront capex friction by **39.5%** (from ₹3.80 lakh to ₹2.30 lakh).\n- Maximizes 5-year fleet gross profit at **₹78.69 crore** across 4,400 vehicles."
+  },
+  "scorecard": [
+    {
+      "criterion": "Pricing framework & TCO benchmarking",
+      "weight": 25,
+      "excellent": "Correctly separates fixed subscription from variable energy tariff, benchmarking against CNG TCO.",
+      "poor": "Fails to compare against CNG or ignores two-part tariff structure."
+    },
+    {
+      "criterion": "Unit economics & degradation math",
+      "weight": 25,
+      "excellent": "Accurately computes ₹68.40 gross contribution per swap and 4.57-year battery cycle life.",
+      "poor": "Miscalculates electricity cost or confuses pack capacity with swap energy."
+    },
+    {
+      "criterion": "Tier optimization & LTV evaluation",
+      "weight": 25,
+      "excellent": "Demonstrates why Tier B maximizes total cohort profit (₹78.69 cr) over Tiers A and C.",
+      "poor": "Picks a tier based on intuition without computing total cohort value."
+    },
+    {
+      "criterion": "Executive communication & risks",
+      "weight": 25,
+      "excellent": "Concise answer-first delivery addressing station capex utilization and battery residual salvage.",
+      "poor": "Rambling recommendation with no clear operational price points."
+    }
+  ]
+}

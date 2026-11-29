@@ -16,10 +16,10 @@ summary: Build a complete 7-step Discounted Cash Flow valuation from operating d
 
 - **7-step DCF**: (1) forecast operating drivers, (2) build FCFF, (3) estimate WACC, (4) compute Terminal Value, (5) discount to Enterprise Value, (6) bridge EV to Equity Value and share price, (7) run sanity checks.
 - **Forecast design**: keep assumptions few, explicit, and linked to revenue; fade high growth and elevated margins toward steady state over 5 to 10 years.
-- **Mid-year vs year-end**: mid-year discounting assumes cash flows arrive evenly through the year, multiplying the PV of explicit FCFFs by $(1 + \text{WACC})^{0.5}$.
-- **Terminal Value**: Gordon growth $\text{TV}_n = \frac{\text{FCFF}_n(1+g)}{\text{WACC}-g}$ requires $g$ less than WACC and $g$ at or below long-run nominal GDP growth.
-- **EV-to-Equity bridge**: $\text{Equity Value} = \text{EV} - \text{Debt} + \text{Cash} - \text{Minority Interest} - \text{Preferred Stock}$.
-- **Sanity checks**: check TV as a share of EV (usually 60%–80%), implied exit EV/EBITDA against peers, and $g = \text{Reinvestment Rate} \times \text{ROIC}$.
+- **Mid-year vs year-end**: mid-year discounting assumes cash flows arrive evenly through the year, multiplying the PV of explicit FCFFs by $(1 + WACC)^{0.5}$.
+- **Terminal Value**: Gordon growth $TV_n = \frac{FCFF_n(1+g)}{WACC-g}$ requires $g$ less than WACC and $g$ at or below long-run nominal GDP growth.
+- **EV-to-Equity bridge**: $Equity Value = EV - Debt + Cash - Minority Interest - Preferred Stock$.
+- **Sanity checks**: check TV as a share of EV (usually 60%–80%), implied exit EV/EBITDA against peers, and $g = Reinvestment Rate \times ROIC$.
 
 </TLDR>
 
@@ -62,7 +62,7 @@ Every unlevered (FCFF-based) DCF follows the same seven steps:
    $$\text{FCFF}_t = \text{EBIT}_t(1 - t) + \text{D\&A}_t - \text{Capex}_t - \Delta\text{NWC}_t$$
 3. **Choose WACC**: estimate the blended cost of capital using CAPM for equity and after-tax yield for debt, weighted by market values (see <L id="m2-capm-wacc">CAPM and WACC</L>).
 4. **Compute Terminal Value (TV)**: capture all cash flows beyond the explicit period using Gordon growth or an exit multiple.
-5. **Discount to Enterprise Value (EV)**: discount each $\text{FCFF}_t$ and $\text{TV}_n$ back to $t = 0$ at WACC:
+5. **Discount to Enterprise Value (EV)**: discount each $FCFF_t$ and $TV_n$ back to $t = 0$ at WACC:
    $$\text{EV} = \sum_{t=1}^{n} \frac{\text{FCFF}_t}{(1 + \text{WACC})^t} + \frac{\text{TV}_n}{(1 + \text{WACC})^n}$$
 6. **Bridge EV to Equity Value and share price**:
    $$\text{Equity Value} = \text{EV} - \text{Total Debt} + \text{Cash} - \text{Minority Interest} - \text{Preferred Stock}$$
@@ -76,12 +76,12 @@ A clean DCF model avoids 40-line granular guesswork that hides the real drivers.
 - **Revenue growth fade**: high-growth businesses cannot outgrow the economy forever. Start from near-term visibility (order book, store rollouts, capacity) and fade growth smoothly toward steady state by Year 5 or Year 10.
 - **Operating (EBIT) margin**: reflect operating leverage in early years if fixed costs are spreading over higher sales, then flatten as competition caps pricing power.
 - **Capex and D&A**: link both as a percentage of revenue. During growth years, Capex exceeds D&A because the firm is adding capacity. In steady state, Capex must remain at or slightly above D&A so the asset base does not shrink.
-- **Net Working Capital ($\Delta\text{NWC}$)**: model NWC either via DSO/DIO/DPO days or as a percentage of incremental revenue ($\Delta\text{NWC}_t = k \times (\text{Rev}_t - \text{Rev}_{t-1})$). Growing businesses consume cash in working capital; when growth slows, $\Delta\text{NWC}$ shrinks and boosts FCFF.
+- **Net Working Capital ($\DeltaNWC$)**: model NWC either via DSO/DIO/DPO days or as a percentage of incremental revenue ($\DeltaNWC_t = k \times (Rev_t - Rev_{t-1})$). Growing businesses consume cash in working capital; when growth slows, $\DeltaNWC$ shrinks and boosts FCFF.
 
 ### 3. Explicit period length and discounting conventions
 
 - **Explicit period length**: 5 years is standard for mature or moderately growing firms; 7 to 10 years is better for high-growth or capital-intensive firms that have not yet reached steady state by Year 5. The rule of thumb: end the explicit forecast only when growth, margins, and reinvestment have settled into a sustainable steady state.
-- **Year-end vs mid-year discounting**: standard formulas discount Year $t$ cash flow by $(1 + \text{WACC})^t$, assuming all cash arrives on December 31 (or March 31 in India). In reality, companies earn cash throughout the year, so on average cash arrives at $t - 0.5$ (mid-year). Mid-year discounting adjusts the PV of explicit FCFFs upward by multiplying by $(1 + \text{WACC})^{0.5}$. Be consistent: if you use mid-year on explicit cash flows and apply Gordon growth, check whether your TV formula already sits at year-end $n$ (discount by $(1+\text{WACC})^n$) or mid-year $n-0.5$.
+- **Year-end vs mid-year discounting**: standard formulas discount Year $t$ cash flow by $(1 + WACC)^t$, assuming all cash arrives on December 31 (or March 31 in India). In reality, companies earn cash throughout the year, so on average cash arrives at $t - 0.5$ (mid-year). Mid-year discounting adjusts the PV of explicit FCFFs upward by multiplying by $(1 + WACC)^{0.5}$. Be consistent: if you use mid-year on explicit cash flows and apply Gordon growth, check whether your TV formula already sits at year-end $n$ (discount by $(1+WACC)^n$) or mid-year $n-0.5$.
 
 ### 4. Terminal Value methods
 
@@ -104,11 +104,11 @@ In Indian valuations, analysts typically use a terminal growth rate of 4% to 6% 
 Never stop at the implied share price. Run four checks before presenting your number:
 
 1. **TV as a % of EV**: in a 5-year DCF, PV of TV is typically 60% to 80% of EV. If it exceeds 85%, either your explicit period is too short or $g$ is too high.
-2. **Implied Exit EV/EBITDA**: compare $\text{TV}_n / \text{EBITDA}_n$ with current trading multiples of mature peers. If peers trade at 8x and your Gordon TV implies 18x, your $g$ or WACC is unrealistic.
+2. **Implied Exit EV/EBITDA**: compare $TV_n / EBITDA_n$ with current trading multiples of mature peers. If peers trade at 8x and your Gordon TV implies 18x, your $g$ or WACC is unrealistic.
 3. **Reinvestment rate vs growth**: sustainable growth requires reinvestment:
    $$g = \text{Reinvestment Rate} \times \text{ROIC}, \quad \text{where Reinvestment Rate} = \frac{\text{Capex} - \text{D\&A} + \Delta\text{NWC}}{\text{NOPAT}}$$
-   If you assume $g = 5\%$ with zero net reinvestment ($\text{Capex} = \text{D\&A}$ and $\Delta\text{NWC} = 0$), you are implicitly assuming infinite ROIC.
-4. **ROIC vs WACC**: if $\text{ROIC} \gt \text{WACC}$ in perpetuity, check what competitive moat protects those excess returns; otherwise, fade ROIC toward WACC.
+   If you assume $g = 5\%$ with zero net reinvestment ($Capex = D\&A$ and $\DeltaNWC = 0$), you are implicitly assuming infinite ROIC.
+4. **ROIC vs WACC**: if $ROIC \gt WACC$ in perpetuity, check what competitive moat protects those excess returns; otherwise, fade ROIC toward WACC.
 
 ## L2 Worked examples
 
@@ -117,12 +117,12 @@ Never stop at the implied share price. Run four checks before presenting your nu
 **Problem.** Vindhya Consumer Electronics Ltd (fictional) reported Year 0 revenue of ₹1,000 crore. For Year 1, management forecasts 15% revenue growth, a 14% EBIT margin, a 25% tax rate, D&A at 4% of revenue, Capex at 7% of revenue, and incremental NWC equal to 10% of the increase in revenue. Calculate Year 1 FCFF.
 
 **Solution.**
-1. Year 1 Revenue $= 1,000 \times 1.15 = ₹1,150.00\text{ crore}$.
-2. Year 1 EBIT $= 1,150 \times 14\% = ₹161.00\text{ crore}$.
-3. NOPAT $= \text{EBIT} \times (1 - 0.25) = 161 \times 0.75 = ₹120.75\text{ crore}$.
-4. D&A $= 1,150 \times 4\% = ₹46.00\text{ crore}$; Capex $= 1,150 \times 7\% = ₹80.50\text{ crore}$.
-5. $\Delta\text{NWC} = 10\% \times (1,150 - 1,000) = ₹15.00\text{ crore}$.
-6. $\text{FCFF}_1 = 120.75 + 46.00 - 80.50 - 15.00 = ₹71.25\text{ crore}$.
+1. Year 1 Revenue $= 1,000 \times 1.15 = ₹1,150.00 crore$.
+2. Year 1 EBIT $= 1,150 \times 14\% = ₹161.00 crore$.
+3. NOPAT $= EBIT \times (1 - 0.25) = 161 \times 0.75 = ₹120.75 crore$.
+4. D&A $= 1,150 \times 4\% = ₹46.00 crore$; Capex $= 1,150 \times 7\% = ₹80.50 crore$.
+5. $\DeltaNWC = 10\% \times (1,150 - 1,000) = ₹15.00 crore$.
+6. $FCFF_1 = 120.75 + 46.00 - 80.50 - 15.00 = ₹71.25 crore$.
 
 <Result expr="fcff(1150*0.14, 0.25, 1150*0.04, 1150*0.07, (1150-1000)*0.10)" value={71.25} unit="₹ crore" />
 </WorkedExample>
@@ -132,7 +132,7 @@ Never stop at the implied share price. Run four checks before presenting your nu
 **Problem.** Extend Vindhya Consumer Electronics Ltd to a full 5-year DCF (all figures in ₹ crore). Year 0 revenue is ₹1,000 crore. Forecast assumptions:
 - Revenue growth: Y1 15%, Y2 12%, Y3 10%, Y4 8%, Y5 6%.
 - EBIT margin: Y1 14.0%, Y2 14.5%, Y3 15.0%, Y4 15.0%, Y5 15.0%.
-- Tax rate: 25%; D&A: 4.0% of revenue every year; $\Delta\text{NWC}$: 10% of incremental revenue.
+- Tax rate: 25%; D&A: 4.0% of revenue every year; $\DeltaNWC$: 10% of incremental revenue.
 - Capex as % of revenue: Y1 7.0%, Y2 6.5%, Y3 6.0%, Y4 5.5%, Y5 5.0%.
 - WACC = 12.0% (illustrative), terminal growth $g = 5.0\%$, year-end discounting.
 - At $t = 0$: Total Debt = ₹250 crore, Cash = ₹90 crore, Minority Interest = ₹20 crore, Diluted Shares = 5.0 crore.
@@ -149,17 +149,17 @@ Find the PV of explicit FCFFs, Terminal Value, Enterprise Value, and Implied Sha
 | NOPAT (75% of EBIT) | 120.75 | 140.07 | 159.39 | 172.14 | 182.47 |
 | (+) D&A (4% rev) | 46.00 | 51.52 | 56.67 | 61.21 | 64.88 |
 | (-) Capex | 80.50 | 83.72 | 85.01 | 84.16 | 81.10 |
-| (-) $\Delta\text{NWC}$ | 15.00 | 13.80 | 12.88 | 11.33 | 9.18 |
+| (-) $\DeltaNWC$ | 15.00 | 13.80 | 12.88 | 11.33 | 9.18 |
 | **FCFF** | **71.25** | **94.07** | **118.17** | **137.85** | **157.07** |
 
 2. **PV of explicit FCFFs at 12%**:
    $$\frac{71.25}{1.12} + \frac{94.07}{1.12^2} + \frac{118.17}{1.12^3} + \frac{137.85}{1.12^4} + \frac{157.07}{1.12^5} = ₹399.45\text{ crore}$$
 3. **Terminal Value at Year 5** (Gordon growth):
    $$\text{TV}_5 = \frac{157.07 \times 1.05}{0.12 - 0.05} = \frac{164.9235}{0.07} = ₹2,356.05\text{ crore}$$
-4. **PV of Terminal Value**: $2,356.05 / 1.12^5 = ₹1,336.89\text{ crore}$.
-5. **Enterprise Value**: $399.45 + 1,336.89 = ₹1,736.34\text{ crore}$.
-6. **EV-to-Equity bridge**: $\text{Equity Value} = 1,736.34 - 250 + 90 - 20 = ₹1,556.34\text{ crore}$.
-7. **Implied Share Price**: $1,556.34 / 5.0 = ₹311.27\text{ per share}$.
+4. **PV of Terminal Value**: $2,356.05 / 1.12^5 = ₹1,336.89 crore$.
+5. **Enterprise Value**: $399.45 + 1,336.89 = ₹1,736.34 crore$.
+6. **EV-to-Equity bridge**: $Equity Value = 1,736.34 - 250 + 90 - 20 = ₹1,556.34 crore$.
+7. **Implied Share Price**: $1,556.34 / 5.0 = ₹311.27 per share$.
 
 <Result expr="pv_series(0.12, [71.25, 94.07, 118.17, 137.85, 157.07])" value={399.45} unit="₹ crore" />
 <Result expr="tv_gordon(157.07, 0.12, 0.05)" value={2356.05} unit="₹ crore" />
@@ -172,9 +172,9 @@ Find the PV of explicit FCFFs, Terminal Value, Enterprise Value, and Implied Sha
 **Problem.** Using Vindhya's explicit FCFFs from Example 2 (`[71.25, 94.07, 118.17, 137.85, 157.07]`) and WACC = 12%, compute the present value of the explicit FCFFs under the mid-year convention.
 
 **Solution.**
-1. Under year-end discounting, PV of explicit FCFFs $= ₹399.45\text{ crore}$.
-2. Under mid-year discounting, each cash flow is discounted by $t - 0.5$ years instead of $t$ years, which is equivalent to multiplying the year-end PV by $(1 + \text{WACC})^{0.5} = 1.12^{0.5} \approx 1.0583$.
-3. $\text{PV}_{\text{mid-year}} = 399.45 \times 1.12^{0.5} = ₹422.74\text{ crore}$ (an increase of ₹23.29 crore, or 5.83%).
+1. Under year-end discounting, PV of explicit FCFFs $= ₹399.45 crore$.
+2. Under mid-year discounting, each cash flow is discounted by $t - 0.5$ years instead of $t$ years, which is equivalent to multiplying the year-end PV by $(1 + WACC)^{0.5} = 1.12^{0.5} \approx 1.0583$.
+3. $PV_{mid-year} = 399.45 \times 1.12^{0.5} = ₹422.74 crore$ (an increase of ₹23.29 crore, or 5.83%).
 
 <Result expr="pv_series(0.12, [71.25, 94.07, 118.17, 137.85, 157.07]) * (1.12**0.5)" value={422.74} unit="₹ crore" />
 </WorkedExample>
@@ -184,9 +184,9 @@ Find the PV of explicit FCFFs, Terminal Value, Enterprise Value, and Implied Sha
 **Problem.** For Vindhya Consumer Electronics Ltd (Example 2), Year 5 EBIT is ₹243.29 crore and Year 5 D&A is ₹64.88 crore (so Year 5 EBITDA is ₹308.17 crore). Compute (a) PV of Terminal Value as a percentage of Enterprise Value, and (b) the implied exit EV/EBITDA multiple.
 
 **Solution.**
-1. PV of Terminal Value $= 2,356.05 / 1.12^5 = ₹1,336.89\text{ crore}$.
+1. PV of Terminal Value $= 2,356.05 / 1.12^5 = ₹1,336.89 crore$.
 2. TV share of EV $= 1,336.89 / 1,736.34 = 76.99\%$. This sits comfortably inside the typical 60%–80% range for a 5-year DCF.
-3. Implied Exit EV/EBITDA $= 2,356.05 / 308.17 = 7.65\text{x}$, which is a reasonable mature multiple for an Indian consumer electronics manufacturer.
+3. Implied Exit EV/EBITDA $= 2,356.05 / 308.17 = 7.65x$, which is a reasonable mature multiple for an Indian consumer electronics manufacturer.
 
 <Result expr="pct(tv_gordon(157.07, 0.12, 0.05)/(1.12**5), dcf_ev(0.12, [71.25, 94.07, 118.17, 137.85, 157.07], tv_gordon(157.07, 0.12, 0.05)))" value={76.99} unit="%" />
 <Result expr="multiple(tv_gordon(157.07, 0.12, 0.05), 308.17)" value={7.65} unit="x" />
@@ -197,8 +197,8 @@ Find the PV of explicit FCFFs, Terminal Value, Enterprise Value, and Implied Sha
 **Problem.** Narmada Packaging Ltd (fictional) is projected to generate Year 5 EBITDA of ₹220 crore and Year 5 FCFF of ₹110 crore. Its WACC is 11.0% and terminal growth is 4.5%. Comparable listed packaging firms trade at 8.5x EV/EBITDA. Compute Terminal Value under both methods.
 
 **Solution.**
-1. **Exit Multiple TV**: $220 \times 8.5 = ₹1,870.00\text{ crore}$.
-2. **Gordon Growth TV**: $110 \times (1 + 0.045) / (0.11 - 0.045) = 114.95 / 0.065 = ₹1,768.46\text{ crore}$.
+1. **Exit Multiple TV**: $220 \times 8.5 = ₹1,870.00 crore$.
+2. **Gordon Growth TV**: $110 \times (1 + 0.045) / (0.11 - 0.045) = 114.95 / 0.065 = ₹1,768.46 crore$.
 3. The two methods are within about 5.7% of each other, giving confidence that the 4.5% growth assumption and 8.5x exit multiple tell a consistent story.
 
 <Result expr="tv_exit(220, 8.5)" value={1870} unit="₹ crore" />
@@ -210,9 +210,9 @@ Find the PV of explicit FCFFs, Terminal Value, Enterprise Value, and Implied Sha
 **Problem.** A mature firm assumes perpetual growth $g = 5\%$ and expects a steady-state ROIC of 15% on new invested capital. If Year 5 NOPAT is ₹300 crore, what reinvestment rate is required, and what should terminal-year FCFF be?
 
 **Solution.**
-1. Use $g = \text{Reinvestment Rate} \times \text{ROIC}$, so $\text{Reinvestment Rate} = g / \text{ROIC} = 5\% / 15\% = 33.33\%$.
-2. Net reinvestment needed $= 33.33\% \times ₹300\text{ crore} = ₹100\text{ crore}$.
-3. Therefore, terminal-year $\text{FCFF} = \text{NOPAT} - \text{Net Reinvestment} = 300 - 100 = ₹200.00\text{ crore}$. If the model instead shows ₹270 crore of FCFF while still claiming 5% perpetual growth, it is under-investing and overstating value.
+1. Use $g = Reinvestment Rate \times ROIC$, so $Reinvestment Rate = g / ROIC = 5\% / 15\% = 33.33\%$.
+2. Net reinvestment needed $= 33.33\% \times ₹300 crore = ₹100 crore$.
+3. Therefore, terminal-year $FCFF = NOPAT - Net Reinvestment = 300 - 100 = ₹200.00 crore$. If the model instead shows ₹270 crore of FCFF while still claiming 5% perpetual growth, it is under-investing and overstating value.
 
 <Result expr="(0.05 / 0.15) * 100" value={33.33} unit="%" />
 <Result expr="300 * (1 - 0.05 / 0.15)" value={200} unit="₹ crore" />
@@ -223,7 +223,7 @@ Find the PV of explicit FCFFs, Terminal Value, Enterprise Value, and Implied Sha
 - **Setting terminal growth $g$ above nominal GDP forever**: a company growing faster than the economy forever would eventually become larger than the entire economy. Keep $g$ at or below long-run nominal GDP growth (and strictly below WACC).
 - **Letting terminal Capex fall below Depreciation while assuming $g \gt 0$**: if Capex is lower than D&A forever, the firm is liquidating its fixed assets and cannot sustain positive growth.
 - **Mismatched cash flows and discount rates**: discounting FCFF at Cost of Equity ($K_e$) or discounting FCFE at WACC, or discounting INR cash flows with a US Treasury risk-free rate.
-- **Forgetting to discount Terminal Value back $n$ years**: $\text{TV}_n$ is a value as of the end of Year $n$, not today ($t = 0$). It must be divided by $(1 + \text{WACC})^n$.
+- **Forgetting to discount Terminal Value back $n$ years**: $TV_n$ is a value as of the end of Year $n$, not today ($t = 0$). It must be divided by $(1 + WACC)^n$.
 - **EV-to-Equity bridge sign errors**: adding Debt instead of subtracting it, forgetting Cash, ignoring Minority Interest, or dividing by basic shares instead of diluted shares.
 
 ## Practice questions

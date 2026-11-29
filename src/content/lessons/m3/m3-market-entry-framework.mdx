@@ -16,8 +16,8 @@ summary: A market entry decision tests four pillars—market attractiveness, com
 
 - Every market entry case rests on four MECE blocks: **Market Attractiveness**, **Competitive Landscape**, **Company Capabilities**, and **Entry Mode & Economics**.
 - Five entry modes sit on a spectrum from high control and high capex to low control and asset-light: **Organic (Greenfield)**, **Acquisition**, **Joint Venture / Partnership**, **Franchise**, and **Licensing**.
-- Quantify the prize in four steps: $\text{TAM} \rightarrow \text{SAM} \rightarrow \text{SOM} \text{ (achievable revenue)} \rightarrow \text{Break-even \& Payback}$.
-- Break-even volume: $\text{BEQ} = \dfrac{\text{Fixed Costs}}{\text{Price} - \text{Variable Cost per Unit}}$.
+- Quantify the prize in four steps: $TAM \rightarrow SAM \rightarrow SOM  (achievable revenue) \rightarrow Break-even \& Payback$.
+- Break-even volume: $BEQ = \dfrac{Fixed Costs}{Price - Variable Cost per Unit}$.
 - India-specific entry requires verifying **regulatory approvals**, **state-level variation**, **distribution reach**, and **local price points** before committing capital.
 - Never recommend "enter" just because a market is large and growing; a go call requires attractive economics, a defensible right to win, and an entry mode matched to risk.
 
@@ -103,7 +103,7 @@ Interviewers expect you to connect qualitative pillars to hard numbers. Follow t
 
 4. **Payback & NPV:**
    - **Simple Payback** measures how many years it takes for cumulative cash inflows to recover the initial investment (quick liquidity check, ignores time value of money).
-   - **NPV** discounts all future cash flows at the cost of capital $r$ and subtracts the initial investment $I_0$: accept if $\text{NPV} \gt 0$.
+   - **NPV** discounts all future cash flows at the cost of capital $r$ and subtracts the initial investment $I_0$: accept if $NPV \gt 0$.
 
 ---
 
@@ -132,10 +132,10 @@ FDI limits, GST slabs, state-level retail/excise rules, and sector licensing nor
 
 Across the 12 target tier-2 cities, the combined urban population is 2.4 crore (240 lakh). Boreal Roast estimates that 18% of this population falls into its target middle-to-upper income café-goer segment (ages 18–45). Each target customer visits a café 8 times a year on average and spends ₹ 280 per visit. Specialty coffee accounts for 35% of total café spend (the SAM). Boreal Roast aims to capture a 6% share of the SAM by Year 3. Calculate the SAM (₹ crore) and Year-3 achievable revenue (₹ crore).
 
-1. Target café-goer population = $240\text{ lakh} \times 18\% = 43.2\text{ lakh} = 4,320,000\text{ people}$.
-2. Total café TAM = $4,320,000 \times 8\text{ visits} \times ₹ 280 = ₹ 9,676,800,000 = ₹ 967.68\text{ crore}$.
-3. Serviceable Addressable Market (SAM, 35% specialty share) = $967.68 \times 0.35 = ₹ 338.69\text{ crore}$.
-4. Year-3 SOM (6% share of SAM) = $338.69 \times 0.06 = ₹ 20.32\text{ crore}$.
+1. Target café-goer population = $240 lakh \times 18\% = 43.2 lakh = 4,320,000 people$.
+2. Total café TAM = $4,320,000 \times 8 visits \times ₹ 280 = ₹ 9,676,800,000 = ₹ 967.68 crore$.
+3. Serviceable Addressable Market (SAM, 35% specialty share) = $967.68 \times 0.35 = ₹ 338.69 crore$.
+4. Year-3 SOM (6% share of SAM) = $338.69 \times 0.06 = ₹ 20.32 crore$.
 
 <Result expr="(240*0.18*1e5*8*280)/1e7 * 0.35" value={338.69} unit="₹ crore" />
 
@@ -148,9 +148,9 @@ Across the 12 target tier-2 cities, the combined urban population is 2.4 crore (
 Each Boreal Roast outlet incurs ₹ 4.5 lakh per month in fixed costs (rent, staff, utilities). The average order value is ₹ 280, and variable cost per order (coffee beans, milk, cups, packaging) is ₹ 95. Find the contribution margin per order, the monthly break-even order count, and the monthly operating profit (in ₹ lakh) if an outlet averages 110 orders per day for a 30-day month.
 
 1. Contribution margin per order = $280 - 95 = ₹ 185$.
-2. Monthly break-even orders = $\dfrac{450,000}{185} = 2,432.4\text{ orders}$ (about 81 orders per day).
-3. At 110 orders/day for 30 days, monthly volume = $3,300\text{ orders}$.
-4. Monthly profit = $(3,300 \times 185 - 450,000) / 100,000 = (610,500 - 450,000) / 100,000 = ₹ 1.605\text{ lakh}$ (₹ 1.60 lakh).
+2. Monthly break-even orders = $\dfrac{450,000}{185} = 2,432.4 orders$ (about 81 orders per day).
+3. At 110 orders/day for 30 days, monthly volume = $3,300 orders$.
+4. Monthly profit = $(3,300 \times 185 - 450,000) / 100,000 = (610,500 - 450,000) / 100,000 = ₹ 1.605 lakh$ (₹ 1.60 lakh).
 
 <Result expr="contribution_margin(280, 95)" value={185} unit="₹" />
 
@@ -164,10 +164,10 @@ Each Boreal Roast outlet incurs ₹ 4.5 lakh per month in fixed costs (rent, sta
 
 Boreal Roast plans to open 15 outlets in Year 1. Under **Option A (Organic, company-owned)**, each outlet requires ₹ 60 lakh capex and generates ₹ 18 lakh in annual EBITDA. Under **Option B (Franchise)**, franchisees fund the capex; Boreal Roast earns an 8% royalty on annual outlet revenue of ₹ 1.10 crore and incurs ₹ 1.5 lakh per outlet per year in ongoing support costs. Compute: (a) total Year-1 capex under Option A (₹ crore), (b) simple payback per outlet under Option A (years), and (c) annual net pre-tax cash flow per outlet under Option B (₹ lakh).
 
-1. Option A total capex = $15 \times ₹ 60\text{ lakh} = ₹ 900\text{ lakh} = ₹ 9.0\text{ crore}$.
-2. Option A simple payback per outlet = $\dfrac{60}{18} = 3.33\text{ years}$.
-3. Option B annual royalty per outlet = $8\% \times ₹ 110\text{ lakh} = ₹ 8.8\text{ lakh}$.
-4. Option B annual net cash flow per outlet = $8.8 - 1.5 = ₹ 7.3\text{ lakh}$ (with zero store capex, though less brand control).
+1. Option A total capex = $15 \times ₹ 60 lakh = ₹ 900 lakh = ₹ 9.0 crore$.
+2. Option A simple payback per outlet = $\dfrac{60}{18} = 3.33 years$.
+3. Option B annual royalty per outlet = $8\% \times ₹ 110 lakh = ₹ 8.8 lakh$.
+4. Option B annual net cash flow per outlet = $8.8 - 1.5 = ₹ 7.3 lakh$ (with zero store capex, though less brand control).
 
 <Result expr="15 * 60 / 100" value={9.0} unit="₹ crore" />
 
@@ -181,9 +181,9 @@ Boreal Roast plans to open 15 outlets in Year 1. Under **Option A (Organic, comp
 
 *Helios MedTech*, a fictional global diagnostic-imaging firm, wants to enter India's tier-2 pathology market. An **organic build** costs ₹ 40 crore upfront and yields free cash flows of ₹ 6, ₹ 10, ₹ 14, ₹ 18, and ₹ 22 crore in Years 1–5. Acquiring a regional lab chain, *Deccan Diagnostics*, costs ₹ 65 crore upfront and yields ₹ 16, ₹ 18, ₹ 20, ₹ 22, and ₹ 24 crore in Years 1–5. At a 12% cost of capital, compute the NPV and simple payback for both options.
 
-1. Organic cash flows: `[-40, 6, 10, 14, 18, 22]`. Cumulative flows reach 0 in Year 4: after Year 3 cumulative is $-10$, Year 4 adds $18$, so payback = $3 + 10/18 = 3.56\text{ years}$.
+1. Organic cash flows: `[-40, 6, 10, 14, 18, 22]`. Cumulative flows reach 0 in Year 4: after Year 3 cumulative is $-10$, Year 4 adds $18$, so payback = $3 + 10/18 = 3.56 years$.
 2. Organic NPV at 12%: ₹ 7.22 crore.
-3. Acquisition cash flows: `[-65, 16, 18, 20, 22, 24]`. After Year 3 cumulative is $-11$, Year 4 adds $22$, so payback = $3 + 11/22 = 3.50\text{ years}$.
+3. Acquisition cash flows: `[-65, 16, 18, 20, 22, 24]`. After Year 3 cumulative is $-11$, Year 4 adds $22$, so payback = $3 + 11/22 = 3.50 years$.
 4. Acquisition NPV at 12%: ₹ 5.47 crore. Organic delivers higher NPV (₹ 7.22 crore vs ₹ 5.47 crore) for ₹ 25 crore less upfront capital, provided Helios can execute the build without severe delays.
 
 <Result expr="npv(0.12, [-40, 6, 10, 14, 18, 22])" value={7.22} unit="₹ crore" />
@@ -200,9 +200,9 @@ Boreal Roast plans to open 15 outlets in Year 1. Under **Option A (Organic, comp
 
 *RheinLube*, a fictional German industrial-lubricants maker, is entering India's auto-component belt. Under **Licensing**, an Indian distributor pays a 5% royalty on Year-3 sales of ₹ 120 crore, with zero capex and ₹ 1.2 crore/year in brand-monitoring costs. Under a **50:50 Joint Venture**, RheinLube invests ₹ 25 crore upfront; local manufacturing lifts Year-3 JV sales to ₹ 150 crore with ₹ 24 crore EBITDA. Assuming a 25% effective tax rate (and ignoring depreciation for a quick case estimate), compute RheinLube's Year-3 net income under both modes and the Year-3 return on upfront capital for the JV.
 
-1. Licensing Year-3 net contribution (pre-tax) = $120 \times 5\% - 1.2 = 6.0 - 1.2 = ₹ 4.8\text{ crore}$.
-2. JV Year-3 net profit = $₹ 24\text{ crore} \times (1 - 0.25) = ₹ 18.0\text{ crore}$.
-3. RheinLube's 50% share = $18.0 \times 0.50 = ₹ 9.0\text{ crore}$.
+1. Licensing Year-3 net contribution (pre-tax) = $120 \times 5\% - 1.2 = 6.0 - 1.2 = ₹ 4.8 crore$.
+2. JV Year-3 net profit = $₹ 24 crore \times (1 - 0.25) = ₹ 18.0 crore$.
+3. RheinLube's 50% share = $18.0 \times 0.50 = ₹ 9.0 crore$.
 4. JV Year-3 return on upfront capital = $\dfrac{9.0}{25} \times 100 = 36.0\%$.
 
 <Result expr="120 * 0.05 - 1.2" value={4.8} unit="₹ crore" />

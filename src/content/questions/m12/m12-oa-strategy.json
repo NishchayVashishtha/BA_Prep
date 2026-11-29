@@ -1,0 +1,671 @@
+{
+  "lesson": "m12-oa-strategy",
+  "module": "m12",
+  "practice": [
+    {
+      "id": "m12-oa-strategy-p01",
+      "module": "m12",
+      "topic": "skip-rule-time",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the maximum recommended time in seconds you should spend on an unfamiliar question before skipping it if you haven't identified the formula setup?",
+      "answer": 90.0,
+      "check": "float(90)",
+      "unit": "seconds",
+      "tolerance": 15.0,
+      "hint": "The standard rule is 60 to 90 seconds.",
+      "solutionSteps": [
+        "The 90-second skip rule prevents candidates from getting trapped in high-friction questions.",
+        "Skipping preserves time for easier marks waiting downstream."
+      ],
+      "commonMistake": "Spending 4-5 minutes on a single puzzle.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "triage",
+        "skip-rule"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p02",
+      "module": "m12",
+      "topic": "ev-elimination-one",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a 4-choice question with +1 for correct and -0.25 for incorrect, what is the expected value of guessing after eliminating exactly 1 wrong option (round to 2 decimal places)?",
+      "answer": 0.17,
+      "check": "round(1/3 - 2/3 * 0.25, 2)",
+      "unit": "marks",
+      "tolerance": 0.02,
+      "hint": "EV = (1/3)*1 - (2/3)*0.25.",
+      "solutionSteps": [
+        "Probability of picking correctly among 3 remaining choices is 1/3.",
+        "Expected value = (1/3)(1) - (2/3)(0.25) = 0.333 - 0.167 = +0.167 marks."
+      ],
+      "commonMistake": "Thinking guessing with 1 option eliminated has negative expected value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "probability",
+        "guessing"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p03",
+      "module": "m12",
+      "topic": "ev-elimination-two",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a 4-choice question with +1 for correct and -0.25 for incorrect, what is the expected value of guessing after eliminating exactly 2 wrong options?",
+      "answer": 0.375,
+      "check": "float(0.5 * 1 - 0.5 * 0.25)",
+      "unit": "marks",
+      "tolerance": 0.01,
+      "hint": "EV = 0.5 * 1 - 0.5 * 0.25.",
+      "solutionSteps": [
+        "With 2 options remaining, probability of correct guess is 0.50.",
+        "Expected value = 0.50 * 1 - 0.50 * 0.25 = 0.50 - 0.125 = +0.375 marks."
+      ],
+      "commonMistake": "Failing to guess when down to a 50-50 choice.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "probability",
+        "guessing"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p04",
+      "module": "m12",
+      "topic": "zero-penalty-rate",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the optimal percentage of questions you should attempt when an assessment has zero negative marking penalty?",
+      "answer": 100.0,
+      "check": "float(100)",
+      "unit": "%",
+      "tolerance": 0.0,
+      "hint": "Never leave a blank if there is no penalty.",
+      "solutionSteps": [
+        "Without negative marking, any random guess has non-negative expected value (>= +0.25).",
+        "Leaving blanks when penalty is zero throws away free marks."
+      ],
+      "commonMistake": "Leaving unanswered questions due to lack of time.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "strategy",
+        "rules"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p05",
+      "module": "m12",
+      "topic": "two-pass-allocation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the Two-Pass assessment strategy, what should be the primary objective of Pass 1?",
+      "options": [
+        "Securing all low-hanging fruit and direct conceptual/formula questions across the entire test within 60-65% of the total time",
+        "Solving the 5 hardest quantitative questions first to get them out of the way",
+        "Writing down every question prompt on scratch paper",
+        "Checking the code of the assessment webpage"
+      ],
+      "correctIndex": 0,
+      "hint": "Pass 1 is for securing easy marks quickly.",
+      "solutionSteps": [
+        "Pass 1 locks in high-accuracy easy and medium questions across all sections.",
+        "This prevents running out of time on easy questions at the end of the test."
+      ],
+      "commonMistake": "Getting stuck on hard questions during the first pass.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "two-pass",
+        "triage"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p06",
+      "module": "m12",
+      "topic": "scratch-paper-quadrants",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is dividing physical scratch paper into numbered quadrants recommended during analytical OAs?",
+      "options": [
+        "It enables quick verification of intermediate calculations when returning to marked questions in Pass 2 without restarting from scratch",
+        "It makes the paper look prettier for webcam proctoring",
+        "It improves the candidate's typing speed",
+        "It is required by Indian corporate law"
+      ],
+      "correctIndex": 0,
+      "hint": "Numbered quadrants preserve intermediate work for Pass 2 review.",
+      "solutionSteps": [
+        "Disorganized scratch notes force you to re-solve marked questions from scratch.",
+        "Structured quadrants save 30-45 seconds on every reviewed question."
+      ],
+      "commonMistake": "Scribbling math all over the page without question numbers.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "logistics",
+        "scratch-paper"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p07",
+      "module": "m12",
+      "topic": "di-set-reading",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "When approaching a 3-question Data Interpretation set, how many seconds should you invest upfront reading axes, column units, and footnotes before looking at the first question?",
+      "answer": 30.0,
+      "check": "float(30)",
+      "unit": "seconds",
+      "tolerance": 10.0,
+      "hint": "Invest 25-30 seconds upfront.",
+      "solutionSteps": [
+        "A clean 30-second investment to understand units (e.g. ₹ cr vs thousands) prevents misinterpretation.",
+        "This setup amortizes across all 3 questions in the set."
+      ],
+      "commonMistake": "Immediately reading question 1 without checking table units.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "di",
+        "strategy"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p08",
+      "module": "m12",
+      "topic": "section-order-strength",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If an assessment allows free navigation across sections, which section should a candidate attempt first?",
+      "options": [
+        "Their highest-accuracy, high-confidence domain (e.g., Financial Accounting or Excel) to build momentum and bank rapid marks",
+        "Their weakest section to suffer early",
+        "Always the quantitative section regardless of skill",
+        "The longest reading comprehension passage"
+      ],
+      "correctIndex": 0,
+      "hint": "Starting with your strongest domain builds confidence and banks easy marks.",
+      "solutionSteps": [
+        "Starting with your strongest section generates early momentum and psychological calm.",
+        "Banking fast marks creates a time buffer for more difficult sections later."
+      ],
+      "commonMistake": "Starting with an intimidating, time-consuming weak area.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "section-order",
+        "psychology"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p09",
+      "module": "m12",
+      "topic": "calculator-mental-math",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When an on-screen calculator is provided in an online assessment, when should you use it?",
+      "options": [
+        "Only for complex division, multi-year compounding, and 3+ digit multiplications, while using mental math for simple additions and ratio scaling",
+        "For every single arithmetic operation including 5 + 7",
+        "Never, because calculators are forbidden in consulting",
+        "Only to check if 100 divided by 10 is 10"
+      ],
+      "correctIndex": 0,
+      "hint": "Reserve on-screen calculator for high-friction arithmetic.",
+      "solutionSteps": [
+        "Clicking an on-screen calculator mouse interface adds 5-10 seconds per calculation.",
+        "Use mental shortcuts for simple operations and save the calculator for intricate decimals."
+      ],
+      "commonMistake": "Mouse-clicking through simple two-digit additions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "calculator",
+        "speed"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p10",
+      "module": "m12",
+      "topic": "palette-color-awareness",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the danger of marking too many questions (e.g., 20 out of 45) 'Mark for Review' on the palette?",
+      "options": [
+        "It destroys triage clarity; you cannot effectively prioritize which questions to tackle during the 10-minute return pass",
+        "It automatically fails the assessment",
+        "The proctor receives an alarm",
+        "The test platform crashes"
+      ],
+      "correctIndex": 0,
+      "hint": "Marking too many questions makes it impossible to prioritize the return pass.",
+      "solutionSteps": [
+        "Selective flagging (target 5-8 questions) ensures you focus on genuinely close problems in Pass 2.",
+        "Marking half the test creates cognitive overwhelm during the final minutes."
+      ],
+      "commonMistake": "Flagging every question you feel slightly unsure about.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "palette",
+        "review"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p11",
+      "module": "m12",
+      "topic": "time-per-mark-calc",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If an assessment has 50 questions in 75 minutes, what is the allocated time per question in seconds?",
+      "answer": 90.0,
+      "check": "float(75 * 60 / 50)",
+      "unit": "seconds",
+      "tolerance": 0.0,
+      "hint": "(75 * 60) / 50.",
+      "solutionSteps": [
+        "Total seconds = 75 * 60 = 4,500 seconds.",
+        "Time per question = 4,500 / 50 = 90 seconds."
+      ],
+      "commonMistake": "Calculating minutes divided by questions and misplacing decimal seconds.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "time-budget",
+        "math"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p12",
+      "module": "m12",
+      "topic": "proctoring-environmental",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following actions during an AI-proctored OA will most likely trigger an automated behavioral flag?",
+      "options": [
+        "Looking away from the screen repeatedly toward a second monitor or mobile phone",
+        "Drinking water from a transparent glass",
+        "Blinking your eyes normally",
+        "Breathing deeply"
+      ],
+      "correctIndex": 0,
+      "hint": "Gaze tracking algorithms flag sustained off-screen eye movements.",
+      "solutionSteps": [
+        "AI proctoring engines track eye pupil position, background audio, and window tab focus.",
+        "Keep your gaze centered on the screen and do not switch browser tabs."
+      ],
+      "commonMistake": "Looking down at a phone on your lap.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "proctoring",
+        "compliance"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p13",
+      "module": "m12",
+      "topic": "net-score-simulation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A candidate attempts 40 questions in a test with +1 for correct and -0.25 for wrong. If they get 32 correct and 8 wrong, what is their net score?",
+      "answer": 30.0,
+      "check": "float(32 - 8 * 0.25)",
+      "unit": "marks",
+      "tolerance": 0.0,
+      "hint": "32 - 8 * 0.25.",
+      "solutionSteps": [
+        "Gross score = 32 marks.",
+        "Penalty = 8 * 0.25 = 2.0 marks.",
+        "Net score = 32 - 2 = 30.0 marks."
+      ],
+      "commonMistake": "Forgetting to subtract negative marking penalty.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "scoring",
+        "arithmetic"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p14",
+      "module": "m12",
+      "topic": "last-minute-sweep",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In the final 90 seconds of a test with zero negative marking, what should you do if 5 questions remain blank?",
+      "options": [
+        "Quickly click a consistent option (e.g., Option B or C) for all 5 blank questions before time expires",
+        "Leave them blank to be polite",
+        "Stare at question 41 and try to solve it fully",
+        "Close the browser tab immediately"
+      ],
+      "correctIndex": 0,
+      "hint": "In zero-penalty tests, never leave blanks.",
+      "solutionSteps": [
+        "Zero negative penalty means leaving blanks costs expected marks.",
+        "A rapid sweep with a consistent choice yields approximately 25% accuracy for free."
+      ],
+      "commonMistake": "Letting the timer expire with unattempted questions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "guessing",
+        "endgame"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-p15",
+      "module": "m12",
+      "topic": "pacing-drift-check",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a 60-minute, 45-question test, at the 30-minute mark you have answered 15 questions. How many questions behind optimal pace are you?",
+      "answer": 7.5,
+      "check": "float(45 * 0.5 - 15)",
+      "unit": "questions",
+      "tolerance": 0.5,
+      "hint": "At half-time (30 min), you should have completed 45 / 2 = 22.5 questions.",
+      "solutionSteps": [
+        "Target at 30 minutes = 45 * (30/60) = 22.5 questions.",
+        "Actual completed = 15 questions.",
+        "Deficit = 22.5 - 15 = 7.5 questions."
+      ],
+      "commonMistake": "Not monitoring intermediate milestones at 15, 30, and 45 minutes.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "pacing",
+        "diagnostics"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m12-oa-strategy-q01",
+      "module": "m12",
+      "topic": "ev-blind-guessing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Under a -0.25 penalty in a 4-choice question, what is the mathematical expected value of a purely random blind guess?",
+      "answer": 0.0625,
+      "check": "float(0.25 * 1 - 0.75 * 0.25)",
+      "unit": "marks",
+      "tolerance": 0.01,
+      "hint": "0.25 * 1 - 0.75 * 0.25.",
+      "solutionSteps": [
+        "Probability of right answer = 0.25; wrong = 0.75.",
+        "EV = 0.25(1) - 0.75(0.25) = 0.25 - 0.1875 = +0.0625 marks."
+      ],
+      "commonMistake": "Assuming blind guessing under -0.25 is strongly negative.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "probability",
+        "guessing"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-q02",
+      "module": "m12",
+      "topic": "triage-priority",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is solving an easy 15-second accounting question better than solving an intricate 4-minute quantitative puzzle?",
+      "options": [
+        "Both questions yield the exact same 1 mark, but the accounting question takes 1/16th the time, maximizing score per minute",
+        "Accounting questions carry hidden bonus points",
+        "Consulting firms don't care about quantitative skills",
+        "Quantitative questions are scored lower by the computer"
+      ],
+      "correctIndex": 0,
+      "hint": "Difficulty is not weighted in standard OAs.",
+      "solutionSteps": [
+        "All questions carry equal marks in standard assessments.",
+        "Maximizing marks per minute requires clearing all low-friction items first."
+      ],
+      "commonMistake": "Equating question difficulty with point value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "triage",
+        "efficiency"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-q03",
+      "module": "m12",
+      "topic": "two-pass-pass2-allocation",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a 60-minute test, approximately how many minutes should be reserved for Pass 2 (revisiting flagged questions)?",
+      "answer": 20.0,
+      "check": "float(20)",
+      "unit": "minutes",
+      "tolerance": 5.0,
+      "hint": "Roughly 30% to 35% of total time (18-22 minutes).",
+      "solutionSteps": [
+        "Pass 1 takes approximately 65% of time (around 40 minutes).",
+        "Pass 2 takes the remaining 35% of time (around 20 minutes) for marked questions."
+      ],
+      "commonMistake": "Spending 58 minutes on Pass 1 leaving zero time for return review.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "two-pass",
+        "time-budget"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-q04",
+      "module": "m12",
+      "topic": "skip-criterion",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary psychological cue that you should immediately skip a question?",
+      "options": [
+        "After reading the prompt twice (60 seconds), you still do not have a clear formula, equation, or elimination path",
+        "The question mentions numbers larger than 100",
+        "You feel tired",
+        "The question contains the word 'percentage'"
+      ],
+      "correctIndex": 0,
+      "hint": "No clear mental model after 60 seconds is the trigger to skip.",
+      "solutionSteps": [
+        "If the problem structure is unclear after 60 seconds, cognitive friction is high.",
+        "Flag for review and move on immediately."
+      ],
+      "commonMistake": "Rereading the question five times hoping for inspiration.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "skip-rule",
+        "psychology"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-q05",
+      "module": "m12",
+      "topic": "blank-question-penalty",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "In standard Indian campus placements and analytics assessments, what is the score penalty for leaving a question unattempted?",
+      "answer": 0.0,
+      "check": "float(0)",
+      "unit": "marks",
+      "tolerance": 0.0,
+      "hint": "Leaving a question blank incurs zero points.",
+      "solutionSteps": [
+        "Unattempted questions receive 0 marks (no positive mark, no negative deduction).",
+        "Negative marks only apply to incorrect attempts."
+      ],
+      "commonMistake": "Thinking leaving a question blank subtracts marks.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "scoring",
+        "basics"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-q06",
+      "module": "m12",
+      "topic": "screen-reconnaissance",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What should you check during the initial 2-minute scan before clicking Start?",
+      "options": [
+        "Total number of questions, total time, negative marking rules, sectional timers, and whether backward navigation is allowed",
+        "The color of the website header",
+        "The LinkedIn profiles of the software creators",
+        "Your personal social media notifications"
+      ],
+      "correctIndex": 0,
+      "hint": "Check assessment constraints: time, marking scheme, and navigation rules.",
+      "solutionSteps": [
+        "Knowing whether you can navigate backward determines if Two-Pass strategy is possible.",
+        "Understanding negative marking dictates your guessing threshold."
+      ],
+      "commonMistake": "Rushing into Q1 without knowing if sectional timers exist.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "reconnaissance",
+        "strategy"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-q07",
+      "module": "m12",
+      "topic": "break-even-p-calc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "If a test penalizes incorrect answers by -0.50 marks (with +1.0 for correct), what minimum probability of being correct is required for a guess to break even?",
+      "answer": 33.33,
+      "check": "round(0.50 / 1.50 * 100, 2)",
+      "unit": "%",
+      "tolerance": 0.5,
+      "hint": "p * 1 - (1-p) * 0.50 = 0 -> 1.5p = 0.5 -> p = 1/3.",
+      "solutionSteps": [
+        "EV = p(1) - (1-p)(0.50) = 0.",
+        "p + 0.5p = 0.50 => 1.5p = 0.50 => p = 1/3 ≈ 33.33%."
+      ],
+      "commonMistake": "Guessing blindly when the penalty is -0.50 (where EV of blind guess is -0.125).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "probability",
+        "break-even"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-q08",
+      "module": "m12",
+      "topic": "flagged-count-target",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the recommended maximum number of flagged questions in a 45-question assessment to maintain high return-pass focus?",
+      "answer": 8.0,
+      "check": "float(8)",
+      "unit": "questions",
+      "tolerance": 2.0,
+      "hint": "Around 6 to 8 questions.",
+      "solutionSteps": [
+        "Limiting flags to 6-8 questions ensures you revisit only high-probability near-solves.",
+        "Flagging 15-20 questions dilutes attention and leads to panic."
+      ],
+      "commonMistake": "Flagging almost every question on the test.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "palette",
+        "triage"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-q09",
+      "module": "m12",
+      "topic": "pen-paper-setup",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How many sheets of clean scratch paper should be laid out on your desk before starting a quantitative assessment?",
+      "options": [
+        "3 to 4 fresh A4 blank sheets with two tested, working pens",
+        "Zero sheets to prove you do mental math",
+        "A single sticky note",
+        "A 500-page bound textbook"
+      ],
+      "correctIndex": 0,
+      "hint": "Have 3-4 blank sheets and two working pens ready.",
+      "solutionSteps": [
+        "Running out of scratch paper mid-test causes severe panic.",
+        "Testing two pens beforehand guarantees zero disruption if one runs out of ink."
+      ],
+      "commonMistake": "Starting an assessment without paper or with a dried-out pen.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "logistics",
+        "setup"
+      ]
+    },
+    {
+      "id": "m12-oa-strategy-q10",
+      "module": "m12",
+      "topic": "speed-math-usage",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When options are widely spaced (e.g., A: 12%, B: 24%, C: 48%, D: 75%), which technique should be used?",
+      "options": [
+        "Rapid approximation and order-of-magnitude rounding to pick the answer in under 15 seconds without exact long division",
+        "Calculating to 6 decimal places on scratch paper",
+        "Skipping the question entirely",
+        "Writing a Python script during the test"
+      ],
+      "correctIndex": 0,
+      "hint": "Widely spaced options invite aggressive rounding and estimation.",
+      "solutionSteps": [
+        "When option spreads exceed 15-20%, exact arithmetic is a waste of time.",
+        "Round numbers aggressively to eliminate distractors within seconds."
+      ],
+      "commonMistake": "Doing exact decimal arithmetic when options are 20 percentage points apart.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "approximation",
+        "speed-math"
+      ]
+    }
+  ]
+}

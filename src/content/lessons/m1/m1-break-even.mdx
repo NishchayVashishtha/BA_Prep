@@ -18,11 +18,11 @@ summary: Break-even analysis reveals the minimum volume or revenue needed to cov
 - **Contribution Margin ($CM$) per unit** is selling price minus variable cost: $CM = P - VC$. It is the rupee amount from each unit that goes toward covering fixed overhead and generating profit.
 - **Contribution Margin Ratio ($CMR$)** is $CM / P$.
 - **Break-even Point ($BEP$)**:
-  - In units: $BEP_{\text{units}} = \frac{FC}{P - VC} = \frac{FC}{CM}$
+  - In units: $BEP_{units} = \frac{FC}{P - VC} = \frac{FC}{CM}$
   - In rupees: $BEP_{₹} = \frac{FC}{CMR}$
-- **Target Profit**: Required units for pre-tax target profit $= \frac{FC + \text{Target EBIT}}{CM}$. For an after-tax net profit target ($PAT$), gross up by tax rate: $\text{Required Units} = \frac{FC + \frac{PAT}{1 - t}}{CM}$.
-- **Margin of Safety ($MoS$)**: the buffer above break-even: $MoS\% = \frac{\text{Sales} - BEP}{\text{Sales}} = \frac{\text{EBIT}}{\text{Total Contribution}}$.
-- **Degree of Operating Leverage ($DOL$)**: measures profit sensitivity: $DOL = \frac{\text{Total Contribution}}{\text{EBIT}} = \frac{1}{MoS\%}$. A 10% volume increase produces a $10\% \times DOL$ surge in EBIT.
+- **Target Profit**: Required units for pre-tax target profit $= \frac{FC + Target EBIT}{CM}$. For an after-tax net profit target ($PAT$), gross up by tax rate: $Required Units = \frac{FC + \frac{PAT}{1 - t}}{CM}$.
+- **Margin of Safety ($MoS$)**: the buffer above break-even: $MoS\% = \frac{Sales - BEP}{Sales} = \frac{EBIT}{Total Contribution}$.
+- **Degree of Operating Leverage ($DOL$)**: measures profit sensitivity: $DOL = \frac{Total Contribution}{EBIT} = \frac{1}{MoS\%}$. A 10% volume increase produces a $10\% \times DOL$ surge in EBIT.
 - **Multi-product Break-even**: divide fixed costs by the weighted-average contribution margin of the sales mix.
 
 </TLDR>
@@ -82,8 +82,8 @@ $$\text{Fixed Cost} = \text{Total Cost} - (\text{Variable Cost per Unit} \times 
 
 A frequent error in financial analysis is confusing Contribution Margin with Gross Margin:
 
-- **Gross Margin** $= (\text{Revenue} - \text{COGS}) / \text{Revenue}$. In financial accounting under Ind AS / Schedule III, Cost of Goods Sold (COGS) includes both variable production costs (raw materials) and **fixed** factory overhead (plant depreciation, factory supervisor salaries).
-- **Contribution Margin** $= (\text{Revenue} - \text{Total Variable Costs}) / \text{Revenue}$. Variable costs include direct manufacturing variable expenses AND variable operating expenses (sales commissions, freight out, per-order payment gateway fees).
+- **Gross Margin** $= (Revenue - COGS) / Revenue$. In financial accounting under Ind AS / Schedule III, Cost of Goods Sold (COGS) includes both variable production costs (raw materials) and **fixed** factory overhead (plant depreciation, factory supervisor salaries).
+- **Contribution Margin** $= (Revenue - Total Variable Costs) / Revenue$. Variable costs include direct manufacturing variable expenses AND variable operating expenses (sales commissions, freight out, per-order payment gateway fees).
 
 <Callout type="tip" title="Key distinction for consulting models">
 Gross Margin tells you about financial reporting profitability under absorption costing. Contribution Margin tells you about marginal economic behaviour: if volume increases by one unit, Contribution Margin is the exact cash added to the bottom line.
@@ -99,7 +99,7 @@ $$(P \times Q) - (VC \times Q) - FC = \text{EBIT}$$
 
 $$Q \times (P - VC) = FC + \text{EBIT}$$
 
-At break-even, operating profit ($\text{EBIT}$) is zero:
+At break-even, operating profit ($EBIT$) is zero:
 
 $$BEP_{\text{units}} = \frac{FC}{P - VC} = \frac{FC}{CM}$$
 
@@ -111,7 +111,7 @@ $$BEP_{₹} = \frac{FC}{CMR} = BEP_{\text{units}} \times P$$
 
 ### Target profit: pre-tax and after-tax
 
-Management rarely targets zero profit. To find the unit sales needed to achieve a target pre-tax operating profit ($\text{EBIT}^*$):
+Management rarely targets zero profit. To find the unit sales needed to achieve a target pre-tax operating profit ($EBIT^*$):
 
 $$Q^* = \frac{FC + \text{EBIT}^*}{CM}$$
 
@@ -160,7 +160,7 @@ $$WACM = \sum_{i=1}^n (w_i \times CM_i)$$
 
 $$BEP_{\text{composite units}} = \frac{\text{Total Fixed Costs}}{WACM}$$
 
-4. Allocate composite units back to each product: $BEP_i = BEP_{\text{composite units}} \times w_i$.
+4. Allocate composite units back to each product: $BEP_i = BEP_{composite units} \times w_i$.
 
 If break-even is calculated in total rupees across lines with differing prices, calculate the **Weighted-Average Contribution Margin Ratio ($WACMR$)** using revenue weights:
 
@@ -178,7 +178,7 @@ A company can hit its aggregate unit or rupee sales target and still miss its pr
    $$\text{Volume Multiplier} = \frac{\text{Original Unit } CM}{\text{New Unit } CM}$$
 2. **Make-versus-Buy Decisions:** Comparing internal manufacturing (higher fixed investment, lower variable cost) against outsourced procurement (zero fixed overhead, higher purchase price per unit). The **cost indifference point** is:
    $$Q_{\text{indifference}} = \frac{\Delta \text{Fixed Costs}}{\Delta \text{Variable Costs}} = \frac{FC_{\text{make}} - FC_{\text{buy}}}{VC_{\text{buy}} - VC_{\text{make}}}$$
-   For volume greater than $Q_{\text{indifference}}$, in-house manufacturing yields lower total cost.
+   For volume greater than $Q_{indifference}$, in-house manufacturing yields lower total cost.
 3. **Cash Break-even:** Excludes non-cash fixed expenses (depreciation and amortisation):
    $$\text{Cash } BEP_{\text{units}} = \frac{FC - \text{Non-cash Fixed Costs}}{CM}$$
    This metric identifies the operational survival threshold before cash burn starts.
@@ -213,7 +213,7 @@ $$BEP_{\text{units}} = \frac{FC}{CM} = \frac{40,00,000}{200} = 20,000\text{ unit
 
 **Step 3: Break-even revenue in rupees.**
 $$BEP_{₹} = \frac{FC}{CMR} = \frac{40,00,000}{0.40} = ₹\text{ }1,00,00,000\text{ (₹ 1 crore)}$$
-Or verify by multiplying units: $20,000 \times 500 = ₹\text{ }1,00,00,000$.
+Or verify by multiplying units: $20,000 \times 500 = ₹ 1,00,00,000$.
 
 <Result expr="contribution_margin(500, 300)" value={200} unit="₹" />
 
@@ -225,10 +225,10 @@ Or verify by multiplying units: $20,000 \times 500 = ₹\text{ }1,00,00,000$.
 
 <WorkedExample title="Target profit with corporate income tax" time="4 min" difficulty="medium">
 
-Building on Vardhan Industrial Filters ($P = ₹\text{ }500$, $VC = ₹\text{ }300$, $FC = ₹\text{ }40,00,000$), management sets an annual target net profit after tax ($PAT$) of ₹ 15,00,000 (₹ 15 lakh). The company is subject to a corporate income tax rate of 25%.
+Building on Vardhan Industrial Filters ($P = ₹ 500$, $VC = ₹ 300$, $FC = ₹ 40,00,000$), management sets an annual target net profit after tax ($PAT$) of ₹ 15,00,000 (₹ 15 lakh). The company is subject to a corporate income tax rate of 25%.
 
 Find:
-1. The target operating profit before tax ($\text{EBIT}$).
+1. The target operating profit before tax ($EBIT$).
 2. The unit sales volume required to achieve this after-tax profit.
 
 **Solution:**
@@ -251,7 +251,7 @@ Check: At 30,000 units, revenue is ₹ 1,50,00,000. Variable cost is ₹ 90,00,0
 
 <WorkedExample title="Margin of safety and degree of operating leverage" time="4 min" difficulty="medium">
 
-Assume Vardhan Industrial Filters sells 30,000 units in the current financial year. Recall that $P = ₹\text{ }500$, $VC = ₹\text{ }300$, $FC = ₹\text{ }40,00,000$, and $BEP = 20,000\text{ units}$.
+Assume Vardhan Industrial Filters sells 30,000 units in the current financial year. Recall that $P = ₹ 500$, $VC = ₹ 300$, $FC = ₹ 40,00,000$, and $BEP = 20,000 units$.
 
 Calculate:
 1. The Degree of Operating Leverage ($DOL$) at 30,000 units.
@@ -270,10 +270,10 @@ $$MoS\% = \frac{Q_{\text{actual}} - BEP}{Q_{\text{actual}}} = \frac{30,000 - 20,
 Notice that $\frac{1}{DOL} = \frac{1}{3.0} = 33.33\%$. The reciprocal relationship holds exactly.
 
 **Step 3: 10% volume increase.**
-Using DOL: $\% \Delta \text{EBIT} = DOL \times \% \Delta \text{Volume} = 3.0 \times 10\% = 30\%$.
+Using DOL: $\% \Delta EBIT = DOL \times \% \Delta Volume = 3.0 \times 10\% = 30\%$.
 Verification from first principles:
-At 33,000 units, $\text{Total Contribution} = 33,000 \times 200 = ₹\text{ }66,00,000$.
-New EBIT $= 66,00,000 - 40,00,000 = ₹\text{ }26,00,000$.
+At 33,000 units, $Total Contribution = 33,000 \times 200 = ₹ 66,00,000$.
+New EBIT $= 66,00,000 - 40,00,000 = ₹ 26,00,000$.
 Percentage change $= \frac{26,00,000 - 20,00,000}{20,00,000} \times 100 = 30\%$.
 
 <Result expr="operating_leverage(30000 * 200, (30000 * 200) - 4000000)" value={3.0} unit="x" />
@@ -309,9 +309,9 @@ $$\text{Standard Box BEP} = 20,000 \times 60\% = 12,000\text{ units}$$
 $$\text{Heavy-Duty Box BEP} = 20,000 \times 40\% = 8,000\text{ units}$$
 
 Verification:
-Contribution from Standard $= 12,000 \times 80 = ₹\text{ }9,60,000$.
-Contribution from Heavy-Duty $= 8,000 \times 250 = ₹\text{ }20,00,000$.
-Total Contribution $= 9,60,000 + 20,00,000 = ₹\text{ }29,60,000$, exactly covering total fixed costs.
+Contribution from Standard $= 12,000 \times 80 = ₹ 9,60,000$.
+Contribution from Heavy-Duty $= 8,000 \times 250 = ₹ 20,00,000$.
+Total Contribution $= 9,60,000 + 20,00,000 = ₹ 29,60,000$, exactly covering total fixed costs.
 
 <Result expr="0.60 * 80 + 0.40 * 250" value={148} unit="₹" />
 
@@ -342,7 +342,7 @@ Since 7,500 units is greater than the indifference threshold of 5,000 units, the
 $$\text{Cost to Buy} = 7,500 \times 450 = ₹\text{ }33,75,000$$
 $$\text{Cost to Make} = 10,00,000 + (7,500 \times 250) = 10,00,000 + 18,75,000 = ₹\text{ }28,75,000$$
 $$\text{Net Annual Saving} = 33,75,000 - 28,75,000 = ₹\text{ }5,00,000$$
-Alternatively: Saving per unit above indifference $= (7,500 - 5,000) \times (450 - 250) = 2,500 \times 200 = ₹\text{ }5,00,000$.
+Alternatively: Saving per unit above indifference $= (7,500 - 5,000) \times (450 - 250) = 2,500 \times 200 = ₹ 5,00,000$.
 
 <Result expr="1000000 / (450 - 250)" value={5000} unit="units" />
 
@@ -399,11 +399,11 @@ Strategic implication: The plant covers out-of-pocket cash costs at 45% utilizat
 Treating all costs as strictly variable or strictly fixed. Many costs are stepped or semi-variable. If factory capacity is capped at 50,000 units, producing the 50,001st unit requires adding another shift manager or leasing an overflow warehouse, stepping up fixed costs discontinuously.
 </Callout>
 
-- **Confusing Gross Margin with Contribution Margin:** Using Gross Margin ($(\text{Revenue} - \text{COGS}) / \text{Revenue}$) to evaluate an incremental price cut or one-off order is flawed because COGS embeds fixed factory overheads that do not change with marginal volume.
+- **Confusing Gross Margin with Contribution Margin:** Using Gross Margin ($(Revenue - COGS) / Revenue$) to evaluate an incremental price cut or one-off order is flawed because COGS embeds fixed factory overheads that do not change with marginal volume.
 - **Ignoring sales mix changes:** Quoting a single corporate break-even number when the product portfolio has divergent margins. If customer demand shifts toward low-margin SKUs, the company can miss its profit forecast even if total revenue targets are beaten.
 - **Assuming operating leverage is constant:** The Degree of Operating Leverage ($DOL$) changes at every volume level. Near break-even, $DOL$ approaches infinity; as volume moves far above break-even, $DOL$ converges toward 1.0.
 - **Overlooking cash break-even:** Concluding an investment is unviable because full accounting break-even requires 75% utilization in Year 1. In reality, capital expenditure is sunk; cash operating break-even is typically much lower, buying time for market adoption.
-- **Confusing Margin of Safety with profit margin:** Margin of Safety is the percentage drop in sales that can be absorbed before hitting break-even ($[Actual - BEP] / Actual$). It is not the operating profit margin, though $MoS\% \times CMR = \text{Operating Margin}$.
+- **Confusing Margin of Safety with profit margin:** Margin of Safety is the percentage drop in sales that can be absorbed before hitting break-even ($[Actual - BEP] / Actual$). It is not the operating profit margin, though $MoS\% \times CMR = Operating Margin$.
 
 ## Practice questions
 

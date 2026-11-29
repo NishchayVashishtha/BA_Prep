@@ -14,15 +14,15 @@ summary: Solve combined work, leaving/joining, pipes & cisterns, alternate-day, 
 
 <TLDR>
 
-- **Work as a unit:** If a worker finishes a job in $T$ days, their daily work rate is $1/T$. Combined rate is the sum of individual rates: $\frac{1}{T_{\text{total}}} = \frac{1}{A} + \frac{1}{B} + \dots$
-- **LCM method (fastest):** Assume Total Work = $\text{LCM}$ of all given times. Divide Total Work by each time to get integer daily units. Avoid fractions completely.
+- **Work as a unit:** If a worker finishes a job in $T$ days, their daily work rate is $1/T$. Combined rate is the sum of individual rates: $\frac{1}{T_{total}} = \frac{1}{A} + \frac{1}{B} + \dots$
+- **LCM method (fastest):** Assume Total Work = $LCM$ of all given times. Divide Total Work by each time to get integer daily units. Avoid fractions completely.
 - **Man-Days-Hours rule:** $\frac{M_1 \times D_1 \times H_1}{W_1} = \frac{M_2 \times D_2 \times H_2}{W_2}$ when all workers have equal efficiency.
 - **Pipes & cisterns:** Inlet pipes have positive rates ($+1/T$); outlet pipes or leaks have negative rates ($-1/T$). Net rate = sum of inflows minus outflows.
 - **Alternate days:** Group one full cycle (for example, Day 1 = A, Day 2 = B). Find how many complete cycles fit into Total Work, then assign the remaining units step by step.
-- **Efficiency & time:** Efficiency is inversely proportional to time taken for the same job ($\text{Efficiency} \propto 1/\text{Time}$). If A is 50% more efficient than B, efficiency ratio is $3:2$ and time ratio is $2:3$.
+- **Efficiency & time:** Efficiency is inversely proportional to time taken for the same job ($Efficiency \propto 1/Time$). If A is 50% more efficient than B, efficiency ratio is $3:2$ and time ratio is $2:3$.
 - **Wages:** Total pay is split in proportion to **actual work done** by each person, not their daily rate alone (unless everyone worked the same number of days).
 
-**Key shortcut:** Pick Total Work = $\text{LCM}$ of times. Every rate becomes a whole number, so leaving, joining, and alternate-day problems reduce to simple addition and subtraction.
+**Key shortcut:** Pick Total Work = $LCM$ of times. Every rate becomes a whole number, so leaving, joining, and alternate-day problems reduce to simple addition and subtraction.
 
 </TLDR>
 
@@ -53,42 +53,42 @@ Nothing about the problem changed, yet every number became an integer. Whether s
 ### 1. Unit Rate vs LCM Method
 
 $$
-\text{Work} = \text{Rate} \times \text{Time} \qquad \text{Rate} = \frac{\text{Work}}{\text{Time}}
+Work = Rate \times Time \qquad Rate = \frac{Work}{Time}
 $$
 
 For two workers taking $A$ and $B$ days:
 
 $$
-T_{\text{together}} = \frac{AB}{A + B}
+T_{together} = \frac{AB}{A + B}
 $$
 
 For three or more workers, or whenever workers start and stop at different times, use the **LCM method**:
-1. Set $\text{Total Work } W = \text{LCM}(t_1, t_2, \dots)$.
+1. Set $Total Work  W = LCM(t_1, t_2, \dots)$.
 2. Compute each worker's rate: $r_i = W / t_i$.
 3. Sum the active rates for each phase of the project.
 
 ### 2. Leaving and Joining Midway
 
 Break the timeline into phases where the active team is constant:
-- **Forward:** Calculate work done in Phase 1 ($\text{active rate} \times \text{days}$), subtract from $W$, then divide remaining work by Phase 2's rate.
+- **Forward:** Calculate work done in Phase 1 ($active rate \times days$), subtract from $W$, then divide remaining work by Phase 2's rate.
 - **Backward ("leaves $k$ days before completion"):** Treat the last $k$ days as Phase 2 (only the remaining worker is active), compute that work, and subtract it from $W$ to find how long everyone worked together.
 
 ### 3. Pipes & Cisterns (Signed Rates)
 
-An inlet fills at $+W / t_{\text{in}}$ per hour; an outlet or leak empties at $-W / t_{\text{out}}$ per hour.
+An inlet fills at $+W / t_{in}$ per hour; an outlet or leak empties at $-W / t_{out}$ per hour.
 
 $$
-\text{Net Rate} = \sum \text{Inlet Rates} - \sum \text{Outlet Rates}
+Net Rate = \sum Inlet Rates - \sum Outlet Rates
 $$
 
-If Net Rate is positive, the tank fills in $W / \text{Net Rate}$ hours. If Net Rate is negative, a full tank empties in $W / |\text{Net Rate}|$ hours.
+If Net Rate is positive, the tank fills in $W / Net Rate$ hours. If Net Rate is negative, a full tank empties in $W / |Net Rate|$ hours.
 
 ### 4. Alternate-Day Patterns
 
-1. Find $W = \text{LCM}$ and individual daily rates.
+1. Find $W = LCM$ and individual daily rates.
 2. Compute **Cycle Work** = sum of work in one full rotation (e.g., 2 days if A and B alternate).
-3. Divide $W$ by Cycle Work to get the largest integer number of full cycles $q$ such that $q \times \text{Cycle Work} \le W$ (if exact, you are done).
-4. Assign the remaining work $W - q \times \text{Cycle Work}$ day by day in the exact starting order.
+3. Divide $W$ by Cycle Work to get the largest integer number of full cycles $q$ such that $q \times Cycle Work \le W$ (if exact, you are done).
+4. Assign the remaining work $W - q \times Cycle Work$ day by day in the exact starting order.
 
 ### 5. Efficiency Ratios & Man-Days
 
@@ -104,7 +104,7 @@ $$
 If workers earn a total contract fee $F$, each worker's share is:
 
 $$
-\text{Share}_i = F \times \frac{\text{Work done by } i}{\text{Total Work } W}
+Share_i = F \times \frac{Work done by  i}{Total Work  W}
 $$
 
 Only when every worker works for the **same** number of days does the wage ratio equal the daily-rate (efficiency) ratio.
@@ -126,10 +126,10 @@ The Preferred Square online assessment format (sectional timers, negative markin
 **Target solve time:** 45 seconds.
 
 **Solution.**
-1. Set $\text{Total Work} = \text{LCM}(12, 15, 20) = 60\text{ units}$.
+1. Set $Total Work = LCM(12, 15, 20) = 60 units$.
 2. Daily rates: Aarav $= 60/12 = 5$, Bhavna $= 60/15 = 4$, Chirag $= 60/20 = 3$.
-3. Combined rate $= 5 + 4 + 3 = 12\text{ units/day}$.
-4. Time together $= 60 / 12 = 5\text{ days}$.
+3. Combined rate $= 5 + 4 + 3 = 12 units/day$.
+4. Time together $= 60 / 12 = 5 days$.
 
 <Result expr="combined_days(12, 15, 20)" value={5} unit="days" />
 
@@ -142,12 +142,12 @@ The Preferred Square online assessment format (sectional timers, negative markin
 **Target solve time:** 75 seconds.
 
 **Solution.**
-1. Set $\text{Total Work} = \text{LCM}(15, 20) = 60\text{ units}$.
+1. Set $Total Work = LCM(15, 20) = 60 units$.
 2. Daily rates: Divya $= 60/15 = 4$, Eshan $= 60/20 = 3$.
-3. Work done in first 3 days together $= 3 \times (4 + 3) = 21\text{ units}$.
-4. Remaining work $= 60 - 21 = 39\text{ units}$.
-5. Eshan finishes alone in $39 / 3 = 13\text{ days}$.
-6. Total days $= 3 + 13 = 16\text{ days}$.
+3. Work done in first 3 days together $= 3 \times (4 + 3) = 21 units$.
+4. Remaining work $= 60 - 21 = 39 units$.
+5. Eshan finishes alone in $39 / 3 = 13 days$.
+6. Total days $= 3 + 13 = 16 days$.
 
 <Result expr="3 + (60 - 3*(60/15 + 60/20)) / (60/20)" value={16} unit="days" />
 
@@ -160,10 +160,10 @@ The Preferred Square online assessment format (sectional timers, negative markin
 **Target solve time:** 60 seconds.
 
 **Solution.**
-1. Set Tank Capacity $= \text{LCM}(10, 15, 30) = 30\text{ units}$.
+1. Set Tank Capacity $= LCM(10, 15, 30) = 30 units$.
 2. Hourly rates: $P = +3$, $Q = +2$, $R = -1$.
-3. Net fill rate $= 3 + 2 - 1 = +4\text{ units/hour}$.
-4. Time to fill $= 30 / 4 = 7.5\text{ hours}$.
+3. Net fill rate $= 3 + 2 - 1 = +4 units/hour$.
+4. Time to fill $= 30 / 4 = 7.5 hours$.
 
 <Result expr="pipes_time(10, 15, -30)" value={7.5} unit="hours" />
 
@@ -176,14 +176,14 @@ The Preferred Square online assessment format (sectional timers, negative markin
 **Target solve time:** 90 seconds.
 
 **Solution.**
-1. Set $\text{Total Work} = \text{LCM}(8, 12) = 24\text{ units}$.
+1. Set $Total Work = LCM(8, 12) = 24 units$.
 2. Daily rates: Farah $= 24/8 = 3$, Gaurav $= 24/12 = 2$.
-3. One 2-day cycle (Farah + Gaurav) $= 3 + 2 = 5\text{ units}$.
-4. Complete cycles: $4$ cycles take $4 \times 2 = 8\text{ days}$ and finish $4 \times 5 = 20\text{ units}$.
-5. Remaining work $= 24 - 20 = 4\text{ units}$.
-6. Day 9 (Farah): completes $3\text{ units}$; $1\text{ unit}$ remains.
-7. Day 10 (Gaurav): needs $1 / 2 = 0.5\text{ day}$ for the last unit.
-8. Total time $= 8 + 1 + 0.5 = 9.5\text{ days}$.
+3. One 2-day cycle (Farah + Gaurav) $= 3 + 2 = 5 units$.
+4. Complete cycles: $4$ cycles take $4 \times 2 = 8 days$ and finish $4 \times 5 = 20 units$.
+5. Remaining work $= 24 - 20 = 4 units$.
+6. Day 9 (Farah): completes $3 units$; $1 unit$ remains.
+7. Day 10 (Gaurav): needs $1 / 2 = 0.5 day$ for the last unit.
+8. Total time $= 8 + 1 + 0.5 = 9.5 days$.
 
 <Result expr="8 + 1 + (24 - 4*(3+2) - 3) / 2" value={9.5} unit="days" />
 
@@ -196,11 +196,11 @@ The Preferred Square online assessment format (sectional timers, negative markin
 **Target solve time:** 60 seconds.
 
 **Solution.**
-1. Efficiency ratio $\text{Hina} : \text{Ishaan} = 140 : 100 = 7 : 5$.
-2. Let Hina's rate $= 7\text{ units/day}$ and Ishaan's rate $= 5\text{ units/day}$.
-3. Combined rate $= 7 + 5 = 12\text{ units/day}$.
-4. Total Work $= 12 \times 14 = 168\text{ units}$.
-5. Hina's solo time $= 168 / 7 = 24\text{ days}$.
+1. Efficiency ratio $Hina : Ishaan = 140 : 100 = 7 : 5$.
+2. Let Hina's rate $= 7 units/day$ and Ishaan's rate $= 5 units/day$.
+3. Combined rate $= 7 + 5 = 12 units/day$.
+4. Total Work $= 12 \times 14 = 168 units$.
+5. Hina's solo time $= 168 / 7 = 24 days$.
 
 <Result expr="((7 + 5) * 14) / 7" value={24} unit="days" />
 
@@ -213,11 +213,11 @@ The Preferred Square online assessment format (sectional timers, negative markin
 **Target solve time:** 60 seconds.
 
 **Solution.**
-1. Set $\text{Total Work} = \text{LCM}(10, 15, 5) = 30\text{ units}$.
+1. Set $Total Work = LCM(10, 15, 5) = 30 units$.
 2. Daily rates: Jaya $= 30/10 = 3$, Kabir $= 30/15 = 2$, Combined $(J + K + L) = 30/5 = 6$.
-3. Lata's daily rate $= 6 - (3 + 2) = 1\text{ unit/day}$.
-4. Since all three worked for 5 days, Lata's work $= 5 \times 1 = 5\text{ units}$ out of $30$, which is $1/6$ of the job.
-5. Lata's wage $= 18000 \times (5 / 30) = \text{₹}3,000$.
+3. Lata's daily rate $= 6 - (3 + 2) = 1 unit/day$.
+4. Since all three worked for 5 days, Lata's work $= 5 \times 1 = 5 units$ out of $30$, which is $1/6$ of the job.
+5. Lata's wage $= 18000 \times (5 / 30) = ₹3,000$.
 
 <Result expr="18000 * (5 * (30/5 - 30/10 - 30/15)) / 30" value={3000} unit="₹" />
 
@@ -227,7 +227,7 @@ The Preferred Square online assessment format (sectional timers, negative markin
 
 - **Adding times instead of rates:** If A takes 10 days and B takes 15 days, their combined time is **less than** 10 days ($6$ days), never $10 + 15 = 25$ or $(10+15)/2 = 12.5$.
 - **Forgetting who starts in alternate-day problems:** If A and B have different rates, "A starts" vs "B starts" can change the final fractional day. Always assign remaining units in the exact turn order.
-- **Splitting wages by daily rate when days differ:** If A works 4 days and B works 6 days, split the fee by $(\text{rate} \times \text{days})$ for each person, not by $\text{rate}$ alone.
+- **Splitting wages by daily rate when days differ:** If A works 4 days and B works 6 days, split the fee by $(rate \times days)$ for each person, not by $rate$ alone.
 - **Confusing "leaves after $k$ days" with "leaves $k$ days before completion":** Read carefully—one anchors from Day 0, the other from the end.
 - **Treating an outlet pipe as positive:** Always attach a minus sign to leaks and drains before summing rates.
 

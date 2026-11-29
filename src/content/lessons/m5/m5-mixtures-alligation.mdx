@@ -16,13 +16,13 @@ summary: Master the alligation cross, weighted averages for two and three ingred
 
 - **Alligation is just a visual weighted average:** When two ingredients at prices or concentrations $c_1$ and $c_2$ are mixed to get a mean $c_m$, their quantity ratio is $\frac{q_1}{q_2} = \frac{c_2 - c_m}{c_m - c_1}$.
 - **The mean always sits between the extremes:** $c_1 \le c_m \le c_2$, and the mixture pulls closer to the ingredient with the larger quantity.
-- **Profit on mixing trap:** Never put the selling price (SP) in the middle of the alligation cross if the two ingredients are given at cost price (CP). Convert SP to CP first using $\text{CP} = \frac{\text{SP}}{1 + p}$.
+- **Profit on mixing trap:** Never put the selling price (SP) in the middle of the alligation cross if the two ingredients are given at cost price (CP). Convert SP to CP first using $CP = \frac{SP}{1 + p}$.
 - **Repeated replacement:** Starting with volume $V$ of pure substance, if you remove $x$ litres and replace with water $n$ times, the remaining pure quantity is $V \left(1 - \frac{x}{V}\right)^n$.
 - **Three-ingredient mixtures:** Use weighted average $\frac{\sum q_i c_i}{\sum q_i}$ when ratios are given, or pair ingredients above and below the target mean to find valid mixing ratios.
 
 **Key formulas**
 - Alligation ratio: $\frac{q_1}{q_2} = \frac{|c_2 - c_m|}{|c_m - c_1|}$
-- Repeated replacement: $\text{Pure left} = V \left(1 - \frac{x}{V}\right)^n$
+- Repeated replacement: $Pure left = V \left(1 - \frac{x}{V}\right)^n$
 - Weighted average (3+ ingredients): $c_m = \frac{q_1 c_1 + q_2 c_2 + q_3 c_3}{q_1 + q_2 + q_3}$
 
 </TLDR>
@@ -47,7 +47,7 @@ How much more? Look at the distances from the target ₹300:
 - Grade A is ₹100 away ($400 - 300 = 100$).
 - Grade B is ₹50 away ($300 - 250 = 50$).
 
-To balance the "pull" on the average, the quantities must be in the **inverse** ratio of their distances: $\text{Qty A} : \text{Qty B} = 50 : 100 = 1 : 2$. That is the entire idea behind alligation—a seesaw where the heavier weight sits closer to the fulcrum.
+To balance the "pull" on the average, the quantities must be in the **inverse** ratio of their distances: $Qty A : Qty B = 50 : 100 = 1 : 2$. That is the entire idea behind alligation—a seesaw where the heavier weight sits closer to the fulcrum.
 
 ## L1 Mechanics
 
@@ -216,7 +216,7 @@ $$\text{Milk left} = 100 \times (0.80)^3 = 100 \times 0.512 = 51.2\text{ litres}
 
 **Step 2.** Total cost for $1 + 2 + 2 = 5$ kg is $400 + 600 + 400 = ₹1,400$.
 
-**Step 3.** Cost per kg = $\frac{1400}{5} = ₹280/\text{kg}$.
+**Step 3.** Cost per kg = $\frac{1400}{5} = ₹280/kg$.
 
 <Result expr="weighted_avg([400, 300, 200], [1, 2, 2])" value={280} unit="₹/kg" />
 

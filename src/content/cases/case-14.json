@@ -1,0 +1,322 @@
+{
+  "id": "case-14",
+  "title": "Commercial and financial due diligence of a B2B healthcare SaaS platform",
+  "type": "DD",
+  "priority": "P0",
+  "difficulty": "hard",
+  "estimatedMinutes": 20,
+  "days": [
+    11
+  ],
+  "prompt": "## Client situation\n\n**Apex Growth Equity Partners** is conducting commercial and financial due diligence on **MedPulse Solutions Pvt Ltd** (fictional), a Gurugram-based B2B SaaS platform that provides clinical workflow management, electronic health records (EHR), and insurance claim analytics to mid-sized hospital chains in India and Southeast Asia.\n\nMedPulse is seeking a **₹120 crore Series B growth investment** at an entry valuation of **₹480 crore pre-money** (7.5x FY26 ARR of ₹64.0 crore). Apex requires a **25.0% gross fund IRR** over a 4-year holding period.\n\n## The question\n\n**Should Apex proceed with the ₹120 crore investment? Evaluate ARR quality, Net Revenue Retention (NRR), customer acquisition payback, EBITDA bridge, and key due diligence red flags.**\n\n- Exhibit 1: Historical ARR build, logo churn, and cohort Net Retention (NRR)\n- Exhibit 2: Unit economics (LTV/CAC and CAC payback period)\n- Exhibit 3: P&L, software capitalization, and quality of earnings (QoE) adjustments\n- Exhibit 4: Customer concentration, contract tenure, and regulatory compliance\n\nStructure your due diligence findings and deliver an investment verdict.",
+  "data": [
+    {
+      "title": "Exhibit 1: ARR waterfall and retention metrics (₹ cr unless stated)",
+      "columns": [
+        "Metric",
+        "FY24",
+        "FY25",
+        "FY26"
+      ],
+      "rows": [
+        [
+          "Ending ARR (₹ cr)",
+          28.0,
+          44.0,
+          64.0
+        ],
+        [
+          "ARR growth rate (%)",
+          "86.7%",
+          "57.1%",
+          "45.5%"
+        ],
+        [
+          "Starting ARR (₹ cr)",
+          15.0,
+          28.0,
+          44.0
+        ],
+        [
+          "New logo ARR added (₹ cr)",
+          14.5,
+          18.0,
+          22.0
+        ],
+        [
+          "Expansion ARR from existing accounts (₹ cr)",
+          2.5,
+          4.8,
+          6.4
+        ],
+        [
+          "Contraction & churned ARR (₹ cr)",
+          -4.0,
+          -6.8,
+          -8.4
+        ],
+        [
+          "Net Revenue Retention (NRR %)",
+          "90.0%",
+          "92.9%",
+          "95.5%"
+        ],
+        [
+          "Logo churn (% per year)",
+          "14.2%",
+          "13.8%",
+          "13.1%"
+        ]
+      ],
+      "unit": "₹ cr / %"
+    },
+    {
+      "title": "Exhibit 2: Sales efficiency & unit economics (FY26)",
+      "columns": [
+        "Parameter",
+        "Reported Value",
+        "Diligence Adjusted Value",
+        "Benchmark (High-Growth SaaS)"
+      ],
+      "rows": [
+        [
+          "Gross margin on subscription revenue",
+          "78.0%",
+          "68.5%",
+          "> 75.0%"
+        ],
+        [
+          "Sales & marketing expense (₹ cr)",
+          18.0,
+          22.5,
+          "-"
+        ],
+        [
+          "Net new ARR added in FY26 (₹ cr)",
+          20.0,
+          20.0,
+          "-"
+        ],
+        [
+          "Magic Number (Net New ARR / Prior Q S&M)",
+          1.11,
+          0.89,
+          "> 0.75"
+        ],
+        [
+          "Customer Acquisition Cost (CAC) per hospital",
+          "₹14.4 lakh",
+          "₹18.0 lakh",
+          "-"
+        ],
+        [
+          "Average ARR per hospital client",
+          "₹18.0 lakh",
+          "₹18.0 lakh",
+          "-"
+        ],
+        [
+          "CAC Payback period (months)",
+          "12.3 mos",
+          "17.5 mos",
+          "< 14.0 mos"
+        ],
+        [
+          "LTV / CAC ratio",
+          "4.8x",
+          "2.9x",
+          "> 3.5x"
+        ]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 3: Quality of Earnings (QoE) & EBITDA adjustments (FY26, ₹ cr)",
+      "columns": [
+        "Line item",
+        "Reported P&L",
+        "QoE Adjustment",
+        "Normalized EBITDA"
+      ],
+      "rows": [
+        [
+          "Revenue (ARR + Implementation)",
+          68.0,
+          -3.5,
+          64.5
+        ],
+        [
+          "COGS (hosting, cloud, onboarding support)",
+          -15.0,
+          -5.4,
+          -20.4
+        ],
+        [
+          "Gross Profit",
+          53.0,
+          -8.9,
+          44.1
+        ],
+        [
+          "Sales & Marketing",
+          -18.0,
+          -4.5,
+          -22.5
+        ],
+        [
+          "R&D (expensed)",
+          -14.0,
+          -6.8,
+          -20.8
+        ],
+        [
+          "G&A",
+          -8.0,
+          -1.2,
+          -9.2
+        ],
+        [
+          "EBITDA (reported vs normalized)",
+          13.0,
+          -21.4,
+          -8.4
+        ],
+        [
+          "Software development capex (capitalized R&D)",
+          6.8,
+          -6.8,
+          0.0
+        ]
+      ],
+      "unit": "₹ cr"
+    },
+    {
+      "title": "Exhibit 4: Customer concentration & Southeast Asia contract pipeline",
+      "columns": [
+        "Customer / Market",
+        "% of FY26 ARR",
+        "Contract renewal date",
+        "Payment terms & status"
+      ],
+      "rows": [
+        [
+          "Hospital Chain Alpha (India)",
+          "24.5%",
+          "September 2026",
+          "On time; negotiating 15% discount on renewal"
+        ],
+        [
+          "Hospital Chain Beta (Indonesia)",
+          "16.0%",
+          "March 2027",
+          "90-day DSO; pending data localization audit"
+        ],
+        [
+          "Hospital Chain Gamma (India)",
+          "11.5%",
+          "December 2026",
+          "Consolidated into larger healthcare group"
+        ],
+        [
+          "Top 3 Customer Concentration",
+          "52.0%",
+          "-",
+          "High single-point renewal vulnerability"
+        ],
+        [
+          "Remaining 65 hospital logos",
+          "48.0%",
+          "Staggered",
+          "Average contract duration = 2.2 years"
+        ]
+      ],
+      "unit": "% / mixed"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "Apex Growth Equity is evaluating a ₹120 crore Series B check into MedPulse. How would you structure this commercial and financial due diligence?",
+      "expect": "Candidate structures into 4 diligence pillars: (1) ARR quality and retention dynamics (NRR, churn, expansion), (2) Unit economics validity (true CAC payback and LTV/CAC), (3) Quality of Earnings (QoE adjustments, capitalized R&D, true cash EBITDA), and (4) Commercial risks (customer concentration, contract renewal cliff, regulatory compliance).",
+      "hint": "Make sure you separate reported SaaS metrics from adjusted cash realities."
+    },
+    {
+      "say": "Review Exhibit 1. What does the NRR trend tell you about the health of the core product?",
+      "reveal": "Exhibit 1: ARR waterfall and retention metrics (₹ cr unless stated)",
+      "expect": "Identifies that while NRR has improved from 90.0% to 95.5%, it remains below 100% (the institutional benchmark for enterprise B2B SaaS). Gross ARR churn is high at ₹8.4 cr (13.1% logo churn), meaning existing cohorts contract by 4.5% net each year. The business must constantly run on a treadmill of new customer acquisition to maintain headline growth.",
+      "hint": "Any NRR below 100% means existing cohorts shrink without new sales."
+    },
+    {
+      "say": "Look at Exhibit 3. Explain the Quality of Earnings (QoE) adjustments. What is the real cash EBITDA?",
+      "reveal": "Exhibit 3: Quality of Earnings (QoE) & EBITDA adjustments (FY26, ₹ cr)",
+      "expect": "Highlights that MedPulse reported ₹13.0 cr EBITDA, but aggressive accounting distorted the picture: (1) ₹6.8 cr of core software engineering maintenance was capitalized as intangible capex rather than expensed in R&D, (2) ₹5.4 cr of customer onboarding and tier-1 support was hidden in G&A/opex rather than COGS (diluting true gross margin from 78% to 68.5%), and (3) ₹4.5 cr of sales commissions were deferred. Normalized EBITDA is actually -₹8.4 crore (a massive ₹21.4 cr negative swing!).",
+      "hint": "Check capitalized R&D and misclassified support costs."
+    },
+    {
+      "say": "Review Exhibits 2 and 4. What are the key valuation and risk implications for Apex's ₹120 crore investment?",
+      "reveal": "Exhibit 4: Customer concentration & Southeast Asia contract pipeline",
+      "expect": "Identifies severe risks: (1) Top 3 customers account for 52.0% of ARR, with #1 negotiating a discount and #2 facing Indonesian data localization regulatory friction. (2) True CAC payback stretches from 12.3 to 17.5 months, and LTV/CAC drops from 4.8x to 2.9x (below the 3.5x hurdle). (3) At ₹480 cr pre-money on -₹8.4 cr normalized EBITDA and sub-100% NRR, 7.5x ARR is significantly overpriced.",
+      "hint": "Look at Top 3 customer concentration and adjusted CAC payback."
+    },
+    {
+      "say": "Deliver your final recommendation to the Apex Investment Committee.",
+      "expect": "Answer first: **Reject the investment at current terms (or conditionally renegotiate entry valuation down by 35-40%).** The business is burning cash (-₹8.4 cr normalized EBITDA vs ₹13 cr reported), NRR of 95.5% indicates leaky cohorts, 52% of ARR sits in 3 vulnerable clients, and true LTV/CAC is only 2.9x. The ₹480 crore pre-money valuation fails to clear Apex's 25% IRR hurdle.",
+      "hint": "Lead with 'Do not invest at current valuation', cite QoE EBITDA swing (-₹8.4 cr), and note customer concentration."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** Should Apex invest ₹120 crore in MedPulse at ₹480 crore pre-money valuation?\n\n1. **ARR Quality & NRR:** Headline ARR grew 45.5% to ₹64.0 cr, but NRR is sub-100% (95.5%) with 13.1% annual logo churn. Cohorts are contracting.\n2. **Quality of Earnings (QoE) Red Flags:** Reported EBITDA of +₹13.0 cr is an accounting fiction. Capitalized R&D (₹6.8 cr), customer support misclassification (₹5.4 cr COGS uplift), and sales commission normalization swing true EBITDA to **-₹8.4 crore**.\n3. **Unit Economics & Concentration:** Adjusted CAC payback is 17.5 months (vs 12.3 mos reported), LTV/CAC is 2.9x (below 3.5x hurdle), and Top 3 clients represent 52.0% of ARR with upcoming renewal cliffs.",
+    "math": [
+      {
+        "step": "Normalized FY26 EBITDA after QoE adjustments (₹ cr)",
+        "expr": "13.0 - 21.4",
+        "value": -8.4,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "Net Revenue Retention in FY26 (%)",
+        "expr": "(44.0 + 6.4 - 8.4) / 44.0 * 100",
+        "value": 95.45,
+        "unit": "%"
+      },
+      {
+        "step": "Diligence-adjusted LTV/CAC ratio (x)",
+        "expr": "round(0.685 / 0.236, 1)",
+        "value": 2.9,
+        "unit": "x"
+      },
+      {
+        "step": "Top 3 customer concentration (%)",
+        "expr": "24.5 + 16.0 + 11.5",
+        "value": 52.0,
+        "unit": "%"
+      }
+    ],
+    "recommendation": "**Answer first: Pass on the deal at current terms; do not issue term sheet at ₹480 crore pre-money.**\n- **Quality of Earnings deficit:** Real cash EBITDA is **-₹8.4 crore**, driven by aggressive capitalization of core R&D (₹6.8 cr) and support costs.\n- **Cohort leakage:** Sub-100% NRR (**95.5%**) and 13.1% logo churn force unsustainable sales treadmill.\n- **Concentration cliff:** **52.0%** of ARR rests in 3 hospital chains facing near-term renewal discounts and Indonesian data audits."
+  },
+  "scorecard": [
+    {
+      "criterion": "Commercial SaaS DD framework",
+      "weight": 25,
+      "excellent": "Comprehensive coverage of NRR, CAC payback, customer concentration, and QoE EBITDA adjustments.",
+      "poor": "Evaluates the company purely on headline revenue growth without auditing cash burn or retention."
+    },
+    {
+      "criterion": "Financial accounting & QoE rigor",
+      "weight": 25,
+      "excellent": "Correctly quantifies the ₹21.4 cr negative EBITDA bridge, identifying capitalized software and support COGS.",
+      "poor": "Accepts reported EBITDA of ₹13.0 crore at face value."
+    },
+    {
+      "criterion": "Unit economics & retention insight",
+      "weight": 25,
+      "excellent": "Recognizes that sub-100% NRR indicates product-market fit friction in enterprise healthcare.",
+      "poor": "Misinterprets 95.5% NRR as strong retention."
+    },
+    {
+      "criterion": "Decisive investment thesis",
+      "weight": 25,
+      "excellent": "Clear 'Pass or Renegotiate' recommendation supported by quantitative IRR and valuation benchmarks.",
+      "poor": "Vague recommendation that avoids taking an investment stance."
+    }
+  ]
+}

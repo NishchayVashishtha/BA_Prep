@@ -1,0 +1,696 @@
+{
+  "lesson": "m11-internship-cgpa-cs-finance",
+  "module": "m11",
+  "practice": [
+    {
+      "id": "m11-internship-cgpa-cs-finance-p01",
+      "module": "m11",
+      "topic": "transition-pitch",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the most compelling way for a Computer Science graduate to answer 'Why do you want to switch from CS to Corporate Finance?'",
+      "options": [
+        "Explain that engineering provided strong quantitative modeling and algorithmic discipline, but your true interest lies in applying analytical rigor to commercial strategy, capital allocation, and business valuation",
+        "State that software engineering jobs are too difficult and you want an easier career",
+        "Say that your parents forced you to apply to finance companies",
+        "Claim that you have completely forgotten all computer programming"
+      ],
+      "correctIndex": 0,
+      "hint": "Highlight quantitative discipline applied to commercial decision-making.",
+      "solutionSteps": [
+        "Frame your engineering background as a competitive advantage.",
+        "Highlight how algorithmic thinking directly accelerates financial modeling and due diligence."
+      ],
+      "commonMistake": "Disparaging software engineering or sounding uncommitted.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "pitch",
+        "why-finance"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p02",
+      "module": "m11",
+      "topic": "acp-framework",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the A-C-P framework for defending an academic CGPA gap, what does the 'P' stand for?",
+      "options": [
+        "Pivot (directing attention to demonstrable recent achievements, self-study, and practical finance models)",
+        "Panic (apologizing repeatedly)",
+        "Prosecute (blaming the university professors)",
+        "Postpone (refusing to answer)"
+      ],
+      "correctIndex": 0,
+      "hint": "Pivot to current strengths and finance self-study.",
+      "solutionSteps": [
+        "A-C-P = Acknowledge, Contextualize, Pivot.",
+        "Pivot bridges the conversation from past academic grades to active financial competence."
+      ],
+      "commonMistake": "Getting stuck in endless explanations of past low grades.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "acp",
+        "interview-technique"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p03",
+      "module": "m11",
+      "topic": "technical-leverage",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How does proficiency in SQL and Python directly benefit an analyst at Preferred Square?",
+      "options": [
+        "It allows the analyst to clean, transform, and analyze massive customer transaction datasets during commercial due diligence much faster than manual Excel",
+        "It allows the analyst to repair office computer printers",
+        "It eliminates the need to build any PowerPoint slides",
+        "It automatically guarantees higher stock returns"
+      ],
+      "correctIndex": 0,
+      "hint": "High-speed data transformation of large deal datasets.",
+      "solutionSteps": [
+        "M&A due diligence often involves millions of raw sales transaction records.",
+        "SQL and Python extract cohort retention and margin trends in minutes."
+      ],
+      "commonMistake": "Viewing programming as unrelated to financial consulting.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "sql",
+        "python-finance"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p04",
+      "module": "m11",
+      "topic": "cgpa-math",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A student had a CGPA of 6.5 across the first 4 semesters (total 80 credits). In the final 2 semesters (40 credits), they scored a 9.0 GPA. What is their final cumulative CGPA across all 120 credits (rounded to 2 decimal places)?",
+      "answer": 7.33,
+      "check": "round(float((6.5 * 80 + 9.0 * 40) / 120), 2)",
+      "unit": "CGPA",
+      "tolerance": 0.01,
+      "hint": "Weighted average: (6.5*80 + 9.0*40) / 120.",
+      "solutionSteps": [
+        "Total grade points = (6.5 * 80) + (9.0 * 40) = 520 + 360 = 880.",
+        "Weighted CGPA = 880 / 120 = 7.333... approx 7.33."
+      ],
+      "commonMistake": "Taking simple average of 6.5 and 9.0 without weighting by credits.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "cgpa-calc",
+        "math"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p05",
+      "module": "m11",
+      "topic": "internship-reframing",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How should an engineering candidate describe a database internship on a consulting resume?",
+      "options": [
+        "Focus on the business outcomes: data volume handled, latency reduction, user retention insights, and decision support generated",
+        "List every single line of syntax written in C++",
+        "Complain about how boring database maintenance was",
+        "Delete the internship completely because it wasn't in an investment bank"
+      ],
+      "correctIndex": 0,
+      "hint": "Highlight commercial impact and data scale.",
+      "solutionSteps": [
+        "Consulting interviewers care about business impact and data scale.",
+        "Describing technical projects in terms of throughput, efficiency, and metrics resonates strongly."
+      ],
+      "commonMistake": "Focusing purely on programming syntax rather than business impact.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "resume",
+        "reframing"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p06",
+      "module": "m11",
+      "topic": "finance-proof",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the single best proof an engineering student can provide to show genuine commitment to corporate finance?",
+      "options": [
+        "Walking the interviewer through an independently built, dynamic three-statement DCF model of an actual listed Indian company",
+        "Saying that they watch business news on television every evening",
+        "Showing a certificate of attendance from a 1-hour free webinar",
+        "Claiming they have read the entire Wall Street Journal"
+      ],
+      "correctIndex": 0,
+      "hint": "A tangible, self-built financial model is irrefutable proof.",
+      "solutionSteps": [
+        "Building a functional three-statement DCF model demonstrates active self-study.",
+        "It proves you understand accounting mechanics, balance sheet balancing, and valuation."
+      ],
+      "commonMistake": "Relying on passive claims like 'I follow the stock market' without modeling proof.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "proof-of-work",
+        "modeling"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p07",
+      "module": "m11",
+      "topic": "nopat-calc",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An operating company has EBIT of \u20b9200 Crore and a corporate tax rate of 25%. What is its Net Operating Profit After Tax (NOPAT in \u20b9 Crore)?",
+      "answer": 150.0,
+      "check": "float(200 * (1 - 0.25))",
+      "unit": "\u20b9 Crore",
+      "tolerance": 0.01,
+      "hint": "NOPAT = EBIT * (1 - t).",
+      "solutionSteps": [
+        "NOPAT = EBIT * (1 - Tax Rate).",
+        "NOPAT = 200 * (1 - 0.25) = 200 * 0.75 = \u20b9150.0 Crore."
+      ],
+      "commonMistake": "Adding tax instead of subtracting.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "nopat",
+        "dcf-math"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p08",
+      "module": "m11",
+      "topic": "skepticism-handling",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If an interviewer asks: 'Won't you leave us as soon as an IT services or big tech software role opens up?', how should you respond?",
+      "options": [
+        "Emphasize that you deliberately chose not to apply to pure coding roles because your career goal is corporate strategy and financial advisory, backed by your targeted finance coursework and modeling preparation",
+        "Say that tech companies pay too much so you might leave",
+        "Get offended and demand to speak to the managing partner",
+        "Promise that you will sign a 10-year legal bond on the spot"
+      ],
+      "correctIndex": 0,
+      "hint": "Reiterate deliberate, proactive career alignment backed by evidence.",
+      "solutionSteps": [
+        "The interviewer tests your commitment to the advisory profession.",
+        "Citing your proactive choice to prepare for finance over software proves long-term intent."
+      ],
+      "commonMistake": "Treating the question as a personal insult rather than a standard due diligence check.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "retention",
+        "commitment"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p09",
+      "module": "m11",
+      "topic": "excel-engineering",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How does an engineering background help in building error-free financial spreadsheets?",
+      "options": [
+        "Engineers are trained in modular architecture, edge-case testing, avoiding circular references, and strict input-calculation-output separation",
+        "Engineers can solder broken computer wires",
+        "Engineers are exempt from checking spreadsheet math",
+        "Excel was programmed exclusively for civil engineers"
+      ],
+      "correctIndex": 0,
+      "hint": "Modular architecture and rigorous edge-case testing.",
+      "solutionSteps": [
+        "Software engineering principles (modularity, DRY, unit testing) map directly to financial modeling.",
+        "It results in cleaner formula design, dynamic switches, and fewer hardcoded errors."
+      ],
+      "commonMistake": "Viewing financial modeling as completely disconnected from software architecture.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "modularity",
+        "excel-design"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p10",
+      "module": "m11",
+      "topic": "automation-time-calc",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An analyst automates a weekly reporting task using a Python script. Manual execution took 4.0 hours every week. The automated script runs in 0.5 hours. Over 50 working weeks in a year, how many hours of analyst time are saved?",
+      "answer": 175.0,
+      "check": "float((4.0 - 0.5) * 50)",
+      "unit": "hours",
+      "tolerance": 0.01,
+      "hint": "(4.0 - 0.5) * 50 = 3.5 * 50.",
+      "solutionSteps": [
+        "Hours saved per week = 4.0 - 0.5 = 3.5 hours.",
+        "Total annual savings = 3.5 * 50 = 175.0 hours."
+      ],
+      "commonMistake": "Multiplying 4.0 by 50 without subtracting the script run time.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "automation",
+        "efficiency"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p11",
+      "module": "m11",
+      "topic": "cfa-positioning",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If an engineering student has prepared for CFA Level 1, how should this be highlighted in an interview?",
+      "options": [
+        "As evidence of disciplined self-directed mastery of financial reporting, corporate finance, equity valuation, and fixed income concepts",
+        "As proof that they are smarter than all chartered accountants",
+        "As a demand for a higher entry-level salary",
+        "It should be hidden because it is not an engineering subject"
+      ],
+      "correctIndex": 0,
+      "hint": "Demonstrates self-directed discipline and formal finance literacy.",
+      "solutionSteps": [
+        "CFA preparation proves serious commitment and mastery of institutional terminology.",
+        "It bridges the academic credential gap between engineering and finance degrees."
+      ],
+      "commonMistake": "Boasting arrogantly about certifications rather than highlighting knowledge gained.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "cfa",
+        "credentials"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p12",
+      "module": "m11",
+      "topic": "fcff-calc",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Calculate Free Cash Flow to Firm (FCFF in \u20b9 Crore): NOPAT = \u20b9120 Cr, Depreciation = \u20b930 Cr, Capital Expenditures = \u20b945 Cr, Increase in Net Working Capital = \u20b915 Cr.",
+      "answer": 90.0,
+      "check": "float(120 + 30 - 45 - 15)",
+      "unit": "\u20b9 Crore",
+      "tolerance": 0.01,
+      "hint": "FCFF = NOPAT + D&A - Capex - Delta NWC.",
+      "solutionSteps": [
+        "FCFF = 120 + 30 - 45 - 15.",
+        "FCFF = 150 - 60 = \u20b990.0 Crore."
+      ],
+      "commonMistake": "Adding Capex and subtracting Depreciation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "fcff",
+        "valuation-math"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p13",
+      "module": "m11",
+      "topic": "academic-honesty",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What happens if a candidate lies about their CGPA or past backlogs during an interview?",
+      "options": [
+        "Background verification (BGV) will uncover the discrepancy from university transcripts, resulting in immediate offer rescission and placement blacklisting",
+        "The company will forgive the lie if the candidate models well in Excel",
+        "Nothing, CGPA is never verified after hiring",
+        "The candidate is given an extra bonus"
+      ],
+      "correctIndex": 0,
+      "hint": "Background verification checks transcripts with 100% precision.",
+      "solutionSteps": [
+        "Institutional employers conduct rigorous third-party background checks.",
+        "Falsifying academic records leads to immediate termination and permanent blacklisting."
+      ],
+      "commonMistake": "Thinking academic records are not verified against official university transcripts.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "bgv",
+        "integrity"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p14",
+      "module": "m11",
+      "topic": "coding-value-prop",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which statement best summarizes the true value of an engineering analyst in a consulting team?",
+      "options": [
+        "They bridge the gap between technical data engineering and commercial strategic insight, executing complex quantitative models with speed and precision",
+        "They replace all other consultants and work alone",
+        "They only format PowerPoint slides",
+        "They manage the office cafeteria"
+      ],
+      "correctIndex": 0,
+      "hint": "Bridging technical data rigor with strategic commercial insight.",
+      "solutionSteps": [
+        "Engineering analysts excel at data manipulation, edge-case analysis, and structured problem solving.",
+        "They translate technical data into actionable boardroom recommendations."
+      ],
+      "commonMistake": "Viewing engineering skills as purely administrative or unrelated to strategy.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "value-proposition",
+        "analyst-role"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-p15",
+      "module": "m11",
+      "topic": "learning-curve",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How can an engineering graduate prove they can master accounting terminology quickly?",
+      "options": [
+        "By accurately explaining core three-statement linkage mechanisms (e.g., how a \u20b910 depreciation hike flows through P&L, Cash Flow, and Balance Sheet)",
+        "By claiming they have a photographic memory",
+        "By stating that accounting is just common sense",
+        "By showing high school mathematics awards"
+      ],
+      "correctIndex": 0,
+      "hint": "Demonstrating three-statement financial statement integration.",
+      "solutionSteps": [
+        "Walking through three-statement accounting mechanics proves practical financial literacy.",
+        "It shows you have already mastered the foundational language of business."
+      ],
+      "commonMistake": "Dismissing accounting as trivial without knowing how three statements link.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "accounting-linkage",
+        "fluency"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m11-internship-cgpa-cs-finance-q01",
+      "module": "m11",
+      "topic": "transition-core",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary narrative anchor when transitioning from engineering to corporate finance?",
+      "options": [
+        "Leveraging quantitative modeling and algorithmic problem-solving to drive strategic business decisions",
+        "Fleeing from difficult software programming",
+        "Looking for shorter working hours",
+        "Applying randomly to all campus companies"
+      ],
+      "correctIndex": 0,
+      "hint": "Quantitative problem-solving applied to business strategy.",
+      "solutionSteps": [
+        "Position technical training as a foundational strength.",
+        "Demonstrate deliberate intent to apply math to commercial valuation."
+      ],
+      "commonMistake": "Framing the transition as running away from software.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "transition",
+        "core-concept"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-q02",
+      "module": "m11",
+      "topic": "acp-meaning",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does the 'A' in the ACP framework stand for?",
+      "options": [
+        "Acknowledge the gap or dip with complete honesty and maturity",
+        "Argue with the interviewer",
+        "Avoid the topic entirely",
+        "Ask for a higher salary"
+      ],
+      "correctIndex": 0,
+      "hint": "Acknowledge the gap with maturity.",
+      "solutionSteps": [
+        "Acknowledge: take ownership of your academic record without making excuses.",
+        "Contextualize and Pivot follow immediately."
+      ],
+      "commonMistake": "Denying that a 6.2 GPA is a dip.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "acp",
+        "integrity"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-q03",
+      "module": "m11",
+      "topic": "nopat-formula",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the formula for Net Operating Profit After Tax (NOPAT)?",
+      "options": [
+        "EBIT * (1 - Tax Rate)",
+        "EBITDA + Interest Expense",
+        "Revenue - Dividends",
+        "Gross Profit / Total Debt"
+      ],
+      "correctIndex": 0,
+      "hint": "EBIT * (1 - t).",
+      "solutionSteps": [
+        "NOPAT measures unlevered operating profit after tax.",
+        "Formula: EBIT * (1 - Tax Rate)."
+      ],
+      "commonMistake": "Using EBITDA instead of EBIT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "nopat",
+        "formula"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-q04",
+      "module": "m11",
+      "topic": "python-usecase",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In commercial due diligence, when is Python superior to Excel?",
+      "options": [
+        "When handling millions of raw transaction rows, scraping regulatory filings, or performing complex cohort analysis that crashes spreadsheets",
+        "For printing paper contracts",
+        "For typing business emails",
+        "When calculating 2 + 2"
+      ],
+      "correctIndex": 0,
+      "hint": "Handling large-scale datasets beyond Excel's 1-million-row limit.",
+      "solutionSteps": [
+        "Excel struggles with datasets exceeding several hundred thousand rows.",
+        "Python handles multi-gigabyte transaction logs effortlessly."
+      ],
+      "commonMistake": "Using Python for simple 10-line models where Excel is faster.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "python",
+        "scale"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-q05",
+      "module": "m11",
+      "topic": "bgv-process",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What documentation do institutional consulting firms inspect during background verification (BGV)?",
+      "options": [
+        "Official consolidated university transcripts, degree certificates, government ID, and past employer verification letters",
+        "Personal social media posts only",
+        "High school art drawings",
+        "Photographs of personal pets"
+      ],
+      "correctIndex": 0,
+      "hint": "Official transcripts, degree certificates, and employment records.",
+      "solutionSteps": [
+        "BGV verifies educational and employment authenticity directly with institutions.",
+        "Honesty on your resume is mandatory."
+      ],
+      "commonMistake": "Believing BGV is only a quick glance at a resume PDF.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "bgv",
+        "verification"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-q06",
+      "module": "m11",
+      "topic": "fcff-formula",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following represents the correct formula for Free Cash Flow to Firm (FCFF)?",
+      "options": [
+        "NOPAT + Depreciation - Capex - Change in Non-Cash Working Capital",
+        "Net Income + Dividends - Total Debt",
+        "Revenue - Cost of Goods Sold",
+        "Operating Cash Flow + Cash from Financing"
+      ],
+      "correctIndex": 0,
+      "hint": "NOPAT + D&A - Capex - Delta NWC.",
+      "solutionSteps": [
+        "FCFF represents cash available to all capital providers.",
+        "Formula = NOPAT + D&A - Capex - Delta NWC."
+      ],
+      "commonMistake": "Adding Capex and subtracting D&A.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "fcff",
+        "formula"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-q07",
+      "module": "m11",
+      "topic": "cgpa-narrative",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does an upward GPA trajectory (e.g., Year 1: 6.8 -> Year 4: 8.6) indicate to an employer?",
+      "options": [
+        "Resilience, increasing maturity, disciplined work ethic, and ability to overcome initial setbacks",
+        "That university exams became easier",
+        "That the student stopped studying",
+        "That the student bribed professors"
+      ],
+      "correctIndex": 0,
+      "hint": "Shows resilience and compounding maturity.",
+      "solutionSteps": [
+        "Upward academic trajectories demonstrate growth mindset and discipline.",
+        "Employers value candidates who improve under pressure."
+      ],
+      "commonMistake": "Assuming an initial low GPA ruins your entire career permanently.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "trajectory",
+        "growth-mindset"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-q08",
+      "module": "m11",
+      "topic": "commercial-mindset",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary danger when an engineer describes an internship project in a consulting interview?",
+      "options": [
+        "Getting lost in technical programming architecture while failing to explain the business problem, commercial impact, and metrics improved",
+        "Speaking too politely",
+        "Using accurate numbers",
+        "Mentioning that they worked in a team"
+      ],
+      "correctIndex": 0,
+      "hint": "Over-focusing on code syntax while ignoring business outcomes.",
+      "solutionSteps": [
+        "Consultants care about business outcomes and decision support.",
+        "Always link code and data engineering to commercial impact."
+      ],
+      "commonMistake": "Describing internal code loops rather than customer metrics.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "communication",
+        "commercial-focus"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-q09",
+      "module": "m11",
+      "topic": "three-statement-link",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If depreciation increases by \u20b910 (assuming a 20% tax rate), what is the immediate net impact on Cash Flow at the bottom of the Cash Flow Statement?",
+      "options": [
+        "Cash increases by \u20b92.0 (due to \u20b92.0 tax shield: -\u20b910 pre-tax, +\u20b98 net income, +\u20b910 non-cash add-back)",
+        "Cash decreases by \u20b910.0",
+        "Cash increases by \u20b9100.0",
+        "Zero impact on cash"
+      ],
+      "correctIndex": 0,
+      "hint": "Depreciation provides a tax shield: Delta Cash = Delta Dep * Tax Rate.",
+      "solutionSteps": [
+        "Operating profit drops by \u20b910 -> Tax drops by \u20b910 * 0.20 = \u20b92 -> Net income drops by \u20b98.",
+        "In Cash Flow Statement, add back non-cash depreciation: -\u20b98 + \u20b910 = +\u20b92.0 cash increase."
+      ],
+      "commonMistake": "Thinking depreciation reduces cash flow because it is an expense.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "depreciation",
+        "tax-shield"
+      ]
+    },
+    {
+      "id": "m11-internship-cgpa-cs-finance-q10",
+      "module": "m11",
+      "topic": "curiosity-drive",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why do consulting firms actively seek out candidates with non-traditional engineering backgrounds?",
+      "options": [
+        "Because complex client business problems require diverse analytical perspectives, structured quantitative rigor, and technical adaptability",
+        "Because business majors refuse to use computers",
+        "Because engineering graduates are cheaper to hire",
+        "To fulfill mandatory engineering quotas"
+      ],
+      "correctIndex": 0,
+      "hint": "Diverse analytical perspectives and quantitative rigor.",
+      "solutionSteps": [
+        "Engineering training provides structured problem-solving and technical comfort.",
+        "Combined with commercial acumen, it produces exceptionally productive analysts."
+      ],
+      "commonMistake": "Thinking consulting firms only hire traditional commerce graduates.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "diversity",
+        "consulting-talent"
+      ]
+    }
+  ]
+}

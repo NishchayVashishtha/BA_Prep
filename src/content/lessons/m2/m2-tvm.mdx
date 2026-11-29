@@ -17,7 +17,7 @@ summary: Money today is worth more than the same money later, and every DCF, loa
 - ₹ 100 today is worth more than ₹ 100 next year because you can invest it (opportunity cost), inflation shrinks its buying power, and the future promise may not be paid (risk).
 - Future value: $FV = PV(1+r)^n$. Present value is the reverse: $PV = \dfrac{FV}{(1+r)^n}$.
 - Effective annual rate: $EAR = \left(1+\dfrac{r}{m}\right)^m - 1$, where $m$ is compounding periods per year. More frequent compounding means a higher EAR.
-- Rule of 72: years to double is roughly $72 / \text{rate in percent}$.
+- Rule of 72: years to double is roughly $72 / rate in percent$.
 - Ordinary annuity: $PV = C \cdot \dfrac{1-(1+r)^{-n}}{r}$. Annuity due (payments at the start of each period) is the same value times $(1+r)$.
 - Growing perpetuity: $PV = \dfrac{C_1}{r-g}$, valid only when $g \lt r$.
 - Project rules: accept if NPV is greater than 0; IRR is the rate that makes NPV exactly 0; payback ignores both time value and cash after the cut-off.
@@ -89,7 +89,7 @@ A 12% loan compounded monthly costs you 12.68% a year, not 12%. Comparing a 12% 
 
 ### Rule of 72
 
-Money doubles when $(1+r)^n = 2$, so $n = \ln 2 / \ln(1+r)$. For small rates, $\ln(1+r)$ is close to $r$ and $\ln 2$ is about 0.693, so $n$ is about $69.3 / (\text{rate in \%})$. The number 72 is used because it has many small divisors and is close enough for rates between 6% and 10%. At 8%, the rule says 9 years; the exact answer is 9.006 years.
+Money doubles when $(1+r)^n = 2$, so $n = \ln 2 / \ln(1+r)$. For small rates, $\ln(1+r)$ is close to $r$ and $\ln 2$ is about 0.693, so $n$ is about $69.3 / (rate in \%)$. The number 72 is used because it has many small divisors and is close enough for rates between 6% and 10%. At 8%, the rule says 9 years; the exact answer is 9.006 years.
 
 ### Ordinary annuity: derivation
 

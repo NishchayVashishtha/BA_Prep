@@ -15,10 +15,10 @@ summary: Master the three pricing logics (cost-plus, competitor, EVC), break-eve
 <TLDR>
 
 - **The three pricing logics:**
-  1. **Cost-plus:** $\text{Price} = \text{Unit Cost} \times (1 + \text{Markup \%})$ — easy to calculate, but ignores customer willingness to pay and leaves profit on the table.
+  1. **Cost-plus:** $Price = Unit Cost \times (1 + Markup \%)$ — easy to calculate, but ignores customer willingness to pay and leaves profit on the table.
   2. **Competitor-based:** Indexing price at parity, premium, or discount against market benchmarks — prevents price wars, but surrenders pricing power.
-  3. **Value-based (EVC):** $\text{Price} = \text{Reference Value} + \text{Differentiation Value} - \text{Customer Incentive}$. Captures a fair share of the tangible economic surplus created for the customer.
-- **Economic Value to Customer (EVC):** $\text{EVC} = \text{Price of Next Best Alternative (NBA)} + \sum (\text{Positive Differentiation}) - \sum (\text{Negative Differentiation})$. Maximum willingness to pay is capped at EVC.
+  3. **Value-based (EVC):** $Price = Reference Value + Differentiation Value - Customer Incentive$. Captures a fair share of the tangible economic surplus created for the customer.
+- **Economic Value to Customer (EVC):** $EVC = Price of Next Best Alternative (NBA) + \sum (Positive Differentiation) - \sum (Negative Differentiation)$. Maximum willingness to pay is capped at EVC.
 - **Break-even volume change formula:**
   $$\%\Delta Q_{BE} = -\frac{\%\Delta P}{CM\%_0 + \%\Delta P} = -\frac{\Delta P}{\text{New Unit Contribution}}$$
   A company with a 40% contribution margin raising price by 10% can tolerate up to a 20% drop in volume before total contribution falls.
@@ -202,10 +202,10 @@ Calculate the total Economic Value to Customer (EVC) in ₹ lakh. If Pragati pri
 **Solution:**
 
 1. **Quantify lifecycle differentiation values (5-year horizon):**
-   - Power savings: $15,000\text{ kWh} \times ₹8/\text{kWh} \times 5\text{ years} = ₹6,00,000 = ₹6.0\text{ lakh}$.
-   - Downtime savings: $40\text{ hours} \times ₹2,500/\text{hour} \times 5\text{ years} = ₹5,00,000 = ₹5.0\text{ lakh}$.
-   - Incremental calibration cost: $₹20,000 \times 5\text{ years} = -₹1,00,000 = -₹1.0\text{ lakh}$.
-   - **Net positive differentiation value:** $6.0 + 5.0 - 1.0 = ₹10.0\text{ lakh}$.
+   - Power savings: $15,000 kWh \times ₹8/kWh \times 5 years = ₹6,00,000 = ₹6.0 lakh$.
+   - Downtime savings: $40 hours \times ₹2,500/hour \times 5 years = ₹5,00,000 = ₹5.0 lakh$.
+   - Incremental calibration cost: $₹20,000 \times 5 years = -₹1,00,000 = -₹1.0 lakh$.
+   - **Net positive differentiation value:** $6.0 + 5.0 - 1.0 = ₹10.0 lakh$.
 2. **Calculate total EVC:**
    $$\text{EVC} = \text{Reference Price} + \text{Net Differentiation} = 4.0 + 10.0 = ₹14.0\text{ lakh}$$
 3. **Calculate Pragati's value-share selling price (capturing 40% of differentiation):**
@@ -229,15 +229,15 @@ Calculate the total Economic Value to Customer (EVC) in ₹ lakh. If Pragati pri
    - Initial unit contribution: $CM_0 = 50 - 30 = ₹20$.
    - Contribution margin ratio: $CM\%_0 = 20 / 50 = 40\%$.
    - Price increase: $\Delta P = 55 - 50 = ₹5$ (or $+10\%$).
-   - New unit contribution: $CM_{\text{new}} = 55 - 30 = ₹25$.
+   - New unit contribution: $CM_{new} = 55 - 30 = ₹25$.
    - Break-even volume change formula:
      $$\%\Delta Q_{BE} = -\frac{\Delta P}{CM_{\text{new}}} = -\frac{5}{25} = -20.0\%$$
    Shakti Beverages can lose up to 20% of its volume (10 lakh bottles) and still make equal or greater contribution.
 2. **Calculate new total contribution with -12% volume drop:**
-   - Initial total contribution: $50\text{ lakh bottles} \times ₹20 = ₹1,000\text{ lakh} = ₹10.0\text{ crore}$.
-   - New volume: $50 \times (1 - 0.12) = 44\text{ lakh bottles}$.
-   - New total contribution: $44\text{ lakh} \times ₹25 = ₹1,100\text{ lakh} = ₹11.0\text{ crore}$.
-   - Net profit increase: $₹11.0 - ₹10.0 = +₹1.0\text{ crore}$ (+10% contribution growth).
+   - Initial total contribution: $50 lakh bottles \times ₹20 = ₹1,000 lakh = ₹10.0 crore$.
+   - New volume: $50 \times (1 - 0.12) = 44 lakh bottles$.
+   - New total contribution: $44 lakh \times ₹25 = ₹1,100 lakh = ₹11.0 crore$.
+   - Net profit increase: $₹11.0 - ₹10.0 = +₹1.0 crore$ (+10% contribution growth).
 
 <Result expr="round(- (5.0 / (20.0 + 5.0)) * 100, 2)" value={-20.0} unit="%" />
 <Result expr="round((50 * (1 - 0.12) * (55 - 30)) / 100, 2)" value={11.0} unit="₹ cr" />
@@ -256,16 +256,16 @@ The board approves a 15% price hike, raising annual subscription fees from ₹8.
 **Solution:**
 
 1. **Current baseline economics:**
-   - ARR: $1,000 \times ₹8.0\text{ lakh} = ₹80.0\text{ cr}$.
-   - Variable costs: $1,000 \times ₹1.6\text{ lakh} = ₹16.0\text{ cr}$.
-   - Contribution: $80.0 - 16.0 = ₹64.0\text{ cr}$.
-   - EBITDA: $64.0 - 40.0\text{ fixed} = ₹24.0\text{ cr}$.
+   - ARR: $1,000 \times ₹8.0 lakh = ₹80.0 cr$.
+   - Variable costs: $1,000 \times ₹1.6 lakh = ₹16.0 cr$.
+   - Contribution: $80.0 - 16.0 = ₹64.0 cr$.
+   - EBITDA: $64.0 - 40.0 fixed = ₹24.0 cr$.
 2. **Post-price hike economics with 8% churn:**
-   - Remaining clients: $1,000 \times (1 - 0.08) = 920\text{ clients}$.
-   - New price per client: $₹8.0 \times 1.15 = ₹9.2\text{ lakh}$.
-   - New ARR: $920 \times ₹9.2\text{ lakh} = ₹8,464\text{ lakh} = ₹84.64\text{ cr}$.
-   - New variable costs: $920 \times ₹1.6\text{ lakh} = ₹1,472\text{ lakh} = ₹14.72\text{ cr}$.
-   - New gross contribution: $84.64 - 14.72 = ₹69.92\text{ cr}$.
+   - Remaining clients: $1,000 \times (1 - 0.08) = 920 clients$.
+   - New price per client: $₹8.0 \times 1.15 = ₹9.2 lakh$.
+   - New ARR: $920 \times ₹9.2 lakh = ₹8,464 lakh = ₹84.64 cr$.
+   - New variable costs: $920 \times ₹1.6 lakh = ₹1,472 lakh = ₹14.72 cr$.
+   - New gross contribution: $84.64 - 14.72 = ₹69.92 cr$.
    - Fixed costs: ₹40.0 crore (unchanged).
 3. **New EBITDA:**
    $$\text{New EBITDA} = 69.92 - 40.0 = ₹29.92\text{ crore}$$
@@ -338,9 +338,9 @@ High-scoring candidates follow the **Answer-First Growth Pyramid**:
 1. **Restate the objective with absolute quantification:**
    *"A 20% top-line growth on ₹200 crore implies delivering ₹40 crore in incremental revenue. To deliver this with high certainty, I structure this across three prioritized levers spanning the Ansoff Matrix."*
 2. **Present the core thesis across 2–3 quantified pillars:**
-   - *Pillar 1: Pricing and mix optimization (Existing products, Existing markets):* Selective 4% price increase on inelastic core SKUs and pack-mix shift to family packs $\rightarrow ₹10\text{ cr}$.
-   - *Pillar 2: Geographic retail expansion (Existing products, New markets):* Rolling out 15 company-owned stores in underserved Tier-2 clusters $\rightarrow ₹18\text{ cr}$.
-   - *Pillar 3: Category adjacencies (New products, Existing markets):* Introducing high-margin accessories across flagship doors $\rightarrow ₹12\text{ cr}$.
+   - *Pillar 1: Pricing and mix optimization (Existing products, Existing markets):* Selective 4% price increase on inelastic core SKUs and pack-mix shift to family packs $\rightarrow ₹10 cr$.
+   - *Pillar 2: Geographic retail expansion (Existing products, New markets):* Rolling out 15 company-owned stores in underserved Tier-2 clusters $\rightarrow ₹18 cr$.
+   - *Pillar 3: Category adjacencies (New products, Existing markets):* Introducing high-margin accessories across flagship doors $\rightarrow ₹12 cr$.
 3. **Acknowledge critical risks and governance:**
    *"The primary execution risk is store rollout delays and localized competitor discounting. We mitigate this by establishing a weekly store pipeline tracker and running pricing pilots before nationwide rollout."*
 4. **Close with 30-day next steps:**

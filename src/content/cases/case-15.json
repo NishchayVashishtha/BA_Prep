@@ -1,0 +1,320 @@
+{
+  "id": "case-15",
+  "title": "Private equity growth buyout of an Indian sterile injectables CDMO",
+  "type": "valuation",
+  "priority": "P0",
+  "difficulty": "hard",
+  "estimatedMinutes": 20,
+  "days": [
+    11
+  ],
+  "prompt": "## Client situation\n\n**TrueNorth Healthcare Partners** is evaluating the **100% buyout of SteriCare Formulations Ltd** (fictional), a Gujarat-based contract development and manufacturing organization (CDMO) specializing in sterile injectables, lyophilized vials, and pre-filled syringes (PFS) for US FDA and EU-regulated generic pharmaceutical markets.\n\nSteriCare generated **₹420 crore Revenue** and **₹105 crore EBITDA (25.0% margin)** in FY26. The sellers are demanding an **Enterprise Value of ₹1,470 crore** (14.0x EV/EBITDA). TrueNorth plans to finance the transaction with **₹630 crore senior secured debt (6.0x EBITDA leverage)** and **₹840 crore sponsor equity**.\n\n## The question\n\n**Does SteriCare justify a 14.0x EV/EBITDA acquisition multiple? Evaluate TrueNorth's 5-year returns (target 22.0% Equity IRR and 2.7x MoIC), debt serviceability, capacity expansion capex, and FDA regulatory compliance risks.**\n\n- Exhibit 1: 5-year operational forecast & capacity utilization\n- Exhibit 2: CDMO peer valuation & trading multiples (US/EU vs Indian peers)\n- Exhibit 3: LBO debt financing terms, repayment waterfall, and cash sweeps\n- Exhibit 4: US FDA inspection history (Form 483 observations and remediation capex)\n\nDeliver your valuation assessment and LBO underwriting verdict.",
+  "data": [
+    {
+      "title": "Exhibit 1: 5-year financial forecast & capacity expansion (FY26–FY31, ₹ cr)",
+      "columns": [
+        "Financial Line item (₹ cr)",
+        "FY26 (Base)",
+        "FY27",
+        "FY28",
+        "FY29",
+        "FY30",
+        "FY31 (Exit)"
+      ],
+      "rows": [
+        [
+          "Revenue",
+          420.0,
+          495.0,
+          580.0,
+          680.0,
+          790.0,
+          910.0
+        ],
+        [
+          "Revenue growth (%)",
+          "-",
+          "17.9%",
+          "17.2%",
+          "17.2%",
+          "16.2%",
+          "15.2%"
+        ],
+        [
+          "EBITDA",
+          105.0,
+          128.7,
+          156.6,
+          190.4,
+          225.2,
+          263.9
+        ],
+        [
+          "EBITDA margin (%)",
+          "25.0%",
+          "26.0%",
+          "27.0%",
+          "28.0%",
+          "28.5%",
+          "29.0%"
+        ],
+        [
+          "Depreciation & Amortization",
+          -24.0,
+          -28.0,
+          -34.0,
+          -40.0,
+          -45.0,
+          -50.0
+        ],
+        [
+          "Maintenance capex",
+          -15.0,
+          -18.0,
+          -20.0,
+          -22.0,
+          -25.0,
+          -28.0
+        ],
+        [
+          "Growth capex (PFS Line 3)",
+          0.0,
+          -65.0,
+          -40.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          "Vial capacity utilization (%)",
+          "84.0%",
+          "88.0%",
+          "92.0%",
+          "75.0% (Post-exp)",
+          "82.0%",
+          "89.0%"
+        ]
+      ],
+      "unit": "₹ cr / %"
+    },
+    {
+      "title": "Exhibit 2: Public CDMO comparables and transaction multiples",
+      "columns": [
+        "Peer Company",
+        "Geography",
+        "EBITDA Margin (%)",
+        "EV / FY26 EBITDA (x)",
+        "P/E Multiple (x)"
+      ],
+      "rows": [
+        [
+          "Gland Pharma Ltd",
+          "India / Global",
+          "28.5%",
+          "16.5x",
+          "24.0x"
+        ],
+        [
+          "Syngene International",
+          "India",
+          "29.0%",
+          "18.0x",
+          "27.5x"
+        ],
+        [
+          "Recipharm AB",
+          "Europe",
+          "22.0%",
+          "12.5x",
+          "19.0x"
+        ],
+        [
+          "Catalent Inc (Pre-buyout)",
+          "USA",
+          "21.5%",
+          "13.0x",
+          "21.0x"
+        ],
+        [
+          "Indian Sterile CDMO Median",
+          "India",
+          "26.5%",
+          "15.0x",
+          "22.5x"
+        ],
+        [
+          "SteriCare Transaction Multiple",
+          "India",
+          "25.0%",
+          "14.0x",
+          "20.5x"
+        ]
+      ],
+      "unit": "mixed"
+    },
+    {
+      "title": "Exhibit 3: Debt structure and credit parameters (₹ cr)",
+      "columns": [
+        "Facility",
+        "Amount (₹ cr)",
+        "Interest rate",
+        "Tenure & Amortization"
+      ],
+      "rows": [
+        [
+          "Senior Term Loan A",
+          380.0,
+          "9.5% p.a.",
+          "5-year quarterly amortizing (₹76.0 cr/year)"
+        ],
+        [
+          "Subordinated Mezzanine Debt",
+          250.0,
+          "12.5% p.a.",
+          "5-year bullet repayment (interest-only)"
+        ],
+        [
+          "Total Opening Debt",
+          630.0,
+          "10.69% blended",
+          "Opening Leverage = 6.00x EBITDA"
+        ],
+        [
+          "Opening Cash on Balance Sheet",
+          40.0,
+          "-",
+          "Minimum operating cash balance"
+        ],
+        [
+          "Opening Net Debt",
+          590.0,
+          "-",
+          "5.62x opening EBITDA"
+        ]
+      ],
+      "unit": "₹ cr / %"
+    },
+    {
+      "title": "Exhibit 4: Regulatory compliance & US FDA inspection log",
+      "columns": [
+        "Inspection Date",
+        "Facility",
+        "Outcome",
+        "Action & Remediation status"
+      ],
+      "rows": [
+        [
+          "November 2023",
+          "Ahmedabad Injectables Line 1",
+          "EIR (Zero 483)",
+          "Cleared without observation"
+        ],
+        [
+          "February 2025",
+          "Sanand Sterile PFS Line 2",
+          "Form 483 (3 observations)",
+          "Aseptic gowning protocol & smoke study airflow drift; remediation completed in July 2025"
+        ],
+        [
+          "Pending (Q3 FY27)",
+          "PFS Line 3 Greenfield",
+          "Pre-Approval Inspection (PAI)",
+          "Critical milestone for US commercial launch; failure delays ₹90 cr revenue by 12 months"
+        ]
+      ],
+      "unit": "mixed"
+    }
+  ],
+  "interviewerScript": [
+    {
+      "say": "TrueNorth is evaluating a 14.0x EV/EBITDA buyout of SteriCare. How would you structure this LBO and valuation assessment?",
+      "expect": "Structures into 4 key areas: (1) Valuation benchmark vs listed peers (Gland, Syngene, global medians), (2) LBO debt serviceability and cash flow deleveraging from 6.0x opening leverage, (3) 5-year returns model (IRR, MoIC at 13.0x-14.0x exit multiples), and (4) Operational/regulatory risk underwriting (FDA PAI approval on PFS Line 3).",
+      "hint": "Start with peer multiple benchmarking, then evaluate cash deleveraging."
+    },
+    {
+      "say": "Review Exhibit 2. Is 14.0x EV/EBITDA reasonable for SteriCare?",
+      "reveal": "Exhibit 2: Public CDMO comparables and transaction multiples",
+      "expect": "Identifies that 14.0x is at a modest discount to the Indian peer median (15.0x, Gland at 16.5x, Syngene at 18.0x) and in line with global peers (Recipharm 12.5x, Catalent 13.0x). Given SteriCare's 25.0% EBITDA margin and 17% growth, 14.0x is defensible if FDA compliance holds and PFS Line 3 expands margin toward 29%.",
+      "hint": "Compare 14.0x to Indian peers (15-18x) and global peers (12.5-13x)."
+    },
+    {
+      "say": "Review Exhibits 1 and 3. How does debt deleverage over the 5-year hold, and what is the closing net debt in FY31?",
+      "reveal": "Exhibit 1: 5-year financial forecast & capacity expansion (FY26–FY31, ₹ cr)",
+      "expect": "Calculates debt paydown: Term Loan A amortizes ₹76 cr/year across 5 years (₹380 cr total paid off). Mezzanine debt remains ₹250 cr bullet. Total debt drops from ₹630 cr to ₹250 cr. With cumulative free cash flow post-capex and interest accumulating approx ₹180 cr surplus cash, closing Net Debt drops to ~₹70.0 cr (0.27x FY31 EBITDA), representing massive balance sheet deleveraging from 5.62x to 0.27x.",
+      "hint": "Track Term Loan A amortization (₹76 cr x 5 years)."
+    },
+    {
+      "say": "Calculate the 5-year sponsor returns at an exit multiple of 13.0x FY31 EBITDA. Does it hit TrueNorth's 22% IRR / 2.7x MoIC target?",
+      "reveal": "Exhibit 3: Debt structure and credit parameters (₹ cr)",
+      "expect": "Computes exit EV at 13.0x × ₹263.9 cr FY31 EBITDA = ₹3,430.7 crore. Less closing Net Debt of ~₹70.0 cr = Exit Equity Value of **₹3,360.7 crore**. Sponsor equity invested was ₹840 crore. MoIC = 3,360.7 / 840 = **4.00x MoIC**! 5-year IRR = (4.00)^(1/5) - 1 = **31.95% IRR**, cleanly beating the 22% IRR and 2.7x MoIC target.",
+      "hint": "Exit EV = 13.0 x 263.9 cr; subtract ending net debt to get exit equity."
+    },
+    {
+      "say": "Deliver your final investment recommendation to the Investment Committee.",
+      "expect": "Answer first: **Approve the buyout of SteriCare at ₹1,470 crore EV.** At 14.0x EV/EBITDA, the transaction is priced below Indian peers (15.0x-18.0x). The 6.0x opening leverage is safely serviceable via ₹105-156 cr EBITDA, deleveraging to 0.27x Net Debt by Year 5. Under a conservative 13.0x exit multiple (1.0x multiple contraction), the deal delivers **31.95% Gross IRR and 4.0x MoIC**, far exceeding TrueNorth's 22% / 2.7x hurdle. Key closing condition: complete pre-closing mock FDA audit for PFS Line 3.",
+      "hint": "Lead with 'Approve buyout', state 31.9% IRR / 4.0x MoIC, and cite deleveraging from 6.0x to 0.27x."
+    }
+  ],
+  "modelSolution": {
+    "structure": "**Governing question:** Does SteriCare justify a ₹1,470 crore EV (14.0x EBITDA) buyout for TrueNorth?\n\n1. **Multiple Benchmarking:** 14.0x EV/EBITDA is at a discount to Indian sterile CDMO peers (median 15.0x, Gland Pharma 16.5x, Syngene 18.0x), reflecting fair pricing for 25% margin and 17% CAGR.\n2. **Deleveraging & Debt Service:** Opening debt of ₹630 cr (6.0x leverage) is de-risked by amortizing Term Loan A (₹76 cr/yr). Ending debt drops to ₹250 cr, and net debt drops to ₹70.0 cr (0.27x EBITDA).\n3. **Return Economics:** At 13.0x exit multiple (1.0x multiple contraction), FY31 EV is ₹3,430.7 cr, yielding ₹3,360.7 cr equity. On ₹840 cr sponsor equity, the deal generates **31.95% Gross IRR and 4.00x MoIC**, beating the 22% / 2.7x hurdle.",
+    "math": [
+      {
+        "step": "Opening Enterprise Value at 14.0x FY26 EBITDA (₹ cr)",
+        "expr": "14.0 * 105.0",
+        "value": 1470.0,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "FY31 Exit Enterprise Value at 13.0x EBITDA (₹ cr)",
+        "expr": "13.0 * 263.9",
+        "value": 3430.7,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "FY31 Exit Equity Value post ₹70.0 cr net debt (₹ cr)",
+        "expr": "3430.7 - 70.0",
+        "value": 3360.7,
+        "unit": "₹ cr"
+      },
+      {
+        "step": "5-year Sponsor MoIC (x)",
+        "expr": "3360.7 / 840.0",
+        "value": 4.0,
+        "unit": "x"
+      },
+      {
+        "step": "5-year Gross Sponsor IRR (%)",
+        "expr": "((3360.7 / 840.0) ** (1/5) - 1) * 100",
+        "value": 31.95,
+        "unit": "%"
+      }
+    ],
+    "recommendation": "**Answer first: Approve the 100% buyout of SteriCare Formulations at ₹1,470 crore EV.**\n- **Attractive entry multiple:** 14.0x EV/EBITDA is below Indian sterile peers (15.0x-18.0x).\n- **High return hurdle clearance:** Generates **31.95% Gross IRR and 4.00x MoIC** even with a 1.0x multiple contraction at exit (13.0x), handily beating the 22.0% / 2.7x target.\n- **Robust deleveraging:** Cash generation amortizes Term Loan A fully, reducing leverage from **6.00x to 0.27x**.\n- **Condition precedent:** Mandate third-party mock FDA audit and escrow ₹40 crore for PFS Line 3 PAI inspection readiness."
+  },
+  "scorecard": [
+    {
+      "criterion": "LBO structure & valuation benchmarking",
+      "weight": 25,
+      "excellent": "Benchmarks 14.0x against Indian and global CDMO peers and structures 6.0x debt leverage appropriately.",
+      "poor": "Evaluates valuation without peer context or ignores debt structure."
+    },
+    {
+      "criterion": "Cash flow deleveraging & debt service",
+      "weight": 25,
+      "excellent": "Accurately models Term Loan A amortization (₹76 cr/yr) and cash accumulation to 0.27x closing leverage.",
+      "poor": "Fails to track debt paydown or assumes debt remains constant."
+    },
+    {
+      "criterion": "Return math (IRR and MoIC)",
+      "weight": 25,
+      "excellent": "Flawlessly computes exit EV (₹3,430.7 cr), exit equity (₹3,360.7 cr), MoIC (4.0x), and IRR (31.95%).",
+      "poor": "Miscalculates exit equity value or fails to discount multiple."
+    },
+    {
+      "criterion": "Operational & regulatory risk underwriting",
+      "weight": 25,
+      "excellent": "Identifies FDA Pre-Approval Inspection (PAI) risk on PFS Line 3 and proposes escrow/mock audits.",
+      "poor": "Ignores FDA regulatory risks in sterile pharmaceuticals."
+    }
+  ]
+}

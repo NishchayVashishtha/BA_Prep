@@ -1,0 +1,202 @@
+---
+id: m12-mock-analysis-method
+module: m12
+title: "Mock Analysis: Topic, Time, Accuracy & What to Skip"
+priority: P0
+estMinutes: 25
+prerequisites: [m12-oa-strategy]
+days: [9]
+jd: "Implement post-mock diagnostic routines: three-lens error categorization, skip list generation, and Error Notebook systems"
+summary: "Systematic post-assessment diagnostic framework: evaluating accuracy by topic, time per question, and error taxonomy (concept gaps, careless calculation errors, and time-out traps). How to build an actionable skip list and prevent repeated failure modes."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Taking Mocks Without Analysis is Worthless:** Taking 10 mocks without deep post-test diagnosis merely cements bad habits. The real learning happens in the **60-minute post-mock diagnostic debrief**.
+- **The Three Diagnostic Lenses:**
+  1. **Accuracy by Topic:** Quantify percentage correct in Quant, DI, Accounting, Excel, and Reasoning.
+  2. **Time per Question:** Flag questions where you spent $>100$ seconds regardless of whether you got them right or wrong.
+  3. **The 3-Way Error Classification:**
+     - **Type A (Conceptual Gap):** You didn't know the formula or theory (Fix: Relearn topic).
+     - **Type B (Careless/Execution Error):** You knew the method but made an arithmetic, unit, or misreading slip (Fix: Slow down setup, box intermediate numbers).
+     - **Type C (Time-Out / Ego Trap):** You spent 3+ minutes and got it wrong or ran out of time downstream (Fix: Add to Skip List).
+- **The Skip List vs Bank List:** Maintain a binary operational list:
+  - **Bank List:** High-accuracy, fast topics to attack immediately (e.g., 3-Statement linkages, Excel shortcuts, linear series).
+  - **Skip List:** High-friction, low-accuracy topics to skip on sight in Pass 1 (e.g., 4-circle Venn diagrams, multi-stage compound interest, intricate seating puzzles).
+- **The Error Notebook:** Record the exact question, your mistake, the underlying root cause, and the 1-sentence prevention rule.
+
+</TLDR>
+
+## Learning objectives
+
+- Conduct structured post-mock performance debriefs across three analytical lenses.
+- Classify assessment mistakes into Type A (Concept), Type B (Execution), and Type C (Time-out).
+- Build and maintain personalized Bank Lists and Skip Lists.
+- Formulate enforceable 1-sentence behavioral rules for subsequent mock assessments.
+- Calculate topic-wise score leverage to optimize remaining preparation hours.
+
+## Why this matters at PS
+
+At Preferred Square Analytics, every financial model, valuation pitch deck, and due diligence report undergoes rigorous peer review. An analyst who makes the same modeling error twice loses client credibility. Maintaining an **Error Notebook** and practicing root-cause failure analysis builds the institutional discipline required to produce zero-defect client deliverables from day one.
+
+## L0 Intuition
+
+Imagine you are a professional tennis player reviewing match footage. Do you simply check the final score (Win/Loss), or do you analyze first-serve percentage, unforced backhand errors, and breakpoint conversion rates? 
+
+In test preparation, raw score is merely an output metric; **error taxonomy is the input leverage**. If 8 of your 10 lost marks come from rushing calculations on questions you actually knew how to solve, studying more advanced formulas will not raise your score—fixing your calculation pace and scratch paper habits will.
+
+## L1 Mechanics
+
+### 1. The Three Diagnostic Lenses
+
+$$\begin{array}{llll}
+\hline
+\textbf{Lens} & \textbf{Metric Tracked} & \textbf{Diagnostic Threshold} & \textbf{Prescribed Action} \\
+\hline
+1. Topic Accuracy & Accuracy  \% & < 70\%  in domain & Revisit core concept module \\
+2. Time Allocation & Seconds / Q & > 100 s (or  < 20 s rush) & Apply strict 90s cutoff \\
+3. Error Type & Error Distribution & > 40\%  Type B (Careless) & Implement scratch quadrant rule \\
+\hline
+\end{array}$$
+
+### 2. The 3-Way Error Classification Taxonomy
+
+1. **Type A: Conceptual Gap**
+   - *Symptom:* "I have never seen this formula" or "I don't know how deferred tax assets unwind."
+   - *Remedy:* Add flashcards, review relevant module (M1/M2/M5), and re-solve 5 practice problems.
+2. **Type B: Careless / Execution Error**
+   - *Symptom:* "I added instead of subtracted", "I missed the ₹ crore vs thousand unit", or "I picked option C when I solved for B."
+   - *Remedy:* Circle units in the prompt; write out final answer explicitly before clicking.
+3. **Type C: Time-Out / Ego Trap**
+   - *Symptom:* Spent 180 seconds battling a puzzle, got it wrong, and missed 2 easy questions at the end.
+   - *Remedy:* Add problem archetype to **The Skip List**.
+
+### 3. The Error Notebook Schema
+
+$$\begin{array}{|c|c|c|c|c|}
+\hline
+\textbf{Mock \#} & \textbf{Topic / Q ID} & \textbf{Error Type} & \textbf{Root Cause} & \textbf{Enforceable Prevention Rule} \\
+\hline
+Mock 1 & m5-si-ci-p12 & Type B & Used annual rate for semi-annual & Circle compounding frequency first \\
+Mock 1 & m1-cfs-q04 & Type A & Forgot capex in CFO vs CFI & Capex is always CFI; review M1 cash flows \\
+Mock 1 & m6-puzzles-p08 & Type C & Sunk 4 min into circular table & Skip any 8-person circular puzzle in Pass 1 \\
+\hline
+\end{array}$$
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Example 1: Mock Diagnostic Score Breakdown"
+  time="3 min"
+  difficulty="medium"
+>
+
+A candidate scores 28/45 on a 60-minute mock. Post-test audit reveals:
+- 10 questions wrong due to Careless Slips (Type B)
+- 4 questions wrong due to Unknown Concepts (Type A)
+- 3 questions unattempted due to running out of time after sinking 5 minutes into a single puzzle (Type C)
+
+If the candidate eliminates 70% of careless slips and skips the 5-minute puzzle to answer the 3 unattempted questions with 66.7% accuracy, what would their new score be?
+
+$$\Delta_{\text{Careless}} = 10 \times 0.70 = 7.0$$
+$$\Delta_{\text{Time}} = 3 \times 0.6667 = 2.0$$
+$$\text{New Score} = 28 + 7.0 + 2.0 = 37.0$$
+
+<Result expr="28 + 7 + 2" value={37} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Example 2: Time Waste Efficiency Metric"
+  time="3 min"
+  difficulty="medium"
+>
+
+Candidate D spends 220 seconds on a complex question and gets it right (+1 mark). In the rest of the test, their average time per correct question is 65 seconds. How many additional correct answers could Candidate D have mathematically secured with those 220 seconds if deployed at their average pace?
+
+$$\text{Potential answers} = \frac{220}{65} \approx 3.38$$
+$$\text{Opportunity cost} = 3.38 - 1.0 = 2.38 \text{ marks lost}$$
+
+<Result expr="round(220 / 65 - 1, 2)" value={2.38} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Example 3: Error Taxonomy Distribution"
+  time="3 min"
+  difficulty="medium"
+>
+
+In a 45-question test, an analyst gets 15 questions wrong: 3 are Type A, 9 are Type B, and 3 are Type C. What percentage of total errors represent operational carelessness (Type B)?
+
+$$\% \text{ Type B} = \frac{9}{15} \times 100 = 60.0\%$$
+
+<Result expr="round(9 / 15 * 100, 1)" value={60.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Example 4: Topic-Wise Accuracy Weighting"
+  time="3 min"
+  difficulty="medium"
+>
+
+An assessment consists of three sections: Quant (20 Qs, 65% accuracy), Accounting (15 Qs, 80% accuracy), and Verbal (10 Qs, 90% accuracy). What is the candidate's overall assessment accuracy percentage?
+
+$$\text{Correct} = 20(0.65) + 15(0.80) + 10(0.90) = 13 + 12 + 9 = 34$$
+$$\text{Accuracy} = \frac{34}{45} \times 100 \approx 75.56\%$$
+
+<Result expr="round((20 * 0.65 + 15 * 0.80 + 10 * 0.90) / 45 * 100, 2)" value={75.56} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Example 5: Return on Prep Investment"
+  time="3 min"
+  difficulty="medium"
+>
+
+An analyst has 10 hours of remaining preparation before the live OA. Domain X (Quant) currently yields 50% accuracy on 15 questions, and 6 hours of drill will lift it to 75%. Domain Y (Accounting) yields 80% accuracy on 15 questions, and 4 hours of drill will lift it to 90%. What is the total expected score increase from this 10-hour study plan?
+
+$$\Delta \text{ Quant} = 15 \times (0.75 - 0.50) = 15 \times 0.25 = 3.75$$
+$$\Delta \text{ Accounting} = 15 \times (0.90 - 0.80) = 15 \times 0.10 = 1.50$$
+$$\text{Total Gain} = 3.75 + 1.50 = 5.25 \text{ marks}$$
+
+<Result expr="round(15 * 0.25 + 15 * 0.10, 2)" value={5.25} />
+
+</WorkedExample>
+## Common mistakes
+
+| Mistake | Why it happens | Better practice |
+| :--- | :--- | :--- |
+| **Score-Only Review** | "I got 32/45, that's okay, on to the next mock." | Spend at least 60 minutes analyzing why every mistake occurred. |
+| **Ignoring Correct but Slow Questions** | "I got it right, so no problem!" (spent 210s). | Any correct question taking $>120$s was a tactical failure. Analyze alternative shortcuts. |
+| **No Written Error Log** | Believing you will remember mistakes without documenting them. | Maintain a written Error Notebook with 1-sentence enforceable rules. |
+| **Drilling Only Strengths** | Practicing Excel shortcuts because it feels good rather than fixing probability gaps. | Use mock diagnostic data to target the highest score-delta domains. |
+
+## Practice questions
+
+<PracticeSet lesson="m12-mock-analysis-method" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m12-mock-analysis-method" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m12-mock-analysis-method" />
+
+In executive interviews at Preferred Square, partners frequently test your self-audit capabilities:
+- *"Tell me about a project or model that failed—how did you diagnose what went wrong?"*
+- *"When you produce an error in a financial analysis, what systematic checks do you implement to ensure it never happens again?"*
+
+Demonstrate your **root-cause mindset**: explaining the difference between systemic conceptual flaws and execution slips, and presenting your personal quality-assurance checklists.
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "case-interview-vc", note: "Case interview and behavioral execution guides." },
+  { link: "case-interview-vc", note: "Case interview and behavioral execution guides." }
+]} />

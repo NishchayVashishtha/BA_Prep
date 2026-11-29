@@ -16,7 +16,7 @@ summary: Learn the fast ways to find, update and combine averages (deviation met
 
 - Average = Sum divided by count. Always ask: what is the sum, and what is the count?
 - Deviation method: pick a convenient assumed mean, find the average of the deviations, add it back.
-- Weighted average: $\text{Avg} = \frac{\sum w_i x_i}{\sum w_i}$. Use it for branches, classes and price mixes.
+- Weighted average: $Avg = \frac{\sum w_i x_i}{\sum w_i}$. Use it for branches, classes and price mixes.
 - Two groups combined: $\frac{n_1 A_1 + n_2 A_2}{n_1 + n_2}$. Shortcut: the answer sits closer to the bigger group.
 - Adding or replacing one item: new average = old average + (change in value) / n. Use the difference, not the full total.
 - Equal distances at speeds $a$ and $b$: average speed = $\frac{2ab}{a+b}$ (harmonic mean). Equal times: plain average.
@@ -26,7 +26,7 @@ summary: Learn the fast ways to find, update and combine averages (deviation met
 **Key formulas**
 - Average of first $n$ natural numbers = $\frac{n+1}{2}$
 - Average of first $n$ even numbers = $n+1$; of first $n$ odd numbers = $n$
-- Target for last $k$ items = $\frac{\text{Target total} - \text{Sum so far}}{k}$
+- Target for last $k$ items = $\frac{Target total - Sum so far}{k}$
 
 </TLDR>
 
@@ -68,10 +68,10 @@ $$\text{Average} = A + \frac{\sum (x_i - A)}{n}$$
 
 | Change | New average |
 |---|---|
-| One item added with value $x$ | $\text{old} + \frac{x - \text{old}}{n+1}$ |
-| One item of value $x$ leaves | $\text{old} + \frac{\text{old} - x}{n-1}$ |
-| Value $x$ replaced by $y$ | $\text{old} + \frac{y - x}{n}$ |
-| Wrong entry $w$ corrected to $c$ | $\text{old} + \frac{c - w}{n}$ |
+| One item added with value $x$ | $old + \frac{x - old}{n+1}$ |
+| One item of value $x$ leaves | $old + \frac{old - x}{n-1}$ |
+| Value $x$ replaced by $y$ | $old + \frac{y - x}{n}$ |
+| Wrong entry $w$ corrected to $c$ | $old + \frac{c - w}{n}$ |
 
 **Average of a group of groups.** Use the weighted average formula with the group sizes as weights.
 
@@ -141,7 +141,7 @@ Answer: ₹35,200 per month.
 
 **Target solve time:** 75 s.
 
-**Shortcut route.** Replacement changes the sum by (new − old). The average goes up by 1, so the total goes up by $1 \times 11 = 11$. So $\text{new} - 38 = 11$, which gives new = 49.
+**Shortcut route.** Replacement changes the sum by (new − old). The average goes up by 1, so the total goes up by $1 \times 11 = 11$. So $new - 38 = 11$, which gives new = 49.
 
 Check: total before = $28 \times 11 = 308$. After = $308 - 38 + 49 = 319$. $319 / 11 = 29$. Correct.
 

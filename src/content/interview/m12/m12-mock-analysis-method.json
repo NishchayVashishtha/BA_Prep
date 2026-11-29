@@ -1,0 +1,57 @@
+{
+  "lesson": "m12-mock-analysis-method",
+  "module": "m12",
+  "questions": [
+    {
+      "id": "m12-mock-analysis-method-i01",
+      "category": "technical",
+      "priority": "P0",
+      "question": "Walk me through how you analyze your performance after completing a timed mock assessment or practice test.",
+      "whatInterviewerIsTesting": "Structured self-audit, diagnostic metrics, and continuous improvement systems.",
+      "modelAnswer": "I review practice assessments using a structured three-lens diagnostic protocol: First, Accuracy by Topic: I calculate percentage accuracy across quantitative, data interpretation, financial accounting, and Excel sections to identify domain gaps. Second, Time per Question: I audit all questions where I spent over 100 seconds—including ones I answered correctly—to detect inefficient calculation pathways. Third, 3-Way Error Classification: I categorize every mistake into Type A (conceptual gap), Type B (careless calculation slip), or Type C (time-out ego trap). For Type A errors, I relearn the theory and add flashcards; for Type B errors, I enforce scratch paper quadrant discipline and prompt unit-circling; and for Type C errors, I add that question archetype to my personal Skip List. I log all findings into my Error Notebook with a single enforceable rule for the subsequent test. This systematic debrief ensures that every mock directly drives higher score efficiency.",
+      "followUps": [
+        {
+          "q": "What is an example of an enforceable rule you created?",
+          "a": "After missing a compound interest question due to annual vs semi-annual compounding, my rule was: 'Always box the compounding frequency and period exponent before writing numbers on scratch paper.' That completely eliminated the error."
+        }
+      ],
+      "commonMistakes": [
+        "Saying 'I look at the questions I got wrong and see the correct answer' without any systematic error taxonomy."
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-i02",
+      "category": "fit",
+      "priority": "P0",
+      "question": "How do you distinguish between bad luck and a systemic flaw when evaluating analytical errors?",
+      "whatInterviewerIsTesting": "Intellectual honesty, root-cause attribution, and accountability.",
+      "modelAnswer": "In analytical work, 'bad luck' is almost always a comforting rationalization for poor execution discipline. I differentiate by looking at repetition: if an error involves misreading a metric unit once, it might appear to be a slip, but if unit confusion or decimal displacement occurs across three separate models or tests, it is not bad luck—it is a systemic flaw in my checking protocol. When an error occurs, I ask 'What physical check in my process was missing that allowed this mistake to pass undetected?' If the answer is that I relied on visual scanning rather than an explicit Excel check formula or written scratch paper box, I fix the protocol. Systemic flaws require systemic procedural guardrails.",
+      "followUps": [
+        {
+          "q": "How will this approach safeguard client work at Preferred Square?",
+          "a": "In client deliverables, a wrong decimal or inverted margin can derail an M&A due diligence sprint; institutionalizing self-checking guardrails ensures zero-defect analysis before team review."
+        }
+      ],
+      "commonMistakes": [
+        "Blaming ambiguous question wording or time limits rather than taking ownership."
+      ]
+    },
+    {
+      "id": "m12-mock-analysis-method-i03",
+      "category": "technical",
+      "priority": "P0",
+      "question": "What is the difference between a Bank List and a Skip List, and how do they interact during an assessment?",
+      "whatInterviewerIsTesting": "Strategic triage, self-awareness, and dynamic test execution.",
+      "modelAnswer": "The Bank List and Skip List form the operational core of my Two-Pass assessment strategy. The Bank List consists of high-accuracy (>80%), fast topics where my execution is nearly automatic—such as 3-statement financial statement linkages, Excel formula syntax, and linear series. In Pass 1, I attack Bank List questions immediately to secure marks and build psychological momentum. Conversely, the Skip List consists of high-friction, multi-stage archetypes—such as 8-person circular seating arrangements or 4-set Venn diagrams—where my historical accuracy is low and time consumption is high. In Pass 1, I skip these on sight within 10 seconds, preserving cognitive energy and time. In Pass 2, if time remains, I revisit Skip List items that have partial setups. This binary classification prevents getting bogged down in low-yield puzzles and guarantees maximum marks per minute.",
+      "followUps": [
+        {
+          "q": "How do you prevent the Skip List from becoming an excuse to avoid learning hard topics?",
+          "a": "The Skip List governs in-test execution, not preparation; during study hours, Skip List topics receive targeted conceptual drilling until their diagnostic accuracy justifies promotion to the Bank List."
+        }
+      ],
+      "commonMistakes": [
+        "Failing to understand the operational purpose of skipping, or viewing skipping as quitting."
+      ]
+    }
+  ]
+}

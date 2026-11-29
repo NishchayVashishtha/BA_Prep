@@ -14,10 +14,10 @@ summary: Master the five core capital-budgeting metrics—NPV, IRR, Payback, Pro
 
 <TLDR>
 
-- **Net Present Value (NPV):** $\text{NPV} = CF_0 + \sum_{t=1}^{n} \frac{CF_t}{(1+r)^t}$. Accept if $\text{NPV} > 0$; it directly measures the rupee wealth created above the cost of capital.
-- **Internal Rate of Return (IRR):** The discount rate $r^*$ where $\text{NPV}(r^*) = 0$. Accept an independent project if $\text{IRR} > r_{\text{hurdle}}$ (for normal cash flows), but **never** use IRR alone to rank mutually exclusive projects of different scale or timing.
+- **Net Present Value (NPV):** $NPV = CF_0 + \sum_{t=1}^{n} \frac{CF_t}{(1+r)^t}$. Accept if $NPV > 0$; it directly measures the rupee wealth created above the cost of capital.
+- **Internal Rate of Return (IRR):** The discount rate $r^*$ where $NPV(r^*) = 0$. Accept an independent project if $IRR > r_{hurdle}$ (for normal cash flows), but **never** use IRR alone to rank mutually exclusive projects of different scale or timing.
 - **Payback & Discounted Payback:** Years required to recover the initial outlay using nominal or discounted cash flows. Useful as a liquidity and risk screen, but ignores cash flows after the cut-off.
-- **Profitability Index (PI):** $\text{PI} = \frac{\text{PV of future cash flows}}{|CF_0|} = 1 + \frac{\text{NPV}}{|CF_0|}$. Best used to rank projects under **capital rationing** (a hard budget cap).
+- **Profitability Index (PI):** $PI = \frac{PV of future cash flows}{|CF_0|} = 1 + \frac{NPV}{|CF_0|}$. Best used to rank projects under **capital rationing** (a hard budget cap).
 - **Modified IRR (MIRR):** Compounds positive inflows to the terminal year at the reinvestment rate (usually WACC) and discounts outflows at the finance rate, fixing IRR's unrealistic reinvestment assumption and eliminating multiple IRRs.
 - **Golden rule:** When NPV and IRR disagree on mutually exclusive projects, **NPV always wins**.
 
@@ -57,8 +57,8 @@ NPV discounts every future cash flow back to $t = 0$ at the project's cost of ca
 
 $$\text{NPV} = CF_0 + \sum_{t=1}^{n} \frac{CF_t}{(1+r)^t}$$
 
-- **Decision rule:** Accept if $\text{NPV} > 0$; reject if $\text{NPV} < 0$; indifferent at $\text{NPV} = 0$.
-- **Why NPV maximises wealth:** An $\text{NPV} = +₹ 5\text{ crore}$ means the project generates enough cash to repay the ₹ 40 crore outlay, pay investors their required return $r$ every year, and still leave ₹ 5 crore of surplus value today—which accrues directly to shareholders.
+- **Decision rule:** Accept if $NPV > 0$; reject if $NPV < 0$; indifferent at $NPV = 0$.
+- **Why NPV maximises wealth:** An $NPV = +₹ 5 crore$ means the project generates enough cash to repay the ₹ 40 crore outlay, pay investors their required return $r$ every year, and still leave ₹ 5 crore of surplus value today—which accrues directly to shareholders.
 
 ### 2. Internal Rate of Return (IRR) and Its Three Traps
 
@@ -66,7 +66,7 @@ IRR is the discount rate $r^*$ that sets NPV equal to zero:
 
 $$0 = CF_0 + \sum_{t=1}^{n} \frac{CF_t}{(1+r^*)^t}$$
 
-For a **conventional** investment (one initial outflow followed by inflows), accept if $\text{IRR} > r$. However, IRR has three well-known traps:
+For a **conventional** investment (one initial outflow followed by inflows), accept if $IRR > r$. However, IRR has three well-known traps:
 
 1. **The Scale Problem:** IRR is a percentage, not a rupee amount. Earning 50% on ₹ 1 crore adds ₹ 0.5 crore; earning 20% on ₹ 10 crore adds ₹ 2 crore. For mutually exclusive choices, a smaller project can have a higher IRR while creating less wealth.
 2. **The Reinvestment Assumption:** Mathematically, IRR assumes intermediate positive cash flows are reinvested at the **IRR itself**. If a project has a 35% IRR, assuming you can redeploy Year 1 cash at 35% forever is unrealistic; NPV assumes reinvestment at the cost of capital $r$.
@@ -83,7 +83,7 @@ For a **conventional** investment (one initial outflow followed by inflows), acc
 
 $$\text{PI} = \frac{\text{PV of future cash flows}}{|CF_0|} = 1 + \frac{\text{NPV}}{|CF_0|}$$
 
-- **Single project:** $\text{PI} > 1 \iff \text{NPV} > 0$.
+- **Single project:** $PI > 1 \iff NPV > 0$.
 - **Capital rationing:** When a firm has a hard capex budget (say ₹ 50 crore) and cannot fund every positive-NPV project, ranking by PI selects the projects that deliver the highest NPV per rupee invested. Always check whether combining smaller high-PI projects uses the full budget better than one large project that leaves cash idle.
 
 ### 5. Modified Internal Rate of Return (MIRR)
@@ -92,7 +92,7 @@ MIRR fixes both the reinvestment assumption and the multiple-IRR problem by sepa
 
 $$\text{MIRR} = \left( \frac{\text{FV of positive cash flows at } r_{\text{reinvest}}}{\text{PV of negative cash flows at } r_{\text{finance}}} \right)^{1/n} - 1$$
 
-Usually $r_{\text{reinvest}} = r_{\text{finance}} = \text{WACC}$. Because all negatives are collapsed to $t = 0$ and all positives to $t = n$, there is only one sign change and therefore a **unique** MIRR.
+Usually $r_{reinvest} = r_{finance} = WACC$. Because all negatives are collapsed to $t = 0$ and all positives to $t = n$, there is only one sign change and therefore a **unique** MIRR.
 
 ### 6. Resolving Mutually Exclusive Conflicts: Crossover Rate
 
@@ -114,11 +114,11 @@ Narmada Precision Engineering Ltd is evaluating a ₹ 40 crore plant expansion i
    - Year 3: $16 / 1.12^3 = 11.388$ crore
    - Year 4: $14 / 1.12^4 = 8.897$ crore
    - Sum of PV of inflows = $10.714 + 11.958 + 11.388 + 8.897 = 42.958$ crore.
-3. **NPV:** $42.958 - 40 = +₹ 2.96\text{ crore}$.
-4. **IRR:** Solving $\text{NPV}(r^*) = 0$ gives $r^* = 15.36\%$, which exceeds the 12% hurdle.
-5. **Simple Payback:** Cumulative nominal flows are $-40$, $-28$ (Y1), $-13$ (Y2), $+3$ (Y3). Recovery happens in Year 3: $2 + 13/16 = 2.81\text{ years}$.
-6. **Discounted Payback:** Cumulative discounted flows are $-40$, $-29.286$ (Y1), $-17.328$ (Y2), $-5.939$ (Y3), $+2.958$ (Y4). Recovery happens in Year 4: $3 + 5.939/8.897 = 3.67\text{ years}$.
-7. **Profitability Index:** $\text{PI} = 42.958 / 40 = 1.07\text{x}$.
+3. **NPV:** $42.958 - 40 = +₹ 2.96 crore$.
+4. **IRR:** Solving $NPV(r^*) = 0$ gives $r^* = 15.36\%$, which exceeds the 12% hurdle.
+5. **Simple Payback:** Cumulative nominal flows are $-40$, $-28$ (Y1), $-13$ (Y2), $+3$ (Y3). Recovery happens in Year 3: $2 + 13/16 = 2.81 years$.
+6. **Discounted Payback:** Cumulative discounted flows are $-40$, $-29.286$ (Y1), $-17.328$ (Y2), $-5.939$ (Y3), $+2.958$ (Y4). Recovery happens in Year 4: $3 + 5.939/8.897 = 3.67 years$.
+7. **Profitability Index:** $PI = 42.958 / 40 = 1.07x$.
 8. **Recommendation:** **Accept.** NPV is positive (+₹ 2.96 crore), IRR (15.36%) beats the 12% hurdle, PI exceeds 1.0x, and the investment pays back within the 4-year horizon even on a discounted basis.
 
 <Result expr="npv(0.12, [-40, 12, 15, 16, 14])" value={2.96} unit="₹ crore" />
@@ -141,8 +141,8 @@ Vindhya Auto Components Ltd must pick **one** of two mutually exclusive automati
 
 Which line should Vindhya choose, and what is the crossover rate?
 
-1. **Line Alpha:** $\text{NPV}_{10\%} = -20 + 15/1.1 + 15/1.21 = +₹ 6.03\text{ crore}$. $\text{IRR} = 31.87\%$.
-2. **Line Beta:** $\text{NPV}_{10\%} = -50 + 20/1.1 + 50/1.21 = +₹ 9.50\text{ crore}$. $\text{IRR} = 21.98\%$.
+1. **Line Alpha:** $NPV_{10\%} = -20 + 15/1.1 + 15/1.21 = +₹ 6.03 crore$. $IRR = 31.87\%$.
+2. **Line Beta:** $NPV_{10\%} = -50 + 20/1.1 + 50/1.21 = +₹ 9.50 crore$. $IRR = 21.98\%$.
 3. **Conflict:** Alpha has the higher IRR (31.87% vs 21.98%), but Beta has the higher NPV (₹ 9.50 crore vs ₹ 6.03 crore) because Beta deploys more capital productively.
 4. **Crossover rate:** Incremental cash flow (Beta minus Alpha) = `[-30, +5, +35]`. Setting its NPV to zero gives $(1+r)^2 - \frac{5}{30}(1+r) - \frac{35}{30} = 0$, which solves to $r = 16.67\%$.
 5. **Decision:** At 10% (below the 16.67% crossover), **choose Line Beta** because it adds ₹ 3.47 crore more value today.
@@ -159,9 +159,9 @@ Which line should Vindhya choose, and what is the crossover rate?
 
 Aravalli Solar Systems Ltd has a site-lease project with upfront capex of ₹ 100 crore, Year 1 net inflow of ₹ 230 crore, and Year 2 decommissioning cost of ₹ 132 crore (`[-100, 230, -132]`). Find the NPV at 15% and 25%, and explain why IRR fails.
 
-1. Because cash flows change sign twice (`-` to `+` to `-`), there are two IRRs: $\text{NPV} = 0$ at both **10%** and **20%** (since $(1+r - 1.1)(1+r - 1.2) = 0$).
-2. At **15%** (between the two roots): $\text{NPV} = -100 + 230/1.15 - 132/1.15^2 = +₹ 0.19\text{ crore}$ (accept).
-3. At **25%** (above 20%): $\text{NPV} = -100 + 230/1.25 - 132/1.25^2 = -₹ 0.48\text{ crore}$ (reject).
+1. Because cash flows change sign twice (`-` to `+` to `-`), there are two IRRs: $NPV = 0$ at both **10%** and **20%** (since $(1+r - 1.1)(1+r - 1.2) = 0$).
+2. At **15%** (between the two roots): $NPV = -100 + 230/1.15 - 132/1.15^2 = +₹ 0.19 crore$ (accept).
+3. At **25%** (above 20%): $NPV = -100 + 230/1.25 - 132/1.25^2 = -₹ 0.48 crore$ (reject).
 4. IRR gives no single decision rule here; NPV gives an immediate, unambiguous answer at any discount rate.
 
 <Result expr="npv(0.15, [-100, 230, -132])" value={0.19} unit="₹ crore" />
@@ -175,7 +175,7 @@ Aravalli Solar Systems Ltd has a site-lease project with upfront capex of ₹ 10
 Godavari Packaging Ltd evaluates a ₹ 30 crore machinery upgrade with inflows of ₹ 18 crore, ₹ 20 crore, and ₹ 12 crore over Years 1 to 3. Both the financing rate and realistic reinvestment rate equal the 11% WACC. Compare IRR and MIRR.
 
 1. **Standard IRR:** `irr([-30, 18, 20, 12])` = **32.85%**. This implicitly assumes Year 1's ₹ 18 crore can be reinvested at 32.85%.
-2. **Terminal Value (FV of inflows at 11%):** $18(1.11)^2 + 20(1.11)^1 + 12 = 22.178 + 22.200 + 12.000 = ₹ 56.378\text{ crore}$.
+2. **Terminal Value (FV of inflows at 11%):** $18(1.11)^2 + 20(1.11)^1 + 12 = 22.178 + 22.200 + 12.000 = ₹ 56.378 crore$.
 3. **MIRR:** $(56.378 / 30)^{1/3} - 1 = 23.40\%$.
 4. MIRR (23.40%) is lower and far more realistic than IRR (32.85%), while still clearly above the 11% hurdle rate.
 
@@ -197,8 +197,8 @@ Which combination maximises total NPV within the ₹ 50 crore limit?
 
 1. Rank by PI: R (1.30x, ₹ 15 cr) $\to$ P (1.27x, ₹ 20 cr) $\to$ Q (1.22x, ₹ 30 cr) $\to$ S (1.16x, ₹ 15 cr).
 2. Taking R + P uses ₹ 35 crore (NPV = ₹ 9.9 crore). Q (₹ 30 crore) does not fit in the remaining ₹ 15 crore, so add S (₹ 15 crore, NPV = ₹ 2.4 crore) to use the full ₹ 50 crore.
-3. **Total NPV (R + P + S):** $4.5 + 5.4 + 2.4 = ₹ 12.30\text{ crore}$.
-4. Compare with P + Q (also ₹ 50 crore): $5.4 + 6.6 = ₹ 12.00\text{ crore}$. Choosing **R, P, and S** beats P + Q by ₹ 0.30 crore.
+3. **Total NPV (R + P + S):** $4.5 + 5.4 + 2.4 = ₹ 12.30 crore$.
+4. Compare with P + Q (also ₹ 50 crore): $5.4 + 6.6 = ₹ 12.00 crore$. Choosing **R, P, and S** beats P + Q by ₹ 0.30 crore.
 
 <Result expr="4.5 + 5.4 + 2.4" value={12.30} unit="₹ crore" />
 
@@ -209,7 +209,7 @@ Which combination maximises total NPV within the ₹ 50 crore limit?
 Malabar Spices & Extracts Ltd structures a customer-advance deal: it receives ₹ 10 crore upfront at $t = 0$ and must deliver goods worth ₹ 12.2 crore at $t = 1$ (`[+10, -12.2]`). The firm's hurdle rate is 10%. Compute the IRR and NPV.
 
 1. **IRR:** $10 - 12.2/(1+r^*) = 0 \implies r^* = 22.00\%$.
-2. **NPV at 10%:** $10 - 12.2/1.10 = 10 - 11.09 = -₹ 1.09\text{ crore}$.
+2. **NPV at 10%:** $10 - 12.2/1.10 = 10 - 11.09 = -₹ 1.09 crore$.
 3. **Interpretation:** Because cash comes in first and goes out later, this is a **borrowing** pattern, not an investment. The 22% IRR is the *effective borrowing cost*. Since 22% is higher than the 10% hurdle rate, the deal destroys ₹ 1.09 crore of value and should be rejected.
 
 <Result expr="irr([10, -12.2])*100" value={22.00} unit="%" />
@@ -221,7 +221,7 @@ Malabar Spices & Extracts Ltd structures a customer-advance deal: it receives �
 ## Common mistakes
 
 - **Discounting $CF_0$:** The initial outlay happens today ($t = 0$), so its discount factor is $(1+r)^0 = 1$. Never divide $CF_0$ by $(1+r)$.
-- **Confusing PI with NPV:** Profitability Index is $\text{PV of future inflows} / |CF_0|$, **not** $\text{NPV} / |CF_0|$. Remember $\text{PI} = 1 + (\text{NPV} / |CF_0|)$.
+- **Confusing PI with NPV:** Profitability Index is $PV of future inflows / |CF_0|$, **not** $NPV / |CF_0|$. Remember $PI = 1 + (NPV / |CF_0|)$.
 - **Picking the higher IRR on mutually exclusive projects:** IRR ignores project scale and timing. Always compare NPVs (or check the incremental project's IRR against the hurdle rate).
 - **Forgetting Excel's `NPV` quirk:** In Excel, `=NPV(rate, B2:E2)` assumes `B2` is at $t = 1$, so `CF_0` must be added outside the function (`=B1 + NPV(rate, B2:E2)`).
 - **Treating Payback as a profitability metric:** A 2-year payback only tells you how fast you break even on nominal cash; it says nothing about whether the project earns above the cost of capital.

@@ -16,7 +16,7 @@ summary: Value a business using historical M&A deal multiples, control premiums,
 
 - **What precedents measure**: Precedent Transactions (Deal Comps) value a target using multiples paid in actual historical acquisitions of comparable companies — reflecting **control value**, not minority trading value.
 - **Why deal multiples exceed trading multiples**: Buyers pay a **control premium** (to gain board and cash-flow control) plus a share of expected **synergies**, and competitive bidding pushes prices higher.
-- **Core formula**: Gross up partial-stake consideration to 100% Equity Value ($\text{Consideration} / \text{Stake \%}$), add Net Debt to get Deal EV, then divide by LTM Revenue or LTM EBITDA at the announcement date.
+- **Core formula**: Gross up partial-stake consideration to 100% Equity Value ($Consideration / Stake \%$), add Net Debt to get Deal EV, then divide by LTM Revenue or LTM EBITDA at the announcement date.
 - **India data reality**: Listed-company acquisitions are well documented via exchange filings and SEBI Takeover Code disclosures, whereas private M&A deals often lack disclosed EBITDA or debt — state data limits explicitly and never invent numbers.
 - **Deal selection & adjustment**: Filter by sector, business model, size, stake type (control vs minority), and deal date; drop outliers (like SaaS multiples applied to industrials) and adjust stale multiples for market re-rating.
 
@@ -215,9 +215,9 @@ Now value **Malabar Consumer Products**, a fictional mid-market Indian FMCG/beve
 - Within this 5-deal set, **Sahyadri Beverages (7.00x)** and **Pushkar Dairy (8.18x)** are closest in consumer-brand profile, while **7.00x to 8.00x** spans the middle three deals (Q1-to-Q3 band of the 5-deal set) with a median of **7.27x**.
 
 **Step 2 — Compute Enterprise Value and Equity Value range:**
-- **Low (7.00x EV/EBITDA)**: $\text{EV} = 210 \times 7.00 = ₹1,470.0\text{ crore}$; $\text{Equity Value} = 1,470.0 - 320 + 60 = ₹1,210.0\text{ crore}$.
-- **Midpoint / Median (7.27x EV/EBITDA)**: $\text{EV} = 210 \times 7.27 = ₹1,526.7\text{ crore}$; $\text{Equity Value} = 1,526.7 - 320 + 60 = ₹1,266.7\text{ crore}$.
-- **High (8.00x EV/EBITDA)**: $\text{EV} = 210 \times 8.00 = ₹1,680.0\text{ crore}$; $\text{Equity Value} = 1,680.0 - 320 + 60 = ₹1,420.0\text{ crore}$.
+- **Low (7.00x EV/EBITDA)**: $EV = 210 \times 7.00 = ₹1,470.0 crore$; $Equity Value = 1,470.0 - 320 + 60 = ₹1,210.0 crore$.
+- **Midpoint / Median (7.27x EV/EBITDA)**: $EV = 210 \times 7.27 = ₹1,526.7 crore$; $Equity Value = 1,526.7 - 320 + 60 = ₹1,266.7 crore$.
+- **High (8.00x EV/EBITDA)**: $EV = 210 \times 8.00 = ₹1,680.0 crore$; $Equity Value = 1,680.0 - 320 + 60 = ₹1,420.0 crore$.
 
 **Cross-check on EV/Revenue**: Applying the 5-deal median EV/Revenue of **1.4x** (Sahyadri Beverages) to ₹1,100 crore Revenue gives ₹1,540 crore EV, tightly consistent with the ₹1,526.7 crore EV from EV/EBITDA.
 
@@ -235,7 +235,7 @@ $$\text{Re-rating Factor} = \frac{\text{Current Sector Trading Multiple}}{\text{
 **Step 2 — Apply to the historical precedent multiple:**
 $$\text{Adjusted Precedent Multiple} = 10.0\text{x} \times 1.20 = 12.0\text{x}$$
 
-*(Note: Under the alternative additive spread method, the historical spread of $10.0 - 8.0 = 2.0\text{x}$ is added to $9.6\text{x}$ to give $11.6\text{x}$. Proportional scaling is standard when premiums scale with valuation levels.)*
+*(Note: Under the alternative additive spread method, the historical spread of $10.0 - 8.0 = 2.0x$ is added to $9.6x$ to give $11.6x$. Proportional scaling is standard when premiums scale with valuation levels.)*
 
 <Result expr="10.0 * (9.6 / 8.0)" value={12} unit="x" />
 

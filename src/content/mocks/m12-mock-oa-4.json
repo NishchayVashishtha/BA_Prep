@@ -1,0 +1,83 @@
+{
+  "id": "m12-mock-oa-4",
+  "title": "Mock OA 4 (60 min)",
+  "minutes": 60,
+  "timeStrategy": "## 60-Minute Pacing & Unknown-Format OA Strategy\nThis mock simulates a full **60-minute, 45-question Business Analyst Online Assessment** across five timed sections (16 + 14 + 11 + 10 + 9 min). Once a section timer expires, you move forward automatically and cannot return.\n\n1. **Check negative marking on the test screen first.** Because the exact PS OA scoring rule is unknown beforehand, always read the instruction screen before clicking Start. If there is **no negative marking**, leave zero blanks (submit a best-eliminated guess in the final 20 seconds). If there **is negative marking**, skip blind guesses and guess only when you can rule out at least two options.\n2. **The 90-second skip rule.** If you have spent 60–90 seconds on any question and still have not locked down the setup or formula, mark it for review and move on immediately. Every question carries the same mark, so sinking 3 minutes into one hard problem costs two easy marks elsewhere.\n3. **Triage order inside each section (Two-Pass Method).**\n   - **Pass 1 (first 65% of section time):** Sweep for direct conceptual/formula hits (3-statement tax shield, Excel functions, series, sentence correction, easy percentages/ratios) and straightforward chart reads.\n   - **Pass 2 (remaining 35% of section time):** Return to marked multi-step items (Data Sufficiency, Bayes probability, DCF/TV discounting, syllogisms, and hard DI percentage-point comparisons).\n4. **Batch set-based questions.**\n   - **Data Interpretation (14 min, 3 sets × 3 Qs):** Spend 25–30 seconds reading column headers, units (`₹ crore`, `000s`, `%`), and axes once per set, then clear all three questions before switching mental context.\n   - **Seating Arrangement & Mini RC:** Map the circular table or passage thesis cleanly on scratch paper once; do not re-derive from scratch on Q2 and Q3 of the set.\n   - **SQL & Pandas output Qs:** Trace `WHERE` before `GROUP BY` / `HAVING`, and check `NULL` / `NaN` behavior before picking an option.\n5. **Post-mock review.** Review your section-by-section accuracy and \"What to skip next time\" list immediately after submitting, and log every mistake or slow question into the Error Notebook.",
+  "sections": [
+    {
+      "name": "Quant",
+      "minutes": 16,
+      "questionIds": [
+        "m5-approximation-speed-maths-p05",
+        "m5-approximation-speed-maths-p06",
+        "m5-approximation-speed-maths-p07",
+        "m5-approximation-speed-maths-p08",
+        "m5-approximation-speed-maths-p09",
+        "m5-approximation-speed-maths-p10",
+        "m5-approximation-speed-maths-p11",
+        "m5-approximation-speed-maths-p12",
+        "m5-approximation-speed-maths-p13",
+        "m5-approximation-speed-maths-p14",
+        "m5-approximation-speed-maths-p15",
+        "m5-approximation-speed-maths-p16"
+      ]
+    },
+    {
+      "name": "Data Interpretation",
+      "minutes": 14,
+      "questionIds": [
+        "m10-startups-funding-ma-p01",
+        "m10-startups-funding-ma-p02",
+        "m10-startups-funding-ma-p03",
+        "m10-startups-funding-ma-p04",
+        "m10-startups-funding-ma-p05",
+        "m10-startups-funding-ma-p06",
+        "m10-startups-funding-ma-p07",
+        "m10-startups-funding-ma-p08",
+        "m10-startups-funding-ma-p09"
+      ]
+    },
+    {
+      "name": "Accounting, Finance & Excel",
+      "minutes": 11,
+      "questionIds": [
+        "m1-accounting-equation-p19",
+        "m1-accounting-equation-p20",
+        "m1-accounting-equation-q01",
+        "m1-accounting-equation-q02",
+        "m1-accounting-equation-q03",
+        "m1-accounting-equation-q04",
+        "m1-accounting-equation-q05",
+        "m1-accounting-equation-q06",
+        "m1-accounting-equation-q07"
+      ]
+    },
+    {
+      "name": "Logical Reasoning",
+      "minutes": 10,
+      "questionIds": [
+        "m6-analytical-reasoning-q07",
+        "m6-analytical-reasoning-q08",
+        "m6-puzzles-p01",
+        "m6-puzzles-p02",
+        "m6-puzzles-p03",
+        "m6-puzzles-p04",
+        "m6-puzzles-p05",
+        "m6-puzzles-p06"
+      ]
+    },
+    {
+      "name": "Verbal & Analytics",
+      "minutes": 9,
+      "questionIds": [
+        "m7-business-emails-speaking-p15",
+        "m7-business-emails-speaking-p16",
+        "m7-business-emails-speaking-q01",
+        "m7-business-emails-speaking-q02",
+        "m7-business-emails-speaking-q03",
+        "m7-business-emails-speaking-q04",
+        "m7-business-emails-speaking-q05"
+      ]
+    }
+  ]
+}

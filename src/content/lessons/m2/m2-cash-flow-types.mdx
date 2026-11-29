@@ -16,10 +16,10 @@ summary: Learn why cash beats profit for valuation, how to build operating cash 
 
 - Profit is an accounting estimate built on accruals. Cash is what actually moves in the bank. A business is worth the cash it can give to its owners and lenders over time, so valuation models use cash flows.
 - The cash flow statement has three buckets: CFO (operating), CFI (investing, mainly capex) and CFF (financing: borrowing, repayments, dividends, buybacks).
-- Indirect method: $\text{CFO} = \text{NI} + DA - \Delta\text{NWC}$ (plus other non-cash items). DA means depreciation and amortisation. An increase in working capital is a cash outflow.
-- FCFF (free cash flow to the firm): $\text{FCFF} = \text{EBIT}(1-t) + DA - \text{Capex} - \Delta\text{NWC}$. It belongs to lenders and shareholders together, so discount it at WACC to get enterprise value (EV).
-- FCFE (free cash flow to equity): $\text{FCFE} = \text{FCFF} - \text{Int}(1-t) + \text{Net borrowing}$. It belongs to shareholders only, so discount it at the cost of equity $k_e$ to get equity value directly.
-- Equivalent forms: $\text{FCFF} = \text{CFO} + \text{Int}(1-t) - \text{Capex}$ and $\text{FCFE} = \text{CFO} - \text{Capex} + \text{Net borrowing}$.
+- Indirect method: $CFO = NI + DA - \DeltaNWC$ (plus other non-cash items). DA means depreciation and amortisation. An increase in working capital is a cash outflow.
+- FCFF (free cash flow to the firm): $FCFF = EBIT(1-t) + DA - Capex - \DeltaNWC$. It belongs to lenders and shareholders together, so discount it at WACC to get enterprise value (EV).
+- FCFE (free cash flow to equity): $FCFE = FCFF - Int(1-t) + Net borrowing$. It belongs to shareholders only, so discount it at the cost of equity $k_e$ to get equity value directly.
+- Equivalent forms: $FCFF = CFO + Int(1-t) - Capex$ and $FCFE = CFO - Capex + Net borrowing$.
 - Never discount FCFF at the cost of equity. Use FCFE for stable-leverage companies; for banks and lenders, use FCFE or dividend discount models.
 
 </TLDR>
@@ -82,7 +82,7 @@ The three buckets add to the change in cash for the year. Note that interest pai
 
 Start from net income (NI) and make adjustments for non-cash items and working capital.
 
-Let $DA$ be depreciation and amortisation. Let $\text{AR}$ be receivables, $\text{Inv}$ inventory and $\text{AP}$ payables.
+Let $DA$ be depreciation and amortisation. Let $AR$ be receivables, $Inv$ inventory and $AP$ payables.
 
 Working capital (NWC) here means operating current assets less operating current liabilities, excluding cash and short-term debt. Change in NWC is:
 
@@ -91,15 +91,15 @@ $$\Delta\text{NWC} = \Delta\text{AR} + \Delta\text{Inv} - \Delta\text{AP}$$
 Now the adjustments:
 
 - Add back $DA$, because it reduced NI but did not use cash.
-- Subtract $\Delta\text{AR}$, because higher receivables mean sales were booked but cash was not collected.
-- Subtract $\Delta\text{Inv}$, because cash was spent on stock that is still on the shelf.
-- Add $\Delta\text{AP}$, because costs were booked but cash has not yet been paid to suppliers.
+- Subtract $\DeltaAR$, because higher receivables mean sales were booked but cash was not collected.
+- Subtract $\DeltaInv$, because cash was spent on stock that is still on the shelf.
+- Add $\DeltaAP$, because costs were booked but cash has not yet been paid to suppliers.
 
 So:
 
 $$\text{CFO} = \text{NI} + DA - \Delta\text{AR} - \Delta\text{Inv} + \Delta\text{AP}$$
 
-which is the same as $\text{CFO} = \text{NI} + DA - \Delta\text{NWC}$.
+which is the same as $CFO = NI + DA - \DeltaNWC$.
 
 Rule to memorise: an increase in a current asset is a cash outflow, and an increase in a current liability is a cash inflow.
 
@@ -107,13 +107,13 @@ Rule to memorise: an increase in a current asset is a cash outflow, and an incre
 
 FCFF is the cash the operating business generates before any financing decisions. Start from EBIT, because interest is a financing cost and should not be in FCFF.
 
-Tax on operations is $t$ times EBIT. The after-tax operating profit is $\text{EBIT}(1-t)$, also called NOPAT.
+Tax on operations is $t$ times EBIT. The after-tax operating profit is $EBIT(1-t)$, also called NOPAT.
 
 Then:
 
 1. Add back $DA$, because it is non-cash.
-2. Subtract capex, the cash spent on fixed assets. Capex can be found from the PP&E roll-forward: closing PP&E equals opening PP&E plus capex minus depreciation, so $\text{Capex} = \text{Closing} - \text{Opening} + DA$.
-3. Subtract $\Delta\text{NWC}$, the cash tied up in working capital.
+2. Subtract capex, the cash spent on fixed assets. Capex can be found from the PP&E roll-forward: closing PP&E equals opening PP&E plus capex minus depreciation, so $Capex = Closing - Opening + DA$.
+3. Subtract $\DeltaNWC$, the cash tied up in working capital.
 
 $$\text{FCFF} = \text{EBIT}(1-t) + DA - \text{Capex} - \Delta\text{NWC}$$
 
@@ -127,7 +127,7 @@ Substitute into the CFO formula:
 
 $$\text{CFO} = \text{EBIT}(1-t) - \text{Int}(1-t) + DA - \Delta\text{NWC}$$
 
-Add $\text{Int}(1-t)$ back and subtract capex:
+Add $Int(1-t)$ back and subtract capex:
 
 $$\text{FCFF} = \text{CFO} + \text{Int}(1-t) - \text{Capex}$$
 
@@ -138,7 +138,7 @@ This route is useful when you only have the cash flow statement. Both routes giv
 FCFE is what is left for shareholders after lenders have been paid and after new borrowing is counted.
 
 - Start with FCFF, which is available to all providers of capital.
-- Lenders take their interest after tax, $\text{Int}(1-t)$, because interest reduces the tax paid.
+- Lenders take their interest after tax, $Int(1-t)$, because interest reduces the tax paid.
 - Net new borrowing adds cash to the firm for equity holders to use, so it is added. Repayments are negative net borrowing.
 
 $$\text{FCFE} = \text{FCFF} - \text{Int}(1-t) + \text{Net borrowing}$$
@@ -162,7 +162,7 @@ Under Ind AS 7, a company may classify interest paid either in operating or in f
 | FCFF | Lenders and shareholders together | WACC | Enterprise value (EV) |
 | FCFE | Shareholders only | Cost of equity $k_e$ | Equity value directly |
 
-To get equity value from FCFF, subtract debt and add cash: $\text{Equity} = \text{EV} - \text{Debt} + \text{Cash}$ (minus minorities and preferred shares if present).
+To get equity value from FCFF, subtract debt and add cash: $Equity = EV - Debt + Cash$ (minus minorities and preferred shares if present).
 
 Why these pairings are right: FCFF is shared between debt and equity, so its discount rate must blend both costs, which is WACC. FCFE belongs to equity alone, so its discount rate must be the equity return, $k_e$. Mixing them overstates or understates value.
 
@@ -181,7 +181,7 @@ Why these pairings are right: FCFF is shared between debt and equity, so its dis
 Interest of ₹30 crore at 25 percent tax saves ₹7.5 crore of tax, so the after-tax cost of that interest is only ₹22.5 crore.
 </Callout>
 
-The tax shield on interest is real: with interest of ₹30 crore at 25 percent tax, the shield is ₹7.5 crore a year. It shows up in WACC through $k_d(1-t)$, and in FCFE through the $-\text{Int}(1-t)$ term. It never appears in FCFF.
+The tax shield on interest is real: with interest of ₹30 crore at 25 percent tax, the shield is ₹7.5 crore a year. It shows up in WACC through $k_d(1-t)$, and in FCFE through the $-Int(1-t)$ term. It never appears in FCFF.
 
 ## L2 Worked examples
 
@@ -322,7 +322,7 @@ Students often add depreciation and then subtract capex and call it "cash flow" 
 - Adding capex to FCFF instead of subtracting it. Capex is cash spent, so it reduces FCFF.
 - Subtracting depreciation. It is a non-cash expense that was already deducted in profit, so it is added back.
 - Reversing the working-capital sign. An increase in receivables or inventory reduces cash; an increase in payables increases cash.
-- Using interest before tax in FCFF or FCFE. The correct term is interest after tax, $\text{Int}(1-t)$.
+- Using interest before tax in FCFF or FCFE. The correct term is interest after tax, $Int(1-t)$.
 - Discounting FCFF at the cost of equity. This ignores the debt holders' claim and overstates the value of the firm; FCFF goes with WACC.
 - Using FCFE for a highly levered or changing-leverage firm. When debt is changing sharply, FCFE becomes unstable and the analyst should prefer FCFF.
 - Calling a company "cash-negative means bad". Negative FCF can reflect healthy growth capex; the question is whether the investment earns more than its cost.

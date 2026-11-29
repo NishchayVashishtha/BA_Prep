@@ -15,9 +15,9 @@ summary: Understand how leveraged buyouts use debt, cash-flow sweep, and operati
 <TLDR>
 
 - A **leveraged buyout (LBO)** is the acquisition of a company using a small portion of private equity (**sponsor equity**) and a large portion of **borrowed money (debt)**, where the target's own cash flows pay down the debt over a 4–7 year holding period.
-- **Sources & Uses** must balance: $\text{Total Uses} = \text{Purchase of Equity} + \text{Refinance Existing Debt} + \text{Fees}$, funded by $\text{Total Sources} = \text{Existing Cash} + \text{New Debt Tranches} + \text{Sponsor Equity (plug)}$.
-- **Returns** are measured by **MOIC** ($\frac{\text{Exit Equity}}{\text{Entry Equity}}$) and **IRR** ($\text{MOIC}^{1/n} - 1$ when there are no interim dividends).
-- **Value-creation bridge** decomposes total equity gain into three levers: **EBITDA growth** ($\Delta \text{EBITDA} \times M_{\text{entry}}$), **multiple expansion** ($\Delta M \times \text{EBITDA}_{\text{exit}}$), and **deleveraging** ($\text{Net Debt}_{\text{entry}} - \text{Net Debt}_{\text{exit}}$).
+- **Sources & Uses** must balance: $Total Uses = Purchase of Equity + Refinance Existing Debt + Fees$, funded by $Total Sources = Existing Cash + New Debt Tranches + Sponsor Equity (plug)$.
+- **Returns** are measured by **MOIC** ($\frac{Exit Equity}{Entry Equity}$) and **IRR** ($MOIC^{1/n} - 1$ when there are no interim dividends).
+- **Value-creation bridge** decomposes total equity gain into three levers: **EBITDA growth** ($\Delta EBITDA \times M_{entry}$), **multiple expansion** ($\Delta M \times EBITDA_{exit}$), and **deleveraging** ($Net Debt_{entry} - Net Debt_{exit}$).
 - **Ideal LBO target**: steady, predictable cash flows, low capex, strong market position, low initial leverage, and clear operational or margin upside.
 - In India, RBI rules restrict domestic commercial banks from funding equity acquisitions, so PE funds rely on HoldCo structures, NBFCs, or Non-Convertible Debentures (NCDs).
 
@@ -55,9 +55,9 @@ LBO matlab udhaar ke paise se company kharidna, company ke hi cash flow se loan 
 ### 1. How an LBO works: Entry, Hold, Exit
 
 Every LBO has three phases:
-- **Entry (Year 0)**: The PE sponsor acquires the target at an agreed Enterprise Value ($\text{EV}_{\text{entry}} = \text{EBITDA}_0 \times M_{\text{entry}}$). The purchase is funded with a mix of debt (typically 40%–65% of capital in global deals; often lower in India) and sponsor equity.
+- **Entry (Year 0)**: The PE sponsor acquires the target at an agreed Enterprise Value ($EV_{entry} = EBITDA_0 \times M_{entry}$). The purchase is funded with a mix of debt (typically 40%–65% of capital in global deals; often lower in India) and sponsor equity.
 - **Holding Period (Years 1 to $n$)**: The company operates normally, but its **Levered Free Cash Flow** (cash flow after interest, taxes, capex, and working capital) is swept to pay down debt principal.
-- **Exit (Year $n$)**: The sponsor sells the company at an exit multiple ($\text{EV}_{\text{exit}} = \text{EBITDA}_n \times M_{\text{exit}}$), repays any remaining net debt, and keeps the residual **Exit Equity**:
+- **Exit (Year $n$)**: The sponsor sells the company at an exit multiple ($EV_{exit} = EBITDA_n \times M_{exit}$), repays any remaining net debt, and keeps the residual **Exit Equity**:
 
 $$\text{Exit Equity} = \text{EV}_{\text{exit}} - \text{Net Debt}_{\text{exit}}$$
 
@@ -69,13 +69,13 @@ Before any cash-flow projection begins, an LBO model starts with a **Sources and
 
 | Uses of Funds | Meaning | Sources of Funds | Meaning |
 |---|---|---|---|
-| **Purchase of Equity** | $\text{EV}_{\text{entry}} - \text{Existing Debt} + \text{Existing Cash}$ | **Existing Balance-Sheet Cash** | Target's cash used to help fund the buyout (if not cash-free) |
+| **Purchase of Equity** | $EV_{entry} - Existing Debt + Existing Cash$ | **Existing Balance-Sheet Cash** | Target's cash used to help fund the buyout (if not cash-free) |
 | **Refinance Existing Debt** | Paying off target's pre-deal loans | **Senior Debt (Term Loan A/B)** | Lowest-cost, amortising or bullet secured debt |
 | **Advisory & Financing Fees** | Investment banking, legal, DD, and debt arrangement fees | **Subordinated Debt / Mezzanine / NCDs** | Higher-interest junior debt |
-| | | **Sponsor Equity (Plug)** | $\text{Total Uses} - \text{Other Sources}$ |
+| | | **Sponsor Equity (Plug)** | $Total Uses - Other Sources$ |
 
 **Key rules to remember:**
-- If a deal is stated on a **cash-free, debt-free** basis, Purchase of Equity + Refinance Debt - Existing Cash simplifies directly to $\text{EV}_{\text{entry}}$.
+- If a deal is stated on a **cash-free, debt-free** basis, Purchase of Equity + Refinance Debt - Existing Cash simplifies directly to $EV_{entry}$.
 - **Fees** (usually 2%–4% of EV) are a real cash outflow at closing: they sit in **Uses** and increase the required **Sponsor Equity** rupee-for-rupee if debt capacity is capped.
 - **Debt capacity** is usually quoted as a multiple of LTM EBITDA (e.g., 3.5x Senior + 1.5x Mezzanine = 5.0x Total Debt).
 
@@ -103,7 +103,7 @@ Notice why holding period matters: **2.0x in 3 years** (~26% IRR) beats **2.5x i
 
 ### 4. The Value-Creation Bridge
 
-Once you compute the total rupee equity gain ($\Delta \text{Equity} = \text{Exit Equity} - \text{Entry Equity}$), interviewers ask *where* that gain came from. The standard **Value-Creation Bridge** splits $\Delta \text{Equity}$ into three exact components:
+Once you compute the total rupee equity gain ($\Delta Equity = Exit Equity - Entry Equity$), interviewers ask *where* that gain came from. The standard **Value-Creation Bridge** splits $\Delta Equity$ into three exact components:
 
 1. **EBITDA Growth** (operational improvement):
 
@@ -117,11 +117,11 @@ $$\text{Multiple Expansion} = (M_{\text{exit}} - M_{\text{entry}}) \times \text{
 
 $$\text{Deleveraging} = \text{Net Debt}_{\text{entry}} - \text{Net Debt}_{\text{exit}}$$
 
-Check that all three sum exactly to $\text{Exit Equity} - \text{Entry Equity}$:
+Check that all three sum exactly to $Exit Equity - Entry Equity$:
 
 $$(\text{EBITDA}_{\text{exit}} \cdot M_{\text{exit}} - \text{Net Debt}_{\text{exit}}) - (\text{EBITDA}_{\text{entry}} \cdot M_{\text{entry}} - \text{Net Debt}_{\text{entry}})$$
 
-*(Note: Some analysts split multiple expansion into $\Delta M \times \text{EBITDA}_{\text{entry}}$ plus an interaction term $\Delta M \times \Delta \text{EBITDA}$; in standard PE reporting, attributing the interaction to multiple expansion keeps the bridge to three clean bars.)*
+*(Note: Some analysts split multiple expansion into $\Delta M \times EBITDA_{entry}$ plus an interaction term $\Delta M \times \Delta EBITDA$; in standard PE reporting, attributing the interaction to multiple expansion keeps the bridge to three clean bars.)*
 
 ### 5. India Context: PE Buyout Structures & Acquisition Finance
 
@@ -151,13 +151,13 @@ Regulatory limits on acquisition financing and PE buyouts in India evolve period
    - Purchase of Equity: ₹ 720 crore
    - Refinance Existing Debt: ₹ 120 crore
    - Advisory & Financing Fees: ₹ 24 crore
-   - **Total Uses** = $720 + 120 + 24 = ₹ 864\text{ crore}$
+   - **Total Uses** = $720 + 120 + 24 = ₹ 864 crore$
 
 3. **Sum Non-Equity Sources and solve for the Sponsor Equity Plug:**
    - Existing Cash: ₹ 40 crore
    - Senior Term Loan: ₹ 360 crore
    - Mezzanine NCDs: ₹ 140 crore
-   - **Sponsor Equity Cheque** = $864 - 40 - 360 - 140 = ₹ 324\text{ crore}$
+   - **Sponsor Equity Cheque** = $864 - 40 - 360 - 140 = ₹ 324 crore$
 
 Notice that Total Debt is ₹ 500 crore (5.0x EBITDA) and Sponsor Equity funds $324 / 864 = 37.5\%$ of Total Uses.
 
@@ -206,7 +206,7 @@ Notice that Total Debt is ₹ 500 crore (5.0x EBITDA) and Sponsor Equity funds $
 4. **Deleveraging** (reduction in net debt):
    $$480 - 200 = ₹ 280\text{ crore} \quad (33.7\% \text{ of gain})$$
 
-5. **Verify sum:** $400 + 150 + 280 = ₹ 830\text{ crore}$. Almost half the value came from operational EBITDA growth, one-third from cash-flow debt paydown, and less than one-fifth from multiple expansion.
+5. **Verify sum:** $400 + 150 + 280 = ₹ 830 crore$. Almost half the value came from operational EBITDA growth, one-third from cash-flow debt paydown, and less than one-fifth from multiple expansion.
 
 <Result expr="(150 - 100)*8.0 + (9.0 - 8.0)*150 + (480 - 200)" value={830} unit="₹ crore" />
 
@@ -217,7 +217,7 @@ Notice that Total Debt is ₹ 500 crore (5.0x EBITDA) and Sponsor Equity funds $
 **Problem:** Build a 5-minute paper LBO for **Sahyadri Diagnostics Ltd**:
 - **Entry:** LTM EBITDA = ₹ 80 crore, Entry Multiple = 10.0x EV/EBITDA (ignore transaction fees).
 - **Financing:** Debt = 5.0x EBITDA at 10% p.a. interest; remaining amount is Sponsor Equity.
-- **Operations (Years 1–5):** EBITDA grows by ₹ 10 crore each year (Y1 = 90, Y2 = 100, Y3 = 110, Y4 = 120, Y5 = 130 crore). D&A = ₹ 15 crore/year, Capex = ₹ 15 crore/year, and $\Delta \text{NWC}$ = ₹ 5 crore/year (cash outflow). Corporate tax rate = 25%.
+- **Operations (Years 1–5):** EBITDA grows by ₹ 10 crore each year (Y1 = 90, Y2 = 100, Y3 = 110, Y4 = 120, Y5 = 130 crore). D&A = ₹ 15 crore/year, Capex = ₹ 15 crore/year, and $\Delta NWC$ = ₹ 5 crore/year (cash outflow). Corporate tax rate = 25%.
 - **Debt Sweep:** 100% of Levered FCF pays down debt at each year-end. Calculate interest on **beginning debt** each year to avoid circularity.
 - **Exit (Year 5):** Exit Multiple = 10.0x EV/EBITDA (no multiple expansion).
 
@@ -226,16 +226,16 @@ Find Year 1 Levered FCF, Year 5 Ending Debt, **MOIC**, and **IRR**.
 **Solution:**
 
 1. **Entry Capital Structure:**
-   - $\text{Entry EV} = 80 \times 10.0 = ₹ 800\text{ crore}$
-   - $\text{Entry Debt} = 80 \times 5.0 = ₹ 400\text{ crore}$
-   - $\text{Entry Sponsor Equity} = 800 - 400 = ₹ 400\text{ crore}$
+   - $Entry EV = 80 \times 10.0 = ₹ 800 crore$
+   - $Entry Debt = 80 \times 5.0 = ₹ 400 crore$
+   - $Entry Sponsor Equity = 800 - 400 = ₹ 400 crore$
 
 2. **Year 1 Levered FCF formula** (repeat for Years 1–5):
-   - $\text{EBIT} = \text{EBITDA} - \text{D\&A} = 90 - 15 = ₹ 75\text{ crore}$
-   - $\text{Interest} = 10\% \times 400 = ₹ 40\text{ crore}$
-   - $\text{EBT} = 75 - 40 = ₹ 35\text{ crore}$; $\text{Tax (25\%)} = ₹ 8.75\text{ crore}$; $\text{Net Income} = ₹ 26.25\text{ crore}$
-   - $\text{Levered FCF} = \text{Net Income} + \text{D\&A} - \text{Capex} - \Delta \text{NWC} = 26.25 + 15 - 15 - 5 = ₹ 21.25\text{ crore}$
-   - $\text{Ending Debt Y1} = 400 - 21.25 = ₹ 378.75\text{ crore}$
+   - $EBIT = EBITDA - D\&A = 90 - 15 = ₹ 75 crore$
+   - $Interest = 10\% \times 400 = ₹ 40 crore$
+   - $EBT = 75 - 40 = ₹ 35 crore$; $Tax (25\%) = ₹ 8.75 crore$; $Net Income = ₹ 26.25 crore$
+   - $Levered FCF = Net Income + D\&A - Capex - \Delta NWC = 26.25 + 15 - 15 - 5 = ₹ 21.25 crore$
+   - $Ending Debt Y1 = 400 - 21.25 = ₹ 378.75 crore$
 
 3. **5-Year Cash-Flow & Debt Schedule (₹ crore):**
 
@@ -252,10 +252,10 @@ Find Year 1 Levered FCF, Year 5 Ending Debt, **MOIC**, and **IRR**.
 | **Ending Debt** | **378.75** | **348.41** | **308.29** | **257.66** | **195.73** |
 
 4. **Exit Valuation & Returns (Year 5):**
-   - $\text{Exit EV} = 130 \times 10.0 = ₹ 1,300\text{ crore}$
-   - $\text{Exit Equity} = 1,300 - 195.73 = ₹ 1,104.27\text{ crore}$
-   - $\text{MOIC} = \frac{1,104.27}{400} = 2.76\text{x}$
-   - $\text{IRR} = (2.7607)^{1/5} - 1 = 22.52\%$
+   - $Exit EV = 130 \times 10.0 = ₹ 1,300 crore$
+   - $Exit Equity = 1,300 - 195.73 = ₹ 1,104.27 crore$
+   - $MOIC = \frac{1,104.27}{400} = 2.76x$
+   - $IRR = (2.7607)^{1/5} - 1 = 22.52\%$
 
 <Result expr="(90 - 15 - 400*0.10)*(1 - 0.25) + 15 - 15 - 5" value={21.25} unit="₹ crore" />
 <Result expr="(1300 - 195.7326) / 400" value={2.76} unit="x" />

@@ -15,10 +15,10 @@ summary: Build a complete, audit-ready 5-year unlevered DCF workbook in Excel wi
 <TLDR>
 
 - Separate every DCF workbook into four clean tabs: `Assumptions` (blue inputs), `Forecast` (operating drivers), `DCF` (FCFF, discounting, TV, bridge), and `Output_Sensitivity` (summary and two-way grids).
-- Link every forecast line to revenue drivers (`Revenue`, `EBITDA`, `D&A`, `Capex`, `NWC`) and compute $\Delta\text{NWC}_t = \text{NWC}_t - \text{NWC}_{t-1}$ so working capital cash drag is exact.
-- Use a mid-year toggle (`1` = mid-year, `0` = year-end): explicit FCFFs discount at $t - 0.5 \times \text{Toggle}$; Gordon TV discounts at $4.5$ when toggle is `1`, while Exit Multiple TV stays at $5.0$.
-- Always compute Terminal Value two ways — Gordon Growth $\text{TV}_n = \frac{\text{FCFF}_n(1+g)}{\text{WACC}-g}$ and Exit Multiple $\text{EBITDA}_n \times \text{Multiple}$ — and cross-check TV as a share of EV (60%–80% target) and implied exit EV/EBITDA.
-- Bridge EV to Equity Value carefully: $\text{Equity Value} = \text{EV} - \text{Total Debt} + \text{Cash} - \text{Minority Interest}$, then divide by diluted shares.
+- Link every forecast line to revenue drivers (`Revenue`, `EBITDA`, `D&A`, `Capex`, `NWC`) and compute $\DeltaNWC_t = NWC_t - NWC_{t-1}$ so working capital cash drag is exact.
+- Use a mid-year toggle (`1` = mid-year, `0` = year-end): explicit FCFFs discount at $t - 0.5 \times Toggle$; Gordon TV discounts at $4.5$ when toggle is `1`, while Exit Multiple TV stays at $5.0$.
+- Always compute Terminal Value two ways — Gordon Growth $TV_n = \frac{FCFF_n(1+g)}{WACC-g}$ and Exit Multiple $EBITDA_n \times Multiple$ — and cross-check TV as a share of EV (60%–80% target) and implied exit EV/EBITDA.
+- Bridge EV to Equity Value carefully: $Equity Value = EV - Total Debt + Cash - Minority Interest$, then divide by diluted shares.
 - Build two-way sensitivity grids (WACC vs $g$ and WACC vs Exit Multiple) using Data Tables in live Excel or direct formula equivalents so center cells tie to zero difference against the base case.
 
 </TLDR>
@@ -26,7 +26,7 @@ summary: Build a complete, audit-ready 5-year unlevered DCF workbook in Excel wi
 ## Learning objectives
 
 - Structure a multi-tab DCF model in Excel using standard colour coding (blue inputs, black formulas, green cross-sheet links) and zero circular references.
-- Build driver-based 5-year schedules for Revenue, EBITDA, D&A, EBIT, NOPAT, Capex, NWC, and $\Delta\text{NWC}$.
+- Build driver-based 5-year schedules for Revenue, EBITDA, D&A, EBIT, NOPAT, Capex, NWC, and $\DeltaNWC$.
 - Implement FCFF and dynamic discount factors with a mid-year convention toggle, plus both Gordon Growth and Exit EV/EBITDA Terminal Values.
 - Construct the EV-to-Equity Value bridge and implied per-share price, backed by automated `Checks` cells.
 - Create two-way sensitivity tables (WACC vs $g$ and WACC vs Exit Multiple) using direct formula equivalents and verify tie-outs to the base model.
@@ -41,7 +41,7 @@ At Preferred Square, Business Analysts are routinely handed a blank or partial E
 Think of a well-built DCF workbook like a modular kitchen:
 
 - **Assumptions** is the pantry — every raw ingredient (growth rates, margins, WACC, debt, cash) sits in one visible place in blue font. Nothing is hidden inside a formula on another tab.
-- **Forecast** is the prep counter — it takes raw revenue and margin percentages and turns them into NOPAT, Capex, and $\Delta\text{NWC}$ year by year.
+- **Forecast** is the prep counter — it takes raw revenue and margin percentages and turns them into NOPAT, Capex, and $\DeltaNWC$ year by year.
 - **DCF** is the cooking station — it converts operating profit into Unlevered Free Cash Flow (FCFF), discounts each year back to today, adds Terminal Value, and subtracts net debt to arrive at Equity Value per share.
 - **Output_Sensitivity** is the plating — it presents the headline share price alongside a 5x5 grid showing how the valuation shifts if WACC or terminal assumptions move.
 
@@ -71,7 +71,7 @@ Our fictional case company is **Satpura Precision Ltd.**, an industrial precisio
 | `Instructions` | Guide, colour legend, sheet map | Read first before editing |
 | `Assumptions` | Blue hard-coded inputs (FY26A–FY31E) | Only tab with hard-coded drivers |
 | `Forecast` | 5-year operating & working capital schedules | Links to `Assumptions` (green/black) |
-| `DCF` | FCFF, discount factors, TV, EV-to-Equity bridge | Pulls NOPAT, D&A, Capex, $\Delta\text{NWC}$ |
+| `DCF` | FCFF, discount factors, TV, EV-to-Equity bridge | Pulls NOPAT, D&A, Capex, $\DeltaNWC$ |
 | `Output_Sensitivity` | Headline prices + two 5x5 sensitivity grids | Center cells must tie to `DCF` |
 | `Checks` | Automated PASS/FAIL audit vs Python math | 168 checks across all model tabs |
 
@@ -89,9 +89,9 @@ Each line on `Forecast` (columns C to G for FY27E–FY31E) follows a clean drive
 - **NOPAT**: `=C8-C9`
 - **Capex**: `=C5*Assumptions!C8`
 - **NWC**: `=C5*Assumptions!C9` (with FY26A `B13 = B5*Assumptions!B9 = 180.00`)
-- **Change in NWC ($\Delta\text{NWC}$)**: `=C13-B13`
+- **Change in NWC ($\DeltaNWC$)**: `=C13-B13`
 
-Notice why we compute `B13` (FY26A NWC): without the base-year NWC balance, you cannot compute FY27E $\Delta\text{NWC}$ cleanly.
+Notice why we compute `B13` (FY26A NWC): without the base-year NWC balance, you cannot compute FY27E $\DeltaNWC$ cleanly.
 
 <Callout type="verify" title="VERIFY ON THE DAY: Indian corporate tax rate & risk-free rate">
 
@@ -125,7 +125,7 @@ Excel formula in `B10`: `=B6+B7-B8-B9`.
 
 ### 5. EV-to-Equity bridge and sanity checks
 
-For both methods, $\text{EV} = \text{PV of Explicit FCFFs} + \text{PV of TV}$. Then bridge to Equity Value and Implied Share Price:
+For both methods, $EV = PV of Explicit FCFFs + PV of TV$. Then bridge to Equity Value and Implied Share Price:
 
 $$\text{Equity Value} = \text{EV} - \text{Total Debt} + \text{Cash} - \text{Minority Interest}$$
 
@@ -150,21 +150,21 @@ Each cell explicitly discounts `DCF!$B$10:$F$10` and the respective Terminal Val
 
 After completing all yellow cells in the starter workbook:
 1. Open the `Checks` tab and verify how many of the 168 checks read `PASS` (any blank yellow cell will stay flagged until you enter its formula).
-2. For any `FAIL` row, inspect the solved workbook formula, identify the root cause (wrong sign on $\Delta\text{NWC}$, missing `$` anchor, wrong TV discount period, or swapped Debt/Cash signs in the bridge), and **log the mistake in your Error Notebook** (`/errors/`) with the exact rule so you never repeat it.
+2. For any `FAIL` row, inspect the solved workbook formula, identify the root cause (wrong sign on $\DeltaNWC$, missing `$` anchor, wrong TV discount period, or swapped Debt/Cash signs in the bridge), and **log the mistake in your Error Notebook** (`/errors/`) with the exact rule so you never repeat it.
 
 ## L2 Worked examples
 
 <WorkedExample title="Worked Example 1: FY27E Forecast and FCFF for Satpura Precision Ltd." time="4 min" difficulty="easy">
 
-**Problem.** Satpura Precision Ltd. has FY26A Revenue of ₹1,200.00 crore and NWC at 15.0% of revenue. For FY27E, revenue grows 14.0%, EBITDA margin is 21.0%, D&A is 4.5% of revenue, Capex is 6.5% of revenue, NWC remains 15.0% of revenue, and the tax rate is 25.0%. Compute FY27E Revenue, NOPAT, $\Delta\text{NWC}$, and FCFF.
+**Problem.** Satpura Precision Ltd. has FY26A Revenue of ₹1,200.00 crore and NWC at 15.0% of revenue. For FY27E, revenue grows 14.0%, EBITDA margin is 21.0%, D&A is 4.5% of revenue, Capex is 6.5% of revenue, NWC remains 15.0% of revenue, and the tax rate is 25.0%. Compute FY27E Revenue, NOPAT, $\DeltaNWC$, and FCFF.
 
 **Solution.**
-1. FY27E Revenue $= 1,200.00 \times 1.14 = ₹1,368.00\text{ crore}$.
-2. EBITDA $= 1,368.00 \times 21.0\% = ₹287.28\text{ crore}$; D&A $= 1,368.00 \times 4.5\% = ₹61.56\text{ crore}$.
-3. EBIT $= 287.28 - 61.56 = ₹225.72\text{ crore}$; NOPAT $= 225.72 \times (1 - 0.25) = ₹169.29\text{ crore}$.
-4. Capex $= 1,368.00 \times 6.5\% = ₹88.92\text{ crore}$.
-5. FY26A NWC $= 1,200 \times 15\% = ₹180.00\text{ crore}$; FY27E NWC $= 1,368 \times 15\% = ₹205.20\text{ crore}$, so $\Delta\text{NWC} = 205.20 - 180.00 = ₹25.20\text{ crore}$.
-6. $\text{FCFF}_{\text{FY27E}} = 169.29 + 61.56 - 88.92 - 25.20 = ₹116.73\text{ crore}$.
+1. FY27E Revenue $= 1,200.00 \times 1.14 = ₹1,368.00 crore$.
+2. EBITDA $= 1,368.00 \times 21.0\% = ₹287.28 crore$; D&A $= 1,368.00 \times 4.5\% = ₹61.56 crore$.
+3. EBIT $= 287.28 - 61.56 = ₹225.72 crore$; NOPAT $= 225.72 \times (1 - 0.25) = ₹169.29 crore$.
+4. Capex $= 1,368.00 \times 6.5\% = ₹88.92 crore$.
+5. FY26A NWC $= 1,200 \times 15\% = ₹180.00 crore$; FY27E NWC $= 1,368 \times 15\% = ₹205.20 crore$, so $\DeltaNWC = 205.20 - 180.00 = ₹25.20 crore$.
+6. $FCFF_{FY27E} = 169.29 + 61.56 - 88.92 - 25.20 = ₹116.73 crore$.
 
 <Result expr="1200*1.14" value={1368.00} unit="₹ crore (FY27E Revenue)" />
 <Result expr="fcff(1368*(0.21-0.045), 0.25, 1368*0.045, 1368*0.065, (1368-1200)*0.15)" value={116.73} unit="₹ crore (FY27E FCFF)" />
@@ -175,8 +175,8 @@ After completing all yellow cells in the starter workbook:
 **Problem.** Satpura Precision's 5-year explicit FCFFs (FY27E–FY31E, ₹ crore) are `[116.73, 147.744, 181.3694, 209.3764, 231.7381]` and WACC is 11.5%. Compute the PV of explicit FCFFs under year-end discounting (`toggle = 0`) and mid-year discounting (`toggle = 1`).
 
 **Solution.**
-1. Year-end discounting ($t = 1, 2, 3, 4, 5$): `pv_series(0.115, fcffs)` $= ₹624.30\text{ crore}$.
-2. Mid-year discounting ($t = 0.5, 1.5, 2.5, 3.5, 4.5$): multiply year-end PV by $(1 + 0.115)^{0.5} \approx 1.055936$, giving $₹659.23\text{ crore}$ (an uplift of ₹34.92 crore, or 5.59%).
+1. Year-end discounting ($t = 1, 2, 3, 4, 5$): `pv_series(0.115, fcffs)` $= ₹624.30 crore$.
+2. Mid-year discounting ($t = 0.5, 1.5, 2.5, 3.5, 4.5$): multiply year-end PV by $(1 + 0.115)^{0.5} \approx 1.055936$, giving $₹659.23 crore$ (an uplift of ₹34.92 crore, or 5.59%).
 
 <Result expr="pv_series(0.115, [116.73, 147.744, 181.3694, 209.3764, 231.7381])" value={624.30} unit="₹ crore (year-end)" />
 <Result expr="pv_series(0.115, [116.73, 147.744, 181.3694, 209.3764, 231.7381])*(1.115**0.5)" value={659.23} unit="₹ crore (mid-year)" />
@@ -187,9 +187,9 @@ After completing all yellow cells in the starter workbook:
 **Problem.** Using Satpura's FY31E FCFF of ₹231.7381 crore, FY31E EBITDA of ₹430.4602 crore, WACC = 11.5%, $g = 5.0\%$, Exit EV/EBITDA = 9.5x, and mid-year toggle = `1`, compute both Terminal Values, their Present Values, and Gordon's implied exit EV/EBITDA multiple.
 
 **Solution.**
-1. Gordon Growth $\text{TV}_5 = \frac{231.7381 \times 1.05}{0.115 - 0.05} = ₹3,743.46\text{ crore}$. Discounted by 4.5 years at 11.5%: $\text{PV}(\text{TV}_{\text{Gordon}}) = \frac{3,743.46}{1.115^{4.5}} = ₹2,293.70\text{ crore}$.
-2. Implied exit EV/EBITDA (Gordon) $= \frac{3,743.46}{430.4602} = 8.70\text{x}$.
-3. Exit Multiple $\text{TV}_5 = 430.4602 \times 9.5 = ₹4,089.37\text{ crore}$. Discounted by 5.0 years at 11.5%: $\text{PV}(\text{TV}_{\text{Exit}}) = \frac{4,089.37}{1.115^5} = ₹2,372.92\text{ crore}$.
+1. Gordon Growth $TV_5 = \frac{231.7381 \times 1.05}{0.115 - 0.05} = ₹3,743.46 crore$. Discounted by 4.5 years at 11.5%: $PV(TV_{Gordon}) = \frac{3,743.46}{1.115^{4.5}} = ₹2,293.70 crore$.
+2. Implied exit EV/EBITDA (Gordon) $= \frac{3,743.46}{430.4602} = 8.70x$.
+3. Exit Multiple $TV_5 = 430.4602 \times 9.5 = ₹4,089.37 crore$. Discounted by 5.0 years at 11.5%: $PV(TV_{Exit}) = \frac{4,089.37}{1.115^5} = ₹2,372.92 crore$.
 
 <Result expr="tv_gordon(231.7381, 0.115, 0.05)" value={3743.46} unit="₹ crore (Gordon TV)" />
 <Result expr="tv_gordon(231.7381, 0.115, 0.05)/(1.115**4.5)" value={2293.70} unit="₹ crore (PV Gordon TV)" />
@@ -202,8 +202,8 @@ After completing all yellow cells in the starter workbook:
 **Problem.** Combine Satpura's mid-year PV of explicit FCFFs (₹659.2250 crore) with PV of Gordon TV (₹2,293.6991 crore) and PV of Exit TV (₹2,372.9155 crore). Given Total Debt = ₹320.00 crore, Cash = ₹110.00 crore, Minority Interest = ₹15.00 crore, and Diluted Shares = 8.00 crore, compute EV, Equity Value, Implied Share Price for both methods, and the 50/50 blended share price.
 
 **Solution.**
-1. **Gordon Growth**: $\text{EV} = 659.2250 + 2,293.6991 = ₹2,952.92\text{ crore}$. $\text{Equity Value} = 2,952.92 - 320 + 110 - 15 = ₹2,727.92\text{ crore}$. Share price $= 2,727.92 / 8.00 = ₹340.99$.
-2. **Exit Multiple**: $\text{EV} = 659.2250 + 2,372.9155 = ₹3,032.14\text{ crore}$. $\text{Equity Value} = 3,032.14 - 320 + 110 - 15 = ₹2,807.14\text{ crore}$. Share price $= 2,807.14 / 8.00 = ₹350.89$.
+1. **Gordon Growth**: $EV = 659.2250 + 2,293.6991 = ₹2,952.92 crore$. $Equity Value = 2,952.92 - 320 + 110 - 15 = ₹2,727.92 crore$. Share price $= 2,727.92 / 8.00 = ₹340.99$.
+2. **Exit Multiple**: $EV = 659.2250 + 2,372.9155 = ₹3,032.14 crore$. $Equity Value = 3,032.14 - 320 + 110 - 15 = ₹2,807.14 crore$. Share price $= 2,807.14 / 8.00 = ₹350.89$.
 3. **Blended 50/50**: $(340.99 + 350.89) / 2 = ₹345.94$ per share.
 
 <Result expr="implied_price(659.2250+2293.6991, 320, 110, 8.0, 15)" value={340.99} unit="₹ (Gordon share price)" />
@@ -216,9 +216,9 @@ After completing all yellow cells in the starter workbook:
 **Problem.** On `Output_Sensitivity`, evaluate the two extreme corners of Table 1 (Gordon Growth with mid-year toggle = `1`): (a) bullish corner `WACC = 9.5%, g = 7.0%` and (b) bearish corner `WACC = 13.5%, g = 3.0%`. Why is the bullish corner so much higher?
 
 **Solution.**
-1. At `WACC = 9.5%, g = 7.0%`, the denominator $\text{WACC} - g$ shrinks to just $2.5\%$, inflating Gordon TV to ₹9,918.39 crore and implied share price to ₹882.43.
-2. At `WACC = 13.5%, g = 3.0%`, $\text{WACC} - g = 10.5\%$, giving implied share price of ₹211.27.
-3. The 4.2x spread between ₹211.27 and ₹882.43 proves why sensitivity tables are mandatory: a 200 bps shift in WACC and $g$ dominates the valuation when $\text{WACC} - g$ narrows.
+1. At `WACC = 9.5%, g = 7.0%`, the denominator $WACC - g$ shrinks to just $2.5\%$, inflating Gordon TV to ₹9,918.39 crore and implied share price to ₹882.43.
+2. At `WACC = 13.5%, g = 3.0%`, $WACC - g = 10.5\%$, giving implied share price of ₹211.27.
+3. The 4.2x spread between ₹211.27 and ₹882.43 proves why sensitivity tables are mandatory: a 200 bps shift in WACC and $g$ dominates the valuation when $WACC - g$ narrows.
 
 <Result expr="implied_price(pv_series(0.095,[116.73,147.744,181.3694,209.3764,231.7381])*(1.095**0.5) + tv_gordon(231.7381,0.095,0.07)/(1.095**4.5), 320, 110, 8.0, 15)" value={882.43} unit="₹ (WACC 9.5%, g 7.0%)" />
 <Result expr="implied_price(pv_series(0.135,[116.73,147.744,181.3694,209.3764,231.7381])*(1.135**0.5) + tv_gordon(231.7381,0.135,0.03)/(1.135**4.5), 320, 110, 8.0, 15)" value={211.27} unit="₹ (WACC 13.5%, g 3.0%)" />
@@ -227,10 +227,10 @@ After completing all yellow cells in the starter workbook:
 ## Common mistakes
 
 - **Hard-coding assumptions inside `Forecast` or `DCF` formulas**: typing `0.25` or `0.115` inside a cell breaks sensitivity tables and hides model drivers. Always link to `Assumptions`.
-- **Forgetting FY26A base NWC**: without `Forecast!B13`, Year 1 $\Delta\text{NWC}$ is either omitted or equals the entire Year 1 NWC balance, massively understating FY27E FCFF.
-- **Wrong sign on $\Delta\text{NWC}$**: an increase in NWC is a cash outflow (`- Delta NWC` in FCFF). Adding it instead of subtracting it overstates FCFF.
+- **Forgetting FY26A base NWC**: without `Forecast!B13`, Year 1 $\DeltaNWC$ is either omitted or equals the entire Year 1 NWC balance, massively understating FY27E FCFF.
+- **Wrong sign on $\DeltaNWC$**: an increase in NWC is a cash outflow (`- Delta NWC` in FCFF). Adding it instead of subtracting it overstates FCFF.
 - **Discounting Exit Multiple TV at 4.5 years**: under mid-year convention, Gordon TV uses 4.5 years (perpetuity flows arrive mid-year), whereas an Exit Multiple reflects a Year 5 year-end sale and stays at 5.0 years.
-- **Flipping Debt and Cash in the EV-to-Equity bridge**: $\text{Equity Value} = \text{EV} - \text{Debt} + \text{Cash} - \text{Minorities}$. Adding debt or subtracting cash is a classic interview killer.
+- **Flipping Debt and Cash in the EV-to-Equity bridge**: $Equity Value = EV - Debt + Cash - Minorities$. Adding debt or subtracting cash is a classic interview killer.
 - **Ignoring the sensitivity center tie-out**: if the center cell of your sensitivity grid (`11.5%, 5.0%`) does not equal `DCF!B29` to `0.00`, the grid formula has a wrong reference or missing mid-year adjustment.
 
 ## Practice questions

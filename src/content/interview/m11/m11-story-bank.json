@@ -1,0 +1,57 @@
+{
+  "lesson": "m11-story-bank",
+  "module": "m11",
+  "questions": [
+    {
+      "id": "m11-story-bank-i01",
+      "category": "case",
+      "priority": "P0",
+      "question": "Tell me about a time you identified a subtle quantitative error that everyone else on the team missed.",
+      "whatInterviewerIsTesting": "Slot 1 (Quantitative Rigor), attention to detail, auditing discipline, and constructive communication.",
+      "modelAnswer": "During our final semester financial valuation capstone, our four-person team built a three-statement operating model for an Indian automotive supplier. The night before our final dry run, the team believed the model was fully complete because the balance sheet balanced. However, while auditing the Cash Flow Statement line-by-line, I noticed an anomaly: the company's operating cash flow was expanding despite shrinking operating margins. Digging into the formula dependencies, I found that an asset sale gain of ₹8 Crore had been erroneously added to operating cash flow instead of subtracted from net income, while working capital inventory changes were referencing the wrong column. Because of offsetting sign errors in the debt schedule, the balance sheet had artificially balanced. I immediately flagged the error, walked my team through the corrected non-cash adjustments, and rebuilt the cash flow schedule. We recalculated our DCF, which adjusted our enterprise value by 12% to a far more defensible figure. I also instituted an automated cell validation audit block that checked every line of working capital against the balance sheet delta, ensuring zero formula slippage. The professor specifically commended our financial statement linkage integrity.",
+      "followUps": [
+        {
+          "q": "How did your teammates react when you found the error at the last minute?",
+          "a": "Initially there was natural fatigue, but because I brought both the diagnosed root cause and the immediate formula fix, they were immensely relieved that we caught it before grading rather than in front of the evaluation panel."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming you found an error but not knowing the exact accounting mechanics of why it occurred."
+      ]
+    },
+    {
+      "id": "m11-story-bank-i02",
+      "category": "technical",
+      "priority": "P0",
+      "question": "Can you describe a situation where you had to make high-stakes business assumptions with very little historical data?",
+      "whatInterviewerIsTesting": "Slot 3 (Ambiguous Data), structured triangulation, proxy benchmarking, and sensitivity modeling.",
+      "modelAnswer": "During a case competition evaluating market entry for an electric commercial three-wheeler in India, our team had virtually zero historical fleet adoption data because the product category had just been launched. Our task was to project a 5-year unit sales forecast and charging infrastructure capex. Instead of paralyzing or picking arbitrary numbers, I instituted a three-step triangulation framework: First, Proxy Benchmarking: I analyzed historical adoption curves of CNG three-wheelers in Delhi between 2002 and 2007 as an operational proxy for regulatory fleet transitions. Second, Total Cost of Ownership (TCO) Parity: I modeled the daily operating cost per kilometer (electricity vs diesel vs CNG) to find the exact diesel fuel price at which fleet operators achieve payback within 18 months. Third, Scenario Bracketing: rather than presenting a single point forecast, I built dynamic Base, Bull, and Bear cases in Excel linked to government subsidy retention and battery replacement cost curves. Our team won the competition because the judges noted that while our data was incomplete, our assumption methodology was 100% transparent and stress-tested.",
+      "followUps": [
+        {
+          "q": "How would this approach apply to private equity diligence at Preferred Square?",
+          "a": "Target companies often operate in nascent or fragmented niches without public comps; using analogous historical proxies and building dynamic sensitivity tables is the exact method institutional investors use to underwrite uncertainty."
+        }
+      ],
+      "commonMistakes": [
+        "Admitting to guessing numbers or saying 'we just assumed 15% growth because it sounded reasonable.'"
+      ]
+    },
+    {
+      "id": "m11-story-bank-i03",
+      "category": "resume",
+      "priority": "P0",
+      "question": "Tell me about a time you took the initiative to build a tool or process that improved productivity for your entire group.",
+      "whatInterviewerIsTesting": "Slot 6 & 7 (Technical Innovation and Initiative), ownership mindset, and scalable asset creation.",
+      "modelAnswer": "During my summer data internship at an analytics firm, our research group had to manually extract key financial multiples and balance sheet figures from 30 quarterly broker notes every Friday morning to update our sector tracker. The manual process was tedious, error-prone, and consumed roughly 4 hours of analyst time each week. Recognizing this operational friction, I took the initiative over a weekend to build an automated Python script using pdfplumber and regular expressions to parse standardized broker PDF tables, extract targeted metrics (Revenue, EBITDA, Target Price, P/E), and auto-populate our master Excel tracker with color-coded variance checks. On Monday, I demoed the script to my project lead and wrote a 1-page user guide so anyone could run it. The script reduced weekly data collection time from 4 hours to under 10 minutes, completely eliminated manual transposition typos, and was adopted across the entire 8-person analytics team. I learned that true initiative is about identifying repetitive team pain points and engineering permanent, reusable solutions.",
+      "followUps": [
+        {
+          "q": "How did you ensure the script didn't break when a broker changed their PDF layout?",
+          "a": "I built an exception-handling module that logged unrecognized tables to an audit tab, alerting the analyst to manually verify those specific outliers without stopping the broader batch execution."
+        }
+      ],
+      "commonMistakes": [
+        "Describing a project you were explicitly ordered to build rather than showing genuine personal initiative."
+      ]
+    }
+  ]
+}

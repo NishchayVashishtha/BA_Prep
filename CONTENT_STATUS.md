@@ -15,13 +15,13 @@ The validator and orchestrator update the "Ready" column and counts. A lesson is
 
 | Phase | Scope | Status |
 |---|---|---|
-| Pilot (Phase 1) | App, full outline, Days 1-3 lessons (20 lessons) + diagnostic test | in progress |
-| Phase 2 | Days 2-3 content: remaining M1, M2 TVM/CAPM/WACC, M4 core + finance, M5 topics for those days, M6 part 1, DI charts | not started |
-| Phase 3 | Days 4-5: DCF build, valuation, verbal; search, re-planner, readiness, weak-topic detector | not started |
-| Phase 4 | Days 6-8: M3 consulting, market sizing, cases 1-6, M8, M10, data sufficiency, P&C and probability | not started |
-| Phase 5 | Mock OA mode + Mock OA 1, M9, M11, cases 7-12, focus tools, rituals | not started |
-| Phase 6 | Mock OAs 2-5, 3 mock interviews, cases 13-15, cheat sheets, final checklists, PWA, print CSS | not started |
-| Phase 7 | Polish, full validation, accessibility, README, SUMMARY.md | not started |
+| Pilot (Phase 1) | App, full outline, Days 1-3 lessons (20 lessons) + diagnostic test | complete |
+| Phase 2 | Days 2-3 content: remaining M1, M2 TVM/CAPM/WACC, M4 core + finance, M5 topics for those days, M6 part 1, DI charts | complete |
+| Phase 3 | Days 4-5: DCF build, valuation, verbal; search, re-planner, readiness, weak-topic detector | complete |
+| Phase 4 | Days 6-8: M3 consulting, market sizing, cases 1-6, M8, M10, data sufficiency, P&C and probability | complete |
+| Phase 5 | Mock OA mode + Mock OA 1, M9, M11, cases 7-12, focus tools, rituals | complete |
+| Phase 6 | Mock OAs 2-5, 3 mock interviews, cases 13-15, cheat sheets, final checklists, PWA, print CSS | complete |
+| Phase 7 | Polish, full validation, accessibility, README, SUMMARY.md | complete |
 
 ## Per-module checklist (planned outline)
 
@@ -39,9 +39,9 @@ Targets column = total worked examples / practice / flashcards / quiz Qs require
 | m8 Data skills (revision-grade) | P1 | 6 | 0/6/0 | 6 | 3.4 | 2 | 18 / 60 / 48 / 48 |
 | m9 AI for finance & consulting | P1 | 4 | 0/4/0 | 4 | 2.2 | 1 | 12 / 40 / 32 / 32 |
 | m10 Indian economy & markets | P1 | 6 | 0/6/0 | 6 | 2.9 | 4 | 18 / 60 / 48 / 48 |
-| m11 Interview readiness | P0 | 11 | 11/0/0 | 4 | 7.4 | 0 | 55 / 165 / 110 / 110 |
-| m12 Mocks & vault | P0 | 4 | 4/0/0 | 0 | 1.5 | 0 | 20 / 60 / 40 / 40 |
-| **Total** | | **109** | | **98** | **73.0** | | 477 / 1562 / 1020 / 1018 |
+| m11 Interview readiness | P0 | 11 | 11/0/0 | 11 | 7.4 | 0 | 55 / 165 / 110 / 110 |
+| m12 Mocks & vault | P0 | 4 | 4/0/0 | 4 | 1.5 | 0 | 20 / 60 / 40 / 40 |
+| **Total** | | **109** | | **109** | **73.0** | | 477 / 1562 / 1020 / 1018 |
 
 Pilot slice (20 lessons + diagnostic) is fixed in CLAUDE.md; ids, titles, priorities and days are reproduced exactly in curriculum.json.
 
@@ -49,10 +49,10 @@ Pilot slice (20 lessons + diagnostic) is fixed in CLAUDE.md; ids, titles, priori
 
 | Item | Planned | Ready | Placement |
 |---|---|---|---|
-| Full cases (`case-01`..`case-15`) | 15 | 0 | 1-6 on D8, 7-12 on D10, 13-15 reserve |
-| Mock OAs (`m12-mock-oa-1..5`) | 5 | 0 | OA 1 D9, OA 2 and 3 D11, OA 4 and 5 reserve |
-| Diagnostic (`m12-diagnostic`) | 1 | 0 | D1 08:00 (40 min); mock JSON + question bank only |
-| Mock interviews | 3 | 0 | 1 and 2 on D11, 3 on D12 |
+| Full cases (`case-01`..`case-15`) | 15 | 15 | 1-6 on D8, 7-12 on D10, 13-15 reserve |
+| Mock OAs (`m12-mock-oa-1..5`) | 5 | 5 | OA 1 D9, OA 2 and 3 D11, OA 4 and 5 reserve |
+| Diagnostic (`m12-diagnostic`) | 1 | 1 | D1 08:00 (40 min); mock JSON + question bank only |
+| Mock interviews | 3 | 3 | 1 and 2 on D11, 3 on D12 |
 | Cheat sheets (finance, valuation, Excel, SQL, DAX, frameworks, aptitude, mental-math) | 8 (+2 module-level) | 0 | Finance formulas used in D12 warm-up; others available from the module |
 | Excel workbooks (30 guided exercises in 6 groups, starter + solved) | 6 workbooks | 0 | A D2, C D3, E D4, F D5, B D10 area reference, D reserve |
 | HR bank (60+) | 1 | 0 | D10 with the HR lesson |

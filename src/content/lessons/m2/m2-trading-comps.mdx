@@ -17,9 +17,9 @@ summary: Learn how to value a company using listed peers—from peer selection, 
 - **Trading comparables (trading comps)** is a relative valuation method: similar listed companies should trade at similar valuation multiples after adjusting for growth, risk, and margins.
 - **Peer selection** comes first: filter by sector, geography, scale, business model, growth, and profitability, and document why each candidate is included or excluded.
 - **Consistency is non-negotiable**: Enterprise Value (EV) multiples (`EV/EBITDA`, `EV/EBIT`, `EV/Revenue`) match EV in the numerator with pre-debt operating metrics in the denominator; equity multiples (`P/E`, `P/B`) match market cap with post-debt equity metrics.
-- **LTM and NTM**: Last Twelve Months (LTM) uses reported historicals ($\text{FY}_{\text{last}} + \text{YTD}_{\text{current}} - \text{YTD}_{\text{prior}}$); Next Twelve Months (NTM) uses broker consensus forward estimates. When peers have different fiscal year-ends (e.g., March vs December), **calendarise** so every peer covers the same 12 months.
+- **LTM and NTM**: Last Twelve Months (LTM) uses reported historicals ($FY_{last} + YTD_{current} - YTD_{prior}$); Next Twelve Months (NTM) uses broker consensus forward estimates. When peers have different fiscal year-ends (e.g., March vs December), **calendarise** so every peer covers the same 12 months.
 - **Statistics and outliers**: Report min, Q1, median, mean, Q3, and max. Prefer the **median** (or trimmed mean) over the simple mean when one or two outliers skew the set.
-- **Valuation bridge**: $\text{Implied EV} = \text{Target Metric} \times \text{Peer Multiple}$, then $\text{Implied Equity Value} = \text{Implied EV} - \text{Debt} + \text{Cash} - \text{Minorities} - \text{Preferred}$, divided by diluted shares.
+- **Valuation bridge**: $Implied EV = Target Metric \times Peer Multiple$, then $Implied Equity Value = Implied EV - Debt + Cash - Minorities - Preferred$, divided by diluted shares.
 
 </TLDR>
 
@@ -42,7 +42,7 @@ At Preferred Square, Business Analysts build valuation models for M&A advisory, 
 
 Imagine you want to price a 3-BHK flat in Gurugram. You could build a 10-year rental DCF—or you could look at what three similar 3-BHK flats in the same society sold for this month, compute the average price per square foot, and multiply by your flat's area.
 
-That second approach is **trading comparables**. In corporate finance, instead of "price per square foot," we use **valuation multiples** such as $\text{EV/EBITDA}$, $\text{EV/Revenue}$, or $\text{P/E}$.
+That second approach is **trading comparables**. In corporate finance, instead of "price per square foot," we use **valuation multiples** such as $EV/EBITDA$, $EV/Revenue$, or $P/E$.
 
 Why do multiples differ across companies in the same sector? Just like two flats in the same neighbourhood can trade at different prices per square foot if one has a park view and newer fittings, two companies in the same sector trade at different multiples because of three fundamentals:
 
@@ -96,7 +96,7 @@ $$\text{LTM} = \text{FY25 (Full Year)} + \text{9M FY26} - \text{9M FY25}$$
 
 $$\text{FY26}_{\text{aligned}} = \frac{9}{12} \times \text{CY25} + \frac{3}{12} \times \text{CY26E}$$
 
-Similarly, to blend two fiscal years into an NTM estimate as of a given date, take the time-weighted average of the current fiscal year estimate and the next fiscal year estimate (e.g., 3 months into FY26, NTM = $\frac{9}{12}\text{FY26E} + \frac{3}{12}\text{FY27E}$).
+Similarly, to blend two fiscal years into an NTM estimate as of a given date, take the time-weighted average of the current fiscal year estimate and the next fiscal year estimate (e.g., 3 months into FY26, NTM = $\frac{9}{12}FY26E + \frac{3}{12}FY27E$).
 
 ### 4. Sample FMCG peer set (`comps.json`)
 
@@ -196,8 +196,8 @@ Suppose you narrow the peer set to the **5 Packaged Foods peers** only: BAGF (14
 $$11.95\text{x}, \quad 13.26\text{x}, \quad 14.00\text{x}, \quad 20.76\text{x}, \quad 21.98\text{x}$$
 
 **Step 2 — Compute mean and median:**
-- $\text{Mean} = \frac{11.95 + 13.26 + 14.00 + 20.76 + 21.98}{5} = \frac{81.95}{5} = 16.39\text{x}$
-- $\text{Median} = \text{3rd value} = 14.00\text{x}$
+- $Mean = \frac{11.95 + 13.26 + 14.00 + 20.76 + 21.98}{5} = \frac{81.95}{5} = 16.39x$
+- $Median = 3rd value = 14.00x$
 
 Because OSTL (21.98x) and KCFL (20.76x) trade at a steep premium, the mean (16.39x) is 2.39x higher than the median (14.00x).
 
@@ -231,7 +231,7 @@ $$\text{Implied Share Price} = \frac{4,150}{25} = ₹166.00\text{ per share}$$
 
 In the Home & Personal Care sub-sector, **HNAT** trades at a P/E of 38.01x while **VCBL** trades at a P/E of 29.47x. Suppose consensus expects HNAT's EPS to grow at 25% p.a. and VCBL's EPS to grow at 15% p.a. over the next three years. Compute the PEG ratio for both companies and decide which looks cheaper on a growth-adjusted basis.
 
-**Step 1 — Compute PEG ratios ($\text{PEG} = \text{P/E} \div \text{Expected EPS Growth \%}$):**
+**Step 1 — Compute PEG ratios ($PEG = P/E \div Expected EPS Growth \%$):**
 
 $$\text{PEG}_{\text{HNAT}} = \frac{38.01}{25} = 1.52\text{x}$$
 

@@ -1,728 +1,728 @@
 {
- "lesson": "m11-resume-skill-defence",
- "module": "m11",
- "practice": [
-  {
-   "id": "m11-resume-skill-defence-p01",
-   "module": "m11",
-   "topic": "excel-defence",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'Excel (modelling, pivots, lookups)': what you use it for, one best-practice rule/limitation, and why XLOOKUP or INDEX-MATCH beats VLOOKUP.",
-   "answer": "L1: I use Excel for dynamic financial models, PivotTables to slice multi-row datasets rapidly, and lookups to join tables without manual copy-paste. L2: In practice builds I separate blue hardcoded inputs from black formulas and add balance checks; a major risk with VLOOKUP is breaking silently when a column is inserted or failing on left-lookups. L3: XLOOKUP and INDEX-MATCH decouple the return column from column position, support exact match safely, and avoid fragile column-index numbers.",
-   "hint": "Cover modelling hygiene (colour/no hardcodes), PivotTables, and lookup resilience.",
-   "solutionSteps": [
-    "State the 3 Excel pillars: dynamic modelling, pivots, and safe lookups.",
-    "Name one modelling discipline (input separation/checks) and one VLOOKUP limitation.",
-    "Explain why XLOOKUP/INDEX-MATCH resists column insertions."
-   ],
-   "commonMistake": "Saying 'Excel is just for making neat tables' or claiming VLOOKUP is always fine.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 60,
-   "tags": [
-    "excel",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p02",
-   "module": "m11",
-   "topic": "powerpoint-defence",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'PowerPoint (executive decks)', anchoring honestly in your Rannlab UI/UX internship and consulting slide standards.",
-   "answer": "L1: Executive decks communicate a decision fast using Pyramid Principle action titles and uncluttered visuals. L2: At Rannlab (Jun–Jul 2025), I presented design and user-flow findings clearly to stakeholders, and in BA prep I convert raw spreadsheets into takeaway-first slides; a common pitfall is descriptive titles like 'Sales Data' that force executives to hunt for the point. L3: To compress a 40-row sheet onto one slide, I put the single decision takeaway in the title, pick one focused visual or 5-row summary table, and state units and source clearly.",
-   "hint": "Mention action titles, Pyramid structure, Rannlab synthesis, and avoiding slide clutter.",
-   "solutionSteps": [
-    "Define executive decks as takeaway-first visual arguments.",
-    "Reference Rannlab stakeholder communication honestly without claiming finance deals.",
-    "Explain how to condense dense Excel data into one decision slide."
-   ],
-   "commonMistake": "Focusing on animations and decorative colours instead of action titles and clarity.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 60,
-   "tags": [
-    "powerpoint",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p03",
-   "module": "m11",
-   "topic": "sql-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'SQL (CTEs, window functions)', including the LEFT JOIN + WHERE trap and tie-handling across ranking functions.",
-   "answer": "L1: CTEs break multi-step queries into readable named blocks, while window functions compute rankings, running totals, and period lags without collapsing row granularity. L2: Practised across Google Data Analytics and advisory SQL datasets; a classic trap is filtering a right-table column in WHERE after a LEFT JOIN, which discards unmatched NULL rows and silently turns it into an INNER JOIN. L3: For ties like [100, 100, 90], ROW_NUMBER gives 1,2,3; RANK gives 1,1,3; DENSE_RANK gives 1,1,2—so top-N-per-group queries need the right choice deliberately.",
-   "hint": "Explain CTEs + windows, LEFT JOIN ON vs WHERE, and ROW_NUMBER vs RANK vs DENSE_RANK.",
-   "solutionSteps": [
-    "Define CTE readability and window non-collapsing behaviour.",
-    "Show the LEFT JOIN WHERE filter bug and its fix (move condition to ON).",
-    "Contrast ROW_NUMBER, RANK, and DENSE_RANK on a tie example."
-   ],
-   "commonMistake": "Using GROUP BY when asked for row-level ranks, or confusing RANK with DENSE_RANK.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 75,
-   "tags": [
-    "sql",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p04",
-   "module": "m11",
-   "topic": "python-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'Python (pandas, NumPy, SciPy)' tailored to a Business Analyst rather than a software developer.",
-   "answer": "L1: I use pandas for repeatable table cleaning, merges, and cohort aggregations, NumPy for vectorised calculations, and SciPy for statistical tests and distributions. L2: Built through B.Tech CSE coursework and data-cleaning exercises; a key limitation is silent distortion from blind dropna() or fillna(0) without checking why values are missing. L3: I choose Python over Excel when row counts get large, monthly cleaning scripts must run reproducibly with zero manual copy-paste, or statistical hypothesis testing (scipy.stats) is required.",
-   "hint": "Position each library cleanly (pandas/NumPy/SciPy) and give the Excel-vs-Python decision rule.",
-   "solutionSteps": [
-    "Separate the roles of pandas, NumPy, and SciPy.",
-    "Name one data-hygiene risk (blind null handling or merge fan-out).",
-    "State when Python beats Excel in advisory analysis."
-   ],
-   "commonMistake": "Talking about deep learning or web frameworks instead of tabular data hygiene and stats.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 60,
-   "tags": [
-    "python",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p05",
-   "module": "m11",
-   "topic": "powerbi-dax-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'Power BI (DAX)', explaining star schema, explicit measures, and row context vs filter context.",
-   "answer": "L1: Power BI pairs a star-schema data model (fact tables linked to dimension tables) with explicit DAX measures so KPI visuals slice cleanly. L2: Practised in my Microsoft Power BI certificate; a common failure is relying on implicit column drags or many-to-many bidirectional filters that inflate totals. L3: Row context evaluates row-by-row (calculated columns or iterators like SUMX), while filter context comes from slicers/visuals; CALCULATE performs context transition and overrides or adds filters before evaluating.",
-   "hint": "Hit star schema, explicit vs implicit measures, and CALCULATE's context transition.",
-   "solutionSteps": [
-    "Explain star schema and explicit DAX measures.",
-    "Identify a model trap (bidirectional/many-to-many bloat or unverified totals).",
-    "Distinguish row context, filter context, and CALCULATE."
-   ],
-   "commonMistake": "Confusing Power Query (M) cleaning with DAX analytical measures.",
-   "interviewFrequency": "medium",
-   "estimatedSeconds": 70,
-   "tags": [
-    "power-bi",
-    "dax",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p06",
-   "module": "m11",
-   "topic": "prompt-engineering-defence",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'Prompt engineering', referencing your Vanderbilt certificate, verification checks, and confidentiality.",
-   "answer": "L1: Prompt engineering structures role, context, constraints, output schema, and self-check rules so AI speeds up drafting, research synthesis, and formula generation. L2: Grounded in my Vanderbilt Prompt Engineering certificate; a strict boundary is that public LLMs must never receive confidential client or deal data, and outputs frequently hallucinate sources or flip formula denominators. L3: I catch errors by testing generated Excel/SQL logic on tiny hand-calculated toy rows and verifying every market or financial figure against primary filings before it enters a deck.",
-   "hint": "Show structured prompting + non-negotiable confidentiality + manual verification.",
-   "solutionSteps": [
-    "Define structured prompting (role, constraints, format).",
-    "Cite Vanderbilt certificate honestly and state the confidentiality boundary.",
-    "Give one concrete verification method (toy test row + primary-source check)."
-   ],
-   "commonMistake": "Claiming AI eliminates the need to check numbers or forgetting client data privacy.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 60,
-   "tags": [
-    "prompt-engineering",
-    "ai",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p07",
-   "module": "m11",
-   "topic": "fin-op-data-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'Financial and operating data analysis', including how you investigate revenue growing +25% while cash flow from operations turns negative.",
-   "answer": "L1: Financial and operating analysis connects P&L, balance sheet, and cash flow with physical operating drivers (volume, price, utilisation) to find sustainable trends and risks. L2: Practised across fictional Indian corporate datasets; a key limitation of P&L-only analysis is missing cash drains hidden in working capital. L3: If revenue grows 25% while CFO turns negative, I check whether DSO/receivables spiked (uncollected sales or aggressive billing), inventory piled up unsold, or gross margins collapsed due to heavy discounting.",
-   "hint": "Link financial ratios to operating drivers and diagnose the revenue-vs-CFO divergence.",
-   "solutionSteps": [
-    "Combine financial statements with operating drivers.",
-    "Note why P&L-only analysis misses cash risk.",
-    "Diagnose revenue up / CFO down via receivables, inventory, and cash margins."
-   ],
-   "commonMistake": "Saying 'Revenue is up so the company is doing great' without checking cash conversion.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 65,
-   "tags": [
-    "financial-analysis",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p08",
-   "module": "m11",
-   "topic": "working-capital-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "question": "A fictional manufacturer has Inventory = ₹60 lakh, Receivables = ₹45 lakh, Payables = ₹50 lakh, Annual Revenue = ₹450 lakh, and Annual COGS = ₹300 lakh (365-day year). What is its Cash Conversion Cycle (CCC) in days? Round to 2 decimal places.",
-   "answer": 48.67,
-   "check": "ccc(dso(45,450), dio(60,300), dpo(50,300))",
-   "tolerance": 0.02,
-   "unit": "days",
-   "hint": "DIO and DPO divide by COGS; DSO divides by Revenue. CCC = DIO + DSO - DPO.",
-   "solutionSteps": [
-    "DIO = (60 / 300) * 365 = 73.00 days.",
-    "DSO = (45 / 450) * 365 = 36.50 days.",
-    "DPO = (50 / 300) * 365 = 60.833 days.",
-    "CCC = 73.00 + 36.50 - 60.833 = 48.67 days."
-   ],
-   "commonMistake": "Dividing Inventory or Payables by Revenue instead of COGS, or adding DPO instead of subtracting.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 75,
-   "tags": [
-    "working-capital",
-    "ccc"
-   ],
-   "type": "numeric"
-  },
-  {
-   "id": "m11-resume-skill-defence-p09",
-   "module": "m11",
-   "topic": "unit-economics-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'Unit economics', explaining why rapid top-line growth can destroy value if contribution margin is negative.",
-   "answer": "L1: Unit economics measures revenue, variable cost, and contribution margin per unit or customer (plus CAC payback) before fixed corporate overheads. L2: Practised on fictional consumer and SaaS cases; a frequent error is omitting variable logistics, payment fees, discounts, or returns when quoting 'gross margin'. L3: If CM2 per order is negative, every extra order increases total cash loss—growth accelerates cash burn rather than creating operating leverage, so the business must fix pricing, order size, or fulfilment cost before scaling.",
-   "hint": "Define contribution margin per unit, watch hidden variable costs, and explain negative-CM scaling.",
-   "solutionSteps": [
-    "Define unit economics via unit revenue minus true variable costs.",
-    "Name hidden variable costs often missed (fulfilment, returns, payment fees).",
-    "Explain why scaling negative unit margins destroys cash."
-   ],
-   "commonMistake": "Mixing fixed rent or engineering salaries into unit contribution margin.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 60,
-   "tags": [
-    "unit-economics",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p10",
-   "module": "m11",
-   "topic": "customer-ltv-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "numeric",
-   "question": "A fictional D2C subscription brand has monthly ARPU of ₹800, gross margin of 65%, monthly churn of 4%, and CAC of ₹3,900. What is Customer LTV in INR?",
-   "answer": 13000,
-   "check": "ltv(800, 0.65, 0.04)",
-   "tolerance": 0.01,
-   "unit": "₹",
-   "hint": "LTV = (ARPU * Gross Margin) / Monthly Churn. Be sure to use decimals 0.65 and 0.04.",
-   "solutionSteps": [
-    "Monthly gross profit per customer = 800 * 0.65 = ₹520.",
-    "Divide by monthly churn 0.04: 520 / 0.04 = ₹13,000.",
-    "Note: CAC payback = 3900 / 520 = 7.5 months; LTV:CAC = 13000 / 3900 = 3.33x."
-   ],
-   "commonMistake": "Using 800 / 0.04 = ₹20,000 (forgetting gross margin), which severely overstates LTV.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 60,
-   "tags": [
-    "ltv",
-    "unit-economics"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p11",
-   "module": "m11",
-   "topic": "peer-benchmarking-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'Peer benchmarking', including how you select peers, why median beats mean, and one accounting adjustment check.",
-   "answer": "L1: Peer benchmarking evaluates a target's growth, margins, capital efficiency, or multiples against a carefully chosen comparable group. L2: Practised on fictional Indian sector peer sets; a common flaw is picking peers by headline industry tag alone while ignoring size, geography, or B2B vs B2C mix. L3: I use median and quartiles rather than mean so one extreme outlier does not distort the benchmark, and I check accounting consistency—such as lease capitalisation, revenue recognition, or one-time gains—before judging performance.",
-   "hint": "Cover comparability criteria, median vs mean, and normalising accounting differences.",
-   "solutionSteps": [
-    "Define benchmarking criteria (business model, scale, geography).",
-    "Explain why median beats mean under outliers.",
-    "Name at least one normalisation check (one-offs, leases, fiscal year-end)."
-   ],
-   "commonMistake": "Saying 'Company A has a lower margin than the average, so management is weak' without checking mix or outliers.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 60,
-   "tags": [
-    "peer-benchmarking",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p12",
-   "module": "m11",
-   "topic": "feasibility-rca-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'Feasibility and root-cause analysis (RCA)', clearly contrasting the two and giving a 4-pillar feasibility check.",
-   "answer": "L1: Feasibility asks whether a proposed project is viable forward-looking; RCA diagnoses why an existing metric or process broke using structured MECE trees or 5-Whys. L2: Root-cause debugging comes naturally from my CS background plus consulting issue trees; a common mistake in RCA is stopping at a symptom ('sales fell') or confusing correlation with cause. L3: A complete feasibility study checks four pillars: market/demand viability, technical/operational capability, cost and funding structure, and financial return (NPV > 0, IRR > WACC, payback sensitivity).",
-   "hint": "Contrast forward-looking feasibility vs backward-looking RCA, then list the 4 feasibility pillars.",
-   "solutionSteps": [
-    "Define feasibility (prospective go/no-go) vs RCA (diagnostic why).",
-    "Name a common RCA pitfall (symptom vs root cause).",
-    "List Market, Operational/Technical, Cost/Funding, and Financial Return pillars."
-   ],
-   "commonMistake": "Confusing feasibility studies with backward-looking due diligence on an existing acquisition target.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 65,
-   "tags": [
-    "feasibility",
-    "rca",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p13",
-   "module": "m11",
-   "topic": "kpi-monitoring-defence",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "text",
-   "question": "Deliver a 3-level defence for 'KPI monitoring', explaining leading vs lagging indicators and Goodhart's Law.",
-   "answer": "L1: KPI monitoring tracks a concise scorecard of leading operational drivers and lagging financial outcomes against clear thresholds and owners. L2: Practised via Google Data Analytics, Power BI dashboards, and Rannlab UX thinking; a key flaw is building 30-metric 'vanity' dashboards with no action trigger. L3: Lagging KPIs like quarterly EBITDA report past performance, while leading KPIs like DSO ageing, weekly churn, or pipeline conversion warn early; under Goodhart's Law, optimising one isolated KPI (like call speed) can hurt quality unless paired with a guardrail metric (like first-contact resolution).",
-   "hint": "Pair leading + lagging metrics and mention guardrail KPIs against gaming.",
-   "solutionSteps": [
-    "Define KPI monitoring as focused, threshold-driven tracking.",
-    "Distinguish leading operational KPIs from lagging financial KPIs.",
-    "Explain Goodhart's Law and why guardrail metrics prevent gaming."
-   ],
-   "commonMistake": "Listing 15 unrelated metrics without linking any KPI to a specific decision or owner.",
-   "interviewFrequency": "medium",
-   "estimatedSeconds": 60,
-   "tags": [
-    "kpi-monitoring",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p14",
-   "module": "m11",
-   "topic": "honest-framing",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "mcq",
-   "question": "An interviewer asks: 'Have you built a live DCF model for a paying client?' Based on your profile, which reply is strongest?",
-   "options": [
-    "Yes, I built several private equity valuations during my summer internship",
-    "Not for a paying client yet—my internship at Rannlab was UI/UX design, so my modelling exposure is from structured Excel and valuation prep builds where I practise linked 3-statement and DCF checks",
-    "No, I only listed Excel and financial analysis to get past ATS filters",
-    "Yes, my Vanderbilt certificate covered live M&A client deals"
-   ],
-   "correctIndex": 1,
-   "hint": "State your real scope honestly without apologising or fabricating.",
-   "solutionSteps": [
-    "Option B states the exact truth (Rannlab = UI/UX; modelling = structured prep builds) while demonstrating real practice.",
-    "Options A and D fabricate client work; Option C undermines credibility."
-   ],
-   "commonMistake": "Inflating coursework or internships into client valuation work that collapses on the first follow-up.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 35,
-   "tags": [
-    "honesty",
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p15",
-   "module": "m11",
-   "topic": "sql-traps",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "mcq",
-   "question": "You want every portfolio company from `portfolio_companies` plus any `Closed` deals from `deals`. Which SQL query avoids silently dropping companies with zero closed deals?",
-   "options": [
-    "SELECT p.company_id, d.deal_id FROM portfolio_companies p LEFT JOIN deals d ON p.company_id = d.company_id WHERE d.stage = 'Closed'",
-    "SELECT p.company_id, d.deal_id FROM portfolio_companies p LEFT JOIN deals d ON p.company_id = d.company_id AND d.stage = 'Closed'",
-    "SELECT p.company_id, d.deal_id FROM portfolio_companies p INNER JOIN deals d ON p.company_id = d.company_id WHERE d.stage = 'Closed'",
-    "SELECT p.company_id, d.deal_id FROM portfolio_companies p RIGHT JOIN deals d ON p.company_id = d.company_id"
-   ],
-   "correctIndex": 1,
-   "hint": "Put the filter on the optional right table inside the ON clause, not WHERE.",
-   "solutionSteps": [
-    "Filtering `d.stage = 'Closed'` in WHERE removes NULL rows and turns LEFT JOIN into INNER JOIN.",
-    "Placing `AND d.stage = 'Closed'` in the ON clause keeps all portfolio companies even with zero closed deals."
-   ],
-   "commonMistake": "Putting right-table filter conditions in the WHERE clause after a LEFT JOIN.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 45,
-   "tags": [
-    "sql",
-    "joins"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p16",
-   "module": "m11",
-   "topic": "cac-payback",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "numeric",
-   "question": "Using the same fictional D2C subscription brand (monthly ARPU = ₹800, gross margin = 65%, CAC = ₹3,900), what is the CAC payback period in months?",
-   "answer": 7.5,
-   "check": "cac_payback_months(3900, 800, 0.65)",
-   "tolerance": 0.01,
-   "unit": "months",
-   "hint": "CAC Payback = CAC / (Monthly ARPU * Gross Margin).",
-   "solutionSteps": [
-    "Monthly gross profit = 800 * 0.65 = ₹520.",
-    "CAC payback = 3900 / 520 = 7.5 months."
-   ],
-   "commonMistake": "Dividing 3900 by 800 (4.88 months), which ignores cost of goods sold.",
-   "interviewFrequency": "medium",
-   "estimatedSeconds": 50,
-   "tags": [
-    "unit-economics",
-    "cac"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p17",
-   "module": "m11",
-   "topic": "benchmarking-math",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "numeric",
-   "question": "Five fictional logistics peers report EBITDA margins (%): 8.4, 10.2, 11.5, 12.1, 27.8. By how many percentage points does the mean exceed the median?",
-   "answer": 2.5,
-   "check": "mean([8.4,10.2,11.5,12.1,27.8]) - median([8.4,10.2,11.5,12.1,27.8])",
-   "tolerance": 0.01,
-   "unit": "percentage points",
-   "hint": "Compute mean minus the middle sorted value (11.5).",
-   "solutionSteps": [
-    "Sorted values: 8.4, 10.2, 11.5, 12.1, 27.8 -> median = 11.5%.",
-    "Sum = 70.0 -> mean = 70.0 / 5 = 14.0%.",
-    "Difference = 14.0 - 11.5 = 2.5 percentage points due to the 27.8% outlier."
-   ],
-   "commonMistake": "Using the skewed mean of 14.0% as the industry norm without inspecting the outlier.",
-   "interviewFrequency": "medium",
-   "estimatedSeconds": 50,
-   "tags": [
-    "peer-benchmarking",
-    "statistics"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-p18",
-   "module": "m11",
-   "topic": "live-drill",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "text",
-   "question": "Run the 60-second live stress test mentally on 'Customer LTV' and 'Power BI (DAX)': write a crisp 3-sentence checklist of what you audit in your own recorded answer.",
-   "answer": "1) Time & Structure: Did I stay within 60 seconds using L1 definition -> L2 example + limitation -> L3 stretch insight? 2) Technical Accuracy: Did I include Gross Margin in LTV (not raw revenue) and mention CALCULATE / filter-vs-row context in DAX? 3) Honesty: Did I frame my work accurately around my Microsoft Power BI certificate and practice models without inventing client deployments?",
-   "hint": "Audit timing, technical precision (GM% in LTV, filter context in DAX), and profile honesty.",
-   "solutionSteps": [
-    "Check pacing (under 60 seconds, answer-first).",
-    "Verify the critical technical guardrails for each skill.",
-    "Audit every claim against profile.json for 100% honesty."
-   ],
-   "commonMistake": "Speaking for 2.5 minutes with circular definitions and forgetting to state a limitation.",
-   "interviewFrequency": "medium",
-   "estimatedSeconds": 50,
-   "tags": [
-    "live-drill",
-    "self-review"
-   ]
-  }
- ],
- "quiz": [
-  {
-   "id": "m11-resume-skill-defence-q01",
-   "module": "m11",
-   "topic": "defence-framework",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "mcq",
-   "question": "What are the three layers in the 3-level resume skill defence?",
-   "options": [
-    "Salary expectation, notice period, and location preference",
-    "L1 Core mechanism & scope, L2 Concrete example + honest limitation, L3 Stretch question & answer",
-    "Resume font, colour palette, and PDF margin",
-    "Definition only, recited for three minutes"
-   ],
-   "correctIndex": 1,
-   "hint": "What it is -> concrete proof + flaw -> deep interviewer pushback.",
-   "solutionSteps": [
-    "L1 gives the 20-second plain meaning.",
-    "L2 adds verifiable framing plus one real limitation.",
-    "L3 prepares for the interviewer's deep follow-up."
-   ],
-   "commonMistake": "Stopping at L1 textbook definitions without examples or edge cases.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 30,
-   "tags": [
-    "resume-defence"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-q02",
-   "module": "m11",
-   "topic": "excel-defence",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "mcq",
-   "question": "Why is XLOOKUP or INDEX-MATCH preferred over VLOOKUP in financial models?",
-   "options": [
-    "VLOOKUP cannot sum numbers across columns",
-    "VLOOKUP breaks if columns are inserted in the lookup table and cannot look to the left of the key column",
-    "XLOOKUP automatically verifies whether financial data is audited",
-    "INDEX-MATCH disables Excel error messages"
-   ],
-   "correctIndex": 1,
-   "hint": "Think hardcoded column-index numbers and left-lookup restriction.",
-   "solutionSteps": [
-    "VLOOKUP uses a static column index integer, so inserting a column shifts the returned column silently.",
-    "XLOOKUP and INDEX-MATCH reference ranges directly and work in any direction."
-   ],
-   "commonMistake": "Using VLOOKUP with hardcoded column counts in multi-sheet models.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 35,
-   "tags": [
-    "excel"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-q03",
-   "module": "m11",
-   "topic": "sql-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "mcq",
-   "question": "Given sorted scores [95, 95, 88], what values do ROW_NUMBER(), RANK(), and DENSE_RANK() return respectively?",
-   "options": [
-    "ROW_NUMBER: 1,1,2 | RANK: 1,2,3 | DENSE_RANK: 1,1,3",
-    "ROW_NUMBER: 1,2,3 | RANK: 1,1,3 | DENSE_RANK: 1,1,2",
-    "ROW_NUMBER: 1,1,3 | RANK: 1,2,3 | DENSE_RANK: 1,1,2",
-    "All three return 1,1,2"
-   ],
-   "correctIndex": 1,
-   "hint": "ROW_NUMBER never ties; RANK leaves a gap after ties; DENSE_RANK leaves no gap.",
-   "solutionSteps": [
-    "ROW_NUMBER assigns unique sequence 1, 2, 3.",
-    "RANK gives ties 1, 1 and skips 2 -> 3.",
-    "DENSE_RANK gives ties 1, 1 and continues at 2."
-   ],
-   "commonMistake": "Swapping RANK and DENSE_RANK behaviour.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 40,
-   "tags": [
-    "sql"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-q04",
-   "module": "m11",
-   "topic": "dax-defence",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "mcq",
-   "question": "In Power BI DAX, what does CALCULATE do?",
-   "options": [
-    "Replaces Power Query completely for CSV imports",
-    "Evaluates an expression in a modified filter context and performs context transition from row context",
-    "Converts every text column into an integer",
-    "Disables all report slicers permanently"
-   ],
-   "correctIndex": 1,
-   "hint": "Filter-context modification and context transition.",
-   "solutionSteps": [
-    "CALCULATE is the central DAX function that alters filter context and turns an active row context into an equivalent filter context.",
-    "It is essential for dynamic aggregations that override or modify existing report filter selections."
-   ],
-   "commonMistake": "Treating CALCULATE as a simple arithmetic wrapper like Excel's SUM.",
-   "interviewFrequency": "medium",
-   "estimatedSeconds": 40,
-   "tags": [
-    "dax",
-    "power-bi"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-q05",
-   "module": "m11",
-   "topic": "prompt-engineering",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "mcq",
-   "question": "Which practice is mandatory when using AI/prompt engineering on advisory analysis?",
-   "options": [
-    "Paste confidential client P&Ls into public tools to save formatting time",
-    "Keep client/confidential data out of unapproved tools and independently verify every formula and cited number",
-    "Trust AI output without checks whenever the prompt included a role persona",
-    "Skip source citations in decks if AI summarised the article"
-   ],
-   "correctIndex": 1,
-   "hint": "Confidentiality + independent human verification.",
-   "solutionSteps": [
-    "Client confidentiality cannot be breached on public models.",
-    "Because LLMs hallucinate numbers and swap denominators, manual verification is mandatory."
-   ],
-   "commonMistake": "Assuming better prompting eliminates hallucination risk completely.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 35,
-   "tags": [
-    "prompt-engineering",
-    "ai"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-q06",
-   "module": "m11",
-   "topic": "working-capital",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "mcq",
-   "question": "A fictional firm has DIO = 40 days, DSO = 35 days, and DPO = 50 days. What is its Cash Conversion Cycle?",
-   "options": [
-    "25 days",
-    "125 days",
-    "-25 days",
-    "55 days"
-   ],
-   "correctIndex": 0,
-   "check": "ccc(35, 40, 50)",
-   "unit": "days",
-   "hint": "CCC = DIO + DSO - DPO.",
-   "solutionSteps": [
-    "CCC = 40 + 35 - 50 = 25 days.",
-    "DIO and DSO tie up cash, while DPO provides supplier financing that offsets the cycle."
-   ],
-   "commonMistake": "Adding DPO instead of subtracting it.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 35,
-   "tags": [
-    "working-capital",
-    "ccc"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-q07",
-   "module": "m11",
-   "topic": "customer-ltv",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "mcq",
-   "question": "Monthly ARPU is ₹1,000, gross margin is 60%, and monthly churn is 5%. What is the simple Customer LTV?",
-   "options": [
-    "₹20,000",
-    "₹12,000",
-    "₹6,000",
-    "₹30,000"
-   ],
-   "correctIndex": 1,
-   "check": "ltv(1000, 0.60, 0.05)",
-   "unit": "₹",
-   "hint": "LTV = (ARPU * Gross Margin) / Churn.",
-   "solutionSteps": [
-    "Monthly gross profit = 1000 * 0.60 = ₹600.",
-    "LTV = 600 / 0.05 = ₹12,000."
-   ],
-   "commonMistake": "Forgetting gross margin (1000 / 0.05 = ₹20,000).",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 40,
-   "tags": [
-    "ltv",
-    "unit-economics"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-q08",
-   "module": "m11",
-   "topic": "peer-benchmarking",
-   "priority": "P0",
-   "difficulty": "easy",
-   "type": "mcq",
-   "question": "Why is the median usually preferred over the mean when reporting peer-group margins or valuation multiples?",
-   "options": [
-    "Median is always higher than the mean",
-    "Median is robust against extreme outliers that distort the arithmetic mean",
-    "Mean cannot be calculated in Excel",
-    "Median automatically adjusts for differing tax rates"
-   ],
-   "correctIndex": 1,
-   "hint": "Outlier resistance.",
-   "solutionSteps": [
-    "A single extreme high or low peer pulls the mean sharply, whereas the median represents the typical middle peer.",
-    "For skewed financial metrics and multiples, median is standard practice in equity research."
-   ],
-   "commonMistake": "Blindly taking AVERAGE() across a skewed peer set.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 30,
-   "tags": [
-    "peer-benchmarking"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-q09",
-   "module": "m11",
-   "topic": "feasibility-rca",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "mcq",
-   "question": "Which pairing accurately distinguishes Feasibility Studies from Root-Cause Analysis (RCA)?",
-   "options": [
-    "Feasibility tests whether a proposed project is viable forward-looking; RCA diagnoses why an existing metric or process failed",
-    "Feasibility is only for IT bugs; RCA is only for M&A valuation",
-    "Both mean auditing historical tax returns",
-    "Feasibility skips financial returns while RCA skips data"
-   ],
-   "correctIndex": 0,
-   "hint": "Prospective go/no-go vs diagnostic why.",
-   "solutionSteps": [
-    "Feasibility evaluates future project viability (market, operations, cost, NPV/IRR).",
-    "RCA traces backward from a symptom to its underlying driver using MECE trees."
-   ],
-   "commonMistake": "Treating feasibility, due diligence, and RCA as interchangeable buzzwords.",
-   "interviewFrequency": "high",
-   "estimatedSeconds": 35,
-   "tags": [
-    "feasibility",
-    "rca"
-   ]
-  },
-  {
-   "id": "m11-resume-skill-defence-q10",
-   "module": "m11",
-   "topic": "kpi-monitoring",
-   "priority": "P0",
-   "difficulty": "medium",
-   "type": "mcq",
-   "question": "A support team hits its target of cutting average call time by 40%, but customer churn doubles. Which KPI design principle was violated?",
-   "options": [
-    "Using too few colours on the dashboard",
-    "Missing a guardrail/quality KPI alongside the speed KPI (Goodhart's Law)",
-    "Using Python instead of PowerPoint",
-    "Tracking revenue instead of cash"
-   ],
-   "correctIndex": 1,
-   "hint": "Agents rushed calls because only speed was measured.",
-   "solutionSteps": [
-    "Optimising speed alone caused agents to hang up early without solving issues.",
-    "Pairing call duration with a guardrail KPI like first-contact resolution or CSAT prevents gaming."
-   ],
-   "commonMistake": "Setting single-dimension efficiency targets without quality guardrails.",
-   "interviewFrequency": "medium",
-   "estimatedSeconds": 35,
-   "tags": [
-    "kpi-monitoring"
-   ]
-  }
- ]
+  "lesson": "m11-resume-skill-defence",
+  "module": "m11",
+  "practice": [
+    {
+      "id": "m11-resume-skill-defence-p01",
+      "module": "m11",
+      "topic": "excel-defence",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'Excel (modelling, pivots, lookups)': what you use it for, one best-practice rule/limitation, and why XLOOKUP or INDEX-MATCH beats VLOOKUP.",
+      "answer": "L1: I use Excel for dynamic financial models, PivotTables to slice multi-row datasets rapidly, and lookups to join tables without manual copy-paste. L2: In practice builds I separate blue hardcoded inputs from black formulas and add balance checks; a major risk with VLOOKUP is breaking silently when a column is inserted or failing on left-lookups. L3: XLOOKUP and INDEX-MATCH decouple the return column from column position, support exact match safely, and avoid fragile column-index numbers.",
+      "hint": "Cover modelling hygiene (colour/no hardcodes), PivotTables, and lookup resilience.",
+      "solutionSteps": [
+        "State the 3 Excel pillars: dynamic modelling, pivots, and safe lookups.",
+        "Name one modelling discipline (input separation/checks) and one VLOOKUP limitation.",
+        "Explain why XLOOKUP/INDEX-MATCH resists column insertions."
+      ],
+      "commonMistake": "Saying 'Excel is just for making neat tables' or claiming VLOOKUP is always fine.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "excel",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p02",
+      "module": "m11",
+      "topic": "powerpoint-defence",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'PowerPoint (executive decks)', anchoring honestly in your Rannlab UI/UX internship and consulting slide standards.",
+      "answer": "L1: Executive decks communicate a decision fast using Pyramid Principle action titles and uncluttered visuals. L2: At Rannlab (Jun\u2013Jul 2025), I presented design and user-flow findings clearly to stakeholders, and in BA prep I convert raw spreadsheets into takeaway-first slides; a common pitfall is descriptive titles like 'Sales Data' that force executives to hunt for the point. L3: To compress a 40-row sheet onto one slide, I put the single decision takeaway in the title, pick one focused visual or 5-row summary table, and state units and source clearly.",
+      "hint": "Mention action titles, Pyramid structure, Rannlab synthesis, and avoiding slide clutter.",
+      "solutionSteps": [
+        "Define executive decks as takeaway-first visual arguments.",
+        "Reference Rannlab stakeholder communication honestly without claiming finance deals.",
+        "Explain how to condense dense Excel data into one decision slide."
+      ],
+      "commonMistake": "Focusing on animations and decorative colours instead of action titles and clarity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "powerpoint",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p03",
+      "module": "m11",
+      "topic": "sql-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'SQL (CTEs, window functions)', including the LEFT JOIN + WHERE trap and tie-handling across ranking functions.",
+      "answer": "L1: CTEs break multi-step queries into readable named blocks, while window functions compute rankings, running totals, and period lags without collapsing row granularity. L2: Practised across Google Data Analytics and advisory SQL datasets; a classic trap is filtering a right-table column in WHERE after a LEFT JOIN, which discards unmatched NULL rows and silently turns it into an INNER JOIN. L3: For ties like [100, 100, 90], ROW_NUMBER gives 1,2,3; RANK gives 1,1,3; DENSE_RANK gives 1,1,2\u2014so top-N-per-group queries need the right choice deliberately.",
+      "hint": "Explain CTEs + windows, LEFT JOIN ON vs WHERE, and ROW_NUMBER vs RANK vs DENSE_RANK.",
+      "solutionSteps": [
+        "Define CTE readability and window non-collapsing behaviour.",
+        "Show the LEFT JOIN WHERE filter bug and its fix (move condition to ON).",
+        "Contrast ROW_NUMBER, RANK, and DENSE_RANK on a tie example."
+      ],
+      "commonMistake": "Using GROUP BY when asked for row-level ranks, or confusing RANK with DENSE_RANK.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "sql",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p04",
+      "module": "m11",
+      "topic": "python-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'Python (pandas, NumPy, SciPy)' tailored to a Business Analyst rather than a software developer.",
+      "answer": "L1: I use pandas for repeatable table cleaning, merges, and cohort aggregations, NumPy for vectorised calculations, and SciPy for statistical tests and distributions. L2: Built through B.Tech CSE coursework and data-cleaning exercises; a key limitation is silent distortion from blind dropna() or fillna(0) without checking why values are missing. L3: I choose Python over Excel when row counts get large, monthly cleaning scripts must run reproducibly with zero manual copy-paste, or statistical hypothesis testing (scipy.stats) is required.",
+      "hint": "Position each library cleanly (pandas/NumPy/SciPy) and give the Excel-vs-Python decision rule.",
+      "solutionSteps": [
+        "Separate the roles of pandas, NumPy, and SciPy.",
+        "Name one data-hygiene risk (blind null handling or merge fan-out).",
+        "State when Python beats Excel in advisory analysis."
+      ],
+      "commonMistake": "Talking about deep learning or web frameworks instead of tabular data hygiene and stats.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "python",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p05",
+      "module": "m11",
+      "topic": "powerbi-dax-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'Power BI (DAX)', explaining star schema, explicit measures, and row context vs filter context.",
+      "answer": "L1: Power BI pairs a star-schema data model (fact tables linked to dimension tables) with explicit DAX measures so KPI visuals slice cleanly. L2: Practised in my Microsoft Power BI certificate; a common failure is relying on implicit column drags or many-to-many bidirectional filters that inflate totals. L3: Row context evaluates row-by-row (calculated columns or iterators like SUMX), while filter context comes from slicers/visuals; CALCULATE performs context transition and overrides or adds filters before evaluating.",
+      "hint": "Hit star schema, explicit vs implicit measures, and CALCULATE's context transition.",
+      "solutionSteps": [
+        "Explain star schema and explicit DAX measures.",
+        "Identify a model trap (bidirectional/many-to-many bloat or unverified totals).",
+        "Distinguish row context, filter context, and CALCULATE."
+      ],
+      "commonMistake": "Confusing Power Query (M) cleaning with DAX analytical measures.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 70,
+      "tags": [
+        "power-bi",
+        "dax",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p06",
+      "module": "m11",
+      "topic": "prompt-engineering-defence",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'Prompt engineering', referencing your Vanderbilt certificate, verification checks, and confidentiality.",
+      "answer": "L1: Prompt engineering structures role, context, constraints, output schema, and self-check rules so AI speeds up drafting, research synthesis, and formula generation. L2: Grounded in my Vanderbilt Prompt Engineering certificate; a strict boundary is that public LLMs must never receive confidential client or deal data, and outputs frequently hallucinate sources or flip formula denominators. L3: I catch errors by testing generated Excel/SQL logic on tiny hand-calculated toy rows and verifying every market or financial figure against primary filings before it enters a deck.",
+      "hint": "Show structured prompting + non-negotiable confidentiality + manual verification.",
+      "solutionSteps": [
+        "Define structured prompting (role, constraints, format).",
+        "Cite Vanderbilt certificate honestly and state the confidentiality boundary.",
+        "Give one concrete verification method (toy test row + primary-source check)."
+      ],
+      "commonMistake": "Claiming AI eliminates the need to check numbers or forgetting client data privacy.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "prompt-engineering",
+        "ai",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p07",
+      "module": "m11",
+      "topic": "fin-op-data-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'Financial and operating data analysis', including how you investigate revenue growing +25% while cash flow from operations turns negative.",
+      "answer": "L1: Financial and operating analysis connects P&L, balance sheet, and cash flow with physical operating drivers (volume, price, utilisation) to find sustainable trends and risks. L2: Practised across fictional Indian corporate datasets; a key limitation of P&L-only analysis is missing cash drains hidden in working capital. L3: If revenue grows 25% while CFO turns negative, I check whether DSO/receivables spiked (uncollected sales or aggressive billing), inventory piled up unsold, or gross margins collapsed due to heavy discounting.",
+      "hint": "Link financial ratios to operating drivers and diagnose the revenue-vs-CFO divergence.",
+      "solutionSteps": [
+        "Combine financial statements with operating drivers.",
+        "Note why P&L-only analysis misses cash risk.",
+        "Diagnose revenue up / CFO down via receivables, inventory, and cash margins."
+      ],
+      "commonMistake": "Saying 'Revenue is up so the company is doing great' without checking cash conversion.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": [
+        "financial-analysis",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p08",
+      "module": "m11",
+      "topic": "working-capital-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "question": "A fictional manufacturer has Inventory = \u20b960 lakh, Receivables = \u20b945 lakh, Payables = \u20b950 lakh, Annual Revenue = \u20b9450 lakh, and Annual COGS = \u20b9300 lakh (365-day year). What is its Cash Conversion Cycle (CCC) in days? Round to 2 decimal places.",
+      "answer": 48.67,
+      "check": "ccc(dso(45,450), dio(60,300), dpo(50,300))",
+      "tolerance": 0.02,
+      "unit": "days",
+      "hint": "DIO and DPO divide by COGS; DSO divides by Revenue. CCC = DIO + DSO - DPO.",
+      "solutionSteps": [
+        "DIO = (60 / 300) * 365 = 73.00 days.",
+        "DSO = (45 / 450) * 365 = 36.50 days.",
+        "DPO = (50 / 300) * 365 = 60.833 days.",
+        "CCC = 73.00 + 36.50 - 60.833 = 48.67 days."
+      ],
+      "commonMistake": "Dividing Inventory or Payables by Revenue instead of COGS, or adding DPO instead of subtracting.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 75,
+      "tags": [
+        "working-capital",
+        "ccc"
+      ],
+      "type": "numeric"
+    },
+    {
+      "id": "m11-resume-skill-defence-p09",
+      "module": "m11",
+      "topic": "unit-economics-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'Unit economics', explaining why rapid top-line growth can destroy value if contribution margin is negative.",
+      "answer": "L1: Unit economics measures revenue, variable cost, and contribution margin per unit or customer (plus CAC payback) before fixed corporate overheads. L2: Practised on fictional consumer and SaaS cases; a frequent error is omitting variable logistics, payment fees, discounts, or returns when quoting 'gross margin'. L3: If CM2 per order is negative, every extra order increases total cash loss\u2014growth accelerates cash burn rather than creating operating leverage, so the business must fix pricing, order size, or fulfilment cost before scaling.",
+      "hint": "Define contribution margin per unit, watch hidden variable costs, and explain negative-CM scaling.",
+      "solutionSteps": [
+        "Define unit economics via unit revenue minus true variable costs.",
+        "Name hidden variable costs often missed (fulfilment, returns, payment fees).",
+        "Explain why scaling negative unit margins destroys cash."
+      ],
+      "commonMistake": "Mixing fixed rent or engineering salaries into unit contribution margin.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "unit-economics",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p10",
+      "module": "m11",
+      "topic": "customer-ltv-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A fictional D2C subscription brand has monthly ARPU of \u20b9800, gross margin of 65%, monthly churn of 4%, and CAC of \u20b93,900. What is Customer LTV in INR?",
+      "answer": 13000,
+      "check": "ltv(800, 0.65, 0.04)",
+      "tolerance": 0.01,
+      "unit": "\u20b9",
+      "hint": "LTV = (ARPU * Gross Margin) / Monthly Churn. Be sure to use decimals 0.65 and 0.04.",
+      "solutionSteps": [
+        "Monthly gross profit per customer = 800 * 0.65 = \u20b9520.",
+        "Divide by monthly churn 0.04: 520 / 0.04 = \u20b913,000.",
+        "Note: CAC payback = 3900 / 520 = 7.5 months; LTV:CAC = 13000 / 3900 = 3.33x."
+      ],
+      "commonMistake": "Using 800 / 0.04 = \u20b920,000 (forgetting gross margin), which severely overstates LTV.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "ltv",
+        "unit-economics"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p11",
+      "module": "m11",
+      "topic": "peer-benchmarking-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'Peer benchmarking', including how you select peers, why median beats mean, and one accounting adjustment check.",
+      "answer": "L1: Peer benchmarking evaluates a target's growth, margins, capital efficiency, or multiples against a carefully chosen comparable group. L2: Practised on fictional Indian sector peer sets; a common flaw is picking peers by headline industry tag alone while ignoring size, geography, or B2B vs B2C mix. L3: I use median and quartiles rather than mean so one extreme outlier does not distort the benchmark, and I check accounting consistency\u2014such as lease capitalisation, revenue recognition, or one-time gains\u2014before judging performance.",
+      "hint": "Cover comparability criteria, median vs mean, and normalising accounting differences.",
+      "solutionSteps": [
+        "Define benchmarking criteria (business model, scale, geography).",
+        "Explain why median beats mean under outliers.",
+        "Name at least one normalisation check (one-offs, leases, fiscal year-end)."
+      ],
+      "commonMistake": "Saying 'Company A has a lower margin than the average, so management is weak' without checking mix or outliers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 60,
+      "tags": [
+        "peer-benchmarking",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p12",
+      "module": "m11",
+      "topic": "feasibility-rca-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'Feasibility and root-cause analysis (RCA)', clearly contrasting the two and giving a 4-pillar feasibility check.",
+      "answer": "L1: Feasibility asks whether a proposed project is viable forward-looking; RCA diagnoses why an existing metric or process broke using structured MECE trees or 5-Whys. L2: Root-cause debugging comes naturally from my CS background plus consulting issue trees; a common mistake in RCA is stopping at a symptom ('sales fell') or confusing correlation with cause. L3: A complete feasibility study checks four pillars: market/demand viability, technical/operational capability, cost and funding structure, and financial return (NPV > 0, IRR > WACC, payback sensitivity).",
+      "hint": "Contrast forward-looking feasibility vs backward-looking RCA, then list the 4 feasibility pillars.",
+      "solutionSteps": [
+        "Define feasibility (prospective go/no-go) vs RCA (diagnostic why).",
+        "Name a common RCA pitfall (symptom vs root cause).",
+        "List Market, Operational/Technical, Cost/Funding, and Financial Return pillars."
+      ],
+      "commonMistake": "Confusing feasibility studies with backward-looking due diligence on an existing acquisition target.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 65,
+      "tags": [
+        "feasibility",
+        "rca",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p13",
+      "module": "m11",
+      "topic": "kpi-monitoring-defence",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "text",
+      "question": "Deliver a 3-level defence for 'KPI monitoring', explaining leading vs lagging indicators and Goodhart's Law.",
+      "answer": "L1: KPI monitoring tracks a concise scorecard of leading operational drivers and lagging financial outcomes against clear thresholds and owners. L2: Practised via Google Data Analytics, Power BI dashboards, and Rannlab UX thinking; a key flaw is building 30-metric 'vanity' dashboards with no action trigger. L3: Lagging KPIs like quarterly EBITDA report past performance, while leading KPIs like DSO ageing, weekly churn, or pipeline conversion warn early; under Goodhart's Law, optimising one isolated KPI (like call speed) can hurt quality unless paired with a guardrail metric (like first-contact resolution).",
+      "hint": "Pair leading + lagging metrics and mention guardrail KPIs against gaming.",
+      "solutionSteps": [
+        "Define KPI monitoring as focused, threshold-driven tracking.",
+        "Distinguish leading operational KPIs from lagging financial KPIs.",
+        "Explain Goodhart's Law and why guardrail metrics prevent gaming."
+      ],
+      "commonMistake": "Listing 15 unrelated metrics without linking any KPI to a specific decision or owner.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 60,
+      "tags": [
+        "kpi-monitoring",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p14",
+      "module": "m11",
+      "topic": "honest-framing",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "An interviewer asks: 'Have you built a live DCF model for a paying client?' Based on your profile, which reply is strongest?",
+      "options": [
+        "Yes, I built several private equity valuations during my summer internship",
+        "Not for a paying client yet\u2014my internship at Rannlab was UI/UX design, so my modelling exposure is from structured Excel and valuation prep builds where I practise linked 3-statement and DCF checks",
+        "No, I only listed Excel and financial analysis to get past ATS filters",
+        "Yes, my Vanderbilt certificate covered live M&A client deals"
+      ],
+      "correctIndex": 1,
+      "hint": "State your real scope honestly without apologising or fabricating.",
+      "solutionSteps": [
+        "Option B states the exact truth (Rannlab = UI/UX; modelling = structured prep builds) while demonstrating real practice.",
+        "Options A and D fabricate client work; Option C undermines credibility."
+      ],
+      "commonMistake": "Inflating coursework or internships into client valuation work that collapses on the first follow-up.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "honesty",
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p15",
+      "module": "m11",
+      "topic": "sql-traps",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "You want every portfolio company from `portfolio_companies` plus any `Closed` deals from `deals`. Which SQL query avoids silently dropping companies with zero closed deals?",
+      "options": [
+        "SELECT p.company_id, d.deal_id FROM portfolio_companies p LEFT JOIN deals d ON p.company_id = d.company_id WHERE d.stage = 'Closed'",
+        "SELECT p.company_id, d.deal_id FROM portfolio_companies p LEFT JOIN deals d ON p.company_id = d.company_id AND d.stage = 'Closed'",
+        "SELECT p.company_id, d.deal_id FROM portfolio_companies p INNER JOIN deals d ON p.company_id = d.company_id WHERE d.stage = 'Closed'",
+        "SELECT p.company_id, d.deal_id FROM portfolio_companies p RIGHT JOIN deals d ON p.company_id = d.company_id"
+      ],
+      "correctIndex": 1,
+      "hint": "Put the filter on the optional right table inside the ON clause, not WHERE.",
+      "solutionSteps": [
+        "Filtering `d.stage = 'Closed'` in WHERE removes NULL rows and turns LEFT JOIN into INNER JOIN.",
+        "Placing `AND d.stage = 'Closed'` in the ON clause keeps all portfolio companies even with zero closed deals."
+      ],
+      "commonMistake": "Putting right-table filter conditions in the WHERE clause after a LEFT JOIN.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 45,
+      "tags": [
+        "sql",
+        "joins"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p16",
+      "module": "m11",
+      "topic": "cac-payback",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Using the same fictional D2C subscription brand (monthly ARPU = \u20b9800, gross margin = 65%, CAC = \u20b93,900), what is the CAC payback period in months?",
+      "answer": 7.5,
+      "check": "cac_payback_months(3900, 800, 0.65)",
+      "tolerance": 0.01,
+      "unit": "months",
+      "hint": "CAC Payback = CAC / (Monthly ARPU * Gross Margin).",
+      "solutionSteps": [
+        "Monthly gross profit = 800 * 0.65 = \u20b9520.",
+        "CAC payback = 3900 / 520 = 7.5 months."
+      ],
+      "commonMistake": "Dividing 3900 by 800 (4.88 months), which ignores cost of goods sold.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "unit-economics",
+        "cac"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p17",
+      "module": "m11",
+      "topic": "benchmarking-math",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Five fictional logistics peers report EBITDA margins (%): 8.4, 10.2, 11.5, 12.1, 27.8. By how many percentage points does the mean exceed the median?",
+      "answer": 2.5,
+      "check": "mean([8.4,10.2,11.5,12.1,27.8]) - median([8.4,10.2,11.5,12.1,27.8])",
+      "tolerance": 0.01,
+      "unit": "percentage points",
+      "hint": "Compute mean minus the middle sorted value (11.5).",
+      "solutionSteps": [
+        "Sorted values: 8.4, 10.2, 11.5, 12.1, 27.8 -> median = 11.5%.",
+        "Sum = 70.0 -> mean = 70.0 / 5 = 14.0%.",
+        "Difference = 14.0 - 11.5 = 2.5 percentage points due to the 27.8% outlier."
+      ],
+      "commonMistake": "Using the skewed mean of 14.0% as the industry norm without inspecting the outlier.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "peer-benchmarking",
+        "statistics"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-p18",
+      "module": "m11",
+      "topic": "live-drill",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "text",
+      "question": "Run the 60-second live stress test mentally on 'Customer LTV' and 'Power BI (DAX)': write a crisp 3-sentence checklist of what you audit in your own recorded answer.",
+      "answer": "1) Time & Structure: Did I stay within 60 seconds using L1 definition -> L2 example + limitation -> L3 stretch insight? 2) Technical Accuracy: Did I include Gross Margin in LTV (not raw revenue) and mention CALCULATE / filter-vs-row context in DAX? 3) Honesty: Did I frame my work accurately around my Microsoft Power BI certificate and practice models without inventing client deployments?",
+      "hint": "Audit timing, technical precision (GM% in LTV, filter context in DAX), and profile honesty.",
+      "solutionSteps": [
+        "Check pacing (under 60 seconds, answer-first).",
+        "Verify the critical technical guardrails for each skill.",
+        "Audit every claim against profile.json for 100% honesty."
+      ],
+      "commonMistake": "Speaking for 2.5 minutes with circular definitions and forgetting to state a limitation.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 50,
+      "tags": [
+        "live-drill",
+        "self-review"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m11-resume-skill-defence-q01",
+      "module": "m11",
+      "topic": "defence-framework",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What are the three layers in the 3-level resume skill defence?",
+      "options": [
+        "Salary expectation, notice period, and location preference",
+        "L1 Core mechanism & scope, L2 Concrete example + honest limitation, L3 Stretch question & answer",
+        "Resume font, colour palette, and PDF margin",
+        "Definition only, recited for three minutes"
+      ],
+      "correctIndex": 1,
+      "hint": "What it is -> concrete proof + flaw -> deep interviewer pushback.",
+      "solutionSteps": [
+        "L1 gives the 20-second plain meaning.",
+        "L2 adds verifiable framing plus one real limitation.",
+        "L3 prepares for the interviewer's deep follow-up."
+      ],
+      "commonMistake": "Stopping at L1 textbook definitions without examples or edge cases.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "resume-defence"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-q02",
+      "module": "m11",
+      "topic": "excel-defence",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is XLOOKUP or INDEX-MATCH preferred over VLOOKUP in financial models?",
+      "options": [
+        "VLOOKUP cannot sum numbers across columns",
+        "VLOOKUP breaks if columns are inserted in the lookup table and cannot look to the left of the key column",
+        "XLOOKUP automatically verifies whether financial data is audited",
+        "INDEX-MATCH disables Excel error messages"
+      ],
+      "correctIndex": 1,
+      "hint": "Think hardcoded column-index numbers and left-lookup restriction.",
+      "solutionSteps": [
+        "VLOOKUP uses a static column index integer, so inserting a column shifts the returned column silently.",
+        "XLOOKUP and INDEX-MATCH reference ranges directly and work in any direction."
+      ],
+      "commonMistake": "Using VLOOKUP with hardcoded column counts in multi-sheet models.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "excel"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-q03",
+      "module": "m11",
+      "topic": "sql-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Given sorted scores [95, 95, 88], what values do ROW_NUMBER(), RANK(), and DENSE_RANK() return respectively?",
+      "options": [
+        "ROW_NUMBER: 1,1,2 | RANK: 1,2,3 | DENSE_RANK: 1,1,3",
+        "ROW_NUMBER: 1,2,3 | RANK: 1,1,3 | DENSE_RANK: 1,1,2",
+        "ROW_NUMBER: 1,1,3 | RANK: 1,2,3 | DENSE_RANK: 1,1,2",
+        "All three return 1,1,2"
+      ],
+      "correctIndex": 1,
+      "hint": "ROW_NUMBER never ties; RANK leaves a gap after ties; DENSE_RANK leaves no gap.",
+      "solutionSteps": [
+        "ROW_NUMBER assigns unique sequence 1, 2, 3.",
+        "RANK gives ties 1, 1 and skips 2 -> 3.",
+        "DENSE_RANK gives ties 1, 1 and continues at 2."
+      ],
+      "commonMistake": "Swapping RANK and DENSE_RANK behaviour.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "sql"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-q04",
+      "module": "m11",
+      "topic": "dax-defence",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In Power BI DAX, what does CALCULATE do?",
+      "options": [
+        "Replaces Power Query completely for CSV imports",
+        "Evaluates an expression in a modified filter context and performs context transition from row context",
+        "Converts every text column into an integer",
+        "Disables all report slicers permanently"
+      ],
+      "correctIndex": 1,
+      "hint": "Filter-context modification and context transition.",
+      "solutionSteps": [
+        "CALCULATE is the central DAX function that alters filter context and turns an active row context into an equivalent filter context.",
+        "It is essential for dynamic aggregations that override or modify existing report filter selections."
+      ],
+      "commonMistake": "Treating CALCULATE as a simple arithmetic wrapper like Excel's SUM.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": [
+        "dax",
+        "power-bi"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-q05",
+      "module": "m11",
+      "topic": "prompt-engineering",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which practice is mandatory when using AI/prompt engineering on advisory analysis?",
+      "options": [
+        "Paste confidential client P&Ls into public tools to save formatting time",
+        "Keep client/confidential data out of unapproved tools and independently verify every formula and cited number",
+        "Trust AI output without checks whenever the prompt included a role persona",
+        "Skip source citations in decks if AI summarised the article"
+      ],
+      "correctIndex": 1,
+      "hint": "Confidentiality + independent human verification.",
+      "solutionSteps": [
+        "Client confidentiality cannot be breached on public models.",
+        "Because LLMs hallucinate numbers and swap denominators, manual verification is mandatory."
+      ],
+      "commonMistake": "Assuming better prompting eliminates hallucination risk completely.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "prompt-engineering",
+        "ai"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-q06",
+      "module": "m11",
+      "topic": "working-capital",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A fictional firm has DIO = 40 days, DSO = 35 days, and DPO = 50 days. What is its Cash Conversion Cycle?",
+      "options": [
+        "25 days",
+        "125 days",
+        "-25 days",
+        "55 days"
+      ],
+      "correctIndex": 0,
+      "check": "ccc(35, 40, 50)",
+      "unit": "days",
+      "hint": "CCC = DIO + DSO - DPO.",
+      "solutionSteps": [
+        "CCC = 40 + 35 - 50 = 25 days.",
+        "DIO and DSO tie up cash, while DPO provides supplier financing that offsets the cycle."
+      ],
+      "commonMistake": "Adding DPO instead of subtracting it.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "working-capital",
+        "ccc"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-q07",
+      "module": "m11",
+      "topic": "customer-ltv",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Monthly ARPU is \u20b91,000, gross margin is 60%, and monthly churn is 5%. What is the simple Customer LTV?",
+      "options": [
+        "\u20b920,000",
+        "\u20b912,000",
+        "\u20b96,000",
+        "\u20b930,000"
+      ],
+      "correctIndex": 1,
+      "check": "ltv(1000, 0.60, 0.05)",
+      "unit": "\u20b9",
+      "hint": "LTV = (ARPU * Gross Margin) / Churn.",
+      "solutionSteps": [
+        "Monthly gross profit = 1000 * 0.60 = \u20b9600.",
+        "LTV = 600 / 0.05 = \u20b912,000."
+      ],
+      "commonMistake": "Forgetting gross margin (1000 / 0.05 = \u20b920,000).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 40,
+      "tags": [
+        "ltv",
+        "unit-economics"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-q08",
+      "module": "m11",
+      "topic": "peer-benchmarking",
+      "priority": "P0",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is the median usually preferred over the mean when reporting peer-group margins or valuation multiples?",
+      "options": [
+        "Median is always higher than the mean",
+        "Median is robust against extreme outliers that distort the arithmetic mean",
+        "Mean cannot be calculated in Excel",
+        "Median automatically adjusts for differing tax rates"
+      ],
+      "correctIndex": 1,
+      "hint": "Outlier resistance.",
+      "solutionSteps": [
+        "A single extreme high or low peer pulls the mean sharply, whereas the median represents the typical middle peer.",
+        "For skewed financial metrics and multiples, median is standard practice in equity research."
+      ],
+      "commonMistake": "Blindly taking AVERAGE() across a skewed peer set.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "peer-benchmarking"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-q09",
+      "module": "m11",
+      "topic": "feasibility-rca",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which pairing accurately distinguishes Feasibility Studies from Root-Cause Analysis (RCA)?",
+      "options": [
+        "Feasibility tests whether a proposed project is viable forward-looking; RCA diagnoses why an existing metric or process failed",
+        "Feasibility is only for IT bugs; RCA is only for M&A valuation",
+        "Both mean auditing historical tax returns",
+        "Feasibility skips financial returns while RCA skips data"
+      ],
+      "correctIndex": 0,
+      "hint": "Prospective go/no-go vs diagnostic why.",
+      "solutionSteps": [
+        "Feasibility evaluates future project viability (market, operations, cost, NPV/IRR).",
+        "RCA traces backward from a symptom to its underlying driver using MECE trees."
+      ],
+      "commonMistake": "Treating feasibility, due diligence, and RCA as interchangeable buzzwords.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "feasibility",
+        "rca"
+      ]
+    },
+    {
+      "id": "m11-resume-skill-defence-q10",
+      "module": "m11",
+      "topic": "kpi-monitoring",
+      "priority": "P0",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A support team hits its target of cutting average call time by 40%, but customer churn doubles. Which KPI design principle was violated?",
+      "options": [
+        "Using too few colours on the dashboard",
+        "Missing a guardrail/quality KPI alongside the speed KPI (Goodhart's Law)",
+        "Using Python instead of PowerPoint",
+        "Tracking revenue instead of cash"
+      ],
+      "correctIndex": 1,
+      "hint": "Agents rushed calls because only speed was measured.",
+      "solutionSteps": [
+        "Optimising speed alone caused agents to hang up early without solving issues.",
+        "Pairing call duration with a guardrail KPI like first-contact resolution or CSAT prevents gaming."
+      ],
+      "commonMistake": "Setting single-dimension efficiency targets without quality guardrails.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": [
+        "kpi-monitoring"
+      ]
+    }
+  ]
 }
