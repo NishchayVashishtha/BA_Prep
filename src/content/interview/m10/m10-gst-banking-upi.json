@@ -1,0 +1,57 @@
+{
+  "lesson": "m10-gst-banking-upi",
+  "module": "m10",
+  "questions": [
+    {
+      "id": "m10-gst-banking-upi-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How does an RBI Repo Rate hike transmit through the balance sheet of an Indian commercial bank?",
+      "whatInterviewerIsTesting": "Understanding asset-liability management (ALM), transmission lags, and Net Interest Margins.",
+      "modelAnswer": "Monetary transmission operates through asset-liability re-pricing lags. In India, retail and SME floating-rate loans are mandated to be linked to external benchmarks (predominantly the RBI Repo Rate via EBLR). Consequently, when RBI hikes the Repo Rate by 50 bps, lending rates on existing floating-rate home and business loans re-price upward almost immediately (within 30 to 45 days). However, bank liabilities (deposits) re-price much more slowly: existing fixed deposits remain locked at historical rates until maturity. In the initial 1 to 2 quarters following a rate hike, banks experience an expansion in Net Interest Margin (NIM) because asset yields rise faster than deposit costs. Eventually, as high-cost term deposits mature and re-price upward, and credit demand moderates due to higher borrowing costs, NIM compresses back to steady-state levels.",
+      "followUps": [
+        {
+          "q": "What happens when RBI cuts the repo rate?",
+          "a": "The mirror image occurs: loan yields drop immediately while deposit costs stay elevated for 6 months, compressing bank NIM in the short term."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming bank deposit costs and loan yields re-price at the exact same speed."
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-i02",
+      "category": "case",
+      "priority": "P1",
+      "question": "A mid-sized NBFC shows a low Gross NPA of 2.1%, but its SMA-2 book jumped from 0.8% to 3.5% in the last quarter. How would you interpret this as a credit analyst?",
+      "whatInterviewerIsTesting": "Credit surveillance, early warning indicators, and asset quality skepticism.",
+      "modelAnswer": "This is a significant credit quality red flag. Gross NPA is a lagging indicator: it only records loans that have already crossed 90 days of continuous non-payment. The SMA-2 bucket captures loans overdue between 61 and 90 days — loans that are literally 1 to 29 days away from becoming classified as official NPAs. A fourfold spike in SMA-2 to 3.5% indicates severe latent portfolio stress that has not yet flowed into the headline NPA number. If historical slippage from SMA-2 to NPA is 60%, the NBFC will likely see its Gross NPA surge from 2.1% to nearly 4.2% in the subsequent quarter. As an analyst, I would immediately check their collections efficiency, stress-test provision coverage, and discount management's optimistic credit cost guidance.",
+      "followUps": [
+        {
+          "q": "Could the jump in SMA-2 be caused by technical delays?",
+          "a": "Occasionally localized bank mandate transitions create temporary delays, but a 270 bps jump across an entire book is almost always fundamental borrower cash-flow distress."
+        }
+      ],
+      "commonMistakes": [
+        "Taking headline GNPA at face value and ignoring SMA early warning indicators."
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Why is the formalization of Indian MSMEs via GST and UPI transformative for SME working capital lending?",
+      "whatInterviewerIsTesting": "Understanding flow-based lending vs collateral-based lending in India.",
+      "modelAnswer": "Historically, Indian MSME lending was restricted by collateral: banks demanded residential or commercial property mortgages before extending term debt, which locked out millions of service providers and small traders. The integration of GST e-invoicing and UPI digital payments has created verifiable digital audit trails of real-time commercial transactions. Under the RBI's Account Aggregator framework, lenders no longer need to rely on unaudited paper tax returns. Instead, they underwrite loans using 'Flow-Based Lending': analyzing daily digital UPI cash inflows, GST invoice generation frequency, and verified customer payment cycles. This reduces loan underwriting turnaround from 3 weeks to 10 minutes and enables unsecured working capital financing backed by verified cash flow velocity rather than static brick-and-mortar collateral.",
+      "followUps": [
+        {
+          "q": "What is the role of TReDS in this ecosystem?",
+          "a": "TReDS (Trade Receivables Discounting System) allows MSMEs to auction their invoices accepted by large corporates to banks, unlocking instant cash flow without waiting 90 days."
+        }
+      ],
+      "commonMistakes": [
+        "Viewing GST and UPI merely as taxation and payment tools rather than as underwriting data infrastructure."
+      ]
+    }
+  ]
+}

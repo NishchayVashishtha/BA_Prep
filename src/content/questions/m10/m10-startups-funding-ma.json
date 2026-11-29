@@ -1,0 +1,493 @@
+{
+  "lesson": "m10-startups-funding-ma",
+  "module": "m10",
+  "practice": [
+    {
+      "id": "m10-startups-funding-ma-p01",
+      "module": "m10",
+      "topic": "valuation-formula",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A venture fund invests ₹20 Crore into a startup at an agreed Pre-Money valuation of ₹80 Crore. What is the fund's post-money ownership percentage?",
+      "answer": 20.0,
+      "check": "float(20 / (80 + 20) * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Post-Money = 80 + 20 = 100. Ownership = 20 / 100 * 100.",
+      "solutionSteps": [
+        "Post-Money Valuation = Pre-Money + Investment = 80 + 20 = ₹100 Crore.",
+        "Ownership = Investment / Post-Money = 20 / 100 = 20.0%."
+      ],
+      "commonMistake": "Dividing by Pre-Money (20 / 80 = 25%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "pre-money",
+        "cap-table"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-p02",
+      "module": "m10",
+      "topic": "instrument-ccps",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why do institutional venture capital investors in India prefer investing via Compulsorily Convertible Preference Shares (CCPS) rather than common equity?",
+      "options": [
+        "CCPS provides senior liquidation preference in downside scenarios while preserving conversion rights to common equity in high-growth exits",
+        "CCPS guarantees an annual 25% cash dividend mandated by the Reserve Bank of India",
+        "CCPS is legally exempt from all Indian capital gains taxes",
+        "Common equity is illegal for foreign institutional investors"
+      ],
+      "correctIndex": 0,
+      "hint": "CCPS offers senior downside capital protection with full upside conversion.",
+      "solutionSteps": [
+        "CCPS ranks senior to common equity in capital return upon liquidation.",
+        "It enables negotiated protective covenants, anti-dilution adjustments, and full equity participation."
+      ],
+      "commonMistake": "Assuming CCPS guarantees fixed debt-like coupon payments in venture deals.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "ccps",
+        "deal-structuring"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-p03",
+      "module": "m10",
+      "topic": "liquidation-preference",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An investor owns 25% of a startup via CCPS with a 1x Non-Participating Liquidation Preference based on a ₹15 Crore investment. If the company is sold in a fire sale for ₹40 Crore, how much cash does the investor receive (in ₹ Crore)?",
+      "answer": 15.0,
+      "check": "float(max(15, 0.25 * 40))",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Compare 1x preference (15 Cr) with 25% pro-rata (10 Cr).",
+      "solutionSteps": [
+        "Option 1 (1x Liquidation Preference): ₹15 Crore.",
+        "Option 2 (25% Pro-rata): 0.25 * 40 = ₹10 Crore.",
+        "The investor chooses max(15, 10) = ₹15.0 Crore."
+      ],
+      "commonMistake": "Selecting pro-rata ₹10 Cr and surrendering the 1x preference.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "liquidation-preference",
+        "waterfall"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-p04",
+      "module": "m10",
+      "topic": "founder-dilution",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Founders own 80% of a company. A new VC invests capital for a 20% post-money stake. Assuming no other share issuances, what is the founders' new combined ownership percentage?",
+      "answer": 64.0,
+      "check": "float(80 * (1 - 0.20))",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "New Stake = Old Stake * (1 - 0.20).",
+      "solutionSteps": [
+        "Dilution factor = 1 - 0.20 = 0.80.",
+        "New Founders Stake = 80% * 0.80 = 64.0%."
+      ],
+      "commonMistake": "Subtracting 20% directly from 80% (getting 60%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "dilution",
+        "cap-table"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-p05",
+      "module": "m10",
+      "topic": "cci-threshold",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the Deal Value Threshold (DVT in ₹ Crore) introduced in the amended Indian Competition Act requiring mandatory prior approval from the Competition Commission of India (CCI)?",
+      "answer": 2000.0,
+      "check": "float(2000)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "The threshold is ₹2,000 Crore.",
+      "solutionSteps": [
+        "The amended Competition Act instituted a Deal Value Threshold of ₹2,000 Crore.",
+        "Transactions exceeding this value with substantial Indian business operations mandate CCI review."
+      ],
+      "commonMistake": "Using outdated purely asset-based thresholds.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "cci",
+        "dvt"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-p06",
+      "module": "m10",
+      "topic": "esop-pool",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why do venture capital term sheets typically mandate that an expansion of the Employee Stock Option Pool (ESOP) occur 'Pre-Money'?",
+      "options": [
+        "It shifts 100% of the dilution from creating the option pool onto existing founders, preserving the incoming investor's effective share price",
+        "It eliminates all payroll taxes for employees",
+        "It makes the shares tradeable on NSE immediately",
+        "It guarantees high company valuation"
+      ],
+      "correctIndex": 0,
+      "hint": "Pre-money ESOP forces existing shareholders to absorb all option dilution.",
+      "solutionSteps": [
+        "Creating the ESOP pool pre-money reduces the effective pre-money share price.",
+        "The incoming investor gets their target ownership percentage without absorbing option dilution."
+      ],
+      "commonMistake": "Assuming option pool dilution is always split equally between founders and new investors.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "esop",
+        "term-sheet"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-p07",
+      "module": "m10",
+      "topic": "drag-along",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the purpose of a 'Drag-Along Right' in a venture capital shareholder agreement?",
+      "options": [
+        "It allows majority or specified preferred shareholders who accept an acquisition offer to force minority shareholders to sell their shares on the same terms",
+        "It allows employees to sue the board of directors",
+        "It forces suppliers to extend 90-day credit",
+        "It allows minority shareholders to block all corporate sales indefinitely"
+      ],
+      "correctIndex": 0,
+      "hint": "Drag-along prevents minority shareholders from blocking an acquisition.",
+      "solutionSteps": [
+        "A drag-along right enables majority shareholders to deliver 100% of the company to an acquirer.",
+        "It prevents minority holdout shareholders from scuttling an attractive buyout deal."
+      ],
+      "commonMistake": "Confusing drag-along (forcing minority to sell) with tag-along (allowing minority to join).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "drag-along",
+        "governance"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-p08",
+      "module": "m10",
+      "topic": "tag-along",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary function of a 'Tag-Along Right' (Co-Sale Right)?",
+      "options": [
+        "It protects minority shareholders by granting them the right to join a transaction if founders or major investors sell their shares to a third party",
+        "It forces founders to sell their personal houses if the startup fails",
+        "It requires all employees to attend company board meetings",
+        "It entitles customers to receive free company equity"
+      ],
+      "correctIndex": 0,
+      "hint": "Tag-along protects minority investors when founders exit.",
+      "solutionSteps": [
+        "Tag-along rights ensure minority investors are not left behind in a company with unfamiliar new owners.",
+        "If founders sell their shares, minority investors can participate pro-rata on identical terms."
+      ],
+      "commonMistake": "Assuming tag-along forces founders to buy minority shares.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "tag-along",
+        "minority-protection"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-p09",
+      "module": "m10",
+      "topic": "down-round",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is a 'Down Round' in venture capital financing?",
+      "options": [
+        "A financing round where the company raises capital at a lower valuation per share than in its previous funding round",
+        "A round raised exclusively in the southern states of India",
+        "A debt financing from a commercial bank",
+        "A round raised during a stock market trading holiday"
+      ],
+      "correctIndex": 0,
+      "hint": "Down round means share price decreases compared to earlier rounds.",
+      "solutionSteps": [
+        "A down round occurs when share price drops relative to preceding rounds.",
+        "It triggers anti-dilution clauses (broad-based weighted average) for earlier preferred investors."
+      ],
+      "commonMistake": "Defining down round as raising a smaller total rupee amount even if share price is higher.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "down-round",
+        "anti-dilution"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-p10",
+      "module": "m10",
+      "topic": "anti-dilution",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "Which anti-dilution protection mechanism is standard in institutional Indian venture capital agreements?",
+      "options": [
+        "Broad-Based Weighted Average Anti-Dilution",
+        "Full Ratchet Anti-Dilution",
+        "Narrow-Based Weighted Average Anti-Dilution",
+        "Zero Anti-Dilution Protection"
+      ],
+      "correctIndex": 0,
+      "hint": "Broad-based weighted average is the balanced institutional standard.",
+      "solutionSteps": [
+        "Broad-based weighted average adjusts conversion ratios based on the size and price of the down round relative to total capitalization.",
+        "Full ratchet is considered draconian and is generally avoided in institutional rounds."
+      ],
+      "commonMistake": "Assuming Full Ratchet (adjusting price fully down to the new round) is standard.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "anti-dilution",
+        "term-sheet"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m10-startups-funding-ma-q01",
+      "module": "m10",
+      "topic": "post-money-calc",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If a startup has a Pre-Money Valuation of ₹60 Crore and an investor invests ₹15 Crore, what is the Post-Money Valuation (in ₹ Crore)?",
+      "answer": 75.0,
+      "check": "float(60 + 15)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Post-Money = Pre-Money + Investment.",
+      "solutionSteps": [
+        "Post-Money = Pre-Money + Investment.",
+        "Post-Money = 60 + 15 = ₹75.0 Crore."
+      ],
+      "commonMistake": "Subtracting investment from pre-money.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "post-money",
+        "valuation"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-q02",
+      "module": "m10",
+      "topic": "liquidation-type",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In a 'Participating Preferred' liquidation preference, what does the investor receive in an exit?",
+      "options": [
+        "Their initial 1x capital preference returned FIRST, PLUS their pro-rata share of all remaining proceeds alongside common equity",
+        "Only their 1x capital preference and nothing more",
+        "Only their pro-rata equity share",
+        "Zero payout unless the founders approve"
+      ],
+      "correctIndex": 0,
+      "hint": "Participating means 'double dipping': preference first, then pro-rata participation.",
+      "solutionSteps": [
+        "Participating preferred allows the investor to receive their 1x liquidation preference first.",
+        "They then participate pro-rata in the remaining proceeds as if converted, taking double payout."
+      ],
+      "commonMistake": "Confusing participating preferred with non-participating preferred.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "liquidation-preference",
+        "double-dip"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-q03",
+      "module": "m10",
+      "topic": "convertible-ccps",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What does the 'Compulsorily' in Compulsorily Convertible Preference Shares (CCPS) signify under Indian foreign exchange (FEMA) regulations?",
+      "options": [
+        "The shares must convert into equity shares within a statutory period (cannot be redeemed as pure debt repayment to foreign investors)",
+        "The founders are compelled to resign",
+        "The company must list on an exchange within 12 months",
+        "The investor must compulsory invest double the money"
+      ],
+      "correctIndex": 0,
+      "hint": "Under FEMA, foreign investment cannot guarantee debt-like capital redemption without conversion.",
+      "solutionSteps": [
+        "RBI FEMA rules classify optionally convertible preference shares as foreign debt (ECB).",
+        "To qualify as foreign direct equity investment (FDI), preference shares must be compulsorily convertible into equity."
+      ],
+      "commonMistake": "Thinking CCPS allows cash redemption like a corporate debenture.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "ccps",
+        "fema"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-q04",
+      "module": "m10",
+      "topic": "series-a-milestone",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What operational milestone is typically expected of an Indian startup before raising an institutional Series A round?",
+      "options": [
+        "Demonstrated Product-Market Fit (PMF) with repeatable unit economics and an initial paying customer base",
+        "Immediate listing on the BSE main board",
+        "Operating 5,000 retail storefronts",
+        "Achieving ₹1,000 Crore in annual net profit"
+      ],
+      "correctIndex": 0,
+      "hint": "Series A validates PMF and early distribution repeatability.",
+      "solutionSteps": [
+        "Seed capital funds product development and MVP testing.",
+        "Series A requires demonstrated product-market fit and customer retention."
+      ],
+      "commonMistake": "Expecting Series A startups to show mature public-company scale profitability.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "series-a",
+        "venture-milestones"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-q05",
+      "module": "m10",
+      "topic": "waterfall-calculation",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A VC invested ₹40 Crore for a 20% stake with a 1x Non-Participating preference. If the business is sold for ₹300 Crore, what is the VC's cash payout (in ₹ Crore)?",
+      "answer": 60.0,
+      "check": "float(max(40, 0.20 * 300))",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "20% of 300 = 60 Crore. Max(40, 60).",
+      "solutionSteps": [
+        "1x Preference = ₹40 Crore.",
+        "20% Pro-rata = 0.20 * 300 = ₹60 Crore.",
+        "The VC converts to common equity to claim ₹60.0 Crore."
+      ],
+      "commonMistake": "Capping the VC at ₹40 Crore.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "waterfall",
+        "conversion"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-q06",
+      "module": "m10",
+      "topic": "esop-pool-dilution",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If founders own 100% and agree to create a 10% unallocated ESOP pool pre-money, what is the founders' remaining ownership percentage prior to the new investor's entry?",
+      "answer": 90.0,
+      "check": "float(100 - 10)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "100 - 10 = 90%.",
+      "solutionSteps": [
+        "Pre-money ESOP is carved directly out of founder shares.",
+        "Founders retain 100% - 10% = 90.0%."
+      ],
+      "commonMistake": "Assuming the option pool has no effect until exercised.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "esop",
+        "dilution"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-q07",
+      "module": "m10",
+      "topic": "cci-role",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary regulatory objective of the Competition Commission of India (CCI) when reviewing M&A transactions?",
+      "options": [
+        "Preventing mergers that cause or are likely to cause an Appreciable Adverse Effect on Competition (AAEC) in relevant Indian markets",
+        "Maximizing tax collection for the finance ministry",
+        "Ensuring all employees receive stock options",
+        "Setting the final transaction purchase price"
+      ],
+      "correctIndex": 0,
+      "hint": "CCI ensures markets remain competitive and prevents monopoly abuses.",
+      "solutionSteps": [
+        "The CCI reviews mergers under Section 5 and 6 of the Competition Act.",
+        "Its statutory goal is preventing Appreciable Adverse Effects on Competition (AAEC)."
+      ],
+      "commonMistake": "Believing CCI sets company valuations or deal prices.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "cci",
+        "antitrust"
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-q08",
+      "module": "m10",
+      "topic": "information-rights",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What do 'Information Rights' in a venture capital term sheet entitle an institutional investor to receive?",
+      "options": [
+        "Regular audited annual and unaudited quarterly financial statements, annual operating budgets, and capitalization tables",
+        "Access to the personal emails of all software engineers",
+        "Free access to company products for life",
+        "The right to disclose company secrets on social media"
+      ],
+      "correctIndex": 0,
+      "hint": "Information rights guarantee financial and operational reporting transparency.",
+      "solutionSteps": [
+        "Information rights mandate monthly/quarterly financial reports and audited balance sheets.",
+        "They enable institutional investors to monitor portfolio performance and audit fund valuations."
+      ],
+      "commonMistake": "Confusing information rights with full board voting control.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "information-rights",
+        "governance"
+      ]
+    }
+  ]
+}

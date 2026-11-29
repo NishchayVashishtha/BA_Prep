@@ -37,11 +37,11 @@ Targets column = total worked examples / practice / flashcards / quiz Qs require
 | m6 Logical reasoning | P0 | 6 | 5/1/0 | 6 | 3.4 | 1 | 28 / 110 / 58 / 58 |
 | m7 Verbal & business communication | P0 | 4 | 4/0/0 | 4 | 2.8 | 0 | 20 / 60 / 40 / 40 |
 | m8 Data skills (revision-grade) | P1 | 6 | 0/6/0 | 6 | 3.4 | 2 | 18 / 60 / 48 / 48 |
-| m9 AI for finance & consulting | P1 | 4 | 0/4/0 | 1 | 2.2 | 1 | 12 / 40 / 32 / 32 |
-| m10 Indian economy & markets | P1 | 6 | 0/6/0 | 2 | 2.9 | 4 | 18 / 60 / 48 / 48 |
+| m9 AI for finance & consulting | P1 | 4 | 0/4/0 | 4 | 2.2 | 1 | 12 / 40 / 32 / 32 |
+| m10 Indian economy & markets | P1 | 6 | 0/6/0 | 6 | 2.9 | 4 | 18 / 60 / 48 / 48 |
 | m11 Interview readiness | P0 | 11 | 11/0/0 | 4 | 7.4 | 0 | 55 / 165 / 110 / 110 |
 | m12 Mocks & vault | P0 | 4 | 4/0/0 | 0 | 1.5 | 0 | 20 / 60 / 40 / 40 |
-| **Total** | | **109** | | **91** | **73.0** | | 477 / 1562 / 1020 / 1018 |
+| **Total** | | **109** | | **98** | **73.0** | | 477 / 1562 / 1020 / 1018 |
 
 Pilot slice (20 lessons + diagnostic) is fixed in CLAUDE.md; ids, titles, priorities and days are reproduced exactly in curriculum.json.
 

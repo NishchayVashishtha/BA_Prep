@@ -1,0 +1,494 @@
+{
+  "lesson": "m10-ipo-process",
+  "module": "m10",
+  "practice": [
+    {
+      "id": "m10-ipo-process-p01",
+      "module": "m10",
+      "topic": "drhp-rhp",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the critical difference between a Draft Red Herring Prospectus (DRHP) and a Red Herring Prospectus (RHP)?",
+      "options": [
+        "DRHP is submitted to SEBI for regulatory review and public comments without a price band; RHP contains the finalized price band and issue dates filed with the RoC",
+        "DRHP is for debt issues; RHP is for equity issues",
+        "DRHP is published after listing; RHP is published before listing",
+        "DRHP does not disclose promoter shareholding"
+      ],
+      "correctIndex": 0,
+      "hint": "DRHP is the draft for SEBI review; RHP has the operational price band.",
+      "solutionSteps": [
+        "DRHP is filed with SEBI for review, regulatory observations, and public feedback.",
+        "RHP incorporates regulatory comments and contains the issue dates and price band filed with the Registrar of Companies."
+      ],
+      "commonMistake": "Thinking DRHP already contains the final public bidding price band.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "drhp",
+        "rhp"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-p02",
+      "module": "m10",
+      "topic": "price-band",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If an issuer sets the Floor Price of an IPO at ₹200, what is the maximum permissible Cap Price under SEBI ICDR guidelines (in ₹)?",
+      "answer": 240.0,
+      "check": "float(200 * 1.20)",
+      "unit": "₹",
+      "tolerance": 0.01,
+      "hint": "Cap Price <= Floor Price * 1.20.",
+      "solutionSteps": [
+        "SEBI mandate: Cap Price <= 120% of Floor Price.",
+        "Max Cap Price = 200 * 1.20 = ₹240.0."
+      ],
+      "commonMistake": "Using a 25% or 30% band instead of the SEBI 20% limit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "price-band",
+        "sebi"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-p03",
+      "module": "m10",
+      "topic": "fresh-vs-ofs",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "An IPO consists of a ₹500 Crore Fresh Issue and a ₹300 Crore Offer for Sale (OFS). How much incremental cash enters the company's balance sheet (excluding fees)?",
+      "options": [
+        "₹500 Crore",
+        "₹800 Crore",
+        "₹300 Crore",
+        "₹200 Crore"
+      ],
+      "correctIndex": 0,
+      "hint": "OFS proceeds flow directly to selling shareholders, not to the company.",
+      "solutionSteps": [
+        "Fresh Issue proceeds flow directly to the company balance sheet to fund operations.",
+        "OFS proceeds flow entirely to the selling shareholders.",
+        "Therefore, only the ₹500 Crore Fresh Issue enters the company."
+      ],
+      "commonMistake": "Summing Fresh Issue and OFS (₹800 Cr) as company cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "ofs",
+        "balance-sheet"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-p04",
+      "module": "m10",
+      "topic": "quotas",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "In a standard book-built Indian IPO, what percentage of the net offer is reserved for Retail Individual Investors (RII)?",
+      "answer": 35.0,
+      "check": "float(35.0)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "QIB = 50%, NII = 15%, RII = 35%.",
+      "solutionSteps": [
+        "Under standard SEBI book-building rules (profitability track record):",
+        "QIB gets 50%, NII gets 15%, and Retail (RII) gets 35%."
+      ],
+      "commonMistake": "Confusing Retail quota (35%) with NII quota (15%).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "quotas",
+        "retail"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-p05",
+      "module": "m10",
+      "topic": "anchor-lockin",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the lock-in schedule for Anchor Investors in an Indian IPO under current SEBI rules?",
+      "options": [
+        "50% of shares locked for 30 days, and the remaining 50% locked for 90 days from the date of allotment",
+        "100% of shares locked for 1 year",
+        "Zero lock-in; anchors can sell on listing day",
+        "50% locked for 10 days, 50% locked for 20 days"
+      ],
+      "correctIndex": 0,
+      "hint": "SEBI introduced the 90-day lock-in for half the shares to stabilize post-listing trading.",
+      "solutionSteps": [
+        "Anchor investors face a two-tiered lock-in:",
+        "50% of allocated shares have a 30-day lock-in, and the other 50% have a 90-day lock-in."
+      ],
+      "commonMistake": "Thinking all anchor shares unlock on Day 30.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "anchor-investors",
+        "lock-in"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-p06",
+      "module": "m10",
+      "topic": "asba",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How does ASBA (Application Supported by Blocked Amount) protect retail IPO investors?",
+      "options": [
+        "Application money is merely blocked in the investor's own bank account and only debited upon successful allotment, eliminating refund delays",
+        "It guarantees 100% allotment to all applicants",
+        "It provides insurance against stock price declines on listing day",
+        "It waives all capital gains taxes on IPO profits"
+      ],
+      "correctIndex": 0,
+      "hint": "ASBA blocks money in the user's account until allotment.",
+      "solutionSteps": [
+        "ASBA keeps funds in the investor's account earning interest until allotment.",
+        "If unallotted or partially allotted, funds are unblocked immediately without waiting for issuer refund cheques."
+      ],
+      "commonMistake": "Thinking ASBA guarantees allotment.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "asba",
+        "banking"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-p07",
+      "module": "m10",
+      "topic": "lot-size",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An IPO has an issue price of ₹500 per share. If the minimum application amount must not exceed ₹15,000, what is the maximum number of shares in one minimum lot?",
+      "answer": 30.0,
+      "check": "float(15000 // 500)",
+      "unit": "shares",
+      "tolerance": 0.01,
+      "hint": "15,000 / 500 = 30.",
+      "solutionSteps": [
+        "Lot Size = 15,000 / Issue Price.",
+        "Lot Size = 15,000 / 500 = 30.0 shares."
+      ],
+      "commonMistake": "Calculating lot value in rupees rather than share count.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "lot-size",
+        "retail"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-p08",
+      "module": "m10",
+      "topic": "settlement-cycle",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the standard listing timeline in India from the closure of the IPO issue (T-day)?",
+      "options": [
+        "T+3 business days",
+        "T+6 business days",
+        "T+10 business days",
+        "T+30 business days"
+      ],
+      "correctIndex": 0,
+      "hint": "SEBI reduced the listing timeline from T+6 to T+3 in 2023.",
+      "solutionSteps": [
+        "SEBI phased in a mandatory T+3 listing timeline in late 2023.",
+        "Companies must list on the exchanges within 3 business days of issue closing."
+      ],
+      "commonMistake": "Citing the outdated T+6 listing timeline.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "listing-timeline",
+        "sebi"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-p09",
+      "module": "m10",
+      "topic": "gmp-calculation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An IPO has a cut-off price of ₹250. The grey market premium (GMP) is ₹50. What is the expected listing gain percentage?",
+      "answer": 20.0,
+      "check": "float(50 / 250 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Listing Gain = GMP / Cut-off price * 100.",
+      "solutionSteps": [
+        "Gain = 50 / 250 = 0.20.",
+        "Percentage = 0.20 * 100 = 20.0%."
+      ],
+      "commonMistake": "Dividing GMP by expected listing price (50 / 300).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "gmp",
+        "listing-gain"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-p10",
+      "module": "m10",
+      "topic": "brlm-role",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the primary statutory role of a Book Running Lead Manager (BRLM) in an IPO?",
+      "options": [
+        "Conducting legal and financial due diligence, drafting the offer document, managing roadshows, and pricing the issue in compliance with SEBI norms",
+        "Guaranteed buying of all unsold shares at double the price",
+        "Auditing the company's annual financial statements as statutory auditor",
+        "Managing retail brokerage call centers"
+      ],
+      "correctIndex": 0,
+      "hint": "BRLMs are registered investment banks managing the issuance process.",
+      "solutionSteps": [
+        "BRLMs (merchant bankers) structure the issue, perform statutory due diligence, interface with SEBI, and manage institutional roadshows.",
+        "They cannot act as statutory auditors due to independence rules."
+      ],
+      "commonMistake": "Confusing merchant bankers with statutory auditors.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "brlm",
+        "merchant-banking"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m10-ipo-process-q01",
+      "module": "m10",
+      "topic": "ipo-timeline",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the chronological order of regulatory documents filed in an Indian IPO?",
+      "options": [
+        "DRHP (with SEBI) -> RHP (with RoC) -> Final Prospectus (with RoC post-pricing)",
+        "RHP -> DRHP -> Final Prospectus",
+        "Final Prospectus -> DRHP -> RHP",
+        "DRHP -> Annual Report -> RHP"
+      ],
+      "correctIndex": 0,
+      "hint": "Draft goes to SEBI first, then Red Herring to RoC, then Final Prospectus.",
+      "solutionSteps": [
+        "Step 1: DRHP filed with SEBI for review.",
+        "Step 2: RHP filed with RoC before bidding opens.",
+        "Step 3: Final Prospectus filed with RoC with final allotment price post-bidding."
+      ],
+      "commonMistake": "Reversing DRHP and RHP order.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "ipo-docs",
+        "sequence"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-q02",
+      "module": "m10",
+      "topic": "fresh-issue-effect",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What happens to the company's Book Value of Equity when a Fresh Issue is completed at a price significantly above existing book value?",
+      "options": [
+        "Book Value of Equity increases, and Book Value per Share typically increases",
+        "Book Value of Equity drops to zero",
+        "Retained earnings become negative",
+        "Total share capital decreases"
+      ],
+      "correctIndex": 0,
+      "hint": "Fresh cash expands equity through share capital and securities premium.",
+      "solutionSteps": [
+        "Fresh cash increases total equity (Share Capital + Securities Premium).",
+        "Issuing shares above historical book value expands overall Book Value of Equity."
+      ],
+      "commonMistake": "Assuming new share issuance always reduces book value.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "fresh-issue",
+        "book-value"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-q03",
+      "module": "m10",
+      "topic": "retail-limit",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the maximum investment amount (in ₹) for an application to qualify under the Retail Individual Investor (RII) category in an Indian IPO?",
+      "answer": 200000.0,
+      "check": "float(200000)",
+      "unit": "₹",
+      "tolerance": 0.01,
+      "hint": "Up to ₹2 Lakh is Retail; above ₹2 Lakh is HNI/NII.",
+      "solutionSteps": [
+        "Under SEBI norms, retail individual investor applications are capped at ₹2,00,000.",
+        "Applications exceeding ₹2 Lakh are categorized as Non-Institutional Investors (NII)."
+      ],
+      "commonMistake": "Confusing the retail limit (₹2 Lakh) with the small NII limit (₹10 Lakh).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "rii-limit",
+        "sebi"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-q04",
+      "module": "m10",
+      "topic": "anchor-allocation",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "Under SEBI guidelines, what is the maximum percentage of the Qualified Institutional Buyer (QIB) portion that can be allocated to Anchor Investors?",
+      "answer": 60.0,
+      "check": "float(60.0)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Up to 60% of the QIB quota can be allocated to anchors.",
+      "solutionSteps": [
+        "QIB portion accounts for 50% of the overall issue.",
+        "Of this QIB quota, merchant bankers can allocate up to 60% to Anchor Investors."
+      ],
+      "commonMistake": "Thinking anchors can take 100% of the QIB portion.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "anchor-quota",
+        "qib"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-q05",
+      "module": "m10",
+      "topic": "gmp-risks",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is the Grey Market Premium (GMP) not a legally enforceable contract?",
+      "options": [
+        "It operates in an informal, unregulated cash market outside the clearing corporation and surveillance of SEBI/exchanges",
+        "It is traded exclusively in foreign currency",
+        "It requires approval from the Reserve Bank of India",
+        "It is banned by the United Nations"
+      ],
+      "correctIndex": 0,
+      "hint": "GMP is an unofficial over-the-counter sentiment signal without exchange clearing.",
+      "solutionSteps": [
+        "The grey market is an unofficial, informal OTC market.",
+        "Trades are bilateral and lack legal enforceability through exchange clearing houses."
+      ],
+      "commonMistake": "Treating grey market quotes as legally binding exchange contracts.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "gmp",
+        "regulation"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-q06",
+      "module": "m10",
+      "topic": "price-band-rule",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If a merchant banker proposes a Floor Price of ₹100 and a Cap Price of ₹130, does this comply with SEBI ICDR rules?",
+      "options": [
+        "No, because the Cap Price (₹130) exceeds 120% of the Floor Price (₹120)",
+        "Yes, because any price band under ₹200 is permitted",
+        "Yes, because merchant bankers have full discretion",
+        "No, because price bands must be exactly ₹10 wide"
+      ],
+      "correctIndex": 0,
+      "hint": "100 * 1.20 = 120. 130 > 120.",
+      "solutionSteps": [
+        "SEBI mandates Cap Price <= 1.20 * Floor Price.",
+        "With Floor = 100, Cap cannot exceed 120. A cap of 130 violates the rule."
+      ],
+      "commonMistake": "Assuming there is no statutory limit on price band spread.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "price-band",
+        "sebi-rules"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-q07",
+      "module": "m10",
+      "topic": "t3-settlement",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "If an IPO closes for subscription on Monday (Day T), on which business day must the company list on the exchanges under the T+3 mandate?",
+      "answer": 4.0,
+      "check": "float(4)",
+      "unit": "Day",
+      "tolerance": 0.01,
+      "hint": "T+1 Tuesday, T+2 Wednesday, T+3 Thursday (Day 4 of the week).",
+      "solutionSteps": [
+        "T = Monday.",
+        "T+1 = Tuesday, T+2 = Wednesday, T+3 = Thursday.",
+        "Listing occurs on Thursday (the 4th business day of the week)."
+      ],
+      "commonMistake": "Listing on Friday (T+4).",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "t3",
+        "settlement"
+      ]
+    },
+    {
+      "id": "m10-ipo-process-q08",
+      "module": "m10",
+      "topic": "retail-allotment-oversubscribed",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When the retail category of an Indian IPO is oversubscribed 15x, how are shares allocated among applicants?",
+      "options": [
+        "Via an automated lottery system where each winning applicant receives exactly one minimum lot, ensuring the maximum number of unique retail holders",
+        "Proportionally, where every applicant receives 1/15th of their applied shares",
+        "All shares are given to the earliest applicants who bid on Day 1",
+        "All shares are allocated to the highest bidder in rupees"
+      ],
+      "correctIndex": 0,
+      "hint": "SEBI mandates lottery allotment of single lots to maximize unique retail participation.",
+      "solutionSteps": [
+        "Under SEBI rules, retail allotment in oversubscribed issues is not proportional.",
+        "A computerized lottery awards one minimum lot per winning applicant until shares are exhausted."
+      ],
+      "commonMistake": "Assuming retail allotment is strictly proportional (pro-rata).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "allotment",
+        "lottery"
+      ]
+    }
+  ]
+}

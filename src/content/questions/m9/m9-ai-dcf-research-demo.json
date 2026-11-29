@@ -1,0 +1,493 @@
+{
+  "lesson": "m9-ai-dcf-research-demo",
+  "module": "m9",
+  "practice": [
+    {
+      "id": "m9-ai-dcf-research-demo-p01",
+      "module": "m9",
+      "topic": "workflow",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary role of Generative AI in an institutional financial valuation workflow?",
+      "options": [
+        "Accelerating qualitative research, earnings guidance extraction, and peer benchmarking while keeping financial modeling in Excel",
+        "Replacing Excel entirely with autonomous AI spreadsheets",
+        "Signing off on legal auditor reports",
+        "Predicting exact daily stock prices 12 months in advance"
+      ],
+      "correctIndex": 0,
+      "hint": "AI excels at unstructured text extraction; spreadsheets excel at deterministic calculation.",
+      "solutionSteps": [
+        "Generative AI acts as a high-speed research accelerator for textual transcripts and reports.",
+        "Deterministic financial modeling and sensitivity testing remain in Excel under full analyst control."
+      ],
+      "commonMistake": "Believing AI should replace the spreadsheet calculation engine entirely.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "workflow",
+        "best-practice"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-p02",
+      "module": "m9",
+      "topic": "guidance-revenue",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Management guides FY25 revenue growth between 14% and 18%. Historical FY24 revenue was ₹1,000 Crore. What is the forecasted FY25 revenue using the guidance midpoint (in ₹ Crore)?",
+      "answer": 1160.0,
+      "check": "float(1000 * (1 + (0.14 + 0.18) / 2))",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Midpoint growth = 16.0%. Revenue = 1000 * 1.16.",
+      "solutionSteps": [
+        "Midpoint growth rate = (14% + 18%) / 2 = 16.0%.",
+        "Forecasted Revenue = 1,000 * 1.16 = ₹1,160.0 Crore."
+      ],
+      "commonMistake": "Using 14% or 18% instead of the midpoint expectation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "revenue-forecast",
+        "guidance"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-p03",
+      "module": "m9",
+      "topic": "capex-extraction",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An AI summary extracts planned maintenance capex of ₹80 Crore and growth capex of ₹120 Crore. Depreciation is forecasted at ₹90 Crore. What is the net reinvestment into fixed assets (Capex - Depreciation in ₹ Crore)?",
+      "answer": 110.0,
+      "check": "float((80 + 120) - 90)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Total Capex = 80 + 120 = 200. Net Capex = 200 - 90.",
+      "solutionSteps": [
+        "Total Capex = ₹80 + ₹120 = ₹200.0 Crore.",
+        "Net Reinvestment = Total Capex - Depreciation = ₹200 - ₹90 = ₹110.0 Crore."
+      ],
+      "commonMistake": "Omitting maintenance capex and counting only growth capex.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "capex",
+        "reinvestment"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-p04",
+      "module": "m9",
+      "topic": "prompt-structure",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which prompting technique produces the most verifiable guidance extraction from a quarterly earnings transcript?",
+      "options": [
+        "Instructing the model to output a markdown table containing exact direct quotes, speaker name, and page citations alongside each extracted metric",
+        "Asking the model: 'What do you think of this company?'",
+        "Requesting a 1,000-word philosophical essay about corporate management",
+        "Pasting only the table of contents of the filing"
+      ],
+      "correctIndex": 0,
+      "hint": "Direct quotation and speaker attribution allow rapid human audit.",
+      "solutionSteps": [
+        "Demanding structured tabular output with direct transcript quotes and speaker attribution forces grounding.",
+        "This allows the analyst to cross-verify extracted metrics against the primary document in seconds."
+      ],
+      "commonMistake": "Asking vague open-ended questions that invite creative AI editorializing.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "prompting",
+        "extraction"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-p05",
+      "module": "m9",
+      "topic": "equity-bridge",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A DCF model yields an Enterprise Value of ₹1,800 Crore. The company has Debt of ₹350 Crore, Cash of ₹150 Crore, and Minority Interest of ₹50 Crore. Calculate the Equity Value (in ₹ Crore).",
+      "answer": 1550.0,
+      "check": "float(1800 - 350 + 150 - 50)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Equity Value = EV - Debt + Cash - Minority Interest.",
+      "solutionSteps": [
+        "Equity Value = Enterprise Value - Debt + Cash - Minority Interest.",
+        "Equity Value = 1,800 - 350 + 150 - 50 = ₹1,550.0 Crore."
+      ],
+      "commonMistake": "Adding debt and subtracting cash.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "equity-bridge",
+        "dcf"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-p06",
+      "module": "m9",
+      "topic": "triangulation",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why is it dangerous to rely exclusively on an intrinsic DCF valuation without triangulating against public trading multiples?",
+      "options": [
+        "Small variations in terminal growth rate and WACC can create massive swings in DCF value that diverge from current market reality",
+        "DCF models are forbidden by SEBI guidelines",
+        "Trading multiples are always 100% accurate reflections of intrinsic value",
+        "DCF models cannot be calculated in Excel"
+      ],
+      "correctIndex": 0,
+      "hint": "DCF models are highly sensitive to terminal assumptions; trading comps anchor them to market reality.",
+      "solutionSteps": [
+        "DCF models are extremely sensitive to discount rate and terminal growth assumptions.",
+        "Comparing implied DCF multiples against prevailing peer trading comps ensures the valuation is commercially grounded."
+      ],
+      "commonMistake": "Treating a standalone DCF output as an indisputable absolute truth.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "triangulation",
+        "valuation-multiples"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-p07",
+      "module": "m9",
+      "topic": "nwc-forecast",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An AI peer synthesis reports that median working capital intensity in an industry is 12% of revenue. If Target Co's revenue grows from ₹800 Crore in FY24 to ₹1,000 Crore in FY25 at this benchmark intensity, what is the cash flow impact of the change in NWC (in ₹ Crore)?",
+      "answer": -24.0,
+      "check": "float(- (1000 - 800) * 0.12)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "Delta NWC = (1000 - 800) * 0.12 = +24. Cash impact is -Delta NWC = -24.",
+      "solutionSteps": [
+        "Revenue increase = 1,000 - 800 = ₹200 Crore.",
+        "Increase in NWC = 200 * 0.12 = ₹24 Crore.",
+        "An increase in working capital is a cash outflow: cash impact = -₹24.0 Crore."
+      ],
+      "commonMistake": "Treating an increase in working capital as a positive cash inflow.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "nwc",
+        "cash-flow"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-p08",
+      "module": "m9",
+      "topic": "executive-storyline",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In an investment banking pitch deck, how should an analyst structure a slide summarizing AI-assisted earnings research?",
+      "options": [
+        "Using the Pyramid Principle: lead with the core investment takeaway (e.g., 'EBITDA margins will expand 150 bps to 18% by FY26 driven by plant automation'), supported by 3 structured proof pillars",
+        "Past the raw 500-word text generated by the AI chatbot",
+        "Show only Python code snippets",
+        "Include a screenshot of the entire earnings call transcript"
+      ],
+      "correctIndex": 0,
+      "hint": "Executive presentations require structured Pyramid conclusions, not raw text dumps.",
+      "solutionSteps": [
+        "Senior executives require the Pyramid Principle: lead with the answer/takeaway.",
+        "Raw AI output must be synthesized into an executive takeaway supported by 3 clear data pillars."
+      ],
+      "commonMistake": "Copy-pasting unedited chat responses onto client slides.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "pyramid-principle",
+        "communication"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-p09",
+      "module": "m9",
+      "topic": "implied-pe",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A DCF implies an Equity Value of ₹2,400 Crore. Forecasted Net Profit (PAT) for Year 1 is ₹150 Crore. What is the implied forward P/E multiple?",
+      "answer": 16.0,
+      "check": "float(2400 / 150)",
+      "unit": "x",
+      "tolerance": 0.01,
+      "hint": "P/E = Equity Value / Net Profit.",
+      "solutionSteps": [
+        "Forward P/E = Equity Value / Forecasted PAT.",
+        "P/E = 2,400 / 150 = 16.0x."
+      ],
+      "commonMistake": "Dividing Enterprise Value by PAT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "pe-multiple",
+        "valuation"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-p010",
+      "module": "m9",
+      "topic": "football-field",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the primary visual function of a 'Valuation Football Field' chart in a pitch deck?",
+      "options": [
+        "Displaying valuation ranges across multiple methodologies (DCF, Trading Comps, Precedent Transactions, 52-week High/Low) on a single horizontal bar chart",
+        "Tracking the performance of local football clubs",
+        "Showing the company's employee headcount growth",
+        "Listing the names of all investment banking analysts on the deal team"
+      ],
+      "correctIndex": 0,
+      "hint": "A football field chart synthesizes overlapping valuation valuation bands.",
+      "solutionSteps": [
+        "A valuation football field visualizes valuation bands from DCF, trading comps, precedent transactions, and LBO models.",
+        "It enables decision-makers to see the overlapping consensus valuation range."
+      ],
+      "commonMistake": "Assuming a football field only shows a single valuation point.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "football-field",
+        "synthesis"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m9-ai-dcf-research-demo-q01",
+      "module": "m9",
+      "topic": "ai-modeling-role",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why should financial valuation calculations remain in Excel rather than inside an LLM chat window?",
+      "options": [
+        "Excel maintains auditable, transparent cell dependencies and deterministic mathematical precision",
+        "Excel is legally required by company law for all valuations",
+        "LLMs cannot open files larger than 10 KB",
+        "Spreadsheets are automatically encrypted by banks"
+      ],
+      "correctIndex": 0,
+      "hint": "Cell formulas provide transparent, dynamic audit trails for sensitivity tables.",
+      "solutionSteps": [
+        "Excel provides full auditability, dynamic cell linking, and deterministic calculations.",
+        "LLMs generate static text without underlying recalculation engines."
+      ],
+      "commonMistake": "Assuming an AI chatbot's calculated final valuation price is auditable.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "excel",
+        "auditability"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-q02",
+      "module": "m9",
+      "topic": "guidance-synthesis",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the key benefit of using AI to ingest 4 competitor transcripts simultaneously?",
+      "options": [
+        "Identifying industry-wide capex patterns, pricing commentary, and supply chain bottlenecks in minutes",
+        "Eliminating the need to read any financial statements",
+        "Guaranteeing that all competitor CEOs are telling the truth",
+        "Automatically buying shares in the highest-ranked company"
+      ],
+      "correctIndex": 0,
+      "hint": "Cross-transcript synthesis highlights macro industry trends rapidly.",
+      "solutionSteps": [
+        "Simultaneous multi-transcript ingestion reveals broad industry trends.",
+        "It highlights whether margin expansion is industry-wide or company-specific."
+      ],
+      "commonMistake": "Relying solely on AI synthesis without checking individual company disclosures.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "transcripts",
+        "synthesis"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-q03",
+      "module": "m9",
+      "topic": "capex-projection",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When modeling terminal year reinvestment in a DCF, what is the standard theoretical assumption regarding Capex and Depreciation?",
+      "options": [
+        "Capex and Depreciation should converge closely to reflect a steady-state maintenance capital replacement profile",
+        "Capex must be 10x higher than Depreciation permanently",
+        "Depreciation should be set to zero in the terminal year",
+        "Capex should be zero forever"
+      ],
+      "correctIndex": 0,
+      "hint": "In mature steady state, firms only reinvest to replace depreciating capital assets.",
+      "solutionSteps": [
+        "In steady-state terminal growth, net capital additions moderate.",
+        "Capex approximately equals Depreciation (adjusted for inflation/growth) to preserve existing productive capacity."
+      ],
+      "commonMistake": "Assuming high aggressive growth capex continues in perpetuity.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "terminal-value",
+        "capex"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-q04",
+      "module": "m9",
+      "topic": "prompt-validation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When extracting numbers from an annual report with an LLM, what is the best way to prevent numeric hallucination?",
+      "options": [
+        "Require the model to return the exact source table name, row header, and page number for every extracted number",
+        "Ask the model to double the numbers to be safe",
+        "Tell the model you are an expert professor",
+        "Prompt in all capital letters"
+      ],
+      "correctIndex": 0,
+      "hint": "Requiring exact table and page coordinates enables immediate human verification.",
+      "solutionSteps": [
+        "Demanding page coordinates and exact row/column labels grounds the output.",
+        "It allows the analyst to verify the number in the source filing in seconds."
+      ],
+      "commonMistake": "Believing emotional appeals in prompts prevent mathematical hallucinations.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "grounding",
+        "prompting"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-q05",
+      "module": "m9",
+      "topic": "multiples-triangulation",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A DCF model implies an Enterprise Value of ₹4,000 Crore for a company with FY25 EBITDA of ₹400 Crore (implied multiple: 10.0x). If the public peer group trades at an average EV/EBITDA multiple of 14.0x, what is the percentage discount of the DCF valuation compared to peer market pricing?",
+      "answer": 28.57,
+      "check": "round(float((14.0 - 10.0) / 14.0 * 100), 2)",
+      "unit": "%",
+      "tolerance": 0.05,
+      "hint": "Discount = (14 - 10) / 14 * 100.",
+      "solutionSteps": [
+        "Implied multiple = 10.0x; Peer multiple = 14.0x.",
+        "Discount = (14.0 - 10.0) / 14.0 = 4.0 / 14.0 = 0.2857.",
+        "In percent: 28.57%."
+      ],
+      "commonMistake": "Dividing the difference by 10.0x instead of the benchmark 14.0x.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 35,
+      "tags": [
+        "multiples",
+        "discount"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-q06",
+      "module": "m9",
+      "topic": "guidance-divergence",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If management guidance extracted from an earnings call predicts 20% revenue growth, but industry macro reports indicate sector growth of 6%, what should an analyst do in the DCF base case?",
+      "options": [
+        "Build scenario cases: model management guidance as an aggressive Bull Case, but use a conservative 8-10% in the Base Case supported by market share reality",
+        "Adopt the 20% guidance blindly without question",
+        "Assume management is committing accounting fraud",
+        "Average 20% and 6% and never run sensitivity analysis"
+      ],
+      "correctIndex": 0,
+      "hint": "Management guidance is often aspirational; prudent analysts model multiple scenarios.",
+      "solutionSteps": [
+        "Management guidance is often optimistic.",
+        "Prudent modeling creates Base, Bull, and Bear scenarios, testing whether 20% requires unrealistic market share gains."
+      ],
+      "commonMistake": "Adopting management guidance as the guaranteed base case.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "scenarios",
+        "modeling"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-q07",
+      "module": "m9",
+      "topic": "pyramid-structure",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "According to the Pyramid Principle, what goes at the top of a research summary slide?",
+      "options": [
+        "The core conclusion or recommendation (the 'governing thought')",
+        "A detailed background description of the company's founding history",
+        "A list of software tools used in the analysis",
+        "The analyst's resume"
+      ],
+      "correctIndex": 0,
+      "hint": "The Pyramid Principle places the governing conclusion first.",
+      "solutionSteps": [
+        "The Pyramid Principle mandates top-down communication.",
+        "The governing takeaway must lead the slide, followed by structured supporting proof points."
+      ],
+      "commonMistake": "Leading slides with chronological background history before stating the conclusion.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "pyramid-principle",
+        "slide-design"
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-q08",
+      "module": "m9",
+      "topic": "wacc-sanity",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An analyst calculates a WACC of 12.5% for an Indian mid-cap industrial firm. The 10-year Indian Government Bond yield (risk-free rate) is 7.1%. What is the implied spread (in basis points) of the firm's WACC over the risk-free rate?",
+      "answer": 540.0,
+      "check": "float((12.5 - 7.1) * 100)",
+      "unit": "bps",
+      "tolerance": 0.01,
+      "hint": "Spread = 12.5% - 7.1% = 5.4%. 1% = 100 bps.",
+      "solutionSteps": [
+        "Spread = 12.5% - 7.1% = 5.4%.",
+        "In basis points: 5.4 * 100 = 540.0 bps."
+      ],
+      "commonMistake": "Confusing basis points with percentage (reporting 5.4 instead of 540).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "wacc",
+        "spread"
+      ]
+    }
+  ]
+}

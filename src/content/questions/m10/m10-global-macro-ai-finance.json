@@ -1,0 +1,494 @@
+{
+  "lesson": "m10-global-macro-ai-finance",
+  "module": "m10",
+  "practice": [
+    {
+      "id": "m10-global-macro-ai-finance-p01",
+      "module": "m10",
+      "topic": "trilemma",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "According to the 'Impossible Trinity' (Macroeconomic Trilemma), which three policy objectives cannot be maintained simultaneously by a central bank?",
+      "options": [
+        "Fixed foreign exchange rate, Free cross-border capital mobility, and Independent monetary policy",
+        "High GDP growth, Zero unemployment, and Zero income tax",
+        "High corporate profits, Zero government debt, and Low interest rates",
+        "High imports, Zero exports, and High foreign reserves"
+      ],
+      "correctIndex": 0,
+      "hint": "Mundell-Fleming trilemma: Exchange rate stability, Capital mobility, Monetary autonomy.",
+      "solutionSteps": [
+        "The Impossible Trinity proves an economy can pick at most two of: Fixed exchange rate, Free capital mobility, Independent monetary policy.",
+        "India chooses independent monetary policy and managed float exchange rate, managing capital flow volatility."
+      ],
+      "commonMistake": "Thinking central banks can control exchange rates and interest rates while allowing open capital flows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "trilemma",
+        "macroeconomics"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-p02",
+      "module": "m10",
+      "topic": "crude-sensitivity",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If a $10 increase in Brent crude oil expands India's Current Account Deficit by $14 Billion, by how much would a $15 increase in crude oil expand the deficit (assuming linear scaling in $ Billion)?",
+      "answer": 21.0,
+      "check": "float(14 * (15 / 10))",
+      "unit": "$ Billion",
+      "tolerance": 0.01,
+      "hint": "14 * 1.5 = 21.",
+      "solutionSteps": [
+        "Scaling factor = 15 / 10 = 1.5.",
+        "Deficit expansion = 14 * 1.5 = $21.0 Billion."
+      ],
+      "commonMistake": "Adding 15 to 14 directly.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "crude-oil",
+        "cad"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-p03",
+      "module": "m10",
+      "topic": "fed-hike-impact",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When the US Federal Reserve aggressively raises interest rates while the RBI pauses, what is the primary transmission effect on Indian financial markets?",
+      "options": [
+        "The narrowing interest rate differential attracts capital toward US Dollar assets, leading to FPI equity outflows and downward pressure on the Rupee",
+        "The Indian Rupee appreciates dramatically against the US Dollar",
+        "Indian gold imports immediately drop to zero",
+        "US companies cancel all IT outsourcing contracts"
+      ],
+      "correctIndex": 0,
+      "hint": "Capital flows toward higher risk-adjusted yields in the reserve currency (USD).",
+      "solutionSteps": [
+        "Narrowing interest rate differentials makes US Treasuries more attractive relative to emerging market assets.",
+        "Global institutional investors sell emerging market equities, repatriating capital and weakening local currencies."
+      ],
+      "commonMistake": "Assuming US rate hikes cause the Rupee to appreciate.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "fed-rate",
+        "fpi-flows"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-p04",
+      "module": "m10",
+      "topic": "forward-rate",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If Spot USD/INR is ₹82.00 and 1-Year Forward USD/INR is ₹84.05, what is the forward premium percentage of the US Dollar?",
+      "answer": 2.5,
+      "check": "float((84.05 - 82.00) / 82.00 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "(84.05 - 82.00) / 82.00 * 100.",
+      "solutionSteps": [
+        "Forward Premium = (Forward - Spot) / Spot * 100.",
+        "Premium = (84.05 - 82.00) / 82.00 = 2.05 / 82.00 = 0.025 -> 2.5%."
+      ],
+      "commonMistake": "Dividing by the forward rate instead of the spot rate.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "irp",
+        "forward-premium"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-p05",
+      "module": "m10",
+      "topic": "rbi-forex-intervention",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How does the RBI intervene in the spot foreign exchange market to prevent excessive, disorderly depreciation of the Rupee?",
+      "options": [
+        "By selling US Dollars from its foreign exchange reserves and buying Indian Rupees in the interbank market",
+        "By printing more Indian Rupee paper notes",
+        "By borrowing US Dollars from retail bank customers",
+        "By shutting down the stock market for a week"
+      ],
+      "correctIndex": 0,
+      "hint": "Selling dollars increases dollar supply in the market, supporting the Rupee.",
+      "solutionSteps": [
+        "To defend against speculative currency depreciation, RBI sells USD from its reserves.",
+        "This absorbs excess Rupee liquidity and injects Dollar liquidity into interbank markets."
+      ],
+      "commonMistake": "Thinking RBI buys dollars to stop Rupee depreciation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "fx-reserves",
+        "rbi-intervention"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-p06",
+      "module": "m10",
+      "topic": "cad-composition",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the single largest structural counterweight that offsets India's merchandise trade deficit in its Current Account balance?",
+      "options": [
+        "Software and IT service exports, combined with inbound remittances from the Indian diaspora",
+        "Export of crude oil to the Middle East",
+        "Foreign tourists buying Indian clothing",
+        "Revenue from cricket tournaments"
+      ],
+      "correctIndex": 0,
+      "hint": "Services exports and NRI remittances generate massive dollar inflows.",
+      "solutionSteps": [
+        "India runs a merchandise trade deficit (oil, electronics, gold).",
+        "This is heavily counterbalanced by a massive surplus in software services (~$150B+) and secondary remittances (~$120B+)."
+      ],
+      "commonMistake": "Assuming agricultural goods export is India's largest dollar earner.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "cad",
+        "services-export"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-p07",
+      "module": "m10",
+      "topic": "dii-absorption",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Monthly Systematic Investment Plan (SIP) inflows into Indian mutual funds reach ₹20,000 Crore. Over a 12-month period at this steady rate, how much domestic retail capital flows into equity/hybrid funds via SIPs (in ₹ Crore)?",
+      "answer": 240000.0,
+      "check": "float(20000 * 12)",
+      "unit": "₹ Crore",
+      "tolerance": 0.01,
+      "hint": "20,000 * 12 = 240,000.",
+      "solutionSteps": [
+        "Monthly SIP inflow = ₹20,000 Crore.",
+        "Annualized SIP Inflow = ₹20,000 * 12 = ₹240,000.0 Crore (₹2.4 Lakh Crore)."
+      ],
+      "commonMistake": "Dividing by 12 instead of multiplying.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 15,
+      "tags": [
+        "sip",
+        "dii-flows"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-p08",
+      "module": "m10",
+      "topic": "ai-surveillance",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How do market regulators like SEBI deploy Machine Learning in algorithmic surveillance of Indian stock exchanges?",
+      "options": [
+        "By training anomaly detection models on tick-by-tick order placement data to detect circular trading, spoofing, and insider front-running patterns",
+        "By using AI to predict which stock will double tomorrow",
+        "By automatically banning all foreign investors from trading",
+        "By deleting losing trades from retail demat accounts"
+      ],
+      "correctIndex": 0,
+      "hint": "ML identifies abnormal order book manipulation patterns in real time.",
+      "solutionSteps": [
+        "Modern exchange surveillance analyzes microsecond order book dynamics.",
+        "ML pattern recognition flags coordinated spoofing, pump-and-dump networks, and anomalous pre-earnings positioning."
+      ],
+      "commonMistake": "Believing regulatory AI is used to make stock price predictions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "surveillance",
+        "market-integrity"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-p09",
+      "module": "m10",
+      "topic": "hft-definition",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is High-Frequency Trading (HFT) in institutional financial markets?",
+      "options": [
+        "Algorithmic trading strategies that execute thousands of orders in sub-millisecond speeds using co-located exchange servers to capture fractional price discrepancies",
+        "Day traders placing 5 orders an hour on a mobile app",
+        "Long-term 10-year value investing",
+        "Manual floor trading using paper hand signals"
+      ],
+      "correctIndex": 0,
+      "hint": "HFT relies on ultra-low latency algorithms and co-location.",
+      "solutionSteps": [
+        "HFT leverages automated algorithmic models operating in microseconds.",
+        "Firms co-locate servers at NSE/BSE data centers to minimize latency and provide continuous market making."
+      ],
+      "commonMistake": "Confusing retail day trading with institutional HFT.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "hft",
+        "market-microstructure"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-p10",
+      "module": "m10",
+      "topic": "bond-yield-wacc",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "An analyst models a company's Cost of Equity using CAPM: Ke = Rf + Beta * ERP. The 10-year Indian Government Bond yield (Rf) rises from 6.8% to 7.3%. If Beta is 1.20 and Equity Risk Premium (ERP) is 5.5%, calculate the new Cost of Equity percentage.",
+      "answer": 13.9,
+      "check": "float(7.3 + 1.20 * 5.5)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Ke = 7.3 + (1.20 * 5.5) = 7.3 + 6.6.",
+      "solutionSteps": [
+        "Cost of Equity = Rf + (Beta * ERP).",
+        "Ke = 7.3% + (1.20 * 5.5%) = 7.3% + 6.6% = 13.9%."
+      ],
+      "commonMistake": "Forgetting to multiply Beta by ERP.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "capm",
+        "cost-of-equity"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m10-global-macro-ai-finance-q01",
+      "module": "m10",
+      "topic": "trilemma-india",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which combination of the Impossible Trinity does India currently operate under?",
+      "options": [
+        "Independent Monetary Policy and Managed Float Exchange Rate (with managed/monitored capital flows)",
+        "Fixed Exchange Rate and 100% Free Capital Mobility",
+        "Zero Interest Rate Policy and Fixed Dollar Peg",
+        "Complete closure to all foreign capital"
+      ],
+      "correctIndex": 0,
+      "hint": "India runs an independent inflation-targeting policy and allows the Rupee to float within bounds.",
+      "solutionSteps": [
+        "RBI targets domestic CPI inflation independently.",
+        "It maintains a managed floating exchange rate, intervening only to curb excessive volatility."
+      ],
+      "commonMistake": "Assuming the Indian Rupee is pegged to the US Dollar at a fixed rate.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "trilemma",
+        "india-policy"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-q02",
+      "module": "m10",
+      "topic": "oil-import-share",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Approximately what percentage of India's domestic crude oil consumption is met through international imports?",
+      "answer": 85.0,
+      "check": "float(85)",
+      "unit": "%",
+      "tolerance": 5.0,
+      "hint": "India imports roughly 85% of its crude oil requirements.",
+      "solutionSteps": [
+        "India is structurally dependent on foreign oil, importing approximately 85% of its crude needs.",
+        "This creates structural sensitivity to global Brent oil price shocks."
+      ],
+      "commonMistake": "Assuming domestic production covers 50% or more of oil needs.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "crude-oil",
+        "macro-stats"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-q03",
+      "module": "m10",
+      "topic": "rupee-depreciation-impact",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which Indian business sector benefits most directly in operating margins from a depreciating Rupee (USD/INR rising from 82 to 85)?",
+      "options": [
+        "IT services exporters billing clients in US Dollars with domestic Rupee salary costs",
+        "Aviation companies importing jet fuel and leasing aircraft in USD",
+        "Crude oil refining companies selling petrol domestically in rupees",
+        "Smartphone manufacturers importing components from abroad"
+      ],
+      "correctIndex": 0,
+      "hint": "Companies with USD revenue and INR expenses gain operating margin.",
+      "solutionSteps": [
+        "IT firms bill global clients in USD while paying engineer salaries in INR.",
+        "A weaker Rupee expands their converted rupee revenue without raising domestic cost structures."
+      ],
+      "commonMistake": "Assuming all companies are hurt equally by Rupee depreciation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "fx-exposure",
+        "it-services"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-q04",
+      "module": "m10",
+      "topic": "irp-concept",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does the forward USD/INR exchange rate consistently trade at a premium to the spot rate?",
+      "options": [
+        "Because India's nominal interest rates and inflation are structurally higher than US interest rates and inflation",
+        "Because the US government forces India to discount its currency",
+        "Because currency traders prefer trading dollars",
+        "Because forward contracts have higher stamp duty"
+      ],
+      "correctIndex": 0,
+      "hint": "Higher inflation/interest currencies trade at a forward discount.",
+      "solutionSteps": [
+        "Interest Rate Parity dictates that currencies with higher nominal interest rates depreciate in forward markets.",
+        "Since Indian risk-free yields exceed US yields, the forward Rupee trades at an annual discount."
+      ],
+      "commonMistake": "Thinking the forward premium implies an imminent financial crisis.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "irp",
+        "forward-markets"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-q05",
+      "module": "m10",
+      "topic": "dii-cushion",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How has the rapid growth of retail SIP inflows altered the vulnerability of Indian equity markets to Foreign Portfolio Investor (FPI) sell-offs?",
+      "options": [
+        "Domestic Institutional Investor (DII) SIP inflows provide a structural buying counterweight, absorbing foreign selling and significantly reducing market volatility",
+        "It has caused foreign investors to leave India permanently",
+        "It has made Indian markets 10x more volatile than US markets",
+        "It has forced the RBI to ban foreign stock ownership"
+      ],
+      "correctIndex": 0,
+      "hint": "Domestic retail mutual fund flows now rival or exceed foreign capital flows.",
+      "solutionSteps": [
+        "Monthly domestic SIP inflows of ~₹20,000+ Crore provide consistent demand.",
+        "This institutional liquidity cushion buffers Indian markets from sharp foreign capital flight."
+      ],
+      "commonMistake": "Assuming Indian markets remain 100% dependent on foreign capital flows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "dii",
+        "market-structure"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-q06",
+      "module": "m10",
+      "topic": "ai-frontrunning",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is 'Front-Running' and how does surveillance AI detect it in exchange order books?",
+      "options": [
+        "Trading on advance non-public knowledge of an impending large client order; AI flags correlated personal trades placed immediately before institutional block executions",
+        "Running physically faster than other brokers on the trading floor",
+        "Placing orders at the beginning of the trading day",
+        "Trading on public newspaper headlines"
+      ],
+      "correctIndex": 0,
+      "hint": "Front-running exploits advance knowledge of large block orders.",
+      "solutionSteps": [
+        "Front-running is an illegal market manipulation practice.",
+        "Surveillance algorithms cross-reference timestamps of private orders against subsequent institutional block trades to detect correlations."
+      ],
+      "commonMistake": "Confusing legal algorithmic market making with illegal front-running.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "front-running",
+        "surveillance"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-q07",
+      "module": "m10",
+      "topic": "fiscal-vs-cad",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the key distinction between India's Fiscal Deficit and its Current Account Deficit?",
+      "options": [
+        "Fiscal Deficit measures government budget shortfall (borrowings), whereas Current Account Deficit measures the net external trade and transfer gap of the nation",
+        "Fiscal Deficit is measured in dollars, while CAD is measured in rupees",
+        "Fiscal Deficit is managed by SEBI, while CAD is managed by the police",
+        "There is no difference; they are two names for the same number"
+      ],
+      "correctIndex": 0,
+      "hint": "Fiscal is government budget; Current Account is cross-border trade.",
+      "solutionSteps": [
+        "Fiscal deficit is the government's budgetary revenue-expenditure gap.",
+        "Current account deficit is the nation's balance of payments trade deficit with the rest of the world."
+      ],
+      "commonMistake": "Using Fiscal Deficit and Current Account Deficit interchangeably.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "twin-deficits",
+        "macro"
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-q08",
+      "module": "m10",
+      "topic": "fx-reserves-size",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Approximately what scale of foreign exchange reserves does the Reserve Bank of India maintain to safeguard against external balance of payments shocks (approximate benchmark in $ Billion)?",
+      "answer": 650.0,
+      "check": "float(650)",
+      "unit": "$ Billion",
+      "tolerance": 50.0,
+      "hint": "India's FX reserves hover around $650 to $700 Billion.",
+      "solutionSteps": [
+        "India maintains one of the world's largest foreign exchange reserve buffers, typically between $650B and $700B.",
+        "This covers more than 10-12 months of projected imports."
+      ],
+      "commonMistake": "Assuming India has under $50 Billion in reserves (as in the 1991 crisis).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 15,
+      "tags": [
+        "fx-reserves",
+        "macro-benchmarks"
+      ]
+    }
+  ]
+}

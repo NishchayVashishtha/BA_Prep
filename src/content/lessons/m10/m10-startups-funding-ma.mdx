@@ -1,0 +1,193 @@
+---
+id: m10-startups-funding-ma
+module: m10
+title: "Startups, Funding & M&A in India"
+priority: P1
+estMinutes: 30
+prerequisites: [m3-investor-types]
+days: []
+jd: "Analyze venture capital cap tables, investment instruments (CCPS), liquidation preferences, and Indian M&A regulatory thresholds"
+summary: "Comprehensive guide to the Indian venture ecosystem: Seed to Pre-IPO funding stages, Compulsorily Convertible Preference Shares (CCPS), 1x Non-Participating liquidation preferences, founder dilution mechanics, and Competition Commission of India (CCI) transaction thresholds."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Funding Stages:** Pre-Seed / Seed $\rightarrow$ Series A (Product-Market Fit) $\rightarrow$ Series B (Go-To-Market Scaling) $\rightarrow$ Series C/D (Unit Economics & Expansion) $\rightarrow$ Pre-IPO / Crossover $\rightarrow$ Public Listing.
+- **Preferred Investment Instrument in India:** Foreign and domestic venture capital investors almost exclusively use **Compulsorily Convertible Preference Shares (CCPS)** rather than common equity to secure senior liquidation preferences, anti-dilution rights, and negotiated conversion ratios.
+- **Pre-Money vs Post-Money Valuation:**
+  $$\text{Post-Money} = \text{Pre-Money} + \text{Investment Amount}$$
+  $$\text{Investor Ownership (\%)} = \frac{\text{Investment Amount}}{\text{Post-Money Valuation}}$$
+- **Liquidation Preferences:** Standard VC terms feature a **1x Non-Participating Liquidation Preference**. In an exit, investors choose whichever is higher: their initial investment capital ($1x$), OR their pro-rata share of common equity proceeds.
+- **CCI Approval Thresholds:** Mergers and acquisitions in India require clearance from the **Competition Commission of India (CCI)** if combined assets or turnover exceed statutory limits, or under the **Deal Value Threshold (DVT)** of ₹2,000 Crore where the target has substantial business operations in India.
+
+</TLDR>
+
+## Learning objectives
+
+- Calculate post-money valuations, investor ownership stakes, and founder dilution across sequential funding rounds.
+- Evaluate the economic mechanics of Compulsorily Convertible Preference Shares (CCPS) and conversion ratios.
+- Model exit waterfall distributions under 1x Non-Participating vs Participating liquidation preferences.
+- Analyze employee stock option pool (ESOP) dilution impacts on pre-money vs post-money cap tables.
+- Navigate regulatory clearance thresholds under the Competition Commission of India (CCI) and FDI guidelines.
+
+## Why this matters at PS
+
+At Preferred Square, analysts build cap table models, evaluate waterfall payout structures, and conduct financial due diligence on venture-backed and growth-stage corporate acquisitions. When an Indian consumer internet or enterprise SaaS company raises a growth round or prepares for an M&A buyout, analysts must model liquidation preference waterfalls to determine exactly how exit cash flows are divided between early angels, Series A VCs, late-stage growth funds, and founding management.
+
+## L0 Intuition
+
+Think of venture capital financing like building a multi-story skyscraper:
+
+- **Seed Round:** The founders pour the foundation and prove the soil holds weight (validating customer demand).
+- **Series A & B:** Structural steel columns go up (building the core sales and engineering engine).
+- **CCPS Seniority (The Water Pressure):** Late-stage investors who inject ₹500 Crore negotiate priority rights. If the building ever burns down (a distress sale), water flows to the top-floor investors first before dripping down to earlier floors.
+- **The Waterfall:** Liquidation preference ensures that late investors get their invested principal back before common equity holders (founders and employees) pocket a single rupee of surplus profit.
+
+## L1 Mechanics
+
+### 1. Sequential Round Dilution Mechanics
+When an investor injects capital $I$ at pre-money valuation $V_{pre}$:
+$$\text{Investor Stake } S = \frac{I}{V_{pre} + I}$$
+Existing shareholders are diluted by factor $(1 - S)$:
+$$\text{New Founder Stake} = \text{Old Founder Stake} \times (1 - S)$$
+
+### 2. ESOP Pool Dilution Timing
+- **Pre-Money ESOP Expansion:** If an incoming VC demands a 10% unallocated ESOP pool created *prior* to their investment, the entire dilution is absorbed by existing founders.
+- **Post-Money ESOP Expansion:** Dilution is shared pro-rata by both founders and the incoming investor.
+
+### 3. Exit Waterfall: 1x Non-Participating Liquidation Preference
+In an M&A exit at valuation $E$:
+$$\text{Investor Proceeds} = \max\left(1.0 \times \text{Invested Capital}, \text{Investor Ownership (\%)} \times E\right)$$
+- If the company sells at a loss (below the valuation at which the VC invested), the VC exercises their $1x$ capital preference.
+- If the company sells at a large gain, the VC converts to common shares and participates pro-rata in the equity upside.
+
+### 4. Competition Commission of India (CCI) DVT Rule
+Under the amended Competition Act:
+- **Deal Value Threshold (DVT):** Any transaction where the total deal value exceeds ₹2,000 Crore ($~\$240\text{M}$) requires prior CCI notification if the target has "substantial business operations in India" (e.g., $\ge 10\%$ of global users or gross merchandise value in India).
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Sequential Dilution and Cap Table Progression"
+  time="4 min"
+  difficulty="medium"
+>
+
+Two founders start FinTech Alpha holding 100% equity (10,000,000 shares, 5,000,000 shares each).
+The company executes two sequential financing rounds:
+- **Round 1 (Seed):** Angel investor invests ₹5 Crore at a ₹20 Crore Pre-Money valuation.
+- **Round 2 (Series A):** VC invests ₹25 Crore at a ₹75 Crore Pre-Money valuation.
+
+Calculate:
+1. Seed post-money valuation.
+2. Angel ownership percentage after Seed.
+3. Series A post-money valuation.
+4. Total combined ownership percentage of the two founders after Series A.
+
+**Step-by-step resolution:**
+1. Seed Round:
+   $$\text{Post-Money} = 20 + 5 = ₹25.0 \text{ Crore}$$
+   $$\text{Angel Stake} = \frac{5}{25} = 20.0\%$$
+   $$\text{Founders Stake} = 100\% - 20\% = 80.0\%$$
+2. Series A Round:
+   $$\text{Post-Money} = 75 + 25 = ₹100.0 \text{ Crore}$$
+   $$\text{Series A VC Stake} = \frac{25}{100} = 25.0\%$$
+3. Post-Series A Dilution factor:
+   Existing shareholders dilute by $(1 - 0.25) = 0.75$:
+   $$\text{Founders Stake} = 80.0\% \times 0.75 = 60.0\%$$
+   $$\text{Angel Stake} = 20.0\% \times 0.75 = 15.0\%$$
+   $$\text{VC Stake} = 25.0\%$$
+   Total = $60\% + 15\% + 25\% = 100.0\%$.
+
+The founders own a combined 60.0% of the company post-Series A.
+
+<Result expr="60.0" value={60.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Exit Waterfall with 1x Non-Participating Preference"
+  time="4 min"
+  difficulty="medium"
+>
+
+A Series A VC invested ₹30 Crore for a 30.0% equity stake in SaaS India with a 1x Non-Participating Liquidation Preference.
+Founders own the remaining 70.0%.
+Evaluate two exit scenarios:
+- **Scenario A:** The company is sold in a distress sale for ₹50 Crore.
+- **Scenario B:** The company is acquired for ₹200 Crore.
+
+Calculate the VC's payout in Scenario A and Scenario B.
+
+**Step-by-step resolution:**
+1. Scenario A (Exit = ₹50 Crore):
+   - Option 1 (1x Preference): ₹30 Crore.
+   - Option 2 (30% Pro-rata): $0.30 \times 50 = ₹15 \text{ Crore}$.
+   - The VC chooses $\max(30, 15) = ₹30.0 \text{ Crore}$.
+   - Remaining for founders: $50 - 30 = ₹20.0 \text{ Crore}$.
+2. Scenario B (Exit = ₹200 Crore):
+   - Option 1 (1x Preference): ₹30 Crore.
+   - Option 2 (30% Pro-rata): $0.30 \times 200 = ₹60 \text{ Crore}$.
+   - The VC chooses $\max(30, 60) = ₹60.0 \text{ Crore}$.
+   - Remaining for founders: $200 - 60 = ₹140.0 \text{ Crore}$.
+
+In Scenario A, the VC takes ₹30.0 Crore; in Scenario B, the VC takes ₹60.0 Crore.
+
+<Result expr="60.0" value={60.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="CCI Deal Value Threshold (DVT) Test"
+  time="3 min"
+  difficulty="easy"
+>
+
+A global technology firm agrees to acquire an Indian logistics software startup for a total transaction deal value of ₹2,800 Crore.
+The statutory CCI Deal Value Threshold is ₹2,000 Crore.
+The startup's Indian user base accounts for 18% of its total global users (statutory substantial business operations threshold is 10%).
+
+Calculate the excess deal value over the CCI notification threshold (in ₹ Crore).
+
+**Step-by-step resolution:**
+1. Statutory DVT threshold: ₹2,000 Crore.
+2. Actual deal value: ₹2,800 Crore.
+3. Substantial business operations test: $18\% \ge 10\%$ (Satisfied).
+4. Excess over threshold:
+   $$\text{Excess} = 2,800 - 2,000 = ₹800.0 \text{ Crore}$$
+
+The transaction exceeds the CCI notification threshold by ₹800.0 Crore and mandates prior regulatory clearance.
+
+<Result expr="800.0" value={800.0} />
+
+</WorkedExample>
+
+## Common mistakes
+
+| Mistake | What Happens | Professional Practice |
+| :--- | :--- | :--- |
+| **Confusing Pre and Post Money** | Calculating investor ownership as $I / V_{pre}$ instead of $I / (V_{pre} + I)$. | Always add the new investment to pre-money to determine post-money valuation before calculating ownership. |
+| **Assuming Participating Preference is Standard** | Modeling 1x liquidation preference + pro-rata participation automatically. | In mature Indian VC deals, 1x Non-Participating preference is the institutional standard; participating preferences are punitive. |
+| **Ignoring ESOP Pre-Money Dilution** | Assuming founders and incoming VCs dilute equally when an unallocated option pool is created. | Term sheets usually mandate ESOP expansion occurs strictly *pre-money*, placing 100% of option dilution on existing founders. |
+| **Overlooking CCI Deal Value Threshold** | Believing small asset-light startups are exempt from antitrust clearance. | Under the ₹2,000 Crore Deal Value Threshold, high-valuation asset-light tech acquisitions require mandatory CCI filing. |
+
+## Practice questions
+
+<PracticeSet lesson="m10-startups-funding-ma" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m10-startups-funding-ma" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m10-startups-funding-ma" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "case-interview-vc", note: "Venture capital deal terms, term sheets, and liquidation preference modeling." },
+  { link: "cfi-resources", note: "Cap table mechanics, convertible notes, and exit waterfall modeling." }
+]} />

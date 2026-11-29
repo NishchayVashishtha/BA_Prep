@@ -1,0 +1,57 @@
+{
+  "lesson": "m9-ai-interview-qa",
+  "module": "m9",
+  "questions": [
+    {
+      "id": "m9-ai-interview-qa-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you respond if an interviewer asks: 'Why should we hire you when generative AI can do financial analysis faster than any junior analyst?'",
+      "whatInterviewerIsTesting": "Self-confidence, understanding of the human analyst's true value-add, and intellectual maturity.",
+      "modelAnswer": "I welcome that question because it highlights exactly where the value of a great analyst lies today. Generative AI does not do financial analysis; it does text retrieval and draft summarization. AI cannot sit across from a CFO and detect hesitation when they discuss inventory write-downs. AI cannot verify whether a 15% EBITDA margin is sustainable under new environmental regulations. And AI cannot take legal or moral responsibility for a valuation presented to an investment committee. By hiring me, you are getting an analyst who leverages modern AI to complete in 2 hours what used to take 8 hours of manual transcription, and who uses those 6 saved hours to pressure-test unit economics, build dynamic sensitivity cases, and deliver verified, boardroom-ready strategic insights. I don't compete with AI; I use AI to be 3x more productive for your deal team.",
+      "followUps": [
+        {
+          "q": "What is the first thing you do when you open a company's annual report?",
+          "a": "I read the Independent Auditor's Report and Notes to Accounts for qualified opinions, contingent liabilities, and related party transactions before looking at top-line revenue."
+        }
+      ],
+      "commonMistakes": [
+        "Getting defensive or conceding that AI will replace all junior analysts soon."
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-i02",
+      "category": "fit",
+      "priority": "P1",
+      "question": "Tell me about a time you used prompt engineering to solve a messy data extraction challenge.",
+      "whatInterviewerIsTesting": "Practical fluency with prompt design and iterative problem-solving.",
+      "modelAnswer": "During an academic valuation project on Indian renewable energy companies, I had to extract project pipeline capacities and tariff structures from 5 different investor presentations that all used different formatting and terminology. Initially, a simple zero-shot prompt returned vague paragraphs with missing data. I restructured the approach using the RTCF framework: I defined the Role as an Infrastructure Credit Analyst, specified the Task to pull only commissioned vs under-construction solar MW capacity, established Constraints forbidding ungrounded estimates, and mandated a strict Markdown tabular format with direct slide numbers. To ensure consistency, I added two Few-Shot exemplar pairs showing how to handle ambiguous disclosures. The resulting extraction was 100% structured, allowing me to import the table directly into Excel and build an accurate revenue ramp model in one afternoon.",
+      "followUps": [
+        {
+          "q": "How did you verify that the model did not miss a project?",
+          "a": "I summed the extracted MW capacities in Excel and cross-checked the total against the company's reported consolidated operational capacity on the balance sheet."
+        }
+      ],
+      "commonMistakes": [
+        "Giving a generic answer without naming prompt components (RTCF, few-shot) or verification checks."
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-i03",
+      "category": "case",
+      "priority": "P1",
+      "question": "If you are assigned to a fast-turnaround commercial due diligence project at Preferred Square, what is your day-1 protocol for using AI tools?",
+      "whatInterviewerIsTesting": "Operational readiness, adherence to compliance, and structured workflow execution.",
+      "modelAnswer": "On Day 1, I follow a three-step protocol: First, Compliance Verification: I confirm with my engagement manager what client data tier we are operating under and verify that we only use approved enterprise AI environments with zero-data-retention guarantees. Second, Data Sanitization: before analyzing any internal CIM or target materials, I mask entity names, executive identities, and proprietary numbers. Third, Structured Ingestion: I set up a standardized prompt template to extract qualitative market dynamics, competitor positioning, and management guidance from public filings and broker research. This gives our deal team a comprehensive industry landscape briefing by the end of Day 1, allowing us to spend Day 2 and Day 3 focusing on commercial risk interviews and Excel financial modeling.",
+      "followUps": [
+        {
+          "q": "What if the engagement manager tells you not to use any AI on this project?",
+          "a": "I respect that instruction 100%. Client preferences and firm risk policies always override personal workflow habits."
+        }
+      ],
+      "commonMistakes": [
+        "Saying you would immediately upload the client's confidential CIM to your personal ChatGPT account."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "lesson": "m9-verification-confidentiality",
+  "module": "m9",
+  "questions": [
+    {
+      "id": "m9-verification-confidentiality-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you ensure zero hallucination risk when using generative AI to produce commercial diligence summaries for clients?",
+      "whatInterviewerIsTesting": "Professional rigor, verification discipline, and awareness of AI limitations.",
+      "modelAnswer": "I follow a strict principle: AI drafts text and structures hypotheses, but humans verify every fact and Excel owns every number. When using LLMs for research, I operate in a strictly grounded context: I provide the exact PDF text of audited SEBI annual reports or conference call transcripts rather than asking open-ended questions. Once the AI extracts insights, I run a two-pass audit: First, a Citation Check where every factual sentence is tied to an audited page number. Second, a Math Re-calculation where every percentage, ratio, and growth rate is re-computed directly in Excel from raw audited numbers. If an AI summary states EBITDA grew 22%, I verify the raw EBITDA numbers and calculate the formula myself. In client presentations, the source is never 'AI' — the source is always 'Company FY24 Annual Report, Page 84'.",
+      "followUps": [
+        {
+          "q": "What do you do if the AI output contains a metric that contradicts your Excel calculation?",
+          "a": "I immediately discard the AI's figure, investigate why the model diverged (e.g., confusing standalone vs consolidated PAT), and use the audited Excel calculation."
+        }
+      ],
+      "commonMistakes": [
+        "Claiming that prompting techniques alone (like 'think step by step') guarantee 100% factual accuracy."
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-i02",
+      "category": "case",
+      "priority": "P1",
+      "question": "A junior analyst on your project uploaded a confidential target company financial model to a public web AI chatbot. How do you handle this situation?",
+      "whatInterviewerIsTesting": "Crisis management, integrity, compliance escalation, and risk mitigation.",
+      "modelAnswer": "This is a serious potential compliance breach under client NDAs and firm governance policies. First, I take immediate containment action: ensure the analyst stops uploading further data and captures the exact prompt log and timestamp of what was submitted. Second, I immediately escalate the event to the project manager and firm compliance officer with complete transparency. We assess what was exposed: was it unredacted PII or Material Non-Public Information (MNPI)? Did the account settings have data training enabled? Third, depending on compliance guidance, we review our bilateral obligations with the client and, if necessary, notify their legal counsel in accordance with NDA breach reporting protocols. Internally, I use this as an urgent learning moment to implement enterprise sanitized workflow templates across the team so data is systematically scrubbed before any future AI tool engagement.",
+      "followUps": [
+        {
+          "q": "Would you try to cover it up if the target is an unlisted small private company?",
+          "a": "Absolutely not. Covering up compliance breaches destroys personal and institutional integrity, and discovering an undisclosed leak later exposes the firm to catastrophic litigation."
+        }
+      ],
+      "commonMistakes": [
+        "Suggesting concealing the incident or claiming that private web AI queries leave no trace."
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "What is your approach to anonymizing a private equity portfolio company's data before using an LLM to build strategic market positioning?",
+      "whatInterviewerIsTesting": "Practical data sanitization frameworks and workflow security.",
+      "modelAnswer": "I use a structured masking protocol. First, I strip all entity identifiers: company name becomes 'TargetCo', key executives become 'Leadership Team', and headquarters/plants become 'Regional Distribution Center North'. Second, I sanitize financial scale: rather than uploading exact private revenue numbers (e.g., ₹248.5 Crore), I normalize the financials into an indexed baseline where Base Year Revenue is 100, or I convert the entire income statement into common-size percentages (COGS as % of revenue, SG&A as % of revenue). Third, I remove customer and supplier names, replacing them with generic categorical tags like 'Tier-1 Automotive OEM (30% share)'. This sanitized dataset preserves 100% of the operational and economic dynamics required for the LLM to benchmark margin structures and market positioning, while making it mathematically impossible for anyone to identify the underlying private firm.",
+      "followUps": [
+        {
+          "q": "Can someone de-anonymize the company based on unique margin percentages?",
+          "a": "If an industry is small, highly unique margins could theoretically hint at identity. To prevent this, I apply slight numerical jittering (+/- 2-3%) to non-critical ratios."
+        }
+      ],
+      "commonMistakes": [
+        "Only removing the company logo while leaving proprietary contract details and customer names intact."
+      ]
+    }
+  ]
+}

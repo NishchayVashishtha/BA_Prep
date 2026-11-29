@@ -1,0 +1,180 @@
+---
+id: m10-global-macro-ai-finance
+module: m10
+title: "Global Macro & AI in Finance"
+priority: P1
+estMinutes: 30
+prerequisites: [m10-regulators-exchanges]
+days: []
+jd: "Evaluate global macroeconomic transmission, currency dynamics (USD/INR), interest rate differentials, and AI in financial surveillance"
+summary: "Macroeconomic linkages and advanced finance: US Federal Reserve vs RBI monetary transmission, USD/INR currency exchange mechanics and crude oil sensitivity, Foreign Portfolio Investment (FPI) flows, and institutional AI algorithmic trading and surveillance."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **US Fed to RBI Transmission:** When the US Federal Reserve hikes interest rates, the US-India interest rate differential narrows. Global institutional capital flows back into US Dollar assets, creating downward depreciation pressure on the **Indian Rupee (USD/INR)**.
+- **The Trilemma in India:** A central bank cannot simultaneously maintain:
+  1. A fixed currency exchange rate,
+  2. Free cross-border capital mobility, and
+  3. Independent monetary policy.
+  The RBI prioritizes independent domestic inflation management and managed float currency intervention, accepting managed capital flow volatility.
+- **Crude Oil Sensitivity:** India imports $\approx 85\%$ of its domestic crude oil requirements. A $\$10$ per barrel surge in Brent crude expands India's **Current Account Deficit (CAD)** by $\approx 0.3-0.4\%$ of GDP, widens domestic inflation (fuel input cascading), and weakens the Rupee.
+- **Foreign Portfolio Investor (FPI) Flows:** FPIs hold significant equity stakes in Nifty 50 banking and IT giants. Sudden risk-off global episodes trigger rapid FPI selling, impacting domestic equity indices and FX liquidity.
+- **AI in Financial Market Infrastructure:** Global and Indian institutional exchanges deploy AI/ML for:
+  - Real-time market abuse and front-running surveillance (SEBI trade pattern anomaly detection).
+  - Algorithmic high-frequency trading (HFT) and automated market making.
+  - Credit sentiment extraction from central bank speeches and macroeconomic releases.
+
+</TLDR>
+
+## Learning objectives
+
+- Analyze monetary policy transmission from the US Federal Reserve to the Reserve Bank of India.
+- Calculate the economic impact of crude oil price shocks on India's Current Account Deficit (CAD) and inflation.
+- Evaluate the mechanics of the USD/INR currency exchange rate and RBI foreign exchange reserve interventions.
+- Explain the macroeconomic Trilemma (Impossible Trinity) in the context of emerging market monetary policy.
+- Assess how institutional exchanges and regulators leverage AI for market surveillance and algorithmic risk mitigation.
+
+## Why this matters at PS
+
+At Preferred Square, analysts build valuation models and commercial due diligence memos that do not exist in a vacuum. A client company's cost of capital (WACC) is heavily anchored to the 10-year Indian Government Bond yield, which fluctuates with global macro flows. If the US Fed holds rates higher for longer, emerging market debt spreads widen, raising domestic corporate borrowing costs. Furthermore, for import-dependent manufacturing or IT export clients, forecasting currency fluctuations (USD/INR) and crude oil input prices is essential to building realistic 5-year operating margin forecasts.
+
+## L0 Intuition
+
+Think of global finance like connected reservoirs of water at different elevations:
+
+- **The US Economy is the Grand Reservoir:** When the US Federal Reserve raises interest rates, it pumps more water into its reservoir, creating a strong gravitational pull that sucks global capital out of smaller surrounding pools (emerging markets like India).
+- **The USD/INR Valve:** To prevent the Indian pool from draining too fast, the RBI uses its massive foreign exchange reserves (over $\$650$ Billion) to sell Dollars and buy Rupees, dampening extreme currency turbulence.
+- **Crude Oil is the Fuel Pump:** Because India imports almost all of its oil in US Dollars, every spike in global oil prices acts like an unavoidable energy tax that automatically drains dollars from India's current account.
+
+## L1 Mechanics
+
+### 1. Interest Rate Parity (IRP) Approximation
+In foreign exchange markets, the forward exchange rate premium approximately reflects the nominal interest rate differential between two economies:
+$$\frac{F - S}{S} \approx r_{INR} - r_{USD}$$
+Where:
+- $S$ = Current Spot USD/INR rate
+- $F$ = 1-Year Forward USD/INR rate
+- $r_{INR}$ = Indian risk-free interest rate (~7.0%)
+- $r_{USD}$ = US risk-free interest rate (~4.5%)
+Because Indian inflation and interest rates are structurally higher than US rates, the forward Rupee trades at a discount (~2.5% annualized depreciation).
+
+### 2. India's Twin Deficit Dynamics
+1. **Current Account Deficit (CAD):** $\text{Imports of Goods \& Services} - \text{Exports of Goods \& Services} - \text{Net Transfers}$.
+   - Heavily driven by crude oil, gold imports, and electronics.
+   - Offset by software service exports and NRI remittances.
+2. **Fiscal Deficit:** $\text{Total Govt Expenditure} - \text{Total Govt Revenue (excluding debt borrowings)}$.
+
+### 3. Crude Oil Sensitivity Rule of Thumb
+- A $\$10/\text{barrel}$ sustained increase in Brent crude:
+  - Expands India's Current Account Deficit by $\approx \$12-14 \text{ Billion}$ ($~0.3-0.4\%$ of GDP).
+  - Depreciates the Rupee against the US Dollar by $\approx 0.5-0.8\%$.
+  - Adds $\approx 30-40 \text{ bps}$ to Consumer Price Index (CPI) inflation.
+
+### 4. AI in Market Surveillance (SEBI Framework)
+Regulators and institutional trading desks deploy automated ML models on tick-level order book data:
+- **Circular Trading & Layering:** Identifying coordinated clusters of demat accounts submitting and cancelling non-genuine bids to manipulate liquidity.
+- **Mule Account Anomaly Detection:** Graph neural networks (GNNs) detecting structured fund transfers across synthetic retail accounts to bypass insider trading monitoring.
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Calculating Forward Currency Rate using Interest Rate Parity"
+  time="4 min"
+  difficulty="medium"
+>
+
+An analyst models foreign exchange exposure for an IT services client:
+- Spot rate ($S$): ₹83.00 per USD
+- 1-Year Indian G-Sec interest rate ($r_{INR}$): 7.0%
+- 1-Year US Treasury yield ($r_{USD}$): 4.5%
+
+Calculate the theoretical 1-Year Forward USD/INR exchange rate ($F$) using covered interest rate parity ($F = S \times \frac{1 + r_{INR}}{1 + r_{USD}}$).
+
+**Step-by-step resolution:**
+1. Ratio of gross interest rates:
+   $$\frac{1 + r_{INR}}{1 + r_{USD}} = \frac{1 + 0.07}{1 + 0.045} = \frac{1.07}{1.045} \approx 1.023923$$
+2. Theoretical 1-Year Forward rate:
+   $$F = 83.00 \times 1.023923 = ₹84.9856 \approx ₹84.99 \text{ per USD}$$
+3. Implied annualized Rupee depreciation:
+   $$\text{Depreciation} = \frac{84.9856 - 83.00}{83.00} \times 100 = 2.39\%$$
+
+The forward market prices the Rupee at ₹84.99 per USD, reflecting a 2.39% interest differential discount.
+
+<Result expr="84.99" value={84.99} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Macro Sensitivity: Crude Oil Spike Impact on CAD"
+  time="3 min"
+  difficulty="easy"
+>
+
+India's annual crude oil import volume is approximately 1.5 billion barrels.
+Global geopolitical disruption causes the average annual Brent crude oil price to surge by $\$12$ per barrel.
+Assuming no immediate change in physical consumption volume, calculate the direct incremental increase in India's annual oil import bill (in $\$$ Billion).
+
+**Step-by-step resolution:**
+1. Annual import volume: $1.5 \text{ billion barrels}$.
+2. Price increase per barrel: $\$12.0$.
+3. Incremental annual import bill:
+   $$\text{Incremental Bill} = 1.5 \times 12 = \$18.0 \text{ Billion}$$
+
+India's Current Account Deficit expands by $\$18.0 Billion due directly to the crude oil price shock.
+
+<Result expr="18.0" value={18.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="FPI Equity Flow Impact on Market Capitalization"
+  time="3 min"
+  difficulty="easy"
+>
+
+During a global 'risk-off' week, Foreign Portfolio Investors (FPIs) execute net cash equity sales of ₹12,000 Crore in Indian stock markets.
+Domestic Institutional Investors (DIIs, led by mutual fund SIPs) absorb ₹9,500 Crore in net purchases.
+Calculate the net institutional capital outflow from the cash equity segment (in ₹ Crore).
+
+**Step-by-step resolution:**
+1. FPI outflow: ₹12,000 Crore.
+2. DII inflow: ₹9,500 Crore.
+3. Net institutional outflow:
+   $$\text{Net Outflow} = 12,000 - 9,500 = ₹2,500.0 \text{ Crore}$$
+
+The market experienced a net institutional liquidity deficit of ₹2,500.0 Crore.
+
+<Result expr="2500.0" value={2500.0} />
+
+</WorkedExample>
+
+## Common mistakes
+
+| Mistake | What Happens | Professional Practice |
+| :--- | :--- | :--- |
+| **Ignoring the Trilemma** | Assuming RBI can fix the USD/INR exchange rate, cut interest rates to zero, and allow free capital flows. | A central bank can pick only two of the three legs of the Impossible Trinity; RBI operates a managed float with independent monetary policy. |
+| **Treating Rupee Depreciation as Pure Weakness** | Viewing USD/INR depreciation as a unilateral disaster for all Indian firms. | Moderate, predictable currency depreciation benefits IT services and pharmaceutical exporters while increasing landed costs for oil and electronics importers. |
+| **Confusing Current Account with Fiscal Deficit** | Mixing up national trade balances (CAD) with the government's budget tax deficit. | CAD is cross-border trade and remittances; Fiscal Deficit is government budget borrowing. |
+| **Believing High Crude Only Hurts Petrol Prices** | Assuming oil spikes only affect individual motorists. | Crude is a fundamental industrial input; higher fuel costs cascade into truck freight, packaging plastics, and agricultural fertilizer costs, driving core inflation. |
+
+## Practice questions
+
+<PracticeSet lesson="m10-global-macro-ai-finance" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m10-global-macro-ai-finance" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m10-global-macro-ai-finance" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "rbi-home", note: "RBI Monetary Policy Committee (MPC) resolutions and macro reports." },
+  { link: "sebi-home", note: "SEBI algorithms, co-location norms, and automated market surveillance guidelines." }
+]} />

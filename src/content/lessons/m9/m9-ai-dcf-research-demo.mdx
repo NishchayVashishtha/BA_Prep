@@ -1,0 +1,190 @@
+---
+id: m9-ai-dcf-research-demo
+module: m9
+title: "Narratable Demo: AI-assisted DCF & Research Brief"
+priority: P1
+estMinutes: 30
+prerequisites: [m9-verification-confidentiality, m2-dcf-step-by-step]
+days: []
+jd: "Narrate an end-to-end professional workflow: earnings extraction, guideline synthesis, DCF modeling, and sanity verification"
+summary: "Step-by-step narratable case study: using generative AI to ingest earnings call transcripts, extract management guidance, synthesize competitor capex trends, and build an audited DCF valuation model in Excel."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **The Modern Analyst Workflow:** AI is not used to replace financial modeling; it is used as an **accelerator for unstructured qualitative data ingestion** (transcripts, annual reports, industry whitepapers).
+- **Step 1 - Transcript Extraction:** Use structured prompt templates to extract numerical management guidance (revenue growth ranges, planned capex, margin expansion targets) from 20-page quarterly earnings call transcripts in 90 seconds.
+- **Step 2 - Peer Capex Synthesis:** Ingest 4 peer company filings to synthesize industry reinvestment rates and working capital assumptions.
+- **Step 3 - Excel Model Construction:** Transfer verified guidance parameters into an institutional three-statement or DCF model in Excel. The spreadsheet retains 100% deterministic formula control.
+- **Step 4 - Audit & Triangulation:** Reconcile the DCF implied share price against trading multiples (EV/EBITDA, P/E) to ensure valuation sanity.
+
+</TLDR>
+
+## Learning objectives
+
+- Articulate a narratable, interview-ready case study demonstrating AI-assisted commercial research and valuation.
+- Extract forward-looking management guidance from unstructured conference call transcripts using structured prompts.
+- Synthesize competitor capex and operating expense benchmarks across multiple annual reports.
+- Translate qualitative management commentary into quantitative revenue and working capital drivers in Excel.
+- Triangulate DCF intrinsic valuation against peer multiples to eliminate modeling blind spots.
+
+## Why this matters at PS
+
+At Preferred Square, analysts must rapidly synthesize 50-page investor transcripts, broker notes, and industry whitepapers during live deal sprints. A traditional manual review of 4 competitor quarterly calls takes 6 to 8 hours. By deploying a rigorous, verified AI extraction workflow, an analyst extracts guidance ranges, management tone changes, and capex guidance in 45 minutes, freeing up valuable time to build robust financial models, run sensitivity analysis, and pressure-test valuation football fields.
+
+## L0 Intuition
+
+Think of this workflow like an Formula 1 pit crew:
+
+- The driver on the track is the **financial analyst**: making strategic decisions, steering valuation assumptions, and owning the final result.
+- The **generative AI tool** is the high-speed pneumatic wheel gun: changing tires in 2.0 seconds flat rather than spending 10 minutes turning hand wrenches.
+- The wheel gun speeds up the physical task of handling bulky data (reading 100 pages of text), but the driver decides when to pit, which compound to mount, and how hard to push.
+- An analyst who knows how to operate the pneumatic tools finishes the race while others are still tightening lug nuts by hand.
+
+## L1 Mechanics
+
+### 1. The 4-Stage Research & Valuation Pipeline
+```
+Stage 1: Document Ingestion (Quarterly Transcripts, 10-K, Investor PPT)
+   ↓
+Stage 2: Structured AI Extraction (Prompt Library, Parameter Tables)
+   ↓
+Stage 3: Excel Model Injection (Drivers: Revenue CAGR, Capex %, NWC %)
+   ↓
+Stage 4: Triangulation & Verification (Trading Comps, Sensitivity Tables)
+```
+
+### 2. High-Yield Extraction Prompts
+To extract reliable guidance from a 30-page transcript, use constrained JSON or markdown schema prompts:
+```
+"Extract all forward-looking guidance for FY25 and FY26 from the attached transcript.
+Output ONLY a markdown table with columns:
+[Metric, Management Guidance Range, Time Horizon, Direct Quote, Page Number].
+If no explicit guidance was provided for a metric, mark as 'Not Disclosed'."
+```
+
+### 3. Bridging AI Extractions to DCF Mechanics
+Once management states: "We expect domestic volume growth of 8-10%, with capex moderated to ₹450-500 Crore as our expansion phase concludes":
+- **Revenue Driver:** Model baseline revenue growth at 9.0% (midpoint).
+- **Reinvestment Driver:** Set Capex forecast in Year 1 at ₹475 Crore, then taper capex as a percentage of revenue toward depreciation in terminal years.
+- **Margin Driver:** If management indicates raw material tailwinds of 150 bps, increase EBITDA margin from 14.5% to 16.0% over a 2-year ramp.
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Extracting Capex and Revenue Guidance for DCF Assumptions"
+  time="4 min"
+  difficulty="medium"
+>
+
+An analyst uses an AI extraction workflow on the Q4 conference call transcript of Apollo Tubes Ltd.
+The model extracts:
+- Historical FY24 Revenue: ₹2,000 Crore
+- Management Revenue Guidance for FY25: "12% to 14% growth"
+- Management Capex Guidance for FY25: "We plan ₹130 Crore in greenfield capex"
+- D&A assumption: 4.0% of revenue
+- Target NWC: 10.0% of revenue
+
+Calculate the forecasted FY25 Free Cash Flow to Firm (FCFF) driver components:
+1. Midpoint forecasted FY25 Revenue.
+2. Forecasted D&A in ₹ Crore.
+3. Net Reinvestment (Capex - D&A) in ₹ Crore.
+
+**Step-by-step resolution:**
+1. Forecasted FY25 Revenue at 13.0% midpoint:
+   $$\text{FY25 Revenue} = 2,000 \times (1 + 0.13) = 2,000 \times 1.13 = ₹2,260.0 \text{ Crore}$$
+2. Forecasted D&A at 4.0% of revenue:
+   $$\text{D\&A} = 2,260.0 \times 0.04 = ₹90.4 \text{ Crore}$$
+3. Net Reinvestment (Capex - D&A):
+   $$\text{Net Reinvestment} = 130.0 - 90.4 = ₹39.6 \text{ Crore}$$
+
+The analyst injects ₹2,260 Cr Revenue, ₹90.4 Cr D&A, and ₹130 Cr Capex directly into the Excel DCF model.
+
+<Result expr="39.6" value={39.6} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Synthesizing Peer EBITDA Margins for Terminal Value"
+  time="3 min"
+  difficulty="easy"
+>
+
+An AI research prompt ingests the annual reports of 4 peer companies in the specialty chemicals sector:
+- Peer A EBITDA Margin: 18.5%
+- Peer B EBITDA Margin: 21.0%
+- Peer C EBITDA Margin: 16.5%
+- Peer D EBITDA Margin: 20.0%
+
+Calculate the average peer EBITDA margin to establish a normalized terminal margin for the subject company.
+
+**Step-by-step resolution:**
+1. Sum of peer margins:
+   $$18.5 + 21.0 + 16.5 + 20.0 = 76.0\%$$
+2. Peer average margin:
+   $$\text{Average Margin} = \frac{76.0}{4} = 19.0\%$$
+
+The analyst sets the target company's terminal normalized EBITDA margin assumption to 19.0% based on verified peer median benchmarks.
+
+<Result expr="19.0" value={19.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Triangulating DCF Equity Value against EV/EBITDA Multiples"
+  time="4 min"
+  difficulty="medium"
+>
+
+A DCF model produces an Enterprise Value of ₹3,000 Crore for Target Co.
+Target Co has:
+- Cash & Equivalents: ₹200 Crore
+- Total Debt: ₹500 Crore
+- Forecasted FY25 EBITDA: ₹250 Crore
+
+Calculate:
+1. Implied Equity Value from DCF (in ₹ Crore).
+2. The Implied EV/EBITDA multiple of the DCF valuation.
+
+**Step-by-step resolution:**
+1. Equity Value formula:
+   $$\text{Equity Value} = \text{Enterprise Value} - \text{Total Debt} + \text{Cash}$$
+   $$\text{Equity Value} = 3,000 - 500 + 200 = ₹2,700.0 \text{ Crore}$$
+2. Implied EV/EBITDA multiple:
+   $$\text{Implied EV/EBITDA} = \frac{\text{Enterprise Value}}{\text{EBITDA}} = \frac{3,000}{250} = 12.0x$$
+
+If public peers trade at 11x to 13x EV/EBITDA, the DCF value of 12.0x is robustly triangulated within realistic market pricing.
+
+<Result expr="12.0" value={12.0} />
+
+</WorkedExample>
+
+## Common mistakes
+
+| Mistake | What Happens | Professional Practice |
+| :--- | :--- | :--- |
+| **Letting AI Build the DCF Directly** | Asking an LLM to "calculate the DCF price" in one prompt. | The model outputs arbitrary present values without audited cell linkage. Build the model in Excel; use AI only to extract drivers. |
+| **Unanchored Guidance Extraction** | Not asking the model for exact quotes and page references from the transcript. | Always demand direct transcript quotation and speaker role (CEO vs CFO) to verify guidance validity. |
+| **Ignoring Seasonality in Quarters** | Annualizing a single quarter's revenue extracted by AI without seasonal adjustment. | Check whether the target business has Q3 festival or Q4 fiscal year-end seasonal concentration. |
+| **Skipping Peer Multiples Triangulation** | Relying solely on a DCF model without checking implied trading multiples. | Always build a valuation football field comparing DCF implied multiples with historical peer trading multiples. |
+
+## Practice questions
+
+<PracticeSet lesson="m9-ai-dcf-research-demo" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m9-ai-dcf-research-demo" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m9-ai-dcf-research-demo" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "wall-street-prep", note: "Step-by-step institutional DCF modeling and peer trading comparables." },
+  { link: "damodaran-online", note: "Aswath Damodaran on narrative and numbers in valuation." }
+]} />

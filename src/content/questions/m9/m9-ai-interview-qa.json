@@ -1,0 +1,507 @@
+{
+  "lesson": "m9-ai-interview-qa",
+  "module": "m9",
+  "practice": [
+    {
+      "id": "m9-ai-interview-qa-p01",
+      "module": "m9",
+      "topic": "interview-positioning",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the most effective way to position your use of generative AI in a financial analyst interview?",
+      "options": [
+        "As a high-leverage research accelerator that eliminates manual data extraction friction while maintaining 100% personal ownership and verification of all financial calculations",
+        "As an automated replacement for financial analysts that does all the work",
+        "As an experimental toy that has no practical application in serious finance",
+        "As a secret tool that you use without telling your managers"
+      ],
+      "correctIndex": 0,
+      "hint": "Highlight high leverage combined with rigorous personal accountability.",
+      "solutionSteps": [
+        "Positioning AI as a research accelerator highlights productivity and modern tooling.",
+        "Emphasizing 100% personal ownership of verification reassures partners regarding reliability."
+      ],
+      "commonMistake": "Describing AI as an autonomous worker or downplaying personal responsibility.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "interview-pitch",
+        "positioning"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-p02",
+      "module": "m9",
+      "topic": "prompt-framework",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "In the RTCF prompt engineering framework, what does the 'C' stand for?",
+      "options": [
+        "Constraints (negative bounds, exclusions, and limits)",
+        "Calculations (forcing math)",
+        "Code (writing Python)",
+        "Creativity (maximizing randomness)"
+      ],
+      "correctIndex": 0,
+      "hint": "RTCF stands for Role, Task, Constraints, Format.",
+      "solutionSteps": [
+        "RTCF = Role, Task, Constraints, Format.",
+        "'Constraints' specify boundary limits, negative guidance, and what the model must NOT do."
+      ],
+      "commonMistake": "Confusing Constraints with Calculations or Context.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "rtcf",
+        "prompting"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-p03",
+      "module": "m9",
+      "topic": "few-shot-prompting",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the primary advantage of 'Few-Shot Prompting' over 'Zero-Shot Prompting' in financial analysis?",
+      "options": [
+        "Providing concrete input-output examples teaches the model the exact domain terminology, depth, and output schema expected",
+        "It makes the prompt 10 times shorter",
+        "It eliminates the need to provide any document context",
+        "It guarantees zero GPU usage"
+      ],
+      "correctIndex": 0,
+      "hint": "Few-shot provides exemplars to standardize output format and tone.",
+      "solutionSteps": [
+        "Few-shot prompting conditions the model using illustrative exemplars.",
+        "This anchors the output tone, categorization criteria, and structural formatting reliably."
+      ],
+      "commonMistake": "Assuming few-shot prompting is only for programming code.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "few-shot",
+        "prompting"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-p04",
+      "module": "m9",
+      "topic": "time-savings",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An analyst automates broker note summarization, reducing reading time from 40 minutes to 10 minutes per note. If the analyst processes 6 broker notes a week, how many minutes are saved weekly?",
+      "answer": 180.0,
+      "check": "float((40 - 10) * 6)",
+      "unit": "minutes",
+      "tolerance": 0.01,
+      "hint": "30 minutes saved per note * 6 notes = 180 minutes.",
+      "solutionSteps": [
+        "Time saved per note = 40 - 10 = 30 minutes.",
+        "Total weekly time saved = 30 * 6 = 180.0 minutes (3 hours)."
+      ],
+      "commonMistake": "Multiplying 40 by 6 without subtracting the 10 minutes spent.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "productivity",
+        "time-savings"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-p05",
+      "module": "m9",
+      "topic": "partner-skepticism",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "A senior consulting partner asks: 'Generative AI is notorious for hallucinating financial data. Why should I trust any deliverable you touched with AI?' How should you respond?",
+      "options": [
+        "Agree with the premise, explain that LLMs predict tokens rather than execute arithmetic, and describe your strict 3-point verification process (primary filing audit, Excel re-calculation, and sanity checks)",
+        "Argue with the partner and say hallucinations no longer happen in modern models",
+        "Blame OpenAI for any potential errors",
+        "Offer to never use computers again"
+      ],
+      "correctIndex": 0,
+      "hint": "Validate the partner's concern and explain your rigorous verification safeguards.",
+      "solutionSteps": [
+        "Partners test your intellectual honesty and risk management.",
+        "Validating their concern and outlining a rigorous deterministic verification framework builds immediate trust."
+      ],
+      "commonMistake": "Defensively claiming modern AI models are 100% accurate.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "skepticism",
+        "objection-handling"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-p06",
+      "module": "m9",
+      "topic": "chain-of-thought",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is 'Chain-of-Thought' (CoT) prompting and how does it improve logical deduction?",
+      "options": [
+        "Instructing the model to output intermediate reasoning steps before arriving at a final conclusion",
+        "Connecting multiple AI models in a blockchain network",
+        "Repeating the same prompt five times in a row",
+        "Translating thoughts into voice notes"
+      ],
+      "correctIndex": 0,
+      "hint": "CoT prompts the model to 'think step by step' through intermediate logic.",
+      "solutionSteps": [
+        "Chain-of-Thought prompting directs the model to articulate intermediate reasoning steps.",
+        "This allows more computation tokens for multi-step logical problems, reducing errors."
+      ],
+      "commonMistake": "Confusing Chain-of-Thought with blockchain technology.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "cot",
+        "reasoning"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-p07",
+      "module": "m9",
+      "topic": "division-of-labor",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In professional financial advisory, what is the optimal 'Division of Labor' between an analyst, Excel, and an LLM?",
+      "options": [
+        "LLM extracts text & drafts ideas -> Excel calculates formulas & sensitivity -> Analyst verifies facts & owns client narrative",
+        "LLM calculates all numbers -> Excel creates charts -> Analyst sleeps",
+        "Analyst types transcripts manually -> LLM creates presentations -> Excel is deleted",
+        "LLM negotiates deal pricing directly with the client CEO"
+      ],
+      "correctIndex": 0,
+      "hint": "Each tool handles its core strength: LLM for text, Excel for math, Analyst for judgment.",
+      "solutionSteps": [
+        "LLM handles high-volume textual extraction and draft structuring.",
+        "Excel maintains formulaic mathematical integrity.",
+        "The Analyst exercises strategic judgment, verification, and client delivery."
+      ],
+      "commonMistake": "Overloading one tool with tasks outside its core capability.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "workflow",
+        "best-practice"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-p08",
+      "module": "m9",
+      "topic": "productivity-metric",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "If an analyst team completes 12 commercial research memos a month without AI, and 18 memos a month with structured AI assistance, what is the percentage increase in output productivity?",
+      "answer": 50.0,
+      "check": "float((18 - 12) / 12 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "(18 - 12) / 12 * 100.",
+      "solutionSteps": [
+        "Incremental output = 18 - 12 = 6 memos.",
+        "Percentage increase = 6 / 12 = 0.50 -> 50.0%."
+      ],
+      "commonMistake": "Dividing by 18 instead of the baseline 12.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "productivity",
+        "kpi"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-p09",
+      "module": "m9",
+      "topic": "compliance-red-flag",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which candidate response in an interview would be an immediate red flag for an investment banking compliance officer?",
+      "options": [
+        "'I frequently upload unreleased quarterly earnings models to ChatGPT to check if my formulas look right'",
+        "'I always redact client names and financials before experimenting with prompt structures'",
+        "'I re-calculate every ratio in Excel from audited primary statements'",
+        "'I check cited SEBI circulars directly on the regulator website'"
+      ],
+      "correctIndex": 0,
+      "hint": "Uploading unreleased earnings breaches insider trading and confidentiality laws.",
+      "solutionSteps": [
+        "Uploading unreleased earnings to public models is an egregious compliance violation.",
+        "It demonstrates catastrophic ignorance of confidentiality and insider trading regulations."
+      ],
+      "commonMistake": "Believing personal convenience justifies bypassing compliance rules.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "compliance",
+        "red-flag"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-p10",
+      "module": "m9",
+      "topic": "system-prompt",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the function of a 'System Prompt' in enterprise API deployments of language models?",
+      "options": [
+        "Setting global behavioral instructions, domain guardrails, and persistent output constraints across all user interactions",
+        "Rebooting the computer operating system",
+        "Clearing the browser cache automatically",
+        "Downloading financial data from Bloomberg"
+      ],
+      "correctIndex": 0,
+      "hint": "System prompts define persistent top-level rules and persona guardrails.",
+      "solutionSteps": [
+        "A system prompt sets foundational instructions and guardrails for the model.",
+        "It enforces output rules and tone consistently regardless of individual user queries."
+      ],
+      "commonMistake": "Confusing system prompts with operating system commands.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "system-prompt",
+        "api"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m9-ai-interview-qa-q01",
+      "module": "m9",
+      "topic": "interview-core-message",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the single most important message to convey when asked about AI in a financial interview?",
+      "options": [
+        "You leverage AI for high-speed research and draft structuring, but maintain 100% personal accountability and deterministic verification of all numbers",
+        "You rely on AI to make all financial decisions",
+        "You believe AI will make financial analysts obsolete by next year",
+        "You never use technology newer than 1995"
+      ],
+      "correctIndex": 0,
+      "hint": "Balance modern productivity with personal ownership.",
+      "solutionSteps": [
+        "Firms value analysts who move fast using modern tools.",
+        "They require absolute personal accountability for quantitative accuracy."
+      ],
+      "commonMistake": "Portraying AI as an autonomous substitute for your own analytical thinking.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "interview-pitch",
+        "core-concept"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-q02",
+      "module": "m9",
+      "topic": "rtcf-framework",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which component of the RTCF prompt engineering framework defines what the AI must NOT do?",
+      "options": [
+        "Constraints",
+        "Role",
+        "Task",
+        "Format"
+      ],
+      "correctIndex": 0,
+      "hint": "Constraints set negative bounds and guardrails.",
+      "solutionSteps": [
+        "Role sets identity, Task sets objective, Format sets output structure.",
+        "Constraints define negative bounds, exclusions, and prohibited behaviors."
+      ],
+      "commonMistake": "Assuming Task includes negative exclusions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "rtcf",
+        "prompting"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-q03",
+      "module": "m9",
+      "topic": "cot-logic",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why does adding 'Think step by step' improve LLM reasoning performance on multi-step financial logic?",
+      "options": [
+        "It allows the model to generate intermediate reasoning tokens, breaking complex reasoning into manageable sequential steps",
+        "It increases the internet bandwidth allocated to the server",
+        "It automatically connects the model to Python",
+        "It translates the prompt into binary code"
+      ],
+      "correctIndex": 0,
+      "hint": "Generating intermediate reasoning tokens increases cognitive reasoning depth.",
+      "solutionSteps": [
+        "Transformer models process reasoning through generated tokens.",
+        "Intermediate reasoning tokens allow the model to build dependencies before declaring a final answer."
+      ],
+      "commonMistake": "Viewing 'think step by step' as magic rather than token-level computation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "cot",
+        "transformer"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-q04",
+      "module": "m9",
+      "topic": "few-shot-utility",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "In what scenario is Few-Shot Prompting most valuable in corporate due diligence?",
+      "options": [
+        "When standardizing risk categorizations across hundreds of customer feedback entries or transcript quotes",
+        "When running a complex Monte Carlo DCF model",
+        "When formatting an Excel spreadsheet with borders",
+        "When writing a cover letter"
+      ],
+      "correctIndex": 0,
+      "hint": "Few-shot excels at consistent schema adherence and categorization.",
+      "solutionSteps": [
+        "Categorizing qualitative entries requires consistent threshold criteria.",
+        "Few-shot examples anchor the categorization boundaries reliably across documents."
+      ],
+      "commonMistake": "Using few-shot prompting for deterministic math calculations.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "few-shot",
+        "categorization"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-q05",
+      "module": "m9",
+      "topic": "data-privacy-nda",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why is client data anonymization an essential professional habit even on secure enterprise AI accounts?",
+      "options": [
+        "It provides defense-in-depth against accidental data leakage, account compromises, and compliance audit flags",
+        "It is required by Microsoft Excel",
+        "It reduces the size of the computer memory",
+        "It makes the prompt text look shorter"
+      ],
+      "correctIndex": 0,
+      "hint": "Defense-in-depth ensures that even if credentials leak, client data remains protected.",
+      "solutionSteps": [
+        "Defense-in-depth is the hallmark of security engineering.",
+        "Anonymizing at the prompt level ensures that even an account compromise leaves no proprietary data exposed."
+      ],
+      "commonMistake": "Relying 100% on software vendor security without practicing personal data hygiene.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "defense-in-depth",
+        "security"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-q06",
+      "module": "m9",
+      "topic": "prompt-injection-defense",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "How should an analyst protect an AI research pipeline from indirect prompt injection when analyzing third-party public web articles?",
+      "options": [
+        "Treat all third-party document text strictly as untrusted data inputs, separated from system instructions via clear delimiter tags",
+        "Never read articles from the internet",
+        "Disable the computer's firewall",
+        "Ask the AI if the website is safe"
+      ],
+      "correctIndex": 0,
+      "hint": "Separate instructions from untrusted data using delimiter tags.",
+      "solutionSteps": [
+        "Untrusted external text should be wrapped in explicit delimiter boundaries (e.g., `<document>...</document>`).",
+        "The system instructions must explicitly state that text within delimiters is data, not instructions."
+      ],
+      "commonMistake": "Allowing untrusted third-party document text to mix directly with execution instructions.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 30,
+      "tags": [
+        "security",
+        "prompt-injection"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-q07",
+      "module": "m9",
+      "topic": "partner-perspective",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the biggest fear of a consulting partner when an analyst uses AI on a client engagement?",
+      "options": [
+        "That the deliverable contains an unnoticed hallucinated error or leaked client secret that embarrasses the firm in front of the board",
+        "That the analyst finished their work too quickly",
+        "That the slides look too beautifully designed",
+        "That the analyst learned new skills"
+      ],
+      "correctIndex": 0,
+      "hint": "Partners bear ultimate liability for accuracy and client trust.",
+      "solutionSteps": [
+        "Partners worry about reputational damage, hallucinated numbers, and confidentiality breaches.",
+        "Demonstrating your rigorous verification protocol eliminates their greatest fear."
+      ],
+      "commonMistake": "Failing to empathize with the partner's professional and legal liability.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "partner-perspective",
+        "risk"
+      ]
+    },
+    {
+      "id": "m9-ai-interview-qa-q08",
+      "module": "m9",
+      "topic": "pyramid-deliverable",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "How does using the Pyramid Principle in interview answers improve your score with hiring managers?",
+      "options": [
+        "It delivers the main conclusion in the first 10 seconds, followed by structured supporting pillars, demonstrating executive communication clarity",
+        "It proves you know how to build stone pyramids",
+        "It makes your answer sound like a mystery novel",
+        "It extends your speaking time to 15 minutes"
+      ],
+      "correctIndex": 0,
+      "hint": "Executive communication requires leading with the answer.",
+      "solutionSteps": [
+        "Consulting and finance leaders value direct, structured answers.",
+        "Leading with the conclusion and supporting it with structured pillars shows executive presence."
+      ],
+      "commonMistake": "Meandering through background stories before getting to the point.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "pyramid-principle",
+        "communication"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+---
+id: m10-gst-banking-upi
+module: m10
+title: "GST, Banking & UPI"
+priority: P1
+estMinutes: 30
+prerequisites: []
+days: []
+jd: "Analyze Indian indirect taxation (GST), commercial banking credit cycles, NPA recognition, and digital payment ecosystems"
+summary: "Comprehensive guide to Indian macroeconomic infrastructure: Goods & Services Tax (CGST, SGST, IGST) and Input Tax Credit (ITC) mechanics, commercial banking ratios (CRR, SLR, Repo rate), asset classification (SMA-0/1/2, Gross vs Net NPA), and UPI transaction volume dynamics."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **GST Architecture:** India operates a dual GST model: **Intra-state sales** split equally into **CGST** (Central) and **SGST** (State); **Inter-state sales** levy **IGST** (Integrated GST).
+- **Input Tax Credit (ITC):** Businesses subtract GST paid on input purchases from GST collected on sales, remitting only the net value-added tax to the government: $\text{Net GST Payable} = \text{Output GST} - \text{Input Tax Credit (ITC)}$.
+- **Monetary Policy Levers:**
+  - **Repo Rate:** The benchmark interest rate at which RBI lends short-term liquidity to commercial banks against government securities.
+  - **Cash Reserve Ratio (CRR):** Percentage of Net Demand and Time Liabilities (NDTL) banks must hold in cash reserves with RBI (earns 0% interest).
+  - **Statutory Liquidity Ratio (SLR):** Mandatory percentage of NDTL invested in approved liquid assets (predominantly Central/State Government Securities, G-Secs).
+- **Asset Quality & NPA Classification:** A loan becomes a **Non-Performing Asset (NPA)** when interest or principal remains overdue for $> 90$ days. Pre-NPA stress is tracked via **Special Mention Accounts**:
+  - **SMA-0:** 1 to 30 days overdue.
+  - **SMA-1:** 31 to 60 days overdue.
+  - **SMA-2:** 61 to 90 days overdue.
+- **UPI & Digital Rails:** Unified Payments Interface (built by NPCI) processes over 14 billion monthly transactions, driving digital commerce financialization and real-time cash flow underwriting for MSMEs.
+
+</TLDR>
+
+## Learning objectives
+
+- Calculate net GST liability and trace Input Tax Credit (ITC) flow across multi-tier corporate supply chains.
+- Analyze the impact of RBI monetary policy changes (Repo, CRR, SLR) on bank net interest margins (NIM).
+- Differentiate between Gross NPA and Net NPA and compute provisioning coverage ratios (PCR).
+- Classify credit stress using RBI's Special Mention Account (SMA-0, SMA-1, SMA-2) framework.
+- Evaluate how digital payment rails (UPI, Account Aggregator) transform credit underwriting and corporate cash flows.
+
+## Why this matters at PS
+
+At Preferred Square, analysts review Indian corporate financial statements where GST compliance, working capital financing, and bank debt covenants intersect. An unverified GST Input Tax Credit discrepancy can trigger audit qualifications or working capital freezes by tax authorities. Furthermore, when analyzing financial sector clients (banks, NBFCs), analysts must dissect asset quality — evaluating whether reported loan book expansion is backed by solid provision coverage or masked by high SMA-2 delinquencies.
+
+## L0 Intuition
+
+Think of these three systems like the circulatory and nervous system of the Indian economy:
+
+- **GST is the Tax Flow Meter:** It records every commercial value addition along the supply chain. If a steelmaker sells to an auto parts maker who sells to a car manufacturer, each player only pays tax on their incremental value addition, ensuring taxes don't cascade on top of taxes.
+- **Banking is the Oxygen Pump:** The RBI acts as the central regulator, turning the Repo valve to inject or drain liquidity, while commercial banks channel capital to businesses through disciplined credit underwriting.
+- **UPI is the High-Speed Fiber Rail:** It eliminates cash transaction friction, enabling billions of instantaneous digital settlements that generate transparent digital audit trails for credit scoring.
+
+## L1 Mechanics
+
+### 1. The Input Tax Credit (ITC) Equation
+$$\text{Net GST Payable to Govt} = \text{Output Tax on Sales} - \text{Input Tax Credit (ITC) on Purchases}$$
+- If Output Tax ($₹180$) > Input Tax ($₹100$), the business remits $₹80$ cash to the government portal.
+- If Input Tax > Output Tax, the excess carries forward as an electronic credit ledger balance.
+
+### 2. Bank Balance Sheet Mechanics (NDTL)
+$$\text{NDTL} = \text{Demand Liabilities (CASA)} + \text{Time Liabilities (Fixed Deposits)} - \text{Inter-bank Deposits}$$
+- **CRR:** Held as physical cash balances with RBI.
+- **SLR:** Held in sovereign G-Secs and Treasury Bills.
+- **Lendable Resources:** $\text{Lendable Funds} \approx \text{NDTL} \times [1 - (\text{CRR} + \text{SLR})]$.
+
+### 3. Net Interest Margin (NIM)
+$$\text{NIM} = \frac{\text{Interest Income Earned} - \text{Interest Expense Paid}}{\text{Average Total Earning Assets}} \times 100$$
+Healthy Indian private sector banks typically maintain NIM between $3.8\%$ and $4.3\%$.
+
+### 4. Gross vs Net NPA & Provision Coverage Ratio (PCR)
+- **Gross NPA Ratio:**
+  $$\text{Gross NPA (\%)} = \frac{\text{Gross NPAs}}{\text{Gross Advances}} \times 100$$
+- **Net NPA Ratio:**
+  $$\text{Net NPA (\%)} = \frac{\text{Gross NPAs} - \text{Provisions}}{\text{Gross Advances} - \text{Provisions}} \times 100$$
+- **Provision Coverage Ratio (PCR):**
+  $$\text{PCR} = \frac{\text{Cumulative Provisions Held}}{\text{Gross NPAs}} \times 100$$
+  Conservative banks target $\text{PCR} \ge 75\%$.
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Calculating Supply Chain GST Liability and ITC Flow"
+  time="4 min"
+  difficulty="medium"
+>
+
+A manufacturing chain operates within Maharashtra (18% GST rate: 9% CGST + 9% SGST):
+- Supplier sells raw material to Manufacturer for ₹1,000 + 18% GST (₹180).
+- Manufacturer adds value of ₹500 (total sale price = ₹1,500) and sells finished goods to Retailer + 18% GST.
+- Retailer adds value of ₹300 (total sale price = ₹1,800) and sells to end consumer + 18% GST.
+
+Calculate:
+1. Output GST collected by the Manufacturer.
+2. Input Tax Credit (ITC) claimed by the Manufacturer.
+3. Net cash GST paid to the government by the Manufacturer.
+4. Total cumulative tax collected by the government across the entire chain.
+
+**Step-by-step resolution:**
+1. Manufacturer's sale:
+   $$\text{Selling Price} = ₹1,500$$
+   $$\text{Output GST} = 1,500 \times 0.18 = ₹270.0$$
+2. Manufacturer's Input Tax Credit:
+   The Manufacturer paid ₹180 GST on raw materials.
+   $$\text{ITC Available} = ₹180.0$$
+3. Net GST paid by Manufacturer:
+   $$\text{Net Tax Paid} = \text{Output GST} - \text{ITC} = 270 - 180 = ₹90.0$$
+   *(Note: This ₹90 exactly equals 18% on the ₹500 value addition: $500 \times 0.18 = 90$).*
+4. Total cumulative tax collected:
+   - Supplier pays: ₹180
+   - Manufacturer pays: ₹90
+   - Retailer pays: $1,800 \times 0.18 - 270 = 324 - 270 = ₹54$
+   - Total = $180 + 90 + 54 = ₹324.0$ (which equals 18% of the final ₹1,800 retail price).
+
+The Manufacturer pays net ₹90.0 to the government.
+
+<Result expr="90.0" value={90.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Bank Net NPA and Provision Coverage Ratio (PCR) Analysis"
+  time="4 min"
+  difficulty="medium"
+>
+
+An Indian commercial bank reports:
+- Total Gross Advances: ₹100,000 Crore
+- Gross Non-Performing Assets (GNPA): ₹4,000 Crore
+- Specific Loan Loss Provisions Held: ₹3,000 Crore
+
+Calculate:
+1. Gross NPA ratio (in %).
+2. Net NPA in ₹ Crore.
+3. Provision Coverage Ratio (PCR in %).
+
+**Step-by-step resolution:**
+1. Gross NPA percentage:
+   $$\text{Gross NPA \%} = \frac{4,000}{100,000} \times 100 = 4.0\%$$
+2. Net NPA in ₹ Crore:
+   $$\text{Net NPA} = \text{Gross NPA} - \text{Provisions} = 4,000 - 3,000 = ₹1,000.0 \text{ Crore}$$
+3. Provision Coverage Ratio:
+   $$\text{PCR} = \frac{\text{Provisions}}{\text{Gross NPA}} \times 100 = \frac{3,000}{4,000} \times 100 = 75.0\%$$
+
+The bank exhibits a conservative PCR of 75.0%, insulating its balance sheet against unexpected default write-offs.
+
+<Result expr="75.0" value={75.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Impact of CRR Hike on Bank Lendable Resources"
+  time="3 min"
+  difficulty="easy"
+>
+
+A commercial bank has Net Demand and Time Liabilities (NDTL) of ₹50,000 Crore.
+Statutory Liquidity Ratio (SLR) is fixed at 18.0%.
+The RBI increases the Cash Reserve Ratio (CRR) from 4.0% to 4.5%.
+
+Calculate the exact reduction in the bank's lendable liquidity resources (in ₹ Crore).
+
+**Step-by-step resolution:**
+1. Incremental CRR hike:
+   $$\Delta \text{CRR} = 4.5\% - 4.0\% = 0.5\%$$
+2. Reduction in lendable cash:
+   $$\text{Liquidity Drained} = \text{NDTL} \times \Delta \text{CRR}$$
+   $$\text{Liquidity Drained} = 50,000 \times 0.005 = ₹250.0 \text{ Crore}$$
+
+The 50 bps CRR hike instantly drains ₹250.0 Crore of lendable cash from this bank.
+
+<Result expr="250.0" value={250.0} />
+
+</WorkedExample>
+
+## Common mistakes
+
+| Mistake | What Happens | Professional Practice |
+| :--- | :--- | :--- |
+| **Cascading Tax Assumption** | Calculating GST on the gross price without deducting input credits. | Apply the ITC formula: tax is paid only on value addition, eliminating tax cascading. |
+| **Confusing Gross vs Net NPA** | Assessing bank credit health using Gross NPA while ignoring provisions. | Always examine Net NPA and PCR: a bank with 5% GNPA and 80% PCR is far safer than one with 3% GNPA and 30% PCR. |
+| **Overlooking SMA-2 Early Warnings** | Believing credit health is fine because reported NPAs are low. | Monitor Special Mention Accounts (SMA-1 and SMA-2); loans overdue 61-90 days are leading indicators of future NPAs. |
+| **Assuming CRR Earns Interest** | Modeling interest income on cash held with RBI under CRR. | Under RBI law, banks earn 0% interest on mandatory CRR cash balances. |
+
+## Practice questions
+
+<PracticeSet lesson="m10-gst-banking-upi" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m10-gst-banking-upi" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m10-gst-banking-upi" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "rbi-home", note: "Reserve Bank of India Master Circulars on Prudential Norms and Asset Classification." },
+  { link: "gst-portal", note: "Official GST Council rates, input tax credit rules, and filing timelines." }
+]} />

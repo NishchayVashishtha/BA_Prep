@@ -1,0 +1,70 @@
+{
+  "lesson": "m9-ai-interview-qa",
+  "module": "m9",
+  "cards": [
+    {
+      "id": "m9-ai-interview-qa-f01",
+      "topic": "interview-pitch",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the 30-second AI pitch for financial analysts?",
+      "back": "I use AI as a research accelerator for parsing transcripts and drafting qualitative synthesis, but I maintain 100% personal ownership of every number in Excel and verify every fact against primary filings."
+    },
+    {
+      "id": "m9-ai-interview-qa-f02",
+      "topic": "rtcf-framework",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What does RTCF stand for in prompt engineering?",
+      "back": "Role, Task, Constraints, Format. A framework for building deterministic, professional prompts."
+    },
+    {
+      "id": "m9-ai-interview-qa-f03",
+      "topic": "few-shot-prompting",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is Few-Shot Prompting?",
+      "back": "Providing 2-3 exemplar input-output pairs inside the prompt to anchor the expected domain tone, depth, and output structure."
+    },
+    {
+      "id": "m9-ai-interview-qa-f04",
+      "topic": "chain-of-thought",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is Chain-of-Thought (CoT) prompting?",
+      "back": "Instructing the model to articulate intermediate reasoning steps ('think step by step') before outputting the final conclusion."
+    },
+    {
+      "id": "m9-ai-interview-qa-f05",
+      "topic": "division-of-labor",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the ideal division of labor between AI, Excel, and Analyst?",
+      "back": "AI extracts and drafts text; Excel computes formulas and sensitivity; Analyst verifies facts and owns the strategic client narrative."
+    },
+    {
+      "id": "m9-ai-interview-qa-f06",
+      "topic": "addressing-hallucinations",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How do you answer: 'Doesn't AI hallucinate numbers?'",
+      "back": "Agree that LLMs lack arithmetic registers, which is why you never use AI for math. Build all models in Excel and audit every source filing."
+    },
+    {
+      "id": "m9-ai-interview-qa-f07",
+      "topic": "system-prompt-purpose",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the purpose of a System Prompt in API workflows?",
+      "back": "Sets persistent top-level rules, behavioral constraints, and domain boundaries across all user interactions."
+    },
+    {
+      "id": "m9-ai-interview-qa-f08",
+      "topic": "partner-fear",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is a senior partner's main fear regarding junior AI usage?",
+      "back": "Unnoticed hallucinated numbers or leaked client confidentiality embarrassing the firm. Address this with your verification protocol."
+    }
+  ]
+}

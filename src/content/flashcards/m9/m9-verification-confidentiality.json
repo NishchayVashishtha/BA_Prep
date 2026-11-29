@@ -1,0 +1,70 @@
+{
+  "lesson": "m9-verification-confidentiality",
+  "module": "m9",
+  "cards": [
+    {
+      "id": "m9-verification-confidentiality-f01",
+      "topic": "confidentiality-rule",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the golden rule of confidentiality with LLMs?",
+      "back": "Never paste unredacted client financial records, private deal terms, or PII into public AI models."
+    },
+    {
+      "id": "m9-verification-confidentiality-f02",
+      "topic": "sanitization-steps",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What are the core steps to sanitize proprietary financial data?",
+      "back": "1. Mask company and executive names.\n2. Index absolute financials (Base = 100) or use % margins.\n3. Remove specific plant/location names.\n4. Delete PII."
+    },
+    {
+      "id": "m9-verification-confidentiality-f03",
+      "topic": "hallucination-types",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the difference between intrinsic and extrinsic hallucinations?",
+      "back": "Intrinsic contradicts the supplied context prompt.\nExtrinsic invents ungrounded external facts or citations not present in the source."
+    },
+    {
+      "id": "m9-verification-confidentiality-f04",
+      "topic": "deterministic-verification",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the 3-Point Verification Checklist?",
+      "back": "1. Trace figures to primary statutory filings (SEBI/SEC).\n2. Re-calculate all formulas in Excel.\n3. Sanity check metrics against historical sector ranges."
+    },
+    {
+      "id": "m9-verification-confidentiality-f05",
+      "topic": "upsi-definition",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is UPSI under SEBI regulations?",
+      "back": "Unpublished Price Sensitive Information: non-public information that could materially impact a listed company's stock price."
+    },
+    {
+      "id": "m9-verification-confidentiality-f06",
+      "topic": "rag-concept",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is Retrieval-Augmented Generation (RAG)?",
+      "back": "Grounding an LLM by feeding it relevant, verified document chunks as context to prevent hallucinated answers."
+    },
+    {
+      "id": "m9-verification-confidentiality-f07",
+      "topic": "arithmetic-weakness",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why do LLMs fail at complex financial math?",
+      "back": "They predict linguistic tokens probabilistically rather than executing deterministic arithmetic operations."
+    },
+    {
+      "id": "m9-verification-confidentiality-f08",
+      "topic": "enterprise-ai-contract",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What makes an enterprise AI contract compliant?",
+      "back": "Zero-data-retention, explicit exclusion from model training, SOC2 compliance, and institutional access control."
+    }
+  ]
+}

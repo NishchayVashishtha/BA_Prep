@@ -1,0 +1,57 @@
+{
+  "lesson": "m10-startups-funding-ma",
+  "module": "m10",
+  "questions": [
+    {
+      "id": "m10-startups-funding-ma-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How does a 1x Non-Participating Liquidation Preference protect a venture capital investor in a down exit versus common equity holders?",
+      "whatInterviewerIsTesting": "Waterfall modeling mechanics, cap table understanding, and investor risk asymmetry.",
+      "modelAnswer": "A 1x Non-Participating Liquidation Preference establishes a downside capital return floor. In an exit, the preference gives the investor the option to choose whichever payout is higher: either getting 100% of their original investment capital returned first, OR converting to common equity and taking their pro-rata ownership percentage. If a VC invests ₹50 Crore for 25% of a company at a ₹200 Crore post-money valuation, and the company later suffers severe headwinds and sells for only ₹80 Crore: under pure common equity, the VC would receive 25% of ₹80 Crore = ₹20 Crore (a ₹30 Crore loss). But with a 1x preference, the VC exercises their liquidation right and takes ₹50 Crore off the top, leaving only ₹30 Crore for the founders and common shareholders. However, if the company sells for ₹500 Crore, the VC converts to common equity because 25% of ₹500 Crore (₹125 Crore) is far higher than the ₹50 Crore preference. It offers downside capital protection without capping upside.",
+      "followUps": [
+        {
+          "q": "What happens in a Participating Preferred structure in that same ₹500 Crore exit?",
+          "a": "In a participating structure, the VC double-dips: takes ₹50 Crore off the top, plus 25% of the remaining ₹450 Crore (₹112.5 Crore), receiving a total of ₹162.5 Crore."
+        }
+      ],
+      "commonMistakes": [
+        "Thinking non-participating means the investor never participates in common equity upside."
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-i02",
+      "category": "case",
+      "priority": "P1",
+      "question": "A founder receives two competing Series A term sheets: Term Sheet A offers ₹40 Crore at ₹160 Crore Pre-Money with a 10% Pre-Money ESOP expansion. Term Sheet B offers ₹40 Crore at ₹180 Crore Pre-Money with a 15% Pre-Money ESOP expansion. Which is better for the founders?",
+      "whatInterviewerIsTesting": "Cap table modeling, effective pre-money dilution calculation, and term sheet evaluation.",
+      "modelAnswer": "To compare them objectively, we must calculate the effective founder ownership percentage after both ESOP creation and investor dilution. Let us model both: In Term Sheet A, the 10% pre-money ESOP leaves founders with 90% of the pre-money equity. The investment of ₹40 Crore on ₹160 Crore pre-money implies a post-money valuation of ₹200 Crore, meaning the new investor takes 40 / 200 = 20.0%. The founders' final post-money stake is 90% * (1 - 0.20) = 72.0%. In Term Sheet B, the headline valuation looks higher (₹180 Crore pre-money), but the 15% pre-money ESOP reduces founder pre-money equity to 85%. The post-money valuation is ₹180 + ₹40 = ₹220 Crore, giving the investor 40 / 220 = 18.18%. The founders' final post-money stake is 85% * (1 - 0.1818) = 69.55%. Despite the lower headline valuation, Term Sheet A is superior because the founders retain 72.0% equity versus only 69.55% in Term Sheet B. Headline pre-money valuations can be an optical illusion if option pool requirements are inflated.",
+      "followUps": [
+        {
+          "q": "What if the company already had an existing 5% unallocated ESOP pool?",
+          "a": "Then Term Sheet A only requires a 5% top-up, which increases the founder ownership gap even further in favor of Term Sheet A."
+        }
+      ],
+      "commonMistakes": [
+        "Selecting Term Sheet B purely because the headline ₹180 Crore valuation is higher."
+      ]
+    },
+    {
+      "id": "m10-startups-funding-ma-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Why did the Competition Commission of India introduce the Deal Value Threshold (DVT), and how does it impact tech startup acquisitions?",
+      "whatInterviewerIsTesting": "Understanding modern antitrust regulations, killer acquisitions, and asset-light tech dynamics.",
+      "modelAnswer": "Historically, CCI merger notification thresholds were based exclusively on book assets and audited annual revenue (turnover). In the digital tech economy, high-growth platforms — such as AI software, social media, or e-commerce startups — often command multi-billion-dollar enterprise valuations despite having virtually zero tangible assets and negligible current revenue because their value resides in user network effects and intellectual property. Under the old rules, large dominant tech incumbents could execute 'killer acquisitions' — acquiring emerging disruptive startups for ₹3,000 Crore to eliminate future competition — without triggering any CCI filing because the target had under ₹350 Crore in book assets. To close this antitrust loophole, the amended Competition Act introduced the Deal Value Threshold: any transaction exceeding ₹2,000 Crore mandates prior CCI notification if the target has substantial business operations in India. This prevents anti-competitive market consolidation in asset-light tech sectors.",
+      "followUps": [
+        {
+          "q": "What defines 'substantial business operations in India' under the DVT rules?",
+          "a": "Having at least 10% of global active users, registered subscribers, or gross merchandise value originating from India."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming antitrust regulations only apply to manufacturing companies with large physical factories."
+      ]
+    }
+  ]
+}

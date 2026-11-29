@@ -1,0 +1,57 @@
+{
+  "lesson": "m10-ipo-process",
+  "module": "m10",
+  "questions": [
+    {
+      "id": "m10-ipo-process-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you evaluate whether an IPO's structure is attractive from a private equity investor's perspective versus a retail investor's perspective?",
+      "whatInterviewerIsTesting": "Understanding capital structure incentives, balance sheet cash vs shareholder exit, and alignment of interest.",
+      "modelAnswer": "I analyze the split between Fresh Issue and Offer for Sale (OFS). A Private Equity sponsor views an IPO primarily as a liquidity exit mechanism; their goal is to maximize OFS volume at premium valuation multiples to lock in fund MoIC and IRR, while retaining a sufficient stake to comply with promoter/pre-IPO lock-in rules (typically 6 months post-listing). Conversely, a retail investor or long-term fundamental analyst wants to see a substantial Fresh Issue component: fresh capital funds greenfield expansion, debt retirement, and R&D, directly expanding future earnings capacity. If an IPO is 100% OFS where the founders and PE investors cash out completely while zero capital enters the operating business, it raises governance red flags regarding whether insiders see limited future upside.",
+      "followUps": [
+        {
+          "q": "Is 100% OFS always bad?",
+          "a": "Not necessarily for asset-light, cash-generative businesses that have zero debt and need no capex (e.g., tech or consulting platforms); but in capital-intensive sectors, high OFS signals opportunistic cashing out."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming OFS proceeds flow into company bank accounts to reduce corporate leverage."
+      ]
+    },
+    {
+      "id": "m10-ipo-process-i02",
+      "category": "case",
+      "priority": "P1",
+      "question": "A newly listed stock surges 40% on Day 1, but drops 25% on Day 31. What market dynamic could explain this cliff?",
+      "whatInterviewerIsTesting": "Market mechanics, institutional lock-in expiries, and liquidity overhang.",
+      "modelAnswer": "This pattern is the classic 'Anchor Lock-In Expiry' cliff. Under SEBI regulations, 50% of the shares allocated to Anchor Investors are locked in for exactly 30 days post-listing. Anchor investors often include momentum hedge funds, mutual funds, or foreign portfolio investors who acquired large allocations at the issue price. When Day 30 passes, a massive supply of freely tradeable shares unlocks on Day 31. If the stock traded at a 40% premium, anchor investors rush to lock in profitable gains, dumping millions of shares into the secondary market. If retail and institutional daily trading volume cannot absorb this institutional block, the stock experiences sharp price compression. At Preferred Square, we model anchor lock-in expiry dates on all IPO monitoring dashboards to anticipate supply overhang.",
+      "followUps": [
+        {
+          "q": "What happens on Day 91?",
+          "a": "The remaining 50% of anchor shares unlock, creating a second potential supply overhang event."
+        }
+      ],
+      "commonMistakes": [
+        "Attributing the Day 31 drop solely to macro earnings news without checking regulatory lock-in schedules."
+      ]
+    },
+    {
+      "id": "m10-ipo-process-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "Walk me through how a book-building process discovers the final cut-off price in an Indian IPO.",
+      "whatInterviewerIsTesting": "Understanding cumulative demand aggregation and clearing price mechanics.",
+      "modelAnswer": "The issuer and merchant bankers establish a price band (e.g., ₹200 to ₹240, where Cap <= 1.20 * Floor). Over the 3-day public bidding period, institutional and retail investors submit bids specifying quantity and bid price (or select 'Cut-off' to bid at whatever final price is chosen). Once the issue closes, the Book Running Lead Manager aggregates all bids into a cumulative demand curve: tallying total shares demanded at ₹240, ₹230, ₹220, down to ₹200. The cut-off price is the highest price at which total cumulative demand equals or exceeds the total number of shares offered. If the issue is heavily oversubscribed, the cut-off price is set at the Cap Price (₹240). All successful bidders pay this cut-off price, and bids below this price are rejected with funds unblocked via ASBA.",
+      "followUps": [
+        {
+          "q": "Can retail investors bid below the Floor Price?",
+          "a": "No, bids outside the designated price band are invalid and automatically rejected by the exchange order book."
+        }
+      ],
+      "commonMistakes": [
+        "Thinking cut-off price is an arithmetic average of all submitted bid prices."
+      ]
+    }
+  ]
+}

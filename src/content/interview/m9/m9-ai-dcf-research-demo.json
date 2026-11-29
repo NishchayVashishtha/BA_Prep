@@ -1,0 +1,57 @@
+{
+  "lesson": "m9-ai-dcf-research-demo",
+  "module": "m9",
+  "questions": [
+    {
+      "id": "m9-ai-dcf-research-demo-i01",
+      "category": "case",
+      "priority": "P1",
+      "question": "Walk me through how you used AI to accelerate a corporate research or financial modeling project from start to finish.",
+      "whatInterviewerIsTesting": "Structured storytelling, real-world analytical maturity, and adherence to professional standards.",
+      "modelAnswer": "I used an AI-accelerated workflow during a commercial due diligence project on an Indian manufacturing firm. The engagement required synthesizing 4 quarterly earnings transcripts, 3 competitor investor presentations, and an industry trade report within 48 hours. Rather than reading sequentially for 8 hours, I built a structured extraction prompt that ingested the transcripts and pulled management guidance on revenue growth, planned capex, raw material inflation, and export demand — demanding exact direct quotes and speaker timestamps for every figure. In 45 minutes, I had a clean comparative matrix of competitor capex plans. I then transferred these verified parameters into an Excel three-statement model to build a 5-year DCF. I used the midpoint of management's guidance for the Base Case and ran sensitivity tables across WACC and terminal growth. Finally, I triangulated the DCF implied EV/EBITDA against public trading comps, presenting the results as a clean Valuation Football Field slide using the Pyramid Principle. The client partner commended the depth of our competitor capex insights.",
+      "followUps": [
+        {
+          "q": "What was the biggest discrepancy you caught during that workflow?",
+          "a": "The AI initially claimed a competitor was cutting capex by 30%, but checking the direct quote revealed the CEO was referring only to one regional subsidiary, while overall corporate capex was expanding."
+        }
+      ],
+      "commonMistakes": [
+        "Describing AI as doing the modeling work rather than highlighting your own Excel construction and verification."
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-i02",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you defend your DCF valuation if an interviewer points out that your DCF implied share price is 25% higher than the current market price?",
+      "whatInterviewerIsTesting": "Understanding market pricing vs intrinsic value, catalyst identification, and margin of safety.",
+      "modelAnswer": "I welcome that observation because an intrinsic DCF is designed to uncover divergences between fundamental cash generation and current market sentiment. If my DCF indicates a 25% premium, I articulate three points: First, I identify the operational catalyst: does my model assume margin expansion from operating leverage that the market currently discounts due to short-term cyclical headwinds? Second, I benchmark implied multiples: if my DCF implies an EV/EBITDA of 12x while peers trade at 14x, the market is currently mispricing the firm below historical peer multiples. Third, I conduct reverse-engineering: I calculate what cost of capital or terminal growth the market is currently pricing into the stock price. This frames the 25% upside not as an aggressive bet, but as a quantified risk-reward thesis backed by operational cash flow drivers.",
+      "followUps": [
+        {
+          "q": "What if your terminal growth rate is 6% in a mature economy?",
+          "a": "A 6% terminal growth rate is unjustifiable if it exceeds long-term GDP growth; I would immediately correct it to 3-4% to ensure macroeconomic realism."
+        }
+      ],
+      "commonMistakes": [
+        "Panicking and assuming your model must be wrong just because it differs from the current market price."
+      ]
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "In what specific modeling steps would you strictly forbid junior analysts from using generative AI?",
+      "whatInterviewerIsTesting": "Risk management, quantitative integrity, and supervisory judgment.",
+      "modelAnswer": "I strictly forbid generative AI in two areas: First, executing formulaic arithmetic calculations — such as debt amortization schedules, working capital roll-forwards, and present value discounting. LLMs predict tokens probabilistically and must never be trusted to compute numbers that belong in audited spreadsheet formulas. Second, handling raw, unredacted client financial statements or non-public transaction data without sanitization. An analyst must never paste target company confidential data into a third-party AI tool. AI is an exceptional tool for summarizing complex qualitative filings and generating draft synthesis slides, but quantitative calculations belong exclusively in Excel, and verification belongs to the analyst.",
+      "followUps": [
+        {
+          "q": "What about using Python inside ChatGPT Advanced Data Analysis?",
+          "a": "Python execution is deterministic, but the analyst must still inspect the executed script to ensure it used the correct financial definitions."
+        }
+      ],
+      "commonMistakes": [
+        "Either banning AI completely out of fear or permitting unchecked AI calculation without safeguards."
+      ]
+    }
+  ]
+}

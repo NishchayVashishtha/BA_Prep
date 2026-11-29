@@ -1,0 +1,57 @@
+{
+  "lesson": "m10-global-macro-ai-finance",
+  "module": "m10",
+  "questions": [
+    {
+      "id": "m10-global-macro-ai-finance-i01",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How does a prolonged 'higher-for-longer' interest rate policy by the US Federal Reserve impact the valuation of Indian equities?",
+      "whatInterviewerIsTesting": "Connecting global macro rates to domestic equity valuation models and discount rates.",
+      "modelAnswer": "A higher-for-longer US Fed rate impacts Indian equity valuations through three interrelated channels: First, Cost of Capital (Discount Rate): US Treasuries at 4.5% establish a high global risk-free floor. To prevent massive capital outflows, Indian sovereign G-Sec yields stay elevated (~7.0-7.3%). In a DCF or CAPM model, a higher risk-free rate directly increases the Weighted Average Cost of Capital (WACC), which depresses the present value of future cash flows, compressing equity valuation multiples. Second, Currency and Import Inflation: elevated US rates strengthen the US Dollar, putting depreciation pressure on the Rupee. A weaker Rupee inflates the landed cost of crude oil and industrial imports, compressing operating margins for domestic manufacturers. Third, Foreign Liquidity: global macro funds reallocate capital away from emerging market equities toward safe, high-yielding dollar cash and short-term US paper, dampening institutional liquidity on Dalal Street.",
+      "followUps": [
+        {
+          "q": "Which sector is insulated from this dynamic?",
+          "a": "Export-oriented IT services and specialized pharmaceutical manufacturers often act as a hedge, as their dollar revenues expand when the rupee weakens."
+        }
+      ],
+      "commonMistakes": [
+        "Failing to link macroeconomic bond yields to the WACC denominator in DCF valuation."
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-i02",
+      "category": "case",
+      "priority": "P1",
+      "question": "Brent crude oil spikes from $75 to $95 per barrel over two weeks. If you are analyzing a portfolio of Indian companies, which sectors do you downgrade and which do you upgrade?",
+      "whatInterviewerIsTesting": "Industry sector sensitivity to macroeconomic input shocks.",
+      "modelAnswer": "An oil spike to $95 represents an immediate input cost shock and consumer wallet drain. I would downgrade three sectors: First, Aviation: Aviation Turbine Fuel (ATF) constitutes 35-40% of operating expenses; airlines cannot immediately pass on a 25% fuel hike without dampening passenger demand. Second, Paints, Adhesives, and Specialty Chemicals: crude derivatives (monomers, solvents, titanium dioxide) represent 50% of raw material costs; margins compress severely with a 1-quarter lag. Third, Tyre Manufacturers: synthetic rubber and carbon black are petroleum derivatives. Conversely, I would upgrade or overweight: Upstream Oil & Gas Producers (e.g., ONGC, Oil India), which realize higher net crude realization per barrel on domestic output; and Oilfield Service Providers. For downstream oil marketing companies (OMCs like IOCL, BPCL), performance depends on retail fuel price deregulation; if the government caps retail petrol prices to curb election inflation, OMCs suffer severe marketing margin losses.",
+      "followUps": [
+        {
+          "q": "What is the secondary impact on consumer discretionary spending?",
+          "a": "Higher retail fuel prices act as a direct tax on household disposable income, reducing discretionary spending on apparel, dining, and electronics."
+        }
+      ],
+      "commonMistakes": [
+        "Assuming downstream oil marketing companies automatically benefit from high crude oil prices."
+      ]
+    },
+    {
+      "id": "m10-global-macro-ai-finance-i03",
+      "category": "technical",
+      "priority": "P1",
+      "question": "How do you explain the growing importance of algorithmic and AI trading in Indian stock markets to a client?",
+      "whatInterviewerIsTesting": "Understanding modern market microstructure, liquidity provision, and co-location.",
+      "modelAnswer": "Algorithmic and High-Frequency Trading (HFT) now accounts for over 50% of daily equity and derivatives turnover on the National Stock Exchange (NSE). In institutional markets, algorithmic trading is not about predicting future stock prices; it is about automated liquidity provision and execution efficiency. Proprietary trading desks co-locate high-speed servers directly inside the exchange data center, using quantitative statistical arbitrage algorithms to capture bid-ask spreads across futures, options, and cash equities in microseconds. For corporate clients and institutional investors, this provides deep, continuous liquidity and significantly narrows bid-ask spreads, drastically reducing the transaction execution costs of buying or selling large blocks of shares. Simultaneously, regulators like SEBI deploy sophisticated machine learning algorithms on the exchange order feed to monitor order-to-trade ratios and detect abusive spoofing patterns in real time.",
+      "followUps": [
+        {
+          "q": "What is co-location?",
+          "a": "Placing trading servers in the exact same physical room as the exchange matching engine to eliminate fiber-optic transit latency."
+        }
+      ],
+      "commonMistakes": [
+        "Describing algorithmic trading as retail day trading using charting indicators."
+      ]
+    }
+  ]
+}

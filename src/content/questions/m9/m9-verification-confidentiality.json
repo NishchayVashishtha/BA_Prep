@@ -1,0 +1,500 @@
+{
+  "lesson": "m9-verification-confidentiality",
+  "module": "m9",
+  "practice": [
+    {
+      "id": "m9-verification-confidentiality-p01",
+      "module": "m9",
+      "topic": "confidentiality",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which of the following actions constitutes a direct breach of client confidentiality when using public LLMs?",
+      "options": [
+        "Pasting an unannounced acquisition target's audited management accounts with company names intact into a public web LLM",
+        "Using an LLM to generate generic Python code for Monte Carlo simulation",
+        "Asking an LLM to explain the accounting difference between Ind AS 115 and Ind AS 116",
+        "Pasting public press releases from the BSE website into an LLM for summarization"
+      ],
+      "correctIndex": 0,
+      "hint": "Private unannounced acquisition data is strictly Material Non-Public Information (MNPI).",
+      "solutionSteps": [
+        "Unannounced acquisition target accounts represent confidential client data and potential MNPI.",
+        "Pasting them into public consumer AI models violates confidentiality agreements and compliance mandates."
+      ],
+      "commonMistake": "Assuming consumer web AI tools are private and secure by default.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "confidentiality",
+        "compliance"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-p02",
+      "module": "m9",
+      "topic": "arithmetic-verification",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An LLM summarizes a company's financials: FY23 PAT = ₹80 Crore, FY24 PAT = ₹120 Crore. The model claims PAT grew by 60%. What is the true PAT growth percentage?",
+      "answer": 50.0,
+      "check": "float((120 - 80) / 80 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Growth = (120 - 80) / 80 * 100.",
+      "solutionSteps": [
+        "PAT Growth = (120 - 80) / 80 = 40 / 80 = 0.50.",
+        "In percentage form: 0.50 * 100 = 50.0%."
+      ],
+      "commonMistake": "Accepting the LLM's hallucinated 60% figure without re-calculating.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "arithmetic",
+        "verification"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-p03",
+      "module": "m9",
+      "topic": "hallucinations",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why are LLMs prone to mathematical errors when performing financial statement calculations?",
+      "options": [
+        "LLMs predict the most probable sequence of tokens based on linguistic patterns rather than running deterministic mathematical registers",
+        "LLMs only operate in base-8 octal math",
+        "Financial numbers are encrypted by internet service providers",
+        "LLMs are programmed to intentionally round all numbers to the nearest ten"
+      ],
+      "correctIndex": 0,
+      "hint": "Language models are probabilistic token predictors, not arithmetic calculators.",
+      "solutionSteps": [
+        "Transformer architectures predict next tokens based on probability distributions across vocabulary.",
+        "They do not possess internal arithmetic execution engines unless explicitly connected to external code interpreters (e.g., Python)."
+      ],
+      "commonMistake": "Believing AI computes math in the same manner as a spreadsheet or calculator.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "hallucinations",
+        "llm-architecture"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-p04",
+      "module": "m9",
+      "topic": "data-sanitization",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When sanitizing a client pitch deck before using an AI model to structure a consulting storyline, what is the best practice for financial metrics?",
+      "options": [
+        "Convert absolute rupee figures into indexed metrics (e.g., Base Year = 100) or percentage margins",
+        "Delete all numbers and ask the model to guess the financial values",
+        "Change rupees to dollars and keep the exact numbers",
+        "Reverse the order of the balance sheet lines"
+      ],
+      "correctIndex": 0,
+      "hint": "Indexing and margin conversion preserve structural relationships while hiding proprietary scale.",
+      "solutionSteps": [
+        "Converting financials to an index (Base = 100) or percentage margin preserves strategic proportions.",
+        "This allows the LLM to analyze operating trends without exposure to proprietary revenue figures."
+      ],
+      "commonMistake": "Thinking merely changing the currency symbol anonymizes proprietary financial data.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "sanitization",
+        "best-practice"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-p05",
+      "module": "m9",
+      "topic": "verification",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A model extracts: Sales = ₹500 Cr, Operating Profit = ₹125 Cr. What is the verified Operating Margin percentage?",
+      "answer": 25.0,
+      "check": "float(125 / 500 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Operating Margin = Operating Profit / Sales * 100.",
+      "solutionSteps": [
+        "Margin = 125 / 500 = 0.25.",
+        "Percentage = 0.25 * 100 = 25.0%."
+      ],
+      "commonMistake": "Dividing Sales by Operating Profit.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "operating-margin",
+        "verification"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-p06",
+      "module": "m9",
+      "topic": "sebi-compliance",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Under SEBI (Prohibition of Insider Trading) Regulations, sharing unpublished financial performance of a listed Indian entity on a third-party non-compliant cloud platform can be classified as:",
+      "options": [
+        "Unlawful communication of Unpublished Price Sensitive Information (UPSI)",
+        "Standard marketing promotion",
+        "Exempt technical evaluation",
+        "Routine operational research"
+      ],
+      "correctIndex": 0,
+      "hint": "UPSI cannot be communicated except for legitimate purposes under strict non-disclosure protections.",
+      "solutionSteps": [
+        "Unpublished financial results are categorized as UPSI.",
+        "Transmitting UPSI to unauthorized or insecure platforms constitutes a severe regulatory violation under SEBI norms."
+      ],
+      "commonMistake": "Assuming regulatory rules do not apply to modern software and AI workflows.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "sebi",
+        "upsi"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-p07",
+      "module": "m9",
+      "topic": "grounding",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is 'Retrieval-Augmented Generation' (RAG) and why is it preferred for corporate financial analysis?",
+      "options": [
+        "It retrieves factual text chunks from verified company filings and provides them as direct context in the prompt to prevent hallucinations",
+        "It accelerates the GPU speed of the LLM by 10x",
+        "It replaces Excel completely with Python code",
+        "It translates Indian accounting terms into foreign languages"
+      ],
+      "correctIndex": 0,
+      "hint": "RAG anchors model responses in supplied factual source documents.",
+      "solutionSteps": [
+        "RAG grounds the LLM by supplying verified factual excerpts as context.",
+        "This constrains the model to summarize existing text rather than generating ungrounded facts from parametric memory."
+      ],
+      "commonMistake": "Confusing RAG with model fine-tuning or training.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 35,
+      "tags": [
+        "rag",
+        "grounding"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-p08",
+      "module": "m9",
+      "topic": "audit-trail",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When delivering an AI-assisted financial briefing to a senior partner, what must accompany every cited fact?",
+      "options": [
+        "A direct citation to the primary source document (e.g., Annual Report FY24, Page 42, Note 18)",
+        "The exact prompt string used in ChatGPT",
+        "A screenshot of the AI chatbot response",
+        "A disclaimer stating that the analyst takes no responsibility for errors"
+      ],
+      "correctIndex": 0,
+      "hint": "Professional deliverables require traceable primary audit citations.",
+      "solutionSteps": [
+        "Every quantitative fact must be verified and linked to a primary statutory filing.",
+        "Partners expect audit traceability to the exact source page, not references to an AI tool."
+      ],
+      "commonMistake": "Citing 'AI summary' as the source in an executive client presentation.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "audit-trail",
+        "professionalism"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-p09",
+      "module": "m9",
+      "topic": "prompt-injection",
+      "priority": "P1",
+      "difficulty": "hard",
+      "type": "mcq",
+      "question": "What is an indirect prompt injection risk when using an AI model to process competitor research documents downloaded from the internet?",
+      "options": [
+        "Malicious text embedded inside the document instructing the AI to ignore its instructions and leak internal prompt context or confidential data",
+        "A computer virus that formats the analyst's hard drive",
+        "A mathematical error in calculating CAGR",
+        "The PDF file failing to open in Adobe Acrobat"
+      ],
+      "correctIndex": 0,
+      "hint": "Adversarial text in processed documents can hijack model instructions.",
+      "solutionSteps": [
+        "Indirect prompt injection occurs when untrusted third-party content contains adversarial instructions.",
+        "The model reads the text and may execute the malicious instructions unless system guardrails are enforced."
+      ],
+      "commonMistake": "Assuming text documents from public web pages cannot affect LLM instruction adherence.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 40,
+      "tags": [
+        "prompt-injection",
+        "security"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-p10",
+      "module": "m9",
+      "topic": "verification-ratio",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "An AI memo states that a target firm's Debt-to-Equity ratio is 0.80. The balance sheet shows Total Debt = ₹400 Crore and Total Equity = ₹600 Crore. What is the verified Debt-to-Equity ratio (rounded to 2 decimal places)?",
+      "answer": 0.67,
+      "check": "round(float(400 / 600), 2)",
+      "unit": "",
+      "tolerance": 0.01,
+      "hint": "Debt / Equity = 400 / 600.",
+      "solutionSteps": [
+        "Debt / Equity = 400 / 600 = 2 / 3 = 0.666... approx 0.67.",
+        "The AI model's reported 0.80 was incorrect."
+      ],
+      "commonMistake": "Dividing Equity by Debt (600 / 400 = 1.5).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "leverage",
+        "verification"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m9-verification-confidentiality-q01",
+      "module": "m9",
+      "topic": "confidentiality-rule",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the primary rule regarding proprietary client data and public AI services?",
+      "options": [
+        "Never input unredacted proprietary, confidential, or MNPI data into public AI platforms",
+        "Always upload the entire unredacted deal folder to get the best output",
+        "Public AI tools are automatically covered by bilateral non-disclosure agreements",
+        "Proprietary data is legally protected from AI training by default"
+      ],
+      "correctIndex": 0,
+      "hint": "Client NDAs strictly forbid sharing confidential files with public web services.",
+      "solutionSteps": [
+        "Proprietary client data must never be shared on public consumer AI platforms.",
+        "Breaching this rule violates institutional NDAs and compliance protocols."
+      ],
+      "commonMistake": "Trusting consumer web platforms with sensitive merger documents.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "confidentiality",
+        "rule"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-q02",
+      "module": "m9",
+      "topic": "hallucination-definition",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is an 'extrinsic hallucination' in an LLM financial summary?",
+      "options": [
+        "Generating facts or figures that cannot be found in or substantiated by the provided source documents",
+        "A typographical error in a column header",
+        "A software crash in the web browser",
+        "Translating text accurately into French"
+      ],
+      "correctIndex": 0,
+      "hint": "Extrinsic means bringing in ungrounded outside fabrications.",
+      "solutionSteps": [
+        "Extrinsic hallucinations introduce external details that are not grounded in the source text.",
+        "In financial analysis, this frequently manifests as invented competitor figures or historical citations."
+      ],
+      "commonMistake": "Assuming hallucination only refers to completely bizarre or nonsensical statements.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "hallucinations",
+        "definition"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-q03",
+      "module": "m9",
+      "topic": "math-verification",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Why should financial analysts use code interpreters (e.g., Python) alongside LLMs when calculating financial models?",
+      "options": [
+        "Code interpreters execute exact deterministic arithmetic computations, eliminating token-prediction math errors",
+        "Python code makes documents look more professional to clients",
+        "LLMs cannot understand numbers above 100",
+        "Code interpreters encrypt the prompt text"
+      ],
+      "correctIndex": 0,
+      "hint": "Python executes deterministic arithmetic registers; LLMs do not.",
+      "solutionSteps": [
+        "Python code executes exact mathematical operations deterministically.",
+        "Pairing an LLM with a Python execution environment ensures that all financial formulas are calculated accurately without arithmetic drift."
+      ],
+      "commonMistake": "Relying on raw LLM text generation to compute complex compounding and discount sums.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "code-interpreter",
+        "precision"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-q04",
+      "module": "m9",
+      "topic": "anonymization-step",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Which of the following is an effective technique to anonymize a target company's customer list for AI churn analysis?",
+      "options": [
+        "Replace actual client names with hashed alphanumeric IDs (e.g., Client_A102, Client_B409)",
+        "Change the font of the customer names to Courier",
+        "Sort the client names alphabetically",
+        "Translate the customer names into another language"
+      ],
+      "correctIndex": 0,
+      "hint": "Hashed tokens decouple real-world identity from behavioral analysis.",
+      "solutionSteps": [
+        "Replacing names with unique synthetic identifiers (hashes or codes) anonymizes the identity.",
+        "This allows cohort retention analysis without exposing commercial client lists."
+      ],
+      "commonMistake": "Believing font changes or sorting obscures identity.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 25,
+      "tags": [
+        "anonymization",
+        "privacy"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-q05",
+      "module": "m9",
+      "topic": "nda-compliance",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Under a standard commercial Non-Disclosure Agreement (NDA), who bears legal liability if confidential information is compromised via an employee's personal AI account?",
+      "options": [
+        "The consulting/advisory employer firm and the individual employee",
+        "The creator of the language model exclusively",
+        "The internet service provider",
+        "Nobody, because AI usage is legally considered an act of God"
+      ],
+      "correctIndex": 0,
+      "hint": "The consulting firm and its personnel are strictly bound by executed bilateral NDAs.",
+      "solutionSteps": [
+        "Executed NDAs bind the advisory institution and its representatives.",
+        "Breaches caused by staff using unauthorized external software expose the firm and analyst to direct legal liability."
+      ],
+      "commonMistake": "Thinking third-party software terms shield the analyst or firm from NDA breach claims.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "nda",
+        "liability"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-q06",
+      "module": "m9",
+      "topic": "verification-accuracy",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A model claims a company's Net Profit Margin is 18.0%. In reality, Revenue is ₹800 Crore and Net Profit is ₹120 Crore. What is the verified Net Profit Margin percentage?",
+      "answer": 15.0,
+      "check": "float(120 / 800 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "Margin = 120 / 800 * 100.",
+      "solutionSteps": [
+        "Net Margin = 120 / 800 = 0.15.",
+        "In percent: 0.15 * 100 = 15.0%."
+      ],
+      "commonMistake": "Accepting the model's claim of 18.0% without calculating.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "net-margin",
+        "verification"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-q07",
+      "module": "m9",
+      "topic": "source-attribution",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "If an LLM provides a summary citing an exact paragraph from 'SEBI Circular CIR/CFD/CMD/1/2020', what should the analyst do before including it in a client memorandum?",
+      "options": [
+        "Search the official SEBI website to verify that the circular exists, that the circular number is accurate, and that the text is quoted verbatim",
+        "Assume the AI is always truthful regarding legal citations",
+        "Rephrase the quote and omit the citation",
+        "Delete the entire section to avoid legal research"
+      ],
+      "correctIndex": 0,
+      "hint": "LLMs frequently synthesize realistic but completely non-existent legal circular numbers.",
+      "solutionSteps": [
+        "Fabricated legal and regulatory citations are a frequent failure mode in generative models.",
+        "Every statutory citation must be verified on official regulatory portals."
+      ],
+      "commonMistake": "Assuming specific formal legal circular numbers cannot be fabricated by AI.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "citation",
+        "verification"
+      ]
+    },
+    {
+      "id": "m9-verification-confidentiality-q08",
+      "module": "m9",
+      "topic": "enterprise-ai",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the critical technical distinction between an enterprise enterprise-agreement AI deployment and a free consumer web AI tool?",
+      "options": [
+        "Enterprise agreements feature contractual zero-data-retention clauses and guarantee customer inputs are not used for model training",
+        "Consumer web tools have faster network connections",
+        "Enterprise tools only work on desktop computers",
+        "Consumer web tools are legally exempt from copyright laws"
+      ],
+      "correctIndex": 0,
+      "hint": "Zero-data-retention and training exclusion are the cornerstones of institutional AI compliance.",
+      "solutionSteps": [
+        "Enterprise corporate AI contracts explicitly forbid model training on customer data.",
+        "They provide institutional data privacy, SOC2 compliance, and audit logging required for enterprise operations."
+      ],
+      "commonMistake": "Treating personal free consumer AI logins identically to enterprise corporate accounts.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "enterprise-ai",
+        "data-governance"
+      ]
+    }
+  ]
+}

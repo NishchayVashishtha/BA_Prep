@@ -1,0 +1,70 @@
+{
+  "lesson": "m9-ai-dcf-research-demo",
+  "module": "m9",
+  "cards": [
+    {
+      "id": "m9-ai-dcf-research-demo-f01",
+      "topic": "workflow-pipeline",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the 4-stage AI financial valuation pipeline?",
+      "back": "1. Ingest unstructured filings/transcripts.\n2. Extract structured guidance via constrained prompts.\n3. Model deterministic DCF drivers in Excel.\n4. Triangulate against peer trading multiples."
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-f02",
+      "topic": "guidance-extraction-prompt",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What must a guidance extraction prompt demand?",
+      "back": "A structured table with: Metric, Guidance Range, Time Horizon, Direct Quote, and Page/Speaker citation."
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-f03",
+      "topic": "terminal-capex",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What is the steady-state assumption for Capex in terminal DCF years?",
+      "back": "Capex converges toward Depreciation (adjusted for inflation) as the business transitions to maintenance mode."
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-f04",
+      "topic": "equity-value-bridge",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "What is the formula to bridge Enterprise Value to Equity Value?",
+      "back": "Equity Value = Enterprise Value - Total Debt + Cash & Equivalents - Minority Interest - Preferred Stock."
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-f05",
+      "topic": "valuation-triangulation",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "Why must a DCF be triangulated against trading multiples?",
+      "back": "DCF models are sensitive to terminal growth and WACC; trading multiples provide market-grounded sanity checks."
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-f06",
+      "topic": "pyramid-deliverables",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "How do you present AI-synthesized research to partners?",
+      "back": "Use the Pyramid Principle: lead with the core investment takeaway, supported by 3 structured quantitative proof pillars."
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-f07",
+      "topic": "nwc-cash-flow",
+      "deck": "formula",
+      "priority": "P1",
+      "front": "How does an increase in Net Working Capital affect Free Cash Flow?",
+      "back": "An increase in NWC is a cash OUTFLOW (subtract from cash flow: FCF = CFO - Capex - Delta NWC)."
+    },
+    {
+      "id": "m9-ai-dcf-research-demo-f08",
+      "topic": "football-field-chart",
+      "deck": "concept",
+      "priority": "P1",
+      "front": "What does a Valuation Football Field chart display?",
+      "back": "Horizontal bar chart showing valuation ranges across DCF, Trading Comps, Precedent M&A, and 52-week trading bands."
+    }
+  ]
+}

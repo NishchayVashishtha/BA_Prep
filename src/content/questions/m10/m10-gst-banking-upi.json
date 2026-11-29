@@ -1,0 +1,493 @@
+{
+  "lesson": "m10-gst-banking-upi",
+  "module": "m10",
+  "practice": [
+    {
+      "id": "m10-gst-banking-upi-p01",
+      "module": "m10",
+      "topic": "gst-split",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When a software consultancy in Bangalore provides services to a client located in Bangalore at an 18% GST rate, how is the tax revenue split?",
+      "options": [
+        "9% CGST (Central Government) and 9% SGST (Karnataka State Government)",
+        "18% IGST to the Central Government exclusively",
+        "18% SGST to Karnataka Government exclusively",
+        "10% CGST and 8% SGST"
+      ],
+      "correctIndex": 0,
+      "hint": "Intra-state transactions split 50/50 into CGST and SGST.",
+      "solutionSteps": [
+        "Intra-state sales (within Karnataka) attract CGST and SGST in equal 50/50 proportion.",
+        "An 18% headline rate splits into 9% CGST and 9% SGST."
+      ],
+      "commonMistake": "Applying IGST to intra-state transactions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "gst",
+        "tax-split"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-p02",
+      "module": "m10",
+      "topic": "itc-calculation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A trading firm collects ₹45 Lakh in Output GST on sales. During the same tax period, it paid ₹32 Lakh in GST on input purchases. What is its net cash GST liability payable to the government (in ₹ Lakh)?",
+      "answer": 13.0,
+      "check": "float(45 - 32)",
+      "unit": "₹ Lakh",
+      "tolerance": 0.01,
+      "hint": "Net GST = Output GST - Input Tax Credit.",
+      "solutionSteps": [
+        "Net Tax Payable = Output GST - Input Tax Credit (ITC).",
+        "Net Tax = 45 - 32 = ₹13.0 Lakh."
+      ],
+      "commonMistake": "Adding output and input taxes together.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "itc",
+        "gst"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-p03",
+      "module": "m10",
+      "topic": "npa-definition",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "Under standard RBI prudential norms, after how many days of continuous interest or principal overdue does a commercial loan classify as a Non-Performing Asset (NPA)?",
+      "answer": 90.0,
+      "check": "float(90)",
+      "unit": "days",
+      "tolerance": 0.01,
+      "hint": "The standard regulatory threshold is 90 days.",
+      "solutionSteps": [
+        "Under RBI master directions, an asset is classified as NPA if interest or principal installment remains overdue for more than 90 days.",
+        "Prior to 90 days, the loan is tracked under SMA-0, SMA-1, or SMA-2."
+      ],
+      "commonMistake": "Confusing 90 days (NPA) with 60 days (SMA-2).",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "npa",
+        "rbi-norms"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-p04",
+      "module": "m10",
+      "topic": "sma-classification",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "If a corporate borrower's term loan installment is 68 days overdue, into which RBI Special Mention Account category does it fall?",
+      "options": [
+        "SMA-2 (61 to 90 days overdue)",
+        "SMA-1 (31 to 60 days overdue)",
+        "SMA-0 (1 to 30 days overdue)",
+        "Substandard NPA"
+      ],
+      "correctIndex": 0,
+      "hint": "SMA-0: 1-30 days; SMA-1: 31-60 days; SMA-2: 61-90 days.",
+      "solutionSteps": [
+        "SMA-0 covers 1-30 days overdue.",
+        "SMA-1 covers 31-60 days overdue.",
+        "SMA-2 covers 61-90 days overdue. At 68 days, the loan is in SMA-2."
+      ],
+      "commonMistake": "Classifying 68 days as an NPA before reaching the 90-day threshold.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "sma",
+        "asset-quality"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-p05",
+      "module": "m10",
+      "topic": "pcr-calculation",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "A bank has Gross NPAs of ₹6,000 Crore and holds specific provisions of ₹4,800 Crore against them. What is the Provision Coverage Ratio (PCR in %)?",
+      "answer": 80.0,
+      "check": "float(4800 / 6000 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "PCR = Provisions / Gross NPAs * 100.",
+      "solutionSteps": [
+        "PCR = Provisions / GNPA * 100.",
+        "PCR = 4,800 / 6,000 * 100 = 80.0%."
+      ],
+      "commonMistake": "Dividing provisions by net advances.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "pcr",
+        "banking"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-p06",
+      "module": "m10",
+      "topic": "repo-rate-transmission",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "When the RBI Monetary Policy Committee (MPC) hikes the Repo Rate by 50 basis points, what is the immediate expected effect on Indian commercial banks?",
+      "options": [
+        "Borrowing costs from RBI increase, leading banks to raise external benchmark lending rates (EBLR/MCLR) and interest rates on fixed deposits",
+        "Banks are forced to shut down automated teller machines (ATMs)",
+        "Cash reserve requirements drop to zero",
+        "Home loan EMIs decrease immediately"
+      ],
+      "correctIndex": 0,
+      "hint": "Higher repo rate increases the cost of funds, driving lending rates upward.",
+      "solutionSteps": [
+        "Repo rate is the policy rate at which RBI lends short-term funds to banks.",
+        "A repo hike increases bank marginal cost of funds, prompting banks to raise lending rates (raising EMIs) and deposit rates."
+      ],
+      "commonMistake": "Thinking repo rate hikes lower loan interest rates.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "repo-rate",
+        "monetary-policy"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-p07",
+      "module": "m10",
+      "topic": "crr-interest",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What annual interest rate percentage does the Reserve Bank of India pay to commercial banks on mandatory Cash Reserve Ratio (CRR) deposits held with the central bank?",
+      "answer": 0.0,
+      "check": "float(0)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "CRR earns zero interest.",
+      "solutionSteps": [
+        "Under Section 42 of the RBI Act, RBI pays 0.0% interest on CRR cash balances.",
+        "It represents pure non-interest-bearing reserve liquidity."
+      ],
+      "commonMistake": "Assuming banks earn the repo rate on CRR balances.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "crr",
+        "interest"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-p08",
+      "module": "m10",
+      "topic": "upi-npci",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Which institutional organization developed and operates the Unified Payments Interface (UPI) infrastructure in India?",
+      "options": [
+        "National Payments Corporation of India (NPCI)",
+        "State Bank of India (SBI)",
+        "Indian Banks' Association (IBA)",
+        "Ministry of Electronics and Information Technology (MeitY)"
+      ],
+      "correctIndex": 0,
+      "hint": "NPCI is the umbrella organization for retail payments in India.",
+      "solutionSteps": [
+        "NPCI (an initiative of RBI and IBA) operates UPI, IMPS, RuPay, and FASTag.",
+        "It manages national payment settlement switches."
+      ],
+      "commonMistake": "Thinking UPI is operated directly by commercial banks or private tech firms.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "upi",
+        "npci"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-p09",
+      "module": "m10",
+      "topic": "nim-calculation",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "A commercial bank earns ₹9,000 Crore in interest income and pays ₹5,000 Crore in interest expenses during the fiscal year. Its average interest-earning assets were ₹100,000 Crore. What is its Net Interest Margin (NIM in %)?",
+      "answer": 4.0,
+      "check": "float((9000 - 5000) / 100000 * 100)",
+      "unit": "%",
+      "tolerance": 0.01,
+      "hint": "NII = 9000 - 5000 = 4000. NIM = 4000 / 100000 * 100.",
+      "solutionSteps": [
+        "Net Interest Income (NII) = ₹9,000 - ₹5,000 = ₹4,000 Crore.",
+        "NIM = (NII / Average Earning Assets) * 100.",
+        "NIM = (4,000 / 100,000) * 100 = 4.0%."
+      ],
+      "commonMistake": "Using total assets instead of interest-earning assets.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "nim",
+        "profitability"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-p10",
+      "module": "m10",
+      "topic": "account-aggregator",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "What is the primary function of the RBI-regulated Account Aggregator (AA) framework in Indian fintech and banking?",
+      "options": [
+        "Allowing customers to securely share digitally verified bank statements and financial data with lenders in real-time with explicit consent, replacing physical paperwork",
+        "Merging multiple banks into a single public sector mega-bank",
+        "Printing physical currency notes",
+        "Forgiving bad agricultural debts automatically"
+      ],
+      "correctIndex": 0,
+      "hint": "Account Aggregator enables consent-based digital financial data sharing.",
+      "solutionSteps": [
+        "Account Aggregator is a consent-driven data-sharing rail.",
+        "It allows instant, tamper-proof sharing of bank statement data for cash-flow lending underwriting."
+      ],
+      "commonMistake": "Confusing Account Aggregator with corporate bank mergers.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 30,
+      "tags": [
+        "account-aggregator",
+        "fintech"
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "m10-gst-banking-upi-q01",
+      "module": "m10",
+      "topic": "igst-application",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "When does Integrated Goods and Services Tax (IGST) apply?",
+      "options": [
+        "On all inter-state supplies of goods and services and import of goods/services into India",
+        "Exclusively on sales within Mumbai city limits",
+        "Only when goods are exported outside India",
+        "Only on cash transactions above ₹50,000"
+      ],
+      "correctIndex": 0,
+      "hint": "Inter-state trade and imports attract IGST.",
+      "solutionSteps": [
+        "IGST applies to inter-state commerce (between two different Indian states) and imports.",
+        "It is collected by the Centre and apportioned between the Centre and destination State."
+      ],
+      "commonMistake": "Thinking IGST only applies to international trade.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "igst",
+        "tax"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-q02",
+      "module": "m10",
+      "topic": "slr-assets",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What type of assets primarily satisfy a commercial bank's Statutory Liquidity Ratio (SLR) requirements?",
+      "options": [
+        "Central and State Government Securities (G-Secs and State Development Loans)",
+        "Equity shares in volatile startup companies",
+        "Real estate land parcels",
+        "Cryptocurrency tokens"
+      ],
+      "correctIndex": 0,
+      "hint": "SLR requires sovereign-backed, highly liquid securities.",
+      "solutionSteps": [
+        "SLR mandates investment in approved liquid sovereign paper.",
+        "Government of India bonds (G-Secs) and Treasury Bills constitute over 90% of bank SLR holdings."
+      ],
+      "commonMistake": "Assuming commercial real estate or corporate debt qualifies for SLR.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "slr",
+        "g-secs"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-q03",
+      "module": "m10",
+      "topic": "net-npa-formula",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the formula for Net NPA?",
+      "options": [
+        "Gross NPA minus Cumulative Provisions Held",
+        "Gross NPA plus Accrued Interest",
+        "Total Loans divided by Share Capital",
+        "Net Profit minus Dividends"
+      ],
+      "correctIndex": 0,
+      "hint": "Net NPA deducts provisions from Gross NPA.",
+      "solutionSteps": [
+        "Net NPA = Gross NPA - Provisions.",
+        "It reflects the unhedged default risk remaining on the bank balance sheet."
+      ],
+      "commonMistake": "Dividing Gross NPA by Provisions.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "net-npa",
+        "banking-ratios"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-q04",
+      "module": "m10",
+      "topic": "sma-days-range",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "numeric",
+      "question": "What is the overdue days threshold for a loan to be classified as Special Mention Account 1 (SMA-1) under RBI rules (lower bound in days)?",
+      "answer": 31.0,
+      "check": "float(31)",
+      "unit": "days",
+      "tolerance": 0.01,
+      "hint": "SMA-1 covers 31 to 60 days.",
+      "solutionSteps": [
+        "SMA-0: 1 to 30 days.",
+        "SMA-1 starts at Day 31 (covering 31 to 60 days overdue)."
+      ],
+      "commonMistake": "Starting SMA-1 at Day 1.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 20,
+      "tags": [
+        "sma-1",
+        "credit-monitoring"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-q05",
+      "module": "m10",
+      "topic": "casa-ratio",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "Why do Indian private sector banks focus aggressively on increasing their CASA (Current Account Savings Account) ratio?",
+      "options": [
+        "CASA deposits are low-cost funds (0% on current accounts, ~3-3.5% on savings), lowering the bank's cost of funds and boosting Net Interest Margins",
+        "CASA deposits are legally exempt from CRR",
+        "CASA deposits cannot be withdrawn by customers",
+        "RBI penalizes banks with high fixed deposits"
+      ],
+      "correctIndex": 0,
+      "hint": "CASA represents the cheapest source of funding for a bank.",
+      "solutionSteps": [
+        "Current accounts pay zero interest; savings accounts pay low regulated rates.",
+        "A high CASA ratio dramatically lowers the weighted average cost of deposits."
+      ],
+      "commonMistake": "Assuming CASA deposits carry higher interest expense than term deposits.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "casa",
+        "funding-cost"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-q06",
+      "module": "m10",
+      "topic": "itc-restriction",
+      "priority": "P1",
+      "difficulty": "medium",
+      "type": "mcq",
+      "question": "Can a business claim Input Tax Credit (ITC) on goods purchased if the vendor failed to upload the invoice to the government GST portal (GSTR-1)?",
+      "options": [
+        "No, ITC is only available if the vendor's invoice appears in the buyer's auto-generated GSTR-2B statement on the GST portal",
+        "Yes, any paper bill is legally sufficient for ITC",
+        "Yes, as long as payment was made in cash",
+        "Yes, if the buyer writes a letter to the tax officer"
+      ],
+      "correctIndex": 0,
+      "hint": "GSTR-2B invoice matching is mandatory under Indian GST law.",
+      "solutionSteps": [
+        "Under revised GST rules, invoice matching in GSTR-2B is mandatory.",
+        "If the supplier fails to report the invoice and pay tax, the buyer cannot claim ITC."
+      ],
+      "commonMistake": "Assuming physical invoices permit ITC without portal matching.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 25,
+      "tags": [
+        "itc",
+        "gstr-2b"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-q07",
+      "module": "m10",
+      "topic": "repo-reverse-repo",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "mcq",
+      "question": "What is the Standing Deposit Facility (SDF) rate in the RBI liquidity adjustment framework?",
+      "options": [
+        "The uncollateralized rate at which RBI absorbs surplus liquidity from commercial banks, set 25 bps below the Repo Rate",
+        "The penalty rate for banks violating CRR",
+        "The interest rate on agricultural loans",
+        "The rate at which banks lend to retail customers"
+      ],
+      "correctIndex": 0,
+      "hint": "SDF absorbs liquidity without requiring RBI to pledge G-Sec collateral.",
+      "solutionSteps": [
+        "SDF replaced the reverse repo rate as the floor of the liquidity corridor.",
+        "It allows RBI to absorb excess bank liquidity without pledging government securities."
+      ],
+      "commonMistake": "Confusing SDF with penal bank rate.",
+      "interviewFrequency": "medium",
+      "estimatedSeconds": 25,
+      "tags": [
+        "sdf",
+        "monetary-corridor"
+      ]
+    },
+    {
+      "id": "m10-gst-banking-upi-q08",
+      "module": "m10",
+      "topic": "pcr-benchmark",
+      "priority": "P1",
+      "difficulty": "easy",
+      "type": "numeric",
+      "question": "What is the generally accepted institutional benchmark Provision Coverage Ratio (PCR) target for top-tier Indian banks (in %)?",
+      "answer": 70.0,
+      "check": "float(70.0)",
+      "unit": "%",
+      "tolerance": 5.0,
+      "hint": "Regulators and analysts look for at least 70% to 75% coverage.",
+      "solutionSteps": [
+        "Institutional investors and RBI expect robust banks to maintain PCR >= 70-75%.",
+        "70% ensures that bad loans are predominantly provisioned out of retained earnings."
+      ],
+      "commonMistake": "Assuming 30% or 40% coverage is sufficient.",
+      "interviewFrequency": "high",
+      "estimatedSeconds": 20,
+      "tags": [
+        "pcr-benchmark",
+        "asset-quality"
+      ]
+    }
+  ]
+}

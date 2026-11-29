@@ -1,0 +1,184 @@
+---
+id: m9-verification-confidentiality
+module: m9
+title: "Verification, Hallucinations & Confidentiality"
+priority: P1
+estMinutes: 30
+prerequisites: [m9-prompt-library]
+days: []
+jd: "Safeguard client confidentiality, sanitize proprietary data, and execute deterministic verification of LLM outputs"
+summary: "Master compliance and verification protocols for AI in professional finance: PII data anonymization, strict confidentiality boundaries under non-disclosure agreements, hallucination taxonomy, and secondary audit trails."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **Confidentiality is Non-Negotiable:** Never paste unredacted client financial records, unpublished earnings, employee PII, or target acquisition names into public or commercial LLMs. Pasting confidential deal data into web LLMs can breach client Non-Disclosure Agreements (NDAs) and invite regulatory penalties under SEBI Insider Trading and data privacy norms.
+- **Sanitization Protocol:** Always substitute real company names with generic placeholders (`Company Alpha`), normalize monetary figures by a fixed multiplier, and redact names, email IDs, and phone numbers before querying generative AI models.
+- **Hallucinations in Finance:** Large language models are probabilistic token predictors, not mathematical calculation engines. They frequently invent plausible-sounding citations, hallucinate subtle decimal places in balance sheets, and fabricate historical EBITDA numbers.
+- **Deterministic Verification Rule:** An analyst must never paste an AI-generated numeric calculation into a client deliverable without independently verifying every single source cell against audited regulatory filings (SEBI, MCA, or SEC 10-K).
+
+</TLDR>
+
+## Learning objectives
+
+- Identify and sanitize Personally Identifiable Information (PII) and Material Non-Public Information (MNPI) before model ingestion.
+- Differentiate between fact-grounded LLM summaries and stochastic hallucinations in corporate financial analysis.
+- Implement a three-point verification framework: Source Audit, Mathematical Re-calculation, and Sanity Range Checking.
+- Comply with institutional Non-Disclosure Agreements (NDAs) and SEBI (Prohibition of Insider Trading) regulations when utilizing AI tooling.
+- Establish an enterprise-ready audit trail linking all AI-generated research briefs back to primary statutory filings.
+
+## Why this matters at PS
+
+At Preferred Square, analysts handle sensitive commercial due diligence and buy-side advisory for private equity sponsors and corporate acquirers. If an analyst uploads a target company's confidential pitch deck or unannounced carve-out financials into a consumer AI service whose default terms permit training on user prompts, they cause an immediate confidentiality breach that destroys firm reputation and triggers client litigation. Furthermore, if a slide presented to a PE investment committee contains an AI-hallucinated revenue CAGR, the analyst loses credibility permanently. Verification is the ultimate barrier between junior error and professional excellence.
+
+## L0 Intuition
+
+Think of using an LLM in finance like hiring an exceptionally well-read but over-eager junior intern:
+
+- If you ask: "What was Tata Motors' consolidated commercial vehicle EBITDA margin in FY23?", the intern will write a beautiful, coherent 3-paragraph explanation citing "11.2%".
+- The explanation sounds authoritative and polished, but the intern may have recalled an estimate from an analyst consensus note rather than the audited annual report, or mixed up standalone and consolidated numbers.
+- If you hand that slide directly to a client partner without checking the statutory annual report yourself, you are responsible for the error.
+- Treat generative AI as a brilliant brainstorming partner and draft summarizer — but never as a sign-off auditor.
+
+## L1 Mechanics
+
+### 1. The PII & MNPI Data Redaction Matrix
+Before feeding any text into an AI model, perform five deterministic replacements:
+1. **Entity Masking:** Replace company names with `Company X`, `Competitor Y`.
+2. **Key Personnel:** Mask founder and executive names with `Executive A`, `Director B`.
+3. **Financial Normalization:** When analyzing deal terms, scale numbers (e.g., multiply all revenues and EBITDA lines by $1.35x$ or replace with percentage margins).
+4. **Geography Scrubbing:** Replace specific plant locations (`Hosur Plant 2`) with `Manufacturing Facility South`.
+5. **PII Strip:** Delete all email addresses, Aadhaar/PAN references, and phone numbers.
+
+### 2. Hallucination Taxonomy in Finance
+- **Intrinsic Hallucination:** The model produces output that contradicts the text provided in the prompt context.
+- **Extrinsic Hallucination:** The model introduces external facts, numbers, or citations that cannot be verified or grounded in the source text.
+- **Arithmetic Drift:** LLMs often fail at multi-step addition, compounding, and division because token prediction does not perform register arithmetic.
+
+### 3. The 3-Point Verification Checklist
+1. **Trace to Primary Filing:** Every figure must map to an official page in the company's SEBI Annual Report, investor presentation, or statutory return.
+2. **Formula Audit:** Re-compute every ratio and percentage change in Excel using raw numbers rather than accepting the model's reported percentages.
+3. **Directional Sanity Check:** Verify whether margins, growth rates, and working capital ratios fall within realistic historical and industry sector norms.
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Sanitizing M&A Target Financials for LLM Prompting"
+  time="4 min"
+  difficulty="medium"
+>
+
+An analyst is preparing an industry comparison for a confidential acquisition target in the Indian solar EPC space.
+The target's raw confidential data:
+- Company: SuryaPower Solutions Pvt. Ltd., Noida
+- FY24 Revenue: ₹480 Crore
+- FY24 EBITDA: ₹72 Crore
+- Promoters: Rajesh Sharma (65% equity), Sunita Sharma (35% equity)
+- Major Client: NTPC (42% of revenue concentration)
+
+Construct the sanitized prompt structure and calculate the EBITDA margin to feed into the model.
+
+**Step-by-step resolution:**
+1. Calculate EBITDA margin:
+   $$\text{EBITDA Margin} = \frac{72}{480} \times 100 = 15.0\%$$
+2. Apply Entity and Personal Masking:
+   - Target Company: `Target Solar-EPC`
+   - Promoters: `Promoter Group A (100% aggregate shareholding)`
+   - Location: `Northern India Industrial Cluster`
+   - Major Client: `Tier-1 Public Sector Power Utility (42% revenue share)`
+3. Normalized Financial Structure:
+   - Provide financial ratios and percentage breakdown rather than absolute unannounced private book figures:
+   - `FY24 Revenue: Base Index 100`
+   - `FY24 EBITDA Margin: 15.0%`
+4. The sanitized data allows the LLM to benchmark working capital and profitability against public peers without leaking the entity's identity or private valuation numbers.
+
+<Result expr="15.0" value={15.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Catching Arithmetic Drift in AI Summaries"
+  time="3 min"
+  difficulty="easy"
+>
+
+An AI tool generates the following summary of an earnings report:
+- FY23 Revenue: ₹1,200 Crore
+- FY24 Revenue: ₹1,500 Crore
+- AI claim: "Revenue increased by 28.5% year-on-year."
+
+Calculate the true percentage growth and identify the error discrepancy.
+
+**Step-by-step resolution:**
+1. True YoY growth formula:
+   $$\text{Growth} = \frac{\text{FY24} - \text{FY23}}{\text{FY23}} \times 100$$
+2. Substitute values:
+   $$\text{Growth} = \frac{1,500 - 1,200}{1,200} \times 100 = \frac{300}{1,200} \times 100 = 25.0\%$$
+3. Absolute discrepancy:
+   $$\text{Discrepancy} = 28.5\% - 25.0\% = 3.5\%$$
+
+The AI model hallucinated a 28.5% growth rate (likely confusing the calculation with a different paragraph or mispredicting tokens). The actual growth is exactly 25.0%.
+
+<Result expr="25.0" value={25.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Secondary Audit Verification Calculation"
+  time="3 min"
+  difficulty="easy"
+>
+
+An analyst audits an AI-generated valuation memo that lists:
+- Free Cash Flow to Firm (FCFF): ₹250 Crore
+- Weighted Average Cost of Capital (WACC): 12.0%
+- Long-term Terminal Growth Rate ($g$): 4.0%
+- Model's claimed Terminal Value ($TV$): ₹3,500 Crore
+
+Verify the true Terminal Value using the Gordon Growth formula ($TV = \frac{\text{FCFF} \times (1 + g)}{\text{WACC} - g}$) and calculate the correct value in ₹ Crore.
+
+**Step-by-step resolution:**
+1. Expected Year 1 Terminal Cash Flow:
+   $$\text{FCFF}_{terminal} = 250 \times (1 + 0.04) = 250 \times 1.04 = 260.0 \text{ Crore}$$
+2. Denominator:
+   $$\text{WACC} - g = 0.12 - 0.04 = 0.08$$
+3. True Terminal Value:
+   $$TV = \frac{260.0}{0.08} = 3,250.0 \text{ Crore}$$
+4. Discrepancy:
+   The AI memo hallucinated ₹3,500 Crore, overstating Terminal Value by ₹250 Crore (7.7%).
+
+The verified correct value is ₹3,250.0 Crore.
+
+<Result expr="3250.0" value={3250.0} />
+
+</WorkedExample>
+
+## Common mistakes
+
+| Mistake | What Happens | Professional Practice |
+| :--- | :--- | :--- |
+| **Pasting Live Deal Documents** | Uploading client CIMs or unannounced merger agreements to public web LLMs. | Breaches non-disclosure agreements and firm compliance rules. Sanitize and anonymize all prompts. |
+| **Trusting Model Math** | Accepting AI-generated financial ratios without independent re-calculation. | Re-compute all margins, growth rates, and DCF sums in Excel using audited primary financial statements. |
+| **Accepting Fictitious Citations** | Presenting reports with fabricated research papers or non-existent SEBI circular numbers. | Check every cited circular on `sebi.gov.in` or primary databases before inserting into deliverables. |
+| **Zero-Shot Fact Extraction** | Asking broad questions without providing the actual statutory PDF text as context. | Use Retrieval-Augmented Generation (RAG) or paste the exact audited filing section into the prompt. |
+
+## Practice questions
+
+<PracticeSet lesson="m9-verification-confidentiality" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m9-verification-confidentiality" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m9-verification-confidentiality" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "sebi-home", note: "SEBI (Prohibition of Insider Trading) Regulations and compliance norms." },
+  { link: "cfi-resources", note: "Best practices for financial data integrity and secondary due diligence." }
+]} />

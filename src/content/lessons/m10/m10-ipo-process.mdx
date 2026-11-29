@@ -1,0 +1,183 @@
+---
+id: m10-ipo-process
+module: m10
+title: "IPO Process"
+priority: P1
+estMinutes: 30
+prerequisites: [m10-regulators-exchanges]
+days: []
+jd: "Evaluate primary equity market offerings, regulatory filings (DRHP/RHP), pricing mechanisms, and allotment dynamics"
+summary: "Master the Indian Initial Public Offering (IPO) lifecycle: Draft Red Herring Prospectus (DRHP) review, Book Building and price band mechanics, Anchor Investor allocation, ASBA process, investor quotas (QIB, NII, RII), and Grey Market Premium (GMP)."
+---
+
+## TL;DR
+
+<TLDR>
+
+- **IPO Lifecycle:** Board Approval $\rightarrow$ Appointment of Merchant Bankers (BRLMs) $\rightarrow$ Filing **DRHP** with SEBI $\rightarrow$ Regulatory Comments $\rightarrow$ Filing **RHP** with Registrar of Companies (RoC) $\rightarrow$ Anchor Investor Bidding $\rightarrow$ Public Issue Open (3 days) $\rightarrow$ Basis of Allotment $\rightarrow$ Listing on NSE/BSE ($T+3$ settlement).
+- **Primary vs Secondary Issuance:** An IPO consists of a **Fresh Issue** (new shares issued, cash flows directly to company balance sheet) and/or an **Offer for Sale (OFS)** (existing promoters/PE funds sell existing shares, proceeds flow to selling shareholders).
+- **Investor Allotment Quotas (SEBI ICDR):** For standard book-built issues:
+  - **QIB (Qualified Institutional Buyers):** $50\%$ of net issue (up to $60\%$ of QIB portion can be allocated to Anchor Investors).
+  - **NII (Non-Institutional Investors / HNIs):** $15\%$ of net issue ($1/3$ for bids ₹2L-₹10L, $2/3$ for bids > ₹10L).
+  - **RII (Retail Individual Investors):** $35\%$ of net issue (individual bids up to ₹2,00,000).
+- **Price Band Rule:** Under SEBI norms, the cap price cannot exceed $120\%$ of the floor price (cap $\le 1.20 \times$ floor).
+- **ASBA (Application Supported by Blocked Amount):** Investor funds remain blocked in their own bank accounts via UPI/net banking until final allotment; no money leaves the account if unallotted.
+
+</TLDR>
+
+## Learning objectives
+
+- Map the chronological timeline and key regulatory milestones of an Indian IPO under SEBI ICDR Regulations.
+- Differentiate between Fresh Issue capital expansion and Offer for Sale (OFS) promoter dilution.
+- Calculate book building price bands, retail application lot sizes, and quota allocations.
+- Evaluate the role of Anchor Investors and lock-in periods (30 days for 50%, 90 days for remaining 50%).
+- Analyze subscription multiples, allotment probabilities, and Grey Market Premium (GMP) signaling.
+
+## Why this matters at PS
+
+At Preferred Square, analysts assist private equity sponsors with portfolio exit modeling and pre-IPO valuation memos. When an Indian portfolio company prepares to list on NSE/BSE, analysts evaluate peer IPO filings (DRHPs) to benchmark valuation multiples, assess offer sizes, and model post-issue dilution. Understanding the mechanics of fresh capital injection versus secondary PE exit is foundational to structuring exit returns (IRR and MoIC).
+
+## L0 Intuition
+
+Think of an IPO like a high-profile real estate development launching to the public:
+
+- **The Architect's Blueprints (DRHP):** Before selling apartments, the builder submits detailed construction plans and financial disclosures to municipal regulators (SEBI) for review and public feedback.
+- **The VIP Pre-Sale (Anchor Investors):** A day before the public launch, marquee institutional buyers (sovereign wealth funds, mutual funds) commit large blocks of capital at a fixed price to validate project credibility.
+- **The Public Booking Window (Book Building):** For 3 days, retail homebuyers and high-net-worth investors submit bids within a designated price band.
+- **Escrow Token Deposit (ASBA):** The bank locks the booking token in the buyer's account; if the apartment is not allotted in the lottery, the lock is instantly released.
+
+## L1 Mechanics
+
+### 1. Fresh Issue vs Offer for Sale (OFS)
+- **Fresh Issue:**
+  $$\text{Post-Money Shares} = \text{Pre-Money Shares} + \frac{\text{Fresh Issue Amount}}{\text{Issue Price}}$$
+  Proceeds fund capex, debt repayment, or organic growth on the balance sheet.
+- **Offer for Sale (OFS):**
+  $$\text{Post-Money Shares} = \text{Pre-Money Shares (no new shares created)}$$
+  Selling promoters receive cash proceeds directly; company balance sheet cash is unaffected.
+
+### 2. SEBI Book Building Price Band Rule
+$$\text{Cap Price} \le 1.20 \times \text{Floor Price}$$
+For example, if the Floor Price is ₹500, the Cap Price cannot exceed $500 \times 1.20 = ₹600$.
+
+### 3. Allotment Categories & Lot Sizing
+- **Retail Minimum Lot Size:** Designed so that one minimum lot costs between ₹14,000 and ₹15,000.
+  $$\text{Lot Size} = \left\lfloor \frac{15,000}{\text{Cap Price}} \right\rfloor$$
+- **Allotment in Oversubscribed Retail:** If retail is oversubscribed $10x$, allotment is conducted via an automated computer lottery where each winning applicant receives exactly one minimum lot.
+
+### 4. Anchor Investor Lock-In Framework
+- Anchors bid 1 day prior to public opening.
+- **50% of Anchor Shares:** Locked in for 30 days post-listing.
+- **Remaining 50% of Anchor Shares:** Locked in for 90 days post-listing (instituted to curb post-listing volatility).
+
+## L2 Worked examples
+
+<WorkedExample
+  title="Calculating Post-IPO Equity Dilution from Fresh Issue"
+  time="4 min"
+  difficulty="medium"
+>
+
+A healthcare company has 80,000,000 pre-IPO shares outstanding.
+It launches an IPO comprising:
+- Fresh Issue: ₹300 Crore
+- Offer for Sale (OFS): ₹200 Crore
+- Final Issue Price: ₹150 per share
+
+Calculate:
+1. Number of new shares issued under the Fresh Issue.
+2. Total post-IPO shares outstanding.
+3. Percentage dilution experienced by pre-IPO shareholders.
+
+**Step-by-step resolution:**
+1. Number of fresh shares:
+   $$\text{Fresh Shares} = \frac{₹3,000,000,000}{₹150} = 20,000,000 \text{ shares}$$
+2. Post-IPO shares outstanding:
+   $$\text{Total Shares} = 80,000,000 + 20,000,000 = 100,000,000 \text{ shares}$$
+   *(Note: OFS shares are existing shares transferred to the public and do not create new shares).*
+3. Ownership percentage of original shareholders:
+   $$\text{Pre-IPO Shareholder Stake} = \frac{80,000,000 - \text{OFS Shares sold}}{100,000,000}$$
+   OFS Shares sold:
+   $$\text{OFS Shares} = \frac{₹2,000,000,000}{₹150} = 13,333,333 \text{ shares}$$
+   Retained shares = $80,000,000 - 13,333,333 = 66,666,667 \text{ shares}$.
+   Post-IPO ownership = $\frac{66,666,667}{100,000,000} = 66.67\%$.
+   Total dilution = $100\% - 66.67\% = 33.33\%$.
+
+Total post-issue share count is exactly 100,000,000 shares (10.0 Crore shares).
+
+<Result expr="100.0" value={100.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="SEBI Maximum Price Band Verification"
+  time="3 min"
+  difficulty="easy"
+>
+
+A merchant banker sets the Floor Price of an upcoming IPO at ₹450 per share.
+Under SEBI ICDR Regulations, what is the maximum permissible Cap Price that can be established in the Red Herring Prospectus (in ₹)?
+
+**Step-by-step resolution:**
+1. SEBI price band cap rule:
+   $$\text{Maximum Cap Price} = \text{Floor Price} \times 1.20$$
+2. Substitute values:
+   $$\text{Maximum Cap Price} = 450 \times 1.20 = ₹540.0$$
+
+The maximum allowable cap price is ₹540.0 per share.
+
+<Result expr="540.0" value={540.0} />
+
+</WorkedExample>
+
+<WorkedExample
+  title="Grey Market Premium (GMP) Listing Price Estimation"
+  time="3 min"
+  difficulty="easy"
+>
+
+An IPO has an issue price of ₹320 per share.
+On the eve of listing, the unofficial Grey Market Premium (GMP) trades at ₹80 per share.
+Calculate:
+1. Expected listing price.
+2. Implied percentage listing gain.
+
+**Step-by-step resolution:**
+1. Expected listing price:
+   $$\text{Expected Listing Price} = \text{Issue Price} + \text{GMP} = 320 + 80 = ₹400.0$$
+2. Implied percentage gain:
+   $$\text{Listing Gain} = \frac{80}{320} \times 100 = 25.0\%$$
+
+The GMP signals an expected Day-1 listing gain of 25.0%.
+
+<Result expr="25.0" value={25.0} />
+
+</WorkedExample>
+
+## Common mistakes
+
+| Mistake | What Happens | Professional Practice |
+| :--- | :--- | :--- |
+| **Confusing Fresh Issue with OFS** | Assuming all IPO proceeds enter the company balance sheet. | Fresh Issue capital expands balance sheet cash; OFS proceeds flow directly to selling promoters/PE shareholders. |
+| **Ignoring Anchor Lock-In Expiry** | Forecasting stable share prices 30 and 90 days post-listing. | Model supply overhang when the 30-day (50%) and 90-day (50%) anchor lock-ins expire. |
+| **Treating GMP as a Formal Market Price** | Citing unregulated informal grey market quotes in statutory valuation reports. | GMP is an unofficial sentiment indicator with zero regulatory backing; use it strictly as a qualitative sentiment proxy. |
+| **OFS Double-Counting Dilution** | Adding OFS shares to the company's total post-issue share count. | OFS represents a transfer of existing shares; only Fresh Issue shares increase total share count. |
+
+## Practice questions
+
+<PracticeSet lesson="m10-ipo-process" />
+
+## Mini quiz
+
+<MiniQuiz lesson="m10-ipo-process" />
+
+## L3 Interview angle
+
+<InterviewAngle lesson="m10-ipo-process" />
+
+## Further reading
+
+<FurtherReading items={[
+  { link: "sebi-home", note: "SEBI (Issue of Capital and Disclosure Requirements) Regulations - ICDR." },
+  { link: "nse-home", note: "NSE IPO platform, live bidding statistics, and listing requirements." }
+]} />
