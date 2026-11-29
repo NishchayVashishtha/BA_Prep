@@ -53,16 +53,16 @@ Pilot slice (20 lessons + diagnostic) is fixed in CLAUDE.md; ids, titles, priori
 | Mock OAs (`m12-mock-oa-1..5`) | 5 | 5 | OA 1 D9, OA 2 and 3 D11, OA 4 and 5 reserve |
 | Diagnostic (`m12-diagnostic`) | 1 | 1 | D1 08:00 (40 min); mock JSON + question bank only |
 | Mock interviews | 3 | 3 | 1 and 2 on D11, 3 on D12 |
-| Cheat sheets (finance, valuation, Excel, SQL, DAX, frameworks, aptitude, mental-math) | 8 (+2 module-level) | 0 | Finance formulas used in D12 warm-up; others available from the module |
-| Excel workbooks (30 guided exercises in 6 groups, starter + solved) | 6 workbooks | 0 | A D2, C D3, E D4, F D5, B D10 area reference, D reserve |
-| HR bank (60+) | 1 | 0 | D10 with the HR lesson |
-| Resume-skill defence bank | 1 | 0 | D9 |
-| Pre-Placement Talk questions (15) | 1 | 0 | D10 |
-| Market sizing bank (20 solved) | 1 | 0 | D6 |
-| AI Q&A bank (20) + prompt library (20) | 2 | 0 | D9 |
-| M10 question bank (30) | 1 | 0 | reserve with M10 lessons |
-| SQL 40 / pandas 25 / DAX 25 / stats 25 banks | 4 | 0 | D8 (stats bank in reserve with its lesson) |
-| Quant 300+, DI 60+, reasoning 150+, verbal 120+ banks | 4 | 0 | follow their module lessons |
+| Cheat sheets (finance, valuation, Excel, SQL, DAX, frameworks, aptitude, mental-math) | 8 (+2 module-level) | 8 | Finance formulas used in D12 warm-up; others available from the module |
+| Excel workbooks (30 guided exercises in 6 groups, starter + solved) | 6 workbooks | 6 | A D2, C D3, E D4, F D5, B D10 area reference, D reserve |
+| HR bank (60+) | 1 | 1 | D10 with the HR lesson |
+| Resume-skill defence bank | 1 | 1 | D9 |
+| Pre-Placement Talk questions (15) | 1 | 1 | D10 |
+| Market sizing bank (20 solved) | 1 | 1 | D6 |
+| AI Q&A bank (20) + prompt library (20) | 2 | 2 | D9 |
+| M10 question bank (30) | 1 | 1 | reserve with M10 lessons |
+| SQL 40 / pandas 25 / DAX 25 / stats 25 banks | 4 | 4 | D8 (stats bank in reserve with its lesson) |
+| Quant 300+, DI 60+, reasoning 150+, verbal 120+ banks | 4 | 4 | follow their module lessons |
 
 ## Placement of unassigned topics
 
